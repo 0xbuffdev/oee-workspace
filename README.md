@@ -3,9 +3,11 @@
 
 # OEE Workspace
 
-OEE Workspace is a free place to study software engineering and keep the work you produce along the way. Use it with the [Open Engineering Education (OEE) curriculum](https://github.com/0xbuffdev/open-engineering-education), whether you're learning your first programming concepts or developing skills in a new engineering field.
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/christophersesugh)
 
-OEE provides the courses, lessons and assessments. Your Workspace holds your notes, code, experiments, projects and progress. You can start with just a folder and a text editor. No account, paid book or command-line setup is required to study.
+OEE Workspace is a free learning workspace for studying software engineering and keeping your work in one place. Use it with the [Open Engineering Education (OEE) curriculum](https://github.com/0xbuffdev/open-engineering-education), whether you're learning your first programming concepts or developing skills in a new engineering field.
+
+OEE provides the courses, lessons and assessments. Keep your notes, code, experiments, projects and progress in your Workspace. A folder and a text editor are enough to get started; you don't need an account, a paid book or command-line setup.
 
 ## Get started
 
@@ -57,7 +59,7 @@ You can create folders and Markdown files yourself. For example, start a `study/
 
 When an assessment asks you to build, explain or demonstrate something, save the actual work and how you tested it. The course tells you what counts as completion.
 
-## Want the Workspace to organize course folders for you?
+## Create course folders with the CLI
 
 The optional Python CLI creates course folders using the OEE curriculum. It requires Python 3.11 and a one-time setup. Follow the [CLI setup guide](docs/CLI-SETUP.md), then run these commands from your Workspace folder:
 
@@ -95,4 +97,8 @@ Open the new record and add references to your actual work. The evidence guide a
 
 If a command fails or the Workspace behaves unexpectedly, [open an issue](https://github.com/0xbuffdev/oee-workspace/issues). Don't include passwords, private files or personal assessment records.
 
-Want to improve the Workspace itself? See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to OEE lessons and assessment requirements belong in the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
+To contribute to the Workspace, read [CONTRIBUTING.md](CONTRIBUTING.md). Changes to OEE lessons and assessment requirements belong in the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
+
+## Support OEE
+
+OEE Workspace is part of Open Engineering Education. If it helps you study, you can support maintenance of the upstream Workspace, its learning resources and the OEE curriculum through [GitHub Sponsors](https://github.com/sponsors/christophersesugh). Sponsorship is voluntary, and the Workspace remains free to use.
