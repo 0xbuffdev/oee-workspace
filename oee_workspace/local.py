@@ -31,13 +31,26 @@ def linked(path: Path) -> bool:
     ))
 
 
+# Windows device names are reserved even with an extension, including
+# superscript digits 1–3. Strip spaces before the extension as Windows does.
+_WINDOWS_DEVICES = frozenset(
+    ("CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$")
+    + tuple(prefix + digit for prefix in ("COM", "LPT")
+            for digit in "123456789¹²³")
+)
+
+
+def windows_reserved_name(component: str) -> bool:
+    return component.split(".", 1)[0].rstrip(" ").upper() in _WINDOWS_DEVICES
+
+
 def relative_destination(path: Path) -> Path:
     if path.is_absolute() or path.drive or not path.parts:
         raise PublicationError("output must be a confined relative workspace path")
     for part in path.parts:
         if (part in ("", ".", "..") or part.endswith((".", " "))
                 or re.search(r'[<>:"/\\|?*\x00-\x1f\x7f]', part)
-                or re.fullmatch(r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", part)):
+                or windows_reserved_name(part)):
             raise PublicationError("unsafe relative publication destination")
     return path
 

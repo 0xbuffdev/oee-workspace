@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 from urllib.parse import urlsplit
 from uuid import UUID
@@ -247,14 +248,22 @@ def safe_file(root: Path, location: Path) -> tuple[Path, Path]:
     except PublicationError as exc:
         invalid(str(exc), "WSE004")
     candidate = root
-    for component in rel.parts:
+    for index, component in enumerate(rel.parts):
         candidate /= component
-        if linked(candidate):
-            invalid("symlink traversal is not allowed", "WSE004")
-    if not candidate.exists():
-        incomplete("local artifact or record does not exist: " + rel.as_posix())
-    if not candidate.is_file():
-        invalid("artifact or record must be a regular file", "WSE004")
+        try:
+            if linked(candidate):
+                invalid("symlink or junction traversal is not allowed", "WSE004")
+            mode = candidate.stat().st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            incomplete("local artifact or record does not exist: " + rel.as_posix())
+        except OSError:
+            incomplete("cannot inspect local artifact or record: " + rel.as_posix())
+        if index < len(rel.parts) - 1:
+            if not stat.S_ISDIR(mode):
+                incomplete("local artifact or record parent is not a directory: "
+                           + candidate.relative_to(root).as_posix())
+        elif not stat.S_ISREG(mode):
+            invalid("artifact or record must be a regular file", "WSE004")
     return candidate, rel
 
 

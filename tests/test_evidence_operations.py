@@ -104,6 +104,57 @@ class ReleaseEvidenceOperationsTests(unittest.TestCase):
         self.assertEqual(report["outcome"], "incomplete")
         self.assertEqual(file.read_bytes(), original)
 
+    def test_stale_artifact_parent_preserves_per_record_diagnostics(self):
+        good = self.install()
+        parent = self.root / "notes/report"
+        parent.parent.mkdir()
+        parent.write_bytes(b"learner file")
+        record = valid_attempt()
+        record["artifacts"] = [{"kind": "relative-path",
+                                "value": "notes/report/child.md"}]
+        stale = self.install(record)
+        before = {p: p.read_bytes() for p in (good, stale, parent)}
+        result = self.service.status("SEF1")
+        self.assertEqual(result["counts"],
+                         {"valid": 1, "invalid": 0, "incomplete": 1})
+        by_path = {item["record"]: item for item in result["records"]}
+        finding = by_path[stale.relative_to(self.root).as_posix()]["findings"][0]
+        self.assertEqual(finding["code"], "WSE003")
+        self.assertIn("parent is not a directory", finding["message"])
+        self.assertEqual(by_path[good.relative_to(self.root).as_posix()]["outcome"],
+                         "valid")
+        self.assertEqual(self.service.check(stale)["findings"], [finding])
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+
+    def test_inaccessible_artifact_remains_an_individual_diagnostic(self):
+        good = self.install()
+        artifact = self.root / "notes" / "private.md"
+        artifact.parent.mkdir()
+        artifact.write_bytes(b"learner work")
+        record = valid_attempt()
+        record["artifacts"] = [{"kind": "relative-path", "value": "notes/private.md"}]
+        blocked = self.install(record)
+        before = {p: p.read_bytes() for p in (good, blocked, artifact)}
+        real_lstat = Path.lstat
+
+        # Compare a pre-resolved path so the mock never recursively calls lstat.
+        canonical_artifact = artifact.resolve()
+
+        def inaccessible(path, *args, **kwargs):
+            if path == canonical_artifact:
+                raise PermissionError("simulated inaccessible artifact")
+            return real_lstat(path, *args, **kwargs)
+
+        with patch.object(Path, "lstat", inaccessible):
+            result = self.service.status("SEF1")
+        self.assertEqual(result["counts"],
+                         {"valid": 1, "invalid": 0, "incomplete": 1})
+        item = next(item for item in result["records"]
+                    if item["attemptId"] == record["attemptId"])
+        self.assertEqual(item["findings"][0]["code"], "WSE003")
+        self.assertIn("cannot inspect", item["findings"][0]["message"])
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+
     def test_artifact_hash_and_symlink_rejected(self):
         path = self.root / "notes/SEF/SEF1/example.md"
         path.parent.mkdir(parents=True)

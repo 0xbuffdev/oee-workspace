@@ -62,6 +62,23 @@ class PublisherTests(unittest.TestCase):
                 publisher.inspect_destination(self.root, Path(rel))
         self.assertFalse((self.root / "notes").exists())
 
+    def test_reserved_windows_names_rejected_before_preview_or_publication(self):
+        for name in ("COM¹.md", "LPT².md", "CON .md", "CONIN$.md",
+                     "CONOUT$.md", "NUL.md", "aux.txt", "com9.md",
+                     "LPT³.md", "PRN.md", "COM1.more.md"):
+            rel = Path("notes") / name
+            with self.subTest(name=name):
+                with self.assertRaises(publisher.PublicationError):
+                    publisher.inspect_destination(self.root, rel)
+                with self.assertRaises(publisher.PublicationError):
+                    publisher.publish_file_new(self.root, rel, b"bad")
+        for name in ("computer.md", "COM10.md", "console.md"):
+            rel = Path("notes") / name
+            with self.subTest(ordinary=name):
+                self.assertEqual(publisher.inspect_destination(self.root, rel),
+                                 self.root / rel)
+        self.assertFalse((self.root / "notes").exists())
+
     def test_preview_rejects_linked_parent_and_reparse_point(self):
         outside = Path(self.temp.name) / "outside"
         outside.mkdir()

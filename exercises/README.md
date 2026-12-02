@@ -28,7 +28,9 @@ Choose extensions appropriate to the language or format. Use descriptive names a
 
 ## Exercise types
 
-| Type | Evidence of completion |
+These are examples of useful evidence, not additional course requirements. Follow the selected course's published assessment and evidence criteria.
+
+| Type | Possible supporting evidence |
 | --- | --- |
 | Implementation | Working code, relevant tests, and a complexity or design note where appropriate |
 | Derivation | Assumptions, reasoning steps, units, a sanity check, and a limiting case where applicable |
@@ -37,9 +39,9 @@ Choose extensions appropriate to the language or format. Use descriptive names a
 | Security | Authorized scope, minimal reproduction, root cause, fix, and retest |
 | Written explanation | Reasoning in the learner's own words, supported by a concrete example |
 
-## Programming exercise requirements
+## Optional programming exercise techniques
 
-For an implementation exercise:
+For an implementation exercise, choose the techniques that fit the task:
 
 1. Restate the problem in your own words.
 2. Produce a complete solution.
@@ -48,7 +50,7 @@ For an implementation exercise:
 5. Record a meaningful mistake, failed attempt, or correction.
 6. Provide a clear command or procedure for reproducing the result.
 
-A copied solution is not evidence unless you can reproduce it from memory later.
+Reproducing a solution from memory can help you check your understanding. Follow the course's actual rules on independent work, attribution, assistance and evidence.
 
 ## Security exercise requirements
 
@@ -60,7 +62,9 @@ Security exercises must be conducted only against local training targets, system
 - Record relevant authorization before testing.
 - Test the correction and retain a regression test where applicable.
 
-## Completion checklist
+## Optional self-check
+
+Use relevant prompts for your own review; this list does not define completion.
 
 - The problem is understood and stated in my own words.
 - The solution or implementation is complete.

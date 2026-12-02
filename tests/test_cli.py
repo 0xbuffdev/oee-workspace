@@ -163,6 +163,17 @@ class ReleaseCliTests(unittest.TestCase):
         self.assertEqual(self.run_cli("note", "add", "--dest", str(self.root),
                                       "--path", "../outside.md")[0], 1)
 
+    def test_note_preview_and_creation_reject_windows_device_names(self):
+        for name in ("COM¹.md", "LPT².md", "CON .md", "CONIN$.md", "CONOUT$.md"):
+            args = ("note", "add", "--dest", str(self.root),
+                    "--path", "notes/" + name)
+            for options in (("--preview",), ()):
+                with self.subTest(name=name, options=options):
+                    code, _, err = self.run_cli(*args, *options)
+                    self.assertEqual(code, 1, err)
+                    self.assertIn("WSC004", err)
+        self.assertFalse((self.root / "notes").exists())
+
     def test_unknown_course_code_rejected_before_writes(self):
         code, _, _ = self.run_cli("course", "add", "wrong-code", *self.selection(),
                                   "--dest", str(self.root))
