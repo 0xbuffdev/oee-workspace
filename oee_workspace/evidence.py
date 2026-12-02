@@ -6,6 +6,7 @@ It never grades, executes learner commands, fetches links or uploads data.
 """
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime
 import hashlib
 import importlib.util
@@ -282,14 +283,27 @@ def load_reader():
     return module
 
 
+def canonical_attempt_name(name: str) -> bool:
+    if not name.endswith(".json"):
+        return False
+    try:
+        uuid4(name[:-5])
+    except EvidenceIssue:
+        return False
+    return True
+
+
 def review_state(record: dict) -> dict:
     evaluation = record["evaluation"]
     if evaluation is None:
         return {"status": "attempt-recorded", "decision": None,
-                "reviewerIdentityVerified": False}
+                "reviewerIdentityVerified": False, "evaluatorKind": None,
+                "reviewerLabel": None, "limitations": None}
     kind = evaluation["evaluatorKind"]
     return {"status": "self-assessed" if kind == "self" else "human-review-reported",
-            "decision": evaluation["decision"], "reviewerIdentityVerified": False}
+            "decision": evaluation["decision"], "reviewerIdentityVerified": False,
+            "evaluatorKind": kind, "reviewerLabel": evaluation["reviewerLabel"],
+            "limitations": evaluation["limitations"]}
 
 
 class EvidenceService:
@@ -326,7 +340,16 @@ class EvidenceService:
         """Check one existing record; do not write to the learner workspace."""
         result = {"outcome": "invalid", "record": None, "attemptId": None,
                   "course": None, "releaseId": None, "manifestSha256": None, "assessmentId": None,
-                  "review": None, "findings": [], "sourceValidated": False}
+                  "review": None, "findings": [], "sourceValidated": False,
+                  "outcomeIds": [], "artifactCount": None, "observationCount": None}
+        # Preserve a diagnostic locator even when a canonical record is malformed.
+        requested = Path(path)
+        try:
+            result["record"] = (requested.relative_to(self.workspace)
+                                if requested.is_relative_to(self.workspace)
+                                else requested).as_posix()
+        except ValueError:
+            pass
         try:
             record, rel = load_record(self.workspace, Path(path))
             result.update({"record": rel.as_posix(), "attemptId": record["attemptId"],
@@ -334,7 +357,10 @@ class EvidenceService:
                            "releaseId": record["course"]["releaseId"],
                            "manifestSha256": record["course"]["manifestSha256"],
                            "assessmentId": record["assessmentId"],
-                           "review": review_state(record)})
+                           "review": review_state(record),
+                           "outcomeIds": list(record["outcomeIds"]),
+                           "artifactCount": len(record["artifacts"]),
+                           "observationCount": len(record["observations"])})
             if check_duplicates and any(
                 other.name == rel.name and
                 other.relative_to(self.workspace) != rel
@@ -383,7 +409,31 @@ class EvidenceService:
             return []
         if not root.is_dir():
             invalid("evidence root must be a directory", "WSE004")
-        return sorted(root.rglob("*.json"))
+        # Walk only evidence/PROGRAM/COURSE/ASSESSMENT/UUID.json.
+        # Never descend into unrelated folders, schemas or linked directories.
+        records = []
+        for program in root.iterdir():
+            if program.name not in ("SEF", "APP", "SYS", "AI", "SEC"):
+                continue
+            if program.is_symlink() or not program.is_dir():
+                continue
+            for course in program.iterdir():
+                match = COURSE.fullmatch(course.name)
+                if not match or match.group(1) != program.name:
+                    continue
+                if course.is_symlink() or not course.is_dir():
+                    continue
+                for assessment in course.iterdir():
+                    if not re.fullmatch(re.escape(course.name) + r"-AS[1-9][0-9]*",
+                                        assessment.name):
+                        continue
+                    if assessment.is_symlink() or not assessment.is_dir():
+                        continue
+                    # Retain malformed/unreadable canonical files, including
+                    # symlinks, so check() can diagnose them without reading links.
+                    records.extend(path for path in assessment.iterdir()
+                                   if canonical_attempt_name(path.name))
+        return sorted(records)
 
     def status(self, course: str | None = None) -> dict:
         """Read-only projections, never mastery or official completion claims.
@@ -396,20 +446,19 @@ class EvidenceService:
                 invalid("invalid explicit source scope", "WSE005")
             self.source(course)
         # Scan duplicate identities in a single pass rather than O(N²).
-        results = [self.check(path, check_duplicates=False) for path in self.paths()]
+        paths = self.paths()
+        counts = Counter(path.name for path in paths)
+        results = [self.check(path, check_duplicates=False) for path in paths]
         grouped: dict[tuple[str, str, str], list[dict]] = {}
-        duplicates: dict[str, list[dict]] = {}
-        for item in results:
-            if item["attemptId"]:
-                duplicates.setdefault(item["attemptId"], []).append(item)
-        for ident, matches in duplicates.items():
-            if len(matches) > 1:
-                for item in matches:
-                    item["outcome"] = "invalid"
-                    item["findings"].append({
-                        "code": "WSE008", "kind": "invalid",
-                        "message": "duplicate attemptId in selected learner workspace"
-                    })
+        for path, item in zip(paths, results):
+            # The filename is the canonical UUID even if JSON cannot be parsed.
+            # Use the same discovery scope as check() and selected export.
+            if counts[path.name] > 1:
+                item["outcome"] = "invalid"
+                item["findings"].append({
+                    "code": "WSE008", "kind": "invalid",
+                    "message": "duplicate attemptId in selected learner workspace"
+                })
         for item in results:
             if item["outcome"] == "valid":
                 grouped.setdefault((item["course"], item["releaseId"], item["manifestSha256"]), []).append(item)
@@ -428,9 +477,17 @@ class EvidenceService:
                 assessment_rows.append({
                     "assessmentId": assessment_id,
                     "attempts": len(matching), "decisionRecorded": has_decision,
-                    "reportedStates": (sorted(set(
-                        item["review"]["status"] for item in matching
-                    )) if matching else ["no-evidence"])
+                    "reportedStates": (sorted({
+                        item["review"]["decision"] or "unevaluated" for item in matching
+                    }) if matching else ["no-evidence"]),
+                    "evidencePreparation": {
+                        "attemptsWithArtifactReferences": sum(
+                            item["artifactCount"] > 0 for item in matching
+                        ),
+                        "attemptsWithObservations": sum(
+                            item["observationCount"] > 0 for item in matching
+                        ),
+                    }
                 })
             # The Toolkit consumer exposes validated assessments and outcomes;
             # derive the required coverage graph rather than trusting a separate
@@ -444,12 +501,20 @@ class EvidenceService:
             }
             outcome_rows = []
             for outcome_id, required_ids in sorted(required_coverage.items()):
-                recorded = [row["assessmentId"] for row in assessment_rows
-                            if row["assessmentId"] in required_ids and row["decisionRecorded"]]
+                decisions = {
+                    ident: sorted({
+                        item["review"]["decision"] for item in items
+                        if item["assessmentId"] == ident
+                        and outcome_id in item["outcomeIds"]
+                        and item["review"]["decision"] is not None
+                    }) for ident in required_ids
+                }
+                recorded = [ident for ident in required_ids if decisions[ident]]
                 outcome_rows.append({
                     "outcomeId": outcome_id,
                     "requiredAssessmentIds": required_ids,
                     "decisionsRecordedFor": recorded,
+                    "reportedDecisionsByAssessment": decisions,
                     "outstandingAssessmentIds": [
                         ident for ident in required_ids if ident not in recorded
                     ],
@@ -460,6 +525,7 @@ class EvidenceService:
                 "allRequiredAssessmentDecisionsRecorded": all(
                     row["decisionRecorded"] for row in assessment_rows
                 ),
+                "studyActivity": "not-tracked",
                 "completion": "not-determined",
                 "reviewerIdentityVerified": False,
             })

@@ -58,6 +58,9 @@ class EvidenceSchemaTests(unittest.TestCase):
         # as independent JSON Schema pattern constraints.
 
     def test_active_attempt_contract_is_v2_and_release_keyed(self):
+        self.assertEqual(self.schema["$id"],
+                         "https://raw.githubusercontent.com/0xbuffdev/oee-workspace/"
+                         "main/evidence/schemas/attempt-v2.schema.json")
         self.assertEqual(self.schema["properties"]["schemaVersion"]["const"], 2)
         props = self.schema["$defs"]["course"]
         self.assertEqual(set(props["required"]),

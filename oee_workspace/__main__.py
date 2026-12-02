@@ -304,6 +304,10 @@ def evidence_check(args) -> None:
     print(f"  Source: {report['course']} @ {report['releaseId']}")
     print(f"  Review: {report['review']['status']} "
           "(learner-reported; reviewer identity unverified)")
+    print(f"  Reported decision: {report['review']['decision'] or 'unevaluated'}")
+    print("  Referenced outcomes: " + ", ".join(report["outcomeIds"]))
+    if report["review"]["decision"] is not None:
+        print("  Reported limitations: " + json.dumps(report["review"]["limitations"]))
     print("  Educational achievement: not determined")
 
 
@@ -315,13 +319,22 @@ def status(args) -> None:
         for row in item["assessments"]:
             print(f"  {row['assessmentId']}: "
                   f"{','.join(row['reportedStates'])} (attempts: {row['attempts']})")
+            preparation = row["evidencePreparation"]
+            print("    Preparation references: "
+                  f"{preparation['attemptsWithArtifactReferences']} attempt(s) with artifacts, "
+                  f"{preparation['attemptsWithObservations']} with observations")
         for row in item["outcomes"]:
             if row["outstandingAssessmentIds"]:
                 print(f"  {row['outcomeId']} outstanding required decisions: "
                       + ", ".join(row["outstandingAssessmentIds"]))
+        print("  Study activity: not tracked by evidence status")
         print("  Completion: not determined by Workspace")
     if not projection["courses"]:
         print("No valid assessment attempts found for a selected OEE source.")
+    for record in projection["records"]:
+        if record["outcome"] != "valid":
+            for finding in record["findings"]:
+                print(f"  {record['record']}: {finding['code']} {finding['message']}")
     counts = projection["counts"]
     print("Record integrity: " + ", ".join(
         f"{key}={counts[key]}" for key in ("valid", "invalid", "incomplete")))
