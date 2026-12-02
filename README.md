@@ -68,9 +68,15 @@ python -m oee_workspace doctor
 python -m oee_workspace course add SEF1 --dest .
 ```
 
-Replace `SEF1` with the code of the course you selected. The first command checks your setup. The second creates folders for that course under `labs/`, `exercises/` and `notes/`. Project courses also get a folder under `projects/`.
+Replace `SEF1` with the code of the course you selected. The first command checks your setup. The second creates a small course note under `notes/`. Project courses also get a canonical brief under `projects/`. Use `--labs` or `--exercises` only when you want those optional folders.
 
-The CLI leaves existing files alone. If you expect to use it later, keep your handwritten course work in a separate folder, such as `study/SEF1/`, until you've created the course folders.
+Add `--preview` to see what would be created or preserved without writing. Existing files and folders stay in place. You can also create an empty Markdown note without installing a curriculum:
+
+```sh
+python -m oee_workspace note add --dest . --path study/SEF1/notes.md
+```
+
+The selected workspace supplies its curriculum lock. An explicit `--lock` cannot contradict an existing workspace lock.
 
 ## Track your progress and assessments
 

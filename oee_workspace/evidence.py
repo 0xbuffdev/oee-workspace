@@ -14,9 +14,12 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 from urllib.parse import urlsplit
 from uuid import UUID
+
+from .local import exists, linked, PublicationError, relative_destination
 
 SOURCE = "0xbuffdev/open-engineering-education"
 SPECIFICATION = "v0.2.0"
@@ -91,7 +94,10 @@ def relative_artifact(value: str) -> Path:
     parts = value.split("/")
     if any(part in ("", ".", "..") for part in parts):
         invalid("relative artifact must not traverse directories", "WSE004")
-    return Path(*parts)
+    try:
+        return relative_destination(Path(*parts))
+    except PublicationError as exc:
+        invalid(str(exc), "WSE004")
 
 
 def record_shape(record: dict) -> dict:
@@ -208,7 +214,7 @@ def safe_file(root: Path, location: Path) -> tuple[Path, Path]:
     The caller controls the trusted local workspace; this is a local file
     safety check, not a sandbox against concurrent hostile filesystem changes.
     """
-    if root.is_symlink() or not root.is_dir():
+    if linked(root) or not root.is_dir():
         invalid("workspace must be an existing real directory", "WSE004")
     # Keep the caller's lexical root as well as its canonical resolved path.
     # macOS commonly aliases /var through /private/var. A caller may supply
@@ -237,17 +243,27 @@ def safe_file(root: Path, location: Path) -> tuple[Path, Path]:
     else:
         rel = location
     root = canonical_root
-    if not rel.parts or any(part in (".", "..") for part in rel.parts):
-        invalid("unsafe workspace path", "WSE004")
+    try:
+        relative_destination(rel)
+    except PublicationError as exc:
+        invalid(str(exc), "WSE004")
     candidate = root
-    for component in rel.parts:
+    for index, component in enumerate(rel.parts):
         candidate /= component
-        if candidate.is_symlink():
-            invalid("symlink traversal is not allowed", "WSE004")
-    if not candidate.exists():
-        incomplete("local artifact or record does not exist: " + rel.as_posix())
-    if not candidate.is_file():
-        invalid("artifact or record must be a regular file", "WSE004")
+        try:
+            if linked(candidate):
+                invalid("symlink or junction traversal is not allowed", "WSE004")
+            mode = candidate.stat().st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            incomplete("local artifact or record does not exist: " + rel.as_posix())
+        except OSError:
+            incomplete("cannot inspect local artifact or record: " + rel.as_posix())
+        if index < len(rel.parts) - 1:
+            if not stat.S_ISDIR(mode):
+                incomplete("local artifact or record parent is not a directory: "
+                           + candidate.relative_to(root).as_posix())
+        elif not stat.S_ISREG(mode):
+            invalid("artifact or record must be a regular file", "WSE004")
     return candidate, rel
 
 
@@ -295,6 +311,30 @@ def canonical_attempt_name(name: str) -> bool:
     return True
 
 
+def resolve_lock(root: Path, override: Path | None = None) -> Path:
+    """The learner root selects the default; overrides cannot contradict its pin."""
+    selected = root / "oee-curriculum.lock.json"
+    if linked(selected):
+        invalid("workspace curriculum lock may not be a symlink or junction", "WSE004")
+    if override is None:
+        return selected
+    override = Path(override).expanduser().absolute()
+    if linked(override):
+        invalid("explicit curriculum lock may not be a symlink or junction", "WSE004")
+    if exists(selected) and selected != override:
+        consumer = load_reader().load_consumer()
+        try:
+            local = consumer.load_lock(selected)
+            explicit = consumer.load_lock(override)
+        except consumer.ContractError as exc:
+            incomplete("cannot compare workspace and explicit curriculum locks: "
+                       + exc.code, "WSE003")
+        if local != explicit:
+            invalid("explicit curriculum lock disagrees with selected workspace lock",
+                    "WSE005")
+    return override
+
+
 def review_state(record: dict) -> dict:
     evaluation = record["evaluation"]
     if evaluation is None:
@@ -312,7 +352,7 @@ class EvidenceService:
     def __init__(self, workspace: Path, lock: Path | None = None,
                  store: Path | None = None):
         self.workspace = Path(workspace)
-        self.lock = Path(lock) if lock is not None else Path.cwd() / "oee-curriculum.lock.json"
+        self.lock = resolve_lock(self.workspace, lock)
         self.store = Path(store) if store is not None else None
         self._sources: dict[str, dict] = {}
 
@@ -405,7 +445,7 @@ class EvidenceService:
     def paths(self) -> list[Path]:
         """Discover only local records; never descend into external sources."""
         root = self.workspace / "evidence"
-        if root.is_symlink():
+        if linked(root):
             invalid("evidence root may not be a symlink", "WSE004")
         if not root.exists():
             return []
@@ -417,19 +457,19 @@ class EvidenceService:
         for program in root.iterdir():
             if program.name not in ("SEF", "APP", "SYS", "AI", "SEC"):
                 continue
-            if program.is_symlink() or not program.is_dir():
+            if linked(program) or not program.is_dir():
                 continue
             for course in program.iterdir():
                 match = COURSE.fullmatch(course.name)
                 if not match or match.group(1) != program.name:
                     continue
-                if course.is_symlink() or not course.is_dir():
+                if linked(course) or not course.is_dir():
                     continue
                 for assessment in course.iterdir():
                     if not re.fullmatch(re.escape(course.name) + r"-AS[1-9][0-9]*",
                                         assessment.name):
                         continue
-                    if assessment.is_symlink() or not assessment.is_dir():
+                    if linked(assessment) or not assessment.is_dir():
                         continue
                     # Retain malformed/unreadable canonical files, including
                     # symlinks, so check() can diagnose them without reading links.

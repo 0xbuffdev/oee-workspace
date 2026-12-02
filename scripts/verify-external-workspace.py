@@ -95,7 +95,7 @@ def main():
             return run([python, "-m", "oee_workspace", *command],
                        cwd=workspace, env=env, expected=expected)
 
-        doctor = cli("doctor", *shared)
+        doctor = cli("doctor", *shared, "--dest", str(learner))
         require(FIXTURE_RELEASE in doctor, "doctor lacks release identity")
         first = run([python, "-I", str(workspace / "scripts/run-pinned-toolkit.py"), "export", "SEF1",
                      *shared, "--output", "-"], cwd=workspace, env=env)
@@ -146,11 +146,25 @@ def main():
             "formatVersion": 1, "releaseId": FIXTURE_RELEASE,
             "manifestSha256": "f" * 64,
         }))
-        cli("doctor", "--lock", str(wrong_lock), "--store", str(store), expected=3)
+        cli("doctor", "--lock", str(wrong_lock), "--store", str(store),
+            "--dest", str(learner), expected=3)
         cli("course", "add", "SEF2", "--lock", str(wrong_lock),
             "--store", str(store), "--dest", str(learner), expected=3)
-        require(not (learner / "labs/SEF/SEF2").exists(),
+        require(not (learner / "notes/SEF/SEF2").exists(),
                 "failed release resolution wrote a learner course")
+        # Exercise the selected-root default against the repository cwd.
+        (learner / "oee-curriculum.lock.json").write_bytes(lock.read_bytes())
+        root_doctor = cli("doctor", "--dest", str(learner), "--store", str(store))
+        require(FIXTURE_RELEASE in root_doctor, "selected root lock not resolved")
+        cli("course", "add", "SEF2", "--dest", str(learner),
+            "--lock", str(wrong_lock), "--store", str(store), expected=1)
+        require(not (learner / "notes/SEF/SEF2").exists(),
+                "conflicting override created notes")
+        before = sorted(learner.rglob("*"))
+        cli("course", "add", "SEF1", "--dest", str(learner),
+            "--store", str(store), "--preview", "--labs")
+        require(sorted(learner.rglob("*")) == before, "preview wrote files")
+
         # The official store remains unaffected; no keys/assets are reported.
         report = {
             "ticket": "REL-I04", "outcome": "passed",

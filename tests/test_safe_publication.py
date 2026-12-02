@@ -43,6 +43,67 @@ class PublisherTests(unittest.TestCase):
             path.mkdir(parents=True)
             (path / "README.md").write_text(str(rel), encoding="utf-8")
 
+    def test_single_file_interruption_keeps_existing_and_completed_work(self):
+        first = Path("notes/first.md")
+        second = Path("notes/second.md")
+        publisher.publish_file_new(self.root, first, b"first")
+        with patch.object(publisher.os, "link", side_effect=OSError("interrupted")):
+            with self.assertRaises(publisher.PublicationError):
+                publisher.publish_file_new(self.root, second, b"second")
+        self.assertEqual((self.root / first).read_bytes(), b"first")
+        self.assertFalse((self.root / second).exists())
+        publisher.publish_file_new(self.root, second, b"second")
+        self.assertEqual((self.root / second).read_bytes(), b"second")
+        self.assertEqual(list((self.root / "notes").glob("*.tmp")), [])
+
+    def test_preview_rejects_unsafe_paths_without_writing(self):
+        for rel in ("../escape.md", "notes/bad:name.md", "notes/NUL.md"):
+            with self.subTest(rel=rel), self.assertRaises(publisher.PublicationError):
+                publisher.inspect_destination(self.root, Path(rel))
+        self.assertFalse((self.root / "notes").exists())
+
+    def test_reserved_windows_names_rejected_before_preview_or_publication(self):
+        for name in ("COM¹.md", "LPT².md", "CON .md", "CONIN$.md",
+                     "CONOUT$.md", "NUL.md", "aux.txt", "com9.md",
+                     "LPT³.md", "PRN.md", "COM1.more.md"):
+            rel = Path("notes") / name
+            with self.subTest(name=name):
+                with self.assertRaises(publisher.PublicationError):
+                    publisher.inspect_destination(self.root, rel)
+                with self.assertRaises(publisher.PublicationError):
+                    publisher.publish_file_new(self.root, rel, b"bad")
+        for name in ("computer.md", "COM10.md", "console.md"):
+            rel = Path("notes") / name
+            with self.subTest(ordinary=name):
+                self.assertEqual(publisher.inspect_destination(self.root, rel),
+                                 self.root / rel)
+        self.assertFalse((self.root / "notes").exists())
+
+    def test_preview_rejects_linked_parent_and_reparse_point(self):
+        outside = Path(self.temp.name) / "outside"
+        outside.mkdir()
+        linked = self.root / "linked"
+        linked.symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(publisher.PublicationError):
+            publisher.inspect_destination(self.root, Path("linked/note.md"))
+        self.assertEqual(list(outside.iterdir()), [])
+
+        # Simulate a Windows junction attribute independently of host OS.
+        from types import SimpleNamespace
+        real_lstat = Path.lstat
+        junction = self.root / "junction"
+        junction.mkdir()
+        def lstat(path, *args, **kwargs):
+            if path == junction:
+                return SimpleNamespace(st_mode=0o040755, st_file_attributes=0x400)
+            return real_lstat(path, *args, **kwargs)
+        with patch.object(Path, "lstat", lstat):
+            with self.assertRaises(publisher.PublicationError):
+                publisher.inspect_destination(self.root, Path("junction/note.md"))
+            with self.assertRaises(publisher.PublicationError):
+                publisher.publish_file_new(self.root, Path("junction/note.md"), b"bad")
+        self.assertEqual(list(junction.iterdir()), [])
+
     def test_three_course_directories_publish_without_copy(self):
         installed = publisher.publish(self.root, self.stage, self.course_paths)
         self.assertEqual(installed, [self.root / rel for rel in self.course_paths])

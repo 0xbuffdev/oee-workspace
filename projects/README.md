@@ -10,19 +10,7 @@ After [installing the official OEE release](../docs/CLI-SETUP.md), choose a cour
 python -m oee_workspace course add SEF10 --dest .
 ```
 
-The command uses the verified course export and creates the normal course folders plus:
-
-```text
-projects/SEF10/
-  README.md
-  BRIEF.md
-  docs/
-    design.md
-    evaluation.md
-    retrospective.md
-```
-
-`BRIEF.md` links to the exact OEE source and identifies the pinned release. The other documents are starting points for your work. Add source code, tests and supporting files as needed. The CLI refuses to overwrite an existing course or project directory.
+The command uses the verified course export and creates a course note and `projects/SEF10/BRIEF.md` if missing. The brief links to the exact OEE source and identifies the pinned release. Add source code, tests and supporting files as needed; optional project templates are available in [templates](../templates/README.md). Existing files are preserved.
 
 Creating folders does not prove that you met the prerequisites. Read OEE's entry conditions before beginning. You can organize a personal project manually, but `course add` only accepts canonical OEE course codes, not arbitrary project names.
 

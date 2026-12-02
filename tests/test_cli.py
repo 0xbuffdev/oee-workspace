@@ -38,7 +38,7 @@ class ReleaseCliTests(unittest.TestCase):
         return ["--lock", str(self.lock)]
 
     def test_doctor_uses_release_identity_without_git_checkout(self):
-        code, out, err = self.run_cli("doctor", *self.selection())
+        code, out, err = self.run_cli("doctor", *self.selection(), "--dest", str(self.root))
         self.assertEqual(code, 0, err)
         self.assertIn(PIN["releaseId"], out)
         self.assertIn("offline", out.lower())
@@ -52,7 +52,7 @@ class ReleaseCliTests(unittest.TestCase):
 
     def test_missing_reviewed_lock_is_incomplete(self):
         self.lock.unlink()
-        code, _, err = self.run_cli("doctor", *self.selection())
+        code, _, err = self.run_cli("doctor", *self.selection(), "--dest", str(self.root))
         self.assertEqual(code, 3, err)
         self.assertIn("WSE003", err)
 
@@ -69,6 +69,110 @@ class ReleaseCliTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("WSC011 [conflict]", err)
         self.assertEqual(resources.read_text(), "learner notes")
+
+    def test_root_lock_not_cwd_and_override_mismatch(self):
+        import os
+        first = self.root
+        second = Path(self.temp.name) / "second"
+        second.mkdir()
+        other = dict(PIN, releaseId="2026.11.2", manifestSha256="a" * 64)
+        (first / "oee-curriculum.lock.json").write_text(json.dumps(PIN), encoding="utf-8")
+        (second / "oee-curriculum.lock.json").write_text(json.dumps(other), encoding="utf-8")
+        from test_toolkit_consumer import valid_export
+        def read(lock, store, code):
+            data = valid_export()
+            selected = json.loads(lock.read_text(encoding="utf-8"))
+            data["source"].update(releaseId=selected["releaseId"],
+                                  manifestSha256=selected["manifestSha256"])
+            return data
+        old = Path.cwd()
+        try:
+            os.chdir(first)
+            with patch.object(FakeReader, "read_pinned_export", side_effect=read):
+                code, out, err = self.run_cli("course", "add", "SEF1", "--dest",
+                                              str(second), "--preview")
+                self.assertEqual(code, 0, err)
+                self.assertIn(other["releaseId"], out)
+                self.assertFalse((second / "notes").exists())
+                code, _, err = self.run_cli("course", "add", "SEF1", "--dest",
+                                            str(second), "--lock", str(self.lock))
+                self.assertEqual(code, 1, err)
+                self.assertIn("disagrees", err)
+                self.assertFalse((second / "notes").exists())
+                code, out, err = self.run_cli("course", "add", "SEF1", "--dest", str(second))
+                self.assertEqual(code, 0, err)
+                self.assertIn(other["releaseId"], out)
+                self.assertTrue((second / "notes/SEF/SEF1/resources.md").is_file())
+                self.assertFalse((first / "notes").exists())
+        finally:
+            os.chdir(old)
+
+    def test_adoption_preview_preserves_work_and_optional_folders(self):
+        notes = self.root / "notes/SEF/SEF1"
+        notes.mkdir(parents=True)
+        existing = notes / "my-notes.md"
+        existing.write_bytes(b"my notes")
+        progress = self.root / "progress.md"
+        progress.write_bytes(b"my progress")
+        code_file = self.root / "study.py"
+        code_file.write_bytes(b"my code")
+        evidence = self.root / "evidence/old.json"
+        evidence.parent.mkdir()
+        evidence.write_bytes(b"my evidence")
+        files = [existing, progress, code_file, evidence]
+        before = {p: p.read_bytes() for p in files}
+        args = ("course", "add", "SEF1", *self.selection(), "--dest", str(self.root))
+        before_paths = sorted(self.root.rglob("*"))
+        code, out, err = self.run_cli(*args, "--preview")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(sorted(self.root.rglob("*")), before_paths)
+        code, _, err = self.run_cli(*args)
+        self.assertEqual(code, 0, err)
+        self.assertFalse((self.root / "labs").exists())
+        self.assertFalse((self.root / "exercises").exists())
+        code, out, err = self.run_cli(*args, "--labs", "--exercises")
+        self.assertEqual(code, 0, err)
+        self.assertIn("preserve notes/SEF/SEF1/resources.md", out)
+        self.assertTrue((self.root / "labs/SEF/SEF1/README.md").is_file())
+        self.assertTrue((self.root / "exercises/SEF/SEF1/README.md").is_file())
+        self.assertEqual({p: p.read_bytes() for p in files}, before)
+
+    def test_project_course_creates_only_source_brief_and_note(self):
+        data = valid_export()
+        data["course"]["type"] = "project"
+        with patch.object(FakeReader, "read_pinned_export", return_value=data):
+            code, _, err = self.run_cli("course", "add", "SEF1", *self.selection(),
+                                         "--dest", str(self.root))
+        self.assertEqual(code, 0, err)
+        self.assertTrue((self.root / "projects/SEF1/BRIEF.md").is_file())
+        self.assertFalse((self.root / "projects/SEF1/docs").exists())
+        self.assertFalse((self.root / "labs").exists())
+        self.assertFalse((self.root / "exercises").exists())
+
+    def test_note_creation_without_source_and_no_clobber(self):
+        args = ("note", "add", "--dest", str(self.root), "--path", "study/notes.md")
+        code, _, err = self.run_cli(*args, "--preview")
+        self.assertEqual(code, 0, err)
+        self.assertFalse((self.root / "study").exists())
+        code, _, err = self.run_cli(*args)
+        self.assertEqual(code, 0, err)
+        note = self.root / "study/notes.md"
+        note.write_bytes(b"mine")
+        self.assertEqual(self.run_cli(*args)[0], 1)
+        self.assertEqual(note.read_bytes(), b"mine")
+        self.assertEqual(self.run_cli("note", "add", "--dest", str(self.root),
+                                      "--path", "../outside.md")[0], 1)
+
+    def test_note_preview_and_creation_reject_windows_device_names(self):
+        for name in ("COM¹.md", "LPT².md", "CON .md", "CONIN$.md", "CONOUT$.md"):
+            args = ("note", "add", "--dest", str(self.root),
+                    "--path", "notes/" + name)
+            for options in (("--preview",), ()):
+                with self.subTest(name=name, options=options):
+                    code, _, err = self.run_cli(*args, *options)
+                    self.assertEqual(code, 1, err)
+                    self.assertIn("WSC004", err)
+        self.assertFalse((self.root / "notes").exists())
 
     def test_unknown_course_code_rejected_before_writes(self):
         code, _, _ = self.run_cli("course", "add", "wrong-code", *self.selection(),

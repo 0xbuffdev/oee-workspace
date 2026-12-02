@@ -7,10 +7,10 @@ Labs turn course concepts into practical evidence. Each lab answers one concrete
 After [installing and verifying the published OEE release](../docs/CLI-SETUP.md), run this from your Workspace root:
 
 ```sh
-python -m oee_workspace course add SEF1 --dest .
+python -m oee_workspace course add SEF1 --dest . --labs
 ```
 
-The command reads the selected OEE course from the verified Toolkit, then creates `labs/SEF/SEF1/` together with the course's notes and exercises folders. It refuses to overwrite an existing course directory. The curriculum defines the lab requirements; your workspace holds the results.
+The command reads the selected OEE course from the verified Toolkit, then creates an optional lab log alongside course notes. It preserves existing files. The curriculum defines the lab requirements; your workspace holds the results.
 
 ## Suggested layout
 
@@ -33,7 +33,7 @@ Keep data fixtures small. Where large datasets are needed, provide a documented 
 
 ## Experiment record
 
-Each experiment should document the following:
+Use the following optional record as a starting point. Keep the sections relevant to the experiment and follow the selected course's actual assessment and evidence requirements:
 
 ````markdown
 # <Experiment title>
@@ -67,13 +67,13 @@ establishes, and what remains uncertain.
 Identify the next experiment or engineering change justified by the result.
 ````
 
-## Lab practices
+## Suggested lab practices
 
-- Predict before measuring. A measurement without a hypothesis is a screenshot.
+- Predict before measuring when testing a hypothesis.
 - Record the environment. Capture the details that materially affect the result.
-- Preserve commands. A result that cannot be rerun is an anecdote.
+- Preserve commands when reproducibility matters to the investigation.
 - Repeat measurements where appropriate. Record repetitions, warm-up, variability, and outliers when they affect interpretation.
-- Test failure cases. A lab that only demonstrates the happy path is incomplete.
+- Test failure cases when they are relevant to the investigation or required by the course.
 - Interpret the evidence. Distinguish observation from explanation.
 - Protect data. Use synthetic inputs where practical and redact secrets or private information.
 - Isolate security work. Test only systems you own or are explicitly authorized to assess, within the agreed scope.
