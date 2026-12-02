@@ -60,7 +60,7 @@ class ReleaseCliTests(unittest.TestCase):
         args = ("course", "add", "SEF1", *self.selection(), "--dest", str(self.root))
         code, out, err = self.run_cli(*args)
         self.assertEqual(code, 0, err)
-        self.assertIn("No public resource map exists", out)
+        self.assertIn("Reviewed map belongs to another immutable release", out)
         notes = self.root / "notes/SEF/SEF1"
         self.assertFalse((notes / "reading-plan.md").exists())
         resources = notes / "resources.md"

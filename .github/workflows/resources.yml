@@ -32,6 +32,22 @@ jobs:
           python-version: "3.11"
       - name: Install JSON Schema contract test validator
         run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Install approved signed source for active-map checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/oee-official-assets"
+          mkdir -p "$assets"
+          version=$(python -I scripts/run-pinned-toolkit.py --selected-version)
+          gh release download "toolkit-v$version" --repo 0xbuffdev/open-engineering-education --dir "$assets" --pattern "oee_toolkit-$version-py3-none-any.whl" --pattern "oee_toolkit-$version.tar.gz"
+          gh release download curriculum-2026.11.1 --repo 0xbuffdev/open-engineering-education --dir "$assets" --pattern 'oee-curriculum-2026.11.1.tar' --pattern 'oee-curriculum-2026.11.1.attestation.json' --pattern 'oee-curriculum-2026.11.1.sig' --pattern 'oee-steward-ed25519-public.pem'
+          python -I scripts/install-official-curriculum.py --artifacts "$assets" --verify-only
+          python -I -m pip download --only-binary=:all: --require-hashes -r oee-release-requirements.txt --dest "$assets/wheels"
+          python -I -m pip install --no-index --find-links "$assets/wheels" --only-binary=:all: --require-hashes -r oee-release-requirements.txt
+          python -I -m pip install --no-index --no-deps "$assets/oee_toolkit-$version-py3-none-any.whl"
+          python -I -m pip check
+          python -I scripts/install-official-curriculum.py --artifacts "$assets"
       - name: Validate public resource catalogue and all active release maps
         run: python scripts/check-resources.py
       - name: Reject unapproved or stale published guides

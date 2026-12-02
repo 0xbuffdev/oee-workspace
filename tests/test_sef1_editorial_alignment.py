@@ -81,13 +81,23 @@ class SEF1EditorialResourceAlignmentTests(unittest.TestCase):
             ).read_text(encoding="utf-8"))
             self.assertEqual(data["verification"]["status"], "review-needed")
 
-    def test_no_unapproved_sef1_runtime_map_was_activated(self) -> None:
-        self.assertFalse((
-            ROOT / "resources" / "mappings" / "SEF" / "SEF1.json"
-        ).exists())
-        self.assertFalse((
-            ROOT / "resources" / "guides" / "SEF" / "SEF1.md"
-        ).exists())
+    def test_active_sef1_map_has_review_evidence_and_free_references(self) -> None:
+        mapping = json.loads((
+            ROOT / "resources/mappings/SEF/SEF1.json"
+        ).read_text(encoding="utf-8"))
+        self.assertEqual(mapping["status"], "reviewed")
+        self.assertEqual(mapping["curriculum"]["releaseId"], "2026.11.1")
+        self.assertEqual(len(mapping["modules"]), 8)
+        self.assertTrue((ROOT / "resources/editorial/SEF1-ACTIVATION-REVIEW.md").is_file())
+        for module in mapping["modules"]:
+            self.assertEqual(module["coverage"], "partial")
+            self.assertTrue(module["gap"])
+            for entry in module["resources"]:
+                self.assertEqual(entry["verification"], "verified")
+                rid = entry["resource"]
+                group = "books" if rid.startswith("B") else "online"
+                item = json.loads((ROOT / "resources/catalog" / group / f"{rid}.json").read_text(encoding="utf-8"))
+                self.assertEqual(item["access"]["mode"], "free")
 
 
 if __name__ == "__main__":
