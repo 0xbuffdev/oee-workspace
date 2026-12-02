@@ -10,7 +10,7 @@ This directory holds the templates used by the Workspace Python CLI. Generated f
 | `project-workspace/` | CLI templates for project design, evaluation and retrospective; a separate authorization template is available for manual use |
 | [`../progress.md`](../progress.md) | Progress log included in every new repository made from the Workspace template |
 
-The [`python -m oee_workspace` CLI](../README.md) reads the course templates and the project README, design, evaluation and retrospective templates when creating new course workspaces. It does not regenerate the root `progress.md`. For work requiring formal security-test authorization, copy `project-workspace/authorization.md` manually and keep confidential approvals outside the repository.
+The [`python -m oee_workspace` CLI](../README.md) creates a small course note and optional lab/exercise logs when requested. For project courses it creates a source brief. Other templates can be copied manually when useful. It does not regenerate the root `progress.md`. For work requiring formal security-test authorization, copy `project-workspace/authorization.md` manually and keep confidential approvals outside the repository.
 
 ## Relationship to OEE
 

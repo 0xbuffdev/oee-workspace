@@ -46,7 +46,7 @@ The validator checks record shape, release identity, required assessment referen
 
 `status` shows locally recorded attempts and evaluation decisions. `export` writes only the selected JSON records to a new local file; it never includes the referenced artifact bytes or overwrites an existing output file. Share supporting work separately when required.
 
-Use the default project `oee-curriculum.lock.json` from the working directory, or select a reviewed `--lock` and already verified `--store` explicitly. An absent release cannot be replaced with a Git checkout or automatically fetched.
+Use the default `oee-curriculum.lock.json` from the selected `--dest` workspace, or select a reviewed `--lock` and already verified `--store` explicitly. An explicit lock must match the workspace lock if one exists. An absent release cannot be replaced with a Git checkout or automatically fetched.
 
 ## Privacy and assessment claims
 

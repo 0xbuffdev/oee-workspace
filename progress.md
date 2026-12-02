@@ -37,7 +37,7 @@ Add one row for each project you undertake. Record its canonical brief and the e
 | --- | --- | --- | --- | --- | --- |
 | | | Not started | | | |
 
-Do not begin a gated project until its stated prerequisites have been met. A project is not complete merely because its code exists; its required tests, evaluation, documentation, and retrospective must also be completed.
+Do not begin a gated project until its stated prerequisites have been met. A project is not complete merely because its code exists; follow its actual published assessment and evidence requirements.
 
 ## Evidence conventions
 

@@ -12,7 +12,7 @@ After [verifying and installing the published OEE curriculum](../docs/CLI-SETUP.
 python -m oee_workspace course add SEF1 --dest .
 ```
 
-The command creates `notes/SEF/SEF1/resources.md` and `notes/SEF/SEF1/summary.md` alongside the course lab and exercise folders. It does not overwrite existing directories. A reviewed resource map for your exact curriculum release can also add a reading plan; no SEF1 map is currently active.
+The command creates `notes/SEF/SEF1/resources.md` if missing. It preserves existing files and does not create lab or exercise folders unless requested. A reviewed resource map for your exact curriculum release can also add a reading plan; no SEF1 map is currently active.
 
 ## Suggested structure
 
@@ -56,7 +56,7 @@ Link to relevant labs, exercises, project work, tests, and reports.
 Describe one prediction, assumption, or implementation decision that
 changed after you examined the evidence.
 
-## Exit-check self-assessment
+## Optional reflection
 
 - [ ] I can demonstrate the required outcomes.
 - [ ] The required artifacts can be reproduced.

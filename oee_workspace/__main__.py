@@ -15,14 +15,13 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 from uuid import uuid4
 
 from .evidence import (
     COURSE, EvidenceIssue, EvidenceService, incomplete, invalid, load_reader,
-    record_shape,
+    record_shape, resolve_lock,
 )
-from .local import PublicationError, exists, publish, publish_file_new, workspace_root
+from .local import PublicationError, exists, inspect_destination, publish_file_new, workspace_root
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
@@ -106,7 +105,7 @@ def study_guide(code: str, checked: dict, lock: Path | None, store: Path | None)
     # rendering from the same validated map avoids that failure mode and
     # remains byte-identical to scripts/render-resource-guides.py.
     execute("check-resources.py",
-            ["--lock", str(lock or Path.cwd() / "oee-curriculum.lock.json"), "--course", code] +
+            ["--lock", str(lock), "--course", code] +
             (["--store", str(store)] if store is not None else []))
     name = "oee_workspace_current_guide_renderer"
     spec = importlib.util.spec_from_file_location(
@@ -130,7 +129,7 @@ def doctor(args) -> None:
     # The probe course is a canonical OEE source, not an invented project alias.
     if sys.version_info < (3, 11):
         incomplete("Python >= 3.11 is required", "WSC003")
-    checked = source(EvidenceService(Path.cwd(), args.lock, args.store), "SEF1")
+    checked = source(EvidenceService(learner_root(args.dest), args.lock, args.store), "SEF1")
     print("OEE Workspace doctor: passed (offline)")
     print(f"  Python: {sys.version_info.major}.{sys.version_info.minor}")
     print("  Toolkit: first-party, installed release")
@@ -145,68 +144,80 @@ def course_add(args) -> None:
     code = args.code
     program = COURSE.fullmatch(code).group(1)
     url = canonical_source(code, checked["source"]["originCommit"])
-    destinations = [Path(area) / program / code
-                    for area in ("labs", "exercises", "notes")]
     course_type = checked["courseType"]
-    if course_type == "project":
-        destinations.append(Path("projects") / code)
-    elif course_type != "course":
+    if course_type not in ("course", "project"):
         invalid("OEE source has unsupported course type", "WSC005")
-    if any(exists(root / rel) for rel in destinations):
-        raise EvidenceIssue(
-            "WSC011", "conflict",
-            f"course already exists in learner workspace: {code}; no files replaced",
-        )
-
-    guide, notice = study_guide(code, checked, args.lock, args.store)
+    guide, notice = study_guide(code, checked, service.lock, service.store)
     values = {"course": code, "course_link": url}
-    with tempfile.TemporaryDirectory(prefix=".oee-stage-", dir=root) as tmp:
-        stage = Path(tmp)
-        for part in destinations:
-            (stage / part).mkdir(parents=True)
-        material = (
-            ("lab-README.md", Path("labs") / program / code / "README.md"),
-            ("exercises-README.md", Path("exercises") / program / code / "README.md"),
-            ("resources.md", Path("notes") / program / code / "resources.md"),
-            ("summary.md", Path("notes") / program / code / "summary.md"),
+    notes = Path("notes") / program / code
+    material = {"resources.md": notes / "resources.md"}
+    if args.labs:
+        material["lab-README.md"] = Path("labs") / program / code / "README.md"
+    if args.exercises:
+        material["exercises-README.md"] = Path("exercises") / program / code / "README.md"
+    planned = {
+        rel: render(TEMPLATES / "course-workspace" / template, values)
+        for template, rel in material.items()
+    }
+    if guide is not None:
+        planned[notes / "reading-plan.md"] = guide
+    if course_type == "project":
+        planned[Path("projects") / code / "BRIEF.md"] = (
+            f"# {code} project workspace\n\n"
+            f"**Canonical OEE course:** [{code}]({url})\n\n"
+            f"**OEE release:** {checked['source']['releaseId']} "
+            f"(manifest: {checked['source']['manifestSha256']})\n\n"
+            "Follow the published outcomes and required assessments. "
+            "Create supporting files as needed; these folders establish no "
+            "additional requirements or learner achievement.\n"
         )
-        for template, path in material:
-            (stage / path).write_text(
-                render(TEMPLATES / "course-workspace" / template, values),
-                encoding="utf-8", newline="\n",
-            )
-        if guide is not None:
-            (stage / "notes" / program / code / "reading-plan.md").write_text(
-                guide, encoding="utf-8", newline="\n")
 
-        if course_type == "project":
-            base = Path("projects") / code
-            params = {"project_title": code, "brief_link": url}
-            project_root = TEMPLATES / "project-workspace"
-            (stage / base / "docs").mkdir()
-            (stage / base / "README.md").write_text(
-                render(project_root / "README.md", params), encoding="utf-8", newline="\n")
-            for name in ("design.md", "evaluation.md", "retrospective.md"):
-                (stage / base / "docs" / name).write_text(
-                    render(project_root / name, params), encoding="utf-8", newline="\n")
-            (stage / base / "BRIEF.md").write_text(
-                f"# {code} project workspace\n\n"
-                f"**Canonical OEE course:** [{code}]({url})\n"
-                f"**OEE release:** {checked['source']['releaseId']} (manifest: {checked['source']['manifestSha256']})\n\n"
-                "Follow the public project's outcomes, required assessments and "
-                "defense criteria. These templates do not define separate graduation "
-                "requirements or attest to learner achievement.\n",
-                encoding="utf-8", newline="\n",
-            )
-        try:
-            publish(root, stage, destinations)
-        except PublicationError as exc:
-            invalid(str(exc), "WSC004")
-    print(f"Created {course_type} workspace: {code} @ {checked['source']['releaseId']}")
-    for rel in destinations:
-        print(f"  {rel.as_posix()}/")
+    # Inspect every path before any writes. Existing regular learner files
+    # are preserved, even if their contents differ from the current template.
+    missing = []
+    print(f"{'Preview' if args.preview else 'Plan'}: {code} @ "
+          f"{checked['source']['releaseId']} "
+          f"(manifest: {checked['source']['manifestSha256']})")
+    for rel in planned:
+        target = inspect_destination(root, rel)
+        if exists(target):
+            print(f"  preserve {rel.as_posix()}")
+        else:
+            missing.append(rel)
+            print(f"  create {rel.as_posix()}")
     print(f"Canonical source: {url}")
     print(notice)
+    if args.preview:
+        print("Preview only; no workspace files or directories changed.")
+        return
+    if not missing:
+        raise EvidenceIssue("WSC011", "conflict",
+                            "requested files already exist; no files replaced")
+    # Atomic no-clobber publication per file. An interruption can leave
+    # completed files, which are preserved on a repeat of the same operation.
+    for rel in missing:
+        try:
+            publish_file_new(root, rel, planned[rel].encode("utf-8"))
+        except PublicationError as exc:
+            invalid("course setup stopped; existing and completed files preserved; "
+                    "preview and retry to create remaining files: " + str(exc), "WSC004")
+    print(f"Created {len(missing)} new file(s); existing learner work preserved.")
+
+
+def note_add(args) -> None:
+    root = learner_root(args.dest)
+    # Note-taking is independent of curriculum installation.
+    rel = args.path
+    if rel.suffix != ".md":
+        invalid("note path must end in .md", "WSC004")
+    target = inspect_destination(root, rel)
+    if exists(target):
+        raise EvidenceIssue("WSC011", "conflict", "note already exists; not replaced")
+    if args.preview:
+        print(f"Preview: create {rel.as_posix()}; no files changed.")
+        return
+    publish_file_new(root, rel, b"")
+    print(f"Created note: {rel.as_posix()}")
 
 
 def resources_check(args) -> None:
@@ -228,7 +239,7 @@ def resources_check(args) -> None:
     if findings.errors:
         invalid("; ".join(findings.errors[:3]), "WSC005")
     try:
-        reader.check_pinned_map(mapping, args.lock or Path.cwd() / "oee-curriculum.lock.json", args.store)
+        reader.check_pinned_map(mapping, resolve_lock(learner_root(args.dest), args.lock), args.store)
     except reader.PinnedSourceError as exc:
         if exc.category in ("source_missing", "store_missing",
                             "lock_digest_not_found", "unsupported_format"):
@@ -426,7 +437,7 @@ def assessment_context(args) -> None:
     from .evidence import load_reader
     reader = load_reader()
     consumer = reader.load_consumer()
-    lock = args.lock or Path.cwd() / "oee-curriculum.lock.json"
+    lock = resolve_lock(learner_root(args.dest), args.lock)
     try:
         expected = consumer.load_lock(lock)
         raw = reader.read_pinned_export(lock, args.store, args.code)
@@ -454,21 +465,24 @@ def parser() -> argparse.ArgumentParser:
 
     def release_options(parser):
         parser.add_argument("--lock", type=Path, default=None,
-                            help="reviewed release lock (default: ./oee-curriculum.lock.json)")
+                            help="reviewed release lock (default: selected workspace/oee-curriculum.lock.json)")
         parser.add_argument("--store", type=Path, default=None,
                             help="existing trusted installed-release cache")
 
-    def dest_option(parser):
-        parser.add_argument("--dest", type=Path, required=True,
+    def dest_option(parser, *, required=True):
+        parser.add_argument("--dest", type=Path, required=required,
+                            default=None if required else Path("."),
                             help="existing learner-owned destination directory")
 
     doc = commands.add_parser("doctor", help="probe local Toolkit and exact course source")
     release_options(doc)
+    dest_option(doc, required=False)
     doc.set_defaults(run=doctor)
 
     context = commands.add_parser("assessment-context", help="read verified original assessment requirements (JSON)")
     context.add_argument("code")
     release_options(context)
+    dest_option(context, required=False)
     context.set_defaults(run=assessment_context)
 
     course = commands.add_parser("course", help="course workspace operations")
@@ -477,12 +491,24 @@ def parser() -> argparse.ArgumentParser:
     add.add_argument("code")
     release_options(add)
     dest_option(add)
+    add.add_argument("--preview", action="store_true", help="show changes without writing")
+    add.add_argument("--labs", action="store_true", help="include optional lab log")
+    add.add_argument("--exercises", action="store_true", help="include optional exercise notes")
     add.set_defaults(run=course_add)
+
+    note = commands.add_parser("note", help="ordinary Markdown notes")
+    notes = note.add_subparsers(dest="note_command", required=True)
+    note_create = notes.add_parser("add", help="create an empty Markdown file without replacing work")
+    dest_option(note_create)
+    note_create.add_argument("--path", type=Path, required=True, help="relative Markdown path")
+    note_create.add_argument("--preview", action="store_true")
+    note_create.set_defaults(run=note_add)
 
     resources = commands.add_parser("resources", help="public resource maps")
     resource_cmds = resources.add_subparsers(dest="resource_command", required=True)
     check = resource_cmds.add_parser("check", help="validate one exact-release-keyed v3 map")
     release_options(check)
+    dest_option(check, required=False)
     check.add_argument("--map", type=Path, required=True)
     check.set_defaults(run=resources_check)
 

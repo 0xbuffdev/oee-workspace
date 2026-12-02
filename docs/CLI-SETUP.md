@@ -93,9 +93,9 @@ python -m oee_workspace doctor
 python -m oee_workspace course add SEF1 --dest .
 ```
 
-If you are studying another course, replace `SEF1` with its OEE course code. The generator creates your course notes, exercise and lab folders. Project courses also get a project folder.
+If you are studying another course, replace `SEF1` with its OEE course code. The generator creates a small course note and, for a project course, a source brief. Add `--labs` or `--exercises` only if you want those folders. Use `--preview` to inspect the proposed changes without writing.
 
-Existing course folders are never overwritten. If you already created the same folders manually, leave them intact and continue using them instead of rerunning the generator.
+Existing learner files stay intact. The command creates only missing files, so a repeated command can finish interrupted setup without replacing work. The selected `--dest` supplies the default curriculum lock; commands without a required destination accept optional `--dest` (default current directory). An explicit lock is allowed for a folder without a local lock, but must match an existing local lock. It does not copy or change that lock.
 
 ## 5. Start studying
 

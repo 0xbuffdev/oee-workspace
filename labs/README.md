@@ -7,10 +7,10 @@ Labs turn course concepts into practical evidence. Each lab answers one concrete
 After [installing and verifying the published OEE release](../docs/CLI-SETUP.md), run this from your Workspace root:
 
 ```sh
-python -m oee_workspace course add SEF1 --dest .
+python -m oee_workspace course add SEF1 --dest . --labs
 ```
 
-The command reads the selected OEE course from the verified Toolkit, then creates `labs/SEF/SEF1/` together with the course's notes and exercises folders. It refuses to overwrite an existing course directory. The curriculum defines the lab requirements; your workspace holds the results.
+The command reads the selected OEE course from the verified Toolkit, then creates an optional lab log alongside course notes. It preserves existing files. The curriculum defines the lab requirements; your workspace holds the results.
 
 ## Suggested layout
 

@@ -43,6 +43,25 @@ class PublisherTests(unittest.TestCase):
             path.mkdir(parents=True)
             (path / "README.md").write_text(str(rel), encoding="utf-8")
 
+    def test_single_file_interruption_keeps_existing_and_completed_work(self):
+        first = Path("notes/first.md")
+        second = Path("notes/second.md")
+        publisher.publish_file_new(self.root, first, b"first")
+        with patch.object(publisher.os, "link", side_effect=OSError("interrupted")):
+            with self.assertRaises(publisher.PublicationError):
+                publisher.publish_file_new(self.root, second, b"second")
+        self.assertEqual((self.root / first).read_bytes(), b"first")
+        self.assertFalse((self.root / second).exists())
+        publisher.publish_file_new(self.root, second, b"second")
+        self.assertEqual((self.root / second).read_bytes(), b"second")
+        self.assertEqual(list((self.root / "notes").glob("*.tmp")), [])
+
+    def test_preview_rejects_unsafe_paths_without_writing(self):
+        for rel in ("../escape.md", "notes/bad:name.md", "notes/NUL.md"):
+            with self.subTest(rel=rel), self.assertRaises(publisher.PublicationError):
+                publisher.inspect_destination(self.root, Path(rel))
+        self.assertFalse((self.root / "notes").exists())
+
     def test_three_course_directories_publish_without_copy(self):
         installed = publisher.publish(self.root, self.stage, self.course_paths)
         self.assertEqual(installed, [self.root / rel for rel in self.course_paths])

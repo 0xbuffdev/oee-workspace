@@ -7,6 +7,8 @@ notes, evidence attempts or published project directories.
 from __future__ import annotations
 
 import os
+import stat
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -17,19 +19,58 @@ class PublicationError(Exception):
 def exists(path: Path) -> bool:
     return os.path.lexists(path)
 
+def linked(path: Path) -> bool:
+    """Reject symlinks and Windows reparse points, including junctions."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    return (stat.S_ISLNK(info.st_mode) or bool(
+        getattr(info, "st_file_attributes", 0)
+        & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    ))
+
+
+def relative_destination(path: Path) -> Path:
+    if path.is_absolute() or path.drive or not path.parts:
+        raise PublicationError("output must be a confined relative workspace path")
+    for part in path.parts:
+        if (part in ("", ".", "..") or part.endswith((".", " "))
+                or re.search(r'[<>:"/\\|?*\x00-\x1f\x7f]', part)
+                or re.fullmatch(r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", part)):
+            raise PublicationError("unsafe relative publication destination")
+    return path
+
+
+def inspect_destination(root: Path, relative: Path) -> Path:
+    """Read-only preflight; never follow a linked destination component."""
+    real_directory(root, "workspace root")
+    relative_destination(relative)
+    target = root / relative
+    current = root
+    for part in relative.parts[:-1]:
+        current /= part
+        if exists(current):
+            real_directory(current, "destination parent")
+    if exists(target) and (linked(target) or not target.is_file()):
+        raise PublicationError("destination is not a real file: " + relative.as_posix())
+    return target
+
+
 def real_directory(path: Path, label: str) -> None:
-    if path.is_symlink() or not path.is_dir():
+    if linked(path) or not path.is_dir():
         raise PublicationError(f"{label} is not a real directory: {path}")
 
 def workspace_root(directory: Path) -> Path:
     directory = Path(directory).expanduser()
-    if directory.is_symlink() or not directory.is_dir():
+    if linked(directory) or not directory.is_dir():
         raise PublicationError(f"learner destination must exist and not be a symlink: {directory}")
     root = directory.resolve(strict=True)
     return root
 
 def safe_parents(root: Path, relative: Path) -> None:
     """Make missing parent directories, rejecting a symlink at every component."""
+    relative_destination(relative)
     current = root
     for name in relative.parts[:-1]:
         if name in ("", ".", ".."):
@@ -123,8 +164,8 @@ def publish_file_new(root: Path, rel: Path, data: bytes) -> Path:
     Unsupported hard-link filesystems fail safely, never fall back to clobber.
     """
     real_directory(root, "workspace root")
-    if rel.is_absolute() or not rel.parts or any(part in ("", ".", "..") for part in rel.parts):
-        raise PublicationError("output must be a confined relative workspace path")
+    relative_destination(rel)
+    inspect_destination(root, rel)
     safe_parents(root, rel)
     target = root / rel
     if exists(target):

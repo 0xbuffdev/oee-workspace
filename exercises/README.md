@@ -7,10 +7,10 @@ Exercises reinforce recall, reasoning, and implementation. They require you to p
 After [installing the verified OEE release](../docs/CLI-SETUP.md), run this command from your Workspace root:
 
 ```sh
-python -m oee_workspace course add SEF1 --dest .
+python -m oee_workspace course add SEF1 --dest . --exercises
 ```
 
-The command creates `exercises/SEF/SEF1/` alongside the matching lab and notes directories. It refuses to replace an existing course folder. OEE defines the course and assessment requirements; this directory holds your own solutions, tests, traces and explanations.
+The command creates an optional exercise log alongside the course notes. It preserves existing files. OEE defines the course and assessment requirements; this directory holds your own solutions, tests, traces and explanations.
 
 ## Suggested layout
 
