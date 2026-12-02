@@ -14,6 +14,6 @@ python scripts/report-oee-drift.py --lock ./oee-curriculum.lock.json --target-lo
 
 Optional `--store` and `--target-store` select existing verified stores. The tool reports source identities, changed references, `reviewRequired` and `autoRemapped: false`. A missing target is incomplete rather than unchanged. It never writes a new map or edits learner evidence.
 
-The signed curriculum `2026.11.1` is published, but **no active release-keyed resource map has been approved**. Until there is one, the example command reports that no active map was selected. The [SEF1 editorial review](../resources/editorial/SEF1-REVIEW.md) and [41-lesson matrix](../resources/editorial/SEF1-LESSON-MAP.md) are research for a future review, not learner-ready guides. Recheck chapter references, free alternatives and OEE-specific assessment behavior against the actual released course before activating a map.
+The SEF1 resource map is keyed to signed curriculum `2026.11.1`. The example requires a separately installed target release. The [SEF1 editorial review](../resources/editorial/SEF1-REVIEW.md) and [41-lesson matrix](../resources/editorial/SEF1-LESSON-MAP.md) are research for a future review, not learner-ready guides. Recheck chapter references, free alternatives and OEE-specific assessment behavior against the actual released course before activating a map.
 
 Any new release selection or resource-guide publication requires explicit approval. Workspace does not fetch updates automatically or convert existing learner files.

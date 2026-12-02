@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 3,
+  "status": "reviewed",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.11.1",
+    "manifestSha256": "57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c",
+    "courseSha256": "87f557cac53f6d3aebfe0c808858b620acae7b3a8d50ea5ea468a0e2c2b953bb",
+    "specification": "v0.2.0",
+    "course": "SEF1",
+    "path": "curriculum/SEF/SEF1.md"
+  },
+  "notes": "Optional free references, bound to the signed SEF1 release. Relevance and limits documented in resources/editorial/SEF1-ACTIVATION-REVIEW.md; publication requires recorded independent acceptance of the activation PR. No assessment equivalence or learner readiness implied.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Bits and Representation",
+      "coverage": "partial",
+      "gap": "No independently verified complete account of the teaching model, integrated-circuit history or address-versus-value distinction. Actual OEE eight-bit interpretations and AS1 evidence must come from the canonical course.",
+      "resources": [
+        {
+          "resource": "R95",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1947: Invention of the Point-Contact Transistor",
+              "1949: EDSAC completed"
+            ]
+          },
+          "purpose": "Historical context for physical switching and stored programs; not a complete account of modern hardware.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**From Bits to Computers** — Introduce the machine-building purpose, a short history from switching devices and stored-program computers to transistors and integrated circuits, and examples of where the same underlying computing model appears today. Distinguish a teaching model from a physical computer without suggesting they are identical."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R92",
+          "role": "reference",
+          "part": {
+            "type": "section-titles",
+            "titles": [
+              "Digital Signals and Gates",
+              "Logic Signal Voltage Levels"
+            ]
+          },
+          "purpose": "High/low abstraction and technology-specific voltage levels; no physical electronics purchase required.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Physical Signals and Logical States** — Explain how an agreed high/low convention represents logical states; distinguish abstract 0/1 values from real voltage ranges, thresholds, noise, and switching delays without requiring transistor-level circuit design."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R91",
+          "role": "reference",
+          "part": {
+            "type": "section-titles",
+            "titles": [
+              "Numbers"
+            ]
+          },
+          "purpose": "Bit and byte representations; use OEE's fixed eight-bit width.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Bits and Bytes** — Reason about individual bits, ordered bit patterns, eight-bit bytes, and the 256 possible eight-bit patterns."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R92",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              1
+            ]
+          },
+          "purpose": "Binary, decimal and hexadecimal notation; interpret the stored byte under the selected convention.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Number Representations** — Convert selected unsigned values between binary, decimal, and hexadecimal; distinguish the stored pattern from a signed or unsigned interpretation."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R91",
+          "role": "reference",
+          "part": {
+            "type": "section-titles",
+            "titles": [
+              "Text"
+            ]
+          },
+          "purpose": "Character encodings and byte sequences; a character need not equal one byte.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Codes and Meaning** — Explain how the same byte pattern has different meanings under number and character encodings, and why a character is not necessarily one byte in every encoding."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Logic Gates",
+      "coverage": "partial",
+      "gap": "External gate demonstrations and supplied tests do not establish independently derived complete truth tables, learner wiring or AS1 evidence. OEE determines the required circuit artifacts.",
+      "resources": [
+        {
+          "resource": "R92",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              3,
+              7
+            ]
+          },
+          "purpose": "Gate behavior and Boolean algebra.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Boolean Logic** — Predict a gate's output from inputs using a truth table."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              1
+            ]
+          },
+          "purpose": "NAND-derived gates as conceptual and practical background. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**NAND Construction** — Derive NOT and AND from NAND operations."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              1
+            ]
+          },
+          "purpose": "Combined Boolean gates and intermediate signals. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Combining Gates** — Construct OR and XOR and explain intermediate signals."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R92",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              7
+            ]
+          },
+          "purpose": "Composed Boolean expressions and combinational logic.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Combinational Circuits** — Trace a composed circuit's signal values from its present inputs, label intermediate wires, and distinguish an ideal combinational path from a component that retains state. Represent the circuit in a diagram or simulator."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              1
+            ]
+          },
+          "purpose": "Illustrates circuit verification; derive independent expected results rather than reuse supplied answers. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Circuit Verification** — Compare all Boolean input combinations with independently derived expectations."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R93",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signal inspection"
+            ]
+          },
+          "purpose": "Optional tool for inspecting connections and observed values; not a grader. Requires an accessible desktop environment; standalone JAR needs Java 21 or newer. Other suitable simulators are allowed.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Circuit Verification** — Compare all Boolean input combinations with independently derived expectations."
+          },
+          "outcomeIds": [
+            "SEF1-O2"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Registers and Memory",
+      "coverage": "partial",
+      "gap": "No complete external reference for OEE's four eight-bit cells, defined clock edge/reset, exclusive bus ownership or independent AS2 traces. Hack registers are sixteen-bit; its RAM8 has eight registers. Use OEE for exact behavior.",
+      "resources": [
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              3
+            ]
+          },
+          "purpose": "Sequential logic and retained state; adapt to OEE's explicit clock/write rules. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Clocked Storage** — Contrast an immediate combinational result with retained state; explain how a defined clock edge and write enable control when a storage element commits a new value, and why other input changes must not silently overwrite it."
+          },
+          "outcomeIds": [
+            "SEF1-O3"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              3
+            ]
+          },
+          "purpose": "Register and enable concepts; do not substitute sixteen-bit Hack storage. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Registers and Enables** — Predict an eight-bit register's value across active clock edges."
+          },
+          "outcomeIds": [
+            "SEF1-O3"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R93",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signal inspection"
+            ]
+          },
+          "purpose": "Optional inspection tool for the OEE bus investigation; the course, not the tool, defines contention. Requires an accessible desktop environment; standalone JAR needs Java 21 or newer. Other suitable simulators are allowed.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Bus Selection** — Select one data source and explain contention when drivers conflict."
+          },
+          "outcomeIds": [
+            "SEF1-O3"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              3
+            ]
+          },
+          "purpose": "Addressed memory concept only; OEE defines four cells and independent reads/writes. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Addressable Memory** — Build a small four-cell eight-bit memory using an address selector, a selected read path, and gated writes. Trace distinct initialized values, a disabled write, and a read that does not alter another cell; state the model's reset-value convention rather than assuming physical RAM always starts at zero."
+          },
+          "outcomeIds": [
+            "SEF1-O3"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Arithmetic and ALU",
+      "coverage": "partial",
+      "gap": "The Hack ALU selectors, width and status behavior differ. External resources do not establish modulo-256 traces, selected-result zero logic or independently justified AS2 checks.",
+      "resources": [
+        {
+          "resource": "R92",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              2,
+              7
+            ]
+          },
+          "purpose": "Binary arithmetic and Boolean operations as background; the cited chapters do not establish OEE fixed-width shifts or exact behavior.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Bitwise Operations** — Apply NOT, AND, OR, XOR, and shifting to fixed-width patterns."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              2
+            ]
+          },
+          "purpose": "Half-adder and full-adder sum/carry concepts. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Single-Bit Adders and Carry** — Derive and verify half-adder and full-adder sum/carry behavior from Boolean gates; use carry-in and carry-out cases to expose incorrect wiring."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              2
+            ]
+          },
+          "purpose": "Adder-chain concept; adapt sixteen-bit addition to eight-bit modulo-256 behavior. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Eight-Bit Addition** — Connect one-bit adder stages into an eight-bit carry chain; trace carries across several bit positions and explain why discarding the final carry produces modulo-256 unsigned results."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              2
+            ]
+          },
+          "purpose": "ALU structure; use OEE's selector and permitted operations. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**ALU Selection** — Combine arithmetic and AND/OR/XOR paths through an explicit result selector; predict its output for each selector setting and identify an incorrect selection."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              2
+            ]
+          },
+          "purpose": "Status output concept; OEE requires the selected result's zero signal. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Zero Detection** — Derive the zero signal from all bits of the selected eight-bit result, not from unselected inputs or an earlier computation."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R93",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signal inspection"
+            ]
+          },
+          "purpose": "Inspect carry or selector signals; use independent expectations. Requires an accessible desktop environment; standalone JAR needs Java 21 or newer. Other suitable simulators are allowed.",
+          "verification": "verified",
+          "lesson": {
+            "number": 6,
+            "title": "**ALU Debugging** — Compare an independent arithmetic/logic oracle with observed signals to isolate a carry, selector, or zero-detection fault."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Processor Execution",
+      "coverage": "partial",
+      "gap": "No external project implements OEE's two-byte fetch/decode, even PC, complete next-state commit or atomic fault semantics. Clock/control and execution investigations require the original course model.",
+      "resources": [
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Compare processor component roles; Hack's datapath is different. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Processor Datapath** — Identify the roles of the PC, instruction decoder, accumulator, ALU, flag, and memory."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Control and state updates as background only; do not assume Hack timing matches OEE. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Clock and Control** — Relate decoded control, enabled state updates, and next-state selection; distinguish the educational model's atomic instruction transition from propagation and clock timing in a real circuit."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Concept of fetching instructions; OEE defines two-byte encoding. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Fetch and Decode** — Trace a two-byte instruction from program memory to its operand."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Concept of instruction execution; no claim of OEE atomic transition equivalence. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Execute and Commit** — Calculate the complete next PC, accumulator, flag, memory and device state before committing one instruction; explain why a simulated fault must not partially update that state."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Instructions and Programs",
+      "coverage": "partial",
+      "gap": "All opcode, operand, alignment, RAM/device address, taken/untaken JZ and fault behavior is source-only. No checked external resource implements invalid-instruction lesson 6.6; canonical OEE bytes and state traces are required.",
+      "resources": [
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4
+            ]
+          },
+          "purpose": "Instruction encoding concept; not OEE assembler syntax. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Instruction Encoding** — Distinguish opcodes, operands, and even-aligned instruction addresses."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4
+            ]
+          },
+          "purpose": "Data movement concept; use OEE's permitted locations. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Data Movement** — Trace immediate loads, RAM reads, and permitted memory writes."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4
+            ]
+          },
+          "purpose": "Arithmetic instruction concept; OEE defines ADDI, ANDI and Z. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Arithmetic Instructions** — Predict accumulator and zero-flag changes after ADDI and ANDI."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4
+            ]
+          },
+          "purpose": "Branching concept; OEE defines taken versus untaken validation. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Branches and Flags** — Compare JMP, taken JZ, and untaken JZ execution; distinguish validating a branch destination when the branch is taken from simply advancing past an unused operand."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4
+            ]
+          },
+          "purpose": "Instruction tracing practice; use the exact OEE encoding and machine state. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Program Tracing** — Hand-assemble and trace short programs instruction by instruction."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Devices and Boot",
+      "coverage": "partial",
+      "gap": "No external resource establishes OEE's exact display/keyboard latch semantics or program-image initialization. The teaching machine has no interrupts or OS. Boot and storage examples are real-system background, not required extensions.",
+      "resources": [
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Memory-mapped device concept; not OEE's 0xF0/0xF1 latches. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**Memory-Mapped I/O** — Explain why some addresses interact with devices rather than RAM."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Keyboard and display examples; follow the OEE direction and initialization rules. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Input and Output** — Trace keyboard-input and display-output latch behavior."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R96",
+          "role": "reference",
+          "part": {
+            "type": "section-titles",
+            "titles": [
+              "20.5 The three modes of transfer",
+              "20.6 Programmed I/O",
+              "20.7 Interrupt-initiated I/O"
+            ]
+          },
+          "purpose": "Conceptual comparison of polling and interrupts; OEE implements no interrupts.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Polling and Interrupts** — Distinguish two device-notification approaches without assuming they exist in the reference machine."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "B4",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              36,
+              39,
+              40
+            ]
+          },
+          "purpose": "Persistent storage and file-system context; deeper than the required teaching model.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Storage and Files** — Relate persistent bytes, storage devices, and file-system abstractions."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R94",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "PreBoot",
+              "Windows Boot Manager",
+              "Windows OS Loader",
+              "Windows NT OS Kernel"
+            ]
+          },
+          "purpose": "Windows-specific example; distinguish real boot stages from OEE image initialization.",
+          "verification": "verified",
+          "lesson": {
+            "number": 5,
+            "title": "**Firmware and Boot** — Distinguish program-image initialization from firmware, bootloader, and OS startup."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "B4",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              2
+            ]
+          },
+          "purpose": "Operating-system context; not an OS running on the reference machine.",
+          "verification": "verified",
+          "lesson": {
+            "number": 6,
+            "title": "**Hardware and Software** — Separate CPU/device responsibilities from programs, drivers, and operating systems."
+          },
+          "outcomeIds": [
+            "SEF1-O6"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Computer System Integration",
+      "coverage": "partial",
+      "gap": "No identified external project supplies OEE's exact end-to-end program bytes, PC/A/Z, fault and device trace or AS3 defense. Model boundaries and all required integration evidence must be drawn from the canonical course.",
+      "resources": [
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              5
+            ]
+          },
+          "purpose": "Conceptual component integration; compare with OEE's distinct architecture. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 1,
+            "title": "**System Connections** — Link gates, registers, ALU, memory, control, and device latches in an inspectable diagram."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R89",
+          "role": "reference",
+          "part": {
+            "type": "projects",
+            "numbers": [
+              4,
+              5
+            ]
+          },
+          "purpose": "Program-to-output concept; OEE defines the actual state sequence. Read the linked project as optional background; do not publish its project solutions.",
+          "verification": "verified",
+          "lesson": {
+            "number": 2,
+            "title": "**Program-to-Output Trace** — Follow initialized instruction bytes through state transitions to a device result."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "R93",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signal inspection"
+            ]
+          },
+          "purpose": "Optional inspection of circuit faults; not an instruction-set fault oracle. Requires an accessible desktop environment; standalone JAR needs Java 21 or newer. Other suitable simulators are allowed.",
+          "verification": "verified",
+          "lesson": {
+            "number": 3,
+            "title": "**Fault Diagnosis** — Distinguish wrong bit order, arithmetic errors, invalid branches, and unavailable devices."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        },
+        {
+          "resource": "B4",
+          "role": "reference",
+          "part": {
+            "type": "chapters",
+            "numbers": [
+              2,
+              36
+            ]
+          },
+          "purpose": "Contrast real OS and I/O responsibilities with the simplified teaching model.",
+          "verification": "verified",
+          "lesson": {
+            "number": 4,
+            "title": "**Model Boundaries** — Defend what the simplified machine explains and what real systems additionally require."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS3"
+          ]
+        }
+      ]
+    }
+  ]
+}

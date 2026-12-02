@@ -87,9 +87,10 @@ class MapShapeTests(unittest.TestCase):
                           "specification", "course", "path"})
         self.assertNotIn("revision", props["properties"])
 
-    def test_sef1_review_stays_inactive_until_map_approval(self):
-        self.assertFalse((ROOT / "resources/mappings/SEF/SEF1.json").exists())
-        self.assertFalse((ROOT / "resources/guides/SEF/SEF1.md").exists())
+    def test_sef1_editorial_research_is_distinct_from_active_map(self):
+        mapping = json.loads((ROOT / "resources/mappings/SEF/SEF1.json").read_text(encoding="utf-8"))
+        self.assertEqual(mapping["status"], "reviewed")
+        self.assertTrue((ROOT / "resources/guides/SEF/SEF1.md").is_file())
         review = (ROOT / "resources/editorial/SEF1-REVIEW.md").read_text()
         self.assertIn("16-bit Hack", review)
         self.assertIn("eight-bit architecture", review)

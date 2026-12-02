@@ -157,12 +157,22 @@ def main() -> int:
         cli("course", "add", "SEF1", *shared, "--dest", str(learner))
         note = learner / "notes/SEF/SEF1/resources.md"
         require(note.is_file(), "SEF1 notes file missing")
-        require(not (learner / "notes/SEF/SEF1/reading-plan.md").exists(),
-                "unapproved resource guide was attached")
+        guide = learner / "notes/SEF/SEF1/reading-plan.md"
+        require(guide.is_file(), "approved signed-release guide missing")
+        published = workspace / "resources/guides/SEF/SEF1.md"
+        require(guide.read_text(encoding="utf-8") == published.read_text(encoding="utf-8"),
+                "learner guide differs from published guide")
+        execute([python, str(workspace / "scripts/check-resources.py"),
+                 *shared, "--course", "SEF1"], cwd=workspace, env=environment)
+        execute([python, str(workspace / "scripts/render-resource-guides.py"),
+                 *shared, "--check"], cwd=workspace, env=environment)
+        guide_bytes = guide.read_bytes()
         note.write_text("learner work must survive", encoding="utf-8")
         cli("course", "add", "SEF1", *shared, "--dest", str(learner), expected=1)
         require(note.read_text(encoding="utf-8") == "learner work must survive",
                 "duplicate course command overwrote learner work")
+        require(guide.read_bytes() == guide_bytes,
+                "duplicate course command overwrote reading plan")
         cli("course", "add", "SEF10", *shared, "--dest", str(learner))
         require((learner / "projects/SEF10/BRIEF.md").exists(),
                 "SEF10 project scaffold absent")
@@ -235,7 +245,7 @@ def main() -> int:
                 "workspace-doctor-course-generation-no-clobber",
                 "evidence-v2-init-check-status-export",
                 "corrupt-lock-refused-before-learner-writes",
-                "no-unapproved-reading-plan",
+                "approved-reading-plan-exact-match-and-no-clobber",
             ],
             "learnerGradeInferred": False,
             "privateKeyAvailable": False,
