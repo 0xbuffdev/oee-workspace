@@ -38,7 +38,7 @@ class ReleaseCliTests(unittest.TestCase):
         return ["--lock", str(self.lock)]
 
     def test_doctor_uses_release_identity_without_git_checkout(self):
-        code, out, err = self.run_cli("doctor", *self.selection())
+        code, out, err = self.run_cli("doctor", *self.selection(), "--dest", str(self.root))
         self.assertEqual(code, 0, err)
         self.assertIn(PIN["releaseId"], out)
         self.assertIn("offline", out.lower())
@@ -52,7 +52,7 @@ class ReleaseCliTests(unittest.TestCase):
 
     def test_missing_reviewed_lock_is_incomplete(self):
         self.lock.unlink()
-        code, _, err = self.run_cli("doctor", *self.selection())
+        code, _, err = self.run_cli("doctor", *self.selection(), "--dest", str(self.root))
         self.assertEqual(code, 3, err)
         self.assertIn("WSE003", err)
 
@@ -136,6 +136,18 @@ class ReleaseCliTests(unittest.TestCase):
         self.assertTrue((self.root / "labs/SEF/SEF1/README.md").is_file())
         self.assertTrue((self.root / "exercises/SEF/SEF1/README.md").is_file())
         self.assertEqual({p: p.read_bytes() for p in files}, before)
+
+    def test_project_course_creates_only_source_brief_and_note(self):
+        data = valid_export()
+        data["course"]["type"] = "project"
+        with patch.object(FakeReader, "read_pinned_export", return_value=data):
+            code, _, err = self.run_cli("course", "add", "SEF1", *self.selection(),
+                                         "--dest", str(self.root))
+        self.assertEqual(code, 0, err)
+        self.assertTrue((self.root / "projects/SEF1/BRIEF.md").is_file())
+        self.assertFalse((self.root / "projects/SEF1/docs").exists())
+        self.assertFalse((self.root / "labs").exists())
+        self.assertFalse((self.root / "exercises").exists())
 
     def test_note_creation_without_source_and_no_clobber(self):
         args = ("note", "add", "--dest", str(self.root), "--path", "study/notes.md")

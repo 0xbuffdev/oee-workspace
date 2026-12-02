@@ -242,8 +242,10 @@ def safe_file(root: Path, location: Path) -> tuple[Path, Path]:
     else:
         rel = location
     root = canonical_root
-    if not rel.parts or any(part in (".", "..") for part in rel.parts):
-        invalid("unsafe workspace path", "WSE004")
+    try:
+        relative_destination(rel)
+    except PublicationError as exc:
+        invalid(str(exc), "WSE004")
     candidate = root
     for component in rel.parts:
         candidate /= component

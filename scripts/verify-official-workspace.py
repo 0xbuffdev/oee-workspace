@@ -76,7 +76,7 @@ def main() -> int:
             return execute([python, "-m", "oee_workspace", *args],
                            cwd=workspace, env=environment, expected=expected)
 
-        doctor = cli("doctor", *shared)
+        doctor = cli("doctor", *shared, "--dest", str(learner))
         require(f"SEF1 @ {RELEASE}" in doctor, "doctor did not inspect official release")
 
         one = execute([python, "-I", str(workspace / "scripts/run-pinned-toolkit.py"), "export", "SEF1",
@@ -192,11 +192,25 @@ def main() -> int:
             "formatVersion": 1, "releaseId": RELEASE,
             "manifestSha256": "f" * 64,
         }), encoding="utf-8")
-        cli("doctor", "--lock", str(wrong), "--store", str(store), expected=3)
+        cli("doctor", "--lock", str(wrong), "--store", str(store),
+            "--dest", str(learner), expected=3)
         cli("course", "add", "SEF2", "--lock", str(wrong),
             "--store", str(store), "--dest", str(learner), expected=3)
-        require(not (learner / "labs/SEF/SEF2").exists(),
+        require(not (learner / "notes/SEF/SEF2").exists(),
                 "invalid lock generated learner files")
+
+        # Exercise the selected-root default against the repository cwd.
+        (learner / "oee-curriculum.lock.json").write_bytes(lock.read_bytes())
+        root_doctor = cli("doctor", "--dest", str(learner), "--store", str(store))
+        require(RELEASE in root_doctor, "selected root lock not resolved")
+        cli("course", "add", "SEF2", "--dest", str(learner),
+            "--lock", str(wrong), "--store", str(store), expected=1)
+        require(not (learner / "notes/SEF/SEF2").exists(),
+                "conflicting override created notes")
+        before = sorted(learner.rglob("*"))
+        cli("course", "add", "SEF1", "--dest", str(learner),
+            "--store", str(store), "--preview", "--labs")
+        require(sorted(learner.rglob("*")) == before, "preview wrote files")
 
         report = {
             "officialRelease": True,

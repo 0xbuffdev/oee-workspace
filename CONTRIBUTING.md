@@ -56,7 +56,7 @@ That `--oee-source` option belongs to the fixture script, not the learner CLI. T
 
 ## Templates and safe file creation
 
-Course creation stages new directories and refuses destinations that already exist. Evidence records and exports also refuse to overwrite existing files. A template change affects new course workspaces only; previously generated learner files stay as they are.
+Course creation previews missing files and preserves existing regular files in place. Publication uses atomic no-clobber file writes; an interrupted setup can be retried. Evidence records and exports also refuse to overwrite existing files. A template change affects new course workspaces only; previously generated learner files stay as they are.
 
 Verify the course and project layouts against [`oee_workspace/__main__.py`](oee_workspace/__main__.py). Check placeholder substitutions, canonical source links, Markdown formatting and missing-map behavior. Test duplicate-course creation and failed publication when changing the file writer.
 

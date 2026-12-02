@@ -1,6 +1,6 @@
 """Current-only, offline OEE Workspace command line (WS-I08).
 
-python -m oee_workspace {doctor,course,resources,evidence,status,export}
+python -m oee_workspace {doctor,course,note,resources,evidence,status,export}
 Requires Python >= 3.11, an installed OEE Toolkit and a reviewed release
 lock with an independently verified installed archive; no Git checkout. No curriculum Markdown parser, network, model, grader or daemon.
 """
