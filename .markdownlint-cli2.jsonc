@@ -3,6 +3,7 @@
   // Education repository: long lines are deliberate (tables, link rows),
   // and section names repeat across the per-directory READMEs.
   "globs": ["**/*.md"],
+  "ignores": [".venv/**"],
   "config": {
     "default": true,
     "MD013": false,
