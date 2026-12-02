@@ -16,6 +16,36 @@
 - B7 and R89 are not required purchases. R89 supplies free official project materials; R92, R93, B4, R94, R95, R96 and existing R91 add free independent alternatives and context.
 - [Nand to Tetris license](https://www.nand2tetris.org/license): CC BY-NC-SA 3.0; link to original material, never mirror project assets in Workspace. The authors ask learners not to publish project **solutions** publicly. Recommend a private learner repository for original Nand to Tetris project work; this is separate from OEE's own public and free assessment requirements.
 
+## Release-source reconciliation and review checkpoint (2026-12-02)
+
+The SEF1 Markdown blob at the editorial commit and at the [approved release publisher commit](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) is identical (Git blob `3b24bbdf36391a6471c0c39cd80b520d94fe0847`). This establishes that the earlier lesson matrix and publisher-source Markdown have the same bytes, not that the signed archive's Toolkit export has been inspected. The [official Workspace smoke](https://github.com/0xbuffdev/oee-workspace/actions/runs/46860911541) passed on the preceding merged source revision; the exported SEF1 JSON and course digest are not available in that workflow report. Verify the exact signed release export before creating a runtime map.
+
+### Free starting route — editorial candidate
+
+| Locator | Resource | Access and applicability | Limit |
+| --- | --- | --- | --- |
+| 1.1 From Bits to Computers | R95: [point-contact transistor](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/) and [1949 EDSAC](https://www.computerhistory.org/timeline/1949/) | Public HTML; historical context checked on 2026-12-02 | No complete treatment of switching or the OEE reference machine |
+| 1.1–1.2 Physical signals | R92: [Digital Signals and Gates](https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates/) and [Logic Signal Voltage Levels](https://www.allaboutcircuits.com/textbook/digital/chpt-3/logic-signal-voltage-levels/) | Public HTML; two-state representation and voltage/noise examples checked | TTL/CMOS examples are technology-specific; no hardware purchase or transistor-level study required |
+| 2.1–2.3 Boolean gates | R89: [Project 1](https://www.nand2tetris.org/project01) | Public project instructions; NAND-derived gates and supplied checks | Only elementary logic is directly comparable; sixteen-bit components and supplied test answers are not OEE evidence |
+| 3.1–3.4 Storage | R89: [Project 3](https://www.nand2tetris.org/project03) | Public project instructions; clocked storage, addressing and register hierarchy | Hack registers are sixteen-bit and its RAM8 has eight registers; the OEE storage model is distinct |
+
+The resources are reachable as public pages without a purchase during this review. This does not establish screen-reader, keyboard, bandwidth or offline usability on all learner devices. Use ordinary text explanations and the canonical OEE course when diagrams, tools or third-party services are unavailable. No third-party text, figures, code or project assets are copied. The [Nand to Tetris license](https://www.nand2tetris.org/license) is CC BY-NC-SA 3.0; the authors also request that project solutions not be published publicly. Link to original material rather than redistribute it.
+
+B1's 2009 bibliographic record is confirmed by [Google Books](https://books.google.com/books/about/But_how_Do_it_Know.html?id=-XGAPeVhRs4C); this is not a review of the full book. B46's author provides a [second-edition companion site](https://www.codehiddenlanguage.com/Chapter00/) with circuit illustrations, not a free copy of the book. Retain both paid books as review-needed; no purchase or full-text access is required for the free starting route. Do not infer accessibility or redistribution rights from public availability.
+
+### Remaining activation evidence
+
+Run the existing isolated Toolkit command against the approved local store and lock, then validate the output with the existing consumer:
+
+```sh
+python -I scripts/run-pinned-toolkit.py export SEF1 \
+  --lock oee-curriculum.lock.json --output - > /tmp/sef1-export.json
+python scripts/verify-oee-export.py \
+  --export /tmp/sef1-export.json --lock oee-curriculum.lock.json
+```
+
+The example uses a POSIX temporary path; select an ordinary temporary file on other platforms. Confirm source course SHA-256, all module and lesson identities, outcomes and required assessments against the matrix. Record independent editorial approval, exact locators, access and remaining gaps before creating the schema v3 map. The free route above is a candidate for that approval, not an active map or a new instructional sequence.
+
 ## Confidence and coverage conventions
 
 - **Topical:** a publisher/official-source chapter or section explicitly addresses the lesson's main concept; **not** a claim of full OEE outcome or assessment coverage.
