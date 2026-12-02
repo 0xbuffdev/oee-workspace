@@ -316,17 +316,45 @@ def status(args) -> None:
     projection = EvidenceService(root, args.lock, args.store).status(args.course)
     for item in projection["courses"]:
         print(f"{item['course']} @ {item['releaseId']}:")
+        attempts = [
+            record for record in projection["records"]
+            if record["outcome"] == "valid"
+            and record["course"] == item["course"]
+            and record["releaseId"] == item["releaseId"]
+            and record["manifestSha256"] == item["manifestSha256"]
+        ]
         for row in item["assessments"]:
-            print(f"  {row['assessmentId']}: "
+            print(f"  {row['assessmentId']}: reported attempt states "
                   f"{','.join(row['reportedStates'])} (attempts: {row['attempts']})")
             preparation = row["evidencePreparation"]
             print("    Preparation references: "
                   f"{preparation['attemptsWithArtifactReferences']} attempt(s) with artifacts, "
                   f"{preparation['attemptsWithObservations']} with observations")
+            for attempt in attempts:
+                if attempt["assessmentId"] != row["assessmentId"]:
+                    continue
+                review = attempt["review"]
+                print(f"    Attempt {attempt['attemptId']}: "
+                      f"{review['decision'] or 'unevaluated'}; "
+                      f"evaluator: {review['evaluatorKind'] or 'none'}; "
+                      f"outcomes: {', '.join(attempt['outcomeIds'])}")
+                if review["decision"] is not None:
+                    print("      Reported reviewer (unverified): "
+                          + json.dumps(review["reviewerLabel"]))
+                    print("      Reported limitations: "
+                          + json.dumps(review["limitations"]))
         for row in item["outcomes"]:
+            for assessment_id, decisions in row["reportedDecisionsByAssessment"].items():
+                if decisions:
+                    print(f"  {row['outcomeId']} / {assessment_id} reported decisions: "
+                          + ", ".join(decisions))
             if row["outstandingAssessmentIds"]:
                 print(f"  {row['outcomeId']} outstanding required decisions: "
                       + ", ".join(row["outstandingAssessmentIds"]))
+        coverage = ("recorded" if item["allRequiredAssessmentDecisionsRecorded"]
+                    else "outstanding")
+        print(f"  Required outcome/assessment decision coverage: {coverage} "
+              "(not mastery)")
         print("  Study activity: not tracked by evidence status")
         print("  Completion: not determined by Workspace")
     if not projection["courses"]:

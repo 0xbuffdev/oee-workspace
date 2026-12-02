@@ -12,7 +12,8 @@ from unittest.mock import patch
 from oee_workspace import __main__ as cli
 from oee_workspace import evidence as ev
 from test_evidence_operations import FakeReader
-from test_toolkit_consumer import PIN
+from test_toolkit_consumer import PIN, valid_export
+from test_evidence_schema import valid_attempt
 
 
 class ReleaseCliTests(unittest.TestCase):
@@ -104,6 +105,56 @@ class ReleaseCliTests(unittest.TestCase):
         code, _, _ = self.run_cli("export", *self.selection(), "--dest", str(self.root),
                                   "--attempt", attempt["attemptId"], "--output", output)
         self.assertEqual(code, 1)
+
+    def test_status_preserves_mixed_evaluators_conflicts_and_disjoint_outcomes(self):
+        export = valid_export()
+        second = dict(export["outcomes"][0], id="SEF1-O2")
+        export["outcomes"].append(second)
+        export["assessments"][0]["outcomeIds"].append("SEF1-O2")
+        export["coverage"]["SEF1-O2"] = ["SEF1-AS1"]
+        folder = self.root / "evidence/SEF/SEF1/SEF1-AS1"
+        folder.mkdir(parents=True)
+        records = []
+        for kind, decision, outcome, label, limits in (
+                ("self", "met", "SEF1-O1", "learner", "Self only"),
+                ("human", "met", "SEF1-O2", "reviewer", "O2 only"),
+                ("human", "not-met", "SEF1-O1", "other reviewer", "Conflicting O1"),
+                (None, None, "SEF1-O2", None, None)):
+            record = valid_attempt()
+            record["outcomeIds"] = [outcome]
+            if decision is not None:
+                record["evaluation"] = {
+                    "decision": decision, "evaluatorKind": kind,
+                    "reviewerLabel": label, "limitations": limits,
+                    "reviewedAt": "2026-11-21T12:00:00Z",
+                    "criteriaSummary": "Reported observation",
+                }
+            path = folder / (record["attemptId"] + ".json")
+            path.write_text(json.dumps(record), encoding="utf-8")
+            records.append((record, path, path.read_bytes()))
+
+        with patch.object(FakeReader, "read_pinned_export", return_value=export):
+            code, out, err = self.run_cli("status", *self.selection(),
+                                          "--dest", str(self.root), "--course", "SEF1")
+        self.assertEqual(code, 0, err)
+        for record, path, original in records:
+            evaluation = record["evaluation"]
+            decision = evaluation["decision"] if evaluation else "unevaluated"
+            kind = evaluation["evaluatorKind"] if evaluation else "none"
+            scope = ", ".join(record["outcomeIds"])
+            self.assertIn(f"Attempt {record['attemptId']}: {decision}; "
+                          f"evaluator: {kind}; outcomes: {scope}", out)
+            if evaluation:
+                self.assertIn("Reported reviewer (unverified): "
+                              + json.dumps(evaluation["reviewerLabel"]), out)
+                self.assertIn("Reported limitations: "
+                              + json.dumps(evaluation["limitations"]), out)
+            self.assertEqual(path.read_bytes(), original)
+        self.assertIn("SEF1-O1 / SEF1-AS1 reported decisions: met, not-met", out)
+        self.assertIn("SEF1-O2 / SEF1-AS1 reported decisions: met", out)
+        self.assertIn("Required outcome/assessment decision coverage: recorded "
+                      "(not mastery)", out)
+        self.assertIn("Completion: not determined", out)
 
     def test_resources_check_rejects_non_release_map(self):
         path = self.root / "map.json"

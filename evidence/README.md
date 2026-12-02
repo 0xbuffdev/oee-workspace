@@ -60,7 +60,11 @@ invalidate the affected records even when one cannot be parsed.
 
 Status separates recorded preparation references from reported decisions:
 unevaluated, met, not met and insufficient. A reported decision is scoped
-to the attempt's actual outcome IDs. Neither a reference nor a reported
-decision proves mastery, and study activity is not tracked by evidence status.
+to the attempt's actual outcome IDs. Each valid attempt shows its reported
+decision, evaluator kind, unverified reviewer label, limitations and outcome
+scope. Required decision coverage is recorded only when every required
+assessment/outcome pair has a reported decision; conflicting or negative
+decisions do not establish mastery. Study activity is not tracked by evidence
+status.
 
 The CLI preserves existing learner work. It does not repin evidence, convert attempt formats, revise old assessments, upload records or make academic decisions on your behalf.

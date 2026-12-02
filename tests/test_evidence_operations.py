@@ -154,6 +154,23 @@ class ReleaseEvidenceOperationsTests(unittest.TestCase):
         self.assertEqual(result["records"][0]["findings"][0]["code"], "WSE001")
         self.assertEqual(path.read_bytes(), before)
 
+    def test_deeply_nested_json_does_not_abort_neighboring_attempt(self):
+        good = self.install()
+        bad = self.install()
+        bad.write_text("[" * 20000 + "]" * 20000, encoding="utf-8")
+        before = good.read_bytes(), bad.read_bytes()
+        result = self.service.status("SEF1")
+        self.assertEqual(result["counts"],
+                         {"valid": 1, "invalid": 1, "incomplete": 0})
+        by_path = {item["record"]: item for item in result["records"]}
+        malformed = by_path[bad.relative_to(self.root).as_posix()]
+        self.assertEqual(malformed["findings"][0]["code"], "WSE001")
+        self.assertIn("nesting", malformed["findings"][0]["message"])
+        self.assertEqual(self.service.check(bad)["outcome"], "invalid")
+        self.assertEqual(by_path[good.relative_to(self.root).as_posix()]["outcome"],
+                         "valid")
+        self.assertEqual((good.read_bytes(), bad.read_bytes()), before)
+
     def test_malformed_duplicate_uuid_blocks_valid_record_and_export(self):
         first = self.install()
         second = first.parent.parent / "SEF1-AS2" / first.name
@@ -198,6 +215,7 @@ class ReleaseEvidenceOperationsTests(unittest.TestCase):
         self.assertEqual(outcomes["SEF1-O1"]["decisionsRecordedFor"], ["SEF1-AS1"])
         self.assertEqual(outcomes["SEF1-O2"]["decisionsRecordedFor"], [])
         self.assertEqual(outcomes["SEF1-O2"]["outstandingAssessmentIds"], ["SEF1-AS1"])
+        self.assertFalse(course["allRequiredAssessmentDecisionsRecorded"])
         self.assertEqual(course["studyActivity"], "not-tracked")
         self.assertEqual(course["completion"], "not-determined")
         self.assertFalse(result["educationalAchievementDetermined"])
@@ -206,6 +224,27 @@ class ReleaseEvidenceOperationsTests(unittest.TestCase):
             self.assertEqual(item["outcomeIds"], ["SEF1-O1"])
         self.assertEqual([path.read_bytes() for path in paths], before)
         self.assertEqual(len(self.service.export_selected([paths[0]])["records"]), 1)
+
+        # A decision for the remaining outcome completes decision coverage,
+        # even if it reports not-met. It never establishes course completion.
+        remaining = valid_attempt()
+        remaining["outcomeIds"] = ["SEF1-O2"]
+        remaining["evaluation"] = {
+            "decision": "not-met", "evaluatorKind": "self",
+            "reviewerLabel": "learner",
+            "reviewedAt": "2026-11-21T12:00:00Z",
+            "criteriaSummary": "O2 checked",
+            "limitations": "Self-assessment only",
+        }
+        last = self.install(remaining)
+        last_before = last.read_bytes()
+        complete = self.service.status("SEF1")["courses"][0]
+        self.assertTrue(complete["allRequiredAssessmentDecisionsRecorded"])
+        self.assertTrue(all(not item["outstandingAssessmentIds"]
+                            for item in complete["outcomes"]))
+        self.assertEqual(complete["completion"], "not-determined")
+        self.assertEqual(last.read_bytes(), last_before)
+        self.assertEqual([path.read_bytes() for path in paths], before)
 
     def test_missing_lock_blocks_source_without_guessing(self):
         self.lock.unlink()

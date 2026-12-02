@@ -257,6 +257,8 @@ def load_record(root: Path, path: Path) -> tuple[dict, Path]:
         if filename.stat().st_size > MAX_RECORD_BYTES:
             invalid("evidence record exceeds local size limit")
         record = json.loads(filename.read_text(encoding="utf-8"))
+    except RecursionError:
+        invalid("evidence record JSON nesting exceeds the decoder limit")
     except (UnicodeDecodeError, ValueError, OSError) as exc:
         invalid("evidence record is not valid UTF-8 JSON: " + type(exc).__name__)
     record_shape(record)
@@ -523,7 +525,7 @@ class EvidenceService:
                 "course": code, "releaseId": release_id, "manifestSha256": digest,
                 "assessments": assessment_rows, "outcomes": outcome_rows,
                 "allRequiredAssessmentDecisionsRecorded": all(
-                    row["decisionRecorded"] for row in assessment_rows
+                    not row["outstandingAssessmentIds"] for row in outcome_rows
                 ),
                 "studyActivity": "not-tracked",
                 "completion": "not-determined",
