@@ -1,5 +1,7 @@
 # SEF1 — lesson-by-lesson resource alignment (editorial only)
 
+For the proposed publication decision and current mapping, see the [activation review](SEF1-ACTIVATION-REVIEW.md). This record remains historical research, not the active map.
+
 **State:** research and mapping for review, **not** a published or approved resource map. This file cannot be consumed as schema v3 by the learner CLI.
 
 **Source reviewed:** [OEE SEF1 at editorial commit `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), OEE specification v0.2.0, course status `draft` at that commit. The [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) is published and selected by Workspace's release lock. The maintainer supplied a structurally validated signed-release Toolkit export on 2026-12-02; its identifiers are recorded below. Independent editorial approval remains outstanding. The older Git commit is research provenance, not a runtime source selector or approved learner lock.

@@ -1,5 +1,7 @@
 # SEF1 resource review
 
+For the proposed publication decision and current mapping, see the [activation review](SEF1-ACTIVATION-REVIEW.md). This record remains historical research, not the active map.
+
 The [41-lesson resource alignment study](SEF1-LESSON-MAP.md) expands this module-level review with lesson-specific suggestions and coverage gaps. Both records are editorial research. This file is **not an active resource map** and cannot generate a learner reading plan.
 
 These module findings were recorded on November 20, 2026, against OEE Git commit `67416343f3eab17ada5d3c79ae6cc782524c29ff`. The commit identifies the material reviewed; it is not a Workspace runtime selector. The official signed [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [Toolkit `0.1.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.1.0) are now published. The maintainer supplied the structurally validated release export on 2026-12-02. The module/lesson and assessment identities agree with the matrix; separate editorial approval of the release-keyed v3 candidate remains required. The [2026-12-02 checkpoint](SEF1-LESSON-MAP.md#release-source-reconciliation-and-review-checkpoint-2026-12-02) records publisher-source byte identity and a candidate free starting route; neither activates a map. See the [export checkpoint and draft candidate](SEF1-LESSON-MAP.md#signed-release-export-checkpoint-2026-12-02).

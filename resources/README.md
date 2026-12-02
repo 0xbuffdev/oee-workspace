@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Reading plans and review status
 
-**No active, release-keyed SEF1 resource map or generated reading guide has been approved yet.** The [41-lesson SEF1 study](editorial/SEF1-LESSON-MAP.md) and [editorial findings](editorial/SEF1-REVIEW.md) are research for independent review, not a guide automatically attached to learner work.
+The [SEF1 reading guide](guides/SEF/SEF1.md) and [release-keyed map](mappings/SEF/SEF1.json) apply to signed curriculum `2026.11.1`. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) documents the optional references and gaps. The [41-lesson study](editorial/SEF1-LESSON-MAP.md) and [earlier findings](editorial/SEF1-REVIEW.md) retain research provenance.
 
 Published curriculum `2026.11.1` uses a signed release selected by the project lock. A resource map must use [schema v3](schemas/course-map.schema.json), identify that exact release and the course's content hash, and receive separate editorial approval before a reading plan can be generated.
 
@@ -32,6 +32,6 @@ When a release-locked map exists, validate it against the installed and independ
 python -m oee_workspace resources check --lock ./oee-curriculum.lock.json --map resources/mappings/SEF/SEF1.json
 ```
 
-The map path above is an example of a future approved map; that file is not currently in the repository. `--store` can select another existing verified store.
+The map path above selects the SEF1 resource map. `--store` can select another existing verified store.
 
 The [release-comparison guide](../docs/OEE-UPSTREAM-DRIFT.md) explains how to review curriculum changes. Publishing a new signed curriculum cannot approve a resource map or change anyone's notes, reading plans or evidence automatically.
