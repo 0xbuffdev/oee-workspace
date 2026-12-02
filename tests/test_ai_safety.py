@@ -18,13 +18,15 @@ import unittest
 from unittest.mock import patch
 from urllib import request
 
-from oee_workspace.__main__ import parser, render
+from oee_workspace.__main__ import parser
+from oee_workspace.operations import render
 from oee_workspace.evidence import EvidenceService, record_shape, review_state
 
 ROOT = Path(__file__).resolve().parents[1]
 from test_evidence_schema import valid_attempt
 IMPLEMENTATION = (
     "oee_workspace/__main__.py",
+    "oee_workspace/operations.py",
     "oee_workspace/evidence.py",
     "oee_workspace/local.py",
     "scripts/check-resources.py",
@@ -36,7 +38,7 @@ IMPLEMENTATION = (
 # All Python child process launches must stay in named, reviewed first-party
 # source/guide verification functions. This is an allowlist, not a sandbox.
 ALLOWED_SUBPROCESS_CALLS = {
-    ("oee_workspace/__main__.py", "execute"),
+    ("oee_workspace/operations.py", "_check_resources"),
     ("scripts/check-resources.py", "read_pinned_artifact"),
 }
 BANNED_ROOT_IMPORTS = {
