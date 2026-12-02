@@ -165,8 +165,43 @@ class ReleaseEvidenceOperationsTests(unittest.TestCase):
         by_path = {item["record"]: item for item in result["records"]}
         malformed = by_path[bad.relative_to(self.root).as_posix()]
         self.assertEqual(malformed["findings"][0]["code"], "WSE001")
-        self.assertIn("nesting", malformed["findings"][0]["message"])
+        # A decoder may reject nesting or successfully decode a non-object.
+        # Both must remain invalid, with a diagnostic, across Python runtimes.
+        self.assertIn(malformed["findings"][0]["message"], (
+            "evidence record JSON nesting exceeds the decoder limit",
+            "record must be an object",
+        ))
         self.assertEqual(self.service.check(bad)["outcome"], "invalid")
+        self.assertEqual(by_path[good.relative_to(self.root).as_posix()]["outcome"],
+                         "valid")
+        self.assertEqual((good.read_bytes(), bad.read_bytes()), before)
+
+    def test_decoder_recursion_error_is_normalized_and_scan_continues(self):
+        good = self.install()
+        bad = self.install()
+        nested = "[" * 20000 + "]" * 20000
+        bad.write_text(nested, encoding="utf-8")
+        before = good.read_bytes(), bad.read_bytes()
+        real_loads = json.loads
+
+        def decode(value, *args, **kwargs):
+            if value == nested:
+                raise RecursionError("simulated decoder limit")
+            return real_loads(value, *args, **kwargs)
+
+        # Force the decoder failure independently of the runtime's depth limit.
+        with patch.object(ev.json, "loads", side_effect=decode):
+            result = self.service.status("SEF1")
+            checked = self.service.check(bad)
+        self.assertEqual(result["counts"],
+                         {"valid": 1, "invalid": 1, "incomplete": 0})
+        by_path = {item["record"]: item for item in result["records"]}
+        malformed = by_path[bad.relative_to(self.root).as_posix()]
+        self.assertEqual(malformed["findings"], [{
+            "code": "WSE001", "kind": "invalid",
+            "message": "evidence record JSON nesting exceeds the decoder limit",
+        }])
+        self.assertEqual(checked["findings"], malformed["findings"])
         self.assertEqual(by_path[good.relative_to(self.root).as_posix()]["outcome"],
                          "valid")
         self.assertEqual((good.read_bytes(), bad.read_bytes()), before)
