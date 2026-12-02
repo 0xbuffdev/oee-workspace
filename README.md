@@ -3,7 +3,7 @@
 
 # OEE Workspace
 
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/0xbuffdev)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/christophersesugh)
 
 OEE Workspace is a free learning workspace for studying software engineering and keeping your work in one place. Use it with the [Open Engineering Education (OEE) curriculum](https://github.com/0xbuffdev/open-engineering-education), whether you're learning your first programming concepts or developing skills in a new engineering field.
 
@@ -101,4 +101,4 @@ To contribute to the Workspace, read [CONTRIBUTING.md](CONTRIBUTING.md). Changes
 
 ## Support OEE
 
-OEE Workspace is part of Open Engineering Education. If it helps you study, you can support maintenance of the upstream Workspace, its learning resources and the OEE curriculum through [GitHub Sponsors](https://github.com/sponsors/0xbuffdev). Sponsorship is voluntary, and the Workspace remains free to use.
+OEE Workspace is part of Open Engineering Education. If it helps you study, you can support maintenance of the upstream Workspace, its learning resources and the OEE curriculum through [GitHub Sponsors](https://github.com/sponsors/christophersesugh). Sponsorship is voluntary, and the Workspace remains free to use.
