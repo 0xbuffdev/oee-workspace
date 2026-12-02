@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/0xbuffdev/oee-workspace/main/evidence/schemas/attempt-v1.schema.json",
+  "$id": "https://raw.githubusercontent.com/0xbuffdev/oee-workspace/main/evidence/schemas/attempt-v2.schema.json",
   "title": "OEE Workspace learner-owned assessment attempt v2 (immutable release-keyed OEE v0.2.0)",
   "description": "Structural, mutable learner record only; validation does not establish assessment completion, verify a reviewer, or assert OEE course readiness. Cross-document source, filesystem, UUID filename and hash checks belong to the Workspace evidence validator.",
   "type": "object",

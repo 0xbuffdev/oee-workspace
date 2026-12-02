@@ -52,4 +52,19 @@ Use the default project `oee-curriculum.lock.json` from the working directory, o
 
 Keep work you do not want public in a private repository. Review exports and attached files before sending them to an assessor. A structural check or a reviewer name written in JSON does not prove that the course was completed.
 
+Status discovers only canonical attempt paths of the form
+`evidence/PROGRAM/COURSE/ASSESSMENT/UUID.json` (lower-case UUIDv4).
+Unrelated JSON and the schema directory are ignored. Malformed canonical
+records remain visible with diagnostics, and duplicate UUID filenames
+invalidate the affected records even when one cannot be parsed.
+
+Status separates recorded preparation references from reported decisions:
+unevaluated, met, not met and insufficient. A reported decision is scoped
+to the attempt's actual outcome IDs. Each valid attempt shows its reported
+decision, evaluator kind, unverified reviewer label, limitations and outcome
+scope. Required decision coverage is recorded only when every required
+assessment/outcome pair has a reported decision; conflicting or negative
+decisions do not establish mastery. Study activity is not tracked by evidence
+status.
+
 The CLI preserves existing learner work. It does not repin evidence, convert attempt formats, revise old assessments, upload records or make academic decisions on your behalf.
