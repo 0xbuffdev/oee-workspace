@@ -144,6 +144,10 @@ def plan_course(root: Path, code: str, *, lock: Path | None = None,
                 exercises: bool = False) -> dict:
     """Read-only preflight; returned plan is for trusted in-process callers."""
     root = learner_root(root)
+    # Freeze explicit selection paths, not the terminal's future cwd.
+    lock = Path(lock).expanduser().absolute() if lock is not None else None
+    store = Path(store).absolute() if store is not None else None
+    local_lock_present = exists(root / "oee-curriculum.lock.json")
     view = read_course_resources(root, code, lock=lock, store=store)
     checked = view['course']
     program = COURSE.fullmatch(code).group(1)
@@ -181,6 +185,8 @@ def plan_course(root: Path, code: str, *, lock: Path | None = None,
         for rel, content in planned.items()
     )
     return {"root": root, "source": checked["source"], "code": code,
+            "lock": lock, "store": store, "localLockPresent": local_lock_present,
+            "labs": labs, "exercises": exercises,
             "url": url, "notice": notice, "entries": entries}
 
 
@@ -188,10 +194,26 @@ def publish_course_plan(plan: dict) -> list[Path]:
     """Publish a fresh trusted local plan, never an externally supplied plan.
 
     The root and content come from plan_course; callers must not construct or
-    modify plans from untrusted presentation input. Each write rechecks paths.
+    modify plans from untrusted presentation input. Revalidate the current
+    selected source and all preview dispositions before the first write.
+    Each individual write also rechecks paths.
     """
     root = plan["root"]
-    missing = [(rel, data) for rel, data, preserved in plan["entries"] if not preserved]
+    current = plan_course(root, plan["code"], lock=plan["lock"],
+                          store=plan["store"], labs=plan["labs"],
+                          exercises=plan["exercises"])
+    if plan["localLockPresent"] and not current["localLockPresent"]:
+        incomplete("workspace curriculum lock removed since preview; preview again",
+                   "WSE003")
+    if (current["root"] != root or current["source"] != plan["source"] or
+            current["localLockPresent"] != plan["localLockPresent"]):
+        invalid("selected workspace or curriculum changed since preview; preview again",
+                "WSE005")
+    if (current["entries"] != plan["entries"] or current["url"] != plan["url"] or
+            current["notice"] != plan["notice"]):
+        invalid("course setup changed since preview; no files written; preview again",
+                "WSC004")
+    missing = [(rel, data) for rel, data, preserved in current["entries"] if not preserved]
     if not missing:
         raise EvidenceIssue("WSC011", "conflict",
                             "requested files already exist; no files replaced")

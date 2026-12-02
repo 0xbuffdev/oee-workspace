@@ -26,9 +26,15 @@ The application templates, scripts and reviewed maps stay in the installed
 application tree. Note creation does not require a curriculum installation.
 
 Use the returned course plan only within trusted local Python code and publish
-it without modification immediately after explicit confirmation. Do not
-deserialize a plan from a request. Publication rechecks destination safety
-and never replaces existing learner files; on interruption or conflict,
+it without modification after explicit confirmation. Do not deserialize a
+plan from a request. Explicit lock and store paths are fixed at preview time.
+Before writing any files, publication builds a fresh plan using the same root,
+selection and options. It verifies the current source and compares source
+identity, generated content and destination dispositions. A missing or changed
+selection, a changed generated plan or a newly created or removed destination
+requires a fresh preview. Existing learner files that remain in place are
+preserved even if their contents were edited. Each write also rechecks path
+safety and never replaces existing files; on interruption or conflict,
 generate a fresh plan to finish any remaining work. Other writes likewise use
 the existing no-clobber publisher. This is not a hostile-process sandbox.
 

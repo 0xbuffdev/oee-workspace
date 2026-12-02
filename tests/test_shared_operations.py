@@ -10,7 +10,7 @@ from unittest.mock import patch
 from oee_workspace import evidence as ev, operations as ops
 from oee_workspace.local import PublicationError
 from test_evidence_operations import FakeReader
-from test_toolkit_consumer import PIN
+from test_toolkit_consumer import PIN, valid_export
 
 
 class SharedOperationsTests(unittest.TestCase):
@@ -90,6 +90,85 @@ class SharedOperationsTests(unittest.TestCase):
         with self.assertRaises(ev.EvidenceIssue):
             ops.export_attempts(self.root, [report["attemptId"]], output)
         self.assertEqual([path.read_bytes() for path in paths], original)
+
+    def test_changed_selected_release_rejects_genuine_plan_before_writes(self):
+        original = self.root / "progress.md"
+        original.write_bytes(b"learner progress")
+        plan = ops.plan_course(self.root, "SEF1", labs=True)
+        selected = dict(PIN, releaseId="2026.11.2", manifestSha256="d" * 64)
+        self.lock.write_text(json.dumps(selected), encoding="utf-8")
+        updated = valid_export()
+        updated["source"].update(releaseId=selected["releaseId"],
+                                 manifestSha256=selected["manifestSha256"])
+        with patch.object(FakeReader, "read_pinned_export", return_value=updated):
+            with self.assertRaises(ev.EvidenceIssue) as raised:
+                ops.publish_course_plan(plan)
+        self.assertEqual(raised.exception.code, "WSE005")
+        self.assertFalse((self.root / "notes").exists())
+        self.assertFalse((self.root / "labs").exists())
+        self.assertEqual(original.read_bytes(), b"learner progress")
+        self.assertEqual(json.loads(self.lock.read_text(encoding="utf-8")), selected)
+
+    def test_missing_selected_lock_rejects_genuine_plan_before_writes(self):
+        original = self.root / "progress.md"
+        original.write_bytes(b"learner progress")
+        plan = ops.plan_course(self.root, "SEF1", exercises=True)
+        self.lock.unlink()
+        with self.assertRaises(ev.EvidenceIssue) as raised:
+            ops.publish_course_plan(plan)
+        self.assertEqual(raised.exception.kind, "incomplete")
+        self.assertFalse(self.lock.exists())
+        self.assertFalse((self.root / "notes").exists())
+        self.assertFalse((self.root / "exercises").exists())
+        self.assertEqual(original.read_bytes(), b"learner progress")
+
+    def test_removed_local_lock_rejects_plan_even_with_matching_override(self):
+        override = self.root.parent / "approved.json"
+        override.write_bytes(self.lock.read_bytes())
+        plan = ops.plan_course(self.root, "SEF1", lock=override)
+        self.lock.unlink()
+        with self.assertRaises(ev.EvidenceIssue) as raised:
+            ops.publish_course_plan(plan)
+        self.assertEqual(raised.exception.code, "WSE003")
+        self.assertFalse((self.root / "notes").exists())
+        self.assertEqual(json.loads(override.read_text(encoding="utf-8")), PIN)
+
+    def test_removed_preserved_destination_rejects_before_any_write(self):
+        preserved = self.root / "notes/SEF/SEF1/resources.md"
+        preserved.parent.mkdir(parents=True)
+        preserved.write_bytes(b"existing notes")
+        other = preserved.parent / "personal.md"
+        other.write_bytes(b"unrelated learner file")
+        plan = ops.plan_course(self.root, "SEF1", labs=True)
+        self.assertTrue(plan["entries"][0][2])
+        preserved.unlink()
+        with self.assertRaises(ev.EvidenceIssue) as raised:
+            ops.publish_course_plan(plan)
+        self.assertEqual(raised.exception.code, "WSC004")
+        self.assertFalse(preserved.exists())
+        self.assertFalse((self.root / "labs").exists())
+        self.assertEqual(other.read_bytes(), b"unrelated learner file")
+
+    def test_late_collision_at_second_destination_blocks_first_write(self):
+        plan = ops.plan_course(self.root, "SEF1", labs=True)
+        target = self.root / "labs/SEF/SEF1/README.md"
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"learner lab")
+        with self.assertRaises(ev.EvidenceIssue) as raised:
+            ops.publish_course_plan(plan)
+        self.assertEqual(raised.exception.code, "WSC004")
+        self.assertFalse((self.root / "notes").exists())
+        self.assertEqual(target.read_bytes(), b"learner lab")
+
+    def test_edit_to_preserved_file_is_not_overwritten(self):
+        preserved = self.root / "notes/SEF/SEF1/resources.md"
+        preserved.parent.mkdir(parents=True)
+        preserved.write_bytes(b"original notes")
+        plan = ops.plan_course(self.root, "SEF1", labs=True)
+        preserved.write_bytes(b"edited notes")
+        self.assertEqual(ops.publish_course_plan(plan),
+                         [Path("labs/SEF/SEF1/README.md")])
+        self.assertEqual(preserved.read_bytes(), b"edited notes")
 
     def test_late_course_collision_preserves_new_learner_file(self):
         plan = ops.plan_course(self.root, "SEF1")
