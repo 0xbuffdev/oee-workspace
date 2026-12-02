@@ -146,7 +146,7 @@ def plan_course(root: Path, code: str, *, lock: Path | None = None,
     root = learner_root(root)
     # Freeze explicit selection paths, not the terminal's future cwd.
     lock = Path(lock).expanduser().absolute() if lock is not None else None
-    store = Path(store).absolute() if store is not None else None
+    store = Path(store).expanduser().absolute() if store is not None else None
     local_lock_present = exists(root / "oee-curriculum.lock.json")
     view = read_course_resources(root, code, lock=lock, store=store)
     checked = view['course']

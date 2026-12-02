@@ -91,6 +91,34 @@ class SharedOperationsTests(unittest.TestCase):
             ops.export_attempts(self.root, [report["attemptId"]], output)
         self.assertEqual([path.read_bytes() for path in paths], original)
 
+    def test_home_relative_store_is_expanded_and_frozen_across_cwd_change(self):
+        import os
+
+        # Patch home lookup portably rather than rely on CI's real home.
+        home = self.root.parent / "home"
+        home.mkdir()
+        expected = home / "oee-store"
+        expected.mkdir()
+        seen = []
+
+        def read(lock, store, code):
+            seen.append(store)
+            self.assertEqual(store, expected)
+            return valid_export()
+
+        original_cwd = Path.cwd()
+        try:
+            with (patch.dict(os.environ, {"HOME": str(home), "USERPROFILE": str(home)}),
+                  patch.object(FakeReader, "read_pinned_export", side_effect=read)):
+                plan = ops.plan_course(self.root, "SEF1", store=Path("~/oee-store"))
+                self.assertEqual(plan["store"], expected)
+                os.chdir(home)
+                self.assertEqual(ops.publish_course_plan(plan),
+                                 [Path("notes/SEF/SEF1/resources.md")])
+        finally:
+            os.chdir(original_cwd)
+        self.assertEqual(seen, [expected, expected])
+
     def test_changed_selected_release_rejects_genuine_plan_before_writes(self):
         original = self.root / "progress.md"
         original.write_bytes(b"learner progress")
