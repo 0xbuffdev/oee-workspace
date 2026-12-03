@@ -56,55 +56,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Create clean verification environment
+      - name: Acquire reviewed release and dependency assets
         shell: bash
         run: |
           set -euo pipefail
-          python -m venv .verification-venv
+          python -I scripts/setup-workspace.py --runtime "$RUNNER_TEMP/oee-runtime" --mode acquire
+      - name: Install only from the acquired offline asset cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I scripts/setup-workspace.py --runtime "$RUNNER_TEMP/oee-runtime" --mode install
           if [ "$RUNNER_OS" = Windows ]; then
-            echo "VERIFY_PYTHON=$GITHUB_WORKSPACE/.verification-venv/Scripts/python.exe" >> "$GITHUB_ENV"
+            echo "VERIFY_PYTHON=$RUNNER_TEMP/oee-runtime/venv/Scripts/python.exe" >> "$GITHUB_ENV"
           else
-            echo "VERIFY_PYTHON=$GITHUB_WORKSPACE/.verification-venv/bin/python" >> "$GITHUB_ENV"
+            echo "VERIFY_PYTHON=$RUNNER_TEMP/oee-runtime/venv/bin/python" >> "$GITHUB_ENV"
           fi
-      - name: Fetch only the published, fixed-version OEE release files
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p official-release-assets
-          version=$("$VERIFY_PYTHON" -I scripts/run-pinned-toolkit.py --selected-version)
-          gh release download "toolkit-v$version" \
-            --repo 0xbuffdev/open-engineering-education \
-            --dir official-release-assets \
-            --pattern "oee_toolkit-$version-py3-none-any.whl" \
-            --pattern "oee_toolkit-$version.tar.gz"
-          gh release download curriculum-2026.11.1 \
-            --repo 0xbuffdev/open-engineering-education \
-            --dir official-release-assets \
-            --pattern 'oee-curriculum-2026.11.1.tar' \
-            --pattern 'oee-curriculum-2026.11.1.attestation.json' \
-            --pattern 'oee-curriculum-2026.11.1.sig' \
-            --pattern 'oee-steward-ed25519-public.pem'
-      - name: Verify all published distribution hashes BEFORE pip installation
-        shell: bash
-        run: '"$VERIFY_PYTHON" -I scripts/install-official-curriculum.py --artifacts official-release-assets --verify-only'
-      - name: Install exact approved wheel and signing verifier
+      - name: Verify launcher create and open prototype against the installed source
         shell: bash
         run: |
           set -euo pipefail
-          "$VERIFY_PYTHON" -I -m pip download --only-binary=:all: --require-hashes -r oee-release-requirements.txt --dest official-release-assets/wheels
-          "$VERIFY_PYTHON" -I -m pip install --no-index --find-links official-release-assets/wheels --only-binary=:all: --require-hashes -r oee-release-requirements.txt
-          version=$("$VERIFY_PYTHON" -I scripts/run-pinned-toolkit.py --selected-version)
-          "$VERIFY_PYTHON" -I -m pip install --no-index --no-deps "official-release-assets/oee_toolkit-$version-py3-none-any.whl"
-          "$VERIFY_PYTHON" -I -m pip check
+          "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner" --create
+          "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner"
       - name: Real published archive, signature, lock and learner smoke
         shell: bash
         env:
           OFFICIAL_REPORT: ${{ runner.temp }}/oee-workspace-official-release.json
         run: |
           "$VERIFY_PYTHON" scripts/verify-official-workspace.py \
-            --artifacts official-release-assets \
+            --artifacts "$RUNNER_TEMP/oee-runtime/assets" \
             --report "$OFFICIAL_REPORT"
       - name: Store audit without the archive, signature or any learner data
         if: always()

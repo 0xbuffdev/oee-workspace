@@ -27,6 +27,7 @@ from test_evidence_schema import valid_attempt
 IMPLEMENTATION = (
     "oee_workspace/__main__.py",
     "oee_workspace/operations.py",
+    "oee_workspace/launcher.py",
     "oee_workspace/evidence.py",
     "oee_workspace/local.py",
     "scripts/check-resources.py",

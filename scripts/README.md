@@ -8,6 +8,7 @@ Use Python 3.11 from the repository root. Learner CLI commands read an already i
 
 | Script | Purpose |
 | --- | --- |
+| `setup-workspace.py` | Explicitly acquire approved assets and install a separate offline runtime; see [verified setup](../docs/VERIFIED-SETUP.md) |
 | `install-official-curriculum.py` | Check six official release assets before installing the checked wheel, then verify and install the signed archive offline |
 | `check-resources.py` | Validate the catalogue and any active release-keyed resource maps |
 | `render-resource-guides.py` | Generate or check reading guides for approved, matching resource maps |
