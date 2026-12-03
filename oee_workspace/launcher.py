@@ -1,0 +1,87 @@
+"""Trusted local launcher prototype; transport is deliberately not implemented."""
+from __future__ import annotations
+
+from pathlib import Path
+import tempfile
+from urllib.parse import urlsplit
+import webbrowser
+
+from . import operations
+from .evidence import incomplete, invalid
+from .local import exists, linked, publish, real_directory, relative_destination
+
+ROOT = Path(__file__).resolve().parents[1]
+APP_LOCK = ROOT / "oee-curriculum.lock.json"
+
+
+def separate(left: Path, right: Path) -> bool:
+    return not (left == right or left.is_relative_to(right) or right.is_relative_to(left))
+
+
+def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False) -> dict:
+    """Verify source before creating a new folder; do not alter existing work."""
+    runtime = operations.learner_root(runtime)
+    store = runtime / "store"
+    if not exists(store):
+        incomplete("verified runtime store is missing; run the verified setup first", "WSC003")
+    real_directory(store, "verified runtime store")
+    destination = destination.expanduser().absolute()
+    if linked(destination):
+        invalid("learner folder must not be a symlink or junction", "WSC004")
+    relative_destination(Path(destination.name))
+    parent = operations.learner_root(destination.parent)
+    root = parent / destination.name
+    if not separate(root, runtime) or not separate(root, ROOT):
+        invalid("choose a learner folder separate from the application and runtime", "WSC004")
+    if create:
+        if exists(root):
+            invalid("new learner folder already exists; open it instead", "WSC004")
+        checked = operations.read_course(ROOT, "SEF1", lock=APP_LOCK, store=store)
+        # Publish a complete minimum folder, not a partial learner setup.
+        with tempfile.TemporaryDirectory(prefix=".oee-stage-", dir=parent) as directory:
+            stage = Path(directory)
+            new = stage / root.name
+            new.mkdir()
+            (new / "oee-curriculum.lock.json").write_bytes(APP_LOCK.read_bytes())
+            publish(parent, stage, [Path(root.name)])
+    else:
+        root = operations.learner_root(root)
+        checked = operations.read_course(root, "SEF1", lock=APP_LOCK, store=store)
+    return {"root": root, "store": store, "lock": APP_LOCK, "source": checked["source"]}
+
+
+def local_url(value: str) -> str:
+    """Only a trusted numeric loopback root URL may reach the browser seam."""
+    try:
+        parsed = urlsplit(value)
+        if (parsed.scheme != "http" or parsed.hostname != "127.0.0.1"
+                or parsed.port is None or not 1 <= parsed.port <= 65535
+                or parsed.netloc != f"127.0.0.1:{parsed.port}"
+                or parsed.path not in ("", "/") or parsed.query or parsed.fragment
+                or "?" in value or "#" in value
+                or value not in (f"http://127.0.0.1:{parsed.port}",
+                                 f"http://127.0.0.1:{parsed.port}/")):
+            raise ValueError("unexpected local URL")
+    except (ValueError, TypeError) as exc:
+        invalid("local transport returned an unsafe browser URL", "WSC004")
+    return value
+
+
+def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
+    """Exercise the launcher against a trusted in-process transport test stub.
+
+    WS-I20 owns the actual listener, session bootstrap and shutdown. No
+    listener or stub is exposed through the learner CLI in this ticket.
+    """
+    try:
+        endpoint = start_local(selection)
+    except (OSError, RuntimeError):
+        incomplete("local startup failed; check the runtime and selected folder", "WSC003")
+    url = local_url(endpoint)
+    opener = open_browser if open_browser is not None else webbrowser.open
+    try:
+        opened = bool(opener(url))
+    except (OSError, RuntimeError, webbrowser.Error):
+        opened = False
+    return {"url": url, "browserOpened": opened,
+            "instruction": None if opened else "Open this local URL manually: " + url}

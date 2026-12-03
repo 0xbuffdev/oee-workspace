@@ -169,6 +169,15 @@ def assessment_context(args) -> None:
     print(json.dumps(context, ensure_ascii=True, sort_keys=True, indent=2))
 
 
+def open_prototype(args) -> None:
+    from .launcher import prepare_workspace
+    selection = prepare_workspace(args.dest, args.runtime, create=args.create)
+    print(f"Verified learner folder: {selection['root']}")
+    print(f"Selected source: {selection['source']['releaseId']}")
+    print("Launcher prototype only: local browser transport is not implemented yet.")
+    print("Continue with the existing offline CLI or ordinary Markdown files.")
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, prog="python -m oee_workspace")
     commands = p.add_subparsers(dest="command", required=True)
@@ -183,6 +192,14 @@ def parser() -> argparse.ArgumentParser:
         parser.add_argument("--dest", type=Path, required=required,
                             default=None if required else Path("."),
                             help="existing learner-owned destination directory")
+
+    launch = commands.add_parser("open", help="verify local launcher prototype")
+    launch.add_argument("--prototype", action="store_true", required=True,
+                        help="explicitly select prototype mode (no HTTP listener)")
+    launch.add_argument("--dest", type=Path, required=True, help="learner folder")
+    launch.add_argument("--runtime", type=Path, required=True, help="installed runtime directory")
+    launch.add_argument("--create", action="store_true", help="create a new learner folder")
+    launch.set_defaults(run=open_prototype)
 
     doc = commands.add_parser("doctor", help="probe local Toolkit and exact course source")
     release_options(doc)

@@ -2,7 +2,7 @@
 
 You can study with OEE Workspace without this setup. Follow the [getting-started guide](../README.md) to create a Workspace, choose a course and start working with Markdown files.
 
-Use the CLI to create course folders, read assessment requirements from the selected curriculum and keep local assessment records.
+Use the CLI to create course folders, read assessment requirements from the selected curriculum and keep local assessment records. This is the manual setup route; the separate [verified setup prototype](VERIFIED-SETUP.md) automates acquisition and isolated installation without replacing it.
 
 ## 1. Check Python
 

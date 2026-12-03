@@ -61,6 +61,8 @@ When an assessment asks you to build, explain or demonstrate something, save the
 
 ## Create course folders with the CLI
 
+For the engineering-only verified setup and launcher prototype, see the [verified setup guide](docs/VERIFIED-SETUP.md). The normal manual workflow below remains available.
+
 The optional Python CLI creates course folders using the OEE curriculum. It requires Python 3.11 and a one-time setup. Follow the [CLI setup guide](docs/CLI-SETUP.md), then run these commands from your Workspace folder:
 
 ```sh

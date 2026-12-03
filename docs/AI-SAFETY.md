@@ -16,6 +16,8 @@ This document describes the CLI's security boundaries. It does not define course
 | Export selected attempts | Write a new local JSON file containing only explicitly selected attempt records, without artifact bytes or implicit upload |
 | Invoke internal subprocesses | Run **known, first-party** Python Toolkit/export and resource-validation entry points against a trusted installed release; never run commands extracted from a learner file, prompt, assessment or resource page |
 
+The explicit [verified setup script](VERIFIED-SETUP.md) is separate from normal CLI operations. It may download only selected release assets and pinned dependency wheels on request. The launch prototype validates local source and folders; its browser seam accepts only a trusted numeric loopback URL and is exercised with a test stub. No HTTP listener is implemented.
+
 The baseline has **no** `ai`, `agent`, `run`, `execute`, `shell`,
 `tutor`, `provider`, `connect` or `grade` command. It does not
 provide a model API client, runtime memory service, agent plugin loader,
