@@ -22,16 +22,18 @@ def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False)
     """Verify source before creating a new folder; do not alter existing work."""
     runtime = operations.learner_root(runtime)
     store = runtime / "store"
+    if not exists(store):
+        incomplete("verified runtime store is missing; run the verified setup first", "WSC003")
     real_directory(store, "verified runtime store")
     destination = destination.expanduser().absolute()
     if linked(destination):
         invalid("learner folder must not be a symlink or junction", "WSC004")
+    relative_destination(Path(destination.name))
     parent = operations.learner_root(destination.parent)
     root = parent / destination.name
     if not separate(root, runtime) or not separate(root, ROOT):
         invalid("choose a learner folder separate from the application and runtime", "WSC004")
     if create:
-        relative_destination(Path(destination.name))
         if exists(root):
             invalid("new learner folder already exists; open it instead", "WSC004")
         checked = operations.read_course(ROOT, "SEF1", lock=APP_LOCK, store=store)
@@ -73,9 +75,8 @@ def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
     """
     try:
         endpoint = start_local(selection)
-    except (OSError, RuntimeError) as exc:
-        incomplete("local startup failed; check the runtime and selected folder: "
-                   + str(exc), "WSC003")
+    except (OSError, RuntimeError):
+        incomplete("local startup failed; check the runtime and selected folder", "WSC003")
     url = local_url(endpoint)
     opener = open_browser if open_browser is not None else webbrowser.open
     try:

@@ -43,6 +43,26 @@ class SetupTests(unittest.TestCase):
                                                 hashlib.sha256(expected).hexdigest())
                 self.assertFalse(dest.exists())
 
+    def test_complete_download_is_written_only_after_digest_matches(self):
+        url = "https://github.com/0xbuffdev/open-engineering-education/releases/download/example/a"
+        value = b"verified"
+        dest = self.runtime / "asset"
+        response = io.BytesIO(value)
+        response.geturl = lambda: url
+        opener = Mock()
+        opener.open.return_value = response
+        with patch.dict(setup_globals, {"build_opener": Mock(return_value=opener)}):
+            setup["download_asset"](url, dest, len(value), hashlib.sha256(value).hexdigest())
+        self.assertEqual(dest.read_bytes(), value)
+
+    def test_runtime_refuses_existing_learner_directory(self):
+        sentinel = self.runtime / "progress.md"
+        sentinel.write_bytes(b"learner work")
+        with self.assertRaisesRegex(ValueError, "dedicated directory"):
+            setup["runtime_directory"](self.runtime)
+        self.assertEqual(list(self.runtime.iterdir()), [sentinel])
+        self.assertEqual(sentinel.read_bytes(), b"learner work")
+
     def test_download_refuses_nonofficial_redirect(self):
         with self.assertRaises(ValueError):
             setup["trusted_url"]("https://example.invalid/asset")
@@ -68,7 +88,7 @@ class SetupTests(unittest.TestCase):
         sentinel.write_bytes(b"prior")
         fetch = Mock()
         with patch.dict(setup_globals, {"download_asset": fetch}):
-            with self.assertRaises(Exception):
+            with self.assertRaises(setup_globals["PublicationError"]):
                 setup["acquire"](self.runtime)
         fetch.assert_not_called()
         self.assertEqual(sentinel.read_bytes(), b"prior")
@@ -110,6 +130,22 @@ class SetupTests(unittest.TestCase):
         self.assertTrue(assets.is_dir())
 
 
+    def test_signature_rejection_cleans_only_new_environment(self):
+        (self.runtime / "assets").mkdir()
+        store = self.runtime / "store"
+        store.mkdir()
+        sentinel = store / "verified"
+        sentinel.write_bytes(b"prior verified source")
+        with patch.dict(setup_globals, {"verify_assets": Mock(), "pip": Mock(),
+                                        "run_python": Mock(side_effect=ValueError("bad signature"))}), patch.object(
+                setup_globals["venv"], "EnvBuilder"):
+            with self.assertRaisesRegex(ValueError, "bad signature"):
+                setup["install_runtime"](self.runtime)
+        self.assertFalse((self.runtime / "venv").exists())
+        self.assertEqual(sentinel.read_bytes(), b"prior verified source")
+        self.assertTrue((self.runtime / "assets").is_dir())
+
+
 class LauncherTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -117,8 +153,13 @@ class LauncherTests(unittest.TestCase):
         self.parent = Path(temp.name).resolve()
         self.runtime = self.parent / "runtime"
         (self.runtime / "store").mkdir(parents=True)
-        self.lock = self.parent / "approved.json"
+        app = self.parent / "application"
+        app.mkdir()
+        self.lock = app / "oee-curriculum.lock.json"
         self.lock.write_text(json.dumps(PIN), encoding="utf-8")
+        root_patch = patch.object(launcher, "ROOT", app)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
         patcher = patch.object(launcher, "APP_LOCK", self.lock)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -150,6 +191,18 @@ class LauncherTests(unittest.TestCase):
         with self.assertRaises(ev.EvidenceIssue):
             launcher.prepare_workspace(self.runtime / "learner", self.runtime, create=True)
 
+    def test_incompatible_existing_lock_rejected_without_writes(self):
+        existing = self.parent / "existing"
+        existing.mkdir()
+        lock = existing / "oee-curriculum.lock.json"
+        lock.write_text(json.dumps(dict(PIN, releaseId="2026.11.2",
+                                        manifestSha256="d" * 64)), encoding="utf-8")
+        before = lock.read_bytes()
+        with self.assertRaises(ev.EvidenceIssue):
+            launcher.prepare_workspace(existing, self.runtime)
+        self.assertEqual(lock.read_bytes(), before)
+        self.assertEqual(list(existing.iterdir()), [lock])
+
     def test_browser_failure_fallback_and_startup_failure(self):
         selection = {"root": self.parent}
         start = Mock(return_value="http://127.0.0.1:41329/")
@@ -163,6 +216,9 @@ class LauncherTests(unittest.TestCase):
             launcher.launch_local(selection, Mock(side_effect=OSError("not listening")),
                                   open_browser=opener)
         self.assertEqual(opener.call_count, 1)
+        opened = launcher.launch_local(selection, start, open_browser=Mock(return_value=True))
+        self.assertTrue(opened["browserOpened"])
+        self.assertIsNone(opened["instruction"])
 
     def test_browser_is_not_opened_for_nonlocal_or_secret_url(self):
         for url in ("http://localhost:1234/", "http://192.0.2.1:1234/",

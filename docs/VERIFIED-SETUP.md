@@ -86,7 +86,9 @@ and the exact loopback URL fallback. WS-I20 provides the actual protected
 listener, session bootstrap and lifecycle; WS-I21 integrates the UI and
 WS-I23 observes novice installation and use. Until then, use the existing
 CLI (with `--store ../oee-runtime/store` and the selected learner `--dest`)
-or ordinary Markdown files. The [manual setup](CLI-SETUP.md) remains valid.
+or ordinary Markdown files. If the existing folder has no curriculum lock,
+also pass `--lock ./oee-curriculum.lock.json` to source-dependent CLI
+commands. The [manual setup](CLI-SETUP.md) remains valid.
 
 ## Repair and uninstall
 

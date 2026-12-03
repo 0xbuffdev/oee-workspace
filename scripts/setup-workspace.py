@@ -56,6 +56,9 @@ def runtime_directory(path: Path) -> Path:
         raise ValueError("runtime must be separate from the application tree")
     path.mkdir(mode=0o700, exist_ok=True)
     real_directory(path, "runtime directory")
+    if any(entry.name not in ("assets", "venv", "store") for entry in path.iterdir()):
+        raise ValueError("runtime must be a dedicated directory; move unrelated files "
+                         "or inspect and remove interrupted setup staging before retrying")
     return canonical
 
 
