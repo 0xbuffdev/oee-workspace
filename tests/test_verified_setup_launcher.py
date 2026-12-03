@@ -6,9 +6,11 @@ import io
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 from oee_workspace import evidence as ev, launcher
 from test_evidence_operations import FakeReader
@@ -63,6 +65,45 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(list(self.runtime.iterdir()), [sentinel])
         self.assertEqual(sentinel.read_bytes(), b"learner work")
 
+    def test_runtime_rejects_nested_learner_directory_before_creation(self):
+        learner = self.runtime.parent / "study"
+        learner.mkdir()
+        notes = learner / "notes"
+        notes.mkdir()
+        note = notes / "progress.md"
+        note.write_bytes(b"learner work")
+        lock = learner / "oee-curriculum.lock.json"
+        for content in (json.dumps(PIN).encode(), b"not a valid lock"):
+            with self.subTest(content=content):
+                lock.write_bytes(content)
+                for parent in (learner, notes):
+                    target = parent / "new-runtime"
+                    with self.assertRaisesRegex(ValueError, "identifiable learner workspace"):
+                        setup["runtime_directory"](target)
+                    self.assertFalse(target.exists())
+                self.assertEqual(lock.read_bytes(), content)
+                self.assertEqual(note.read_bytes(), b"learner work")
+        lock.unlink()
+        lock.mkdir()
+        with self.assertRaisesRegex(ValueError, "identifiable learner workspace"):
+            setup["runtime_directory"](learner / "new-runtime")
+        self.assertFalse((learner / "new-runtime").exists())
+        self.assertEqual(note.read_bytes(), b"learner work")
+
+    def test_runtime_rejects_dangling_learner_lock(self):
+        learner = self.runtime.parent / "study"
+        learner.mkdir()
+        lock = learner / "oee-curriculum.lock.json"
+        try:
+            lock.symlink_to(learner / "missing.json")
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation unavailable")
+        target = learner / "new-runtime"
+        with self.assertRaisesRegex(ValueError, "identifiable learner workspace"):
+            setup["runtime_directory"](target)
+        self.assertFalse(target.exists())
+        self.assertTrue(lock.is_symlink())
+
     def test_download_refuses_nonofficial_redirect(self):
         with self.assertRaises(ValueError):
             setup["trusted_url"]("https://example.invalid/asset")
@@ -92,6 +133,73 @@ class SetupTests(unittest.TestCase):
                 setup["acquire"](self.runtime)
         fetch.assert_not_called()
         self.assertEqual(sentinel.read_bytes(), b"prior")
+
+    @staticmethod
+    def make_wheel(directory, name):
+        path = directory / f"{name}-1.0-py3-none-any.whl"
+        info = f"{name}-1.0.dist-info"
+        with ZipFile(path, "w") as wheel:
+            wheel.writestr(f"{info}/METADATA",
+                           f"Metadata-Version: 2.1\nName: {name}\nVersion: 1.0\n")
+            wheel.writestr(f"{info}/WHEEL",
+                           "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n")
+            wheel.writestr(f"{info}/RECORD", "")
+        return path
+
+    def test_cached_wheels_are_verified_by_real_offline_pip(self):
+        assets = self.runtime / "assets"
+        wheels = assets / "wheels"
+        wheels.mkdir(parents=True)
+        first = self.make_wheel(wheels, "fixtureone")
+        second = self.make_wheel(wheels, "fixturetwo")
+        unrelated = self.make_wheel(wheels, "fixtureother")
+        original = {path: path.read_bytes() for path in (first, second, unrelated)}
+        requirements = self.runtime.parent / "requirements.txt"
+        requirements.write_text("".join(
+            f"{name}==1.0 --hash=sha256:{hashlib.sha256(original[path]).hexdigest()}\n"
+            for name, path in (("fixtureone", first), ("fixturetwo", second))
+        ), encoding="utf-8")
+        # Isolate the six official-asset checks; the dependency verifier below
+        # really invokes pip with disposable valid wheels and reviewed hashes.
+        installer = dict(setup_globals["INSTALLER"],
+                         asset_specs=lambda: {}, read_and_hash_assets=Mock())
+        fetch = Mock(side_effect=AssertionError("cached acquisition must not fetch"))
+        real_pip = setup_globals["pip"]
+
+        def offline_only(python, *args):
+            self.assertEqual(args[0], "download")
+            self.assertIn("--no-index", args)
+            self.assertIn("--require-hashes", args)
+            self.assertIn("--no-deps", args)
+            self.assertNotIn("--index-url", args)
+            return real_pip(python, *args)
+
+        def snapshot():
+            return {p.relative_to(assets): p.read_bytes()
+                    for p in assets.rglob("*") if p.is_file()}
+
+        with patch.dict(setup_globals, {"INSTALLER": installer, "REQUIREMENTS": requirements,
+                                        "download_asset": fetch, "pip": offline_only}):
+            before = snapshot()
+            self.assertEqual(setup["acquire"](self.runtime), assets)
+            self.assertEqual(snapshot(), before)
+            for scenario in ("corrupt", "missing", "unrelated-only"):
+                with self.subTest(scenario=scenario):
+                    for path, data in original.items():
+                        path.write_bytes(data)
+                    if scenario == "corrupt":
+                        first.write_bytes(original[first] + b"tampered")
+                    elif scenario == "missing":
+                        second.unlink()
+                    else:
+                        first.unlink()
+                        second.unlink()
+                    before = snapshot()
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        setup["acquire"](self.runtime)
+                    self.assertEqual(snapshot(), before)
+                    self.assertEqual(list(self.runtime.iterdir()), [assets])
+        fetch.assert_not_called()
 
     def test_offline_install_flags_and_existing_environment_protection(self):
         assets = self.runtime / "assets"

@@ -54,6 +54,16 @@ def runtime_directory(path: Path) -> Path:
     canonical = path.parent.resolve(strict=True) / path.name
     if canonical == ROOT or canonical.is_relative_to(ROOT) or ROOT.is_relative_to(canonical):
         raise ValueError("runtime must be separate from the application tree")
+    # Inspect both the requested spelling and its resolved location before
+    # creating anything. Even a malformed or dangling linked lock marks an
+    # identifiable learner directory; do not parse or follow its contents.
+    for location in dict.fromkeys((path, canonical, *path.parents, *canonical.parents)):
+        try:
+            (location / "oee-curriculum.lock.json").lstat()
+        except FileNotFoundError:
+            continue
+        raise ValueError("runtime must not be inside an identifiable learner workspace; "
+                         "choose a separate sibling directory")
     path.mkdir(mode=0o700, exist_ok=True)
     real_directory(path, "runtime directory")
     if any(entry.name not in ("assets", "venv", "store") for entry in path.iterdir()):
@@ -116,7 +126,14 @@ def verify_assets(assets: Path) -> None:
     if not wheels or any(linked(path) or not path.is_file() or path.suffix != ".whl"
                          for path in wheels):
         raise ValueError("dependency wheel directory is missing or unsafe")
-    # The offline pip install verifies every required dependency's pinned hash.
+    # Use pip's own compatible-wheel selection and the same reviewed hash
+    # requirements as installation. A fresh destination prevents a prior
+    # download from satisfying the check. Never repair or fetch a cache here.
+    with tempfile.TemporaryDirectory(prefix="oee-wheel-check-") as directory:
+        pip(Path(sys.executable), "download", "--no-index",
+            "--find-links", str(assets / "wheels"), "--only-binary=:all:",
+            "--require-hashes", "--no-deps", "-r", str(REQUIREMENTS),
+            "--dest", directory)
 
 
 def acquire(runtime: Path) -> Path:

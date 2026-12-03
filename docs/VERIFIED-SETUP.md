@@ -4,7 +4,11 @@ This is the WS-I17 engineering prototype, not a published installer or a
 working browser application. Use a reviewed Workspace source ZIP extracted
 into a dedicated application folder. Obtain that ZIP from a trusted reviewed
 revision; the setup does not authenticate its own application code. Keep
-personal learner folders separate. No Git, account or GitHub CLI is required.
+personal learner folders separate. Use a dedicated sibling runtime directory,
+never a directory inside learner work. Setup rejects ancestors containing
+an `oee-curriculum.lock.json` entry, even if malformed or linked. Lockless
+learner folders cannot be identified reliably, so choose their sibling
+location explicitly. No Git, account or GitHub CLI is required.
 
 ## Normal setup
 
@@ -55,8 +59,11 @@ The offline mode uses local wheels, no index and the reviewed dependency
 hashes. The canonical installer verifies the key fingerprint and signature
 before installing the source. A missing or altered asset fails closed.
 Acquisition stages downloads before publishing the cache. An existing cache
-is never silently replaced. The dependency wheels are authenticated at
-offline installation, not merely by their filenames.
+is never silently replaced. Acquisition (including reuse of an existing
+cache) checks that all required compatible dependency wheels match the
+reviewed hashes using offline pip resolution in a temporary directory.
+Installation independently repeats the dependency hash checks. Missing,
+corrupted or incompatible cached wheels fail without fetching replacements.
 
 ## Prototype launch
 
