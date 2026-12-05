@@ -26,10 +26,10 @@ Activate it with `source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\
 
 The CLI uses a verified copy of OEE locally. Download the following files from the two published releases.
 
-From the [OEE Toolkit release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.2.0):
+From the [OEE Toolkit release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0):
 
-- `oee_toolkit-0.2.0-py3-none-any.whl`
-- `oee_toolkit-0.2.0.tar.gz`
+- `oee_toolkit-0.3.0-py3-none-any.whl`
+- `oee_toolkit-0.3.0.tar.gz`
 
 From the [OEE curriculum release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1):
 
@@ -49,8 +49,8 @@ learning/
     oee-curriculum.lock.json
     scripts/
   oee-official-assets/
-    oee_toolkit-0.2.0-py3-none-any.whl
-    oee_toolkit-0.2.0.tar.gz
+    oee_toolkit-0.3.0-py3-none-any.whl
+    oee_toolkit-0.3.0.tar.gz
     oee-curriculum-2026.11.1.tar
     oee-curriculum-2026.11.1.attestation.json
     oee-curriculum-2026.11.1.sig
@@ -72,7 +72,7 @@ Download the signature-verification packages with their approved hashes, then in
 ```sh
 python -I -m pip download --only-binary=:all: --require-hashes -r oee-release-requirements.txt --dest ../oee-official-assets/wheels
 python -I -m pip install --no-index --find-links ../oee-official-assets/wheels --only-binary=:all: --require-hashes -r oee-release-requirements.txt
-python -I -m pip install --no-index --no-deps ../oee-official-assets/oee_toolkit-0.2.0-py3-none-any.whl
+python -I -m pip install --no-index --no-deps ../oee-official-assets/oee_toolkit-0.3.0-py3-none-any.whl
 python -I -m pip check
 ```
 
@@ -110,6 +110,20 @@ The JSON contains the full verified course and any required linked briefs. If yo
 Store your work in the new folders and update [`progress.md`](../progress.md).
 
 For more help, use the [labs](../labs/README.md), [exercises](../exercises/README.md), [notes](../notes/README.md), [projects](../projects/README.md) and [assessment evidence](../evidence/README.md) guides.
+
+### Browse and resume a topic
+
+```sh
+python -m oee_workspace study catalog --dest .
+python -m oee_workspace study resume --dest .
+python -m oee_workspace study select SEF1 1 1 --dest . --revision new
+```
+
+Use `new` for the first selection. For later selections, pass the `revision` shown by `study resume`. The numbers select a module and lesson in the signed curriculum. Workspace resumes that exact topic and displays the published prerequisites and optional resource availability.
+
+Use `study mark --dest . --revision REVISION` to record that you studied a topic. Use `note add --dest . --path notes/my-note.md` to start a Markdown note and `study link notes/my-note.md --dest . --revision REVISION` to link it. Get a fresh revision after each write. Study activity records what you chose to mark and carries no assessment decision.
+
+The selected folder holds its state in `oee-study-state.json`. A stale revision reports a conflict, so reopen the state before retrying. If a process was interrupted and left `.oee-study-state.lock`, end any active study command before removing that lock file and resuming.
 
 ## If setup fails
 

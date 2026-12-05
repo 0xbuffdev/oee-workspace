@@ -1,6 +1,6 @@
 """Current-only, offline OEE Workspace command line (WS-I08).
 
-python -m oee_workspace {doctor,course,note,resources,evidence,status,export}
+python -m oee_workspace {doctor,course,study,note,resources,evidence,status,export}
 Requires Python >= 3.11, an installed OEE Toolkit and a reviewed release
 lock with an independently verified installed archive; no Git checkout. No curriculum Markdown parser, network, model, grader or daemon.
 """
@@ -15,6 +15,7 @@ import sys
 from . import operations as ops
 from .evidence import EvidenceIssue, incomplete, invalid
 from .local import PublicationError
+from .study import StudyWorkspace
 
 
 def doctor(args) -> None:
@@ -52,6 +53,23 @@ def note_add(args) -> None:
         print(f"Preview: create {rel.as_posix()}; no files changed.")
     else:
         print(f"Created note: {rel.as_posix()}")
+
+
+def study_action(args) -> None:
+    workspace = StudyWorkspace(args.dest, args.lock, args.store)
+    action = args.study_command
+    if action == "catalog":
+        result = workspace.catalog()
+    elif action == "resume":
+        result = workspace.resume()
+    elif action == "select":
+        result = {"revision": workspace.select(args.code, args.module, args.lesson,
+                                               expected=args.revision)}
+    elif action == "mark":
+        result = {"revision": workspace.mark_activity(expected=args.revision)}
+    else:
+        result = {"revision": workspace.link_work(args.path, expected=args.revision)}
+    sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def resources_check(args) -> None:
@@ -222,6 +240,25 @@ def parser() -> argparse.ArgumentParser:
     add.add_argument("--labs", action="store_true", help="include optional lab log")
     add.add_argument("--exercises", action="store_true", help="include optional exercise notes")
     add.set_defaults(run=course_add)
+
+    study = commands.add_parser("study", help="browse the signed catalog and resume local study")
+    study_commands = study.add_subparsers(dest="study_command", required=True)
+    catalog = study_commands.add_parser("catalog", help="show the verified navigation catalog as JSON")
+    resume = study_commands.add_parser("resume", help="show the current topic and state revision")
+    select = study_commands.add_parser("select", help="select an exact course, module and lesson")
+    select.add_argument("code")
+    select.add_argument("module", type=int)
+    select.add_argument("lesson", type=int)
+    mark = study_commands.add_parser("mark", help="record study activity for the selected topic")
+    link = study_commands.add_parser("link", help="link an existing learner file to the selected topic")
+    link.add_argument("path", type=Path)
+    for command in (catalog, resume, select, mark, link):
+        release_options(command)
+        dest_option(command)
+        command.set_defaults(run=study_action)
+    for command in (select, mark, link):
+        command.add_argument("--revision", required=True,
+                             help="revision from resume, or 'new' for an absent study state")
 
     note = commands.add_parser("note", help="ordinary Markdown notes")
     notes = note.add_subparsers(dest="note_command", required=True)
