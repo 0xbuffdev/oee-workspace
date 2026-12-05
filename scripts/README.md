@@ -44,7 +44,7 @@ These commands validate active maps when they exist. They do not create or appro
 
 ## Verify the published OEE release
 
-The [official-release smoke workflow](../.github/workflows/official-release-smoke.yml) downloads the Toolkit `0.2.0` wheel/sdist and curriculum `2026.11.1` archive, attestation, signature and public key. It validates their independently pinned hashes before executing the wheel, verifies the real steward-signed archive and runs the learner CLI on Linux, macOS and Windows. It compares the course export and assessment context digests across platforms.
+The [official-release smoke workflow](../.github/workflows/official-release-smoke.yml) downloads the Toolkit `0.3.0` wheel/sdist and curriculum `2026.11.1` archive, attestation, signature and public key. It validates their independently pinned hashes before executing the wheel, verifies the real steward-signed archive and runs the learner CLI on Linux, macOS and Windows. It compares the course export and assessment context digests across platforms.
 
 To check the downloaded assets before installation:
 

@@ -39,6 +39,41 @@ def execute(args: list[str], *, cwd: Path, env: dict, expected: int = 0) -> str:
     return result.stdout
 
 
+def verify_study(cli, learner: Path, store: Path) -> str:
+    selection_args = ("--dest", str(learner), "--store", str(store))
+    catalog_text = cli("study", "catalog", *selection_args)
+    navigation = json.loads(catalog_text)
+    require([program["code"] for program in navigation["programs"]] ==
+            ["SEF", "APP", "SYS", "AI", "SEC"], "program catalog order changed")
+    courses = [course for program in navigation["programs"] for course in program["courses"]]
+    require(len(courses) == 76 and sum(c["membership"] == "elective" for c in courses) == 11,
+            "catalog membership or coverage changed")
+    require([c["code"] for c in courses[:4]] == ["SEF1", "SEF2", "SEF11", "SEF3"],
+            "authored SEF route was not preserved")
+    before = json.loads(cli("study", "resume", *selection_args))
+    require(before["revision"] == "new" and before["topic"] is None, "unexpected initial study state")
+    revision = json.loads(cli("study", "select", "SEF2", "1", "1", *selection_args,
+                              "--revision", before["revision"]))["revision"]
+    note = Path("notes/ws-i18-smoke.md")
+    cli("note", "add", "--dest", str(learner), "--path", note.as_posix())
+    revision = json.loads(cli("study", "link", note.as_posix(), *selection_args,
+                              "--revision", revision))["revision"]
+    cli("study", "mark", *selection_args, "--revision", revision)
+    resumed = json.loads(cli("study", "resume", *selection_args))
+    require(resumed["state"]["selection"]["course"] == "SEF2"
+            and resumed["state"]["selection"] in resumed["state"]["activity"]
+            and resumed["state"]["work"][0]["path"] == note.as_posix(),
+            "restart lost the exact topic, activity, or linked note")
+    require("resource map" in resumed["topic"]["resourceNotice"].lower()
+            and resumed["topic"]["lesson"]["ordinal"] == 1,
+            "unmapped course could not resume a published lesson")
+    state = (learner / "oee-study-state.json").read_bytes()
+    cli("study", "select", "SEF1", "1", "1", *selection_args, "--revision", revision, expected=1)
+    require((learner / "oee-study-state.json").read_bytes() == state,
+            "stale selection replaced study state")
+    return hashlib.sha256(catalog_text.encode("utf-8")).hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, required=True)
@@ -221,6 +256,7 @@ def main() -> int:
         cli("course", "add", "SEF1", "--dest", str(learner),
             "--store", str(store), "--preview", "--labs")
         require(sorted(learner.rglob("*")) == before, "preview wrote files")
+        navigation_digest = verify_study(cli, learner, store)
 
         report = {
             "officialRelease": True,
@@ -233,6 +269,7 @@ def main() -> int:
             "toolkitExportSha256": hashlib.sha256(one.encode("utf-8")).hexdigest(),
             "assessmentContextSha256": context["contextSha256"],
             "manualContextSha256": manual["contextSha256"],
+            "workspaceNavigationSha256": navigation_digest,
             "checks": [
                 "published-asset-byte-verification",
                 "approved-steward-public-key-fingerprint",
@@ -246,6 +283,7 @@ def main() -> int:
                 "evidence-v2-init-check-status-export",
                 "corrupt-lock-refused-before-learner-writes",
                 "approved-reading-plan-exact-match-and-no-clobber",
+                "verified-study-catalog-resume-activity-and-note-link",
             ],
             "learnerGradeInferred": False,
             "privateKeyAvailable": False,
