@@ -83,7 +83,7 @@ def verify_toolkit():
 
 def manifest():
     parser = argparse.ArgumentParser()
-    parser.add_argument("course")
+    parser.add_argument("course", nargs="?")
     parser.add_argument("--lock", type=Path, required=True)
     parser.add_argument("--store", type=Path)
     parser.add_argument("--output", choices=["-"], required=True)

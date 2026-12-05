@@ -6,14 +6,14 @@ Workspace selects the Toolkit software and the signed curriculum independently. 
 | --- | --- |
 | Curriculum CalVer | `2026.11.1` |
 | Specification | OEE `v0.2.0` |
-| Toolkit Python distribution | `oee-toolkit 0.2.0` |
+| Toolkit Python distribution | `oee-toolkit 0.3.0` |
 | Publisher-source commit | `f2afed3e36f6ae0495e2b44a8d9337661defeda1` |
 | Signed manifest SHA-256 | `57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c` |
 | Curriculum archive SHA-256 | `931b30209a2727717af331f4fd46bfc8e637c94c4d1d95d08d6ffeee753c78d2` |
 | Approved steward Ed25519 public-key fingerprint (DER SHA-256) | `0cbd8335bf39fab19b17a7bfaa33502d121d007fca4bddd5df0f43a9c814e2ef` |
-| Official release assets | [Curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [Toolkit 0.2.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.2.0) |
+| Official release assets | [Curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [Toolkit 0.3.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) |
 | Three-platform archive source validation | [Four successful jobs](https://github.com/0xbuffdev/open-engineering-education/actions/runs/44997272152) |
-| Toolkit 0.2.0 wheel SHA-256 | `933d82a09f8ca01930a9a4e76b1bb399f2d10a940783a3bc6a39e7b5e9dc46f3` |
+| Toolkit 0.3.0 wheel SHA-256 | `964aeeec506195ec01c4394a47846fea868a6a51a1d199fb7bb3a018ad5544f8` |
 | Software selection | [Toolkit lock](../oee-toolkit.lock.json), export v2, context v1 |
 | Verification dependency wheels | [Hash-locked requirements](../oee-release-requirements.txt) |
 

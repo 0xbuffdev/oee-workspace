@@ -15,7 +15,7 @@ verify = module["verify_toolkit"]
 
 class ToolkitIdentityTests(unittest.TestCase):
     def test_reviewed_selection(self):
-        self.assertEqual(selection()["toolVersion"], "0.2.0")
+        self.assertEqual(selection()["toolVersion"], "0.3.0")
 
     def test_changed_or_ambiguous_selection(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -32,7 +32,7 @@ class ToolkitIdentityTests(unittest.TestCase):
                     path.write_text(data, encoding="utf-8")
                     with self.assertRaises(ValueError):
                         selection()
-                changed = {**original, "toolVersion": "0.3.0", "wheelSha256": "f" * 64}
+                changed = {**original, "toolVersion": "0.4.0", "wheelSha256": "f" * 64}
                 path.write_text(json.dumps(changed), encoding="utf-8")
                 self.assertEqual(selection(), changed)
 
@@ -42,7 +42,7 @@ class ToolkitIdentityTests(unittest.TestCase):
                               return_value=SimpleNamespace(version="0.1.0")):
                 with self.assertRaisesRegex(ValueError, "distribution version"):
                     verify()
-            dist = SimpleNamespace(version="0.2.0", locate_file=lambda p: ROOT / p)
+            dist = SimpleNamespace(version="0.3.0", locate_file=lambda p: ROOT / p)
             with (patch.object(module["importlib"].metadata, "distribution", return_value=dist),
                   patch.object(module["importlib"].util, "find_spec",
                                return_value=SimpleNamespace(origin=str(ROOT / "wrong.py")))):
