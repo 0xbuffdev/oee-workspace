@@ -109,7 +109,8 @@ jobs:
           from pathlib import Path
           reports = [json.loads(path.read_text(encoding="utf-8")) for path in Path("reports").rglob("*.json")]
           assert len(reports) == 3
-          for field in ("toolkitExportSha256", "assessmentContextSha256", "manualContextSha256"):
+          for field in ("toolkitExportSha256", "assessmentContextSha256",
+                        "manualContextSha256", "workspaceNavigationSha256"):
               assert len({row[field] for row in reports}) == 1, field
           assert all(row["outcome"] == "passed" for row in reports)
           PY
