@@ -314,6 +314,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         linked = self.follow(self.submit("link", artifact="notes/study note.md",
                                          revision=self.revision(active)))
         self.assertIn("Local work linked.", linked)
+        self.assertIn("notes/study note.md", self.get("course/SEF1")[2])
         recorded = self.follow(self.submit("activity", revision=self.revision(linked)))
         self.assertIn("Study activity recorded.", recorded)
         self.assertIn('data-theme="dark"', self.follow(self.submit("theme", theme="dark")))
@@ -326,6 +327,15 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         _, _, resumed = self.get("topic/SEF1/1/1")
         self.assertIn("Study activity recorded.", resumed)
         self.assertIn("notes/study note.md", resumed)
+
+        workspace_lock = self.root / "oee-curriculum.lock.json"
+        lock = json.loads(self.selection["lock"].read_text(encoding="utf-8"))
+        lock["releaseId"] = "2026.10.1"
+        workspace_lock.write_text(json.dumps(lock), encoding="utf-8")
+        status, _, unavailable = self.get("topic/SEF1/1/1")
+        self.assertEqual(status, 422)
+        self.assertIn("disagrees with selected workspace lock", unavailable)
+        self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
 
     def test_assessment_attempts_and_explicit_json_export(self):
         status, _, manual = self.get("assessment/SEF4-AS1")

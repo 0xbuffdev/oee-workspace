@@ -204,12 +204,24 @@ class Browser:
             activity = "Activity recorded" if prerequisite in recorded else "No activity recorded"
             prerequisites.append(f'<li>{self.href("course/" + prerequisite, prerequisite)} · {activity}</li>')
         modules = []
+        work = {}
+        for entry in state["work"]:
+            locator = entry["topic"]
+            if locator["course"] == code:
+                key = locator["module"], locator["lesson"]
+                work.setdefault(key, []).append(entry["path"])
+        linked = []
         for module in course["modules"]:
             lessons = "".join(
                 f'<li>{self.href(topic_route(code, module["number"], lesson["ordinal"]), lesson["title"])}</li>'
                 for lesson in module["lessons"]
             )
             modules.append(f'<section><h3>{esc(module["title"])}</h3><ol>{lessons}</ol></section>')
+            for lesson in module["lessons"]:
+                key = module["number"], lesson["ordinal"]
+                if key in work:
+                    link = self.href(topic_route(code, *key), lesson["title"])
+                    linked.append(f'<li>{link}{text_list(work[key])}</li>')
         source = operations.read_course(self.root, code, **self.options)
         assessments = "".join(
             f'<li>{self.href("assessment/" + key, key)}</li>'
@@ -222,6 +234,8 @@ class Browser:
             + (f'<ul>{"".join(prerequisites)}</ul><p>Recorded study activity is a preparation advisory.</p>'
                if prerequisites else "")
             + f'<h2>Course outline</h2>{"".join(modules)}'
+            + f'<h2>Linked course work</h2>'
+            + (f'<ul>{"".join(linked)}</ul>' if linked else "<p>No local work linked to this course yet.</p>")
             + f'<h2>Required assessments</h2><ul>{assessments}</ul>'
         )
 
@@ -294,7 +308,9 @@ class Browser:
             else ""
         )
         return (f'<p>Module coverage · {esc(coverage)}. Resources are optional and links require internet access.</p>'
-                + paragraph(view.get("gap")) + "".join(cards) + alternative)
+                + paragraph(view.get("gap")) + "".join(cards) + alternative
+                + "<p>If a resource is unavailable, continue with the canonical topic source "
+                  "or an available reviewed reference.</p>")
 
     def notes(self) -> tuple[str, str]:
         directory = self.root / "notes"
