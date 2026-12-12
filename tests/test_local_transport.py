@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 import socket
+import subprocess
+import sys
 import tempfile
 from threading import Event, Thread
 from time import monotonic
@@ -14,6 +16,7 @@ from urllib.parse import urlencode
 
 from oee_workspace import launcher, transport
 from oee_workspace.evidence import EvidenceIssue
+from oee_workspace.local import NOTE_RECOVERY
 
 
 class LocalClient:
@@ -89,8 +92,9 @@ class LocalClient:
 class LocalTransportTests(LocalClient, unittest.TestCase):
     def setUp(self):
         self.local_folder()
-        self.selection = {"root": self.root, "source": {"releaseId": "2026.11.1 <release>"},
-                          "lock": None, "store": None}
+        self.selection = {"root": self.root, "source": {
+            "releaseId": "2026.11.1 <release>", "manifestSha256": "a" * 64
+        }, "lock": None, "store": None}
         self.start_server()
         self.addCleanup(self.close_server)
         stub_study = self.enterContext(patch("oee_workspace.browser.StudyWorkspace"))
@@ -137,6 +141,119 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertFalse(self.thread.is_alive())
         self.assertIsNone(self.server.session)
         self.assertIsNone(self.server.csrf)
+
+    def test_note_preserves_external_save_at_the_move_boundary(self):
+        self.sign_in()
+        note = self.follow(self.submit("new-note", filename="race.md", text="original"))
+        target = self.root / "notes" / "race.md"
+        original_rename = os.rename
+
+        def rename(source, destination):
+            if source == target:
+                target.write_bytes(b"external save")
+            return original_rename(source, destination)
+
+        with patch("oee_workspace.local.os.rename", side_effect=rename):
+            status, _, screen = self.submit("edit-note", filename=target.name,
+                                            revision=self.revision(note), text="browser draft")
+        self.assertEqual(status, 409)
+        self.assertIn("Saved copies are in", screen)
+        self.assertEqual(target.read_bytes(), b"external save")
+        recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
+        self.assertEqual((recovery / "previous.md").read_bytes(), b"external save")
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"browser draft")
+
+    def test_note_preserves_external_save_at_the_publication_boundary(self):
+        self.sign_in()
+        note = self.follow(self.submit("new-note", filename="race.md", text="original"))
+        target = self.root / "notes" / "race.md"
+        original_link = os.link
+
+        def link(source, destination):
+            if destination == target:
+                self.assertFalse(target.exists())
+                target.write_bytes(b"external save")
+            return original_link(source, destination)
+
+        with patch("oee_workspace.local.os.link", side_effect=link):
+            status, _, screen = self.submit("edit-note", filename=target.name,
+                                            revision=self.revision(note), text="browser draft")
+        self.assertEqual(status, 409)
+        self.assertIn("Saved copies are in", screen)
+        self.assertEqual(target.read_bytes(), b"external save")
+        recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
+        self.assertEqual((recovery / "previous.md").read_bytes(), b"original")
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"browser draft")
+
+    def test_note_retains_the_draft_when_an_editor_saves_after_publication(self):
+        self.sign_in()
+        note = self.follow(self.submit("new-note", filename="race.md", text="original"))
+        target = self.root / "notes" / "race.md"
+        original_link = os.link
+
+        def link(source, destination):
+            original_link(source, destination)
+            if destination == target:
+                target.write_bytes(b"external save")
+
+        with patch("oee_workspace.local.os.link", side_effect=link):
+            status, _, screen = self.submit("edit-note", filename=target.name,
+                                            revision=self.revision(note), text="browser draft")
+        self.assertEqual(status, 409)
+        self.assertIn("Saved copies are in", screen)
+        self.assertEqual(target.read_bytes(), b"external save")
+        recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
+        self.assertEqual((recovery / "previous.md").read_bytes(), b"original")
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"browser draft")
+
+    def test_note_save_interruption_leaves_recoverable_versions_and_allows_retry(self):
+        self.sign_in()
+        script = """
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from oee_workspace.local import save_note_at_revision
+
+rename = os.rename
+
+def interrupt(source, destination):
+    if sys.argv[3] == "after-move":
+        rename(source, destination)
+    os._exit(23)
+
+with patch("oee_workspace.local.os.rename", side_effect=interrupt):
+    save_note_at_revision(Path(sys.argv[1]), Path("notes") / sys.argv[2], b"original", b"interrupted draft")
+"""
+        for filename, stage in (("before.md", "before-move"), ("after.md", "after-move")):
+            with self.subTest(stage=stage):
+                self.follow(self.submit("new-note", filename=filename, text="original"))
+                result = subprocess.run([sys.executable, "-c", script, str(self.root), filename, stage],
+                                        capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, 23, result.stderr.decode(errors="replace"))
+
+        self.close_server()
+        self.start_server()
+        self.sign_in()
+        self.assertIn("Recover a note after an interrupted or conflicting save", self.get("notes")[2])
+
+        recovery, = (self.root / NOTE_RECOVERY / "before.md").iterdir()
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"interrupted draft")
+        before = self.get("notes/before.md")[2]
+        self.assertIn("original", before)
+        self.follow(self.submit("edit-note", filename="before.md",
+                                revision=self.revision(before), text="saved after restart"))
+        self.assertEqual((self.root / "notes" / "before.md").read_bytes(), b"saved after restart")
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"interrupted draft")
+
+        recovery, = (self.root / NOTE_RECOVERY / "after.md").iterdir()
+        self.assertFalse((self.root / "notes" / "after.md").exists())
+        self.assertEqual((recovery / "draft.md").read_bytes(), b"interrupted draft")
+        self.assertEqual((recovery / "previous.md").read_bytes(), b"original")
+        # Recover into a separate note as described by the Notes page.
+        self.follow(self.submit("new-note", filename="recovered.md",
+                                text=(recovery / "previous.md").read_text(encoding="utf-8")))
+        self.assertEqual((self.root / "notes" / "recovered.md").read_bytes(), b"original")
 
     def test_request_identity_and_user_intent_are_required(self):
         self.assertEqual(self.request("GET", "/", headers={"Host": "unexpected.invalid"})[0], 403)
@@ -336,6 +453,30 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 422)
         self.assertIn("disagrees with selected workspace lock", unavailable)
         self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
+
+    def test_home_uses_selected_topic_resources_assessment_work_and_release_identity(self):
+        source = self.selection["source"]
+        _, _, home = self.get("")
+        self.assertIn(f'Curriculum release <code>{source["releaseId"]}</code>', home)
+        self.assertIn(f'Manifest SHA-256 <code>{source["manifestSha256"]}</code>', home)
+        status, _, topic = self.get("topic/SEF1/1/6")
+        self.assertEqual(status, 200)
+        resource_notice = "No reviewed resource is linked to this topic"
+        self.assertIn(resource_notice, topic)
+        self.follow(self.submit("select", course="SEF1", module="1",
+                                lesson="6", revision=self.revision(topic)))
+        home = self.get("")[2]
+        self.assertIn("Resume Addresses and Values", home)
+        self.assertIn(resource_notice, home)
+        self.assertIn("Read SEF1-AS1 requirements", home)
+        self.assertIn("No valid attempt recorded for this release", home)
+        self.assertIn("Study activity is still unrecorded", home)
+
+        self.follow(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1"))
+        home = self.get("")[2]
+        self.assertIn("Review SEF1-AS1 attempts", home)
+        self.assertIn("Some required outcomes still have no reported evaluation", home)
+        self.assertIn("Study activity is still unrecorded", home)
 
     def test_assessment_attempts_and_explicit_json_export(self):
         status, _, manual = self.get("assessment/SEF4-AS1")

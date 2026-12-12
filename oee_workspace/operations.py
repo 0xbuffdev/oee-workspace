@@ -169,7 +169,9 @@ def topic_resources(code: str, identity: dict, module: int, lesson: int, *,
             })
     except (KeyError, ValueError, UnicodeError, OSError) as exc:
         invalid("canonical resource catalogue could not be read: " + str(exc)[:350], "WSC005")
-    return {**view, "coverage": section["coverage"], "gap": section.get("gap")}
+    notice = ("Reviewed optional resources are available for this topic." if view["resources"]
+              else "No reviewed resource is linked to this topic. Continue with the canonical topic source.")
+    return {**view, "notice": notice, "coverage": section["coverage"], "gap": section.get("gap")}
 
 
 def read_course(root: Path, code: str, *, lock: Path | None = None,

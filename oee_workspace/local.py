@@ -5,6 +5,7 @@ Existing-file updates require explicit revision checks.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import os
 import stat
 import re
@@ -17,6 +18,15 @@ class PublicationError(Exception):
 
 class PublicationConflict(PublicationError):
     pass
+
+
+class NoteSaveConflict(PublicationConflict):
+    def __init__(self, message: str, recovery: Path):
+        super().__init__(message)
+        self.recovery = recovery
+
+
+NOTE_RECOVERY = Path("notes") / ".oee-note-saves"
 
 def exists(path: Path) -> bool:
     return os.path.lexists(path)
@@ -240,3 +250,62 @@ def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes
                 temporary.unlink(missing_ok=True)
         finally:
             guard.unlink(missing_ok=True)
+
+
+def save_note_at_revision(root: Path, rel: Path, previous: bytes, data: bytes) -> None:
+    """Save a browser draft and retain the inode displaced by an external editor race."""
+    if rel.parent != Path("notes") or rel.suffix != ".md":
+        raise PublicationError("provide one relative Markdown filename in notes")
+    inspect_destination(root, rel)
+    versions = NOTE_RECOVERY / rel.name
+    safe_parents(root, versions / "draft.md")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    folder = Path(tempfile.mkdtemp(prefix=f"{stamp}-", dir=root / versions))
+    recovery = folder.relative_to(root)
+    draft = folder / "draft.md"
+    displaced = recovery / "previous.md"
+
+    # Keep an independent snapshot of the intended bytes. The published inode
+    # can subsequently be changed in place by an editor.
+    with draft.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+    def matches(path: Path, snapshot: bytes) -> bool:
+        with inspect_destination(root, path).open("rb") as stream:
+            return stream.read(len(snapshot) + 1) == snapshot
+
+    # Moving to a fresh name retains whatever inode was at the note path at
+    # that instant, including writes made after the form revision was checked.
+    try:
+        target = inspect_destination(root, rel)
+        os.rename(target, root / displaced)
+    except (OSError, PublicationError) as exc:
+        raise NoteSaveConflict("The note could not be moved for saving. Check the current file.",
+                               recovery) from exc
+
+    try:
+        if not matches(displaced, previous):
+            raise PublicationConflict("The note was edited during the save.")
+        # If an editor recreated the note after the move, publication fails
+        # without replacing it. Restore the displaced note only into an empty path.
+        publish_file_new(root, rel, data)
+    except (OSError, PublicationError) as exc:
+        try:
+            retained = inspect_destination(root, displaced)
+            if not exists(inspect_destination(root, rel)):
+                os.link(retained, target)
+        except (OSError, PublicationError):
+            # The recovery directory still holds both versions.
+            pass
+        raise NoteSaveConflict("The note could not be saved over the current file.", recovery) from exc
+
+    # An editor with an open descriptor can still modify the displaced inode.
+    # Keep it permanently recoverable even if that write happens after we return.
+    try:
+        unchanged = matches(displaced, previous) and matches(rel, data)
+    except (PublicationError, OSError):
+        unchanged = False
+    if not unchanged:
+        raise NoteSaveConflict("A file changed during the save. Check the current note.", recovery)
