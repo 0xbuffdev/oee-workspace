@@ -87,10 +87,21 @@ a different curriculum lock needs its own supported installation.
 Start the command in an interactive terminal. Enter the one-time code shown
 there into the browser. If the default browser does not open, use the
 printed local URL manually. An unused code expires after five minutes.
-Restart the launcher to pair another browser. The session page shows the
-selected folder and release, and can create a Markdown note under `notes/`.
-Use **Stop Workspace** or press Ctrl+C in the terminal to close the
-listener and invalidate the session.
+Restart the launcher to pair another browser. Open **Curriculum** to browse
+programs and follow a course outline. Set a current topic to resume it from
+**Home** next time. Topic pages show objectives, optional reviewed resources,
+and a form for linking existing local work.
+
+Use **Notes** to create and edit small UTF-8 Markdown files in `notes/`.
+Course pages link to the published requirements before you start an
+assessment attempt. Use **Evidence** to find recorded attempts and export
+selected records to a new JSON file in `exports/`. Review the exported
+text before sharing it. Canonical source and resource links require internet
+access when opened. The local workflow uses the verified installed source.
+
+Use **Workspace settings** on Home to see the selected folder and release,
+change the theme, or select **Stop Workspace**. Ctrl+C in the terminal also
+closes the listener and invalidates the session.
 
 Use `--prototype` to check the folder and source without starting the
 listener. For CLI work, pass `--store ../oee-runtime/store` and the learner
@@ -106,12 +117,13 @@ Origin on every POST. The pairing code travels in the POST body. Pairing
 sets an HttpOnly, SameSite session cookie scoped to a per-launch path.
 The session cookie and a separate form token are required for every
 write. Responses suppress caching and cross-origin referrers and apply a
-content policy that allows only same-origin forms. The server serves its
-fixed HTML pages and closes each connection after one bounded request.
+content policy that allows same-origin forms and the local stylesheet.
+Each connection serves one bounded request.
 
-The server handles one request at a time. It restricts note creation to
-one relative Markdown filename under the selected folder's `notes/`
-directory and uses the existing no-clobber writer. Each launch owns its
+The server handles one request at a time. Browser note editing uses one
+Markdown filename under the selected folder's `notes/` directory. New files
+use no-clobber writes. Study, note and attempt edits check the version shown
+in the form before saving. Each launch owns its
 port and credentials. Stop each session from its browser page or terminal.
 The session assumes a trusted OS account and browser. A local process
 that can read terminal output, inspect browser memory or modify learner
@@ -144,8 +156,7 @@ files. Never remove a learner directory as part of software uninstall.
 Use the source ZIP and dedicated Python runtime. The standard library
 supplies acquisition, browser launch and the HTTP listener. The approved
 Toolkit, cryptography, cffi and pycparser remain the runtime dependencies.
-WS-I21 owns the full learner interface and WS-I23 owns novice and release
-verification.
+WS-I23 owns novice and release verification.
 
 The official smoke workflow exercises fresh installation from fixed releases,
 offline install from the acquired cache, the launcher prototype and

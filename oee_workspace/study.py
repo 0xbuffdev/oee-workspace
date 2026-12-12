@@ -154,6 +154,15 @@ def topic_key(locator: dict) -> tuple:
     return locator["course"], locator["courseSha256"], locator["module"], locator["lesson"]
 
 
+def next_lesson(course: dict, module: int, lesson: int) -> tuple[int, dict] | None:
+    """Find the next entry in published order, including across module boundaries."""
+    outline = ((row["number"], child) for row in course["modules"] for child in row["lessons"])
+    for number, entry in outline:
+        if (number, entry["ordinal"]) == (module, lesson):
+            return next(outline, None)
+    return None
+
+
 class StudyWorkspace:
     """One selected learner root and immutable curriculum release."""
     def __init__(self, root: Path, lock: Path | None = None, store: Path | None = None):
@@ -232,7 +241,7 @@ class StudyWorkspace:
         state, revision = self._read(document["source"], courses)
         return courses, state, revision
 
-    def resume(self) -> dict:
+    def resume(self, *, include_resource_notice: bool = True) -> dict:
         """Return the exact selected topic, with resource and prerequisite notices."""
         document, courses = self._navigation()
         state, revision = self._read(document["source"], courses)
@@ -240,20 +249,25 @@ class StudyWorkspace:
         view = {"state": state, "revision": revision, "topic": None}
         if selection is None:
             view["startingCourses"] = [
-                {"program": program["code"], "course": program["courses"][0]["code"]}
+                {"program": program["code"], "programTitle": program["title"],
+                 "course": program["courses"][0]["code"],
+                 "courseTitle": program["courses"][0]["title"]}
                 for program in document["programs"]
             ]
             return view
         course, module, lesson = topic(courses, selection)
         identity = {**state["source"], "courseSha256": course["courseSha256"]}
-        try:
-            _, notice = study_guide(course["code"], {"source": identity}, self.lock, self.store)
-        except EvidenceIssue as exc:
-            notice = "Optional study guide unavailable: " + str(exc)
+        notice = None
+        if include_resource_notice:
+            try:
+                _, notice = study_guide(course["code"], {"source": identity}, self.lock, self.store)
+            except EvidenceIssue as exc:
+                notice = "Optional study guide unavailable: " + str(exc)
         recorded = {entry["course"] for entry in state["activity"]}
         view["topic"] = {
             "course": course["title"], "module": module["title"], "lesson": lesson,
             "resourceNotice": notice,
+            "nextLesson": next_lesson(course, selection["module"], selection["lesson"]),
             "prerequisites": course["prerequisites"],
             "publishedPrerequisiteText": course["prerequisiteText"],
             "prerequisiteCoursesWithRecordedActivity": [
@@ -261,6 +275,19 @@ class StudyWorkspace:
             ],
         }
         return view
+
+    def outline(self, code: str, locator: tuple[int, int] | None = None) -> dict:
+        """Read the canonical course outline and optional exact topic with its study state."""
+        courses, state, revision = self._snapshot()
+        course = courses.get(code)
+        if course is None:
+            incomplete("course is unavailable in the selected release", "WSS002")
+        selected = None
+        if locator is not None:
+            _, module, lesson = topic(courses, {"course": code, "courseSha256": course["courseSha256"],
+                                                "module": locator[0], "lesson": locator[1]})
+            selected = (module, lesson)
+        return {"course": course, "state": state, "revision": revision, "topic": selected}
 
     def _save(self, state: dict, revision: str, expected: str) -> str:
         if expected != revision:
