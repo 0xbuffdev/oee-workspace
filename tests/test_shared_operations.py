@@ -1,5 +1,6 @@
 """Direct application operations use the same offline domain as the CLI."""
 from contextlib import redirect_stdout
+from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
@@ -90,6 +91,126 @@ class SharedOperationsTests(unittest.TestCase):
         with self.assertRaises(ev.EvidenceIssue):
             ops.export_attempts(self.root, [report["attemptId"]], output)
         self.assertEqual([path.read_bytes() for path in paths], original)
+
+    def test_attempt_update_preserves_provenance_and_optional_fields(self):
+        relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        filename = self.root / relative
+        original = json.loads(filename.read_bytes())
+        original["assistance"] = {"declaredMode": "collaborative", "summary": "Peer discussion"}
+        original["artifacts"] = [{"kind": "external-url", "value": "https://example.org/report"}]
+        filename.write_text(json.dumps(original), encoding="utf-8")
+        work = self.root / "report.md"
+        work.write_bytes(b"Original learner work")
+
+        opened = ops.read_attempt(self.root, relative)
+        self.assertEqual(opened["evaluationState"], "unevaluated")
+        saved = ops.update_attempt(self.root, relative, expected_revision=opened["revision"],
+                                   artifact_paths=["report.md"], observations=[("self-note", "Tested")])
+        self.assertEqual(saved["artifacts"][1]["sha256"], sha256(work.read_bytes()).hexdigest())
+        self.assertEqual(saved["artifacts"][0], original["artifacts"][0])
+        self.assertEqual(saved["observations"], [{"kind": "self-note", "summary": "Tested"}])
+        self.assertEqual(saved["evaluationState"], "unevaluated")
+        after = json.loads(filename.read_bytes())
+        for key in ("attemptId", "recordedAt", "course", "assessmentId", "assistance"):
+            self.assertEqual(after[key], original[key])
+
+    def test_attempt_evaluation_declares_scope_and_remains_explicit(self):
+        export = valid_export()
+        second = {**export["outcomes"][0], "id": "SEF1-O2"}
+        export["outcomes"].append(second)
+        export["assessments"][0]["outcomeIds"].append(second["id"])
+        export["coverage"][second["id"]] = ["SEF1-AS1"]
+        def selected_export(*_):
+            return export
+
+        with patch.object(FakeReader, "read_pinned_export", side_effect=selected_export):
+            relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1",
+                                          outcome_ids=["SEF1-O1"])["path"]
+            view = ops.read_attempt(self.root, relative)
+            self.assertEqual(view["outcomeIds"], ["SEF1-O1"])
+            self.assertEqual(view["assessmentOutcomeIds"], ["SEF1-O1", "SEF1-O2"])
+            for decision in ("met", "not-met", "insufficient"):
+                view = ops.update_attempt(
+                    self.root, relative, expected_revision=view["revision"],
+                    evaluation=ops.ReportedEvaluation(decision, "self", "Learner",
+                                                      "Checked the stated criteria", "One outcome"),
+                )
+                self.assertEqual(view["evaluationState"], f"reported-{decision}")
+                self.assertFalse(view["review"]["reviewerIdentityVerified"])
+            with self.assertRaisesRegex(ev.EvidenceIssue, "outcome scope"):
+                ops.update_attempt(self.root, relative, expected_revision=view["revision"],
+                                   outcome_ids=["SEF1-O1", "SEF1-O2"])
+            view = ops.update_attempt(self.root, relative, expected_revision=view["revision"],
+                                      outcome_ids=["SEF1-O2"], clear_evaluation=True)
+            self.assertEqual(view["evaluationState"], "unevaluated")
+            self.assertEqual(view["outcomeIds"], ["SEF1-O2"])
+
+    def test_invalid_attempt_updates_and_stale_writes_preserve_bytes(self):
+        relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        filename = self.root / relative
+        before = filename.read_bytes()
+        revision = sha256(before).hexdigest()
+        for edits, diagnostic in (
+            ({"artifact_paths": ["../outside.md"]}, "traverse"),
+            ({"artifact_paths": ["missing.md"]}, "does not exist"),
+            ({"outcome_ids": ["SEF1-O9"]}, "not evaluated"),
+            ({"evaluation": ops.ReportedEvaluation("met", "automated", "CI", "Passed", "")},
+             "automated observations"),
+        ):
+            with self.subTest(edits=edits), self.assertRaisesRegex(ev.EvidenceIssue, diagnostic):
+                ops.update_attempt(self.root, relative, expected_revision=revision, **edits)
+            self.assertEqual(filename.read_bytes(), before)
+
+        record = json.loads(before)
+        work = self.root / "report.md"
+        work.write_bytes(b"Modified work")
+        record["artifacts"] = [{"kind": "relative-path", "value": "report.md", "sha256": "a" * 64}]
+        altered = json.dumps(record).encode("utf-8")
+        filename.write_bytes(altered)
+        with self.assertRaisesRegex(ev.EvidenceIssue, "changed"):
+            ops.update_attempt(self.root, relative, expected_revision=revision,
+                               observations=[("self-note", "Stale")])
+        with self.assertRaisesRegex(ev.EvidenceIssue, "sha256 does not match"):
+            ops.update_attempt(self.root, relative, expected_revision=sha256(altered).hexdigest(),
+                               observations=[("self-note", "Current")])
+        self.assertEqual(filename.read_bytes(), altered)
+
+    def test_attempt_conflicts_and_duplicate_ids_preserve_prior_bytes(self):
+        relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        filename = self.root / relative
+        before = filename.read_bytes()
+        revision = sha256(before).hexdigest()
+        guard = filename.with_name(f".{filename.name}.lock")
+        guard.touch()
+        with self.assertRaisesRegex(ev.EvidenceIssue, "in progress"):
+            ops.update_attempt(self.root, relative, expected_revision=revision,
+                               observations=[("self-note", "Conflicting write")])
+        guard.unlink()
+        with patch("oee_workspace.local.os.replace", side_effect=OSError("interrupted")):
+            with self.assertRaisesRegex(OSError, "interrupted"):
+                ops.update_attempt(self.root, relative, expected_revision=revision,
+                                   observations=[("self-note", "Interrupted write")])
+        self.assertEqual(list(filename.parent.iterdir()), [filename])
+        duplicate = filename.parent.with_name("SEF1-AS2") / filename.name
+        duplicate.parent.mkdir()
+        duplicate.write_bytes(before)
+        with self.assertRaisesRegex(ev.EvidenceIssue, "UUID exists"):
+            ops.update_attempt(self.root, relative, expected_revision=revision,
+                               observations=[("self-note", "Duplicate identity")])
+        self.assertEqual(filename.read_bytes(), before)
+        self.assertEqual(duplicate.read_bytes(), before)
+
+    def test_manual_edit_during_staging_is_preserved(self):
+        relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        filename = self.root / relative
+        before = filename.read_bytes()
+        manually_edited = before + b"\n"
+        with patch("oee_workspace.local.os.fsync", side_effect=lambda fd: filename.write_bytes(manually_edited)):
+            with self.assertRaisesRegex(ev.EvidenceIssue, "changed during"):
+                ops.update_attempt(self.root, relative, expected_revision=sha256(before).hexdigest(),
+                                   observations=[("self-note", "Workspace update")])
+        self.assertEqual(filename.read_bytes(), manually_edited)
+        self.assertEqual(list(filename.parent.iterdir()), [filename])
 
     def test_home_relative_store_is_expanded_and_frozen_across_cwd_change(self):
         import os

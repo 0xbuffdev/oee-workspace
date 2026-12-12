@@ -6,24 +6,35 @@ No argument parsing, console output, HTTP, or new runtime dependencies here.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
+from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
+from urllib.parse import quote
 from uuid import uuid4
 
 from .evidence import (
-    COURSE, EvidenceIssue, EvidenceService, incomplete, invalid, load_reader,
-    record_shape, resolve_lock,
+    COURSE, HASH, MAX_RECORD_BYTES, EvidenceIssue, EvidenceService, artifact_digest,
+    incomplete, invalid, load_reader, load_record_snapshot, record_shape,
+    relative_artifact, resolve_lock, review_state, safe_file,
 )
-from .local import PublicationError, exists, inspect_destination, publish_file_new, workspace_root
+from .local import (
+    PublicationConflict, PublicationError, exists, inspect_destination, publish_file_new,
+    replace_file_at_revision, workspace_root,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
 MAPS = ROOT / "resources" / "mappings"
+EXPORT_PRIVACY_NOTICE = "Review user-authored text for private data before sharing."
 
 
 def source(service: EvidenceService, code: str) -> dict:
@@ -277,7 +288,12 @@ def check_resource_map(root: Path, path: Path, *, lock: Path | None = None,
     return {"mapping": mapping, "warningCount": len(findings.warnings)}
 
 
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def create_attempt(root: Path, course: str, assessment_id: str, *,
+                   outcome_ids: Sequence[str] | None = None,
                    lock: Path | None = None, store: Path | None = None) -> dict:
     """Create a new source-bound unevaluated attempt; never edit a prior one."""
     root = learner_root(root)
@@ -296,23 +312,23 @@ def create_attempt(root: Path, course: str, assessment_id: str, *,
     payload = {
         "schemaVersion": 2,
         "attemptId": ident,
-        "recordedAt": datetime.now(timezone.utc).replace(microsecond=0)
-        .isoformat().replace("+00:00", "Z"),
+        "recordedAt": utc_now(),
         "course": {
             "repository": checked["source"]["repository"],
             "releaseId": checked["source"]["releaseId"],
             "manifestSha256": checked["source"]["manifestSha256"],
             "courseSha256": checked["source"]["courseSha256"],
-            "specification": "v0.2.0",
+            "specification": checked["source"]["specification"],
             "path": checked["source"]["coursePath"], "code": code,
         },
         "assessmentId": assessment_id,
-        "outcomeIds": list(assessment["outcomeIds"]),
+        "outcomeIds": list(assessment["outcomeIds"] if outcome_ids is None else outcome_ids),
         "artifacts": [], "observations": [], "evaluation": None,
     }
     record_shape(payload)
     relative = (Path("evidence") / program / code / assessment_id /
                 f"{ident}.json")
+    service.validate_source(payload, relative, check_duplicates=False)
     try:
         publish_file_new(root, relative,
                          (json.dumps(payload, sort_keys=True, indent=2)
@@ -321,6 +337,105 @@ def create_attempt(root: Path, course: str, assessment_id: str, *,
         invalid(str(exc), "WSC004")
     return {"path": relative, "course": code,
             "releaseId": checked["source"]["releaseId"], "assessmentId": assessment_id}
+
+
+@dataclass(frozen=True)
+class ReportedEvaluation:
+    """Evaluation details explicitly supplied by the learner or a reviewer."""
+
+    decision: str
+    evaluator_kind: str
+    reviewer_label: str
+    criteria_summary: str
+    limitations: str
+    reviewed_at: str | None = None
+
+    def record(self) -> dict:
+        return {"decision": self.decision, "evaluatorKind": self.evaluator_kind,
+                "reviewerLabel": self.reviewer_label, "criteriaSummary": self.criteria_summary,
+                "limitations": self.limitations,
+                "reviewedAt": utc_now() if self.reviewed_at is None else self.reviewed_at}
+
+
+def attempt_view(record: dict, relative: Path, raw: bytes, assessment: dict) -> dict:
+    decision = record["evaluation"]["decision"] if record["evaluation"] else None
+    return {
+        "path": relative, "revision": sha256(raw).hexdigest(),
+        "attemptId": record["attemptId"], "recordedAt": record["recordedAt"],
+        "source": record["course"], "assessmentId": record["assessmentId"],
+        "outcomeIds": record["outcomeIds"], "assessmentOutcomeIds": assessment["outcomeIds"],
+        "artifacts": record["artifacts"], "observations": record["observations"],
+        "assistance": record.get("assistance"), "evaluation": record["evaluation"],
+        "review": review_state(record),
+        "evaluationState": f"reported-{decision}" if decision else "unevaluated",
+    }
+
+
+def read_attempt(root: Path, path: Path, *, lock: Path | None = None,
+                 store: Path | None = None) -> dict:
+    """Open a verified attempt for display or an explicit revision-checked edit."""
+    service = EvidenceService(learner_root(root), lock, store)
+    record, relative, raw = load_record_snapshot(service.workspace, path)
+    assessment = service.validate_source(record, relative)
+    service.validate_artifacts(record)
+    return attempt_view(record, relative, raw, assessment)
+
+
+def update_attempt(root: Path, path: Path, *, expected_revision: str,
+                   artifact_paths: Sequence[str] = (),
+                   observations: Sequence[tuple[str, str]] = (),
+                   outcome_ids: Sequence[str] | None = None,
+                   evaluation: ReportedEvaluation | None = None,
+                   clear_evaluation: bool = False, lock: Path | None = None,
+                   store: Path | None = None) -> dict:
+    """Apply an explicit edit to a single verified learner-owned attempt."""
+    if type(expected_revision) is not str or not HASH.fullmatch(expected_revision):
+        invalid("provide the revision shown when opening the attempt", "WSC011")
+    if evaluation is not None and clear_evaluation:
+        invalid("choose either a reported evaluation or clearing the evaluation", "WSC011")
+    if not (artifact_paths or observations or outcome_ids is not None or evaluation or clear_evaluation):
+        invalid("provide at least one attempt edit", "WSC011")
+
+    service = EvidenceService(learner_root(root), lock, store)
+    record, relative, previous = load_record_snapshot(service.workspace, path)
+    if sha256(previous).hexdigest() != expected_revision:
+        raise EvidenceIssue("WSC011", "conflict", "attempt changed; reopen it before saving")
+
+    prior_scope = record["outcomeIds"]
+    if outcome_ids is not None:
+        record["outcomeIds"] = list(outcome_ids)
+    if evaluation is not None:
+        record["evaluation"] = evaluation.record()
+    elif clear_evaluation:
+        record["evaluation"] = None
+
+    record["observations"].extend({"kind": kind, "summary": summary}
+                                  for kind, summary in observations)
+    existing = {item["value"] for item in record["artifacts"] if item["kind"] == "relative-path"}
+    for value in artifact_paths:
+        artifact = relative_artifact(value)
+        if artifact == relative:
+            invalid("an attempt cannot reference itself as a work file", "WSE004")
+        if value not in existing:
+            filename, _ = safe_file(service.workspace, artifact)
+            record["artifacts"].append({"kind": "relative-path", "value": value,
+                                        "sha256": artifact_digest(filename)})
+            existing.add(value)
+
+    record_shape(record)
+    if (record["evaluation"] is not None and evaluation is None
+            and set(record["outcomeIds"]) != set(prior_scope)):
+        invalid("report or clear the evaluation when changing its outcome scope", "WSC011")
+    assessment = service.validate_source(record, relative)
+    service.validate_artifacts(record)
+    updated = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    if len(updated) > MAX_RECORD_BYTES:
+        invalid("evidence record exceeds local size limit")
+    try:
+        replace_file_at_revision(service.workspace, relative, previous, updated)
+    except PublicationConflict as exc:
+        raise EvidenceIssue("WSC011", "conflict", str(exc)) from exc
+    return attempt_view(record, relative, updated, assessment)
 
 
 def check_attempt(root: Path, path: Path, *, lock: Path | None = None,
@@ -384,19 +499,28 @@ def export_attempts(root: Path, attempts: list[str], output: Path, *,
 def read_assessment_context(root: Path, code: str, *,
                             lock: Path | None = None, store: Path | None = None) -> dict:
     """Read original source-bound requirements; never grade or write records."""
-    from .evidence import load_reader
+    context, _ = verified_assessment_context(root, code, lock, store)
+    return context
+
+
+@lru_cache(maxsize=1)
+def assessment_context_checker() -> dict:
+    return runpy.run_path(str(ROOT / "scripts/verify-assessment-context.py"))
+
+
+def verified_assessment_context(root: Path, code: str, lock: Path | None,
+                                store: Path | None) -> tuple[dict, dict]:
     reader = load_reader()
     consumer = reader.load_consumer()
     lock = resolve_lock(learner_root(root), lock)
     try:
         expected = consumer.load_lock(lock)
         raw = reader.read_pinned_export(lock, store, code)
-        consumer.check_export(raw, expected)
+        checked = consumer.check_export(raw, expected)
         if raw["course"]["code"] != code:
             raise ValueError("wrong course returned")
         context = reader.read_pinned_artifact(lock, store, code, "assessment-context")
-        import runpy
-        checker = runpy.run_path(str(ROOT / "scripts/verify-assessment-context.py"))
+        checker = assessment_context_checker()
         manifest = reader.read_pinned_artifact(lock, store, code, "manifest")
         hashes = checker["manifest_hashes"](raw["source"], manifest)
         checker["check_context"](context, raw, hashes)
@@ -404,4 +528,49 @@ def read_assessment_context(root: Path, code: str, *,
         incomplete("assessment context unavailable: " + str(exc), "WSC003")
     except (consumer.ContractError, ValueError, OSError, TypeError, KeyError) as exc:
         invalid("assessment context rejected: " + str(exc), "WSC005")
-    return context
+    return context, checked
+
+
+def read_assessment_requirements(root: Path, code: str, assessment_id: str, *,
+                                 lock: Path | None = None, store: Path | None = None) -> dict:
+    """Project original assessment text and its reviewed applicability for one assessment."""
+    context, checked = verified_assessment_context(root, code, lock, store)
+    assessment = checked["assessments"].get(assessment_id)
+    if assessment is None or not assessment["required"]:
+        invalid("assessment is not a required summative assessment in this OEE course", "WSC005")
+    ref = next(item for item in context["assessments"] if item["assessmentId"] == assessment_id)
+    identity = context["source"]
+    source_base = f"https://github.com/{identity['repository']}/blob/{identity['originCommit']}/"
+    documents = {
+        doc["path"]: {**doc, "sourceUrl": source_base + quote(doc["path"], safe="/")}
+        for doc in context["documents"] if doc["path"] in ref["sourcePaths"]
+    }
+    requirements = []
+    optional = []
+    split_lines = assessment_context_checker()["lines"]
+    for row in context["reviewedRanges"]:
+        location = row["location"]
+        path, start, end = (location[field] for field in ("path", "startLine", "endLine"))
+        if path not in documents or (row["kind"] != "optional-practice"
+                                     and assessment_id not in row["assessmentIds"]):
+            continue
+        document = documents[path]
+        excerpt = {**row, "markdown": "".join(split_lines(document["markdown"])[start - 1:end]),
+                   "sourceUrl": f"{document['sourceUrl']}#L{start}-L{end}"}
+        (optional if row["kind"] == "optional-practice" else requirements).append(excerpt)
+
+    indexed = any(row["kind"] == "assessment-definition" for row in requirements)
+    return {
+        "source": identity, "assessmentId": assessment_id,
+        "work": assessment["work"], "criteria": assessment["criteria"],
+        "evidence": assessment["evidence"], "outcomeIds": assessment["outcomeIds"],
+        "applicability": "source-indexed" if indexed else "manual-resolution-required",
+        "interpretationNotice": None if indexed else (
+            "Review the full original course and linked briefs to determine which shared "
+            "requirements apply. Separate required work from optional practice before evaluating."
+        ),
+        "sourceLinks": [doc["sourceUrl"] for doc in documents.values()],
+        "reviewedRequirements": requirements if indexed else [],
+        "optionalPractice": optional,
+        "documents": [] if indexed else list(documents.values()),
+    }

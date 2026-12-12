@@ -87,6 +87,7 @@ def resources_check(args) -> None:
 
 def evidence_init(args) -> None:
     result = ops.create_attempt(args.dest, args.course, args.assessment,
+                                outcome_ids=args.outcome,
                                 lock=args.lock, store=args.store)
     print(f"Created a new unreviewed evidence attempt: {result['path'].as_posix()}")
     print(f"Source: {result['course']} @ {result['releaseId']}; assessment: {result['assessmentId']}")
@@ -107,6 +108,82 @@ def evidence_check(args) -> None:
     if report["review"]["decision"] is not None:
         print("  Reported limitations: " + json.dumps(report["review"]["limitations"]))
     print("  Educational achievement: not determined")
+
+
+def evidence_requirements(args) -> None:
+    view = ops.read_assessment_requirements(args.dest, args.course, args.assessment,
+                                            lock=args.lock, store=args.store)
+    output = [
+        f"{view['assessmentId']} @ {view['source']['releaseId']}",
+        "Work", view["work"], "Criteria", view["criteria"], "Evidence", view["evidence"],
+        "Outcomes assessed: " + ", ".join(view["outcomeIds"]),
+    ]
+    if view["interpretationNotice"]:
+        output.append(view["interpretationNotice"])
+    for heading, rows in (
+        ("Reviewed requirements", view["reviewedRequirements"]),
+        ("Optional practice", view["optionalPractice"]),
+        ("Original documents", view["documents"]),
+    ):
+        if rows:
+            output.append(heading)
+            for row in rows:
+                output.extend((row["sourceUrl"], row["markdown"].rstrip("\n")))
+    output.extend(("Source links", *view["sourceLinks"]))
+    sys.stdout.buffer.write(("\n\n".join(output) + "\n").encode("utf-8"))
+
+
+def print_attempt(view: dict) -> None:
+    output = [
+        f"Attempt: {view['path'].as_posix()}",
+        f"Revision: {view['revision']}",
+        f"Assessment: {view['assessmentId']} @ {view['source']['releaseId']}",
+        f"Recorded: {view['recordedAt']}",
+        "Outcomes addressed: " + ", ".join(view["outcomeIds"]),
+        "Outcomes assessed by the published requirements: " + ", ".join(view["assessmentOutcomeIds"]),
+        f"Evaluation: {view['evaluationState']}",
+    ]
+    for artifact in view["artifacts"]:
+        output.append(f"Artifact ({artifact['kind']}): {artifact['value']}")
+    for observation in view["observations"]:
+        output.append(f"Observation ({observation['kind']}): {observation['summary']}")
+    if view["assistance"] is not None:
+        assistance = view["assistance"]
+        output.append(f"Assistance ({assistance['declaredMode']}): {assistance['summary']}")
+    if view["evaluation"] is not None:
+        evaluation = view["evaluation"]
+        output.extend([
+            f"Reported evaluator: {evaluation['reviewerLabel']} ({evaluation['evaluatorKind']})",
+            f"Reported review date: {evaluation['reviewedAt']}",
+            f"Criteria summary: {evaluation['criteriaSummary']}",
+            f"Reported limitations: {evaluation['limitations']}",
+        ])
+    sys.stdout.buffer.write(("\n".join(output) + "\n").encode("utf-8"))
+
+
+def evidence_show(args) -> None:
+    print_attempt(ops.read_attempt(args.dest, args.path, lock=args.lock, store=args.store))
+
+
+def evidence_update(args) -> None:
+    report = None
+    metadata = (args.evaluator_kind, args.reviewer, args.criteria_summary, args.limitations)
+    if args.decision is not None:
+        if any(field is None for field in metadata):
+            invalid("a reported decision requires evaluator kind, reviewer, criteria summary and limitations",
+                    "WSC011")
+        report = ops.ReportedEvaluation(args.decision, *metadata)
+    elif any(field is not None for field in metadata):
+        invalid("evaluation details require an explicit decision", "WSC011")
+    observations = (
+        [("self-note", value) for value in args.note]
+        + [("automated-check", value) for value in args.check_summary]
+    )
+    print_attempt(ops.update_attempt(
+        args.dest, args.path, expected_revision=args.revision, artifact_paths=args.artifact,
+        observations=observations, outcome_ids=args.outcome, evaluation=report,
+        clear_evaluation=args.clear_evaluation, lock=args.lock, store=args.store,
+    ))
 
 
 def status(args) -> None:
@@ -177,7 +254,7 @@ def export(args) -> None:
     print(f"Exported {result['count']} explicitly selected attempt(s): "
           f"{result['path'].as_posix()}")
     print("No artifact bytes or unrelated workspace records included.")
-    print("Review user-authored text for private data before sharing.")
+    print(ops.EXPORT_PRIVACY_NOTICE)
 
 
 def assessment_context(args) -> None:
@@ -282,6 +359,7 @@ def parser() -> argparse.ArgumentParser:
     release_options(init)
     init.add_argument("--course", required=True)
     init.add_argument("--assessment", required=True)
+    init.add_argument("--outcome", action="append", help="outcome addressed by this attempt; repeat to select more")
     dest_option(init)
     init.set_defaults(run=evidence_init)
     ev_check = ev_cmds.add_parser("check", help="validate one local pinned attempt")
@@ -289,6 +367,34 @@ def parser() -> argparse.ArgumentParser:
     ev_check.add_argument("--path", type=Path, required=True)
     dest_option(ev_check)
     ev_check.set_defaults(run=evidence_check)
+
+    requirements = ev_cmds.add_parser("requirements", help="read the published work, criteria and evidence")
+    requirements.add_argument("--course", required=True)
+    requirements.add_argument("--assessment", required=True)
+    release_options(requirements)
+    dest_option(requirements)
+    requirements.set_defaults(run=evidence_requirements)
+
+    show = ev_cmds.add_parser("show", help="open an attempt with its current revision")
+    update = ev_cmds.add_parser("update", help="explicitly edit an existing attempt")
+    for command in (show, update):
+        command.add_argument("--path", type=Path, required=True)
+        release_options(command)
+        dest_option(command)
+    show.set_defaults(run=evidence_show)
+    update.add_argument("--revision", required=True, help="current revision from evidence show")
+    update.add_argument("--artifact", action="append", default=[], help="existing relative learner file")
+    update.add_argument("--note", action="append", default=[], help="add a self-note")
+    update.add_argument("--check-summary", action="append", default=[], help="add a reported check observation")
+    update.add_argument("--outcome", action="append", help="set the outcomes addressed by this attempt")
+    decision = update.add_mutually_exclusive_group()
+    decision.add_argument("--decision", choices=("met", "not-met", "insufficient"))
+    decision.add_argument("--clear-evaluation", action="store_true")
+    update.add_argument("--evaluator-kind", choices=("self", "human"))
+    update.add_argument("--reviewer", help="label supplied for the reported evaluator")
+    update.add_argument("--criteria-summary")
+    update.add_argument("--limitations", help="limitations supplied for the reported evaluation")
+    update.set_defaults(run=evidence_update)
 
     status_command = commands.add_parser("status", help="read-only assessment projection")
     release_options(status_command)

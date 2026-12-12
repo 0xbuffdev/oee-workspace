@@ -188,6 +188,22 @@ def main() -> int:
         manual = json.loads(cli("assessment-context", "SEF10", *shared))
         require(manual["applicability"] == "manual-resolution-required" and
                 not manual["reviewedRanges"], "unindexed course misclassified")
+        destination = [*shared, "--dest", str(learner)]
+        requirements = cli("evidence", "requirements", *destination,
+                           "--course", "SEF1", "--assessment", "SEF1-AS1")
+        required, optional = requirements.split("\n\nOptional practice\n\n", 1)
+        require("#L277-L297" in required and "inspectable simulator files" in required,
+                "reviewed requirements lost the selected assessment or its source link")
+        require("#L214-L273" not in required and "#L364-L388" not in required
+                and "#L364-L388" in optional, "requirements misclassified optional or unrelated work")
+        manual_requirements = cli("evidence", "requirements", *destination, "--course", "SEF10",
+                                  "--assessment", manual["assessments"][0]["assessmentId"])
+        require("Review the full original course and linked briefs" in manual_requirements,
+                "manual interpretation notice missing")
+        require(all(doc["markdown"].rstrip("\n") in manual_requirements
+                    for doc in manual["documents"]
+                    if doc["path"] in manual["assessments"][0]["sourcePaths"]),
+                "manual requirements omitted an original document")
 
         cli("course", "add", "SEF1", *shared, "--dest", str(learner))
         note = learner / "notes/SEF/SEF1/resources.md"
@@ -212,25 +228,52 @@ def main() -> int:
         require((learner / "projects/SEF10/BRIEF.md").exists(),
                 "SEF10 project scaffold absent")
 
-        cli("evidence", "init", *shared, "--course", "SEF1",
-            "--assessment", "SEF1-AS1", "--dest", str(learner))
+        outcome = next(item["outcomeIds"][0] for item in payload["assessments"]
+                       if item["id"] == "SEF1-AS1")
+        cli("evidence", "init", *destination, "--course", "SEF1",
+            "--assessment", "SEF1-AS1", "--outcome", outcome)
         attempts = list((learner / "evidence/SEF/SEF1/SEF1-AS1").glob("*.json"))
         require(len(attempts) == 1, "unexpected official evidence attempt count")
         attempt = json.loads(attempts[0].read_text(encoding="utf-8"))
         require(attempt["schemaVersion"] == 2 and
                 attempt["course"]["manifestSha256"] == MANIFEST_SHA256 and
-                attempt["evaluation"] is None, "record inferred a grade or lost pin")
-        cli("evidence", "check", *shared, "--path", str(attempts[0]),
-            "--dest", str(learner))
+                attempt["outcomeIds"] == [outcome] and attempt["evaluation"] is None,
+                "record inferred a grade or lost pin or outcome scope")
+        edit = [*destination, "--path", str(attempts[0])]
+        opened = cli("evidence", "show", *edit)
+        before_revision = hashlib.sha256(attempts[0].read_bytes()).hexdigest()
+        require(f"Revision: {before_revision}" in opened and "Evaluation: unevaluated" in opened,
+                "attempt view lost its revision or evaluation state")
+        note_reference = note.relative_to(learner).as_posix()
+        saved = cli("evidence", "update", *edit, "--revision", before_revision,
+                    "--artifact", note_reference, "--check-summary", "Measured expected output")
+        require(note_reference in saved and "Evaluation: unevaluated" in saved,
+                "evidence or observation incorrectly implied evaluation")
+        saved_bytes = attempts[0].read_bytes()
+        cli("evidence", "update", *edit, "--revision", before_revision, "--note", "Stale", expected=1)
+        require(attempts[0].read_bytes() == saved_bytes, "stale update replaced the attempt")
+        reported = cli("evidence", "update", *edit, "--revision", hashlib.sha256(saved_bytes).hexdigest(),
+                       "--decision", "met", "--evaluator-kind", "self", "--reviewer", "Learner",
+                       "--criteria-summary", "Observed the stated circuit behavior",
+                       "--limitations", "One outcome only")
+        require("Evaluation: reported-met" in reported and "One outcome only" in reported,
+                "explicitly reported evaluation lost its status or limitation")
+        cli("evidence", "check", *edit)
         status = cli("status", *shared, "--course", "SEF1", "--dest", str(learner))
         require("Completion: not determined" in status,
                 "Workspace must not infer course completion")
-        cli("export", *shared, "--attempt", attempt["attemptId"],
-            "--output", "selected-attempts.json", "--dest", str(learner))
+        cli("evidence", "init", *destination, "--course", "SEF1", "--assessment", "SEF1-AS2")
+        export_args = [*destination, "--attempt", attempt["attemptId"], "--output", "selected-attempts.json"]
+        notice = cli("export", *export_args)
         exported = json.loads((learner / "selected-attempts.json").read_text())
-        require(exported["exportVersion"] == 2 and
-                exported["records"][0]["attempt"]["course"]["manifestSha256"] ==
-                MANIFEST_SHA256, "export lost source provenance")
+        require(exported["exportVersion"] == 2 and len(exported["records"]) == 1
+                and exported["artifactBytesIncluded"] is False
+                and exported["records"][0]["attempt"] == json.loads(attempts[0].read_bytes())
+                and "private data" in notice, "selected export lost evidence, provenance or privacy notice")
+        bytes_before_collision = (learner / "selected-attempts.json").read_bytes()
+        cli("export", *export_args, expected=1)
+        require((learner / "selected-attempts.json").read_bytes() == bytes_before_collision,
+                "selected export overwrote existing work")
 
         wrong = root / "wrong-lock.json"
         wrong.write_text(json.dumps({
@@ -277,6 +320,7 @@ def main() -> int:
                 "real-signed-v2-export-determinism",
                 "isolated-toolkit-shadow-rejection",
                 "verified-context-v1-indexed-and-manual",
+                "human-readable-requirements-and-revision-checked-evidence",
                 "default-and-home-relative-store-resolution",
                 "published-sef1-conditional-assessment-semantics",
                 "workspace-doctor-course-generation-no-clobber",
