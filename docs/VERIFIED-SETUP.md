@@ -1,9 +1,8 @@
-# Verified setup and launcher prototype
+# Verified setup and local launcher
 
-This is the WS-I17 engineering prototype, not a published installer or a
-working browser application. Use a reviewed Workspace source ZIP extracted
-into a dedicated application folder. Obtain that ZIP from a trusted reviewed
-revision; the setup does not authenticate its own application code. Keep
+Use a reviewed Workspace source ZIP extracted into a dedicated application
+folder. Obtain the ZIP from a trusted revision and verify that revision before
+running the setup script. Keep
 personal learner folders separate. Use a dedicated sibling runtime directory,
 never a directory inside learner work. Setup rejects ancestors containing
 an `oee-curriculum.lock.json` entry, even if malformed or linked. Lockless
@@ -65,37 +64,58 @@ reviewed hashes using offline pip resolution in a temporary directory.
 Installation independently repeats the dependency hash checks. Missing,
 corrupted or incompatible cached wheels fail without fetching replacements.
 
-## Prototype launch
+## Open a local session
 
-From the application folder on Linux/macOS:
+From the application folder on Linux or macOS, use:
 
 ```sh
-../oee-runtime/venv/bin/python -m oee_workspace open --prototype --runtime ../oee-runtime --dest ../my-study --create
+../oee-runtime/venv/bin/python -m oee_workspace open --runtime ../oee-runtime --dest ../my-study --create
 ```
 
 On Windows PowerShell:
 
 ```powershell
-..\oee-runtime\venv\Scripts\python.exe -m oee_workspace open --prototype --runtime ../oee-runtime --dest ../my-study --create
+..\oee-runtime\venv\Scripts\python.exe -m oee_workspace open --runtime ../oee-runtime --dest ../my-study --create
 ```
 
 Remove `--create` to select an existing learner directory. The parent of a
-new learner folder must exist. The prototype verifies the approved source
-before creating a folder containing only the selected lock. Selecting an
-existing folder is read-only; an incompatible lock is rejected. An ordinary
-folder without a lock can be selected with the application's reviewed lock.
-Neither setup nor launch can use the application/runtime as learner data.
+new learner folder must exist. The launcher verifies the approved source
+before creating the new folder with its curriculum lock. Choose a learner
+folder separate from the application and runtime. An existing folder with
+a different curriculum lock needs its own supported installation.
 
-The command reports the verified root and release; it does not start a
-server, claim to open a browser or publish a URL. The launch operation has
-a trusted local transport seam tested using a stub, including browser failure
-and the exact loopback URL fallback. WS-I20 provides the actual protected
-listener, session bootstrap and lifecycle; WS-I21 integrates the UI and
-WS-I23 observes novice installation and use. Until then, use the existing
-CLI (with `--store ../oee-runtime/store` and the selected learner `--dest`)
-or ordinary Markdown files. If the existing folder has no curriculum lock,
-also pass `--lock ./oee-curriculum.lock.json` to source-dependent CLI
-commands. The [manual setup](CLI-SETUP.md) remains valid.
+Start the command in an interactive terminal. Enter the one-time code shown
+there into the browser. If the default browser does not open, use the
+printed local URL manually. An unused code expires after five minutes.
+Restart the launcher to pair another browser. The session page shows the
+selected folder and release, and can create a Markdown note under `notes/`.
+Use **Stop Workspace** or press Ctrl+C in the terminal to close the
+listener and invalidate the session.
+
+Use `--prototype` to check the folder and source without starting the
+listener. For CLI work, pass `--store ../oee-runtime/store` and the learner
+`--dest`. For a folder without a curriculum lock, also pass
+`--lock ./oee-curriculum.lock.json` to source-dependent commands. See the
+[manual CLI setup](CLI-SETUP.md).
+
+### Local HTTP boundary
+
+The standard-library server binds to `127.0.0.1` on a fresh OS-assigned
+port. It checks the exact Host on every routed request and the matching
+Origin on every POST. The pairing code travels in the POST body. Pairing
+sets an HttpOnly, SameSite session cookie scoped to a per-launch path.
+The session cookie and a separate form token are required for every
+write. Responses suppress caching and cross-origin referrers and apply a
+content policy that allows only same-origin forms. The server serves its
+fixed HTML pages and closes each connection after one bounded request.
+
+The server handles one request at a time. It restricts note creation to
+one relative Markdown filename under the selected folder's `notes/`
+directory and uses the existing no-clobber writer. Each launch owns its
+port and credentials. Stop each session from its browser page or terminal.
+The session assumes a trusted OS account and browser. A local process
+that can read terminal output, inspect browser memory or modify learner
+files directly operates outside the HTTP session's protections.
 
 ## Repair and uninstall
 
@@ -121,17 +141,13 @@ files. Never remove a learner directory as part of software uninstall.
 | Reviewed source ZIP + CPython 3.11 | Existing approved wheel/sdist, three hash-pinned verification dependencies, standard venv/pip and browser; one explicit setup command, offline cache, no packaging build pipeline |
 | Bundled native runtime or desktop executable | Per-OS/architecture build, signing/notarization, runtime security updates and larger distributions; no demonstrated need at this stage |
 
-Choose the source ZIP and dedicated Python runtime for the prototype.
-No new third-party runtime dependency is added beyond the existing Toolkit,
-cryptography, cffi and pycparser selection. The standard library supplies
-acquisition and launcher primitives. A published package/console script,
-bundled runtime, actual HTTP server, browser lifecycle and distribution
-signing require later review. The eventual normal launch spelling remains
-subject to the WS-I20/WS-I21 integration decision. No auto-update, hidden
-network activity, remote UI, separate frontend or account is added.
+Use the source ZIP and dedicated Python runtime. The standard library
+supplies acquisition, browser launch and the HTTP listener. The approved
+Toolkit, cryptography, cffi and pycparser remain the runtime dependencies.
+WS-I21 owns the full learner interface and WS-I23 owns novice and release
+verification.
 
 The official smoke workflow exercises fresh installation from fixed releases,
-offline install from the acquired cache, and the create/open prototype on
-Linux, Windows and macOS. Mocked negative tests exercise partial or
-tampered downloads, existing caches, interruption and loopback fallback.
-Actual workflow results and maintainer review are separate from this design.
+offline install from the acquired cache, the launcher prototype and
+loopback request checks on Linux, Windows and macOS. Tests cover failed
+launch, request rejection, session shutdown and no-clobber note creation.

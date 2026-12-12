@@ -1,14 +1,16 @@
-"""Trusted local launcher prototype; transport is deliberately not implemented."""
+"""Trusted local launcher and verified workspace selection."""
 from __future__ import annotations
 
 from pathlib import Path
 import tempfile
+from threading import Thread
 from urllib.parse import urlsplit
 import webbrowser
 
 from . import operations
 from .evidence import incomplete, invalid
 from .local import exists, linked, publish, real_directory, relative_destination
+from .transport import LocalServer
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_LOCK = ROOT / "oee-curriculum.lock.json"
@@ -68,11 +70,7 @@ def local_url(value: str) -> str:
 
 
 def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
-    """Exercise the launcher against a trusted in-process transport test stub.
-
-    WS-I20 owns the actual listener, session bootstrap and shutdown. No
-    listener or stub is exposed through the learner CLI in this ticket.
-    """
+    """Open the trusted listener URL with a manual fallback."""
     try:
         endpoint = start_local(selection)
     except (OSError, RuntimeError):
@@ -85,3 +83,29 @@ def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
         opened = False
     return {"url": url, "browserOpened": opened,
             "instruction": None if opened else "Open this local URL manually: " + url}
+
+
+def serve_workspace(destination: Path, runtime: Path, *, create: bool,
+                    announce, report, open_browser=None) -> None:
+    """Verify one selection and serve it in the foreground until stopped."""
+    try:
+        listener = LocalServer()
+    except OSError:
+        incomplete("could not start the loopback listener; check the local network settings", "WSC003")
+    try:
+        with listener:
+            selection = prepare_workspace(destination, runtime, create=create)
+            code = listener.activate(selection)
+            url = local_url(listener.origin + "/")
+            announce(url, code)
+
+            def open_view():
+                result = launch_local(selection, lambda _: url, open_browser=open_browser)
+                if result["instruction"] and not listener.stopping:
+                    report(result["instruction"])
+
+            # Terminal browsers can wait for user input inside webbrowser.open().
+            Thread(target=open_view, name="oee-browser-launcher", daemon=True).start()
+            listener.serve()
+    except KeyboardInterrupt:
+        return
