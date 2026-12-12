@@ -264,13 +264,24 @@ def assessment_context(args) -> None:
     print(json.dumps(context, ensure_ascii=True, sort_keys=True, indent=2))
 
 
-def open_prototype(args) -> None:
-    from .launcher import prepare_workspace
-    selection = prepare_workspace(args.dest, args.runtime, create=args.create)
-    print(f"Verified learner folder: {selection['root']}")
-    print(f"Selected source: {selection['source']['releaseId']}")
-    print("Launcher prototype only: local browser transport is not implemented yet.")
-    print("Continue with the existing offline CLI or ordinary Markdown files.")
+def open_workspace(args) -> None:
+    from .launcher import prepare_workspace, serve_workspace
+    if args.prototype:
+        selection = prepare_workspace(args.dest, args.runtime, create=args.create)
+        print(f"Verified learner folder: {selection['root']}")
+        print(f"Selected source: {selection['source']['releaseId']}")
+        print("Run open without --prototype to start a local browser session.")
+        return
+    if not sys.stderr.isatty():
+        incomplete("open Workspace from an interactive terminal to receive the one-time code", "WSC003")
+
+    def announce(url, code):
+        print(f"Workspace URL: {url}", flush=True)
+        print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
+        print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
+
+    serve_workspace(args.dest, args.runtime, create=args.create, announce=announce,
+                    report=lambda message: print(message, flush=True))
 
 
 def parser() -> argparse.ArgumentParser:
@@ -288,13 +299,13 @@ def parser() -> argparse.ArgumentParser:
                             default=None if required else Path("."),
                             help="existing learner-owned destination directory")
 
-    launch = commands.add_parser("open", help="verify local launcher prototype")
-    launch.add_argument("--prototype", action="store_true", required=True,
-                        help="explicitly select prototype mode (no HTTP listener)")
+    launch = commands.add_parser("open", help="open a verified local browser session")
+    launch.add_argument("--prototype", action="store_true",
+                        help="verify the folder and source without starting the listener")
     launch.add_argument("--dest", type=Path, required=True, help="learner folder")
     launch.add_argument("--runtime", type=Path, required=True, help="installed runtime directory")
     launch.add_argument("--create", action="store_true", help="create a new learner folder")
-    launch.set_defaults(run=open_prototype)
+    launch.set_defaults(run=open_workspace)
 
     doc = commands.add_parser("doctor", help="probe local Toolkit and exact course source")
     release_options(doc)
