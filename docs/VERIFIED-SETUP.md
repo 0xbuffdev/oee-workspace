@@ -103,6 +103,12 @@ Use **Workspace settings** on Home to see the selected folder and release,
 change the theme, or select **Stop Workspace**. Ctrl+C in the terminal also
 closes the listener and invalidates the session.
 
+For a backup, stop Workspace and copy the entire learner folder to your
+backup location. Include its curriculum lock, local study state and evidence
+folder. To check a restored copy, open that copy with `--dest` and the
+installed runtime for the same release. You can read and edit your Markdown
+files directly with a local editor.
+
 Use `--prototype` to check the folder and source without starting the
 listener. For CLI work, pass `--store ../oee-runtime/store` and the learner
 `--dest`. For a folder without a curriculum lock, also pass
