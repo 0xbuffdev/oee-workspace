@@ -99,8 +99,8 @@ selected records to a new JSON file in `exports/`. Review the exported
 text before sharing it. Canonical source and resource links require internet
 access when opened. The local workflow uses the verified installed source.
 
-Use **Workspace settings** on Home to see the selected folder and release,
-change the theme, or select **Stop Workspace**. Ctrl+C in the terminal also
+Use **Workspace settings** on Home to see the selected folder, curriculum
+release ID and manifest SHA-256, change the theme, or select **Stop Workspace**. Ctrl+C in the terminal also
 closes the listener and invalidates the session.
 
 For a backup, stop Workspace and copy the entire learner folder to your
@@ -108,6 +108,15 @@ backup location. Include its curriculum lock, local study state and evidence
 folder. To check a restored copy, open that copy with `--dest` and the
 installed runtime for the same release. You can read and edit your Markdown
 files directly with a local editor.
+
+Browser edits retain the submitted text as `draft.md` and the displaced
+file as `previous.md` in a timestamped save folder under
+`notes/.oee-note-saves/<note filename>/`. A save interrupted before moving
+the original may have only a draft. To recover, stop Workspace sessions
+using this folder and open the recovery folder in your file manager. Show
+hidden files if needed. Compare the saved versions and copy the text you
+want into a new Markdown file, or merge it into the current note. Keep
+the saved copies until you have finished recovering the text.
 
 Use `--prototype` to check the folder and source without starting the
 listener. For CLI work, pass `--store ../oee-runtime/store` and the learner

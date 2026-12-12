@@ -8,7 +8,10 @@ from urllib.parse import quote, unquote, urlsplit
 
 from . import operations
 from .evidence import COURSE, EvidenceIssue, EvidenceService, invalid, relative_artifact, safe_file
-from .local import PublicationConflict, PublicationError, exists, real_directory, replace_file_at_revision
+from .local import (
+    NOTE_RECOVERY, NoteSaveConflict, PublicationConflict, PublicationError,
+    exists, real_directory, save_note_at_revision,
+)
 from .study import StudyWorkspace, next_lesson
 
 NOTE_BYTES = 4096
@@ -148,7 +151,7 @@ class Browser:
         return external(f'{url}#L{location["line"]}', label)
 
     def home(self) -> tuple[str, str]:
-        view = self.study().resume()
+        view = self.study().resume(include_resource_notice=False)
         selection = view["state"]["selection"]
         if selection is None:
             entries = "".join(
@@ -162,25 +165,63 @@ class Browser:
             topic = view["topic"]
             lesson = topic["lesson"]["title"]
             route = topic_route(selection["course"], selection["module"], selection["lesson"])
+            source = view["state"]["source"]
+            resources = self.topic_resource_view(selection, source)
             resume = (f'<h2>Resume study</h2><p>{esc(topic["course"])} · {esc(topic["module"])}</p>'
                       f'<p>{self.href(route, "Resume " + lesson)}</p>'
-                      f'{paragraph(topic["resourceNotice"])}')
+                      f'{paragraph(resources["notice"])}')
             if selection not in view["state"]["activity"]:
                 resume += "<p>Study activity is still unrecorded for this topic.</p>"
             elif topic["nextLesson"] is not None:
                 module, lesson = topic["nextLesson"]
                 next_route = topic_route(selection["course"], module, lesson["ordinal"])
                 resume += f'<p>Next in the outline {self.href(next_route, lesson["title"])}</p>'
-            resume += f'<p>{self.href("course/" + selection["course"], "View course and assessments")}</p>'
+            resume += f'<p>{self.href("course/" + selection["course"], "View course outline")}</p>'
+            resume += self.assessment_next_action(selection["course"], source)
         settings = self.form("theme", choices("theme", "Color theme", THEMES, self.server.theme),
                              "Apply theme")
         return "Your Workspace", (
             resume + '<details><summary>Workspace settings</summary>'
             f'<p>Folder <code>{esc(self.root)}</code></p>'
-            f'<p>Curriculum release <code>{esc(self.server.release)}</code></p>{settings}'
+            f'<p>Curriculum release <code>{esc(self.server.release)}</code></p>'
+            f'<p>Manifest SHA-256 <code>{esc(self.server.selection["source"]["manifestSha256"])}</code></p>'
+            f'{settings}'
             '<p>Return to the launcher to open or create another folder.</p>'
             f'{self.form("stop", "", "Stop Workspace")}</details>'
         )
+
+    def assessment_next_action(self, code: str, source: dict) -> str:
+        try:
+            evidence = operations.evidence_status(self.root, code, **self.options)
+        except (EvidenceIssue, OSError):
+            return self.unavailable_assessment_status()
+        active = next((row for row in evidence["courses"] if (
+            row["course"], row["releaseId"], row["manifestSha256"]
+        ) == (code, source["releaseId"], source["manifestSha256"])), None)
+        if active is None:
+            return self.unavailable_assessment_status()
+        if not active["assessments"]:
+            return "<h2>Assessment work</h2><p>No required assessments for this course.</p>"
+        outstanding = {ident for outcome in active["outcomes"]
+                       for ident in outcome["outstandingAssessmentIds"]}
+        for row in active["assessments"]:
+            ident = row["assessmentId"]
+            route = "assessment/" + ident
+            if not row["attempts"]:
+                return ("<h2>Assessment work</h2><p>"
+                        f'{self.href(route, f"Read {ident} requirements")}. '
+                        "No valid attempt recorded for this release.</p>")
+            if ident in outstanding:
+                return ("<h2>Assessment work</h2><p>"
+                        f'{self.href(route, f"Review {ident} attempts")}. '
+                        "Some required outcomes still have no reported evaluation.</p>")
+        return ("<h2>Assessment work</h2><p>"
+                f'{self.href("course/" + code, "Review course assessments")}. '
+                "The required outcome decisions have been recorded.</p>")
+
+    def unavailable_assessment_status(self) -> str:
+        return ("<h2>Assessment work</h2><p>Assessment status is unavailable. "
+                f'{self.href("evidence", "Open evidence records")}.</p>')
 
     def catalog(self) -> tuple[str, str]:
         document = self.study().catalog()
@@ -270,13 +311,19 @@ class Browser:
             f'<p>{self.href("notes", "Open study notes")}</p>{next_link}'
         )
 
-    def resources(self, locator, source) -> str:
+    def topic_resource_view(self, locator: dict, source: dict) -> dict:
         identity = {**source, "courseSha256": locator["courseSha256"]}
         try:
-            view = operations.topic_resources(locator["course"], identity, locator["module"],
+            return operations.topic_resources(locator["course"], identity, locator["module"],
                                               locator["lesson"], **self.options)
         except EvidenceIssue as exc:
-            return paragraph(f"Optional resources unavailable. Continue with the canonical topic source. ({exc.code})")
+            return {"resources": [], "notice":
+                    f"Optional resources unavailable. Continue with the canonical topic source. ({exc.code})"}
+
+    def resources(self, locator, source) -> str:
+        view = self.topic_resource_view(locator, source)
+        if not view["resources"]:
+            return paragraph(view["notice"]) + paragraph(view.get("gap"))
         cards = []
         free = []
         for entry in view["resources"]:
@@ -296,10 +343,6 @@ class Browser:
                 + (f'<p>{source_link}</p>' if source_link else "<p>No official URL is listed.</p>")
                 + (f'<p>{companion}</p>' if companion else "") + '</article>'
             )
-        if not cards:
-            notice = ("No reviewed resource is linked to this topic. Continue with the canonical topic source."
-                      if "coverage" in view else view["notice"])
-            return paragraph(notice) + paragraph(view.get("gap"))
         coverage = view["coverage"].capitalize()
         alternative = (
             "<p>Free resources listed for this topic</p><ul>"
@@ -307,7 +350,8 @@ class Browser:
             if free and any(row["item"]["access"]["mode"] != "free" for row in view["resources"])
             else ""
         )
-        return (f'<p>Module coverage · {esc(coverage)}. Resources are optional and links require internet access.</p>'
+        return (paragraph(view["notice"])
+                + f'<p>Module coverage · {esc(coverage)}. Resource links require internet access.</p>'
                 + paragraph(view.get("gap")) + "".join(cards) + alternative
                 + "<p>If a resource is unavailable, continue with the canonical topic source "
                   "or an available reviewed reference.</p>")
@@ -327,10 +371,21 @@ class Browser:
         form = self.form("new-note", field("filename", "Markdown filename", required=True,
                                           placeholder="study-note.md")
                          + field("text", "Markdown text", multiline=True), "Create note")
+        recovery = ""
+        if exists(self.root / NOTE_RECOVERY):
+            recovery = (
+                '<details><summary>Recover a note after an interrupted or conflicting save</summary>'
+                f'<p>Stop Workspace sessions for this folder. In your file manager open '
+                f'<code>{esc(self.root / NOTE_RECOVERY)}</code> and show hidden files if needed. '
+                'Open the folder for the note and compare <code>draft.md</code> with '
+                '<code>previous.md</code> or the current note. Copy the version you want '
+                'into the notes folder with a new Markdown filename, or merge it with the current note. '
+                'Keep the saved copies until you finish recovering the text.</p></details>'
+            )
         return "Study notes", (
             "<p>These notes are saved in your local notes folder. Use a local text editor for larger or nested notes.</p>"
             + (f'<ul>{"".join(paths)}</ul>' if paths else "<p>No notes in this folder yet.</p>")
-            + f'<h2>New note</h2>{form}'
+            + recovery + f'<h2>New note</h2>{form}'
         )
 
     def note(self, filename) -> tuple[str, str]:
@@ -515,7 +570,7 @@ class Browser:
                         data = text.replace("\n", "\r\n").encode("utf-8")
                     if len(data) > NOTE_BYTES:
                         invalid("Use plain Markdown text up to 4096 UTF-8 bytes.", "WSB001")
-                    replace_file_at_revision(self.root, relative, raw, data)
+                    save_note_at_revision(self.root, relative, raw, data)
             return "notes/" + quote(filename, safe=""), "Note saved."
         if action == "start-attempt":
             result = operations.create_attempt(self.root, form["course"], form["assessment"], **self.options)
@@ -542,7 +597,10 @@ class Browser:
 
     def failure(self, issue, *, draft=None):
         status = HTTPStatus.BAD_REQUEST
-        if isinstance(issue, PublicationConflict) or getattr(issue, "kind", "") == "conflict":
+        if isinstance(issue, NoteSaveConflict):
+            status = HTTPStatus.CONFLICT
+            message = f"{issue} Saved copies are in {issue.recovery.as_posix()}. See recovery steps in Notes."
+        elif isinstance(issue, PublicationConflict) or getattr(issue, "kind", "") == "conflict":
             status = HTTPStatus.CONFLICT
             message = "A local file changed or already exists. Reopen it before trying again."
         elif isinstance(issue, EvidenceIssue):
