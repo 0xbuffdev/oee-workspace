@@ -213,7 +213,7 @@ def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes
     try:
         guard.touch(exist_ok=False)
     except FileExistsError as exc:
-        raise PublicationConflict("another attempt update is in progress") from exc
+        raise PublicationConflict("another update is in progress") from exc
 
     temporary = None
     try:
@@ -230,9 +230,9 @@ def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes
             with target.open("rb") as stream:
                 current = stream.read(len(previous) + 1)
         except FileNotFoundError as exc:
-            raise PublicationConflict("attempt disappeared before it could be saved") from exc
+            raise PublicationConflict("the file disappeared before it could be saved") from exc
         if current != previous:
-            raise PublicationConflict("attempt changed during the update; reopen it before saving")
+            raise PublicationConflict("the file changed during the update; reopen it before saving")
         os.replace(temporary, target)
     finally:
         try:

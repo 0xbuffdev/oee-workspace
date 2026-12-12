@@ -1,5 +1,7 @@
 """Cross-platform smoke for the loopback learner session and its request checks."""
 from http.client import HTTPConnection
+import json
+import os
 from pathlib import Path
 import re
 import socket
@@ -14,18 +16,20 @@ from oee_workspace import launcher, transport
 from oee_workspace.evidence import EvidenceIssue
 
 
-class LocalTransportTests(unittest.TestCase):
-    def setUp(self):
+class LocalClient:
+    response_timeout = 3
+
+    def local_folder(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = (Path(temporary.name).resolve() / "study & work")
         self.root.mkdir()
-        self.selection = {"root": self.root, "source": {"releaseId": "2026.11.1 <release>"}}
+
+    def start_server(self):
         self.server = transport.LocalServer()
         self.code = self.server.activate(self.selection)
         self.thread = Thread(target=self.server.serve, daemon=True)
         self.thread.start()
-        self.addCleanup(self.close_server)
 
     def close_server(self):
         self.server.stop()
@@ -35,7 +39,7 @@ class LocalTransportTests(unittest.TestCase):
 
     def request(self, method, path, fields=None, *, headers=None, server=None):
         server = self.server if server is None else server
-        connection = HTTPConnection(transport.LOOPBACK, server.server_port, timeout=3)
+        connection = HTTPConnection(transport.LOOPBACK, server.server_port, timeout=self.response_timeout)
         try:
             if isinstance(fields, dict):
                 fields = urlencode(fields)
@@ -63,6 +67,36 @@ class LocalTransportTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.csrf = re.search(r'name="csrf" value="([^"]+)"', html)[1]
         return headers, html
+
+    def get(self, route):
+        return self.request("GET", self.server.scope + route, headers={"Cookie": self.cookie})
+
+    def submit(self, action, **fields):
+        return self.form(action, urlencode({"csrf": self.csrf, **fields}, doseq=True), signed_in=True)
+
+    def follow(self, response):
+        status, headers, body = response
+        self.assertEqual(status, 303, body)
+        self.assertTrue(headers["Location"].startswith(self.server.scope))
+        response = self.get(headers["Location"][len(self.server.scope):])
+        self.assertEqual(response[0], 200, response[2])
+        return response[2]
+
+    def revision(self, html):
+        return re.search(r'name="revision" value="([^"]+)"', html)[1]
+
+
+class LocalTransportTests(LocalClient, unittest.TestCase):
+    def setUp(self):
+        self.local_folder()
+        self.selection = {"root": self.root, "source": {"releaseId": "2026.11.1 <release>"},
+                          "lock": None, "store": None}
+        self.start_server()
+        self.addCleanup(self.close_server)
+        stub_study = self.enterContext(patch("oee_workspace.browser.StudyWorkspace"))
+        stub_study.return_value.resume.return_value = {
+            "state": {"selection": None}, "startingCourses": []
+        }
 
     def test_pair_create_and_stop_foreground_session(self):
         self.assertEqual(self.server.server_address[0], transport.LOOPBACK)
@@ -230,3 +264,132 @@ class ForegroundLauncherTests(unittest.TestCase):
                 launcher.serve_workspace(Path("new"), Path("runtime"), create=True,
                                          announce=Mock(), report=Mock())
             prepare.assert_not_called()
+
+
+@unittest.skipUnless(os.environ.get("OEE_BROWSER_TEST_RUNTIME"), "requires the installed official runtime")
+class SignedBrowserTests(LocalClient, unittest.TestCase):
+    response_timeout = 30
+
+    def setUp(self):
+        self.local_folder()
+        runtime = Path(os.environ["OEE_BROWSER_TEST_RUNTIME"])
+        self.selection = launcher.prepare_workspace(self.root, runtime)
+        self.start_server()
+        self.addCleanup(self.close_server)
+        self.sign_in()
+
+    def test_reviewed_topic_note_conflict_and_resume_after_restart(self):
+        status, headers, style = self.get("workspace.css")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Type"], "text/css; charset=utf-8")
+        self.assertIn("style-src 'self'", headers["Content-Security-Policy"])
+        self.assertIn(":focus-visible", style)
+        self.assertIn("Demystifying the Computer System", self.get("catalog")[2])
+        self.assertIn("SEF1-AS1", self.get("course/SEF1")[2])
+        status, _, topic = self.get("topic/SEF1/1/1")
+        self.assertEqual(status, 200)
+        self.assertIn("Computer History Museum", topic)
+        self.assertIn("point-contact transistor", topic.lower())
+        self.assertIn("Next in the outline", topic)
+        self.assertIn("no public resource map", self.get("topic/SEF4/1/1")[2].lower())
+        self.assertEqual(self.request("GET", self.server.scope + "notes")[0], 403)
+        self.assertEqual(self.get("select")[0], 405)
+
+        active = self.follow(self.submit("select", course="SEF1", module="1",
+                                        lesson="1", revision=self.revision(topic)))
+        self.assertIn("Current topic saved.", active)
+        note = self.follow(self.submit("new-note", filename="study note.md",
+                                       text="\n</textarea><em>learner</em>"))
+        self.assertIn("&lt;/textarea&gt;&lt;em&gt;learner&lt;/em&gt;", note)
+        self.assertNotIn("<em>learner</em>", note)
+        self.assertEqual(self.get("notes/%2e%2e%2foutside.md")[0], 404)
+        revision = self.revision(note)
+        self.follow(self.submit("edit-note", filename="study note.md",
+                                revision=revision, text="# Captured locally"))
+        status, _, conflict = self.submit("edit-note", filename="study note.md",
+                                          revision=revision, text="Unsaved draft")
+        self.assertEqual(status, 409)
+        self.assertIn("Unsaved draft", conflict)
+        self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
+        linked = self.follow(self.submit("link", artifact="notes/study note.md",
+                                         revision=self.revision(active)))
+        self.assertIn("Local work linked.", linked)
+        recorded = self.follow(self.submit("activity", revision=self.revision(linked)))
+        self.assertIn("Study activity recorded.", recorded)
+        self.assertIn('data-theme="dark"', self.follow(self.submit("theme", theme="dark")))
+
+        self.close_server()
+        self.start_server()
+        _, home = self.sign_in()
+        self.assertIn("Resume From Bits to Computers", home)
+        self.assertIn('data-theme="system"', home)
+        _, _, resumed = self.get("topic/SEF1/1/1")
+        self.assertIn("Study activity recorded.", resumed)
+        self.assertIn("notes/study note.md", resumed)
+
+    def test_assessment_attempts_and_explicit_json_export(self):
+        status, _, manual = self.get("assessment/SEF4-AS1")
+        self.assertEqual(status, 200)
+        self.assertIn("Manual review required", manual)
+        self.assertIn("Review the full original course and linked briefs", manual)
+        status, _, requirements = self.get("assessment/SEF1-AS1")
+        self.assertEqual(status, 200)
+        self.assertIn("Reviewed source requirements", requirements)
+        self.assertIn("conversion table", requirements)
+
+        action = {"course": "SEF1", "assessment": "SEF1-AS1"}
+        first = self.submit("start-attempt", **action)
+        attempt = self.follow(first)
+        first_id = first[1]["Location"].rsplit("/", 1)[1]
+        second = self.submit("start-attempt", **action)
+        second_id = second[1]["Location"].rsplit("/", 1)[1]
+        self.assertNotEqual(first_id, second_id)
+        self.assertIn("Unevaluated", attempt)
+        outcomes = re.findall(r'name="outcome" value="([^"]+)" checked', attempt)
+        self.assertGreater(len(outcomes), 1)
+        attempt = self.follow(self.submit("scope-attempt", attempt=first_id,
+                                          revision=self.revision(attempt), outcome=outcomes[:1]))
+        self.assertEqual(re.findall(r'name="outcome" value="([^"]+)" checked', attempt), outcomes[:1])
+        self.follow(self.submit("new-note", filename="work.md", text="local proof outside export"))
+        revision = self.revision(attempt)
+        updated = self.follow(self.submit("add-evidence", attempt=first_id, revision=revision,
+                                          artifact="notes/work.md", kind="automated-check",
+                                          observation="Only the sample case was tried."))
+        self.assertIn("notes/work.md", updated)
+        self.assertIn("Only the sample case was tried.", updated)
+        self.assertIn("Unevaluated", updated)
+        decision = {"decision": "insufficient", "evaluator": "self", "reviewer": "Learner",
+                    "criteria": "One case tried.", "limits": "Other cases outstanding."}
+        self.assertEqual(self.submit("evaluate", attempt=first_id, revision=revision, **decision)[0], 409)
+        report = self.follow(self.submit("evaluate", attempt=first_id,
+                                         revision=self.revision(updated), **decision))
+        self.assertIn("Reported insufficient", report)
+        self.assertIn("Other cases outstanding.", report)
+        self.assertIn("Unevaluated", self.get("attempt/" + second_id)[2])
+
+        status, _, export = self.get("evidence")
+        self.assertEqual(status, 200)
+        self.assertIn("Review user-authored text for private data", export)
+        self.assertEqual(self.submit("export", attempt=first_id, filename="../unconfined.json")[0], 422)
+        self.assertEqual(self.submit("export", attempt=[first_id, first_id], filename="bad.json")[0], 422)
+        self.follow(self.submit("export", attempt=[first_id], filename="selected.json"))
+        output = self.root / "exports" / "selected.json"
+        before = output.read_bytes()
+        self.assertIn(first_id.encode(), before)
+        self.assertNotIn(second_id.encode(), before)
+        self.assertNotIn(b"local proof outside export", before)
+        self.assertEqual(self.submit("export", attempt=[second_id], filename="selected.json")[0], 422)
+        self.assertEqual(output.read_bytes(), before)
+        self.follow(self.submit("export", attempt=[first_id, second_id], filename="both.json"))
+        self.assertIn(second_id, (output.parent / "both.json").read_text(encoding="utf-8"))
+
+        archived = next(self.root.rglob(second_id + ".json"))
+        data = json.loads(archived.read_text(encoding="utf-8"))
+        data["course"]["releaseId"] = "2026.10.1"
+        archived.write_text(json.dumps(data), encoding="utf-8")
+        status, _, history = self.get("evidence")
+        self.assertEqual(status, 200)
+        self.assertIn(second_id, history)
+        self.assertIn("The original source is unavailable in this session.", history)
+        self.assertNotIn(f'value="{second_id}"', history)
+        self.assertEqual(json.loads(archived.read_text())["course"]["releaseId"], "2026.10.1")

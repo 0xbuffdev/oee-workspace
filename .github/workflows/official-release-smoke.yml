@@ -77,7 +77,9 @@ jobs:
           set -euo pipefail
           "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner" --create
           "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner"
-      - name: Exercise local browser transport offline
+      - name: Exercise local browser transport and learner flows offline
+        env:
+          OEE_BROWSER_TEST_RUNTIME: ${{ runner.temp }}/oee-runtime
         shell: bash
         run: |
           "$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_local_transport.py' -v
