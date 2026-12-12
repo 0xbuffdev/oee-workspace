@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from hmac import compare_digest
-from html import escape
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
@@ -14,8 +13,8 @@ from socketserver import TCPServer
 from time import monotonic
 from urllib.parse import parse_qsl
 
-from . import operations
-from .evidence import EvidenceIssue, relative_artifact
+from . import browser, operations
+from .evidence import EvidenceIssue
 from .local import PublicationError
 
 LOOPBACK = "127.0.0.1"
@@ -23,9 +22,13 @@ COOKIE = "oee_workspace_session"
 PAIRING_SECONDS = 300
 REQUEST_SECONDS = 5
 MAX_HEADERS = 8192
-MAX_FORM = 4096
+MAX_FORM = 16384
+MAX_REPEATED_FIELDS = 100
 MAX_REQUEST = MAX_HEADERS + MAX_FORM
-CSP = "default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+CSP = ("default-src 'none'; base-uri 'none'; form-action 'self'; "
+       "frame-ancestors 'none'; style-src 'self'")
+ACTION_FIELDS = {**browser.FORMS, "note": ("filename", None), "stop": ("", None)}
+STYLE = Path(__file__).with_name("workspace.css")
 
 
 def secret_matches(candidate: str, expected: str | None) -> bool:
@@ -89,6 +92,9 @@ class LocalServer(HTTPServer):
     def activate(self, selection: dict) -> str:
         if self.root is not None or self.stopping:
             raise RuntimeError("local Workspace has already been started")
+        self.selection = selection
+        self.theme = "system"
+        self.notice = ""
         self.root = selection["root"]
         self.release = selection["source"]["releaseId"]
         metadata = self.root.stat()
@@ -123,17 +129,12 @@ class LocalServer(HTTPServer):
         while not self.stopping:
             self.handle_request()
 
-    def create_note(self, filename: str) -> None:
-        relative = relative_artifact(filename)
-        if (len(relative.parts) != 1 or len(filename) > 120 or relative.suffix != ".md"
-                or re.search(r"%[0-9a-fA-F]{2}", filename)):
-            raise PublicationError("provide one Markdown filename")
+    def verify_root(self) -> None:
         if operations.learner_root(self.root) != self.root:
             raise PublicationError("the selected folder changed")
         metadata = self.root.stat()
         if (metadata.st_dev, metadata.st_ino) != self.root_identity:
             raise PublicationError("the selected folder changed")
-        operations.create_note(self.root, Path("notes") / relative)
 
 
 class LocalRequest(BaseHTTPRequestHandler):
@@ -158,13 +159,13 @@ class LocalRequest(BaseHTTPRequestHandler):
         pass
 
     def respond(self, status: HTTPStatus, text: str = "", *, cookie: str | None = None,
-                location: str | None = None) -> None:
+                location: str | None = None, content_type: str = "text/html") -> None:
         body = text.encode("utf-8")
         self.close_connection = True
         if self.request_version == "HTTP/0.9":
             self.request_version = "HTTP/1.0"
         self.send_response(status)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
         self.send_header("Cache-Control", "no-store")
@@ -183,7 +184,7 @@ class LocalRequest(BaseHTTPRequestHandler):
 
     def send_error(self, code, message=None, explain=None) -> None:
         status = HTTPStatus.METHOD_NOT_ALLOWED if code == 501 else HTTPStatus(code)
-        self.respond(status, page(status.phrase, "<p>The local request was refused.</p>"))
+        self.respond(status, browser.layout(status.phrase, "<p>The local request was refused.</p>"))
 
     def verified_route(self) -> str | None:
         request = self.requestline.split()
@@ -224,7 +225,7 @@ class LocalRequest(BaseHTTPRequestHandler):
                     values.append(value)
         return len(values) == 1 and secret_matches(values[0], self.server.session)
 
-    def read_form(self, expected: set[str]) -> dict[str, str] | None:
+    def read_form(self, expected: set[str], repeated=None) -> tuple[dict[str, str], list[str]] | None:
         if (len(self.headers.get_all("Content-Type", [])) != 1
                 or self.headers.get_content_type() != "application/x-www-form-urlencoded"
                 or self.headers.get_content_charset("utf-8") != "utf-8"):
@@ -244,14 +245,22 @@ class LocalRequest(BaseHTTPRequestHandler):
             if len(raw) != length or re.search(r"%(?![0-9a-fA-F]{2})", encoded):
                 raise ValueError("invalid form encoding")
             pairs = parse_qsl(encoded, encoding="utf-8", errors="strict", keep_blank_values=True,
-                              max_num_fields=len(expected), strict_parsing=True)
-            data = dict(pairs)
-            if len(pairs) != len(data) or data.keys() != expected:
+                              max_num_fields=len(expected) + (MAX_REPEATED_FIELDS if repeated else 0),
+                              strict_parsing=True)
+            data, selected = {}, []
+            for key, value in pairs:
+                if key == repeated:
+                    selected.append(value)
+                elif key in data:
+                    raise ValueError("duplicate form field")
+                else:
+                    data[key] = value
+            if data.keys() != expected or len(selected) > MAX_REPEATED_FIELDS:
                 raise ValueError("unexpected form fields")
         except (ValueError, UnicodeError):
             self.send_error(400)
             return None
-        return data
+        return data, selected
 
     def do_GET(self) -> None:
         route = self.verified_route()
@@ -260,93 +269,96 @@ class LocalRequest(BaseHTTPRequestHandler):
         scope = self.server.scope
         if route == "/":
             self.respond(HTTPStatus.SEE_OTHER, location=scope)
-        elif route == scope:
-            if self.authorized():
-                self.home()
+            return
+        if not route.startswith(scope) or "?" in route or "#" in route:
+            self.send_error(404)
+            return
+        path = route[len(scope):]
+        if path == "workspace.css":
+            self.respond(HTTPStatus.OK, STYLE.read_text(encoding="utf-8"), content_type="text/css")
+            return
+        if path in ACTION_FIELDS or path == "session":
+            self.send_error(405)
+            return
+        if not self.authorized():
+            if path:
+                self.send_error(403)
             elif self.server.bootstrap_code is not None and monotonic() < self.server.pairing_deadline:
-                self.respond(HTTPStatus.OK, page("Open your Workspace",
+                self.respond(HTTPStatus.OK, browser.layout("Open your Workspace",
                     '<p>Enter the one-time code shown in the Workspace terminal.</p>'
                     '<form method="post" action="session">'
-                    '<label for="code">One-time code</label> '
-                    '<input id="code" name="code" type="password" autocomplete="off" required> '
-                    '<button>Open Workspace</button></form>'))
+                    '<label>One-time code<input name="code" type="password" autocomplete="off" required></label>'
+                    '<button>Open Workspace</button></form>', scope=scope))
             else:
-                self.respond(HTTPStatus.FORBIDDEN, page("Session unavailable",
-                    "<p>Return to the Workspace terminal and restart the launcher to pair again.</p>"))
-        elif route in {scope + action for action in ("session", "note", "stop")}:
-            self.send_error(405)
-        else:
+                self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
+                    "<p>Return to the Workspace terminal and restart the launcher to pair again.</p>",
+                    scope=scope))
+            return
+        view = browser.Browser(self.server)
+        try:
+            self.server.verify_root()
+            content = view.get(path)
+        except (EvidenceIssue, PublicationError, OSError) as exc:
+            self.respond(*view.failure(exc))
+            return
+        if content is None:
             self.send_error(404)
+            return
+        notice, self.server.notice = self.server.notice, ""
+        self.respond(HTTPStatus.OK, view.page(*content, notice=notice))
 
     def do_POST(self) -> None:
         route = self.verified_route()
         if route is None:
             return
         scope = self.server.scope
-        if route == scope + "session":
+        if not route.startswith(scope) or "?" in route or "#" in route:
+            self.send_error(404)
+            return
+        action = route[len(scope):]
+        if action == "session":
             form = self.read_form({"code"})
             if form is None:
                 return
-            token = self.server.pair(form["code"])
+            token = self.server.pair(form[0]["code"])
             if token is None:
                 self.send_error(403)
                 return
             cookie = f"{COOKIE}={token}; Path={scope}; HttpOnly; SameSite=Strict"
             self.respond(HTTPStatus.SEE_OTHER, cookie=cookie, location=scope)
             return
-        if route not in (scope + "note", scope + "stop"):
+        if action not in ACTION_FIELDS:
             self.send_error(404)
             return
         if not self.authorized():
             self.send_error(403)
             return
-        saving_note = route == scope + "note"
-        form = self.read_form({"csrf", "filename"} if saving_note else {"csrf"})
-        if form is None:
+        fields, repeated = ACTION_FIELDS[action]
+        parsed = self.read_form({"csrf", *fields.split()}, repeated)
+        if parsed is None:
             return
+        form, selected = parsed
         if not secret_matches(form["csrf"], self.server.csrf):
             self.send_error(403)
             return
-        if not saving_note:
+        if action == "stop":
             self.server.stop()
             cookie = f"{COOKIE}=; Path={scope}; Max-Age=0; HttpOnly; SameSite=Strict"
-            self.respond(HTTPStatus.OK, page("Workspace stopped", "<p>You can close this tab.</p>"),
-                         cookie=cookie)
+            self.respond(HTTPStatus.OK, browser.layout("Workspace stopped",
+                         "<p>You can close this tab.</p>", scope=scope), cookie=cookie)
             return
+        view = browser.Browser(self.server)
         try:
-            self.server.create_note(form["filename"])
-        except EvidenceIssue as exc:
-            if exc.kind == "conflict":
-                self.home("That note already exists. Choose a different filename.", HTTPStatus.CONFLICT)
-            else:
-                self.home("Use a valid Markdown filename in the selected folder.", HTTPStatus.BAD_REQUEST)
-        except PublicationError:
-            self.home("Workspace could not safely create the note in the selected folder.",
-                      HTTPStatus.BAD_REQUEST)
-        except OSError:
-            self.home("Workspace could not write the note. Check the folder in the terminal.",
-                      HTTPStatus.INTERNAL_SERVER_ERROR)
-        else:
-            self.home("Note created.")
-
-    def home(self, notice: str = "", status: HTTPStatus = HTTPStatus.OK) -> None:
-        root = escape(str(self.server.root))
-        release = escape(self.server.release)
-        csrf = escape(self.server.csrf)
-        field = f'<input type="hidden" name="csrf" value="{csrf}">'
-        self.respond(status, page("OEE Workspace",
-            f"<p>Folder <code>{root}</code></p><p>Curriculum release <code>{release}</code></p>"
-            f'<p role="status">{escape(notice)}</p>'
-            '<form method="post" action="note">'
-            '<label for="filename">Markdown filename</label> '
-            '<input id="filename" name="filename" placeholder="study-note.md" required maxlength="120"> '
-            f'{field}<button>Create note</button></form>'
-            f'<form method="post" action="stop">{field}<button>Stop Workspace</button></form>'))
-
-
-def page(title: str, body: str) -> str:
-    return (
-        '<!doctype html><html lang="en"><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{escape(title)}</title><main><h1>{escape(title)}</h1>{body}</main></html>"
-    )
+            self.server.verify_root()
+            if action == "note":
+                operations.create_note(self.server.root, browser.note_path(form["filename"]))
+                self.respond(HTTPStatus.OK, view.page("Note created", "<p>Local Markdown note created.</p>"))
+                return
+            target, self.server.notice = view.post(action, form, selected)
+        except (EvidenceIssue, PublicationError, OSError) as exc:
+            status, body = view.failure(exc, draft=form.get("text"))
+            if action == "note" and status == HTTPStatus.UNPROCESSABLE_ENTITY:
+                status = HTTPStatus.BAD_REQUEST
+            self.respond(status, body)
+            return
+        self.respond(HTTPStatus.SEE_OTHER, location=scope + target)

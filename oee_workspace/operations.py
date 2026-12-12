@@ -24,7 +24,7 @@ from uuid import uuid4
 from .evidence import (
     COURSE, HASH, MAX_RECORD_BYTES, EvidenceIssue, EvidenceService, artifact_digest,
     incomplete, invalid, load_reader, load_record_snapshot, record_shape,
-    relative_artifact, resolve_lock, review_state, safe_file,
+    relative_artifact, resolve_lock, review_state, safe_file, uuid4 as require_uuid,
 )
 from .local import (
     PublicationConflict, PublicationError, exists, inspect_destination, publish_file_new,
@@ -79,8 +79,9 @@ def _check_resources(args: list[str]) -> str:
     return result.stdout
 
 
-def study_guide(code: str, checked: dict, lock: Path | None, store: Path | None) -> tuple[str | None, str]:
-    """Use the established v3 renderer/validator, not a new course parser."""
+def reviewed_resource_map(code: str, checked: dict, lock: Path,
+                          store: Path | None) -> tuple[dict | None, str]:
+    """Resolve the release-bound optional resource map with the v3 validator."""
     path = MAPS / COURSE.fullmatch(code).group(1) / f"{code}.json"
     if path.is_symlink():
         invalid("symlinked resource mapping cannot be published", "WSC005")
@@ -90,10 +91,11 @@ def study_guide(code: str, checked: dict, lock: Path | None, store: Path | None)
         invalid("resource map is not a file", "WSC005")
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (UnicodeError, ValueError):
-        invalid("resource map is not valid JSON", "WSC005")
+    except (OSError, UnicodeError, ValueError):
+        invalid("resource map could not be read as JSON", "WSC005")
     if (type(data) is not dict or data.get("schemaVersion") != 3 or
-            data.get("curriculum", {}).get("specification") != "v0.2.0"):
+            type(data.get("curriculum")) is not dict or
+            data["curriculum"].get("specification") != "v0.2.0"):
         invalid("only the current OEE v0.2.0 resource-map v3 is supported", "WSC005")
     canon = data["curriculum"]
     if canon.get("course") != code:
@@ -108,15 +110,13 @@ def study_guide(code: str, checked: dict, lock: Path | None, store: Path | None)
             canon.get("courseSha256") != ident["courseSha256"]):
         return None, "Reviewed map belongs to another immutable release; no reading plan was generated."
 
-    # Perform the authoritative v3 and exact-OEE-commit validation once.
-    # Reuse the repository-owned guide renderer in-process instead of parsing
-    # output from a second subprocess. On Windows, a successful nested
-    # subprocess can expose stdout=None even when the direct renderer works;
-    # rendering from the same validated map avoids that failure mode and
-    # remains byte-identical to scripts/render-resource-guides.py.
     _check_resources(
-            ["--lock", str(lock), "--course", code] +
-            (["--store", str(store)] if store is not None else []))
+        ["--lock", str(lock), "--course", code] +
+        (["--store", str(store)] if store is not None else []))
+    return data, "Reviewed optional resources match this curriculum release."
+
+
+def guide_renderer():
     name = "oee_workspace_current_guide_renderer"
     spec = importlib.util.spec_from_file_location(
         name, ROOT / "scripts" / "render-resource-guides.py"
@@ -124,15 +124,54 @@ def study_guide(code: str, checked: dict, lock: Path | None, store: Path | None)
     if spec is None or spec.loader is None:
         invalid("canonical guide renderer is unavailable", "WSC005")
     renderer = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(renderer)
     try:
-        guide = renderer.render(data, renderer.load_catalog(), ident)
+        spec.loader.exec_module(renderer)
+    except OSError:
+        invalid("canonical guide renderer could not be read", "WSC005")
+    return renderer
+
+
+def study_guide(code: str, checked: dict, lock: Path, store: Path | None) -> tuple[str | None, str]:
+    data, notice = reviewed_resource_map(code, checked, lock, store)
+    if data is None:
+        return None, notice
+    renderer = guide_renderer()
+    try:
+        guide = renderer.render(data, renderer.load_catalog(), checked["source"])
     except (KeyError, ValueError, UnicodeError, OSError) as exc:
         invalid("canonical guide renderer rejected the validated map: "
                 + str(exc)[:350], "WSC005")
     if not isinstance(guide, str) or not guide.startswith(f"# {code}"):
         invalid("renderer did not produce the expected canonical guide", "WSC005")
     return guide, "Reviewed, pinned optional study guide generated."
+
+
+def topic_resources(code: str, identity: dict, module: int, lesson: int, *,
+                    lock: Path, store: Path | None) -> dict:
+    """Project reviewed recommendations for a lesson and its whole module."""
+    mapping, notice = reviewed_resource_map(code, {"source": identity}, lock, store)
+    view = {"notice": notice, "resources": []}
+    if mapping is None:
+        return view
+    section = next((row for row in mapping["modules"] if row["number"] == module), None)
+    if section is None:
+        return {**view, "notice": "There is no reviewed guidance for this module."}
+    renderer = guide_renderer()
+    try:
+        catalog = renderer.load_catalog()
+        for entry in section["resources"]:
+            if "lesson" in entry and entry["lesson"]["number"] != lesson:
+                continue
+            item, _ = catalog[entry["resource"]]
+            view["resources"].append({
+                "item": item, "locator": renderer.describe_part(entry["part"]),
+                "mapping": entry,
+            })
+    except (KeyError, ValueError, UnicodeError, OSError) as exc:
+        invalid("canonical resource catalogue could not be read: " + str(exc)[:350], "WSC005")
+    notice = ("Reviewed optional resources are available for this topic." if view["resources"]
+              else "No reviewed resource is linked to this topic. Continue with the canonical topic source.")
+    return {**view, "notice": notice, "coverage": section["coverage"], "gap": section.get("gap")}
 
 
 def read_course(root: Path, code: str, *, lock: Path | None = None,
@@ -239,8 +278,8 @@ def publish_course_plan(plan: dict) -> list[Path]:
     return created
 
 
-def create_note(root: Path, path: Path, *, preview: bool = False) -> Path:
-    """Create or preview a new empty Markdown file without requiring a release."""
+def create_note(root: Path, path: Path, *, preview: bool = False, text: str = "") -> Path:
+    """Create or preview a new Markdown file without requiring a release."""
     root = learner_root(root)
     # Note-taking is independent of curriculum installation.
     rel = path
@@ -250,7 +289,7 @@ def create_note(root: Path, path: Path, *, preview: bool = False) -> Path:
     if exists(target):
         raise EvidenceIssue("WSC011", "conflict", "note already exists; not replaced")
     if not preview:
-        publish_file_new(root, rel, b"")
+        publish_file_new(root, rel, text.encode("utf-8"))
     return rel
 
 
@@ -450,6 +489,17 @@ def evidence_status(root: Path, course: str | None = None, *,
     return EvidenceService(learner_root(root), lock, store).status(course)
 
 
+def find_attempt(attempt: str, candidates: Sequence[Path]) -> Path:
+    """Resolve an exact UUID only among canonical evidence records."""
+    require_uuid(attempt)
+    matches = [path for path in candidates if path.stem == attempt]
+    if not matches:
+        incomplete(f"selected attempt {attempt} does not exist", "WSC003")
+    if len(matches) > 1:
+        invalid(f"duplicate selected attempt ID {attempt}", "WSC009")
+    return matches[0]
+
+
 def export_attempts(root: Path, attempts: list[str], output: Path, *,
                     lock: Path | None = None, store: Path | None = None) -> dict:
     """Write only selected verified JSON records to a new confined file."""
@@ -459,17 +509,8 @@ def export_attempts(root: Path, attempts: list[str], output: Path, *,
         invalid("select one or more attempt UUIDs", "WSC009")
     if len(attempts) != len(set(attempts)):
         invalid("the same attempt was selected more than once", "WSC009")
-    selected = []
     candidates = service.paths()
-    for attempt in attempts:
-        from .evidence import uuid4 as require_uuid
-        require_uuid(attempt)
-        matches = [p for p in candidates if p.stem == attempt]
-        if not matches:
-            incomplete(f"selected attempt {attempt} does not exist", "WSC003")
-        if len(matches) > 1:
-            invalid(f"duplicate selected attempt ID {attempt}", "WSC009")
-        selected.append(matches[0])
+    selected = [find_attempt(attempt, candidates) for attempt in attempts]
     package = service.export_selected(selected)
     # This is a local export of explicitly selected JSON only. The scanner
     # covers known credential patterns, not arbitrary personal information.
