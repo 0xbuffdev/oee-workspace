@@ -267,12 +267,14 @@ def safe_file(root: Path, location: Path) -> tuple[Path, Path]:
     return candidate, rel
 
 
-def load_record(root: Path, path: Path) -> tuple[dict, Path]:
+def load_record_snapshot(root: Path, path: Path) -> tuple[dict, Path, bytes]:
     filename, rel = safe_file(root, path)
     try:
-        if filename.stat().st_size > MAX_RECORD_BYTES:
+        with filename.open("rb") as stream:
+            raw = stream.read(MAX_RECORD_BYTES + 1)
+        if len(raw) > MAX_RECORD_BYTES:
             invalid("evidence record exceeds local size limit")
-        record = json.loads(filename.read_text(encoding="utf-8"))
+        record = json.loads(raw.decode("utf-8"))
     except RecursionError:
         invalid("evidence record JSON nesting exceeds the decoder limit")
     except (UnicodeDecodeError, ValueError, OSError) as exc:
@@ -284,7 +286,20 @@ def load_record(root: Path, path: Path) -> tuple[dict, Path]:
     if rel != expected:
         invalid("record filename/directory disagrees with its canonical attempt identity",
                 "WSE005")
-    return record, rel
+    return record, rel, raw
+
+
+def load_record(root: Path, path: Path) -> tuple[dict, Path]:
+    record, relative, _ = load_record_snapshot(root, path)
+    return record, relative
+
+
+def artifact_digest(filename: Path) -> str:
+    try:
+        with filename.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+    except OSError:
+        incomplete("cannot read local artifact to verify sha256", "WSE003")
 
 
 def load_reader():
@@ -378,6 +393,35 @@ class EvidenceService:
             self._sources[code] = checked
         return self._sources[code]
 
+    def validate_source(self, record: dict, relative: Path, *, check_duplicates: bool = True) -> dict:
+        if check_duplicates and any(
+            other.name == relative.name and other.relative_to(self.workspace) != relative
+            for other in self.paths()
+        ):
+            invalid("attempt UUID exists in another evidence record", "WSE008")
+        course = record["course"]
+        source = self.source(course["code"])
+        origin = source["source"]
+        if (any(origin[field] != course[field] for field in (
+                "repository", "specification", "releaseId", "manifestSha256", "courseSha256"))
+                or origin["coursePath"] != course["path"]):
+            invalid("record identity disagrees with pinned OEE export", "WSE005")
+        assessment = source["assessments"].get(record["assessmentId"])
+        if assessment is None or not assessment["required"]:
+            invalid("assessment is not required in pinned OEE export", "WSE005")
+        if not set(record["outcomeIds"]).issubset(assessment["outcomeIds"]):
+            invalid("outcome IDs are not evaluated by selected assessment", "WSE005")
+        return assessment
+
+    def validate_artifacts(self, record: dict) -> None:
+        for artifact in record["artifacts"]:
+            if artifact["kind"] == "external-url":
+                continue  # Display reference only; never request the URL.
+            filename, _ = safe_file(self.workspace, relative_artifact(artifact["value"]))
+            expected = artifact.get("sha256")
+            if expected is not None and artifact_digest(filename) != expected:
+                invalid("artifact sha256 does not match recorded digest", "WSE007")
+
     def check(self, path: Path, *, check_duplicates: bool = True) -> dict:
         """Check one existing record; do not write to the learner workspace."""
         result = {"outcome": "invalid", "record": None, "attemptId": None,
@@ -403,39 +447,9 @@ class EvidenceService:
                            "outcomeIds": list(record["outcomeIds"]),
                            "artifactCount": len(record["artifacts"]),
                            "observationCount": len(record["observations"])})
-            if check_duplicates and any(
-                other.name == rel.name and
-                other.relative_to(self.workspace) != rel
-                for other in self.paths()
-            ):
-                invalid("attempt UUID exists in another evidence record", "WSE008")
-            source = self.source(record["course"]["code"])
-            origin = source["source"]
-            if (origin["repository"] != record["course"]["repository"] or
-                    origin["specification"] != record["course"]["specification"] or
-                    origin["coursePath"] != record["course"]["path"] or
-                    origin["releaseId"] != record["course"]["releaseId"] or
-                    origin["manifestSha256"] != record["course"]["manifestSha256"] or
-                    origin["courseSha256"] != record["course"]["courseSha256"]):
-                invalid("record identity disagrees with pinned OEE export", "WSE005")
-            assessment = source["assessments"].get(record["assessmentId"])
-            if assessment is None or not assessment["required"]:
-                invalid("assessment is not required in pinned OEE export", "WSE005")
-            if not set(record["outcomeIds"]).issubset(assessment["outcomeIds"]):
-                invalid("outcome IDs are not evaluated by selected assessment", "WSE005")
+            self.validate_source(record, rel, check_duplicates=check_duplicates)
             result["sourceValidated"] = True
-            for artifact in record["artifacts"]:
-                if artifact["kind"] == "external-url":
-                    continue  # Display reference only; never request the URL.
-                filename, _ = safe_file(self.workspace, relative_artifact(artifact["value"]))
-                if artifact.get("sha256") is not None:
-                    try:
-                        with filename.open("rb") as stream:
-                            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-                    except OSError:
-                        incomplete("cannot read local artifact to verify sha256", "WSE003")
-                    if digest != artifact["sha256"]:
-                        invalid("artifact sha256 does not match recorded digest", "WSE007")
+            self.validate_artifacts(record)
             result["outcome"] = "valid"
         except EvidenceIssue as exc:
             result["outcome"] = exc.kind
@@ -587,10 +601,8 @@ class EvidenceService:
             record, rel = load_record(self.workspace, Path(path))
             if rel.as_posix() in selected:
                 invalid("duplicate selected record", "WSE009")
-            report = self.check(rel)
-            if report["outcome"] != "valid":
-                issue = report["findings"][0]
-                raise EvidenceIssue(issue["code"], report["outcome"], issue["message"])
+            self.validate_source(record, rel)
+            self.validate_artifacts(record)
             selected[rel.as_posix()] = record
         if len({item["attemptId"] for item in selected.values()}) != len(selected):
             invalid("duplicate attempt IDs in selected records", "WSE008")

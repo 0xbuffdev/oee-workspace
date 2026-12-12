@@ -3,7 +3,9 @@ import copy
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
+from oee_workspace import operations as ops
 from test_toolkit_consumer import valid_export
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +41,33 @@ def fixture():
 
 
 class AssessmentContextTests(unittest.TestCase):
+    def test_requirements_keep_full_applicable_brief_when_manual_resolution_is_needed(self):
+        context, export, hashes = fixture()
+        brief = {"path": "curriculum/SEF/brief.md", "markdown": "# Linked brief\n",
+                 "startLine": 1, "endLine": 1}
+        brief["sha256"] = digest(brief["markdown"].encode())
+        unrelated = {**brief, "path": "curriculum/SEF/other.md"}
+        other = {**export["assessments"][0], "id": "SEF1-AS2"}
+        export["assessments"].append(other)
+        context["assessments"][0]["sourcePaths"].append(brief["path"])
+        context["assessments"].append({
+            "assessmentId": other["id"], "sourcePaths": [export["source"]["coursePath"], unrelated["path"]],
+        })
+        context["documents"].extend([brief, unrelated])
+        hashes.update({doc["path"]: doc["sha256"] for doc in (brief, unrelated)})
+        context["courseExportSha256"] = digest(canonical(export))
+        seal(context)
+        check(context, export, hashes)
+        checked = {"assessments": {row["id"]: row for row in export["assessments"]}}
+        with patch.object(ops, "verified_assessment_context", return_value=(context, checked)):
+            view = ops.read_assessment_requirements(ROOT, "SEF1", "SEF1-AS1")
+        self.assertEqual(view["applicability"], "manual-resolution-required")
+        self.assertIn("full original course", view["interpretationNotice"])
+        self.assertEqual([doc["path"] for doc in view["documents"]],
+                         [export["source"]["coursePath"], brief["path"]])
+        self.assertEqual(view["documents"][1]["markdown"], brief["markdown"])
+        self.assertIn(export["source"]["originCommit"], view["documents"][1]["sourceUrl"])
+
     def test_unindexed_course_retains_original_text(self):
         context, export, hashes = fixture()
         self.assertEqual(check(context, export, hashes), context)

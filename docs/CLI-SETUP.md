@@ -125,6 +125,23 @@ Use `study mark --dest . --revision REVISION` to record that you studied a topic
 
 The selected folder holds its state in `oee-study-state.json`. A stale revision reports a conflict, so reopen the state before retrying. If a process was interrupted and left `.oee-study-state.lock`, end any active study command before removing that lock file and resuming.
 
+### Read requirements and save an attempt
+
+```sh
+python -m oee_workspace evidence requirements --course SEF1 --assessment SEF1-AS1 --dest .
+python -m oee_workspace evidence init --course SEF1 --assessment SEF1-AS1 --dest .
+python -m oee_workspace evidence show --path ATTEMPT_PATH --dest .
+python -m oee_workspace evidence update --path ATTEMPT_PATH --dest . \
+    --revision REVISION --artifact notes/my-note.md --note "Observed the circuit output"
+```
+
+Replace `ATTEMPT_PATH` with the path printed by `evidence init` and use the
+`Revision` from `evidence show` or the last save. Pass `--outcome` for each
+outcome your attempt addresses if you are submitting partial evidence.
+Use `--decision` with the evaluator kind, reviewer label, criteria summary,
+and limitations when you explicitly report an evaluation. Review the original
+course and briefs when the requirements view asks for manual interpretation.
+
 ## If setup fails
 
 Run the commands from the Workspace root, confirm that you're using Python 3.11 and verify that all six downloads are present. If `doctor` reports a missing local curriculum, repeat step 3; the installer checks existing files and does not overwrite a valid installation.

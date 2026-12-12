@@ -1,8 +1,7 @@
-"""No-clobber local workspace publication shared by the current Python CLI.
+"""Local workspace publication shared by the Python CLI.
 
-This is a learner-owned filesystem protocol, not a sandbox for concurrently
-malicious processes. Every operation builds off-path and never edits existing
-notes, evidence attempts or published project directories.
+Publication stages writes before committing them to the learner's filesystem.
+Existing-file updates require explicit revision checks.
 """
 from __future__ import annotations
 
@@ -14,6 +13,9 @@ import shutil
 import tempfile
 
 class PublicationError(Exception):
+    pass
+
+class PublicationConflict(PublicationError):
     pass
 
 def exists(path: Path) -> bool:
@@ -202,3 +204,39 @@ def publish_file_new(root: Path, rel: Path, data: bytes) -> Path:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
     return target
+
+
+def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes) -> None:
+    """Serialize cooperating writers and compare the original bytes before replacement."""
+    target = inspect_destination(root, rel)
+    guard = inspect_destination(root, rel.with_name(f".{rel.name}.lock"))
+    try:
+        guard.touch(exist_ok=False)
+    except FileExistsError as exc:
+        raise PublicationConflict("another attempt update is in progress") from exc
+
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="wb", dir=target.parent, prefix=f".{target.name}.",
+            suffix=".tmp", delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        target = inspect_destination(root, rel)
+        try:
+            with target.open("rb") as stream:
+                current = stream.read(len(previous) + 1)
+        except FileNotFoundError as exc:
+            raise PublicationConflict("attempt disappeared before it could be saved") from exc
+        if current != previous:
+            raise PublicationConflict("attempt changed during the update; reopen it before saving")
+        os.replace(temporary, target)
+    finally:
+        try:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+        finally:
+            guard.unlink(missing_ok=True)
