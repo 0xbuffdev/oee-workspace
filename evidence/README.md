@@ -22,7 +22,9 @@ python -m oee_workspace assessment-context SEF1
 
 Replace `SEF1` with your course code. The JSON includes the original course Markdown, required linked briefs and the source identity. You can read the same course using the release-specific link in your generated notes.
 
-For SEF1 in the selected release, `reviewedRanges` points to shared rules, individual assessments, completion requirements and optional practice. Read each range in context: some shared rules apply only to particular tasks. Optional practice does not add required assessments.
+For SEF1 in [Workspace's selected release, 2026.11.1](../docs/OEE-RELEASE-TRUST.md), `reviewedRanges` points to shared rules, individual assessments, completion requirements and optional practice. Read each range in context. Some rules apply only to particular tasks, and practice remains optional.
+
+Keep SEF1-AS3 attempts under `2026.11.1`. In `2026.12.1`, SEF1-AS4 also asks for a historical comparison. Renaming an earlier attempt would lose the link to the requirements you worked from.
 
 If `applicability` is `manual-resolution-required`, read the complete course and relevant briefs yourself, including any applicable OEE specification rules. Workspace has no reviewed range index for that source. The command only reads source data; it never creates an attempt or determines whether you passed.
 

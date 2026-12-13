@@ -24,14 +24,14 @@ Activate it with `source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\
 
 ## 2. Download the release files
 
-The CLI uses a verified copy of OEE locally. Download the following files from the two published releases.
+Download Toolkit `0.3.0` and curriculum `2026.11.1` for this Workspace. The installer checks each file against the [approved versions and hashes](OEE-RELEASE-TRUST.md). The newer `2026.12.1` archive has a different hash, so it will fail this check.
 
 From the [OEE Toolkit release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0):
 
 - `oee_toolkit-0.3.0-py3-none-any.whl`
 - `oee_toolkit-0.3.0.tar.gz`
 
-From the [OEE curriculum release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1):
+From [OEE curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1):
 
 - `oee-curriculum-2026.11.1.tar`
 - `oee-curriculum-2026.11.1.attestation.json`

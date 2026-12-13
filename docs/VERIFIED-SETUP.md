@@ -24,12 +24,14 @@ From the extracted application folder run:
 python -I scripts/setup-workspace.py --runtime ../oee-runtime
 ```
 
-On Windows use `py -3.11` in place of `python` if necessary. The explicitly
-requested setup downloads the six selected release assets and hash-pinned
-binary dependency wheels, then installs from disk into its own environment.
-It uses the existing software lock, installer, archive hashes and steward
-fingerprint; no new trust anchor, Git checkout or remote latest selection.
-No source distribution is executed. No learner folder is read by setup.
+On Windows use `py -3.11` in place of `python` if necessary.
+
+Setup uses [Toolkit 0.3.0 and curriculum 2026.11.1](OEE-RELEASE-TRUST.md).
+The release of `2026.12.1` leaves that selection unchanged. Setup downloads the
+six files for those versions and the dependency wheels, checks them against
+the approved hashes and installs from disk. The installer checks the steward
+key fingerprint and signature. Setup does not run source distributions,
+check out Git repositories or read learner folders.
 
 The runtime directory contains:
 

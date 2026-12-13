@@ -1,6 +1,8 @@
 # Approved OEE software and curriculum selection
 
-Workspace selects the Toolkit software and the signed curriculum independently. The values below identify the approved distributions, source release and steward public key. Changes require maintainer review. The software lock is the machine-readable owner of the Toolkit version, rule set, distribution sizes and hashes, and independently reviewed steward fingerprint. The table records their human-readable provenance. The installer separately pins the signed curriculum assets; those pins do not change with a software upgrade.
+This Workspace pairs Toolkit `0.3.0` with [curriculum `2026.11.1`](../oee-curriculum.lock.json). The software lock records the Toolkit version, rule set, file sizes and hashes, and the steward key fingerprint. The installer checks the curriculum files separately. Maintainers review each selection independently.
+
+OEE published [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) on 13 December. The same steward key signed both releases, but their archives and manifests differ. Use the files in the table for this installation. To evaluate December's changes, follow the [release comparison guide](OEE-UPSTREAM-DRIFT.md).
 
 | Property | Approved value |
 | --- | --- |
