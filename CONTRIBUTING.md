@@ -44,9 +44,9 @@ npx --yes markdownlint-cli2@0.24.0
 
 The optional learner CLI needs the published OEE Toolkit and verified local curriculum. The [learner CLI setup guide](docs/CLI-SETUP.md) covers installation. Maintainers should use the [approved release trust record](docs/OEE-RELEASE-TRUST.md) when reviewing or changing its source or verification steps.
 
-The [official OEE smoke workflow](.github/workflows/official-release-smoke.yml) downloads the published Toolkit `0.2.0` and signed curriculum `2026.11.1`, verifies their fixed hashes and signature and exercises the learner CLI on Ubuntu, macOS and Windows. The workflow compares the course export and assessment context digests across all three platforms.
+The [official OEE smoke workflow](.github/workflows/official-release-smoke.yml) downloads the published Toolkit `0.3.0` and signed curriculum `2026.11.1`, verifies their fixed hashes and signature and exercises the learner CLI on Ubuntu, macOS and Windows. The workflow compares the course export and assessment context digests across all three platforms.
 
-The [independent readiness workflow](.github/workflows/release-readiness.yml) uses a disposable signed OEE test release. It covers normal behavior and failure handling without the steward's private signing key. To run that maintainer fixture test with an OEE source checkout and the exact installed Toolkit 0.2.0 available:
+The [independent readiness workflow](.github/workflows/release-readiness.yml) uses a disposable signed OEE test release. It covers normal behavior and failure handling without the steward's private signing key. To run that maintainer fixture test with an OEE source checkout and the exact installed Toolkit 0.3.0 available:
 
 ```sh
 python scripts/verify-external-workspace.py --workspace-source . --oee-source ../open-engineering-education --report ./workspace-test.json
@@ -79,6 +79,8 @@ The documentation uses the license in [`LICENSE`](LICENSE), and scripts and temp
 Follow the [Developer Certificate of Origin](DCO.md) and sign commits with `git commit -s`. The [Code of Conduct](CODE_OF_CONDUCT.md) applies to all contributions.
 
 ## Releases
+
+For the first browser release, follow the [WS-I23 novice observation protocol](docs/WS-I23-NOVICE-PROTOCOL.md) and [readiness record](docs/WS-I23-READINESS.md). Actual novice observations, independent resource review and a separate steward release decision are required; CI alone is not beginner-readiness evidence.
 
 Workspace releases are separate from the OEE specification, Toolkit and signed curriculum. Find published versions and their notes under [GitHub Releases](https://github.com/0xbuffdev/oee-workspace/releases). Keep a published tag on its original commit.
 
