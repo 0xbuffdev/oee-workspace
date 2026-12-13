@@ -1,0 +1,15 @@
+{
+  "id": "R108",
+  "kind": "course-material",
+  "title": "All About Circuits — Half-Adder",
+  "access": {
+    "mode": "free",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/half-adder/",
+    "notes": "The first four additions and table are in the web page. Skip the later wiring diagrams on the first pass."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The table distinguishes the sum bit from the outgoing carry for all four pairs of input bits.",
+    "checkedOn": "2026-12-13"
+  }
+}

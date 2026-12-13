@@ -1,0 +1,15 @@
+{
+  "id": "R103",
+  "kind": "course-material",
+  "title": "Clayton Cafiero — Fetch, decode, execute (repeat!)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.uvm.edu/~cbcafier/cs2210/content/02_basics_of_architecture/fetch_decode_execute.html",
+    "notes": "Read the short text sections. The optional MIPS illustrations use a different machine."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The University of Vermont page defines registers, clock and program counter before discussing fetch, decode and execution. Its four-byte increment does not apply to SEF1.",
+    "checkedOn": "2026-12-13"
+  }
+}

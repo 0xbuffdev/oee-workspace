@@ -1,0 +1,15 @@
+{
+  "id": "R102",
+  "kind": "course-material",
+  "title": "Central Connecticut State University — Picture of Main Memory",
+  "access": {
+    "mode": "free",
+    "url": "https://chortle.ccsu.edu/javaLessons/chap03/ch03_07.html",
+    "notes": "Skip the previous exercise above the heading. The text describes the boxes. No Java installation is needed."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The page distinguishes the number assigned to a location from the eight bits stored there. Its diagram is an illustration of byte addressing.",
+    "checkedOn": "2026-12-13"
+  }
+}

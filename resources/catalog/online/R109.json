@@ -1,0 +1,15 @@
+{
+  "id": "R109",
+  "kind": "course-material",
+  "title": "All About Circuits — Full-Adder",
+  "access": {
+    "mode": "free",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/full-adder/",
+    "notes": "The opening example needs binary addition. Diagrams and mathematical symbols may need an accessible alternative."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The worked addition identifies the incoming carry as a third input before combining two half-adders.",
+    "checkedOn": "2026-12-13"
+  }
+}

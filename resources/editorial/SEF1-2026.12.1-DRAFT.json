@@ -16,18 +16,18 @@
       "number": 1,
       "title": "Bits and Representation",
       "coverage": "partial",
-      "gap": "Use the course for the teaching model, eight-bit interpretations and AS1 evidence. These examples give only part of the history of integrated circuits.",
+      "gap": "1.1 still needs a simple example of a chip inside an everyday device. For 1.2, switching delays and noise need a simpler worked example. Check eight-bit counts, hexadecimal and variable-length text in 1.3–1.5.",
       "resources": [
         {
-          "resource": "R97",
+          "resource": "R101",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1947: Invention of the Point-Contact Transistor"
+              "5.1. What's the big picture?"
             ]
           },
-          "purpose": "Start with the museum description of the device and the demonstration. The course explains how the teaching machine abstracts physical components.",
+          "purpose": "Start here. Read the opening paragraphs and picture a card face up or face down. Predict the number of dots on the third card, then check it. Stop before the number puzzle. If the cards do not load, use the low and high words below the puzzle.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -49,7 +49,7 @@
               "1949: EDSAC completed"
             ]
           },
-          "purpose": "Select 1949 in the timeline and find the EDSAC entry for a stored-program example. Its hardware differs from the course model.",
+          "purpose": "Reference. Find EDSAC under 1949. Look for what the machine could store. Stop at the next entry.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -63,16 +63,59 @@
           ]
         },
         {
-          "resource": "R92",
-          "role": "reference",
+          "resource": "R97",
+          "role": "optional",
           "part": {
-            "type": "section-titles",
+            "type": "topics",
             "titles": [
-              "Digital Signals and Gates",
-              "Logic Signal Voltage Levels"
+              "1947: Invention of the Point-Contact Transistor"
             ]
           },
-          "purpose": "Compare the high and low conventions with the voltage limits and noise margins in the TTL and CMOS examples. No electronics purchase is required.",
+          "purpose": "Go deeper. Use the date and the demonstration paragraph to place the transistor in time. Skip the semiconductor physics.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From Bits to Computers** — Introduce the machine-building purpose, a short history from switching devices and stored-program computers to transistors and integrated circuits, and examples of where the same underlying computing model appears today. Distinguish a teaching model from a physical computer without suggesting they are identical."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R101",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.1. What's the big picture?"
+            ]
+          },
+          "purpose": "Start here. Find the line of low and high words. Match the first four words to the digits below. Stop at Bits Jargon Buster. You only need the text.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Physical Signals and Logical States** — Explain how an agreed high/low convention represents logical states. Distinguish abstract 0/1 values from real voltage ranges, thresholds, noise and switching delays. Transistor-level circuit design is outside this lesson's scope."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R106",
+          "role": "optional",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First and second attempts at voltage representation"
+            ]
+          },
+          "purpose": "Go deeper. Find the first voltage threshold and the problem with noise. Stop after the second attempt, before the converter circuit. These examples simplify real switching.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -89,12 +132,12 @@
           "resource": "R91",
           "role": "reference",
           "part": {
-            "type": "section-titles",
+            "type": "topics",
             "titles": [
-              "Numbers"
+              "5.2. Getting started — Dot Combinations"
             ]
           },
-          "purpose": "Bit and byte representations. Use OEE's fixed eight-bit width.",
+          "purpose": "Start here. Compare two dots with three, then check the explanation below the activity. Stop after the six-dot example. The same doubling rule works with eight positions.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -108,15 +151,15 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R91",
           "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              1
+            "type": "topics",
+            "titles": [
+              "5.3.1 and 5.3.2 — Numbers"
             ]
           },
-          "purpose": "Binary, decimal and hexadecimal notation. Interpret the stored byte under the selected convention.",
+          "purpose": "Start here. Follow the decimal place values and the first binary example. Stop before negative numbers. Return to the course practice for two interpretations of the same byte.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -133,16 +176,38 @@
           "resource": "R91",
           "role": "reference",
           "part": {
-            "type": "section-titles",
+            "type": "topics",
             "titles": [
-              "Text"
+              "5.4.1. ASCII"
             ]
           },
-          "purpose": "Character encodings and byte sequences. A character need not equal one byte.",
+          "purpose": "Start here. Read the opening character examples and find one letter in the table. Stop before the control characters. Some text encodings need more than one byte per character.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Codes and Meaning** — Explain how the same byte pattern has different meanings under number and character encodings, and why a character is not necessarily one byte in every encoding."
+          },
+          "outcomeIds": [
+            "SEF1-O1"
+          ],
+          "assessmentIds": [
+            "SEF1-AS1"
+          ]
+        },
+        {
+          "resource": "R102",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Picture of Main Memory"
+            ]
+          },
+          "purpose": "Start here. Skip the arithmetic above the heading. Find the number outside a box and the bits inside it. Read the explanation of the boxes and stop before the question.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Addresses and Values** — Distinguish a memory location, the address identifying it, and the byte stored there."
           },
           "outcomeIds": [
             "SEF1-O1"
@@ -160,7 +225,7 @@
               "Contents of Main Memory"
             ]
           },
-          "purpose": "Read the explanation of a byte location and its contents. Use the course for address limits and device behavior.",
+          "purpose": "See it work. Read the paragraphs under the heading to distinguish the bits in one location from what they mean. Stop before question 8 if the picture is unavailable.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -179,19 +244,18 @@
       "number": 2,
       "title": "Logic Gates",
       "coverage": "partial",
-      "gap": "External gate demonstrations and supplied tests do not establish independently derived complete truth tables, learner wiring or AS1 evidence. OEE determines the required circuit artifacts.",
+      "gap": "2.2 needs an accessible NAND construction example. In 2.4 the source assumes Boolean notation. The 2.5 practice assumes a working simulator.",
       "resources": [
         {
           "resource": "R92",
           "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              3,
-              7
+            "type": "topics",
+            "titles": [
+              "Chapter 3, Multiple-input Gates — The AND Gate and The NAND Gate"
             ]
           },
-          "purpose": "Gate behavior and Boolean algebra.",
+          "purpose": "Start here. Find the two-input AND rule. Predict its output for each input pair and compare with the first table. Skip the transistor schematic and read the NAND rule.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -205,15 +269,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R92",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              1
+            "type": "topics",
+            "titles": [
+              "Chapter 3, Gate Universality — Constructing the NOT function"
             ]
           },
-          "purpose": "Compare the list of primitive gates with the gates you need to build from NAND.",
+          "purpose": "See it work. Compare the two NAND inverter drawings and the paragraph about joining inputs. Stop before the buffer. Derive and check your own AND circuit.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -227,15 +291,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R92",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              1
+            "type": "topics",
+            "titles": [
+              "Chapter 3, Multiple-input Gates — The OR Gate and The Exclusive-OR Gate"
             ]
           },
-          "purpose": "Use the chip descriptions to identify the inputs and outputs of combined gates.",
+          "purpose": "Start here. Compare the two rules when both inputs are high. Check your prediction against the tables and stop before the alternative circuits.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -249,15 +313,15 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R107",
           "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              7
+            "type": "topics",
+            "titles": [
+              "Boolean equations and evaluation order"
             ]
           },
-          "purpose": "Composed Boolean expressions and combinational logic.",
+          "purpose": "Reference. Find the three-input example and follow one input combination through the logical operations. Skip the later algebraic conversions.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -271,15 +335,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R107",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              1
+            "type": "topics",
+            "titles": [
+              "Three-input truth table"
             ]
           },
-          "purpose": "Compare the project test procedure with your own independent truth tables. Keep solutions private.",
+          "purpose": "Start here. Find the first truth table. Count the possible inputs, then check the row count in the next paragraph. Stop before Boolean equations. Derive expected outputs before simulation.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -301,7 +365,7 @@
               "Chronogram"
             ]
           },
-          "purpose": "Inspect changes in gate outputs. This optional desktop tool needs Java 21 or newer for the standalone JAR. Other suitable simulators are allowed.",
+          "purpose": "Try it yourself. If you already use this simulator, compare one recorded signal with your prediction. Check all combinations in your own circuit. An equivalent tool is fine.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -320,18 +384,18 @@
       "number": 3,
       "title": "Registers and Memory",
       "coverage": "partial",
-      "gap": "No complete external reference for OEE's four eight-bit cells, defined clock edge/reset, exclusive bus ownership or independent AS2 traces. Hack registers are sixteen-bit; its RAM8 has eight registers. Use OEE for exact behavior.",
+      "gap": "3.2 lacks an enabled register trace. In 3.3 the selector example omits contention. For 3.4, Hack RAM8 cannot teach the course's selected writes on its own.",
       "resources": [
         {
-          "resource": "R89",
+          "resource": "R104",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              3
+            "type": "topics",
+            "titles": [
+              "D register operation at the rising edge"
             ]
           },
-          "purpose": "Look at the one-bit storage element. Apply the clock and write rules in SEF1.",
+          "purpose": "Start here. Find the paragraph beginning with the overall operation of the register. Follow one input sample to the output. Stop before the internal latch explanation.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -353,7 +417,7 @@
               3
             ]
           },
-          "purpose": "Compare the load control with the enable signal in SEF1. Hack registers have sixteen bits.",
+          "purpose": "Reference. Compare Bit and Register in the chip list. Stop before RAM8. Hack uses 16 bits. Use the course for the eight-bit load and hold rules.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -367,15 +431,15 @@
           ]
         },
         {
-          "resource": "R93",
-          "role": "practice",
+          "resource": "R92",
+          "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Chronogram"
+              "Chapter 9, Multiplexers"
             ]
           },
-          "purpose": "Observe the bus signals. SEF1 defines contention. This optional desktop tool needs Java 21 or newer for the standalone JAR. Other suitable simulators are allowed.",
+          "purpose": "Start here. Read the opening definition and look at the first selector symbol. Identify the single output. Stop before larger circuits. This example leaves conflicting drivers open.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -397,7 +461,7 @@
               3
             ]
           },
-          "purpose": "Compare how an address selects a register. RAM8 has eight registers. SEF1 specifies four eight-bit cells.",
+          "purpose": "Reference. Find RAM8 in the chip list. Compare its capacity with the course task. Stop before larger memories. You still need to trace selected writes in your own design.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -416,19 +480,18 @@
       "number": 4,
       "title": "Arithmetic and ALU",
       "coverage": "partial",
-      "gap": "The Hack ALU selectors, width and status behavior differ. External resources do not establish modulo-256 traces, selected-result zero logic or independently justified AS2 checks.",
+      "gap": "4.1 needs a shift example. In 4.3 check the final carry at eight bits. 4.4–4.6 need worked examples of result selection, zero detection and debugging.",
       "resources": [
         {
           "resource": "R92",
           "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              2,
-              7
+            "type": "topics",
+            "titles": [
+              "Chapter 3, Multiple-input Gates — The Exclusive-OR Gate"
             ]
           },
-          "purpose": "Binary arithmetic and Boolean operations as background. The cited chapters do not establish OEE fixed-width shifts or exact behavior.",
+          "purpose": "Reference. Check one pair of bits against the XOR rule. Stop at the two-input table. A whole-byte shift needs a different example.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -442,15 +505,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R108",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              2
+            "type": "topics",
+            "titles": [
+              "Half-Adder"
             ]
           },
-          "purpose": "Use HalfAdder and FullAdder to distinguish the sum and carry outputs.",
+          "purpose": "Start here. Compare the four sums with the first table. Follow the two output columns for the final pair. Stop before the circuit drawings.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -464,15 +527,37 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R109",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              2
+            "type": "topics",
+            "titles": [
+              "Full-Adder"
             ]
           },
-          "purpose": "Compare Add16 with the width and wraparound rules for the SEF1 eight-bit adder.",
+          "purpose": "See it work. Find the middle column in the first addition and identify the extra input. Stop before the equations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Single-Bit Adders and Carry** — Derive and verify half-adder and full-adder sum/carry behavior from Boolean gates; use carry-in and carry-out cases to expose incorrect wiring."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R109",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Full-Adder"
+            ]
+          },
+          "purpose": "Start here. Follow the carry into the next column of the opening sum. Stop at the three-input explanation. Use the course width when you extend the chain.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -486,41 +571,19 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R92",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              2
+            "type": "topics",
+            "titles": [
+              "Chapter 9, Multiplexers"
             ]
           },
-          "purpose": "Compare the ALU interface with the selector and operation set in SEF1.",
+          "purpose": "Reference. Revisit the first selector symbol. Identify the selection input before comparing possible results in your own circuit. Skip larger selectors.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
             "title": "**ALU Selection** — Combine arithmetic and AND/OR/XOR paths through an explicit result selector; predict its output for each selector setting and identify an incorrect selection."
-          },
-          "outcomeIds": [
-            "SEF1-O4"
-          ],
-          "assessmentIds": [
-            "SEF1-AS2"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              2
-            ]
-          },
-          "purpose": "Check what the ALU status outputs describe. SEF1 defines zero using the selected result.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 5,
-            "title": "**Zero Detection** — Derive the zero signal from all bits of the selected eight-bit result, not from unselected inputs or an earlier computation."
           },
           "outcomeIds": [
             "SEF1-O4"
@@ -538,7 +601,7 @@
               "Chronogram"
             ]
           },
-          "purpose": "Inspect carry or selector signals against your predictions. This optional desktop tool needs Java 21 or newer for the standalone JAR. Other suitable simulators are allowed.",
+          "purpose": "Try it yourself. Compare predicted and observed signals for one change. Stop at the first difference. A trace alone cannot tell you which result was correct.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -557,18 +620,18 @@
       "number": 5,
       "title": "Processor Execution",
       "coverage": "partial",
-      "gap": "No external project implements OEE's two-byte fetch/decode, even PC, complete next-state commit or atomic fault semantics. Clock/control and execution investigations require the original course model.",
+      "gap": "5.2 and 5.4 need a complete worked state change. Keep the four-byte example separate from the two-byte instruction in 5.3.",
       "resources": [
         {
-          "resource": "R89",
+          "resource": "R103",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Opening terminology and Fetch"
             ]
           },
-          "purpose": "Locate the CPU and memory interfaces. Hack uses a different datapath.",
+          "purpose": "Start here. Find the definitions of instruction, register and clock. Read through the first program counter paragraph. Stop before the MIPS example.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -582,15 +645,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R103",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Decode"
             ]
           },
-          "purpose": "Use the CPU interface to identify control inputs. Check the clock rules in SEF1 separately.",
+          "purpose": "Reference. Look at the control unit checklist. Identify which state might change. Stop before the example. The course treats a completed instruction as one change.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -604,15 +667,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R103",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Fetch and Decode"
             ]
           },
-          "purpose": "Find the processor and instruction memory in the Computer component. SEF1 defines its own two-byte fetch.",
+          "purpose": "Start here. Read the opening paragraphs of Fetch and Decode. Locate the instruction and its operation. Skip the examples that advance by four bytes. SEF1 instructions use two.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -626,15 +689,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R103",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Execute"
             ]
           },
-          "purpose": "Compare CPU outputs with the state changes in SEF1. The project does not define SEF1 atomic commits.",
+          "purpose": "Reference. Compare the arithmetic, memory and branch cases in the first list. Stop there. Use the signed machine rules to decide which changes can happen together.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -653,110 +716,22 @@
       "number": 6,
       "title": "Instructions and Programs",
       "coverage": "partial",
-      "gap": "All opcode, operand, alignment, RAM/device address, taken/untaken JZ and fault behavior is source-only. No checked external resource implements invalid-instruction lesson 6.6; canonical OEE bytes and state traces are required.",
+      "gap": "Use the course’s shared eight-bit reference machine for 6.2–6.4 and 6.6. For 6.5, optional practice gives the expected output but leaves intermediate steps unexplained.",
       "resources": [
         {
-          "resource": "R89",
+          "resource": "R91",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              4
+            "type": "topics",
+            "titles": [
+              "5.6. Program Instructions"
             ]
           },
-          "purpose": "Read the Mult.asm assembly step to see how source becomes instructions. SEF1 defines the byte layout.",
+          "purpose": "Start here. Read the explanation of load and add below the first example. No programming is needed. Stop before the 32-bit encoding. Use the SEF1 table to look up actual instruction bytes.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
             "title": "**Instruction Encoding** — Distinguish opcodes, operands, and even-aligned instruction addresses."
-          },
-          "outcomeIds": [
-            "SEF1-O5"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              4
-            ]
-          },
-          "purpose": "Examine the named RAM locations in Mult.asm. Use SEF1 for immediate loads and legal store destinations.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 2,
-            "title": "**Data Movement** — Trace immediate loads, RAM reads, and permitted memory writes."
-          },
-          "outcomeIds": [
-            "SEF1-O5"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              4
-            ]
-          },
-          "purpose": "Use the permitted operations in Mult.asm to compare arithmetic constraints. SEF1 defines ADDI, ANDI and the zero flag.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 3,
-            "title": "**Arithmetic Instructions** — Predict accumulator and zero-flag changes after ADDI and ANDI."
-          },
-          "outcomeIds": [
-            "SEF1-O5"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              4
-            ]
-          },
-          "purpose": "Read the repeated input check in Fill.asm as a control-flow example. It cannot establish the SEF1 rule for an unused branch target.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 4,
-            "title": "**Branches and Flags** — Compare JMP, taken JZ, and untaken JZ execution; distinguish validating a branch destination when the branch is taken from simply advancing past an unused operand."
-          },
-          "outcomeIds": [
-            "SEF1-O5"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              4
-            ]
-          },
-          "purpose": "Read the CPU Emulator procedure for Mult.asm. Hand-trace the actual SEF1 bytes separately.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 5,
-            "title": "**Program Tracing** — Hand-assemble and trace short programs instruction by instruction."
           },
           "outcomeIds": [
             "SEF1-O5"
@@ -771,18 +746,18 @@
       "number": 7,
       "title": "Devices and Boot",
       "coverage": "partial",
-      "gap": "No external resource establishes OEE's exact display/keyboard latch semantics or program-image initialization. The teaching machine has no interrupts or OS. Boot and storage examples are real-system background, not required extensions.",
+      "gap": "Use the mapped-device rules for 7.2. The references for 7.1 and 7.3–7.6 assume prior systems knowledge. A simpler explanation of devices, storage and boot is needed.",
       "resources": [
         {
-          "resource": "R89",
+          "resource": "R105",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Memory-mapped I/O in the keyboard example"
             ]
           },
-          "purpose": "Compare the screen and keyboard regions in Memory with the device addresses SEF1 specifies.",
+          "purpose": "Reference. Find memory-mapped I/O and read the single paragraph on device addresses. Skip the kernel code. The course machine uses its own two device addresses.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -796,39 +771,15 @@
           ]
         },
         {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              5
-            ]
-          },
-          "purpose": "Read the input and display descriptions for context. Use the SEF1 latch directions and initialization rules.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 2,
-            "title": "**Input and Output** — Trace keyboard-input and display-output latch behavior."
-          },
-          "outcomeIds": [
-            "SEF1-O6"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
           "resource": "R96",
           "role": "reference",
           "part": {
-            "type": "section-titles",
+            "type": "topics",
             "titles": [
-              "20.5 The three modes of transfer",
-              "20.6 Programmed I/O",
-              "20.7 Interrupt-initiated I/O"
+              "20.6 Programmed I/O and 20.7 Interrupt-initiated I/O"
             ]
           },
-          "purpose": "Conceptual comparison of polling and interrupts. OEE implements no interrupts.",
+          "purpose": "Reference. Read the opening description of each method. Compare who checks for new data. Stop before the next transfer method. The teaching machine has no interrupts.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -843,16 +794,14 @@
         },
         {
           "resource": "B4",
-          "role": "reference",
+          "role": "optional",
           "part": {
             "type": "chapters",
             "numbers": [
-              36,
-              39,
-              40
+              39
             ]
           },
-          "purpose": "Use the free version 1.10 chapters. Persistent storage and file-system context. Deeper than the required teaching model.",
+          "purpose": "Go deeper. Read the opening of Files and Directories through the first file abstraction. Stop before system calls. This chapter is a PDF about real systems.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -869,12 +818,12 @@
           "resource": "R94",
           "role": "reference",
           "part": {
-            "type": "section-titles",
+            "type": "topics",
             "titles": [
               "Phases of the startup process"
             ]
           },
-          "purpose": "Read the phase table only. Compare the Windows example with image initialization in the course. No troubleshooting or system changes are needed.",
+          "purpose": "Reference. Read only the Windows startup phases table. Compare the first stage with the course initialization rule. Skip all troubleshooting instructions.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -889,14 +838,14 @@
         },
         {
           "resource": "B4",
-          "role": "reference",
+          "role": "optional",
           "part": {
             "type": "chapters",
             "numbers": [
               2
             ]
           },
-          "purpose": "Use the free version 1.10 chapters. Operating-system context. Not an OS running on the reference machine.",
+          "purpose": "Go deeper. Read the opening of Introduction to Operating Systems for what an operating system provides. Stop before the code examples. The course machine has no operating system.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -915,7 +864,7 @@
       "number": 8,
       "title": "Computer System Integration",
       "coverage": "partial",
-      "gap": "Use the course for traces, fault behavior and the AS4 defense. The museum pages give starting points for O8. You still need a bounded comparison, a connection to your diagram or trace, and evidence for claims about people or institutions.",
+      "gap": "8.1–8.4 need an example joining circuit signals to a trace and a diagnosis. For 8.5, find evidence of consequences for specific people and distinguish inference from recorded facts.",
       "resources": [
         {
           "resource": "R89",
@@ -926,34 +875,11 @@
               5
             ]
           },
-          "purpose": "Use the Computer component list to compare connections between the processor and memory.",
+          "purpose": "Reference. Find Memory, CPU and Computer in the chip list. Stop before the test files. Use your own components and include the course device latches.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
             "title": "**System Connections** — Link gates, registers, ALU, memory, control, and device latches in an inspectable diagram."
-          },
-          "outcomeIds": [
-            "SEF1-O7"
-          ],
-          "assessmentIds": [
-            "SEF1-AS4"
-          ]
-        },
-        {
-          "resource": "R89",
-          "role": "reference",
-          "part": {
-            "type": "projects",
-            "numbers": [
-              4,
-              5
-            ]
-          },
-          "purpose": "Compare how Fill.asm reaches the screen through the Hack memory interface. Use your own SEF1 trace for the assessed output.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 2,
-            "title": "**Program-to-Output Trace** — Follow initialized instruction bytes through state transitions to a device result."
           },
           "outcomeIds": [
             "SEF1-O7"
@@ -971,7 +897,7 @@
               "Chronogram"
             ]
           },
-          "purpose": "Inspect circuit signals. SEF1 defines the instruction and device faults. This optional desktop tool needs Java 21 or newer for the standalone JAR. Other suitable simulators are allowed.",
+          "purpose": "Try it yourself. If a circuit signal is wrong, locate the first unexpected change. Use the course state rules separately for instruction and device faults.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -985,16 +911,15 @@
           ]
         },
         {
-          "resource": "B4",
+          "resource": "R105",
           "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              2,
-              36
+            "type": "topics",
+            "titles": [
+              "Keyboard interrupt handler"
             ]
           },
-          "purpose": "Use the free version 1.10 chapters. Contrast real OS and I/O responsibilities with the simplified teaching model.",
+          "purpose": "Reference. Follow a keystroke to the system buffer. Stop before the code sketch. Identify what this real system does beyond the teaching machine.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1016,7 +941,7 @@
               "Personal Computers"
             ]
           },
-          "purpose": "The exhibit introduction identifies 1977 systems and describes individual use. Check any broader claims about access against evidence for the users and period you chose.",
+          "purpose": "Start here. Read the exhibit introduction through the 1977 examples. Find the change in processor technology. Stop before the brochures and check any claim about actual access separately.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1038,7 +963,7 @@
               "〖NEC〗 PC-8001"
             ]
           },
-          "purpose": "The museum distinguishes built-in features from optional peripherals. Use the description to check technical details. Identify any inference about who could benefit or face a barrier.",
+          "purpose": "Reference. Read the May 1979 description and separate built-in features from optional devices. Stop at the specifications. Features alone cannot establish adoption or affordability.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
