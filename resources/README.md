@@ -8,7 +8,9 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 The [SEF1 reading guide](guides/SEF/SEF1.md) and [release-keyed map](mappings/SEF/SEF1.json) apply to signed curriculum `2026.11.1`. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) documents the optional references and gaps. The [41-lesson study](editorial/SEF1-LESSON-MAP.md) and [earlier findings](editorial/SEF1-REVIEW.md) retain research provenance.
 
-Published curriculum `2026.11.1` uses a signed release selected by the project lock. A resource map must use [schema v3](schemas/course-map.schema.json), identify that exact release and the course's content hash, and receive separate editorial approval before a reading plan can be generated.
+If you're reading [SEF1 in 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md), use the course itself for the new historical comparison in SEF1-AS4. The November guide does not cover that requirement.
+
+Each reading plan needs a separately approved [schema v3](schemas/course-map.schema.json) map for the exact release and course content hash in use.
 
 For SEF1, *Nand to Tetris* teaches a 16-bit Hack computer while the OEE reference machine is eight-bit. Course-specific instruction behavior, fault cases and assessment criteria must come from OEE itself. Supplementary materials cannot replace those requirements.
 
