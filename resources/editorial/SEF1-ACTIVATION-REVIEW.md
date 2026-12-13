@@ -1,8 +1,6 @@
-# SEF1 resource activation review
+# November SEF1 activation review
 
-This historical review covers November only. The [December proposal](SEF1-2026.12.1-REVIEW.md) has its own review.
-
-**Decision:** proposed for independent maintainer review in the activation PR. The review preparer also prepared the draft mapping; do not treat this record as independent acceptance. Before merge, a separate reviewer must accept or correct the exact proposed map, including the access limitations below. No activation on main is authorized by preparing this branch.
+This record covers the November proposal. The same person wrote the map and this review. The [maintainer decision](https://github.com/0xbuffdev/oee-workspace/issues/18#issuecomment-7344048004) applied to that version alone. The [December proposal](SEF1-2026.12.1-REVIEW.md) needs its own independent review.
 
 ## Source and access evidence
 
@@ -77,4 +75,4 @@ Every retained reference has a release-scoped lesson locator and limited purpose
 - Module 7: No external resource establishes OEE's exact display/keyboard latch semantics or program-image initialization. The teaching machine has no interrupts or OS. Boot and storage examples are real-system background, not required extensions.
 - Module 8: No identified external project supplies OEE's exact end-to-end program bytes, PC/A/Z, fault and device trace or AS3 defense. Model boundaries and all required integration evidence must be drawn from the canonical course.
 
-Lessons 1.6 and 6.6 remain source-only. No paid material, extra lessons, labs or assessments are introduced. A reviewer must explicitly approve the proposed dispositions and limitations before the activation PR is merged. The source checks verify identity and mechanics, not that editorial judgment.
+The proposal relied on the course alone for lessons 1.6 and 6.6. It added no paid requirements, lessons, labs or assessments.

@@ -1,16 +1,16 @@
 # Labs
 
-Labs turn course concepts into practical evidence. Each lab answers one concrete engineering question and produces an artifact, measurement, or diagnostic trace that another person can inspect.
+Start with one question. Write down what you expect, then run the experiment. Save a measurement, trace or file that someone else can inspect.
 
 ## Create a course lab
 
-After [installing and verifying the published OEE release](../docs/CLI-SETUP.md), run this from your Workspace root:
+To create a lab log, [install Workspace](../docs/VERIFIED-SETUP.md) and open a terminal inside your study folder. The dot in `--dest .` means that folder.
 
 ```sh
-python -m oee_workspace course add SEF1 --dest . --labs
+oee-workspace course add SEF1 --dest . --labs
 ```
 
-The command reads the selected OEE course from the verified Toolkit, then creates an optional lab log alongside course notes. It preserves existing files. The curriculum defines the lab requirements; your workspace holds the results.
+Workspace creates `labs/SEF/SEF1/README.md` and a course note. It keeps existing files intact. Check the course for the required work.
 
 ## Suggested layout
 
@@ -27,7 +27,7 @@ labs/<program>/<COURSE_CODE>/
     data/
 ```
 
-Use numbered directories to preserve the order of experiments. Keep one main question per experiment; split unrelated questions into separate experiments.
+Use numbered directories to preserve the order of experiments. Give each unrelated question its own experiment.
 
 Keep data fixtures small. Where large datasets are needed, provide a documented method to obtain or generate them rather than committing large generated files.
 

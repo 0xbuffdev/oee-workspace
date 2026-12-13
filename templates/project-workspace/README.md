@@ -4,7 +4,7 @@
 
 ## Problem and user
 
-What controlled problem is this solving, for whom, and why does it deserve a custom system/model rather than a simpler approach?
+Who has this problem? Describe what they need to do and why a simpler approach would fall short.
 
 ## Scope
 
@@ -39,4 +39,4 @@ Explain source, tests, fixtures, generated artifacts, and docs. Keep credentials
 
 ## Limitations and non-goals
 
-State what this system does **not** do and which claim it cannot support. This section is part of the deliverable, not an apology.
+Where does the system stop working as intended? Which claims does your evidence leave open?

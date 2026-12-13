@@ -8,7 +8,7 @@ Describe what this pull request changes and why.
 
 - [ ] Documentation
 - [ ] Template
-- [ ] Workspace-generation script
+- [ ] Installer or command
 - [ ] Repository configuration
 - [ ] Bug fix
 - [ ] Other
@@ -16,16 +16,15 @@ Describe what this pull request changes and why.
 ## Validation
 
 - [ ] Markdown lint passed.
-- [ ] Shell syntax checks passed, if scripts changed.
-- [ ] Generation was tested against a disposable workspace, if applicable.
+- [ ] Ran the relevant Python tests and recorded any skips.
+- [ ] Tested the affected commands or browser steps in a disposable study folder.
 - [ ] Existing destinations are not overwritten.
 - [ ] Relevant links and placeholders were checked.
 - [ ] No credentials, secrets, or private learner information were added.
 
-## Compatibility
+## Study files and source verification
 
-Does this change affect already generated workspaces or compatibility
-with the OEE curriculum?
+Which files can this change write? How did you check offline operation, release verification and protection against accidental overwrites?
 
 ## Follow-up work
 

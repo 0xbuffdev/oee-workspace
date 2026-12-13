@@ -4,7 +4,7 @@
 
 ## Claim being tested
 
-State the product/system/ML claim, baseline, and acceptance threshold before recording results.
+Before you run the test, state your claim, what you will compare it with and what result would count as success.
 
 ## Environment and method
 

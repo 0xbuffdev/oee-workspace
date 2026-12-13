@@ -1,21 +1,17 @@
 # Security policy
 
-## Scope
-
-OEE Workspace provides templates, generation scripts, and documentation for learner workspaces. It uses no runtime services, and its security surface is its automation and content integrity: the generation scripts, GitHub workflows, and the guidance the templates give learners.
-
 ## Reporting
 
-Report suspected vulnerabilities or trust violations to oee@0xbuff.com.
+Report suspected vulnerabilities privately to oee@0xbuff.com. Include the affected command or page, the output of `oee-workspace --version`, your operating system and steps that reproduce the problem with sample data. If setup failed, include the source revision instead.
 
-Trust violations include:
+Keep unresolved security problems out of public issues. Remove pairing codes, cookies, passwords, personal paths and learner records from examples. Maintainers coordinate disclosure after assessing or fixing the problem.
 
-- Malicious or tampered scripts and GitHub workflows.
-- Guidance that encourages unsafe, unauthorized, or unlawful activity.
-- Impersonation of maintainers or of the OEE project.
+## Scope
 
-Include the affected file or workflow, the repository revision, and the steps to reproduce. Do not open a public issue for an unresolved security problem. The maintainers coordinate disclosure after a fix or an assessment.
+Report problems with installation, release verification, the local browser session, access to files, evidence exports, templates or GitHub workflows. We also review impersonation, tampered downloads and guidance that encourages unsafe, unauthorized or unlawful activity.
+
+See [local session protections](docs/VERIFIED-SETUP.md#local-http-boundary) and [what Workspace can access](docs/AI-SAFETY.md).
 
 ## Supported versions
 
-Security fixes are applied to `main`.
+Maintainers apply security fixes to `main`.

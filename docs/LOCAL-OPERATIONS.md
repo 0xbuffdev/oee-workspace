@@ -1,9 +1,6 @@
 # Shared local application operations
 
-The CLI formats output and maps errors to exit codes. The reusable functions
-in `oee_workspace.operations` take explicit learner roots, validated paths and
-optional reviewed release lock and installed store paths. They return structured
-Python values and do not print, start a server or open a browser.
+The [command handlers](../oee_workspace/cli.py) and browser use the same [file and assessment operations](../oee_workspace/operations.py). The installed command supplies the application lock and runtime store. The [launcher](../oee_workspace/launcher.py) checks the study folder and starts the browser session. Operations return structured values without printing or starting a server.
 
 | Operation | Result |
 | --- | --- |
@@ -22,14 +19,9 @@ Python values and do not print, start a server or open a browser.
 | `evidence_status` | Existing read-only evidence projection and counts |
 | `export_attempts` | Selected JSON export path and record count |
 
-Callers pass an existing learner directory as a `Path`; relative learner paths
-are resolved against it, not against the current working directory. Explicit
-lock and store overrides retain the CLI's trusted local selection semantics.
-The application templates, scripts and reviewed maps stay in the installed
-application tree. Note creation does not require a curriculum installation.
+Pass an existing study directory as a `Path`. The operations resolve relative paths inside that directory. The installed command keeps writes out of the application and runtime and checks the folder's release lock. Only the internal test harness accepts disposable lock and store arguments. Templates, scripts and approved maps stay in the application directory.
 
-Use the returned course plan only within trusted local Python code and publish
-it without modification after explicit confirmation. Do not deserialize a
+Keep course plans inside trusted Python code. Publish the original plan only after confirmation. Do not deserialize a
 plan from a request. Explicit lock and store paths are fixed at preview time.
 Before writing any files, publication builds a fresh plan using the same root,
 selection and options. It verifies the current source and compares source
@@ -41,12 +33,11 @@ path safety and requires a new destination. On interruption or conflict,
 generate a fresh plan to finish any remaining work.
 
 Domain rejection and unavailable-source errors retain `EvidenceIssue.code`
-and `kind`; low-level path publication failures may raise
+and `kind`. File publication failures may raise
 `PublicationError`. The CLI maps these to its established diagnostics and
 exit codes. Unexpected I/O or implementation errors still propagate to the
 caller. Evidence check and status return diagnostic projections even when
-individual records are invalid or incomplete; inspect their outcomes and
-counts. These projections never establish achievement.
+individual records are invalid or incomplete. Check the individual outcomes and counts before summarizing the results.
 
 ## Assessment and attempt operations
 

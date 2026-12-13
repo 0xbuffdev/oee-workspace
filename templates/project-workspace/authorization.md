@@ -2,7 +2,7 @@
 
 **Brief:** [<project_title>](../BRIEF.md)
 
-Keep the signed authorization outside Git if it contains personal or confidential information. Commit only a sanitized record that proves scope and dates.
+Keep confidential approvals outside Git. Before you commit a record, remove personal details and check that the approved scope and dates remain clear.
 
 ## Authorization
 

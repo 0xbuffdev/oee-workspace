@@ -1,7 +1,6 @@
 # WS-I23 novice observation protocol
 
-Status: proposed for independent review before recruitment or observation.
-This protocol tests the usability of Workspace, not the learner. It follows
+Obtain independent review before recruiting anyone. The sessions test how easily a beginner can use Workspace. The protocol follows
 [WS-I23](https://github.com/0xbuffdev/context/blob/main/repos/oee-workspace/tickets.md#ws-i23--validate-novice-experience-and-release-readiness)
 and [Specification 0006](https://github.com/0xbuffdev/context/blob/main/repos/oee-workspace/specs/0006-local-browser-workspace.md).
 The [readiness record](WS-I23-READINESS.md) holds the engineering baseline
@@ -86,10 +85,9 @@ individual. Small or distinctive cells must be suppressed.
   and curriculum release/manifest using [verified setup](VERIFIED-SETUP.md)
   and the [trust record](OEE-RELEASE-TRUST.md). Record the identity once per
   cohort. No unapproved release, test key or moving main is a substitute.
-- Start with a fresh disposable application/runtime/learner arrangement.
+- Start with fresh application, runtime and study folders.
   Use a clean supported machine or account with ordinary permissions.
-  Record whether CPython was already present; if not, include acquisition
-  and installation in setup. Never bypass OS or integrity checks.
+  Record whether CPython was already present. Include the download and installation in setup time if needed. Never bypass OS or integrity checks.
 - Give only the normal learner [README](../README.md) and
   [verified setup guide](VERIFIED-SETUP.md). The table below is the
   facilitator's task script, not extra click-by-click instructions.
@@ -111,15 +109,17 @@ success criteria as instructions during the unassisted attempt.
 | Task | Goal to give the learner | Observable success |
 | --- | --- | --- |
 | T1 | Get Workspace ready on this computer using the normal instructions. | Verified setup finishes, application/runtime/learner folders are separate, no required Git/account/payment, no bypassed integrity check. Record actual setup steps. |
-| T2 | Open a new local study folder and start studying Foundations. | One documented launch command after setup, browser pairing, SEF1 found in the published order, actual release identity visible. |
+| T2 | Open a new local study folder and start studying Foundations. | Observe the learner run `oee-workspace`, create a study folder at the prompt, pair the browser, find SEF1 in the published order and identify the release. |
 | T3 | Find something free to read for the first topic and explain where you would begin. | Select first topic, identify actual optional resource and exact title/locator, explicitly open it if connected, recognize free/optional and source limitations. Record inaccessible links rather than pretend reading occurred. |
 | T4 | Keep a short practice note and link a piece of work. | Synthetic Markdown saved in the learner folder, existing safe file linked, activity is not described as passing an assessment. |
-| T5 | Stop Workspace, disconnect from the internet, then come back to the same topic. | Explicit shutdown or Ctrl+C, one launch without create flag, exact course/topic restored, note retained, no internet needed for local source/work. External resources are visibly distinct. |
+| T5 | Stop Workspace, disconnect from the internet, then come back to the same topic. | The learner stops the session and runs `oee-workspace` from another directory. The same topic and note return offline. The learner can tell which links need a connection. |
 | T6 | Find what the first assessment actually asks for and save a practice attempt. | Signed SEF1 requirements/source located, work/criteria/evidence distinguished, attempt with synthetic local artifact and observation saved unevaluated; no grade or mastery implied. |
 | T7 | Share only the practice attempt you choose, without sharing unrelated work. | Select one of two attempts, export to a new local JSON file; inspect locally that only selected record is present and no artifact bytes or upload. Understand the privacy notice. |
-| T8 | Continue studying if the browser or an optional resource is unavailable. | Manual URL fallback and manual Markdown route are usable; unmapped/source-only topic clearly shows no approved resource while source remains available. |
+| T8 | Continue studying if the browser or an optional resource is unavailable. | The learner opens the local address manually or reads a saved Markdown note. A topic without a reading plan still shows its objective. |
 | T9 | Recover after a conflicting note change or an interrupted save. | In a controlled disposable scenario, both versions remain recoverable, existing bytes are protected, actionable recovery is followed without blind overwrite. |
 | T10 | Try to export to a filename that already exists, then finish the session. | Collision is refused, existing bytes unchanged, new destination works, explicit stop invalidates the listener/session. |
+
+For T3, record a blocked task if the first reading has no approved map. The December proposal is still a draft. Do not supply a link from the draft or count an explanation from the facilitator as discovery. Repeat T3 after activation.
 
 For T8, simulate failed default browser opening without altering system
 security settings, or use a controlled facilitator-prepared launcher failure.

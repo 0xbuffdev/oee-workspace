@@ -18,16 +18,17 @@ import unittest
 from unittest.mock import patch
 from urllib import request
 
-from oee_workspace.__main__ import parser
+from oee_workspace.cli import parser
 from oee_workspace.operations import render
 from oee_workspace.evidence import EvidenceService, record_shape, review_state
 
 ROOT = Path(__file__).resolve().parents[1]
 from test_evidence_schema import valid_attempt
 IMPLEMENTATION = (
-    "oee_workspace/__main__.py",
+    "oee_workspace/cli.py",
     "oee_workspace/operations.py",
     "oee_workspace/launcher.py",
+    "oee_workspace/command.py",
     "oee_workspace/evidence.py",
     "oee_workspace/local.py",
     "scripts/check-resources.py",

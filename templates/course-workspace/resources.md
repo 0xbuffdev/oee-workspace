@@ -2,4 +2,4 @@
 
 **Course:** [<course>](<course_link>)
 
-Use this file for your own notes, questions, resource links or references to work. A reading plan, if available, is optional. Follow the published assessment requirements.
+Write down one idea in your own words. What helped it make sense? Link to your work and any reading you used. Check the course for assessment requirements.

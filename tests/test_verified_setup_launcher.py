@@ -280,9 +280,14 @@ class LauncherTests(unittest.TestCase):
         existing.mkdir()
         note = existing / "note.md"
         note.write_bytes(b"mine")
+        with self.assertRaisesRegex(ev.EvidenceIssue, "no curriculum lock"):
+            launcher.prepare_workspace(existing, self.runtime)
+        self.assertEqual(list(existing.iterdir()), [note])
+        lock = existing / self.lock.name
+        lock.write_bytes(self.lock.read_bytes())
         result = launcher.prepare_workspace(existing, self.runtime)
         self.assertEqual(result["root"], existing)
-        self.assertEqual(list(existing.iterdir()), [note])
+        self.assertCountEqual(existing.iterdir(), [note, lock])
         self.assertEqual(note.read_bytes(), b"mine")
         new = self.parent / "new"
         launcher.prepare_workspace(new, self.runtime, create=True)

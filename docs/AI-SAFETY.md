@@ -1,63 +1,44 @@
-# AI and agent safety boundaries
+# What Workspace can access
 
-OEE Workspace is a local learning workspace. Its `python -m oee_workspace` commands require Python 3.11+, an installed first-party OEE Toolkit and a verified local curriculum release. Git is optional for learners. Normal CLI operations do not need an AI account, model, subscription or network connection, and they do not execute learner code.
+Workspace runs on your computer. You can study without an AI account, API key or internet connection after [setup](VERIFIED-SETUP.md). Workspace has no AI assistant, model client, shell runner or automatic grader.
 
-This document describes the CLI's security boundaries. It does not define course requirements or replace the canonical [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/main/spec/evidence-rules.md).
+## Local browser and command line
 
-## What the baseline actually does
+The installer downloads the selected release files and dependency wheels. It checks the approved hashes, steward key and signature. The installed command uses the [verified local curriculum](OEE-RELEASE-TRUST.md) and starts only the application and its reviewed helpers, including the Toolkit. Use a source folder, Python installation and browser you trust.
 
-| Operation | Current technical boundary |
-| --- | --- |
-| Explain course or resource references | Read the reviewed, offline release-locked OEE Toolkit export; optional public resource URLs are displayed as references, not fetched |
-| Generate course and project templates | Create new files only in an explicitly selected learner directory; validate local destinations, refuse symlink traversal and existing targets |
-| Validate resource maps | Check local JSON and release-locked Toolkit v2 exports; a reviewed mapping can supply an optional reading plan |
-| Create learner evidence | Generate a new UUID attempt with `evaluation: null`; no assessment decision is made |
-| Validate evidence and show status | Read the selected learner directory; check local artifacts and hash references; do not execute learner code |
-| Export selected attempts | Write a new local JSON file containing only explicitly selected attempt records, without artifact bytes or implicit upload |
-| Invoke internal subprocesses | Run **known, first-party** Python Toolkit/export and resource-validation entry points against a trusted installed release; never run commands extracted from a learner file, prompt, assessment or resource page |
+Opening a browser session starts a local HTTP server on `127.0.0.1`. Enter the one-time code only at the address printed in the terminal. See [how the session works](VERIFIED-SETUP.md#local-http-boundary). Stop it with **Stop Workspace** or Ctrl+C. The terminal commands for notes, study and evidence work without a running server.
 
-The explicit [verified setup script](VERIFIED-SETUP.md) is separate from normal CLI operations. It may download only selected release assets and pinned dependency wheels on request. The launch prototype validates local source and folders; its browser seam accepts only a trusted numeric loopback URL and is exercised with a test stub. No HTTP listener is implemented.
-
-The baseline has **no** `ai`, `agent`, `run`, `execute`, `shell`,
-`tutor`, `provider`, `connect` or `grade` command. It does not
-provide a model API client, runtime memory service, agent plugin loader,
-automatic network request, credential manager, system shell launcher,
-container sandbox or autonomous assessment grader.
-
-`--lock`, `--store`, `--dest`, `--path`, `--map` and
-`--output` are **explicit CLI inputs**, not authorizations for arbitrary
-work. For course operations, the full manifest SHA-256 and release ID must match a separately approved, already verified local curriculum release. A checksum alone does not authenticate the publisher; the offline installer separately verifies detached steward signatures against a pre-approved public key.
-
-## Threat model and trust boundaries
-
-| Potentially untrusted input | Risk | Present handling / limitation |
+| Input | What Workspace does | What to watch for |
 | --- | --- | --- |
-| Course or resource text, imported README, template, model output | Prompt injection instructing an assistant to disregard boundaries, read secrets or invoke a shell | Treated as local data or Markdown. **No assistant or agent is invoked.** Displayed instructions cannot grant a capability |
-| JSON resource mapping, optional website address | Malicious URL, exfiltration or misleading recommendations | Validated as a map or displayed as a reference. The CLI does **not** fetch a resource URL, open a browser or infer academic approval from passing structural checks |
-| Learner-supplied artifact paths and evidence | Directory traversal, symlink escape, reading or overwriting private files | Paths must remain under the learner-owned root; existing records are not overwritten. These checks **do not create a secure sandbox against hostile concurrent local processes** |
-| Source repository or local executable | Modified OEE Toolkit or compromised source clone | Source is explicitly selected by reviewed lock; the first-party Toolkit verifies the installed manifest and all bytes, after independently approved signing-key verification at install time. The Python runtime and trusted release store remain within the caller's trust boundary |
-| Learner-authored free text exported to a file | Unintentional exposure of tokens, private data, proprietary work | Only chosen attempts are exported. A limited common-credential pattern check rejects some obvious secrets; **this is not a complete secrets or PII scanner**. Review exports manually |
-| Claimed human review, automated observation or AI-generated answer | False assertion that assessment criteria or learning outcomes were met | Observations do not become evaluations. Reviewer identity is not authenticated. The CLI never certifies mastery or changes OEE course status |
-| External AI tools or an editor the learner starts independently | Arbitrary file access, network requests or commands by another program | **Out of Workspace's control.** This CLI does not sandbox, monitor, audit or constrain an unrelated external assistant |
+| Course text, notes and resource descriptions | Displays content as data. It never runs learner code or follows instructions embedded in a file. | Another assistant you start may interpret that text as commands. |
+| Resource maps and website links | Checks local data against the selected curriculum. External pages open only when you follow their links. | Review the destination and its privacy terms before visiting. A valid map still needs editorial review. |
+| Study folder and file paths | Checks paths, rejects unsafe links and protects existing files. Edits use the version you saw. | A program with access to your account can read or change files directly. |
+| Assessment attempts | Creates a fresh ID and records any review you supply. | Workspace cannot verify a reviewer's identity or infer mastery from test results. |
+| Exports | Writes selected records to a new local JSON file. Referenced file contents stay separate. | The credential check catches only some patterns. Read the text yourself before sharing. |
 
-Source files, tool results, prompts, embedded instructions and model
-messages are **untrusted data**. They cannot turn on a missing
-capability, override a pinned OEE assessment or change a student's
-review history through this CLI. That is a property of **not
-implementing an agent interface**, not proof of a universal prompt-
-injection defense.
+## Using an outside assistant
 
-A normal CLI invocation does use the local Python interpreter and may
-start first-party Toolkit processes. This is **not** equivalent to
-running arbitrary learner build commands, but it still executes code
-installed in the selected local Python environment. Do not run the CLI against
-source or Python installations you do not trust.
+An editor extension or chat service may read files, send data or run commands independently. Workspace cannot limit another program's permissions. Check what it can access before opening a study folder with it. Keep pairing codes, credentials, private datasets, transcripts and personal work out of prompts and public reports.
+
+Read the [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/spec/evidence-rules.md) and your assessment's instructions before asking for help. They determine which assistance is permissible. Workspace adds no blanket ban, provider disclosure or transcript requirement.
+
+The optional `assistance.declaredMode` field accepts `not-recorded`, `independent`, `collaborative` or `delegated`. It records what you declare. It cannot prove authorship or enforce assessment rules. Passing tests or favorable model comments never set an evaluation to `met`.
+
+## Protect your files
+
+If you use Git, check your own ignore rules. The application's [ignore file](../.gitignore) covers common secrets and generated files in this repository. A separate study folder has its own rules. Git keeps tracking a file even if you later add an ignore pattern. Review staged changes before each commit.
+
+```sh
+git status --short
+git diff --cached
+git check-ignore -v .env .env.local .secrets/token.txt
+```
+
+If you exposed credentials, revoke or rotate them and remove the exposed copies. [Report security concerns privately](../SECURITY.md).
 
 ## Capability policy for future integrations
 
-A future optional adapter is **not implemented or authorized** by this
-document. If one is proposed, its API must enumerate narrowly scoped,
-independently approved capabilities. The prospective defaults are:
+An assistant would need a separate design review, threat model, enforceable permissions and cross-platform isolation tests. A prompt, repository file or model response cannot grant permission. Keep each capability disabled until reviewers approve its scope and controls.
 
 | Capability | Default | Required before implementation |
 | --- | --- | --- |
@@ -67,82 +48,15 @@ independently approved capabilities. The prospective defaults are:
 | Run builds, tests, shell commands or scripts | Denied | Explicit user review and a credible platform-isolated execution environment |
 | Access the network or call remote models | Denied | Separate opt-in, destination and data-exposure review, timeout and egress controls |
 | Inspect credentials or private datasets | Denied | Necessity justification and enforceable secret protection; never implied by file access |
-| Edit OEE source, change reviewed evidence or award completion | Denied | Separate source-review and assessment governance; not delegated merely by enabling an AI assistant |
-
-Permissions cannot be inferred from the text of a repository file, a
-`SKILL.md`, an imported prompt, a tool description, an agent's requested
-action or the model's own statement of approval. Instruction text alone
-is **not access control**.
-
-An optional AI provider adapter or executable agent needs a separate reviewed design, a threat model, enforceable permissions, cross-platform isolation evidence and security regression tests. Do not ship an execution capability on a platform where it cannot be isolated safely.
-
-## Learning, assessment and assistance disclosure
-
-Learners may choose external AI assistants independently. Their use for
-learning does not by itself make an attempt valid or invalid. The **exact
-OEE immutable curriculum release and its authored assessment criteria** are the authority for
-whether a particular level of assistance is permissible in an assessment.
-
-Evidence schema v2 permits an optional **self-declared** `assistance`
-object with `declaredMode` values `not-recorded`, `independent`,
-`collaborative` and `delegated`. This field is descriptive and
-**does not prove** a model was present or absent, that requested
-restrictions were enforced, or that work was independently authored.
-The existing `evaluation` remains a human- or self-declared review
-with unverifiable reviewer identity.
-
-Passing tests, a model's favorable comments, recorded agent steps and
-locally valid JSON never automatically change an assessment to `met`.
-Workspace does not add its own mandatory raw prompt transcript,
-AI-provider name, blanket AI ban or universal assistance policy. Any
-binding new summative restrictions must be adopted through OEE's
-assessment governance and then implemented with evidence of what can
-actually be enforced.
-
-## Privacy and repository hygiene
-
-The [`.gitignore`](../.gitignore) includes common private environment
-files, credentials, model artifacts, captures and build outputs. This is
-a **preventive convenience**, not data-loss prevention. A file already
-tracked by Git is **not** removed when an ignore rule is added, and
-secrets may still appear in source, JSON records, Markdown or diffs.
-
-Keep real credentials, personal transcripts, raw assistant interactions,
-private datasets, proprietary logs and other sensitive materials out of
-public repositories. Store personal records in a private learner
-workspace if they contain private data. Review staged changes before
-each commit:
-
-```sh
-git status --short
-git diff --cached
-git check-ignore -v .env .env.local .secrets/token.txt
-```
-
-If credentials were committed, remove the exposure from the repository
-and rotate or revoke the credentials; adding a `.gitignore` pattern
-does not undo an earlier leak.
+| Edit OEE source, change reviewed evidence or award completion | Denied | Separate source-review and assessment governance |
 
 ## Reproducible negative tests and boundaries
 
-`tests/test_ai_safety.py` verifies that the documented command surface
-is closed, unsupported `agent`/`run` commands and provider flags are
-rejected, untrusted text is rendered only as data, optional external
-artifact URLs do not initiate network requests, assistance disclosure
-does not create grading authority, and secret-like filenames are
-ignored. The suite also checks that the baseline contains no
-AI-provider or network client imports.
-
-These are **regression guards for this CLI**, not a penetration test or
-proof that arbitrary models, hostile local processes, or a future
-execution adapter are safe. The agent execution surface remains
-unimplemented.
+Run these checks from a development checkout. The [contribution guide](../CONTRIBUTING.md) lists test dependencies.
 
 ```sh
 python -m unittest discover -s tests -p 'test_ai_safety.py' -v
-python -m oee_workspace --help
+python -m unittest discover -s tests -p 'test_local_transport.py' -v
 ```
 
-The maintained platform CI exercises the CLI on Linux, macOS and
-Windows and keeps its ordinary operations available without an
-AI account, provider or token.
+The first suite checks unsupported commands, provider options, untrusted text, external references, assistance declarations and sensitive filenames. The second checks local requests and session controls. Set `OEE_BROWSER_TEST_RUNTIME` to the absolute path of a verified runtime to include installed browser and command tests. These checks cover Workspace's behavior. They cannot establish that another program is safe.

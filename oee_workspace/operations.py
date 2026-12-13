@@ -68,7 +68,7 @@ def render(template: Path, values: dict[str, str]) -> str:
 def _check_resources(args: list[str]) -> str:
     script = "check-resources.py"
     result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / script), *args],
+        [sys.executable, "-I", str(ROOT / "scripts" / script), *args],
         capture_output=True, text=True, timeout=120, check=False,
     )
     if result.returncode:

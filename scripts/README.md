@@ -1,15 +1,14 @@
 # Workspace maintenance tools
 
-Learners should start with the [Workspace README](../README.md) and the `python -m oee_workspace` CLI. Scripts in this directory maintain the public catalogue, review OEE release changes and test the published files. They are not an alternate course generator.
-
-Use Python 3.11 from the repository root. Learner CLI commands read an already installed, signed OEE curriculum selected by [`oee-curriculum.lock.json`](../oee-curriculum.lock.json). They do not accept a Git checkout or revision, fetch an archive or run learner programs.
+For study, [install Workspace](../README.md#get-started) and run `oee-workspace`. These scripts support installation, source verification, editorial review and testing. Run them from the application directory.
 
 ## Scripts at a glance
 
 | Script | Purpose |
 | --- | --- |
-| `setup-workspace.py` | Explicitly acquire approved assets and install a separate offline runtime; see [verified setup](../docs/VERIFIED-SETUP.md) |
-| `install-official-curriculum.py` | Check six official release assets before installing the checked wheel, then verify and install the signed archive offline |
+| `workspace-command.py` | Install the launcher and optional PATH entry. CI also uses this script to test the same handlers against disposable stores. |
+| `setup-workspace.py` | Acquire approved assets and install an isolated runtime and launcher. See [verified setup](../docs/VERIFIED-SETUP.md) |
+| `install-official-curriculum.py` | Check the six release assets and verify and install the signed archive offline |
 | `check-resources.py` | Validate the catalogue and any active release-keyed resource maps |
 | `render-resource-guides.py` | Generate or check reading guides for approved, matching resource maps |
 | `run-pinned-toolkit.py` | Verify the installed Toolkit identity and run it in isolated Python |
@@ -18,64 +17,46 @@ Use Python 3.11 from the repository root. Learner CLI commands read an already i
 | `report-oee-drift.py` | Compare reviewed installed releases without changing learner locks or files |
 | `verify-external-workspace.py` | Run independent learner-flow smoke with a disposable test-signed OEE release |
 | `verify-official-workspace.py` | Exercise real published Toolkit and curriculum assets against the Workspace CLI |
+| `verify-release-inventory.py` | Verify the signed course inventory, navigation, assessment contexts and rejection of an incompatible map |
 
 ## Validate repository contracts
 
-The repository currently has no active release-keyed resource maps. The public catalogue still works, and missing optional reading plans never block course scaffolding.
-
-```sh
-python scripts/check-resources.py
-python scripts/render-resource-guides.py --check
-python -m unittest discover -s tests -p 'test_*.py' -v
-python -m oee_workspace --help
-npx --yes markdownlint-cli2@0.24.0
-```
-
-The tests need `jsonschema==4.23.0` for the JSON Schema contract checks. CI installs it separately. Most CLI operations also require the exact official Toolkit distribution and an already installed signed release. The [learner CLI setup guide](../docs/CLI-SETUP.md) covers installation, and the [release trust record](../docs/OEE-RELEASE-TRUST.md) records the approved technical identities.
-
-A reviewed, release-keyed map can be checked using the exact lock and a verified store:
-
-```sh
-python scripts/check-resources.py --lock ./oee-curriculum.lock.json
-python scripts/render-resource-guides.py --lock ./oee-curriculum.lock.json --check
-```
-
-These commands validate active maps when they exist. They do not create or approve maps from editorial notes. Resource maps use schema v3 and Toolkit exports use exportVersion 2. See [resource review](../resources/README.md).
+Use a separate [development environment](../CONTRIBUTING.md#run-checks-locally) for unit tests, JSON Schema and Markdown lint. Check [reading plans](../resources/README.md#reviewing-a-resource-map) against the installed source. The catalogue can pass with no active reading plans.
 
 ## Verify the published OEE release
 
-The [official-release smoke workflow](../.github/workflows/official-release-smoke.yml) downloads the Toolkit `0.3.0` wheel/sdist and curriculum `2026.12.1` archive, attestation, signature and public key. It validates their independently pinned hashes before executing the wheel, verifies the real steward-signed archive and runs the learner CLI on Linux, macOS and Windows. It compares the course export and assessment context digests across platforms.
+Start with [verified setup](../docs/VERIFIED-SETUP.md). The [official workflow](../.github/workflows/official-release-smoke.yml) acquires the six [approved files](../docs/OEE-RELEASE-TRUST.md) and dependency wheels, installs offline and runs `oee-workspace` outside the source directory. It compares the inventory, export, navigation and assessment context results across Ubuntu, macOS and Windows.
 
-To check the downloaded assets before installation:
+For the offline check, use the runtime's Python. The following examples assume the default runtime directory.
 
-```sh
-python -I scripts/install-official-curriculum.py --artifacts oee-official-assets --verify-only
+### Windows PowerShell
+
+```powershell
+..\oee-runtime\venv\Scripts\python.exe scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --report ../official-report.json
 ```
 
-For the full offline smoke, also download the TAR, attestation and signature from [November](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) into a separate directory. Both releases use the same approved public key. After installing the pinned software, run the following from the application directory.
+### Linux or macOS
 
 ```sh
-python scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --previous ../previous --report ../official-report.json
+../oee-runtime/venv/bin/python scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --report ../official-report.json
 ```
 
-The smoke invokes [the inventory comparison](verify-release-inventory.py) with isolated Python. It verifies both signed releases in a temporary store, checks every course and compares the archived guide with the original export. Learner installation needs only the six current files in the [CLI setup guide](../docs/CLI-SETUP.md).
+The test uses a temporary store and synthetic work. It verifies the steward signature, rejects tampering, checks all 76 courses and exercises study, evidence and export. The inventory covers five programs, 1,234 outcomes, 456 required assessments and 169 prerequisite links. Its digest includes every course's source and assessment context.
 
-The [independent readiness workflow](../.github/workflows/release-readiness.yml) is separate: it builds and signs a disposable OEE test release, then checks Toolkit export, `doctor`, SEF1/SEF10 folders, no-overwrite behavior and evidence operations without any official signing key. Its temporary release is not approved for students.
+## Test a disposable release
+
+The [independent workflow](../.github/workflows/release-readiness.yml) builds a separate test archive from the exact OEE source commit. It signs with a temporary key, installs into a temporary store and exercises the consumer without reference to Git. Never distribute that archive or trust its key for learner installations.
+
+Use a full OEE checkout and the same runtime interpreter as above. On Windows substitute `..\oee-runtime\venv\Scripts\python.exe`.
+
+```sh
+../oee-runtime/venv/bin/python scripts/verify-external-workspace.py --workspace-source . --oee-source ../open-engineering-education --report ../disposable-report.json
+```
 
 ## Review curriculum changes
 
-A new curriculum release does not update existing learners or make editorial maps approved. Once two releases and their locks have been independently reviewed and installed, compare them with:
-
-```sh
-python scripts/report-oee-drift.py --lock ./oee-curriculum.lock.json --target-lock ./reviewed-next-release.lock.json --course SEF1
-```
-
-The example requires an existing active SEF1 resource map; none is active for December, so running it now reports no active maps. Optional `--store` and `--target-store` select existing verified release stores. The advisory comparison reports changed course source hashes, outcomes, assessments and lesson locators. It never selects a new release, transfers chapter mappings or edits learner work.
-
-Read [OEE upstream drift](../docs/OEE-UPSTREAM-DRIFT.md) before reviewing a new resource map, and [CONTRIBUTING](../CONTRIBUTING.md#releases) before publishing another Workspace version.
+Use the [release comparison guide](../docs/OEE-UPSTREAM-DRIFT.md) to check an active map against a proposed release. The report cannot activate recommendations or change learner records. Follow the [release checklist](../CONTRIBUTING.md#releases) before publishing.
 
 ## Preserve learner files
 
-Course publication stages new directories and refuses existing destinations. Evidence creation and export use exclusive file publication to avoid overwriting records. If the filesystem cannot support the required safe operation, the command fails. Concurrent external mutations or abrupt termination may still require manual inspection.
-
-Exports include selected JSON attempt records, not referenced artifact bytes. Neither scripts nor CLI submit learner data, certify work or operate a hosted grading service. See the [evidence guide](../evidence/README.md) and [AI safety boundaries](../docs/AI-SAFETY.md).
+Use disposable study folders for tests. Verify that a second creation or export leaves existing files intact. After an interruption, inspect the folder before retrying. [Exports](../evidence/README.md) contain selected JSON records. Keep real records and supporting files out of test reports.

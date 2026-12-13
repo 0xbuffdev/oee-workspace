@@ -8,7 +8,7 @@ What was delivered, demonstrated, or disproved?
 
 ## Significant correction
 
-Describe one wrong assumption, failure, or rejected approach; give its evidence and the change made because of it.
+Which assumption turned out to be wrong? Show the evidence and explain what you changed.
 
 ## What I would change next time
 

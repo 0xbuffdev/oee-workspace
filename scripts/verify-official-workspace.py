@@ -78,85 +78,9 @@ def snapshot(folder: Path) -> dict:
     return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
 
 
-def verify_previous(cli, workspace: Path, root: Path, store: Path) -> dict:
-    learner = root / "previous"
-    learner.mkdir()
-    name = "oee-curriculum.lock.json"
-    fixture = workspace / "tests/fixtures/2026.11.1"
-    (learner / name).write_bytes((fixture / name).read_bytes())
-    shared = ["--store", str(store)]
-    destination = [*shared, "--dest", str(learner)]
-    context = json.loads(cli("assessment-context", "SEF1", *destination))
-    require(context["applicability"] == "source-indexed", "SEF1 index missing")
-    require(any(r["kind"] == "optional-practice" and not r["assessmentIds"]
-                for r in context["reviewedRanges"]), "optional practice misclassified")
-    # Published SEF1 acceptance fixture; no course-specific runtime policy.
-    ranges = context["reviewedRanges"]
-    all_ids = ["SEF1-AS1", "SEF1-AS2", "SEF1-AS3"]
-    expected = [
-        ("completion-rules", 172, 192, all_ids),
-        ("shared-rules", 194, 212, all_ids),
-        ("shared-rules", 214, 273, ["SEF1-AS3"]),
-        ("assessment-definition", 277, 297, ["SEF1-AS1"]),
-        ("assessment-definition", 299, 327, ["SEF1-AS2"]),
-        ("assessment-definition", 329, 362, ["SEF1-AS3"]),
-        ("optional-practice", 364, 388, []),
-        ("completion-rules", 390, 398, all_ids),
-    ]
-    require([(r["kind"], r["location"]["startLine"], r["location"]["endLine"],
-              r["assessmentIds"]) for r in ranges] == expected, "SEF1 applicability changed")
-    require(context["source"]["courseSha256"] ==
-            "87f557cac53f6d3aebfe0c808858b620acae7b3a8d50ea5ea468a0e2c2b953bb",
-            "SEF1 acceptance fixture source changed")
-    checker = runpy.run_path(str(workspace / "scripts/verify-assessment-context.py"))
-    lines = checker["lines"](context["documents"][0]["markdown"])
-
-    def excerpt(index):
-        loc = ranges[index]["location"]
-        return "".join(lines[loc["startLine"] - 1:loc["endLine"]])
-
-    shared_rules = excerpt(1)
-    require("For SEF1-AS1 and SEF1-AS2" in shared_rules and
-            "inspectable simulator circuits" in shared_rules and
-            "fully gate-implemented CPU is **not required**" in shared_rules,
-            "conditional circuit requirements lost")
-    require("inspectable simulator files" in excerpt(3) and
-            "independently inspectable" in excerpt(4), "circuit evidence lost")
-    machine = excerpt(2)
-    for phrase in ("these three reset to zero", "reset `Z=0`", "**untaken** `JZ`",
-                   "without changing `PC`, registers, RAM, or device latches",
-                   "`STORE F0` sets the display latch", "`LOAD F1` before input"):
-        require(phrase in machine, "AS3 reference machine constraint lost: " + phrase)
-    require("without partial state commits" in excerpt(5) and
-            "not additional summative submissions" in excerpt(6),
-            "AS3 fault or optional-practice semantics lost")
-    requirements = cli("evidence", "requirements", *destination,
-                       "--course", "SEF1", "--assessment", "SEF1-AS1")
-    required, optional = requirements.split("\n\nOptional practice\n\n", 1)
-    require("#L277-L297" in required and "inspectable simulator files" in required,
-            "reviewed requirements lost the selected assessment or its source link")
-    require("#L214-L273" not in required and "#L364-L388" not in required
-            and "#L364-L388" in optional, "requirements misclassified optional or unrelated work")
-    cli("course", "add", "SEF1", *destination)
-    notes = learner / "notes/SEF/SEF1"
-    (notes / "resources.md").write_bytes(b"personal notes")
-    (notes / "reading-plan.md").write_bytes((fixture / "SEF1.md").read_bytes())
-    cli("study", "select", "SEF1", "1", "1", *destination, "--revision", "new")
-    cli("evidence", "init", *destination, "--course", "SEF1", "--assessment", "SEF1-AS3")
-    attempt, = (learner / "evidence/SEF/SEF1/SEF1-AS3").glob("*.json")
-    before = snapshot(learner)
-    cli("evidence", "check", *destination, "--path", str(attempt))
-    cli("evidence", "init", *destination, "--course", "SEF1", "--assessment", "SEF1-AS4",
-        "--lock", str(workspace / name), expected=1)
-    cli("course", "add", "SEF2", *destination, "--lock", str(workspace / name), expected=1)
-    require(snapshot(learner) == before, "conflicting lock modified November data")
-    return before
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, required=True)
-    parser.add_argument("--previous", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
@@ -188,7 +112,7 @@ def main() -> int:
         shared = ["--lock", str(lock), "--store", str(store)]
 
         def cli(*args: str, expected: int = 0) -> str:
-            return execute([python, "-m", "oee_workspace", *args],
+            return execute([python, "-I", str(workspace / "scripts/workspace-command.py"), *args],
                            cwd=workspace, env=environment, expected=expected)
 
         doctor = cli("doctor", *shared, "--dest", str(learner))
@@ -365,13 +289,11 @@ def main() -> int:
         inventory = json.loads(execute([
             python, "-I", str(workspace / "scripts/verify-release-inventory.py"),
             "--artifacts", str(args.artifacts.resolve(strict=True)),
-            "--previous", str(args.previous.resolve(strict=True)), "--store", str(store),
+            "--store", str(store),
         ], cwd=workspace, env=environment))
         before = snapshot(learner)
-        history = verify_previous(cli, workspace, root, store)
         cli("status", *destination, "--course", "SEF1")
-        require(snapshot(learner) == before, "November checks changed December data")
-        require(snapshot(root / "previous") == history, "unrelated checks changed November data")
+        require(snapshot(learner) == before, "status changed learner data")
         report = {
             "inventory": inventory,
             "officialRelease": True,
@@ -389,19 +311,19 @@ def main() -> int:
                 "published-asset-byte-verification",
                 "wrong-key-and-altered-archive-rejection",
                 "all-course-exports-navigation-context-and-prerequisites",
-                "november-as3-preservation-and-december-as4-o8-export",
+                "as3-rejection-and-as4-o8-export",
                 "approved-steward-public-key-fingerprint",
                 "official-ed25519-attestation-and-offline-install",
                 "real-signed-v2-export-determinism",
                 "isolated-toolkit-shadow-rejection",
-                "verified-context-v1-indexed-and-manual",
+                "verified-context-v1-manual",
                 "human-readable-requirements-and-revision-checked-evidence",
                 "default-and-home-relative-store-resolution",
                 "published-sef1-conditional-assessment-semantics",
                 "workspace-doctor-course-generation-no-clobber",
                 "evidence-v2-init-check-status-export",
                 "corrupt-lock-refused-before-learner-writes",
-                "historical-guide-match-and-personal-plan-preservation",
+                "stale-guide-rejection-and-personal-plan-preservation",
                 "verified-study-catalog-resume-activity-and-note-link",
             ],
             "learnerGradeInferred": False,
@@ -411,7 +333,7 @@ def main() -> int:
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n",
                            encoding="utf-8", newline="\n")
     print("Official OEE 2026.12.1 Workspace platform smoke: passed")
-    print("Verified both signed releases in a temporary store with synthetic learner data.")
+    print("Verified the signed release in a temporary store with synthetic learner data.")
     return 0
 
 

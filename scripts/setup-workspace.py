@@ -20,11 +20,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # The application tree is already trusted by the person running this script.
 # -I deliberately excludes the caller's cwd and PYTHONPATH.
 sys.path.insert(0, str(ROOT))
+from oee_workspace.command import LAST  # noqa: E402
 from oee_workspace.local import (  # noqa: E402
     PublicationError, exists, linked, publish, real_directory,
 )
 
 INSTALLER = runpy.run_path(str(ROOT / "scripts/install-official-curriculum.py"))
+COMMAND = runpy.run_path(str(ROOT / "scripts/workspace-command.py"))
 REQUIREMENTS = ROOT / "oee-release-requirements.txt"
 RELEASE_URL = "https://github.com/0xbuffdev/open-engineering-education/releases/download"
 DOWNLOAD_HOSTS = {"github.com", "release-assets.githubusercontent.com",
@@ -54,10 +56,14 @@ def runtime_directory(path: Path) -> Path:
     canonical = path.parent.resolve(strict=True) / path.name
     if canonical == ROOT or canonical.is_relative_to(ROOT) or ROOT.is_relative_to(canonical):
         raise ValueError("runtime must be separate from the application tree")
-    # Inspect both the requested spelling and its resolved location before
+    # Path.absolute() retains "..". Checking its raw parents would count the
+    # application lock as an ancestor of a sibling named ../oee-runtime.
+    # Keep the resolved location independent of lexical normalization for links.
+    requested = Path(os.path.abspath(path))
+    # Inspect both the normalized spelling and its resolved location before
     # creating anything. Even a malformed or dangling linked lock marks an
     # identifiable learner directory; do not parse or follow its contents.
-    for location in dict.fromkeys((path, canonical, *path.parents, *canonical.parents)):
+    for location in dict.fromkeys((requested, canonical, *requested.parents, *canonical.parents)):
         try:
             (location / "oee-curriculum.lock.json").lstat()
         except FileNotFoundError:
@@ -66,7 +72,9 @@ def runtime_directory(path: Path) -> Path:
                          "choose a separate sibling directory")
     path.mkdir(mode=0o700, exist_ok=True)
     real_directory(path, "runtime directory")
-    if any(entry.name not in ("assets", "venv", "store") for entry in path.iterdir()):
+    if exists(path / LAST) and (linked(path / LAST) or not (path / LAST).is_file()):
+        raise ValueError("invalid runtime preference file")
+    if any(entry.name not in ("assets", "venv", "store", LAST) for entry in path.iterdir()):
         raise ValueError("runtime must be a dedicated directory; move unrelated files "
                          "or inspect and remove interrupted setup staging before retrying")
     return canonical
@@ -192,6 +200,7 @@ def install_runtime(runtime: Path) -> Path:
         run_python(python, str(ROOT / "scripts/install-official-curriculum.py"),
                    "--artifacts", str(assets), "--lock",
                    str(ROOT / "oee-curriculum.lock.json"), "--store", str(store))
+        COMMAND["install_command"](environment, python, ROOT)
     except BaseException:
         # Only this invocation's newly created environment is removed.
         # The asset cache and installed releases are never rolled back.
@@ -202,11 +211,15 @@ def install_runtime(runtime: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", type=Path, required=True,
-                        help="dedicated application runtime outside learner files")
+    parser.add_argument("--runtime", type=Path, default=ROOT.parent / "oee-runtime",
+                        help="runtime directory (default: oee-runtime beside the application)")
     parser.add_argument("--mode", choices=("setup", "acquire", "install"), default="setup",
                         help="setup/acquire explicitly use network; install is offline")
+    parser.add_argument("--add-to-path", action="store_true",
+                        help="add the command directory to your Bash/Zsh profile or Windows user Path")
     args = parser.parse_args(argv)
+    if args.add_to_path and args.mode == "acquire":
+        parser.error("--add-to-path requires installation")
     try:
         if not sys.flags.isolated:
             raise ValueError("run this setup script with python -I")
@@ -220,7 +233,17 @@ def main(argv: list[str] | None = None) -> int:
             python = install_runtime(runtime)
             print(f"Verified runtime installed: {runtime}")
             print(f"Python executable: {python}")
-            print("See docs/VERIFIED-SETUP.md for the offline launch prototype.")
+            commands = runtime / "venv" / "commands"
+            print(f"Workspace command directory: {commands}")
+            if args.add_to_path:
+                try:
+                    COMMAND["add_to_path"](commands)
+                except (OSError, ValueError) as exc:
+                    print(f"Runtime installed, but PATH setup failed: {exc}", file=sys.stderr)
+                    print("See docs/VERIFIED-SETUP.md to use the installed command.", file=sys.stderr)
+                    return 3
+            else:
+                print("Add this directory to PATH or use the full command path.")
     except (OSError, ValueError, PublicationError, subprocess.SubprocessError) as exc:
         print("Workspace setup rejected: " + str(exc), file=sys.stderr)
         return 3

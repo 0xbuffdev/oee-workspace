@@ -8,7 +8,7 @@ List functional requirements, quality attributes, and explicit exclusions.
 
 ## Architecture
 
-Add a diagram and explain component responsibilities, interfaces, state ownership, persistence, failure handling, and observability.
+Draw the components and show how they communicate. Explain who owns each piece of state, where it persists and how you detect and handle failures.
 
 ## Decisions and trade-offs
 

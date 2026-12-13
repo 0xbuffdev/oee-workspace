@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report an issue with workspace templates, scripts, or documentation
+about: Report a problem with Workspace, setup or documentation
 title: "[Bug] "
 labels: bug
 assignees: ""
@@ -12,7 +12,7 @@ Describe the problem clearly.
 
 ## Affected file or command
 
-Identify the script, template, or documentation involved.
+Which browser page, command or instruction caused the problem?
 
 ## Steps to reproduce
 
@@ -31,10 +31,10 @@ What happened instead?
 ## Environment
 
 - Operating system:
-- Bash version:
-- OEE repository path and revision:
-- OEE Workspace revision:
+- Browser and shell:
+- Output of `oee-workspace --version` or source revision:
+- Python version if setup failed:
 
 ## Evidence
 
-Include relevant, sanitized logs or output. Do not include credentials, tokens, private learner data, or sensitive system details.
+Use sample data. Remove pairing codes, cookies, credentials, personal paths and learner records. Report security issues privately to oee@0xbuff.com.

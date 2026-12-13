@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from oee_workspace import __main__ as cli
+from oee_workspace import cli
 from oee_workspace import evidence as ev
 from test_evidence_operations import FakeReader
 from test_toolkit_consumer import PIN, valid_export
