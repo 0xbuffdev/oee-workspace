@@ -44,7 +44,7 @@ These commands validate active maps when they exist. They do not create or appro
 
 ## Verify the published OEE release
 
-The [official-release smoke workflow](../.github/workflows/official-release-smoke.yml) downloads the Toolkit `0.3.0` wheel/sdist and curriculum `2026.11.1` archive, attestation, signature and public key. It validates their independently pinned hashes before executing the wheel, verifies the real steward-signed archive and runs the learner CLI on Linux, macOS and Windows. It compares the course export and assessment context digests across platforms.
+The [official-release smoke workflow](../.github/workflows/official-release-smoke.yml) downloads the Toolkit `0.3.0` wheel/sdist and curriculum `2026.12.1` archive, attestation, signature and public key. It validates their independently pinned hashes before executing the wheel, verifies the real steward-signed archive and runs the learner CLI on Linux, macOS and Windows. It compares the course export and assessment context digests across platforms.
 
 To check the downloaded assets before installation:
 
@@ -52,7 +52,13 @@ To check the downloaded assets before installation:
 python -I scripts/install-official-curriculum.py --artifacts oee-official-assets --verify-only
 ```
 
-After installing the exact wheel and hash-pinned verification dependencies, the [installer](install-official-curriculum.py) and `verify-official-workspace.py` can run offline against those assets. The [CLI setup guide](../docs/CLI-SETUP.md) gives the learner download and install sequence. Never use a disposable CI signing key as an official learner trust anchor.
+For the full offline smoke, also download the TAR, attestation and signature from [November](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) into a separate directory. Both releases use the same approved public key. After installing the pinned software, run the following from the application directory.
+
+```sh
+python scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --previous ../previous --report ../official-report.json
+```
+
+The smoke invokes [the inventory comparison](verify-release-inventory.py) with isolated Python. It verifies both signed releases in a temporary store, checks every course and compares the archived guide with the original export. Learner installation needs only the six current files in the [CLI setup guide](../docs/CLI-SETUP.md).
 
 The [independent readiness workflow](../.github/workflows/release-readiness.yml) is separate: it builds and signs a disposable OEE test release, then checks Toolkit export, `doctor`, SEF1/SEF10 folders, no-overwrite behavior and evidence operations without any official signing key. Its temporary release is not approved for students.
 
@@ -64,7 +70,7 @@ A new curriculum release does not update existing learners or make editorial map
 python scripts/report-oee-drift.py --lock ./oee-curriculum.lock.json --target-lock ./reviewed-next-release.lock.json --course SEF1
 ```
 
-The example requires an existing active SEF1 resource map; none has been approved yet, so running it now reports no active maps. Optional `--store` and `--target-store` select existing verified release stores. The advisory comparison reports changed course source hashes, outcomes, assessments and lesson locators. It never selects a new release, transfers chapter mappings or edits learner work.
+The example requires an existing active SEF1 resource map; none is active for December, so running it now reports no active maps. Optional `--store` and `--target-store` select existing verified release stores. The advisory comparison reports changed course source hashes, outcomes, assessments and lesson locators. It never selects a new release, transfers chapter mappings or edits learner work.
 
 Read [OEE upstream drift](../docs/OEE-UPSTREAM-DRIFT.md) before reviewing a new resource map, and [CONTRIBUTING](../CONTRIBUTING.md#releases) before publishing another Workspace version.
 

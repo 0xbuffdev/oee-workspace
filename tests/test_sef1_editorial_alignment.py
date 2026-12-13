@@ -81,9 +81,9 @@ class SEF1EditorialResourceAlignmentTests(unittest.TestCase):
             ).read_text(encoding="utf-8"))
             self.assertEqual(data["verification"]["status"], "review-needed")
 
-    def test_active_sef1_map_has_review_evidence_and_free_references(self) -> None:
+    def test_november_sef1_map_has_review_evidence_and_free_references(self) -> None:
         mapping = json.loads((
-            ROOT / "resources/mappings/SEF/SEF1.json"
+            ROOT / "tests/fixtures/2026.11.1/SEF1.json"
         ).read_text(encoding="utf-8"))
         self.assertEqual(mapping["status"], "reviewed")
         self.assertEqual(mapping["curriculum"]["releaseId"], "2026.11.1")

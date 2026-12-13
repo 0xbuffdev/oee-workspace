@@ -6,9 +6,9 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Reading plans and review status
 
-The [SEF1 reading guide](guides/SEF/SEF1.md) and [release-keyed map](mappings/SEF/SEF1.json) apply to signed curriculum `2026.11.1`. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) documents the optional references and gaps. The [41-lesson study](editorial/SEF1-LESSON-MAP.md) and [earlier findings](editorial/SEF1-REVIEW.md) retain research provenance.
+No reading plan is active for December. The [November guide](../tests/fixtures/2026.11.1/SEF1.md) and [map](../tests/fixtures/2026.11.1/SEF1.json) are regression fixtures. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) and [41-lesson study](editorial/SEF1-LESSON-MAP.md) explain the earlier selection.
 
-If you're reading [SEF1 in 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md), use the course itself for the new historical comparison in SEF1-AS4. The November guide does not cover that requirement.
+Use the [December SEF1 course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) explains the gaps. You can keep your own reading notes in `resources.md`.
 
 Each reading plan needs a separately approved [schema v3](schemas/course-map.schema.json) map for the exact release and course content hash in use.
 
@@ -34,6 +34,6 @@ When a release-locked map exists, validate it against the installed and independ
 python -m oee_workspace resources check --lock ./oee-curriculum.lock.json --map resources/mappings/SEF/SEF1.json
 ```
 
-The map path above selects the SEF1 resource map. `--store` can select another existing verified store.
+The example assumes a future approved map at that path. While no map exists, skip this command. Use `--store` to select another existing verified store.
 
 The [release-comparison guide](../docs/OEE-UPSTREAM-DRIFT.md) explains how to review curriculum changes. Publishing a new signed curriculum cannot approve a resource map or change anyone's notes, reading plans or evidence automatically.

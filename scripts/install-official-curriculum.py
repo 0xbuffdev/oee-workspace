@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit, offline verification and no-clobber install of OEE 2026.11.1.
+"""Explicit, offline verification and no-clobber install of OEE 2026.12.1.
 
 Download files separately from the published OEE GitHub Releases. This script
 never fetches network data, accesses Git, imports learner data or writes keys.
@@ -15,18 +15,18 @@ import runpy
 from pathlib import Path
 import sys
 
-RELEASE_ID = "2026.11.1"
-MANIFEST_SHA256 = "57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c"
+RELEASE_ID = "2026.12.1"
+MANIFEST_SHA256 = "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23"
 # Independently reviewed values from the official GitHub Release and steward
 # publication evidence. Do not accept a moving tag, remote "latest", or
 # arbitrary file of the same name if these bytes do not match.
 CURRICULUM_ASSETS = {
-    "oee-curriculum-2026.11.1.tar":
-        (3768320, "931b30209a2727717af331f4fd46bfc8e637c94c4d1d95d08d6ffeee753c78d2"),
-    "oee-curriculum-2026.11.1.attestation.json":
-        (216, "03399b3a7b1f049ff2e09481d59dc58cc239e29130aace248e3358487d922203"),
-    "oee-curriculum-2026.11.1.sig":
-        (64, "8e2230b570ef555892bd387c141a7d948b4ca9f94179d0db2f6b4587befc3b47"),
+    "oee-curriculum-2026.12.1.tar":
+        (3973120, "79eceb82b706a0ace14ff16e1f010187eb47e7d86cc19738a248280f6665bda0"),
+    "oee-curriculum-2026.12.1.attestation.json":
+        (216, "e16cc969b4a2948f5ed659f2331bcb5f85365f96f2eaeeed7cf2f19911d14df0"),
+    "oee-curriculum-2026.12.1.sig":
+        (64, "6959b879199194ca5e35cfae9a1c9d78deceeba68ad814f921d7cd5f1eb0ac19"),
     "oee-steward-ed25519-public.pem":
         (113, "e1b726c8978bc9c1fed44baa099074d35260e17826628af483668bb45e83989f"),
 }
@@ -54,7 +54,7 @@ def validate_lock(path: Path) -> None:
     require(type(data) is dict and type(data.get("formatVersion")) is int and data == {
         "formatVersion": 1, "releaseId": RELEASE_ID,
         "manifestSha256": MANIFEST_SHA256,
-    }, "workspace lock does not identify approved OEE 2026.11.1; never auto-repin")
+    }, "workspace lock does not identify approved OEE 2026.12.1; never auto-repin")
 
 
 def software_selection():
@@ -97,9 +97,9 @@ def fingerprint_key(pem: bytes) -> str:
 def verify_official_signature(assets: dict[str, bytes]) -> None:
     from oee_toolkit.release_archive import verify_attestation
     pin = software_selection()["selection"]()
-    archive = assets["oee-curriculum-2026.11.1.tar"]
-    attestation = assets["oee-curriculum-2026.11.1.attestation.json"]
-    signature = assets["oee-curriculum-2026.11.1.sig"]
+    archive = assets["oee-curriculum-2026.12.1.tar"]
+    attestation = assets["oee-curriculum-2026.12.1.attestation.json"]
+    signature = assets["oee-curriculum-2026.12.1.sig"]
     public_pem = assets["oee-steward-ed25519-public.pem"]
     require(fingerprint_key(public_pem) == pin["stewardKeySha256"],
             "steward public key differs from separately approved fingerprint")
@@ -107,7 +107,7 @@ def verify_official_signature(assets: dict[str, bytes]) -> None:
         archive, MANIFEST_SHA256, attestation, signature, public_pem,
     )
     require(manifest["releaseId"] == RELEASE_ID and
-            manifest["source"]["commit"] == "f2afed3e36f6ae0495e2b44a8d9337661defeda1",
+            manifest["source"]["commit"] == "527dbe6a96fa407d493c369d218e06d7906bbc3d",
             "signed official release identity disagrees with approved source")
 
 
@@ -123,9 +123,9 @@ def install(assets: dict[str, bytes], lock: Path, store: Path | None) -> Path:
             "trusted store must be an existing real directory")
     if not (store / MANIFEST_SHA256).exists() and not (store / MANIFEST_SHA256).is_symlink():
         install_verified_archive(
-            assets["oee-curriculum-2026.11.1.tar"], MANIFEST_SHA256,
-            assets["oee-curriculum-2026.11.1.attestation.json"],
-            assets["oee-curriculum-2026.11.1.sig"],
+            assets["oee-curriculum-2026.12.1.tar"], MANIFEST_SHA256,
+            assets["oee-curriculum-2026.12.1.attestation.json"],
+            assets["oee-curriculum-2026.12.1.sig"],
             assets["oee-steward-ed25519-public.pem"], store,
         )
     source = resolve_release(lock, store)

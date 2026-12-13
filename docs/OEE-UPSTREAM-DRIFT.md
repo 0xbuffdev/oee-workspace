@@ -14,8 +14,18 @@ python scripts/report-oee-drift.py --lock ./oee-curriculum.lock.json --target-lo
 
 Optional `--store` and `--target-store` select existing verified stores. The tool reports source identities, changed references, `reviewRequired` and `autoRemapped: false`. A missing target is incomplete rather than unchanged. It never writes a new map or edits learner evidence.
 
-To compare `2026.11.1` with `2026.12.1`, check the target lock and separately installed archive against the [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md). Leave the Workspace lock in place.
+## December SEF1 review
 
-The [active SEF1 map](../resources/mappings/SEF/SEF1.json) covers November's course. December adds SEF1-O8 and replaces SEF1-AS3 with SEF1-AS4. Read the full [December course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md). Toolkit 0.3.0 has no reviewed ranges for that revision. Use the [SEF1 editorial review](../resources/editorial/SEF1-REVIEW.md) and [41-lesson matrix](../resources/editorial/SEF1-LESSON-MAP.md) to recheck chapter references and free alternatives. Check whether each recommendation still fits the lesson and what the assessment asks learners to demonstrate.
+On 13 December 2026 we compared installed Toolkit 0.3.0 exports from the signed [November lock](../tests/fixtures/2026.11.1/oee-curriculum.lock.json) and [December lock](../oee-curriculum.lock.json). The [November map](../tests/fixtures/2026.11.1/SEF1.json) matches only its original release, manifest and course. Its generated guide remains a test fixture. The new SEF1 course SHA-256 is `ca984b21b8ba080323dbd1cfa58e2ef891412d7867aea21fb4cc56fb7ca1bb25`.
+
+The eight module titles stayed the same. The course grew from 41 to 42 lessons. The comparison flagged 24 of the 40 optional references for review.
+
+| Location | What changed | Decision |
+| --- | --- | --- |
+| Module 1 | Lesson 1.2 now separates signal conventions from electrical limits. Its exact lesson text changed. | Recheck R92's signal and voltage sections. R95's historical examples alone cannot cover O8. Lesson 1.6 still needs the course text. |
+| Modules 2–4 | Lesson locators and AS1 and AS2 references still match. | Keep the earlier limits on Hack circuit examples and simulator access. Recheck the references against the December identity before reuse. |
+| Modules 5–8 | AS4 replaces AS3 for O5 through O7. Lesson 8.5 adds historical and societal analysis for O8. | The 19 references to AS3 cannot establish AS4 coverage. Use the course for invalid instructions in 6.6 and the historical comparison in 8.5. |
+
+Read the full [December course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md). Toolkit 0.3.0 supplies no reviewed ranges for this version. Leave the map inactive until [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) records independent review of the exact references, access conditions and coverage gaps. The [November review](../resources/editorial/SEF1-ACTIVATION-REVIEW.md) records the earlier limits. This comparison did not retest external sites or accessibility.
 
 Any new release selection or resource-guide publication requires explicit approval. Workspace does not fetch updates automatically or convert existing learner files.

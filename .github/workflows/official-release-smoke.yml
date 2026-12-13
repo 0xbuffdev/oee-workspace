@@ -61,6 +61,13 @@ jobs:
         run: |
           set -euo pipefail
           python -I scripts/setup-workspace.py --runtime "$RUNNER_TEMP/oee-runtime" --mode acquire
+      - name: Acquire signed November regression fixture separately
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download curriculum-2026.11.1 --repo 0xbuffdev/open-engineering-education \
+            --dir "$RUNNER_TEMP/previous" --pattern 'oee-curriculum-2026.11.1.*'
       - name: Install only from the acquired offline asset cache
         shell: bash
         run: |
@@ -89,13 +96,14 @@ jobs:
           OFFICIAL_REPORT: ${{ runner.temp }}/oee-workspace-official-release.json
         run: |
           "$VERIFY_PYTHON" scripts/verify-official-workspace.py \
+            --previous "$RUNNER_TEMP/previous" \
             --artifacts "$RUNNER_TEMP/oee-runtime/assets" \
             --report "$OFFICIAL_REPORT"
       - name: Store audit without the archive, signature or any learner data
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: workspace-official-oee-2026.11.1-${{ matrix.os }}
+          name: workspace-official-oee-2026.12.1-${{ matrix.os }}
           path: ${{ runner.temp }}/oee-workspace-official-release.json
           if-no-files-found: warn
           retention-days: 30
@@ -106,7 +114,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: workspace-official-oee-2026.11.1-*
+          pattern: workspace-official-oee-2026.12.1-*
           path: reports
       - name: Compare canonical source-derived results across all three platforms
         run: |
@@ -118,5 +126,6 @@ jobs:
           for field in ("toolkitExportSha256", "assessmentContextSha256",
                         "manualContextSha256", "workspaceNavigationSha256"):
               assert len({row[field] for row in reports}) == 1, field
+          assert all(row["inventory"] == reports[0]["inventory"] for row in reports)
           assert all(row["outcome"] == "passed" for row in reports)
           PY
