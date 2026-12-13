@@ -23,7 +23,7 @@ Keep changes to canonical course requirements in OEE. Do not change learner data
 
 1. Check existing issues and PRs. Describe the problem and keep the proposed fix focused.
 2. For documentation, compare every command, path and version against the current CLI and published artifacts.
-3. For a resource change, verify the edition, chapter or section, access conditions and any gap against the actual released course. An editorial matrix is not an approved reading plan.
+3. For a resource change, verify the edition, chapter or section, access conditions and any gap against the actual released course. For Software Engineering Foundations (SEF), include the [beginner resource review](resources/editorial/SEF-BEGINNER-REVIEW.md#review-record) with the proposal. An editorial matrix is not an approved reading plan.
 4. For a template or CLI change, generate a fresh course, inspect the output and confirm that existing directories are not overwritten.
 5. Keep learner records, secrets, paid material you cannot redistribute and unrelated generated files out of commits.
 

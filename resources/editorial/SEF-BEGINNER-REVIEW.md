@@ -1,0 +1,85 @@
+# Choosing resources for Software Engineering Foundations
+
+Can a learner follow the first example with what they have learned so far? Answer this for every lesson before recommending a reading, video or tool. A working link and a reputable author tell you little about that question.
+
+Use this standard for all eleven SEF courses. Track reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18). OEE sets the course requirements. Every Workspace recommendation is optional.
+
+## Start with the learner
+
+Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program order. Check the actual prerequisites of this course and earlier lessons. A course that appears earlier in the list may be outside the prerequisite chain.
+
+- At SEF1 entry, assume no programming, electronics, terminal experience or formal mathematics course. Look for an everyday example before technical vocabulary.
+- At SEF2 entry, a learner can have traced a teaching computer without ever writing Python. Check that the introduction explains how to run its first example.
+- Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
+
+## Choose the shortest useful route
+
+Read the proposed section and try the example from the learner's starting point. Include setup steps in this check. Look for unfamiliar terms, symbols, tools and skipped steps. Record the first place a learner would have to guess.
+
+For a new idea, prefer a plain explanation, a small worked example and a chance to predict or try something with feedback. An example should show how to get from the starting state to the result before asking for independent work. For an investigation, find a comparable example that leaves the assessed problem for the learner.
+
+| Learner cue | When to use it | What the learner should know |
+| --- | --- | --- |
+| Start here | One free entry point for the lesson | Where to begin and stop, and which idea to look for |
+| See it work | A diagram, demonstration or worked example adds clarity | What changes and what to watch |
+| Try it yourself | A bounded practice activity follows the example | What to try and where to check the result |
+| Go deeper | A learner wants more detail | Extra knowledge, time, purchase or setup involved |
+| Reference | A precise fact, historical source or specification is useful | Which heading to consult and why |
+
+One section can do several jobs. Skip redundant links. If the signed course already supplies the needed explanation or defines unique behavior, point to that passage in the review. If it only lists a learning objective, the explanation is still missing.
+
+## Check the free route
+
+1. Open the exact edition, heading, project or timestamp from a signed-out session. Follow the path through the example and any necessary practice. Note cost, account prompts, downloads, device and software requirements. A free preview can end before the example.
+2. Check keyboard use, reading order and screen-reader access to essential information. Look for captions or transcripts and text equivalents for diagrams and interactions. Try the route without streaming media. Identify what needs a connection and what remains usable offline. Record which checks you actually ran.
+3. If a step needs payment, registration, inaccessible controls or a large download, try a free, accessible, low-bandwidth alternative that teaches the same idea. A publisher homepage or free exercise sheet alone cannot replace the explanation. If the alternative works, make it the first route. Keep paid material optional. Record access uncertainty or a missing alternative as a gap.
+4. Check the author's or publisher's terms, attribution and permission for the intended use. Link to legitimate copies. Do not reproduce restricted material. Disclose any commercial relationship.
+
+## Write the recommendation
+
+Use the existing [v3 map](../schemas/course-map.schema.json). Put the first recommendation before extra material for that lesson. Use the exact lesson locator and `part`. Begin `purpose` with the relevant cue, then give a short action, stopping point and any important limitation. Put timestamps and essential access warnings in `purpose` when the locator alone is insufficient. Keep `role` as `reference`, `practice` or `optional`. Use these cues in prose only.
+
+Here is a sample purpose for a two-state card demonstration. Verify the actual activity before using it.
+
+> Start here. Look at the first pair of cards. Notice the two possible positions of each card. Stop before the number puzzles.
+
+During activation review, compare the proposed Markdown and browser output in a disposable checkout. Keep the working draft out of learner folders. Both show `purpose`. A module-wide recommendation can appear on every lesson, so make sure it never obscures the first step or appears on an unrelated topic.
+
+## Review record
+
+Copy this table into the course's editorial review. Repeat the lesson rows as needed. Account for every lesson, including those without recommendations. Group lessons only when the evidence applies to each named lesson. Keep drafts outside `resources/mappings/`.
+
+| Record | Evidence to supply |
+| --- | --- |
+| Source and scope | Release ID, manifest and course SHA-256, course code and path, draft commit or file digest, author and review date |
+| Lesson and goal | Module and lesson number and title, relevant outcome and any applicable assessment, assumed skill and its earlier source |
+| Reading or activity | Catalogue ID, official URL or edition, precise start and stop, cue, action and reason for including it |
+| Beginner check | First unexplained term or step, worked example inspected, practice and feedback available, or why these do not apply |
+| Access and rights | Checks run and results, unchecked conditions, terms, equipment, cost and equivalent free fallback with locator |
+| Limits and disposition | Model differences, specific gap, decision below, correction or next check and who will verify it |
+| Independent decision | Reviewer distinct from the author, date, exact revision examined, reasons and link to the decision in issue #18 |
+
+### Decide for each lesson
+
+| Decision | Action |
+| --- | --- |
+| Ready for review | Identify one usable free start. Keep the proposal in draft until independent review. |
+| Supplement only | Explain when to consult the item. If no suitable start exists, also record a gap for the lesson. |
+| Course alone | Cite the exact course passage and justify why it suffices. Leave unrelated external resources out. |
+| Gap | Name the missing explanation, example or access route. Exclude unsupported recommendations. Mark the module `partial` if it has other readings or `unmapped` if it has none. Describe the affected lesson in `gap`. |
+
+Reconcile the review with the exported lesson list. Count each lesson once under free start, course alone or gap. Count a lesson with only supplementary material as a gap unless the course itself suffices. List remaining limitations even where the first step works. A link count cannot establish coverage.
+
+A reviewer can approve a partial map with explicit later gaps. For SEF1 the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
+
+### Calibrate the review
+
+- **SEF1, lesson 1.1.** A history of semiconductor amplification can support a historical claim. If it assumes knowledge of electric fields, move it to Reference. Look first for an explanation of two states using something familiar. Keep the historical comparison in scope.
+- **SEF1, lesson 6.6.** A processor with different instruction and fault rules cannot settle a question about the course machine. Check the signed machine rules. If learners still lack a worked example, record that gap.
+- **SEF2.** A language manual that assumes prior programming may help with syntax after the first runnable example. Reject it as the sole introduction even if the manual is free.
+
+## Before activation
+
+Have a second person check the proposed route, limitations and exclusions. Record approval, requested changes or a hold against the exact draft. Resolve changes and repeat affected checks before publishing. Revisit these decisions when the course, resource, access conditions or edition changes. Never carry an earlier approval onto a new release without comparison.
+
+Run the [resource and guide checks](../README.md#reviewing-a-resource-map). They check structure and source alignment. Only report observed beginner use from [consented sessions](../../docs/WS-I23-NOVICE-PROTOCOL.md). Finding a link in Workspace does not establish comprehension or academic readiness.

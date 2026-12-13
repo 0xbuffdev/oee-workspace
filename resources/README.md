@@ -16,6 +16,8 @@ For SEF1, *Nand to Tetris* teaches a 16-bit Hack computer while the OEE referenc
 
 ## Reviewing a resource map
 
+For Software Engineering Foundations, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
+
 A reviewer should confirm the cited edition and section against a publisher or the material itself, map recommendations to the released course's actual lessons and outcomes, and record gaps and access limits. Preserve free alternatives where possible. Mark recommendations as reviewed only after that work is complete.
 
 Missing or stale maps cannot be silently attached. The course generator still creates study folders when no approved map exists.
