@@ -1,0 +1,15 @@
+{
+  "id": "R120",
+  "kind": "course-material",
+  "title": "Williams Physics Education — CPU Architecture",
+  "access": {
+    "mode": "free",
+    "url": "https://www.williamsphysics.co.uk/computerscience/gcse/ocr/textbook/cpu_architecture",
+    "notes": "Free web chapter. Find each figure by number and read the surrounding paragraphs. Use the printed trace for feedback."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Figure 4 describes component connections. Figure 6 and worked example 11 trace a stored program. Section 3.3 introduces cache size.",
+    "checkedOn": "2026-12-13"
+  }
+}

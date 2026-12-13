@@ -1,0 +1,15 @@
+{
+  "id": "R105",
+  "kind": "course-material",
+  "title": "Computation Structures — Devices and Interrupts",
+  "access": {
+    "mode": "free",
+    "url": "https://computationstructures.org/lectures/interrupts/interrupts.html",
+    "notes": "Use the lecture text. The operating system and its interrupt handler are comparison material only."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Lecture 18 contrasts ways to access a device using a keyboard example. The SEF1 machine has no interrupt handler.",
+    "checkedOn": "2026-12-13"
+  }
+}

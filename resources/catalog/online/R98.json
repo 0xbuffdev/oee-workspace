@@ -1,0 +1,15 @@
+{
+  "id": "R98",
+  "kind": "course-material",
+  "title": "Central Connecticut State University — Contents of Main Memory",
+  "access": {
+    "mode": "free",
+    "url": "https://chortle.ccsu.edu/javaLessons/chap03/ch03_08.html",
+    "notes": "Public HTML. The explanation stands alone. The optional question uses a memory diagram. No Java installation is needed to read it."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Chapter 3 distinguishes a byte address from the stored bits and explains why their meaning depends on context.",
+    "checkedOn": "2026-12-13"
+  }
+}

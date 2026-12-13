@@ -1,0 +1,15 @@
+{
+  "id": "R116",
+  "kind": "course-material",
+  "title": "DigiSim — How an ALU Works",
+  "access": {
+    "mode": "free",
+    "url": "https://digisim.io/blog/how-an-alu-works-arithmetic-logic-unit-from-gates",
+    "notes": "Free article. Use the worked cases and flag descriptions without the simulator."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The four-bit examples give result and flag values for two different sums. The flag explanation connects zero detection to the selected result.",
+    "checkedOn": "2026-12-13"
+  }
+}

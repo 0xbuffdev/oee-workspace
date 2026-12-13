@@ -1,10 +1,10 @@
 # SEF1 — lesson-by-lesson resource alignment (editorial only)
 
-For the proposed publication decision and current mapping, see the [activation review](SEF1-ACTIVATION-REVIEW.md). This record remains historical research, not the active map.
+This record and the [activation review](SEF1-ACTIVATION-REVIEW.md) cover November. See the [December proposal](SEF1-2026.12.1-REVIEW.md) for the revised course.
 
 **State:** research and mapping for review, **not** a published or approved resource map. This file cannot be consumed as schema v3 by the learner CLI.
 
-**Source reviewed:** [OEE SEF1 at editorial commit `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), OEE specification v0.2.0, course status `draft` at that commit. The [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) is published and selected by Workspace's release lock. The maintainer supplied a structurally validated signed-release Toolkit export on 2026-12-02; its identifiers are recorded below. Independent editorial approval remains outstanding. The older Git commit is research provenance, not a runtime source selector or approved learner lock.
+**Source reviewed:** [OEE SEF1 at editorial commit `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), OEE specification v0.2.0, course status `draft` at that commit. The [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) was the selection at the time of this review. The maintainer supplied a structurally validated signed-release Toolkit export on 2026-12-02; its identifiers are recorded below. Independent editorial approval remains outstanding. The older Git commit is research provenance, not a runtime source selector or approved learner lock.
 
 **Scope:** all 8 OEE modules, all 41 OEE lessons, the course's 7 outcomes and required assessments `SEF1-AS1` (O1/O2), `SEF1-AS2` (O3/O4), `SEF1-AS3` (O5/O6/O7). Every recommendation is **optional**. Book chapters/project descriptions support concepts; the public OEE course defines actual assessment obligations.
 

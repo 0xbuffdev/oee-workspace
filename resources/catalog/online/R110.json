@@ -1,0 +1,15 @@
+{
+  "id": "R110",
+  "kind": "course-material",
+  "title": "DigiSim — NAND-Only NOT, AND, and OR",
+  "access": {
+    "mode": "free",
+    "url": "https://digisim.io/template/nand-gate-universal-logic",
+    "notes": "Free explanation and table below the simulator. No circuit editor is needed to read them."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "How It Works describes the gate connections in words. Truth Table lists all four input pairs and the resulting outputs.",
+    "checkedOn": "2026-12-13"
+  }
+}

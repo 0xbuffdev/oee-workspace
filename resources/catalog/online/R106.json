@@ -1,0 +1,15 @@
+{
+  "id": "R106",
+  "kind": "course-material",
+  "title": "Computation Structures — The Digital Abstraction",
+  "access": {
+    "mode": "free",
+    "url": "https://computationstructures.org/lectures/digital/digital.html",
+    "notes": "Optional technical reading. Locate the first two attempts to represent a bit with a voltage. Skip circuit calculations."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Lecture 2 describes ambiguity near a threshold, separated voltage ranges and propagation delay.",
+    "checkedOn": "2026-12-13"
+  }
+}

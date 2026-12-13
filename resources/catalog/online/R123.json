@@ -1,0 +1,15 @@
+{
+  "id": "R123",
+  "kind": "course-material",
+  "title": "Stanford CS101 — Computer Hardware",
+  "access": {
+    "mode": "free",
+    "url": "https://web.stanford.edu/class/cs101/hardware-1.html",
+    "notes": "Free lecture notes. The file example is described in the text."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The persistent storage and file system passages relate a named photograph to its stored size in bytes.",
+    "checkedOn": "2026-12-13"
+  }
+}

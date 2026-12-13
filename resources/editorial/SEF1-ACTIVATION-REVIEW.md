@@ -1,5 +1,7 @@
 # SEF1 resource activation review
 
+This historical review covers November only. The [December proposal](SEF1-2026.12.1-REVIEW.md) has its own review.
+
 **Decision:** proposed for independent maintainer review in the activation PR. The review preparer also prepared the draft mapping; do not treat this record as independent acceptance. Before merge, a separate reviewer must accept or correct the exact proposed map, including the access limitations below. No activation on main is authorized by preparing this branch.
 
 ## Source and access evidence

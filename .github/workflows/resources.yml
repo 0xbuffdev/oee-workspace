@@ -59,6 +59,8 @@ jobs:
       - name: Reject unapproved or stale published guides
         run: python scripts/render-resource-guides.py --check
       - name: Test release v2 source, maps, no-clobber CLI and evidence
+        env:
+          OEE_TEST_SIGNED_RELEASE: "1"
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate command-line argument surface (no Git source selectors)
         run: |

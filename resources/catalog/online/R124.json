@@ -1,0 +1,15 @@
+{
+  "id": "R124",
+  "kind": "course-material",
+  "title": "A Person-Centered Guide to Demystifying Technology, second edition — Computer Building Blocks",
+  "access": {
+    "mode": "free",
+    "url": "https://iopn.library.illinois.edu/pressbooks/demystifyingtechnology2/chapter/computer-building-blocks/",
+    "notes": "Free web chapter. Read the startup description without changing a computer setting."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Section 3B uses a desk analogy to distinguish storage from working memory and describes the handoff to the operating system.",
+    "checkedOn": "2026-12-13"
+  }
+}

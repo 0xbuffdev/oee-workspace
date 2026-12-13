@@ -1,0 +1,15 @@
+{
+  "id": "R113",
+  "kind": "course-material",
+  "title": "DigiSim — RAM vs ROM",
+  "access": {
+    "mode": "free",
+    "url": "https://digisim.io/blog/ram-vs-rom-the-essential-difference-with-circuits",
+    "notes": "Free article. Use the text of the register memory example without building the circuit."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The 16-word example traces a write to word 9, identifies unaffected neighbors and describes reading the stored byte.",
+    "checkedOn": "2026-12-13"
+  }
+}

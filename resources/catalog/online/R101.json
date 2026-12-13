@@ -1,0 +1,15 @@
+{
+  "id": "R101",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide — What’s the big picture?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/whats-the-big-picture/",
+    "notes": "Free web text. The card activity is optional. The text below the puzzle gives an example using words and digits."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "University of Canterbury section 5.1 describes two physical states, a dot-card puzzle with a solution and a low/high sequence. The interactive controls still need accessibility testing.",
+    "checkedOn": "2026-12-13"
+  }
+}

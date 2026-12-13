@@ -1,0 +1,15 @@
+{
+  "id": "R107",
+  "kind": "course-material",
+  "title": "Computation Structures — Combinational Logic",
+  "access": {
+    "mode": "free",
+    "url": "https://computationstructures.org/lectures/combinational/combinational.html",
+    "notes": "Read the text around the three-input truth table. Later material uses algebra and circuit diagrams."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Lecture 4 describes enumerating eight input combinations and following the operations in a Boolean expression.",
+    "checkedOn": "2026-12-13"
+  }
+}

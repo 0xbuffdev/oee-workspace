@@ -1,0 +1,15 @@
+{
+  "id": "R97",
+  "kind": "article",
+  "title": "Computer History Museum — The Silicon Engine, 1947",
+  "access": {
+    "mode": "free",
+    "url": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "notes": "Public HTML with text and historical images. Read the text without downloading the images."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The museum entry identifies the device, its inventors and the Bell Labs demonstration. It gives historical background on transistors.",
+    "checkedOn": "2026-12-13"
+  }
+}

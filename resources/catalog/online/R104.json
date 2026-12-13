@@ -1,0 +1,15 @@
+{
+  "id": "R104",
+  "kind": "course-material",
+  "title": "Computation Structures — Sequential Logic",
+  "access": {
+    "mode": "free",
+    "url": "https://computationstructures.org/lectures/sequential/sequential.html",
+    "notes": "Search the page text for D register. Skip video, timing formulas and physical latch design."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Lecture 5 explains how a D register samples and retains a value at a rising edge. Its timing sketch needs a visual alternative.",
+    "checkedOn": "2026-12-13"
+  }
+}

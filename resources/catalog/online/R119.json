@@ -1,0 +1,15 @@
+{
+  "id": "R119",
+  "kind": "course-material",
+  "title": "BrytaLearn — CPU",
+  "access": {
+    "mode": "free",
+    "url": "https://brytalearn.com/explore/cpu",
+    "notes": "Free text for the paper activity and answer explanations. The interactive processor is optional."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The paper trace separates a pending addition from the register write. The alignment section describes a failed check before commit on a different processor.",
+    "checkedOn": "2026-12-13"
+  }
+}
