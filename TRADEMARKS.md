@@ -2,7 +2,7 @@
 
 OEE Workspace is a companion to Open Engineering Education (OEE). The names and marks associated with OEE and its steward identify their respective projects and services.
 
-The following are registered marks, as designated by their owner:
+The owner identifies these marks as registered.
 
 - **0xBUFF®**
 - **0xNAND®**

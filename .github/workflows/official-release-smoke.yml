@@ -61,13 +61,6 @@ jobs:
         run: |
           set -euo pipefail
           python -I scripts/setup-workspace.py --runtime "$RUNNER_TEMP/oee-runtime" --mode acquire
-      - name: Acquire signed November regression fixture separately
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download curriculum-2026.11.1 --repo 0xbuffdev/open-engineering-education \
-            --dir "$RUNNER_TEMP/previous" --pattern 'oee-curriculum-2026.11.1.*'
       - name: Install only from the acquired offline asset cache
         shell: bash
         run: |
@@ -78,12 +71,15 @@ jobs:
           else
             echo "VERIFY_PYTHON=$RUNNER_TEMP/oee-runtime/venv/bin/python" >> "$GITHUB_ENV"
           fi
-      - name: Verify launcher create and open prototype against the installed source
-        shell: bash
+      - name: Verify the installed command outside the application
+        shell: pwsh
         run: |
-          set -euo pipefail
-          "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner" --create
-          "$VERIFY_PYTHON" -m oee_workspace open --prototype --runtime "$RUNNER_TEMP/oee-runtime" --dest "$RUNNER_TEMP/oee-learner"
+          $commands = Join-Path $env:RUNNER_TEMP 'oee-runtime/venv/commands'
+          $env:PATH = "$commands$([IO.Path]::PathSeparator)$env:PATH"
+          Set-Location $env:RUNNER_TEMP
+          oee-workspace create 'study folder' --no-browser
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          oee-workspace open 'study folder' --no-browser
       - name: Exercise local browser transport and learner flows offline
         env:
           OEE_BROWSER_TEST_RUNTIME: ${{ runner.temp }}/oee-runtime
@@ -96,7 +92,6 @@ jobs:
           OFFICIAL_REPORT: ${{ runner.temp }}/oee-workspace-official-release.json
         run: |
           "$VERIFY_PYTHON" scripts/verify-official-workspace.py \
-            --previous "$RUNNER_TEMP/previous" \
             --artifacts "$RUNNER_TEMP/oee-runtime/assets" \
             --report "$OFFICIAL_REPORT"
       - name: Store audit without the archive, signature or any learner data

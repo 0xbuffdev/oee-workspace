@@ -2,7 +2,7 @@
 
 This Workspace pairs Toolkit `0.3.0` with [curriculum `2026.12.1`](../oee-curriculum.lock.json). The software lock records the Toolkit version, rule set, file sizes and hashes, and the steward key fingerprint. The installer checks the curriculum files separately. Maintainers review each selection independently.
 
-The [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) identifies the signed archive and its source. The same steward key signed November's release. Each release has its own manifest and archive. Keep [existing November work](VERIFIED-SETUP.md#keep-studying-on-2026111) on its original lock.
+The [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) identifies the signed archive and its source. Use [verified setup](VERIFIED-SETUP.md) to install this selection. The installed command takes its release and store from the application and runtime. It rejects a study folder whose lock disagrees.
 
 | Property | Approved value |
 | --- | --- |
@@ -25,6 +25,6 @@ The steward's local release-script output reported the fingerprint recorded abov
 
 The [offline installer](../scripts/install-official-curriculum.py) checks the hashes of all six published files, the trusted public-key fingerprint and the detached signature. It rejects altered files, missing locks and unexpected version changes. The installer leaves existing releases intact. Only the public key belongs in the download set; never commit or upload the steward's private key.
 
-Normal source commands invoke the Toolkit through `run-pinned-toolkit.py` with isolated Python. The runner checks the installed distribution and module identity against the reviewed software selection. Course exports must declare the approved software and rule set. Assessment context must also match the course export and the verified manifest, including document and range hashes. Use the pinned dependency requirements for both download and offline installation.
+Workspace invokes the Toolkit through `run-pinned-toolkit.py` with isolated Python. The runner checks the installed distribution and module identity against the reviewed software selection. Course exports must declare the approved software and rule set. Assessment context must also match the course export and the verified manifest, including document and range hashes. Use the pinned dependency requirements for both download and offline installation.
 
-If the signing key is compromised or revoked, stop using it for new installations. The OEE steward must publish an advisory, review affected releases and approve a replacement key. Do not silently update learner locks or replace existing files. A verified signature authenticates the source; it does not establish a course's academic readiness or a learner's achievement.
+If the signing key is compromised or revoked, stop using it for new installations. The OEE steward must publish an advisory, review affected releases and approve a replacement key. Do not silently update learner locks or replace existing files. The signature authenticates the source. Academic readiness and learner achievement require separate reviews.

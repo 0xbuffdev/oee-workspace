@@ -1,9 +1,4 @@
-"""Current-only, offline OEE Workspace command line (WS-I08).
-
-python -m oee_workspace {doctor,course,study,note,resources,evidence,status,export}
-Requires Python >= 3.11, an installed OEE Toolkit and a reviewed release
-lock with an independently verified installed archive; no Git checkout. No curriculum Markdown parser, network, model, grader or daemon.
-"""
+"""Command handlers for the verified local Workspace installation."""
 from __future__ import annotations
 
 import argparse
@@ -266,11 +261,11 @@ def assessment_context(args) -> None:
 
 def open_workspace(args) -> None:
     from .launcher import prepare_workspace, serve_workspace
-    if args.prototype:
+    if args.no_browser:
         selection = prepare_workspace(args.dest, args.runtime, create=args.create)
         print(f"Verified learner folder: {selection['root']}")
         print(f"Selected source: {selection['source']['releaseId']}")
-        print("Run open without --prototype to start a local browser session.")
+        print("Use oee-workspace open PATH to start a browser session.")
         return
     if not sys.stderr.isatty():
         incomplete("open Workspace from an interactive terminal to receive the one-time code", "WSC003")
@@ -280,32 +275,53 @@ def open_workspace(args) -> None:
         print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
         print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
 
+    def on_ready(root):
+        from .command import remember
+        remember(args.runtime, root)
+
     serve_workspace(args.dest, args.runtime, create=args.create, announce=announce,
-                    report=lambda message: print(message, flush=True))
+                    report=lambda message: print(message, flush=True), on_ready=on_ready)
 
 
-def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description=__doc__, prog="python -m oee_workspace")
+class BuildVersion(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        from .command import version
+        print(version())
+        parser.exit()
+
+
+def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="oee-workspace", description=(
+        "Run oee-workspace to resume your last folder or choose one. "
+        "Use create PATH for a new folder and open PATH for an existing one."))
+    p.add_argument("--version", action=BuildVersion, nargs=0, help="show source build and pinned versions")
     commands = p.add_subparsers(dest="command", required=True)
 
     def release_options(parser):
-        parser.add_argument("--lock", type=Path, default=None,
-                            help="reviewed release lock (default: selected workspace/oee-curriculum.lock.json)")
-        parser.add_argument("--store", type=Path, default=None,
-                            help="existing trusted installed-release cache")
+        if runtime is None:
+            # Only the verification harness supplies disposable locks and stores.
+            parser.add_argument("--lock", type=Path)
+            parser.add_argument("--store", type=Path)
+        else:
+            parser.set_defaults(lock=ops.ROOT / "oee-curriculum.lock.json", store=runtime / "store")
 
     def dest_option(parser, *, required=True):
         parser.add_argument("--dest", type=Path, required=required,
-                            default=None if required else Path("."),
+                            default=None if required else (ops.ROOT if runtime else Path(".")),
                             help="existing learner-owned destination directory")
 
-    launch = commands.add_parser("open", help="open a verified local browser session")
-    launch.add_argument("--prototype", action="store_true",
-                        help="verify the folder and source without starting the listener")
-    launch.add_argument("--dest", type=Path, required=True, help="learner folder")
-    launch.add_argument("--runtime", type=Path, required=True, help="installed runtime directory")
-    launch.add_argument("--create", action="store_true", help="create a new learner folder")
-    launch.set_defaults(run=open_workspace)
+    def browser_command(name, description):
+        launch = commands.add_parser(name, help=description)
+        launch.add_argument("--no-browser", action="store_true",
+                            help="verify the folder and source without starting the listener")
+        if name == "create":
+            launch.add_argument("folder", type=Path, help="new study folder")
+        else:
+            launch.add_argument("folder", type=Path, nargs="?", help="existing folder (default: last opened)")
+        launch.set_defaults(run=open_workspace, runtime=runtime, create=name == "create")
+
+    browser_command("open", "open a verified local browser session")
+    browser_command("create", "create a new study folder and open it")
 
     doc = commands.add_parser("doctor", help="probe local Toolkit and exact course source")
     release_options(doc)
@@ -423,9 +439,23 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = parser().parse_args(argv)
+def main(argv: list[str] | None = None, *, runtime: Path | None = None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:
+        argv = ["open"]
     try:
+        args = parser(runtime).parse_args(argv)
+        if args.run is open_workspace:
+            if runtime is None:
+                incomplete("Run the installed oee-workspace command.", "WSC003")
+            from .command import choose
+            args.dest = args.folder
+            if args.dest is None:
+                args.dest, args.create = choose(runtime, no_browser=args.no_browser)
+        elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context"):
+            from .launcher import study_folder
+            args.dest = study_folder(args.dest, runtime)
         if sys.version_info < (3, 11):
             incomplete("Python >= 3.11 is required", "WSC003")
         args.run(args)
@@ -440,7 +470,3 @@ def main(argv: list[str] | None = None) -> int:
         print(f"WSC999 [internal]: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 4
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 import webbrowser
 
 from . import operations
-from .evidence import incomplete, invalid
+from .evidence import incomplete, invalid, resolve_lock
 from .local import exists, linked, publish, real_directory, relative_destination
 from .transport import LocalServer
 
@@ -20,6 +20,18 @@ def separate(left: Path, right: Path) -> bool:
     return not (left == right or left.is_relative_to(right) or right.is_relative_to(left))
 
 
+def study_folder(destination: Path, runtime: Path) -> Path:
+    """Only a separate, explicitly created folder can receive learner files."""
+    root = operations.learner_root(destination)
+    if not separate(root, runtime) or not separate(root, ROOT):
+        invalid("choose a study folder separate from the application and runtime", "WSC004")
+    if not exists(root / APP_LOCK.name):
+        invalid("this folder has no curriculum lock. Select a study folder or use "
+                "oee-workspace create PATH for a new one", "WSC004")
+    resolve_lock(root, APP_LOCK)
+    return root
+
+
 def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False) -> dict:
     """Verify source before creating a new folder; do not alter existing work."""
     runtime = operations.learner_root(runtime)
@@ -27,15 +39,15 @@ def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False)
     if not exists(store):
         incomplete("verified runtime store is missing; run the verified setup first", "WSC003")
     real_directory(store, "verified runtime store")
-    destination = destination.expanduser().absolute()
-    if linked(destination):
-        invalid("learner folder must not be a symlink or junction", "WSC004")
-    relative_destination(Path(destination.name))
-    parent = operations.learner_root(destination.parent)
-    root = parent / destination.name
-    if not separate(root, runtime) or not separate(root, ROOT):
-        invalid("choose a learner folder separate from the application and runtime", "WSC004")
     if create:
+        destination = destination.expanduser().absolute()
+        if linked(destination):
+            invalid("learner folder must not be a symlink or junction", "WSC004")
+        relative_destination(Path(destination.name))
+        parent = operations.learner_root(destination.parent)
+        root = parent / destination.name
+        if not separate(root, runtime) or not separate(root, ROOT):
+            invalid("choose a learner folder separate from the application and runtime", "WSC004")
         if exists(root):
             invalid("new learner folder already exists; open it instead", "WSC004")
         checked = operations.read_course(ROOT, "SEF1", lock=APP_LOCK, store=store)
@@ -47,7 +59,7 @@ def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False)
             (new / "oee-curriculum.lock.json").write_bytes(APP_LOCK.read_bytes())
             publish(parent, stage, [Path(root.name)])
     else:
-        root = operations.learner_root(root)
+        root = study_folder(destination, runtime)
         checked = operations.read_course(root, "SEF1", lock=APP_LOCK, store=store)
     return {"root": root, "store": store, "lock": APP_LOCK, "source": checked["source"]}
 
@@ -86,7 +98,7 @@ def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
 
 
 def serve_workspace(destination: Path, runtime: Path, *, create: bool,
-                    announce, report, open_browser=None) -> None:
+                    announce, report, open_browser=None, on_ready=None) -> None:
     """Verify one selection and serve it in the foreground until stopped."""
     try:
         listener = LocalServer()
@@ -97,6 +109,8 @@ def serve_workspace(destination: Path, runtime: Path, *, create: bool,
             selection = prepare_workspace(destination, runtime, create=create)
             code = listener.activate(selection)
             url = local_url(listener.origin + "/")
+            if on_ready is not None:
+                on_ready(selection["root"])
             announce(url, code)
 
             def open_view():

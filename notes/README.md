@@ -1,18 +1,18 @@
 # Notes and technical retrospectives
 
-Notes should help you recover an idea, explain a mechanism, revisit a decision, or identify a gap in understanding. They are working documents, not transcripts of everything encountered during a course.
+In **Notes**, create a short Markdown file such as `first.md`. Explain one idea in your own words and write down what still puzzles you. On the topic page, use **Link work** with `notes/first.md` to find it again when you resume.
 
-The course definition in OEE remains the authoritative source for course outcomes and completion requirements. Use your notes to record your own understanding and link to evidence in your workspace.
+The browser editor works with individual files directly under `notes/`. Use a text editor for the optional course folders below.
 
 ## Create your course notes
 
-After [verifying and installing the published OEE curriculum](../docs/CLI-SETUP.md), run this from the root of your Workspace:
+To create a course note, [install Workspace](../docs/VERIFIED-SETUP.md) and open a terminal inside your study folder. The dot in `--dest .` means that folder.
 
 ```sh
-python -m oee_workspace course add SEF1 --dest .
+oee-workspace course add SEF1 --dest .
 ```
 
-The command creates `notes/SEF/SEF1/resources.md` if missing. It preserves existing files and does not create lab or exercise folders unless requested. A reviewed resource map for your exact curriculum release can also add a reading plan; no SEF1 map is currently active.
+The command creates `notes/SEF/SEF1/resources.md` if missing. It preserves existing files and does not create lab or exercise folders unless requested. SEF1 has no approved reading plan yet. You can add your own references to the note.
 
 ## Suggested structure
 
@@ -34,7 +34,7 @@ Use the files you need. Keep notes focused, and avoid duplicating material that 
 
 Write a summary when you have completed the course's required work. The summary should explain what you can now demonstrate and link to the artifacts supporting that claim.
 
-A useful structure is:
+Here is one way to organize a summary.
 
 ````markdown
 # <Course code> — Summary
@@ -70,7 +70,7 @@ Identify what is still unclear and the next action that will address it.
 
 ## Technical retrospective
 
-A retrospective should capture what changed in your understanding or engineering approach. Explain:
+Use a retrospective to answer these questions.
 
 - The assumption or approach you started with.
 - The result you observed.
@@ -82,7 +82,7 @@ Use concrete examples from your work rather than general statements such as "the
 
 ## Optional weekly log
 
-For longer courses or projects, a short weekly entry can help identify blockers and maintain focus:
+For longer projects, try a short weekly entry.
 
 ```markdown
 ### Week of YYYY-MM-DD

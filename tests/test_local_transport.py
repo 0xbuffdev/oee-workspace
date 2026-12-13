@@ -390,6 +390,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
     def setUp(self):
         self.local_folder()
         runtime = Path(os.environ["OEE_BROWSER_TEST_RUNTIME"])
+        (self.root / launcher.APP_LOCK.name).write_bytes(launcher.APP_LOCK.read_bytes())
         self.selection = launcher.prepare_workspace(self.root, runtime)
         self.start_server()
         self.addCleanup(self.close_server)
@@ -569,3 +570,39 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("The original source is unavailable in this session.", history)
         self.assertNotIn(f'value="{second_id}"', history)
         self.assertEqual(json.loads(archived.read_text())["course"]["releaseId"], "2026.10.1")
+
+
+@unittest.skipUnless(os.environ.get("OEE_BROWSER_TEST_RUNTIME"), "requires the installed official runtime")
+class InstalledCommandTests(unittest.TestCase):
+    def test_command_outside_application(self):
+        runtime = Path(os.environ["OEE_BROWSER_TEST_RUNTIME"]).resolve()
+        commands = runtime / "venv" / "commands"
+        with tempfile.TemporaryDirectory() as folder:
+            cwd = Path(folder)
+            # Both the caller's directory and PYTHONPATH must be excluded from imports.
+            (cwd / "oee_workspace.py").write_text("raise RuntimeError('unexpected import')")
+            env = dict(os.environ, PYTHONPATH=folder, PATH=str(commands) + os.pathsep + os.environ["PATH"])
+
+            def invoke(*args, success=True):
+                argv = ["oee-workspace", *args]
+                if os.name == "nt":
+                    argv = [os.environ["COMSPEC"], "/d", "/c", *argv]
+                result = subprocess.run(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                        capture_output=True, text=True, timeout=60)
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+                return result.stdout
+
+            self.assertIn("oee-workspace", invoke("--help"))
+            self.assertIn("2026.12.1", invoke("--version"))
+            self.assertIn("passed (offline)", invoke("doctor"))
+            invoke("note", "add", "--dest", ".", "--path", "test.md", success=False)
+            self.assertFalse((cwd / "test.md").exists())
+            self.assertIn("2026.12.1", invoke("create", "study folder", "--no-browser"))
+            study = cwd / "study folder"
+            invoke("note", "add", "--dest", "study folder", "--path", "saved.md")
+            note = study / "saved.md"
+            self.assertTrue(note.is_file())
+            note.write_bytes(b"keep")
+            invoke("create", "study folder", "--no-browser", success=False)
+            self.assertIn("2026.12.1", invoke("open", "study folder", "--no-browser"))
+            self.assertEqual(note.read_bytes(), b"keep")

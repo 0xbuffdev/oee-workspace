@@ -64,6 +64,6 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate command-line argument surface (no Git source selectors)
         run: |
-          python -m oee_workspace --help
-          python -m oee_workspace doctor --help
-          python -m oee_workspace evidence init --help
+          python -I scripts/workspace-command.py --help
+          python -I scripts/workspace-command.py doctor --help
+          python -I scripts/workspace-command.py evidence init --help

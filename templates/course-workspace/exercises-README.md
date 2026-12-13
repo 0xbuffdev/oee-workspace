@@ -2,4 +2,4 @@
 
 **Course:** [<course>](<course_link>)
 
-Use this file for exercises you choose or the course requires. Record your reasoning, solution and relevant checks where applicable. The course defines what evidence is required.
+Explain how you solved the exercise and how you checked your answer. Link to the files you used. Check the course for required evidence.

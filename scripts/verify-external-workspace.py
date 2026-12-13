@@ -18,10 +18,10 @@ import subprocess
 import sys
 import tempfile
 
-# This exact OEE PR #260 merge contains the full-current release consumer.
+# Build the disposable fixture from the December curriculum source.
 # It is a source fixture pin, NOT an official curriculum release identity.
-FIXTURE_COMMIT = "216553f10d20ed5fcb40dda46a147c68d7895555"
-FIXTURE_RELEASE = "2026.11.1"
+FIXTURE_COMMIT = "527dbe6a96fa407d493c369d218e06d7906bbc3d"
+FIXTURE_RELEASE = "2026.12.1"
 
 
 def run(argv, *, cwd=None, env=None, expected=0):
@@ -51,7 +51,7 @@ def main():
     args = parser.parse_args()
     workspace = args.workspace_source.resolve(strict=True)
     oee_repo = args.oee_source.resolve(strict=True)
-    require((workspace / "oee_workspace/__main__.py").is_file(),
+    require((workspace / "oee_workspace/cli.py").is_file(),
             "Workspace CLI is missing")
     require((oee_repo / ".git").exists(), "source fixture must be a Git checkout")
     run(["git", "-C", oee_repo, "cat-file", "-t", FIXTURE_COMMIT])
@@ -92,7 +92,7 @@ def main():
         env = {**os.environ, "PYTHONPATH": str(workspace)}
         # No OEE Git checkout path enters any of these consumer commands.
         def cli(*command, expected=0):
-            return run([python, "-m", "oee_workspace", *command],
+            return run([python, "-I", str(workspace / "scripts/workspace-command.py"), *command],
                        cwd=workspace, env=env, expected=expected)
 
         doctor = cli("doctor", *shared, "--dest", str(learner))

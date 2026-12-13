@@ -5,110 +5,87 @@
 
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/christophersesugh)
 
-OEE Workspace is a free learning workspace for studying software engineering and keeping your work in one place. Use it with the [Open Engineering Education (OEE) curriculum](https://github.com/0xbuffdev/open-engineering-education), whether you're learning your first programming concepts or developing skills in a new engineering field.
+OEE Workspace lets you study [Open Engineering Education](https://github.com/0xbuffdev/open-engineering-education) in your browser and keep your work on your computer. Pick a lesson, take notes and link the files you made. When you come back, run `oee-workspace` to pick up where you left off.
 
-OEE provides the courses, lessons and assessments. Keep your notes, code, experiments, projects and progress in your Workspace. A folder and a text editor are enough to get started; you don't need an account, a paid book or command-line setup.
+The signed [December curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) includes 76 courses in five programs. You can study offline after setup. Links to websites need a connection. You can use Workspace for free without an account, Git or a paid textbook.
 
 ## Get started
 
-### 1. Choose what to learn
+### Install once
+
+1. Install CPython 3.11 with `pip` and `venv`. See [supported systems and offline setup](docs/VERIFIED-SETUP.md).
+2. Download the [Workspace source](https://github.com/0xbuffdev/oee-workspace) from a revision you trust. On GitHub, choose **Code → Download ZIP**. Extract it somewhere you can keep it. The v0.1.0 release predates this command.
+3. Open a terminal in the extracted folder that contains `scripts`. While online, run the command for your system.
+
+#### Windows PowerShell
+
+```powershell
+py -3.11 -I scripts/setup-workspace.py --add-to-path
+```
+
+#### Linux or macOS
+
+```sh
+python3.11 -I scripts/setup-workspace.py --add-to-path
+```
+
+Setup puts the software and signed curriculum in `oee-runtime` beside the application folder. The optional `--add-to-path` flag lets your terminal find Workspace. It updates your Windows user Path or Bash or Zsh startup file. Sign out and back in on Windows, or open a new terminal on Linux or macOS. You can also [enable the command for one terminal](docs/VERIFIED-SETUP.md#use-a-temporary-path).
+
+### Open Workspace in your browser
+
+Run this from any folder.
+
+```sh
+oee-workspace
+```
+
+1. On your first run, enter `1` to create a study folder. At the next prompt, type `~/my-study` without quotes. Pick a new name if that folder exists. Keep your study folder separate from the application and `oee-runtime`.
+2. Enter the one-time code from the terminal in your browser. If the browser stays closed, open the local address printed in the terminal. Leave the terminal open.
+3. Choose **Curriculum → SEF1 → From Bits to Computers**. Select **Set as current topic**.
+4. Open **Notes**. Create `first.md` and write down one thing you understood or one question you still have. Back on the topic page, link `notes/first.md` to the lesson.
+5. Go to **Home → Workspace settings → Stop Workspace**. Next time, run `oee-workspace` and choose **Resume**.
+
+### Choose a course
 
 Browse [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum) and pick a course that fits your current experience.
 
 - **Starting out?** Begin with [SEF1: Demystifying the Computer System](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and follow the [Foundations study order](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/README.md).
 - **Already an engineer?** Choose a course from [Application Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/APP), [Systems Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SYS), [AI Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/AI), or [Security Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEC). Check the course's prerequisites before starting.
 
-New workspaces select [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). SEF1 now ends with SEF1-AS4. It includes a historical comparison tied to your machine diagram or trace. If you started on November's release, [keep using that copy](docs/VERIFIED-SETUP.md#keep-studying-on-2026111) with its original SEF1-AS3 attempts.
+Read the course outcomes and assessment requirements before starting. In SEF1, the final assessment asks you to connect a historical change to your own machine diagram or trace. The [optional reading plan](resources/README.md) still needs independent review. You can study the course and record your work while that review is open.
 
-You can [compare the releases](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) or [browse work in progress](https://github.com/0xbuffdev/open-engineering-education/tree/main/curriculum). To check which version your folder uses, open [`oee-curriculum.lock.json`](oee-curriculum.lock.json) and look for `releaseId`.
+## Find your work
 
-### 2. Make your own Workspace
+Your study folder holds the curriculum lock and the files you create. **Workspace settings** shows its location. To back it up, stop Workspace and copy the whole folder.
 
-On the [OEE Workspace repository](https://github.com/0xbuffdev/oee-workspace), select **Use this template**, then **Create a new repository**. Give it a name and choose **Private** if your work, notes or assessment evidence should stay personal.
-
-If you don't use GitHub repositories, select **Code → Download ZIP** instead. Extract the ZIP to a folder on your computer.
-
-### 3. Open it locally
-
-If you created a repository on GitHub, copy its URL and clone it:
-
-```sh
-git clone https://github.com/YOUR-USERNAME/YOUR-WORKSPACE.git
-cd YOUR-WORKSPACE
-```
-
-Replace `YOUR-USERNAME` and `YOUR-WORKSPACE` with your repository details. You need [Git](https://git-scm.com/) for this option.
-
-If you downloaded a ZIP, open the extracted folder instead. Open your Workspace in VS Code or any editor that can work with Markdown files.
-
-### 4. Begin your course
-
-Open the course you chose in the [OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum). Read its outcomes and required assessments, then work through the lessons and activities in the course's prescribed order.
-
-Keep what you produce in your Workspace:
-
-| Where | What goes there |
+| I want to… | Where to start |
 | --- | --- |
-| [`progress.md`](progress.md) | Your current course, completed work and next steps |
-| [`notes/`](notes/README.md) | Explanations, questions and useful references |
-| [`labs/`](labs/README.md) | Experiments, observations and results |
-| [`exercises/`](exercises/README.md) | Solutions, reasoning and tests |
-| [`projects/`](projects/README.md) | Designs, implementations and evaluations |
-| [`resources/`](resources/README.md) | Optional books and free learning materials |
-| [`evidence/`](evidence/README.md) | Records of work submitted for course assessments |
+| Find my last topic | Choose **Home**. For a longer journal, copy the [progress log](progress.md). |
+| Record an explanation | Use **Notes** or open the [notes guide](notes/README.md). |
+| Organize practice | See [exercises](exercises/README.md), [labs](labs/README.md) and [projects](projects/README.md). |
+| Document an assessment | Open the assessment in the course outline. Follow the [evidence guide](evidence/README.md) to record and export selected attempts. |
 
-You can create folders and Markdown files yourself. For example, start a `study/SEF1/` folder and write down what you understood from the first lesson. Link your work from `progress.md` as you go.
+Workspace records what you did and any review you report. It cannot grade your work or issue a certificate.
 
-When an assessment asks you to build, explain or demonstrate something, save the actual work and how you tested it. The course tells you what counts as completion.
+## Use the terminal
 
-## Create course folders with the CLI
+| Command | Result |
+| --- | --- |
+| `oee-workspace` | Resume the last folder or choose one |
+| `oee-workspace create "~/My study"` | Create a new study folder and open it |
+| `oee-workspace open "~/My study"` | Switch to an existing study folder |
+| `oee-workspace doctor` | Check the installed curriculum offline |
+| `oee-workspace --version` | Show the source build, Toolkit and curriculum versions |
+| `oee-workspace --help` | List the commands |
 
-The [verified setup guide](docs/VERIFIED-SETUP.md) covers isolated installation and the local browser launcher.
-
-The optional Python CLI creates course folders using the OEE curriculum. It requires Python 3.11 and a one-time setup. Follow the [CLI setup guide](docs/CLI-SETUP.md), then run these commands from your Workspace folder:
-
-```sh
-python -m oee_workspace doctor
-python -m oee_workspace course add SEF1 --dest .
-```
-
-Replace `SEF1` with the code of the course you selected. The first command checks your setup. The second creates a small course note under `notes/`. Project courses also get a canonical brief under `projects/`. Use `--labs` or `--exercises` only when you want those optional folders.
-
-Add `--preview` to see what would be created or preserved without writing. Existing files and folders stay in place. You can also create an empty Markdown note without installing a curriculum:
-
-```sh
-python -m oee_workspace note add --dest . --path study/SEF1/notes.md
-```
-
-The selected workspace supplies its curriculum lock. An explicit `--lock` cannot contradict an existing workspace lock.
-
-## Track your progress and assessments
-
-Update [`progress.md`](progress.md) as you study. Note what you finished, link your code or experiments, and record what you still need to work on.
-
-If you use the CLI, read the assessment requirements for your selected course before starting the work:
-
-```sh
-python -m oee_workspace assessment-context SEF1
-```
-
-The command returns the original course text and any required assessment briefs. See the [evidence guide](evidence/README.md) for help reading the output.
-
-Once you have completed the work for an assessment, create a record. For example, for the first SEF1 assessment:
-
-```sh
-python -m oee_workspace evidence init --course SEF1 --assessment SEF1-AS1 --dest .
-python -m oee_workspace status --course SEF1 --dest .
-```
-
-Open the new record and add references to your actual work. The evidence guide also explains how to check and share records. Workspace helps you organize evidence; it does not grade work or award certificates.
+See the [command guide](docs/CLI-SETUP.md) for course folders, notes and assessment records.
 
 ## Need help?
 
-If a command fails or the Workspace behaves unexpectedly, [open an issue](https://github.com/0xbuffdev/oee-workspace/issues). Don't include passwords, private files or personal assessment records.
+Start with [setup and troubleshooting](docs/VERIFIED-SETUP.md). For a bug, [open an issue](https://github.com/0xbuffdev/oee-workspace/issues) with your operating system, Workspace version and a short example. Keep pairing codes, private files and assessment records out of the report. [Report security concerns privately](SECURITY.md).
 
-To contribute to the Workspace, read [CONTRIBUTING.md](CONTRIBUTING.md). Changes to OEE lessons and assessment requirements belong in the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to help improve Workspace. Send changes to lessons and assessment requirements to the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
 
 ## Support OEE
 
-OEE Workspace is part of Open Engineering Education. If it helps you study, you can support maintenance of the upstream Workspace, its learning resources and the OEE curriculum through [GitHub Sponsors](https://github.com/sponsors/christophersesugh). Sponsorship is voluntary, and the Workspace remains free to use.
+[GitHub Sponsors](https://github.com/sponsors/christophersesugh) helps fund maintenance of Workspace, its resources and the curriculum. Sponsorship is optional.

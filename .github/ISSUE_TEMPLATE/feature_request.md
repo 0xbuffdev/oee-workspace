@@ -12,7 +12,7 @@ What problem does the proposed change solve?
 
 ## Proposed change
 
-Describe the intended behavior.
+Walk through what you would type or select and what you expect to see.
 
 ## Alternatives considered
 
@@ -21,8 +21,8 @@ What alternatives did you consider, and why are they insufficient?
 ## Impact
 
 - Which files or workflows would change?
-- Would existing generated workspaces be affected?
-- Would the change affect compatibility with the canonical OEE curriculum?
+- What would change in the study folder?
+- Would this affect offline study or how Workspace reads the signed curriculum?
 - How could the change be validated?
 
 ## Additional context

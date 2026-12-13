@@ -6,9 +6,9 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Reading plans and review status
 
-No reading plan is active for December. The [December proposal](editorial/SEF1-2026.12.1-REVIEW.md) distinguishes proposed introductions from course-only lessons and missing explanations. Independent review is still pending. The [November guide](../tests/fixtures/2026.11.1/SEF1.md) and [map](../tests/fixtures/2026.11.1/SEF1.json) are regression fixtures. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) and [41-lesson study](editorial/SEF1-LESSON-MAP.md) explain the earlier selection.
+Workspace has no approved reading plan for this release. The [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md) suggests a free introduction for 37 lessons and the course itself for five. An independent reviewer still needs to check whether a beginner can follow each suggestion. A missing plan leaves the course and its assessments available.
 
-Use the [December SEF1 course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) explains the gaps. You can keep your own reading notes in `resources.md`.
+Use the [December SEF1 course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) explains the gaps. Use `notes/SEF/SEF1/resources.md` for your own reading notes after you [create the course folder](../docs/CLI-SETUP.md#create-course-folders).
 
 Each reading plan needs a separately approved [schema v3](schemas/course-map.schema.json) map for the exact release and course content hash in use.
 
@@ -22,20 +22,12 @@ A reviewer should confirm the cited edition and section against a publisher or t
 
 Missing or stale maps cannot be silently attached. The course generator still creates study folders when no approved map exists.
 
-Run repository checks from the root:
+From the application folder, use the [development checks](../CONTRIBUTING.md#run-checks-locally) to validate the catalogue and generated guides. With Workspace installed, check the current SEF1 draft against the signed course.
 
 ```sh
-python scripts/check-resources.py
-python scripts/render-resource-guides.py --check
-python -m unittest discover -s tests -p 'test_*.py' -v
+oee-workspace resources check --dest . --map resources/editorial/SEF1-2026.12.1-DRAFT.json
 ```
 
-When a release-locked map exists, validate it against the installed and independently verified source:
-
-```sh
-python -m oee_workspace resources check --lock ./oee-curriculum.lock.json --map resources/mappings/SEF/SEF1.json
-```
-
-The example assumes a future approved map at that path. While no map exists, skip this command. Use `--store` to select another existing verified store.
+Expect `draft` and eight module warnings. The command checks the structure and course identifiers. It cannot approve the recommendations.
 
 The [release-comparison guide](../docs/OEE-UPSTREAM-DRIFT.md) explains how to review curriculum changes. Publishing a new signed curriculum cannot approve a resource map or change anyone's notes, reading plans or evidence automatically.

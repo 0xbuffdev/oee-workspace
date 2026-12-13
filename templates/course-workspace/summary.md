@@ -2,4 +2,4 @@
 
 **Course:** [<course>](<course_link>)
 
-Record what you understand, what remains unclear, and links to any relevant work. Use the published assessment requirements rather than a generic exit checklist.
+What can you explain now? Link to an example from your work and name one question you still have. Check the course for the required evidence.

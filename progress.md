@@ -1,8 +1,6 @@
 # Progress and evidence log
 
-Use this file to record course progress, project work, and links to demonstrable evidence. It is a working record, not a substitute for the completion requirements defined by OEE.
-
-Keep this file in the root of your personal or group workspace. Record evidence links as work is completed.
+Copy this optional log into your study folder if you want a journal. Workspace saves your current topic separately in `oee-study-state.json`. It leaves this file for you to edit. Link to the work you finished and write down the first thing you want to try next time.
 
 ## Workspace information
 
@@ -15,7 +13,7 @@ Keep this file in the root of your personal or group workspace. Record evidence 
 | Weekly study commitment | |
 | Last review date | |
 
-Update this information during your regular progress review. Keep active work focused enough to produce completed, reviewable artifacts.
+Update the table when your plans change. Leave personal details out of copies you share.
 
 ## Course progress
 

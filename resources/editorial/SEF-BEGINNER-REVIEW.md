@@ -1,6 +1,6 @@
 # Choosing resources for Software Engineering Foundations
 
-Can a learner follow the first example with what they have learned so far? Answer this for every lesson before recommending a reading, video or tool. A working link and a reputable author tell you little about that question.
+Before recommending a reading, video or tool, try its first example. Can a beginner follow each step using only what the course has taught so far? Record the first step that needs another explanation.
 
 Use this standard for all eleven SEF courses. Track reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18). OEE sets the course requirements. Every Workspace recommendation is optional.
 
@@ -43,7 +43,7 @@ Here is a sample purpose for a two-state card demonstration. Verify the actual a
 
 > Start here. Look at the first pair of cards. Notice the two possible positions of each card. Stop before the number puzzles.
 
-During activation review, compare the proposed Markdown and browser output in a disposable checkout. Keep the working draft out of learner folders. Both show `purpose`. A module-wide recommendation can appear on every lesson, so make sure it never obscures the first step or appears on an unrelated topic.
+During activation review, compare the Markdown and browser views in a disposable installation. Open a fresh study folder with `oee-workspace`. Check that both views show `purpose`. Keep the draft out of personal study folders. A module-wide recommendation can appear on every lesson, so make sure it never obscures the first step or appears on an unrelated topic.
 
 ## Review record
 
@@ -82,4 +82,4 @@ A reviewer can approve a partial map with explicit later gaps. For SEF1 the firs
 
 Have a second person check the proposed route, limitations and exclusions. Record approval, requested changes or a hold against the exact draft. Resolve changes and repeat affected checks before publishing. Revisit these decisions when the course, resource, access conditions or edition changes. Never carry an earlier approval onto a new release without comparison.
 
-Run the [resource and guide checks](../README.md#reviewing-a-resource-map). They check structure and source alignment. Only report observed beginner use from [consented sessions](../../docs/WS-I23-NOVICE-PROTOCOL.md). Finding a link in Workspace does not establish comprehension or academic readiness.
+Run the [resource and guide checks](../README.md#reviewing-a-resource-map). They check structure and source alignment. Report beginner observations only from [consented sessions](../../docs/WS-I23-NOVICE-PROTOCOL.md). Finding a link in Workspace does not establish comprehension or academic readiness.

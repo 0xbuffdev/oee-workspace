@@ -2,4 +2,4 @@
 
 **Course:** [<course>](<course_link>)
 
-Use this file if the course or your own investigation calls for practical work. Record the question, setup, observations and relevant limitations when useful. Follow the actual course requirements and work only in authorized environments.
+What did you expect? Describe the setup, record what you saw and explain any limits. Follow the course requirements and work only in an authorized environment.

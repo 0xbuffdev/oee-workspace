@@ -4,15 +4,15 @@ An OEE project is where you apply what you have learned, make engineering decisi
 
 ## Create a project workspace
 
-After [installing the official OEE release](../docs/CLI-SETUP.md), choose a course that OEE identifies as a project. For the Software Engineering Foundations capstone, run from the Workspace root:
+To create the SEF10 project brief, [install Workspace](../docs/VERIFIED-SETUP.md) and open a terminal inside your study folder. The dot in `--dest .` means that folder.
 
 ```sh
-python -m oee_workspace course add SEF10 --dest .
+oee-workspace course add SEF10 --dest .
 ```
 
-The command uses the verified course export and creates a course note and `projects/SEF10/BRIEF.md` if missing. The brief links to the exact OEE source and identifies the pinned release. Add source code, tests and supporting files as needed; optional project templates are available in [templates](../templates/README.md). Existing files are preserved.
+Workspace creates a course note and `projects/SEF10/BRIEF.md`. The brief identifies the release and links to the original course. Read its entry conditions and assessment criteria before you begin. Add your code and tests alongside the brief. Copy any [project templates](../templates/README.md) you find useful.
 
-Creating folders does not prove that you met the prerequisites. Read OEE's entry conditions before beginning. You can organize a personal project manually, but `course add` only accepts canonical OEE course codes, not arbitrary project names.
+The command accepts OEE course codes and leaves existing files intact. For a personal project outside the curriculum, create a separate directory yourself.
 
 ## Before implementation
 

@@ -4,13 +4,13 @@ Exercises reinforce recall, reasoning, and implementation. They require you to p
 
 ## Create an exercise folder
 
-After [installing the verified OEE release](../docs/CLI-SETUP.md), run this command from your Workspace root:
+To create an exercise log, [install Workspace](../docs/VERIFIED-SETUP.md) and open a terminal inside your study folder. The dot in `--dest .` means that folder.
 
 ```sh
-python -m oee_workspace course add SEF1 --dest . --exercises
+oee-workspace course add SEF1 --dest . --exercises
 ```
 
-The command creates an optional exercise log alongside the course notes. It preserves existing files. OEE defines the course and assessment requirements; this directory holds your own solutions, tests, traces and explanations.
+Workspace creates `exercises/SEF/SEF1/README.md` and a course note. It keeps existing files intact. Save your reasoning, tests and results here. Check the course for the required evidence.
 
 ## Suggested layout
 

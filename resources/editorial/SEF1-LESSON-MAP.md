@@ -1,12 +1,8 @@
-# SEF1 — lesson-by-lesson resource alignment (editorial only)
+# November SEF1 lesson research
 
-This record and the [activation review](SEF1-ACTIVATION-REVIEW.md) cover November. See the [December proposal](SEF1-2026.12.1-REVIEW.md) for the revised course.
+This archive is **not** a published or approved resource map. See the [December proposal](SEF1-2026.12.1-REVIEW.md) for the current 42 lessons. The [activation review](SEF1-ACTIVATION-REVIEW.md) records the earlier proposal.
 
-**State:** research and mapping for review, **not** a published or approved resource map. This file cannot be consumed as schema v3 by the learner CLI.
-
-**Source reviewed:** [OEE SEF1 at editorial commit `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), OEE specification v0.2.0, course status `draft` at that commit. The [signed curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) was the selection at the time of this review. The maintainer supplied a structurally validated signed-release Toolkit export on 2026-12-02; its identifiers are recorded below. Independent editorial approval remains outstanding. The older Git commit is research provenance, not a runtime source selector or approved learner lock.
-
-**Scope:** all 8 OEE modules, all 41 OEE lessons, the course's 7 outcomes and required assessments `SEF1-AS1` (O1/O2), `SEF1-AS2` (O3/O4), `SEF1-AS3` (O5/O6/O7). Every recommendation is **optional**. Book chapters/project descriptions support concepts; the public OEE course defines actual assessment obligations.
+We studied [SEF1 at `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), a draft under specification v0.2.0. The [November release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) covered eight modules, 41 lessons, seven outcomes and three assessments. AS1 covered O1 and O2, AS2 covered O3 and O4, and AS3 covered O5 through O7. The books and project descriptions were optional.
 
 ## Findings from the Content resource comparison
 
@@ -35,19 +31,6 @@ The resources are reachable as public pages without a purchase during this revie
 
 B1's 2009 bibliographic record is confirmed by [Google Books](https://books.google.com/books/about/But_how_Do_it_Know.html?id=-XGAPeVhRs4C); this is not a review of the full book. B46's author provides a [second-edition companion site](https://www.codehiddenlanguage.com/Chapter00/) with circuit illustrations, not a free copy of the book. Retain both paid books as review-needed; no purchase or full-text access is required for the free starting route. Do not infer accessibility or redistribution rights from public availability.
 
-### Remaining activation evidence
-
-Run the existing isolated Toolkit command against the approved local store and lock, then validate the output with the existing consumer:
-
-```sh
-python -I scripts/run-pinned-toolkit.py export SEF1 \
-  --lock oee-curriculum.lock.json --output - > /tmp/sef1-export.json
-python scripts/verify-oee-export.py \
-  --export /tmp/sef1-export.json --lock oee-curriculum.lock.json
-```
-
-The example uses a POSIX temporary path; select an ordinary temporary file on other platforms. Confirm source course SHA-256, all module and lesson identities, outcomes and required assessments against the matrix. Record independent editorial approval, exact locators, access and remaining gaps before creating the schema v3 map. The free route above is a candidate for that approval, not an active map or a new instructional sequence.
-
 ## Signed-release export checkpoint (2026-12-02)
 
 The maintainer ran the offline doctor, isolated Toolkit export and existing export validator successfully. The supplied public export records:
@@ -59,17 +42,7 @@ The maintainer ran the offline doctor, isolated Toolkit export and existing expo
 - Supplied export file SHA-256: `58176e7117b28ba01892f8dcd5e39fd21398c8726f9f1d67f5b44ecc48bd0aae`.
 - Eight modules, 41 ordered lessons, seven outcomes, and three required assessments; the module/lesson names and assessment boundaries agree with the earlier matrix.
 
-The [schema v3 editorial candidate](SEF1-MAP-CANDIDATE.json) binds the actual selected release identity. It is deliberately outside `resources/mappings/` and has status `draft`. The candidate uses only free catalogue entries, retains explicit partial-coverage gaps in every module and leaves lesson 6.6 and other unsupported material to the canonical course. Paid-book references remain in the research matrix, not the proposed guide. Each candidate entry remains review-needed pending independent approval of relevance, locator, accessibility and limits. Run the existing source and catalogue validators before approval:
-
-```sh
-python3 scripts/verify-oee-export.py --export ~/sef1-export.json \
-  --lock oee-curriculum.lock.json \
-  --map resources/editorial/SEF1-MAP-CANDIDATE.json
-python3 -m oee_workspace resources check \
-  --dest . --map resources/editorial/SEF1-MAP-CANDIDATE.json
-```
-
-The export's structural success is not an academic readiness or resource approval decision. After independent acceptance, move only the approved map to the existing canonical mapping path and generate the guide with the existing renderer. Do not attach the candidate to learner work.
+The [draft candidate](SEF1-MAP-CANDIDATE.json) used free catalogue entries and identified gaps in all eight modules. It left lesson 6.6 to the course and excluded paid books. The structural checks established the source identity. The [activation review](SEF1-ACTIVATION-REVIEW.md) examined the proposed readings separately.
 
 ## Confidence and coverage conventions
 
@@ -209,12 +182,8 @@ Outcome coverage: SEF1-O5, SEF1-O6, SEF1-O7. Relevant summative requirement: SEF
 | `SEF1-AS2` | Modules 3–4, O3/O4; enabled registers, four 8-bit RAM cells, adders, ALU and faults | Hack's 16-bit RAM/ALU cannot substitute for the defined eight-bit, clock/write-enable, modulo-256 and zero-selected-result checks. |
 | `SEF1-AS3` | Modules 5–8, O5/O6/O7; exact bytes and device trace | No identified outside project implements the OEE two-byte ISA, initialized program boundaries, atomic faults, `Z` and `0xF0`/`0xF1` semantics. OEE's source contract is required. |
 
-## Before approving an active resource map
+## What changed
 
-1. Review the research links and the actual text of optional books (B1/B46) before claiming independent section **content** validation. Verify B3's physical/local edition separately if used. Preserve OEE's explicit no-interrupt-model boundary when using the free R96 polling-vs-interrupt comparison; retain the separate OEE-specific invalid-instruction gap as source-only.
-2. Verify the published [Toolkit `0.2.0`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.2.0) and signed [curriculum `2026.11.1`](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) against the [approved lock and signing-key trust reference](../../docs/OEE-RELEASE-TRUST.md). Use the independent fingerprint and published digest. A disposable CI signature cannot authorize a learner release.
-3. Obtain the signed release's actual SEF1 Toolkit exportVersion 2 and its `releaseId`, `manifestSha256` and `courseSha256`. Compare all **41 lesson positions/titles and source scopes**, including the three assessments, against this research. Any changed course digest needs an explicit editorial review even if the headings look identical.
-4. Only then add an active `resources/mappings/SEF/SEF1.json` using **existing schemaVersion 3** (no parallel schema), per-module/optional per-lesson entries, supported part selectors (`chapters`, `projects`, `section-titles`, `topics`, `section-range`) and documented `gap` for partial/unmapped sections. Mark `reviewed` only after approval. Generate a learner reading plan with the existing renderer; ensure all optional paid readings have free alternatives. Never overwrite user-created files or repin existing evidence.
-5. Continue SEF in [OEE's authoritative prerequisite-valid study order](https://github.com/0xbuffdev/open-engineering-education/blob/main/curriculum/SEF/README.md), with independent editorial source reviews and specific release-bound resource maps. Do not derive order from numeric codes alone.
+The December course adds a lesson and revises the final assessment. See the [comparison](../../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) and [beginner standard](SEF-BEGINNER-REVIEW.md) before using any historical suggestions.
 
 **References:** [source OEE SEF1](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), [Workspace v3 resource schema](../schemas/course-map.schema.json), [earlier SEF1 source review](SEF1-REVIEW.md), [tracking issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18).
