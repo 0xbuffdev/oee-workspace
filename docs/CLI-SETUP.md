@@ -24,18 +24,18 @@ Activate it with `source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\
 
 ## 2. Download the release files
 
-Download Toolkit `0.3.0` and curriculum `2026.11.1` for this Workspace. The installer checks each file against the [approved versions and hashes](OEE-RELEASE-TRUST.md). The newer `2026.12.1` archive has a different hash, so it will fail this check.
+Download Toolkit `0.3.0` and curriculum `2026.12.1` for this Workspace. The installer checks each file against the [approved versions and hashes](OEE-RELEASE-TRUST.md). If your folder selects `2026.11.1`, follow the [November instructions](VERIFIED-SETUP.md#keep-studying-on-2026111).
 
 From the [OEE Toolkit release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0):
 
 - `oee_toolkit-0.3.0-py3-none-any.whl`
 - `oee_toolkit-0.3.0.tar.gz`
 
-From [OEE curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1):
+From [OEE curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1):
 
-- `oee-curriculum-2026.11.1.tar`
-- `oee-curriculum-2026.11.1.attestation.json`
-- `oee-curriculum-2026.11.1.sig`
+- `oee-curriculum-2026.12.1.tar`
+- `oee-curriculum-2026.12.1.attestation.json`
+- `oee-curriculum-2026.12.1.sig`
 - `oee-steward-ed25519-public.pem`
 
 Create a folder named `oee-official-assets` **next to** your Workspace folder and place all six files there. Keep their original filenames. Do not extract the TAR archive or commit the downloaded files to your learning repository.
@@ -51,9 +51,9 @@ learning/
   oee-official-assets/
     oee_toolkit-0.3.0-py3-none-any.whl
     oee_toolkit-0.3.0.tar.gz
-    oee-curriculum-2026.11.1.tar
-    oee-curriculum-2026.11.1.attestation.json
-    oee-curriculum-2026.11.1.sig
+    oee-curriculum-2026.12.1.tar
+    oee-curriculum-2026.12.1.attestation.json
+    oee-curriculum-2026.12.1.sig
     oee-steward-ed25519-public.pem
 ```
 
@@ -99,13 +99,13 @@ Existing learner files stay intact. The command creates only missing files, so a
 
 ## 5. Start studying
 
-Read your chosen course in the [selected OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum) and follow its lessons and assessments. For the original assessment wording and source locations, run:
+Read your chosen course in the [selected OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum) and follow its lessons and assessments. For the original assessment wording and source locations, run:
 
 ```sh
 python -m oee_workspace assessment-context SEF1
 ```
 
-The JSON contains the full verified course and any required linked briefs. If you see `manual-resolution-required`, read the original documents and applicable OEE rules to identify the requirements. The [evidence guide](../evidence/README.md#read-the-assessment-requirements) explains how to use the reviewed ranges when they are available.
+The JSON contains the full verified course and any required linked briefs. Toolkit 0.3.0 returns empty `reviewedRanges` for this version of SEF1. If you see `manual-resolution-required`, read the original documents and applicable OEE rules to identify the requirements. The [evidence guide](../evidence/README.md#read-the-assessment-requirements) explains how to use the reviewed ranges when they are available.
 
 Store your work in the new folders and update [`progress.md`](../progress.md).
 

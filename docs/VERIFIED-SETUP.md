@@ -26,8 +26,8 @@ python -I scripts/setup-workspace.py --runtime ../oee-runtime
 
 On Windows use `py -3.11` in place of `python` if necessary.
 
-Setup uses [Toolkit 0.3.0 and curriculum 2026.11.1](OEE-RELEASE-TRUST.md).
-The release of `2026.12.1` leaves that selection unchanged. Setup downloads the
+Setup uses [Toolkit 0.3.0 and curriculum 2026.12.1](OEE-RELEASE-TRUST.md).
+Setup downloads the
 six files for those versions and the dependency wheels, checks them against
 the approved hashes and installs from disk. The installer checks the steward
 key fingerprint and signature. Setup does not run source distributions,
@@ -38,6 +38,22 @@ The runtime directory contains:
 - `assets/`: six checked official release assets and `wheels/`.
 - `venv/`: isolated Python environment with pip and the approved software.
 - `store/`: verified installed curriculum, addressed by manifest digest.
+
+## Keep studying on 2026.11.1
+
+Check `releaseId` in your learner folder's `oee-curriculum.lock.json`.
+For November work, reopen the folder with the original application and
+runtime. Keep your lock, notes, reading plan, study state and attempts
+together. If you need to reinstall, use the [November-compatible Workspace
+source](https://github.com/0xbuffdev/oee-workspace/tree/e17e060d92f40b1ee84d96934255bc05270a9595)
+and its [setup instructions](https://github.com/0xbuffdev/oee-workspace/blob/e17e060d92f40b1ee84d96934255bc05270a9595/docs/VERIFIED-SETUP.md)
+in a separate directory. Open your existing folder without `--create`.
+
+To try December, use a separate application copy, runtime and new learner
+folder. If the launcher reports a lock conflict, check the folder and
+runtime you selected. Leave the old lock in place. Twenty courses changed
+required assessment IDs. Keep SEF1-AS3 evidence with November, even if
+you also start a new SEF1-AS4 attempt in December.
 
 ## Offline acquisition and installation
 

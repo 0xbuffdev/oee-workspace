@@ -9,6 +9,12 @@ Workspace remains [v0.1.0](https://github.com/0xbuffdev/oee-workspace/releases/t
 
 ## Candidate baseline (2026-12-13)
 
+This baseline covers November's curriculum. For the December source,
+use the [current smoke instructions](../scripts/README.md#verify-the-published-oee-release).
+The [December resource review](OEE-UPSTREAM-DRIFT.md#december-sef1-review)
+leaves the first reading plan inactive. The earlier runs cannot establish
+readiness for the revised course.
+
 [WS-I21 PR #39](https://github.com/0xbuffdev/oee-workspace/pull/39) merged at
 [`76bdf78019546f3d538e8265dcf24188777fb855`](https://github.com/0xbuffdev/oee-workspace/commit/76bdf78019546f3d538e8265dcf24188777fb855).
 GitHub reports the merge signature valid; main matched that revision when
@@ -61,7 +67,8 @@ The [verified setup guide](VERIFIED-SETUP.md) supplies OS-specific commands
 and supported architectures. These are the baseline workflow commands or
 equivalent local commands; they have not been rerun for this protocol PR.
 
-From the application folder on Linux/macOS:
+For the current smoke, [download the November test files](../scripts/README.md#verify-the-published-oee-release)
+to `../previous` during acquisition. From the application folder on Linux/macOS:
 
 ```sh
 python -I scripts/setup-workspace.py --runtime ../oee-runtime --mode acquire
@@ -69,7 +76,7 @@ python -I scripts/setup-workspace.py --runtime ../oee-runtime --mode install
 ../oee-runtime/venv/bin/python -m oee_workspace open --prototype --runtime ../oee-runtime --dest ../trial-study --create
 ../oee-runtime/venv/bin/python -m oee_workspace open --prototype --runtime ../oee-runtime --dest ../trial-study
 OEE_BROWSER_TEST_RUNTIME="$(cd ../oee-runtime && pwd)" ../oee-runtime/venv/bin/python -m unittest discover -s tests -p 'test_local_transport.py' -v
-../oee-runtime/venv/bin/python scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --report ../official-report.json
+../oee-runtime/venv/bin/python scripts/verify-official-workspace.py --artifacts ../oee-runtime/assets --previous ../previous --report ../official-report.json
 ```
 
 On Windows PowerShell use `py -3.11` for setup, the runtime interpreter

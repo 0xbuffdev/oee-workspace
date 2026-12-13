@@ -58,7 +58,12 @@ class ReleaseCliTests(unittest.TestCase):
 
     def test_course_add_never_replaces_learner_files(self):
         args = ("course", "add", "SEF1", *self.selection(), "--dest", str(self.root))
-        code, out, err = self.run_cli(*args)
+        maps = Path(self.temp.name) / "mappings"
+        (maps / "SEF").mkdir(parents=True)
+        fixture = Path(__file__).parent / "fixtures/2026.11.1/SEF1.json"
+        (maps / "SEF/SEF1.json").write_bytes(fixture.read_bytes())
+        with patch("oee_workspace.operations.MAPS", maps):
+            code, out, err = self.run_cli(*args)
         self.assertEqual(code, 0, err)
         self.assertIn("Reviewed map belongs to another immutable release", out)
         notes = self.root / "notes/SEF/SEF1"

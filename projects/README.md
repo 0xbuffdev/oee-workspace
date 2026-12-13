@@ -1,6 +1,6 @@
 # Projects and portfolio work
 
-An OEE project is where you apply what you have learned, make engineering decisions and show how you tested them. The requirements come from the [OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/main/curriculum), including its project brief, prerequisites, assessment criteria and evidence rules.
+An OEE project is where you apply what you have learned, make engineering decisions and show how you tested them. The requirements come from the [OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum), including its project brief, prerequisites, assessment criteria and evidence rules.
 
 ## Create a project workspace
 

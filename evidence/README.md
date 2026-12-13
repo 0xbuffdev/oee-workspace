@@ -1,6 +1,6 @@
 # Assessment evidence in your workspace
 
-You can use OEE Workspace to record what you submitted for each assessment attempt, the work it refers to and any evaluation you received. The [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/spec/evidence-rules.md) determine what evidence is required.
+You can use OEE Workspace to record what you submitted for each assessment attempt, the work it refers to and any evaluation you received. The [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/spec/evidence-rules.md) determine what evidence is required.
 
 Workspace records attempts. It does not grade them, establish achievement or issue certificates.
 
@@ -22,9 +22,13 @@ python -m oee_workspace assessment-context SEF1
 
 Replace `SEF1` with your course code. The JSON includes the original course Markdown, required linked briefs and the source identity. You can read the same course using the release-specific link in your generated notes.
 
-For SEF1 in [Workspace's selected release, 2026.11.1](../docs/OEE-RELEASE-TRUST.md), `reviewedRanges` points to shared rules, individual assessments, completion requirements and optional practice. Read each range in context. Some rules apply only to particular tasks, and practice remains optional.
+In [curriculum 2026.12.1](../docs/OEE-RELEASE-TRUST.md), SEF1 requires AS1, AS2 and AS4. Toolkit 0.3.0 returns empty `reviewedRanges` for this revision. Read the full course, including the shared rules. For AS4, outcome SEF1-O8 asks you to connect a historical change to your own diagram or trace. Check the original instructions for source requirements and how to distinguish documented effects from your own inferences.
 
-Keep SEF1-AS3 attempts under `2026.11.1`. In `2026.12.1`, SEF1-AS4 also asks for a historical comparison. Renaming an earlier attempt would lose the link to the requirements you worked from.
+```sh
+python -m oee_workspace evidence requirements --course SEF1 --assessment SEF1-AS4 --dest .
+```
+
+[Keep November attempts](../docs/VERIFIED-SETUP.md#keep-studying-on-2026111) with their original SEF1-AS3 identifier and source. Only that course revision uses November's reviewed line ranges. Renaming a record cannot establish evidence for O8.
 
 If `applicability` is `manual-resolution-required`, read the complete course and relevant briefs yourself, including any applicable OEE specification rules. Workspace has no reviewed range index for that source. The command only reads source data; it never creates an attempt or determines whether you passed.
 

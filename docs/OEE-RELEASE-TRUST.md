@@ -1,20 +1,22 @@
 # Approved OEE software and curriculum selection
 
-This Workspace pairs Toolkit `0.3.0` with [curriculum `2026.11.1`](../oee-curriculum.lock.json). The software lock records the Toolkit version, rule set, file sizes and hashes, and the steward key fingerprint. The installer checks the curriculum files separately. Maintainers review each selection independently.
+This Workspace pairs Toolkit `0.3.0` with [curriculum `2026.12.1`](../oee-curriculum.lock.json). The software lock records the Toolkit version, rule set, file sizes and hashes, and the steward key fingerprint. The installer checks the curriculum files separately. Maintainers review each selection independently.
 
-OEE published [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) on 13 December. The same steward key signed both releases, but their archives and manifests differ. Use the files in the table for this installation. To evaluate December's changes, follow the [release comparison guide](OEE-UPSTREAM-DRIFT.md).
+The [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) identifies the signed archive and its source. The same steward key signed November's release. Each release has its own manifest and archive. Keep [existing November work](VERIFIED-SETUP.md#keep-studying-on-2026111) on its original lock.
 
 | Property | Approved value |
 | --- | --- |
-| Curriculum CalVer | `2026.11.1` |
+| Curriculum CalVer | `2026.12.1` |
 | Specification | OEE `v0.2.0` |
 | Toolkit Python distribution | `oee-toolkit 0.3.0` |
-| Publisher-source commit | `f2afed3e36f6ae0495e2b44a8d9337661defeda1` |
-| Signed manifest SHA-256 | `57441494eb69c2ff9cb3f6029c8adc3c6a56f8c6ecabc43196c9b686e5959a6c` |
-| Curriculum archive SHA-256 | `931b30209a2727717af331f4fd46bfc8e637c94c4d1d95d08d6ffeee753c78d2` |
+| Publisher-source commit | `527dbe6a96fa407d493c369d218e06d7906bbc3d` |
+| Signed manifest SHA-256 | `50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23` |
+| Curriculum archive SHA-256 | `79eceb82b706a0ace14ff16e1f010187eb47e7d86cc19738a248280f6665bda0` |
+| Detached attestation SHA-256 | `e16cc969b4a2948f5ed659f2331bcb5f85365f96f2eaeeed7cf2f19911d14df0` |
+| Signature SHA-256 | `6959b879199194ca5e35cfae9a1c9d78deceeba68ad814f921d7cd5f1eb0ac19` |
 | Approved steward Ed25519 public-key fingerprint (DER SHA-256) | `0cbd8335bf39fab19b17a7bfaa33502d121d007fca4bddd5df0f43a9c814e2ef` |
-| Official release assets | [Curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) and [Toolkit 0.3.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) |
-| Three-platform archive source validation | [Four successful jobs](https://github.com/0xbuffdev/open-engineering-education/actions/runs/44997272152) |
+| Official release assets | [Curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) and [Toolkit 0.3.0](https://github.com/0xbuffdev/open-engineering-education/releases/tag/toolkit-v0.3.0) |
+| Three-platform unsigned candidate comparison | [Four successful jobs](https://github.com/0xbuffdev/open-engineering-education/actions/runs/49083334453) |
 | Toolkit 0.3.0 wheel SHA-256 | `964aeeec506195ec01c4394a47846fea868a6a51a1d199fb7bb3a018ad5544f8` |
 | Software selection | [Toolkit lock](../oee-toolkit.lock.json), export v2, context v1 |
 | Verification dependency wheels | [Hash-locked requirements](../oee-release-requirements.txt) |

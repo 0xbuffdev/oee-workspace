@@ -395,7 +395,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.addCleanup(self.close_server)
         self.sign_in()
 
-    def test_reviewed_topic_note_conflict_and_resume_after_restart(self):
+    def test_unmapped_topic_note_conflict_and_resume_after_restart(self):
         status, headers, style = self.get("workspace.css")
         self.assertEqual(status, 200)
         self.assertEqual(headers["Content-Type"], "text/css; charset=utf-8")
@@ -405,8 +405,10 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("SEF1-AS1", self.get("course/SEF1")[2])
         status, _, topic = self.get("topic/SEF1/1/1")
         self.assertEqual(status, 200)
-        self.assertIn("Computer History Museum", topic)
-        self.assertIn("point-contact transistor", topic.lower())
+        self.assertIn("No public resource map", topic)
+        self.assertNotIn("Computer History Museum", topic)
+        self.assertIn("Computing developments in historical and societal context",
+                      self.get("topic/SEF1/8/5")[2])
         self.assertIn("Next in the outline", topic)
         self.assertIn("no public resource map", self.get("topic/SEF4/1/1")[2].lower())
         self.assertEqual(self.request("GET", self.server.scope + "notes")[0], 403)
@@ -461,7 +463,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(f'Manifest SHA-256 <code>{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
         self.assertEqual(status, 200)
-        resource_notice = "No reviewed resource is linked to this topic"
+        resource_notice = "No public resource map"
         self.assertIn(resource_notice, topic)
         self.follow(self.submit("select", course="SEF1", module="1",
                                 lesson="6", revision=self.revision(topic)))
@@ -478,6 +480,29 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Some required outcomes still have no reported evaluation", home)
         self.assertIn("Study activity is still unrecorded", home)
 
+    def test_launcher_leaves_november_folder_unchanged(self):
+        previous = self.root.parent / "November"
+        previous.mkdir()
+        name = "oee-curriculum.lock.json"
+        fixture = Path(__file__).parent / "fixtures/2026.11.1" / name
+        (previous / name).write_bytes(fixture.read_bytes())
+        runtime = Path(os.environ["OEE_BROWSER_TEST_RUNTIME"])
+        with self.assertRaisesRegex(EvidenceIssue, "disagrees with selected workspace lock"):
+            launcher.prepare_workspace(previous, runtime)
+        self.assertEqual(list(previous.iterdir()), [previous / name])
+        self.assertEqual((previous / name).read_bytes(), fixture.read_bytes())
+
+    def test_december_investigation_replaces_as3(self):
+        status, _, page = self.get("assessment/SEF1-AS4")
+        self.assertEqual(status, 200)
+        self.assertIn("Manual review required", page)
+        self.assertIn("SEF1-O8", page)
+        self.assertIn("attributable credible source items", page)
+        self.assertEqual(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS3")[0], 422)
+        self.assertFalse((self.root / "evidence").exists())
+        attempt = self.follow(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS4"))
+        self.assertIn('value="SEF1-O8" checked', attempt)
+
     def test_assessment_attempts_and_explicit_json_export(self):
         status, _, manual = self.get("assessment/SEF4-AS1")
         self.assertEqual(status, 200)
@@ -485,7 +510,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Review the full original course and linked briefs", manual)
         status, _, requirements = self.get("assessment/SEF1-AS1")
         self.assertEqual(status, 200)
-        self.assertIn("Reviewed source requirements", requirements)
+        self.assertIn("Manual review required", requirements)
         self.assertIn("conversion table", requirements)
 
         action = {"course": "SEF1", "assessment": "SEF1-AS1"}

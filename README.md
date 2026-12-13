@@ -13,12 +13,12 @@ OEE provides the courses, lessons and assessments. Keep your notes, code, experi
 
 ### 1. Choose what to learn
 
-Browse [curriculum 2026.11.1](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum) and pick a course that fits your current experience.
+Browse [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum) and pick a course that fits your current experience.
 
-- **Starting out?** Begin with [SEF1: Demystifying the Computer System](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/SEF1.md) and follow the [Foundations study order](https://github.com/0xbuffdev/open-engineering-education/blob/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEF/README.md).
-- **Already an engineer?** Choose a course from [Application Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/APP), [Systems Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SYS), [AI Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/AI), or [Security Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum/SEC). Check the course's prerequisites before starting.
+- **Starting out?** Begin with [SEF1: Demystifying the Computer System](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and follow the [Foundations study order](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/README.md).
+- **Already an engineer?** Choose a course from [Application Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/APP), [Systems Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SYS), [AI Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/AI), or [Security Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEC). Check the course's prerequisites before starting.
 
-This Workspace uses `2026.11.1`. OEE has also published [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). In this Workspace, the final SEF1 assessment is SEF1-AS3. The December course replaces it with SEF1-AS4. Keep your work with the version you studied.
+New workspaces select [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1). SEF1 now ends with SEF1-AS4. It includes a historical comparison tied to your machine diagram or trace. If you started on November's release, [keep using that copy](docs/VERIFIED-SETUP.md#keep-studying-on-2026111) with its original SEF1-AS3 attempts.
 
 You can [compare the releases](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) or [browse work in progress](https://github.com/0xbuffdev/open-engineering-education/tree/main/curriculum). To check which version your folder uses, open [`oee-curriculum.lock.json`](oee-curriculum.lock.json) and look for `releaseId`.
 
@@ -43,7 +43,7 @@ If you downloaded a ZIP, open the extracted folder instead. Open your Workspace 
 
 ### 4. Begin your course
 
-Open the course you chose in the [OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/f2afed3e36f6ae0495e2b44a8d9337661defeda1/curriculum). Read its outcomes and required assessments, then work through the lessons and activities in the course's prescribed order.
+Open the course you chose in the [OEE curriculum](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum). Read its outcomes and required assessments, then work through the lessons and activities in the course's prescribed order.
 
 Keep what you produce in your Workspace:
 
