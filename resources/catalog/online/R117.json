@@ -1,0 +1,15 @@
+{
+  "id": "R117",
+  "kind": "course-material",
+  "title": "LogicLab — Stuck-at Faults",
+  "access": {
+    "mode": "free",
+    "url": "https://digital.aimersociety.com/studios/vlsi/stuck-at/",
+    "notes": "Free written example. No chip design software or interactive quiz is needed."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The worked example compares a working AND gate with one input held low and gives a second test that hides the fault.",
+    "checkedOn": "2026-12-13"
+  }
+}

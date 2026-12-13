@@ -1,0 +1,15 @@
+{
+  "id": "R122",
+  "kind": "course-material",
+  "title": "Calvin University — Polling and Interrupts",
+  "access": {
+    "mode": "free",
+    "url": "https://cs.calvin.edu/activities/books/rit/chapter2/design/hardware/io/interrupts.htm",
+    "notes": "Free web text. The clock example needs no hardware or software."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The Polling and Interrupts sections compare a player checking time with someone else announcing it.",
+    "checkedOn": "2026-12-13"
+  }
+}

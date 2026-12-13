@@ -1,0 +1,15 @@
+{
+  "id": "R126",
+  "kind": "course-material",
+  "title": "DigiSim — Build a CPU from Scratch in a Simulator",
+  "access": {
+    "mode": "free",
+    "url": "https://digisim.io/blog/build-a-cpu-from-scratch-in-a-simulator",
+    "notes": "Free article. The fetch checklist and failure table can be compared on paper. Running the project would require earlier construction steps."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Sections 10 and 12 give an expected first fetch and symptoms of byte order or program counter errors in the example CPU.",
+    "checkedOn": "2026-12-13"
+  }
+}

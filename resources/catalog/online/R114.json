@@ -1,0 +1,15 @@
+{
+  "id": "R114",
+  "kind": "course-material",
+  "title": "Williams Physics Education — Data Representation: Numbers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.williamsphysics.co.uk/computerscience/gcse/ocr/textbook/data_representation_numbers",
+    "notes": "Free web chapter. The text and caption accompany a shift diagram."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Section 2.4 discusses bits lost during shifts. Figure 10 illustrates shifting 13 right by two places.",
+    "checkedOn": "2026-12-13"
+  }
+}

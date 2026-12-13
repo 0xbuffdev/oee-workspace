@@ -74,9 +74,14 @@ class DecemberResources(unittest.TestCase):
         self.assertEqual(len(decisions), 42)
         self.assertEqual(decisions["1.1"], "Start")
         self.assertEqual(decisions["6.6"], "Course")
-        self.assertEqual(decisions["6.5"], "Gap")
+        self.assertEqual(decisions["6.5"], "Start")
+        self.assertEqual({key for key, value in decisions.items() if value == "Course"},
+                         {"6.2", "6.3", "6.4", "6.6", "7.2"})
+        self.assertIn(f"{sum(map(len, links.values()))} optional references", review)
+        for key, entries in links.items():
+            self.assertEqual(len(entries), len({row["resource"] for row in entries}), key)
         self.assertTrue(links.keys() <= decisions.keys())
-        for label, total in (("Start", 17), ("Course", 5), ("Gap", 20)):
+        for label, total in (("Start", 37), ("Course", 5), ("Gap", 0)):
             self.assertEqual(list(decisions.values()).count(label), total)
 
     def test_draft_cannot_attach_or_publish_even_if_misplaced(self):

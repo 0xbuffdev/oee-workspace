@@ -1,0 +1,15 @@
+{
+  "id": "R118",
+  "kind": "course-material",
+  "title": "LogicLab — Control Signals",
+  "access": {
+    "mode": "free",
+    "url": "https://digital.aimersociety.com/architecture/8-bit-cpu/control/theory/",
+    "notes": "Free theory page. Read the written control example without opening the lab."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The control solution names each signal, contrasts the settings for an addition and a store, and explains the clock edge.",
+    "checkedOn": "2026-12-13"
+  }
+}

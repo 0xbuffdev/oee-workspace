@@ -1,0 +1,15 @@
+{
+  "id": "R111",
+  "kind": "course-material",
+  "title": "Williams Physics Education — Boolean Algebra & Logic Circuits",
+  "access": {
+    "mode": "free",
+    "url": "https://www.williamsphysics.co.uk/computerscience/alevel/aqa/textbook/boolean_algebra_and_logic_circuits",
+    "notes": "Free web chapter. Search for the second worked example to skip the earlier algebra."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Worked Example 2 uses two inputs, one inverted intermediate value and the final AND result. The completed table allows a row-by-row check.",
+    "checkedOn": "2026-12-13"
+  }
+}

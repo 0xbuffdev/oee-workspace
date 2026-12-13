@@ -1,0 +1,15 @@
+{
+  "id": "R125",
+  "kind": "course-material",
+  "title": "OpenStax — Introduction to Computer Science, 6.2 Fundamental OS Concepts",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/6-2-fundamental-os-concepts",
+    "notes": "Free web section. The printing example and text around the keyboard figure can be read without installing a driver."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The printing paragraph distinguishes application, operating system and driver. Figure 6.9 and its explanation describe a keyboard status bit.",
+    "checkedOn": "2026-12-13"
+  }
+}

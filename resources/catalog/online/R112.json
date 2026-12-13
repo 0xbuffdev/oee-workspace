@@ -1,0 +1,15 @@
+{
+  "id": "R112",
+  "kind": "course-material",
+  "title": "LogicLab — Registers",
+  "access": {
+    "mode": "free",
+    "url": "https://digital.aimersociety.com/architecture/8-bit-cpu/registers/theory/",
+    "notes": "Free theory page. The written solution can be followed without opening the lab."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The step-by-step solution shows what a four-bit register holds at successive edges with load disabled and enabled.",
+    "checkedOn": "2026-12-13"
+  }
+}

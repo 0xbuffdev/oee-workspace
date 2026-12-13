@@ -1,0 +1,15 @@
+{
+  "id": "R115",
+  "kind": "course-material",
+  "title": "LogicLab — ALU (Arithmetic)",
+  "access": {
+    "mode": "free",
+    "url": "https://digital.aimersociety.com/studios/arithmetic-logic-unit/alu-arithmetic/",
+    "notes": "Free worked example in text. The studio controls are optional."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The written steps keep two eight-bit inputs fixed and give results for ADD, AND and XOR.",
+    "checkedOn": "2026-12-13"
+  }
+}

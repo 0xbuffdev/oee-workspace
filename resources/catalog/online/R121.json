@@ -1,0 +1,15 @@
+{
+  "id": "R121",
+  "kind": "course-material",
+  "title": "Nick Morgan — Easy 6502",
+  "access": {
+    "mode": "free",
+    "url": "https://skilldrick.github.io/easy6502/",
+    "notes": "Free web book. The explanation below the first program describes the changes without requiring the debugger."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "Our first program explains the value loaded into the accumulator and the pixel affected by the first store. These addresses belong to the example simulator.",
+    "checkedOn": "2026-12-13"
+  }
+}

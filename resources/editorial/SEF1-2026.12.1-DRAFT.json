@@ -244,7 +244,7 @@
       "number": 2,
       "title": "Logic Gates",
       "coverage": "partial",
-      "gap": "2.2 needs an accessible NAND construction example. In 2.4 the source assumes Boolean notation. The 2.5 practice assumes a working simulator.",
+      "gap": "2.2 and 2.4 need checks of table reading and intermediate signals without diagrams. For 2.5 verify simulator setup and a way to check expectations independently.",
       "resources": [
         {
           "resource": "R92",
@@ -269,15 +269,16 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R110",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Chapter 3, Gate Universality — Constructing the NOT function"
+              "How It Works",
+              "Truth Table"
             ]
           },
-          "purpose": "See it work. Compare the two NAND inverter drawings and the paragraph about joining inputs. Stop before the buffer. Derive and check your own AND circuit.",
+          "purpose": "Start here. Skip the simulator. Follow the two connections that turn NAND into NOT and then AND. Pick one input pair and check both outputs in the table. Leave OR and the formulas for later.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -313,15 +314,15 @@
           ]
         },
         {
-          "resource": "R107",
+          "resource": "R111",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Boolean equations and evaluation order"
+              "Worked Example 2 — Complete a truth table"
             ]
           },
-          "purpose": "Reference. Find the three-input example and follow one input combination through the logical operations. Skip the later algebraic conversions.",
+          "purpose": "Start here. Read ¬B as “flip B” and ∧ as AND. Pick one row. Predict the flipped value, then the final output. Compare both with the completed row and stop there.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -384,7 +385,7 @@
       "number": 3,
       "title": "Registers and Memory",
       "coverage": "partial",
-      "gap": "3.2 lacks an enabled register trace. In 3.3 the selector example omits contention. For 3.4, Hack RAM8 cannot teach the course's selected writes on its own.",
+      "gap": "3.2 uses four bits. Check an eight-bit update. In 3.3 the selector omits conflicting drivers. In 3.4 verify a disabled write in the four-cell design.",
       "resources": [
         {
           "resource": "R104",
@@ -409,15 +410,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R112",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              3
+            "type": "topics",
+            "titles": [
+              "Registers: step-by-step solution"
             ]
           },
-          "purpose": "Reference. Compare Bit and Register in the chip list. Stop before RAM8. Hack uses 16 bits. Use the course for the eight-bit load and hold rules.",
+          "purpose": "Start here. Read D as the incoming bits and Q as the stored bits. Predict Q with load off, then on. Check both edges and the last change to D. Stop before the questions. This example uses four bits.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -453,15 +454,15 @@
           ]
         },
         {
-          "resource": "R89",
+          "resource": "R113",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              3
+            "type": "topics",
+            "titles": [
+              "Worked Example: 16×8 Register Memory"
             ]
           },
-          "purpose": "Reference. Find RAM8 in the chip list. Compare its capacity with the course task. Stop before larger memories. You still need to trace selected writes in your own design.",
+          "purpose": "Start here. Follow the write to word 9. Check what happens to words 8 and 10 and what comes back on the next read. Stop there. Each word holds one byte. Your memory has four words.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -480,8 +481,30 @@
       "number": 4,
       "title": "Arithmetic and ALU",
       "coverage": "partial",
-      "gap": "4.1 needs a shift example. In 4.3 check the final carry at eight bits. 4.4–4.6 need worked examples of result selection, zero detection and debugging.",
+      "gap": "Check lost bits in 4.1 and the eight-bit carry in 4.3. The examples for 4.4–4.6 leave OR selection, unused results and diagnosis across the whole ALU to check.",
       "resources": [
+        {
+          "resource": "R114",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 Binary shifts, Figure 10"
+            ]
+          },
+          "purpose": "Start here. Start with the bits for 13. Move them right twice and fill the empty places with zeros. Compare the remaining bits with Figure 10 and its caption. Stop there. Use unsigned values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bitwise Operations** — Apply NOT, AND, OR, XOR, and shifting to fixed-width patterns."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
         {
           "resource": "R92",
           "role": "reference",
@@ -571,19 +594,64 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R115",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Chapter 9, Multiplexers"
+              "Try a worked example"
             ]
           },
-          "purpose": "Reference. Revisit the first selector symbol. Identify the selection input before comparing possible results in your own circuit. Skip larger selectors.",
+          "purpose": "Start here. Keep 6 and 3 as the inputs. Predict the outputs for ADD, AND and XOR in turn. Check each against the written steps. Stop before the quiz. You can skip the controls.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
             "title": "**ALU Selection** — Combine arithmetic and AND/OR/XOR paths through an explicit result selector; predict its output for each selector setting and identify an incorrect selection."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R116",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Result Flags",
+              "Worked 4-Bit Cases"
+            ]
+          },
+          "purpose": "Start here. Find the zero signal Z for the selected result Y. Compare 7 + 1 with 15 + 1. Cover the flags, then check Z against the four bits kept in each row. Stop after those sums.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Zero Detection** — Derive the zero signal from all bits of the selected eight-bit result, not from unselected inputs or an earlier computation."
+          },
+          "outcomeIds": [
+            "SEF1-O4"
+          ],
+          "assessmentIds": [
+            "SEF1-AS2"
+          ]
+        },
+        {
+          "resource": "R117",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Try a worked example"
+            ]
+          },
+          "purpose": "Start here. Imagine one AND input is stuck at zero. Predict the good and faulty outputs when both inputs should be one. Read the last step to see why changing the other input can hide the fault. Stop before the quiz.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**ALU Debugging** — Compare an independent arithmetic/logic oracle with observed signals to isolate a carry, selector, or zero-detection fault."
           },
           "outcomeIds": [
             "SEF1-O4"
@@ -620,7 +688,7 @@
       "number": 5,
       "title": "Processor Execution",
       "coverage": "partial",
-      "gap": "5.2 and 5.4 need a complete worked state change. Keep the four-byte example separate from the two-byte instruction in 5.3.",
+      "gap": "5.2 uses example control bits. Check the instruction width in 5.3 and the entire preserved state on a fault in 5.4 against the course.",
       "resources": [
         {
           "resource": "R103",
@@ -645,15 +713,15 @@
           ]
         },
         {
-          "resource": "R103",
+          "resource": "R118",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Decode"
+              "Control Signals: step-by-step solution"
             ]
           },
-          "purpose": "Reference. Look at the control unit checklist. Identify which state might change. Stop before the example. The course treats a completed instruction as one change.",
+          "purpose": "Start here. Read RegWrite as permission to change a register. Compare the first bit for ADD and store. Check which operation writes a register at the clock edge. Stop after the store. These bits are internal controls.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -689,15 +757,16 @@
           ]
         },
         {
-          "resource": "R103",
+          "resource": "R119",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Execute"
+              "Try it yourself: Build a paper processor and trace one program, steps 3–4",
+              "Taken-target alignment"
             ]
           },
-          "purpose": "Reference. Compare the arithmetic, memory and branch cases in the first list. Stop there. Use the signed machine rules to decide which changes can happen together.",
+          "purpose": "Start here. In the paper example, x3 names a register. Follow 7 + 5 from the pending box to x3. Check when x3 changes. Read the alignment paragraph and stop. Use SEF1’s two-byte rule in place of this example’s four-byte rule.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -716,7 +785,7 @@
       "number": 6,
       "title": "Instructions and Programs",
       "coverage": "partial",
-      "gap": "Use the course’s shared eight-bit reference machine for 6.2–6.4 and 6.6. For 6.5, optional practice gives the expected output but leaves intermediate steps unexplained.",
+      "gap": "Use the shared machine for 6.2–6.4 and 6.6. The 6.5 trace uses different memory and PC rules. Check a separate two-byte trace including HALT.",
       "resources": [
         {
           "resource": "R91",
@@ -739,6 +808,29 @@
           "assessmentIds": [
             "SEF1-AS4"
           ]
+        },
+        {
+          "resource": "R120",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 6",
+              "Worked example 11 — Tracing a stored program"
+            ]
+          },
+          "purpose": "Start here. Follow the load and addition in Figure 6. Predict when address 7 changes and check each row in example 11. Stop at the end of the table. Here the PC advances by one even at stop. In SEF1 it normally advances by two and stays put at HALT.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Program Tracing** — Hand-assemble and trace short programs instruction by instruction."
+          },
+          "outcomeIds": [
+            "SEF1-O5"
+          ],
+          "assessmentIds": [
+            "SEF1-AS4"
+          ]
         }
       ]
     },
@@ -746,18 +838,18 @@
       "number": 7,
       "title": "Devices and Boot",
       "coverage": "partial",
-      "gap": "Use the mapped-device rules for 7.2. The references for 7.1 and 7.3–7.6 assume prior systems knowledge. A simpler explanation of devices, storage and boot is needed.",
+      "gap": "Check the different device addresses in 7.1 and use the course latches in 7.2. Verify the analogies in 7.3–7.6 without assuming interrupts, a file system or boot software on the course machine.",
       "resources": [
         {
-          "resource": "R105",
+          "resource": "R121",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Memory-mapped I/O in the keyboard example"
+              "Our first program, explanation of STA $0200"
             ]
           },
-          "purpose": "Reference. Find memory-mapped I/O and read the single paragraph on device addresses. Skip the kernel code. The course machine uses its own two device addresses.",
+          "purpose": "Start here. Skip the controls. Find the first store, STA $0200. The dollar sign marks a hexadecimal address. Read which pixel changes and stop before Exercises. SEF1 uses a single display latch at 0xF0.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -771,15 +863,16 @@
           ]
         },
         {
-          "resource": "R96",
+          "resource": "R122",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "20.6 Programmed I/O and 20.7 Interrupt-initiated I/O"
+              "Polling",
+              "Interrupts"
             ]
           },
-          "purpose": "Reference. Read the opening description of each method. Compare who checks for new data. Stop before the next transfer method. The teaching machine has no interrupts.",
+          "purpose": "Start here. Follow the basketball player and the clock. Who keeps checking the time? Who tells the player when time is up in the second example? Stop after that comparison. SEF1 adds no interrupt mechanism.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -793,15 +886,16 @@
           ]
         },
         {
-          "resource": "B4",
-          "role": "optional",
+          "resource": "R123",
+          "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              39
+            "type": "topics",
+            "titles": [
+              "3. Persistent Storage",
+              "File System"
             ]
           },
-          "purpose": "Go deeper. Read the opening of Files and Directories through the first file abstraction. Stop before system calls. This chapter is a PDF about real systems.",
+          "purpose": "Start here. Read about keeping bytes when power goes off. Find flowers.jpg and its size. Explain what the name lets you find again. Stop after the photo example.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -815,15 +909,16 @@
           ]
         },
         {
-          "resource": "R94",
+          "resource": "R124",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Phases of the startup process"
+              "Where Does the OS Live?",
+              "More on Boot Loaders"
             ]
           },
-          "purpose": "Reference. Read only the Windows startup phases table. Compare the first stage with the course initialization rule. Skip all troubleshooting instructions.",
+          "purpose": "Start here. OS means operating system. Use the desk comparison to find where the OS waits while power is off. Follow the startup checks and the handoff. Stop after the first paragraph about boot loaders.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -837,15 +932,15 @@
           ]
         },
         {
-          "resource": "B4",
-          "role": "optional",
+          "resource": "R125",
+          "role": "reference",
           "part": {
-            "type": "chapters",
-            "numbers": [
-              2
+            "type": "topics",
+            "titles": [
+              "Operating Systems, Printing, and Networking"
             ]
           },
-          "purpose": "Go deeper. Read the opening of Introduction to Operating Systems for what an operating system provides. Stop before the code examples. The course machine has no operating system.",
+          "purpose": "Start here. Read the first paragraph about printing. Follow a print request from the application to the printer. Find the driver, the software that talks to the device. Stop before networking.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -864,18 +959,18 @@
       "number": 8,
       "title": "Computer System Integration",
       "coverage": "partial",
-      "gap": "8.1–8.4 need an example joining circuit signals to a trace and a diagnosis. For 8.5, find evidence of consequences for specific people and distinguish inference from recorded facts.",
+      "gap": "For 8.1–8.4 check the latch connections, different instruction bytes, device faults and limits of timing comparisons. For 8.5 check evidence of consequences for specific people.",
       "resources": [
         {
-          "resource": "R89",
+          "resource": "R120",
           "role": "reference",
           "part": {
-            "type": "projects",
-            "numbers": [
-              5
+            "type": "topics",
+            "titles": [
+              "Figure 4 and accompanying description"
             ]
           },
-          "purpose": "Reference. Find Memory, CPU and Computer in the chip list. Stop before the test files. Use your own components and include the course device latches.",
+          "purpose": "Start here. Find the paragraph introducing Figure 4. Follow an address from the processor to memory and data back. Check which register receives an ALU result. Stop at the caption. Use Mapped-device behavior to place the two SEF1 latches.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -889,15 +984,60 @@
           ]
         },
         {
-          "resource": "R93",
-          "role": "practice",
+          "resource": "R125",
+          "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Chronogram"
+              "Figure 6.9 and keyboard explanation"
             ]
           },
-          "purpose": "Try it yourself. If a circuit signal is wrong, locate the first unexpected change. Use the course state rules separately for instruction and device faults.",
+          "purpose": "See it work. Read how the processor checks the keyboard in Figure 6.9. Stop after the status bit. This example uses a wider register with a ready bit. Use the course rules for an unset input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**System Connections** — Link gates, registers, ALU, memory, control, and device latches in an inspectable diagram."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS4"
+          ]
+        },
+        {
+          "resource": "R121",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Our first program, first LDA and STA"
+            ]
+          },
+          "purpose": "Start here. Read the explanation below the simulator. Follow the first load (LDA) into A, the accumulator. Predict which step changes the screen and check the first store (STA). Stop there. Assemble your own bytes using SEF1 Encoding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Program-to-Output Trace** — Follow initialized instruction bytes through state transitions to a device result."
+          },
+          "outcomeIds": [
+            "SEF1-O7"
+          ],
+          "assessmentIds": [
+            "SEF1-AS4"
+          ]
+        },
+        {
+          "resource": "R126",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "10. Hand-Assemble and Load the Test Program",
+              "12. Common Failure Modes"
+            ]
+          },
+          "purpose": "Start here. Read the first fetch checklist. IR holds the instruction. Check which byte arrives first and where the PC ends up. Compare the first two faults in section 12 and stop. Skip the build. Use SEF1 rules for branches and devices.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -911,15 +1051,15 @@
           ]
         },
         {
-          "resource": "R105",
+          "resource": "R120",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Keyboard interrupt handler"
+              "3.3 Cache size"
             ]
           },
-          "purpose": "Reference. Follow a keystroke to the system buffer. Stop before the code sketch. Identify what this real system does beyond the teaching machine.",
+          "purpose": "Start here. Read the opening explanation of a cache, a small store near the processor. Compare a repeated read there with a trip to main memory. Stop before the next section. Check Excluded hardware behavior in SEF1.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
