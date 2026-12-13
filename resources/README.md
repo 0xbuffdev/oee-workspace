@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Reading plans and review status
 
-No reading plan is active for December. The [November guide](../tests/fixtures/2026.11.1/SEF1.md) and [map](../tests/fixtures/2026.11.1/SEF1.json) are regression fixtures. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) and [41-lesson study](editorial/SEF1-LESSON-MAP.md) explain the earlier selection.
+No reading plan is active for December. The [December proposal](editorial/SEF1-2026.12.1-REVIEW.md) lists the free starting route and the checks still needed before publication. The [November guide](../tests/fixtures/2026.11.1/SEF1.md) and [map](../tests/fixtures/2026.11.1/SEF1.json) are regression fixtures. The [activation review](editorial/SEF1-ACTIVATION-REVIEW.md) and [41-lesson study](editorial/SEF1-LESSON-MAP.md) explain the earlier selection.
 
 Use the [December SEF1 course](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) explains the gaps. You can keep your own reading notes in `resources.md`.
 

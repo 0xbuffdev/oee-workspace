@@ -1,0 +1,15 @@
+{
+  "id": "R99",
+  "kind": "article",
+  "title": "Computer History Museum — Personal Computers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.computerhistory.org/brochures/personal-computers/",
+    "notes": "Public HTML introduction. The linked brochure scans and PDFs are optional and may need accessible alternatives."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The exhibit introduction describes individual use and identifies examples of microprocessor-based systems from 1977. Its examples cannot establish who had access.",
+    "checkedOn": "2026-12-13"
+  }
+}

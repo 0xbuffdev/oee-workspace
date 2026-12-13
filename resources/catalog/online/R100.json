@@ -1,0 +1,15 @@
+{
+  "id": "R100",
+  "kind": "article",
+  "title": "Information Processing Society of Japan Computer Museum — NEC PC-8001",
+  "access": {
+    "mode": "free",
+    "url": "https://museum.ipsj.or.jp/en/computer/personal/0001.html",
+    "notes": "Public English HTML. Read the description of the base configuration and optional devices. No software or hardware is needed."
+  },
+  "verification": {
+    "status": "verified",
+    "basis": "The museum identifies the May 1979 announcement, built-in keyboard, ROM software and optional peripherals. The specifications alone cannot establish adoption or affordability.",
+    "checkedOn": "2026-12-13"
+  }
+}
