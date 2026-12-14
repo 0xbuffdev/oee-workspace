@@ -36,7 +36,10 @@ def build(output):
         if path.resolve(strict=True) != path or not path.is_file():
             raise ValueError("unsafe installer input: " + name)
         key = "__main__.py" if name == "scripts/installer.py" else "app/" + name
-        entries[key] = path.read_bytes().replace(b"\r\n", b"\n")
+        data = path.read_bytes()
+        # Binary assets (favicon.ico) keep exact bytes: CRLF folding would
+        # corrupt ICO entry lengths and embedded PNG CRCs.
+        entries[key] = data if name.endswith(".ico") else data.replace(b"\r\n", b"\n")
     manifest = {key: sha256(data).hexdigest() for key, data in entries.items()}
     entries["files.json"] = json.dumps(manifest, sort_keys=True).encode()
     # Stored entries avoid platform-dependent compression and timestamps.

@@ -57,6 +57,9 @@ class InstallerTests(unittest.TestCase):
             for name in names:
                 self.assertFalse(any(part in name for part in (
                     "tests/", "editorial/", "__pycache__", ".git/", "notes/", ".pem", ".whl")))
+            # Binary assets round-trip byte-exact (no CRLF folding in build).
+            self.assertEqual(archive.read("app/oee_workspace/favicon.ico"),
+                             (ROOT / "oee_workspace" / "favicon.ico").read_bytes())
         installer["unpack"](other, self.home / "app")
 
     def test_corruption_and_unsafe_members_rejected(self):
