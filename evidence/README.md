@@ -1,12 +1,27 @@
 # Keep evidence of an assessment
 
-Open a course outline and select an assessment. Read the work, criteria and evidence it calls for. Choose **Start a new attempt** when you're ready to record your work. Each attempt has its own ID, so you can keep several tries at the same assessment.
+An attempt is a record of one try at an assessment. You can save your work before anyone has reviewed it. Each attempt has its own ID, so a second try leaves the first one in place.
 
-**Evidence** lists your attempts. Select the ones you want to share, give the export a new filename and choose **Write local JSON export**. Open the file in `exports/` and review it before sharing. It contains the records you selected, including text you wrote. Send supporting files separately if the reviewer needs them. Workspace uploads nothing.
+## Save a practice attempt
+
+1. Open the course outline, choose an assessment such as **SEF1-AS1** and read what you need to make and how someone will review it.
+2. Choose **Start a new attempt**. Check which outcomes this attempt covers.
+3. Under **Add evidence**, enter the path to a file you already saved in your study folder, such as `notes/first.md`. Describe what you observed and choose **Add evidence**.
+4. Check **Attached local files** and **Observations**. You can leave the attempt unevaluated.
+
+## Export just the attempts you choose
+
+1. Open **Evidence** and choose **All records**. Workspace starts with every valid attempt checked. Filtering the list doesn't limit the export.
+2. For each attempt you want to leave out, clear its checkbox in **both** the list of records and **Export selected attempts**. Match the first eight characters of the ID to find the same attempt in both places.
+3. Review the checkboxes before you export. A check in either place includes the attempt. The count above the boxes can stay the same when you clear them.
+4. Enter a new filename such as `practice.json` and choose **Write local JSON export**. If that name is already in use, choose another. Workspace keeps the earlier file.
+5. Open `exports/practice.json` in your study folder with a text editor. Check the attempt IDs and read the text before sharing it. If you wanted one attempt, confirm the file contains only that one.
+
+The JSON file contains your selected records, including your observations and references to local files. Workspace uploads nothing. Share supporting files separately if a reviewer needs them.
 
 ## Read the assessment requirements
 
-The [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/spec/evidence-rules.md) and the signed course define the requirements. The **Manual review required** notice means you need to read the full course, its shared rules and any linked briefs. Toolkit 0.3.0 supplies no reviewed line ranges for this release.
+The [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/spec/evidence-rules.md) and the signed course define the requirements. The **Manual review required** notice means you need to read the full course, its shared rules and any linked briefs. For this release, Toolkit 0.3.0 provides the source documents without highlighting which lines apply.
 
 For example, SEF1 requires AS1, AS2 and AS4. For AS4, outcome SEF1-O8 asks you to connect a historical change to your own diagram or trace. Check which sources you need and explain which effects they document and which you inferred.
 
@@ -21,13 +36,13 @@ The second command returns JSON with the original Markdown and source details. R
 
 ## Create, check and export
 
-To start an attempt from the terminal, run the following command once for each new attempt.
+If you prefer the terminal, run this command once for each new attempt.
 
 ```sh
 oee-workspace evidence init --course SEF1 --assessment SEF1-AS1 --dest .
 ```
 
-Copy the ID from the filename. [Attach your work](../docs/CLI-SETUP.md#read-requirements-and-save-an-attempt), then replace `ATTEMPT-UUID` below with that ID. Choose a fresh output name for each export.
+Copy the ID from the filename, leaving off `.json`. [Attach your work](../docs/CLI-SETUP.md#read-requirements-and-save-an-attempt), then replace `ATTEMPT-UUID` below with that ID. Choose a fresh output name for each export.
 
 ```sh
 oee-workspace evidence check --path evidence/SEF/SEF1/SEF1-AS1/ATTEMPT-UUID.json --dest .

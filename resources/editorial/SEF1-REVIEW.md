@@ -1,8 +1,8 @@
-# November SEF1 resource research
+# SEF1 resource research for curriculum 2026.11.1
 
-This is **not an active resource map**. Use the [December proposal](SEF1-2026.12.1-REVIEW.md) for the current course.
+This is **not an active resource map**. For curriculum 2026.12.1, see the [proposed reading plan](SEF1-2026.12.1-REVIEW.md).
 
-The module review began on 20 November 2026 at OEE commit `67416343f3eab17ada5d3c79ae6cc782524c29ff`. The [41-lesson study](SEF1-LESSON-MAP.md) and [2 December export check](SEF1-LESSON-MAP.md#signed-release-export-checkpoint-2026-12-02) record the course identifiers and evidence available at the time.
+The module review began on 2026-11-20 at OEE commit `67416343f3eab17ada5d3c79ae6cc782524c29ff`. The [41-lesson study](SEF1-LESSON-MAP.md) and [export check on 2026-12-02](SEF1-LESSON-MAP.md#signed-release-export-checkpoint-2026-12-02) record the course identifiers and evidence available at the time.
 
 Nand to Tetris teaches the 16-bit Hack computer. SEF1 uses its own eight-bit architecture. The [activation review](SEF1-ACTIVATION-REVIEW.md) explains where the two differ and which examples were useful.
 
