@@ -50,6 +50,8 @@ FORMS = {
     "export": ("filename", "attempt"),
     "theme": ("theme", None),
     "search": ("q", None),
+    "catalog-filter": ("q", None),
+    "notes-filter": ("q", None),
 }
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
 ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
@@ -161,6 +163,26 @@ def checkbox(name, value, label, *, checked=False, input_class="", label_class="
 
 def topic_route(course, module, lesson) -> str:
     return f"topic/{course}/{module}/{lesson}"
+
+
+def decode_path_term(encoded_term) -> str | None:
+    """Decode a search/filter path segment (same rules as quick_jump terms).
+
+    The decoded term is only matched against text and escaped into messages,
+    never used as a filesystem path, so an encoded slash is harmless.
+    """
+    if "/" in encoded_term:
+        return None
+    term = unquote(encoded_term)
+    if quote(term, safe="") != encoded_term or not term.strip() or len(term) > 120:
+        return None
+    return term.strip()
+
+
+def matches_tokens(term, text) -> bool:
+    """Every whitespace-separated token of term appears in text (case-insensitive)."""
+    folded = str(text).casefold()
+    return all(token in folded for token in term.casefold().split())
 
 
 def lesson_sequence(course):
@@ -364,8 +386,7 @@ class Browser:
             f'<a href="{scope}search" aria-label="Quick jump to course, topic, note, or attempt" '
             'class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs cursor-pointer '
             'transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-muted">'
-            f'{icon("search", 13)}<span class="hidden sm:inline">Jump</span>'
-            '<kbd class="hidden sm:inline-block font-mono text-[10px] px-1 py-0.5 rounded-md border oee-subtle oee-muted">/</kbd></a>'
+            f'{icon("search", 13)}<span class="hidden sm:inline">Jump</span></a>'
             f'<form method="post" action="{scope}theme">{csrf}{hidden("theme", next_theme)}'
             '<button type="submit" class="inline-flex items-center gap-1.5 h-8 px-2 rounded-md border text-xs '
             'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-text" '
@@ -652,7 +673,7 @@ class Browser:
         return panel("The required outcome decisions have been recorded.",
                      "Review course assessments", "course/" + code)
 
-    def catalog(self, program_key=None) -> tuple[str, str] | None:
+    def catalog(self, program_key=None, *, filter_term=None) -> tuple[str, str] | None:
         document = self.study().catalog()
         all_programs = document["programs"] if isinstance(document.get("programs"), list) else []
         try:
@@ -691,6 +712,9 @@ class Browser:
         sections = []
         for program in programs:
             courses = [course for course in program.get("courses", []) if isinstance(course, dict)]
+            if filter_term:
+                courses = [course for course in courses
+                           if matches_tokens(filter_term, f"{course.get('code', '')} {course.get('title', '')}")]
             if not courses:
                 continue
             rows = ""
@@ -732,15 +756,21 @@ class Browser:
                 f'<p class="text-xs m-0 oee-muted">{esc(summary)}</p></div>'
                 f'<ol class="list-none m-0 p-0 divide-y oee-line">{rows}</ol></section>')
         if not sections:
-            sections = ['<div class="oee-panel p-6 text-sm oee-muted">No courses match &ldquo;&rdquo;.</div>']
-        # The prototype's header filter is client-side; here it submits to the
-        # server-side jump search (see quick_jump). Filtering only the catalog
-        # by text is a post-port update.
+            if filter_term:
+                empty_text = f'No courses match &ldquo;{esc(filter_term)}&rdquo;.'
+            elif program_key:
+                empty_text = "No courses in this program."
+            else:
+                empty_text = "No courses available."
+            sections = [f'<div class="oee-panel p-6 text-sm oee-muted">{empty_text}</div>']
+        # Server-side equivalent of the prototype's client-side header filter:
+        # submitting reloads this page filtered (see catalog/filter/<term>).
         filter_form = (
-            f'<form method="post" action="{self.server.scope}search"><div class="relative w-full md:w-72">'
+            f'<form method="post" action="{self.server.scope}catalog-filter"><div class="relative w-full md:w-72">'
             + icon("search", 14, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="search" name="q" maxlength="120" required placeholder="Filter courses by code or title…" '
+              f'value="{esc(filter_term or "")}" '
               'aria-label="Filter courses by code or title" class="w-full pl-8 pr-3 py-1.5 text-sm">'
             + '</div></form>')
         body = ('<div class="space-y-4">'
@@ -1316,7 +1346,7 @@ class Browser:
         parts.append("</div>")
         return "".join(parts)
 
-    def notes_view(self, filename=None, *, creating=False, preview=False) -> tuple[str, str]:
+    def notes_view(self, filename=None, *, creating=False, preview=False, filter_term=None) -> tuple[str, str]:
         try:
             view = self.study().resume(include_resource_notice=False)
             state, study_revision = view["state"], view["revision"]
@@ -1325,6 +1355,8 @@ class Browser:
         work = state.get("work") if isinstance(state.get("work"), list) else []
         selection = state.get("selection") if isinstance(state.get("selection"), dict) else None
         names = self._note_names()
+        displayed = ([name for name in names if matches_tokens(filter_term, name)]
+                     if filter_term else list(names))
         scope = self.server.scope
         loaded = {}
         for name in names:
@@ -1343,16 +1375,16 @@ class Browser:
                 loaded[filename] = (raw, content)
                 selected = filename
         elif loaded:
-            selected = next(name for name in names if name in loaded)
-        elif names:
-            _raw, selected_error = self._note_content(names[0])
+            selected = next((name for name in displayed if name in loaded), None)
+        elif displayed:
+            _raw, selected_error = self._note_content(displayed[0])
 
         def linked_count(name):
             return sum(1 for entry in work
                        if isinstance(entry, dict) and entry.get("path") == f"notes/{name}")
 
         rows = ""
-        for name in names:
+        for name in displayed:
             active = not creating and selected == name
             if name in loaded:
                 content = loaded[name][1]
@@ -1377,15 +1409,18 @@ class Browser:
                 '<div class="text-[11px] mt-0.5 flex items-center justify-between gap-2 oee-muted">'
                 f'<span class="truncate">{esc(first_line)}</span>{link_html}</div></a>')
         if not rows:
-            rows = ('<p class="p-4 text-xs m-0 oee-muted">No notes match this filter.</p>'
-                    if names else
-                    '<p class="p-4 text-xs m-0 oee-muted">No notes match this filter.</p>')
+            if filter_term:
+                rows = (f'<p class="p-4 text-xs m-0 oee-muted">No notes match '
+                        f'&ldquo;{esc(filter_term)}&rdquo;.</p>')
+            else:
+                rows = '<p class="p-4 text-xs m-0 oee-muted">No notes in this folder yet.</p>'
         filter_form = (
-            f'<form method="post" action="{scope}search">'
+            f'<form method="post" action="{scope}notes-filter">'
             '<div class="p-2.5 border-b oee-line"><div class="relative">'
             + icon("search", 13, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="search" name="q" maxlength="120" required placeholder="Filter notes…" '
+              f'value="{esc(filter_term or "")}" '
               'aria-label="Filter notes" class="w-full pl-8 pr-2.5 py-1 text-xs">'
             + '</div></div></form>')
         left_pane = (
@@ -1408,7 +1443,7 @@ class Browser:
                     + '<label class="block text-xs font-semibold">'
                       '<span class="flex items-center justify-between"><span>Markdown text</span>'
                       f'<span class="font-mono tabular-nums text-[11px] oee-muted">'
-                      f'0 / {NOTE_BYTES} UTF-8 bytes</span></span>'
+                      f'Max {NOTE_BYTES} UTF-8 bytes</span></span>'
                       '<textarea name="text" rows="12" placeholder="# Topic summary&#10;&#10;Write down what you '
                       'understood or one question to verify…" class="mt-1 w-full p-2.5 text-xs leading-relaxed">\n</textarea></label>'
                     + '<div class="flex items-center justify-end gap-2">'
@@ -1464,14 +1499,18 @@ class Browser:
                   '<p class="text-[11px] m-0 oee-muted">Saved locally in '
                   f'<code class="oee-code-inline">notes/{esc(selected)}</code>. Use a local text editor '
                   'for larger or nested notes.</p>'
-                + ('<button type="button" class="oee-btn" disabled>Save note</button>' if preview else
+                + ('' if preview else
                    '<button type="submit" class="oee-btn">Save note</button>') + '</div>')
             editor_form = editor_html if preview else self.post_form(
                 "edit-note", editor_html, form_attrs=' class="space-y-3"',
                 filename=selected, revision=sha256(raw).hexdigest())
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
                           + toolbar + editor_form + '</section>')
-        elif names:
+        elif filter_term and not displayed:
+            right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
+                          f'<p class="text-sm m-0 oee-muted">No notes match '
+                          f'&ldquo;{esc(filter_term)}&rdquo;.</p></section>')
+        elif displayed:
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
                           f'<p role="alert" class="oee-alert text-xs m-0">{esc(selected_error or "This note cannot be opened here.")}</p>'
                           '</section>')
@@ -1728,21 +1767,15 @@ class Browser:
             + '</section>')
         export_panel = ""
         if eligible:
-            checks = "".join(
-                f'<label class="flex items-center gap-2 text-xs font-normal cursor-pointer py-0.5">'
-                f'<input type="checkbox" name="attempt" value="{esc(row["attemptId"])}" checked '
-                f'class="w-3.5 h-3.5 shrink-0"> <span class="font-mono truncate">'
-                f'{esc(row["assessmentId"])} · {esc(str(row["attemptId"])[:8])}…</span></label>'
-                for row in eligible)
+            # Single checkbox set: the attempt rows are the only inputs, so
+            # ticking/unticking there is the one selection the server sees.
             export_panel = (
                 '<aside class="lg:col-span-4 space-y-3"><section class="oee-panel p-4 space-y-3">'
                 '<div><h2 class="text-sm font-bold m-0">Export selected attempts</h2>'
                 '<p class="text-xs m-0 mt-1 leading-relaxed oee-muted">'
-                f'Creates a new local JSON file in <code class="oee-code-inline">exports/</code> with the '
-                f'selected records. {esc(EXPORT_PRIVACY_NOTICE)}</p></div>'
-                '<fieldset class="p-2.5 rounded-md border m-0 space-y-1.5 oee-subtle">'
-                f'<legend class="text-xs font-semibold px-1">Selected attempts ({len(eligible)}/{len(eligible)})</legend>'
-                f'{checks}</fieldset>'
+                f'Tick attempts in the list to include them. Creates a new local JSON file '
+                f'in <code class="oee-code-inline">exports/</code> with the selected records. '
+                f'{esc(EXPORT_PRIVACY_NOTICE)}</p></div>'
                 + field("filename", "Export filename", required=True, value="evidence.json",
                         placeholder="evidence.json", label_class="block text-xs font-semibold",
                         control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
@@ -1754,9 +1787,8 @@ class Browser:
         grid = ('<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">'
                 + listing + export_panel + '</div>')
         if eligible:
-            # One form wraps records + export panel so the prototype's synced
-            # row/panel checkboxes submit as one selection (deduplicated in
-            # post(), mirroring the prototype's selected-ID set).
+            # One form wraps records + export panel so the row checkboxes
+            # submit together with the panel's filename and export button.
             grid = (f'<form method="post" action="{scope}export">'
                     + hidden("csrf", self.server.csrf) + grid + '</form>')
         body = ('<div class="space-y-4"><div>'
@@ -2081,7 +2113,7 @@ class Browser:
             + '</form>'
             f'<div class="max-h-72 overflow-y-auto p-1.5">{rows}</div>'
             '<div class="px-3 py-1.5 border-t flex items-center justify-between text-[11px] oee-subtle oee-muted">'
-            '<span>Up/Down to select · Enter to open</span><span>Esc to close</span></div>'
+            '<span>Tab to move · Enter to open</span></div>'
             '</div></div>')
         return "Quick jump", body
 
@@ -2093,6 +2125,9 @@ class Browser:
             return done(self.home(), "home")
         if route == "catalog":
             return done(self.catalog(), "catalog")
+        if route.startswith("catalog/filter/"):
+            term = decode_path_term(route[len("catalog/filter/"):])
+            return done(self.catalog(filter_term=term), "catalog") if term is not None else None
         if route.startswith("catalog/"):
             key = route[8:]
             if re.fullmatch(r"[a-z]{2,6}", key):
@@ -2102,6 +2137,9 @@ class Browser:
             return done(self.notes_view(), "notes")
         if route == "notes/new":
             return done(self.notes_view(creating=True), "notes")
+        if route.startswith("notes/filter/"):
+            term = decode_path_term(route[len("notes/filter/"):])
+            return done(self.notes_view(filter_term=term), "notes") if term is not None else None
         if route == "evidence":
             return done(self.evidence(), "evidence")
         if route.startswith("evidence/"):
@@ -2131,6 +2169,14 @@ class Browser:
         return None
 
     def post(self, action, form, selected) -> tuple[str, str]:
+        if action in ("catalog-filter", "notes-filter"):
+            term = form["q"].strip()
+            base = "catalog" if action == "catalog-filter" else "notes"
+            if not term:
+                return base, "Enter something to filter by."
+            if len(term) > 120:
+                invalid("Keep the filter within 120 characters.", "WSB001")
+            return base + "/filter/" + quote(term, safe=""), ""
         if action == "search":
             term = form["q"].strip()
             if not term:
@@ -2185,9 +2231,9 @@ class Browser:
             result = operations.create_attempt(self.root, form["course"], form["assessment"], **self.options)
             return "attempt/" + result["path"].stem, "New attempt created."
         if action == "export":
-            # The evidence page submits one value per synced checkbox (row and
-            # panel), so deduplicate like the prototype's selected-ID set. The
-            # operations layer still rejects duplicate IDs for direct callers.
+            # Row checkboxes submit one value per selected attempt; deduplicate
+            # defensively. The operations layer still rejects duplicate IDs
+            # for direct callers.
             selected = list(dict.fromkeys(selected))
             result = operations.export_attempts(self.root, selected, note_path(form["filename"], ".json"),
                                                 **self.options)

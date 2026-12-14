@@ -569,6 +569,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn('aria-current="page"', home)
         self.assertIn('<details class="md:hidden oee-menu">', home)
         self.assertIn(f'href="{self.server.scope}search"', home)
+        self.assertNotIn("<kbd", home)
         self.assertIn("Local Study Session", home)
         self.assertIn("topics recorded", home)
         self.assertIn("Programs &amp; starting courses", home)
@@ -580,6 +581,34 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Demystifying the Computer System", filtered)
         self.assertNotIn(f'{self.server.scope}course/APP1"', filtered)
         self.assertEqual(self.get("catalog/bogus")[0], 404)
+        self.assertIn(f'action="{self.server.scope}catalog-filter"',
+                      self.get("catalog")[2])
+        filtered_catalog = self.follow(self.submit("catalog-filter", q="Demystifying"))
+        self.assertIn("Demystifying the Computer System", filtered_catalog)
+        self.assertNotIn(f'{self.server.scope}course/APP1"', filtered_catalog)
+        empty_catalog = self.follow(self.submit("catalog-filter", q="zzzznope"))
+        self.assertIn("No courses match &ldquo;zzzznope&rdquo;.", empty_catalog)
+        self.assertEqual(self.get("catalog/filter/a/b")[0], 404)
+
+        empty_notes = self.get("notes")[2]
+        self.assertIn("No notes in this folder yet.", empty_notes)
+        self.assertNotIn("No notes match this filter.", empty_notes)
+        self.follow(self.submit("new-note", filename="alpha.md", text="# Alpha"))
+        self.follow(self.submit("new-note", filename="beta.md", text="# Beta"))
+        self.assertIn(f'action="{self.server.scope}notes-filter"', self.get("notes")[2])
+        filtered_notes = self.follow(self.submit("notes-filter", q="alpha"))
+        self.assertIn("alpha.md", filtered_notes)
+        self.assertNotIn("beta.md", filtered_notes)
+        status, _, unmatched_notes = self.get("notes/filter/zzzznope")
+        self.assertEqual(status, 200)
+        self.assertIn("No notes match &ldquo;zzzznope&rdquo;.", unmatched_notes)
+        self.assertEqual(self.get("notes/filter/a/b")[0], 404)
+        creating = self.get("notes/new")[2]
+        self.assertIn("Max 4096 UTF-8 bytes", creating)
+        self.assertNotIn("0 / 4096", creating)
+        preview = self.get("notes/alpha.md/preview")[2]
+        self.assertNotIn("Save note", preview)
+        self.assertIn(">Save note</button>", self.get("notes/alpha.md")[2])
 
         _, _, course = self.get("course/SEF1")
         self.assertIn("Course outline", course)
@@ -602,10 +631,18 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(">Topics<", found)
         empty = self.follow(self.submit("search", q="zzzznope"))
         self.assertIn("No matching courses, topics, notes, or evidence records.", empty)
+        self.assertIn("Tab to move · Enter to open", palette)
+        self.assertNotIn("Up/Down to select", palette)
+        self.assertNotIn("Esc to close", palette)
 
         first = self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1")
         attempt_id = first[1]["Location"].rsplit("/", 1)[1]
         self.assertIn(attempt_id, self.get("evidence/unevaluated")[2])
+        evidence_page = self.get("evidence")[2]
+        # One checkbox set only (the rows); no duplicate panel inputs or count.
+        self.assertEqual(evidence_page.count(f'value="{attempt_id}"'), 1)
+        self.assertNotIn("Selected attempts (", evidence_page)
+        self.assertIn("Tick attempts in the list to include them.", evidence_page)
         self.assertNotIn(f'{self.server.scope}attempt/{attempt_id}', self.get("evidence/met")[2])
         self.assertEqual(self.get("evidence/bogus")[0], 404)
 
@@ -703,8 +740,8 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Review user-authored text for private data", export)
         self.assertEqual(self.submit("export", attempt=first_id, filename="../unconfined.json")[0], 422)
-        # The page submits one value per synced checkbox (row + panel), so a
-        # duplicated value is one selection, exported once. Direct callers of
+        # A duplicated checkbox value is one selection, exported once (the
+        # browser deduplicates defensively). Direct callers of
         # operations.export_attempts still reject duplicate IDs.
         deduped = self.follow(self.submit("export", attempt=[first_id, first_id], filename="bad.json"))
         self.assertIn("Exported 1 attempt record(s) to exports/bad.json.", deduped)
