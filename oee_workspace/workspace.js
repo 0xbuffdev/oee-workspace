@@ -4,7 +4,9 @@
  * Server-rendered pages remain the source of truth and work without this
  * script. When enhanced, same-origin links and POST forms fetch the next
  * page and swap header/main/footer in place instead of reloading the
- * document. Pairing, stop, and export keep their native submissions. */
+ * document. Pairing, stop, and export keep their native submissions.
+ * Requests still running after a short delay show the global loading
+ * indicator from the server-rendered layout. */
 (function () {
   if (!window.fetch || !window.DOMParser || !window.history ||
       typeof window.history.pushState !== "function") {
@@ -12,8 +14,10 @@
   }
   const PARTIAL = "X-OEE-Partial";
   const EXCLUDED = ["session", "stop", "export"];
+  const LOADING_DELAY_MS = 300;
   let pending = false;
   let dirty = false;
+  let loadingTimer = null;
   const scrollByUrl = {};
 
   function scopePrefix() {
@@ -34,6 +38,30 @@
 
   function excluded(url) {
     return EXCLUDED.indexOf(firstSegment(url)) >= 0;
+  }
+
+  function showLoadingSoon() {
+    hideLoading();
+    loadingTimer = window.setTimeout(function () {
+      loadingTimer = null;
+      const loading = document.getElementById("oee-loading");
+      if (loading) {
+        loading.hidden = false;
+      }
+      document.body.setAttribute("aria-busy", "true");
+    }, LOADING_DELAY_MS);
+  }
+
+  function hideLoading() {
+    if (loadingTimer !== null) {
+      window.clearTimeout(loadingTimer);
+      loadingTimer = null;
+    }
+    const loading = document.getElementById("oee-loading");
+    if (loading) {
+      loading.hidden = true;
+    }
+    document.body.removeAttribute("aria-busy");
   }
 
   function leaveDirtyNote() {
@@ -110,6 +138,7 @@
       return;
     }
     pending = true;
+    showLoadingSoon();
     const previousUrl = location.href;
     const previousPath = location.pathname;
     scrollByUrl[previousUrl] = window.scrollY;
@@ -129,6 +158,7 @@
     } catch (error) {
       location.assign(url.href);
     } finally {
+      hideLoading();
       pending = false;
     }
   }
@@ -142,6 +172,7 @@
       return;
     }
     pending = true;
+    showLoadingSoon();
     const previousPath = location.pathname;
     const activeName = document.activeElement &&
       document.activeElement.name ? document.activeElement.name : "";
@@ -173,6 +204,7 @@
     } catch (error) {
       form.submit();
     } finally {
+      hideLoading();
       pending = false;
     }
   }

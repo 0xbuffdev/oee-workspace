@@ -454,12 +454,18 @@ def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="
                   if notice else "")
         script = (f'<script src="{esc(scope)}workspace.js" defer></script>'
                   if scope else "")
+        loading = ('<div id="oee-loading" class="oee-loading" role="status" '
+                   'aria-live="polite" hidden>'
+                   '<span class="oee-loading-pill">'
+                   '<span class="oee-loading-spinner" aria-hidden="true"></span>'
+                   '<span>Loading&hellip;</span></span></div>'
+                   if scope else "")
         return (
             f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}{script}'
             f'<title>{esc(title)}</title></head><body>'
             f'<div class="min-h-dvh flex flex-col">'
-            f'<a class="skip-link" href="#main">Skip to content</a>'
+            f'<a class="skip-link" href="#main">Skip to content</a>{loading}'
             f'{nav}'
             f'<main id="main" tabindex="-1" class="flex-1 w-full max-w-[78rem] mx-auto px-3 sm:px-5 py-4 sm:py-5">'
             f'{status}{body}</main>{footer}</div></body></html>'

@@ -625,8 +625,13 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("connect-src 'self'", headers["Content-Security-Policy"])
         self.assertIn("X-OEE-Partial", script)
         self.assertIn("pushState", script)
+        # Slower enhanced requests get the delayed global loading indicator.
+        self.assertIn("LOADING_DELAY_MS = 300", script)
+        self.assertIn("oee-loading", script)
         _, _, home = self.get("")
         self.assertIn(f'<script src="{self.server.scope}workspace.js" defer></script>', home)
+        self.assertIn('id="oee-loading" class="oee-loading" role="status"', home)
+        self.assertIn('class="oee-loading-spinner"', home)
         # A partial POST renders the redirect target directly (no 303), with
         # the target named for history, and consumes the notice exactly once.
         status, headers, page = self.form(
@@ -683,6 +688,8 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("--line: light-dark(#94826e, #88796b)", style)
         self.assertIn("border: 1px solid var(--line)", style)
         self.assertIn("@keyframes oee-status-dismiss", style)
+        self.assertIn(".oee-loading", style)
+        self.assertIn("@keyframes oee-loading-spin", style)
         self.assertIn("prefers-reduced-motion: no-preference", style)
         # Markdown preview semantics + platform-style tiny scrollbars.
         self.assertIn(".oee-md", style)
