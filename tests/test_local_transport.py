@@ -144,6 +144,7 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Max-Age=0", headers["Set-Cookie"])
         self.assertIn("Workspace stopped", html)
+        self.assertNotRegex(html, r"(?i)\sstyle\s*=|<style\b")
         self.thread.join(2)
         self.assertFalse(self.thread.is_alive())
         self.assertIsNone(self.server.session)
@@ -526,6 +527,27 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 303)
         self.assertEqual(headers["Location"], self.server.scope)
 
+    def test_browser_views_use_only_the_allowed_local_stylesheet(self):
+        # The browser silently drops style attributes under the session policy.
+        # Exercise populated rows as well as the shared header and footer.
+        self.follow(self.submit("new-note", filename="study.md", text="# Topic"))
+        attempt = self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1")
+        self.assertEqual(attempt[0], 303)
+        attempt_path = attempt[1]["Location"][len(self.server.scope):]
+        for path in ("", "catalog/sef", "course/SEF1", "topic/SEF1/1/1", "notes/new",
+                     "notes/study.md", "notes/study.md/preview", "evidence/unevaluated",
+                     "assessment/SEF1-AS1", attempt_path, "search"):
+            with self.subTest(path=path):
+                status, headers, html = self.get(path)
+                self.assertEqual(status, 200)
+                policy = headers["Content-Security-Policy"]
+                self.assertIn("style-src 'self'", [rule.strip() for rule in policy.split(";")])
+                self.assertNotIn("unsafe-inline", policy)
+                self.assertIn(f'rel="stylesheet" href="{self.server.scope}workspace.css"', html)
+                self.assertNotRegex(html, r"(?i)\sstyle\s*=|<style\b")
+                if path.endswith("/preview"):
+                    self.assertNotIn(f'action="{self.server.scope}edit-note"', html)
+
     def test_figma_design_port_header_sidebar_search_and_css(self):
         _, _, style = self.get("workspace.css")
         # The design's own index.css, compiled with Tailwind v4: its tokens
@@ -538,9 +560,14 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(r".max-w-\[78rem\]", style)
         self.assertIn(":focus-visible", style)
         self.assertNotIn("--brand-orange", style)
+        self.assertIn(".oee-nav[aria-current]", style)
+        self.assertIn(".oee-menu[open]", style)
+        self.assertIn(".oee-drawer::backdrop", style)
+        self.assertIn(".oee-progress", style)
 
         _, _, home = self.get("")
         self.assertIn('aria-current="page"', home)
+        self.assertIn('<details class="md:hidden oee-menu">', home)
         self.assertIn(f'href="{self.server.scope}search"', home)
         self.assertIn("Local Study Session", home)
         self.assertIn("topics recorded", home)
@@ -557,6 +584,11 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         _, _, course = self.get("course/SEF1")
         self.assertIn("Course outline", course)
         self.assertIn("topics with recorded activity", course)
+        self.assertIn('<progress class="oee-progress', course)
+        self.assertIn('popovertarget="course-outline"', course)
+        self.assertIn('id="course-outline" popover', course)
+        self.assertIn('popovertargetaction="hide"', course)
+        self.assertIn("Module 1 · Bits and Representation", course)
         _, _, topic = self.get("topic/SEF1/1/1")
         self.assertIn("First topic in course", topic)
         self.assertIn("Next in outline", topic)
