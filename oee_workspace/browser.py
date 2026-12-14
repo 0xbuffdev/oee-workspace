@@ -154,7 +154,7 @@ def choices(name, label, options, selected=None, *, label_class="", control_clas
     return f'<label{label_attr}>{esc(label)}<select name="{name}"{control_attr}>{entries}</select></label>'
 
 
-def checkbox(name, value, label, *, checked=False, input_class="", label_class="inline-flex items-center gap-1.5 text-xs font-mono cursor-pointer") -> str:
+def checkbox(name, value, label, *, checked=False, input_class="", label_class="inline-flex items-center gap-1.5 py-1 text-xs font-mono cursor-pointer") -> str:
     flags = " checked" if checked else ""
     cls_attr = f' class="{esc(input_class)}"' if input_class else ""
     return (f'<label class="{esc(label_class)}"><input type="checkbox" name="{name}" '
@@ -230,12 +230,15 @@ def read_note(root: Path, relative: Path) -> tuple[bytes, str]:
 
 def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="") -> str:
     style = f'<link rel="stylesheet" href="{esc(scope)}workspace.css">' if scope else ""
+    icon = (f'<link rel="icon" href="{esc(scope)}favicon.ico" sizes="16x16 32x32 48x48">'
+            '<meta name="color-scheme" content="light dark">')
     if nav:
-        status = (f'<div role="status" class="oee-notice mb-4 text-sm"><span>{esc(notice)}</span></div>'
+        status = (f'<div role="status" class="oee-notice oee-status mb-4 text-sm">'
+                  f'<span>{esc(notice)}</span></div>'
                   if notice else "")
         return (
             f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}'
             f'<title>{esc(title)}</title></head><body>'
             f'<div class="min-h-dvh flex flex-col">'
             f'<a class="skip-link" href="#main">Skip to content</a>'
@@ -245,7 +248,7 @@ def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="
         )
     return (
         f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
-        f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}'
         f'<title>{esc(title)}</title></head><body><a class="skip-link" href="#main">Skip to content</a>'
         f'<main id="main" tabindex="-1" class="flex-1 w-full max-w-[78rem] mx-auto px-3 sm:px-5 py-4 sm:py-5">'
         f'{body}</main></body></html>'
@@ -376,7 +379,9 @@ class Browser:
             '<div class="oee-topbar max-w-[78rem] mx-auto px-3 sm:px-5 h-12 flex items-center gap-2">'
             f'<a href="{scope}" class="flex items-center gap-2 px-1.5 py-1 rounded-md text-left cursor-pointer '
             'border-0 bg-transparent hover:bg-[var(--surface-subtle)] transition-colors oee-text">'
-            '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold tracking-tight oee-brand">OEE</span>'
+            '<svg class="oee-logo w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path class="oee-logo-front" d="M2.5 22.5V16h6v-5h6v-5h6v16.5Z"/>'
+            '<path class="oee-logo-top" d="M2.5 16h6v2.6h-6zM8.5 11h6v2.6h-6zM14.5 6h6v2.6h-6z"/></svg>'
             '<span class="font-semibold text-sm tracking-tight whitespace-nowrap">Workspace</span>'
             '<span class="hidden xl:inline-block font-mono text-[11px] px-1.5 py-0.5 rounded-md border oee-subtle oee-muted">'
             f'{esc(self.server.release)}</span></a>'
@@ -1662,7 +1667,7 @@ class Browser:
                 f'<summary class="text-sm font-semibold cursor-pointer">{esc(label)}</summary>'
                 '<div class="mt-2.5 space-y-2">'
                 f'{link}'
-                f'<pre class="oee-source-pre m-0">{esc(row["markdown"])}</pre>'
+                f'{self._markdown_preview(row["markdown"])}'
                 '</div></details>')
 
     def records(self, assessment=None):
@@ -1727,7 +1732,7 @@ class Browser:
                     '<div class="flex items-start gap-2.5 min-w-0 flex-1">'
                     + f'<input type="checkbox" name="attempt" value="{esc(ident)}" checked '
                       f'aria-label="Include {esc(row["assessmentId"])} {esc(ident)} in export" '
-                      f'class="mt-1 w-4 h-4 shrink-0 cursor-pointer">'
+                      f'class="mt-0.5 w-5 h-5 shrink-0 cursor-pointer">'
                     + f'<a href="{scope}attempt/{esc(ident)}" class="text-left min-w-0 flex-1 bg-transparent '
                       f'border-0 p-0 cursor-pointer oee-text">'
                       '<div class="flex flex-wrap items-center gap-2">'
@@ -1872,7 +1877,7 @@ class Browser:
                          + evidence_form + quick_picks + '</div>')
         checkboxes = "".join(
             checkbox("outcome", outcome, outcome, checked=outcome in view["outcomeIds"],
-                     input_class="w-3.5 h-3.5")
+                     input_class="w-4 h-4")
             for outcome in view["assessmentOutcomeIds"])
         scope_form = self.form_button(
             "scope-attempt",

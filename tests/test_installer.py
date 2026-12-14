@@ -51,7 +51,8 @@ class InstallerTests(unittest.TestCase):
         with zipfile.ZipFile(other) as archive:
             names = set(archive.namelist())
             self.assertTrue({"app/LICENSE", "app/LICENSE-MIT", "app/NOTICE",
-                             "app/oee_workspace/workspace.css", "app/oee_workspace/cli.py",
+                             "app/oee_workspace/workspace.css", "app/oee_workspace/favicon.ico",
+                             "app/oee_workspace/cli.py",
                              "app/templates/course-workspace/resources.md"} <= names)
             for name in names:
                 self.assertFalse(any(part in name for part in (

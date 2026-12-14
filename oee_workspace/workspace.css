@@ -1055,7 +1055,7 @@
   --surface-hover: light-dark(#efe7dc, #332e28);
   --text: light-dark(#27201b, #f6f0e9);
   --muted: light-dark(#62564b, #c7b8a8);
-  --line: light-dark(#9a8a7c, #88796b);
+  --line: light-dark(#94826e, #88796b);
   --line-soft: light-dark(#e3d9cd, #3a342d);
   --accent: light-dark(#943a0e, #ffb584);
   --accent-subtle: light-dark(#fdf0e6, #35241b);
@@ -1092,6 +1092,8 @@
     -moz-osx-font-smoothing: grayscale;
     background: var(--background);
     color: var(--text);
+    /* Keep focused elements and skip targets clear of the sticky header. */
+    scroll-padding-top: 4rem;
   }
   body {
     margin: 0;
@@ -1113,13 +1115,14 @@
   }
   input:not([type='checkbox']), select, textarea {
     border-radius: var(--control-radius);
-    border: 1px solid var(--line-soft);
+    /* Essential boundary: --line meets WCAG 1.4.11 (3:1) on surface/subtle. */
+    border: 1px solid var(--line);
     background: var(--surface);
     color: var(--text);
     transition: border-color 0.12s ease, box-shadow 0.12s ease;
   }
   input:not([type='checkbox']):hover, select:hover, textarea:hover {
-    border-color: var(--line);
+    border-color: var(--text);
   }
   input:not([type='checkbox']):focus, select:focus, textarea:focus {
     border-color: var(--accent);
@@ -1127,6 +1130,8 @@
   input[type='checkbox'] {
     accent-color: var(--accent);
     border-radius: var(--control-radius);
+    width: 1rem;
+    height: 1rem;
   }
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2.5px solid var(--focus);
@@ -1160,14 +1165,14 @@
   height: 1px;
   overflow: hidden;
 }
+/* Filled containers separate themselves from the page background; an
+   outline on every panel is decoration, not structure. */
 .oee-panel {
   background: var(--surface);
-  border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
 }
 .oee-panel-subtle {
   background: var(--surface-subtle);
-  border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
 }
 .oee-btn {
@@ -1201,7 +1206,8 @@
 .oee-btn-secondary {
   background: var(--surface);
   color: var(--text);
-  border-color: var(--line-soft);
+  /* Same fill as its panel, so this boundary is essential (WCAG 1.4.11). */
+  border-color: var(--line);
 }
 .oee-btn-secondary:hover {
   background: var(--surface-subtle);
@@ -1224,9 +1230,10 @@
 .oee-btn-danger:hover {
   filter: brightness(0.96);
 }
+/* Tinted fill plus a single start-edge signal; a full outline would
+   duplicate the same information. */
 .oee-notice {
   background: var(--notice);
-  border: 1px solid var(--notice-border);
   border-inline-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 0.55rem 0.8rem;
@@ -1234,7 +1241,6 @@
 }
 .oee-alert {
   background: var(--error);
-  border: 1px solid var(--error-border);
   border-inline-start: 3px solid var(--error-border);
   border-radius: var(--radius-md);
   padding: 0.55rem 0.8rem;
@@ -1246,7 +1252,6 @@
   gap: 0.3rem;
   padding: 0.12rem 0.45rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--line-soft);
   background: var(--surface-subtle);
   color: var(--muted);
   font-size: 0.74rem;
@@ -1275,19 +1280,6 @@
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
-  border: 1px solid var(--line-soft);
-  color: var(--text);
-}
-.oee-source-pre {
-  font-family: var(--font-code);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-x: auto;
-  padding: 0.75rem 0.9rem;
-  border-radius: var(--radius-md);
-  background: var(--surface-subtle);
-  border: 1px solid var(--line-soft);
   color: var(--text);
 }
 .tabular-nums {
@@ -1545,22 +1537,24 @@
   border-color: var(--line-soft);
 }
 .oee-surface { background: var(--surface); }
-.oee-subtle { background: var(--surface-subtle); }
+/* Subtle fill already separates these containers/rows from their parent;
+   any border utility on them would only redraw the same edge. */
+.oee-subtle { background: var(--surface-subtle); border-width: 0; }
 
-.oee-brand, .oee-tab[aria-selected="true"] {
+.oee-tab[aria-selected="true"] {
   background: var(--button);
   color: var(--button-text);
-  border-color: transparent;
 }
 .oee-tab, .oee-overview {
   background: var(--surface);
   color: var(--muted);
-  border-color: var(--line-soft);
+  border-width: 0;
 }
 .oee-overview, .oee-note-row { color: var(--text); }
 .oee-nav, .oee-mode, .oee-outline-row {
   background: transparent;
   border-color: transparent;
+  border-width: 0;
   color: var(--muted);
 }
 .oee-outline-row { color: var(--text); }
@@ -1576,11 +1570,11 @@
 .oee-mobile-link {
   background: var(--surface-subtle);
   color: var(--text);
-  border-color: var(--line-soft);
+  border-width: 0;
 }
 .oee-current {
   background: var(--notice);
-  border-color: var(--notice-border);
+  border-width: 0;
   color: var(--text);
 }
 .oee-nav[aria-current], .oee-outline-row[aria-current],
@@ -1632,3 +1626,34 @@
 .oee-progress::-webkit-progress-bar { background: var(--line-soft); }
 .oee-progress::-webkit-progress-value { background: var(--accent); border-radius: var(--radius-md); }
 .oee-progress::-moz-progress-bar { background: var(--accent); border-radius: var(--radius-md); }
+
+/* Post-port finetune (WCAG 2.2): steps logo, prose link cue, transient
+   status dismissal. Kept after the generated rules like the other
+   server equivalents above. */
+.oee-logo-front { fill: var(--text); }
+.oee-logo-top { fill: var(--accent); }
+/* Links inside running text keep a non-color cue (WCAG 1.4.1); button-
+   styled links (.oee-btn) outrank this element selector and keep none. */
+main p a { text-decoration-line: underline; }
+/* Transient POST status only (layout .oee-status): hold ~3s, fade and
+   collapse. Errors (.oee-alert) and informational notices never dismiss.
+   Motion-specific: reduced-motion users keep the notice in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .oee-status {
+    overflow: hidden;
+    animation: oee-status-dismiss 3.6s ease-in forwards;
+  }
+  .oee-status:hover { animation-play-state: paused; }
+}
+@keyframes oee-status-dismiss {
+  0%, 82% { opacity: 1; max-height: 12rem; }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-inline-start-width: 0;
+    visibility: hidden;
+  }
+}
