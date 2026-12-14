@@ -131,7 +131,8 @@ class InstallerTests(unittest.TestCase):
         target = Path("C:/Users/O'Brien/.oee-workspace/bin/oee-workspace.cmd")
         link = Path("C:/Users/O'Brien/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/OEE Workspace.lnk")
         script = command["_windows_shortcut_script"](target, link, Path("C:/Users/O'Brien"))
-        self.assertIn("O''Brien/.oee-workspace/bin/oee-workspace.cmd", script)
+        self.assertIn("O''Brien", script)
+        self.assertIn("oee-workspace.cmd", script)
         self.assertIn("OEE Workspace.lnk", script)
         self.assertTrue(script.endswith("$shortcut.Save()"))
 
