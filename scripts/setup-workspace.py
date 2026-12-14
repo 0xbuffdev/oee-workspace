@@ -187,7 +187,11 @@ def install_runtime(runtime: Path) -> Path:
         real_directory(store, "verified curriculum store")
     environment.mkdir(mode=0o700)
     try:
-        venv.EnvBuilder(with_pip=True).create(environment)
+        # Link rather than copy the interpreter on POSIX, as `python -m venv` does.
+        # A copied relocatable interpreter (such as uv-managed CPython, typically
+        # reached through a ~/.local/bin shim) cannot find its standard library
+        # from the copy, so ensurepip fails. Windows keeps copies as before.
+        venv.EnvBuilder(with_pip=True, symlinks=os.name != "nt").create(environment)
         python = environment_python(environment)
         pip(python, "install", "--no-index", "--find-links", str(assets / "wheels"),
             "--only-binary=:all:", "--require-hashes", "--no-deps", "-r", str(REQUIREMENTS))

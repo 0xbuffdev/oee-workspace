@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import subprocess
@@ -210,6 +211,10 @@ class SetupTests(unittest.TestCase):
                                         "run_python": Mock()}), patch.object(
                 setup_globals["venv"], "EnvBuilder") as builder:
             python = setup["install_runtime"](self.runtime)
+            # POSIX installs link the interpreter (like `python -m venv`) so a
+            # relocatable interpreter such as uv-managed CPython still finds
+            # its standard library; a copied binary cannot.
+            builder.assert_called_once_with(with_pip=True, symlinks=os.name != "nt")
             builder.return_value.create.assert_called_once()
             self.assertEqual(python, setup["environment_python"](self.runtime / "venv"))
             install_calls = [entry.args[1:] for entry in calls.call_args_list

@@ -308,6 +308,20 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                                    signed_in=True)[0], 400)
         self.assertEqual(list(outside.iterdir()), [])
 
+    def test_failed_pairing_explains_how_to_recover(self):
+        status, _, screen = self.form("session", {"code": "incorrect"})
+        self.assertEqual(status, 403)
+        self.assertIn("Session unavailable", screen)
+        self.assertIn("invalid, already used, or expired", screen)
+        self.assertIn("restart the launcher", screen)
+        self.assertNotIn("The local request was refused", screen)
+        # A wrong attempt does not consume the one-time code.
+        self.sign_in()
+        status, _, screen = self.form("session", {"code": self.code})
+        self.assertEqual(status, 403)
+        self.assertIn("Session unavailable", screen)
+        self.assertIn("restart the launcher", screen)
+
     def test_pairing_expires_and_listener_rejects_port_collisions(self):
         self.server.pairing_deadline = monotonic() - 1
         self.assertEqual(self.form("session", {"code": self.code})[0], 403)

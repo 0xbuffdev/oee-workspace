@@ -322,7 +322,10 @@ class LocalRequest(BaseHTTPRequestHandler):
                 return
             token = self.server.pair(form[0]["code"])
             if token is None:
-                self.send_error(403)
+                self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
+                    "<p>That code was invalid, already used, or expired. "
+                    "Return to the Workspace terminal and restart the launcher to pair again.</p>",
+                    scope=scope))
                 return
             cookie = f"{COOKIE}={token}; Path={scope}; HttpOnly; SameSite=Strict"
             self.respond(HTTPStatus.SEE_OTHER, cookie=cookie, location=scope)
