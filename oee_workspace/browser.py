@@ -458,14 +458,20 @@ def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="
                    'aria-live="polite" hidden>'
                    '<span class="oee-loading-pill">'
                    '<span class="oee-loading-spinner" aria-hidden="true"></span>'
-                   '<span>Loading&hellip;</span></span></div>'
+                   '<span id="oee-loading-label">Loading&hellip;</span></span></div>'
                    if scope else "")
+        progress = ('<div id="oee-nav-progress" class="oee-nav-progress" '
+                    'aria-hidden="true" hidden>'
+                    '<span class="oee-nav-progress-bar"></span></div>'
+                    if scope else "")
+        announcer = ('<div id="oee-announcer" class="oee-sr-only" role="status" '
+                     'aria-live="polite"></div>' if scope else "")
         return (
             f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}{script}'
             f'<title>{esc(title)}</title></head><body>'
             f'<div class="min-h-dvh flex flex-col">'
-            f'<a class="skip-link" href="#main">Skip to content</a>{loading}'
+            f'<a class="skip-link" href="#main">Skip to content</a>{loading}{progress}{announcer}'
             f'{nav}'
             f'<main id="main" tabindex="-1" class="flex-1 w-full max-w-[78rem] mx-auto px-3 sm:px-5 py-4 sm:py-5">'
             f'{status}{body}</main>{footer}</div></body></html>'

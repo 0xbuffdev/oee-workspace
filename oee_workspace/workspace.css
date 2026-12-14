@@ -1659,7 +1659,8 @@ main p a { text-decoration-line: underline; }
 }
 
 /* Global loading veil for slower progressive requests. The script shows
-   it after a short delay so fast local responses never flash it. */
+   it after a short delay so fast local responses never flash it. It carries
+   no wash: the previous page stays readable while the next one loads. */
 .oee-loading {
   position: fixed;
   inset: 0;
@@ -1667,7 +1668,6 @@ main p a { text-decoration-line: underline; }
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: color-mix(in srgb, var(--background) 62%, transparent);
 }
 .oee-loading[hidden] { display: none; }
 .oee-loading-pill {
@@ -1695,6 +1695,73 @@ main p a { text-decoration-line: underline; }
 }
 @keyframes oee-loading-spin {
   to { transform: rotate(360deg); }
+}
+
+/* Immediate navigation feedback: a thin progress bar under the viewport
+   edge from the moment of the click, plus busy marks on the control that
+   started the request. The bar is static (no motion) for reduced-motion
+   users; the veil pill text still names what is loading. */
+.oee-nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+.oee-nav-progress[hidden] { display: none; }
+.oee-nav-progress-bar {
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oee-nav-progress-bar { animation: oee-nav-progress-slide 1.15s ease-in-out infinite; }
+}
+@keyframes oee-nav-progress-slide {
+  0% { transform: translateX(-110%); }
+  60% { transform: translateX(150%); }
+  100% { transform: translateX(290%); }
+}
+body.oee-busy a,
+body.oee-busy button,
+body.oee-busy input[type="submit"] { cursor: progress; }
+.oee-nav-pending { opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .oee-nav-pending { transition: opacity 0.15s ease; }
+  .oee-nav-enter { animation: oee-nav-enter 0.16s ease-out; }
+}
+@keyframes oee-nav-enter {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.oee-busy-button { opacity: 0.75; }
+.oee-btn-spinner {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-start: 0.45em;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  vertical-align: -0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oee-btn-spinner { animation: oee-loading-spin 0.7s linear infinite; }
+}
+.oee-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Markdown preview (note Preview + source excerpts), styled semantically
