@@ -190,7 +190,10 @@ class LocalRequest(BaseHTTPRequestHandler):
 
     def send_error(self, code, message=None, explain=None) -> None:
         status = HTTPStatus.METHOD_NOT_ALLOWED if code == 501 else HTTPStatus(code)
-        self.respond(status, browser.layout(status.phrase, "<p>The local request was refused.</p>"))
+        self.respond(status, browser.layout(
+            status.phrase,
+            f'<h1 class="text-xl sm:text-2xl font-bold m-0">{browser.esc(status.phrase)}</h1>'
+            "<p>The local request was refused.</p>"))
 
     def verified_route(self) -> str | None:
         request = self.requestline.split()
@@ -285,7 +288,9 @@ class LocalRequest(BaseHTTPRequestHandler):
         if path == "workspace.css":
             self.respond(HTTPStatus.OK, STYLE.read_text(encoding="utf-8"), content_type="text/css")
             return
-        if path in ACTION_FIELDS or path == "session":
+        # GET on a POST action is refused, except the quick-jump palette page,
+        # which is read-only and shares the search action's path.
+        if path == "session" or (path in ACTION_FIELDS and path != "search"):
             self.send_error(405)
             return
         if not self.authorized():
@@ -293,12 +298,16 @@ class LocalRequest(BaseHTTPRequestHandler):
                 self.send_error(403)
             elif self.server.bootstrap_code is not None and monotonic() < self.server.pairing_deadline:
                 self.respond(HTTPStatus.OK, browser.layout("Open your Workspace",
+                    '<h1 class="text-xl sm:text-2xl font-bold m-0">Open your Workspace</h1>'
                     '<p>Enter the one-time code shown in the Workspace terminal.</p>'
-                    '<form method="post" action="session">'
-                    '<label>One-time code<input name="code" type="password" autocomplete="off" required></label>'
-                    '<button>Open Workspace</button></form>', scope=scope))
+                    '<form method="post" action="session" class="space-y-3">'
+                    '<label class="block text-xs font-semibold">One-time code'
+                    '<input name="code" type="password" autocomplete="off" required '
+                    'class="mt-1 w-full px-2.5 py-1.5 text-sm font-mono"></label>'
+                    '<button type="submit" class="oee-btn">Open Workspace</button></form>', scope=scope))
             else:
                 self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
+                    '<h1 class="text-xl sm:text-2xl font-bold m-0">Session unavailable</h1>'
                     "<p>Return to the Workspace terminal and restart the launcher to pair again.</p>",
                     scope=scope))
             return
@@ -350,6 +359,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             token = self.server.pair(form[0]["code"])
             if token is None:
                 self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
+                    '<h1 class="text-xl sm:text-2xl font-bold m-0">Session unavailable</h1>'
                     "<p>That code was invalid, already used, or expired. "
                     "Return to the Workspace terminal and restart the launcher to pair again.</p>",
                     scope=scope))
@@ -374,8 +384,18 @@ class LocalRequest(BaseHTTPRequestHandler):
         if action == "stop":
             self.server.stop()
             cookie = f"{COOKIE}=; Path={scope}; Max-Age=0; HttpOnly; SameSite=Strict"
-            self.respond(HTTPStatus.OK, browser.layout("Workspace stopped",
-                         "<p>You can close this tab.</p>", scope=scope), cookie=cookie)
+            # The prototype's stopped panel, minus its demo-only Resume button:
+            # stopping ends this listener, so resuming means relaunching.
+            stopped_body = (
+                '<section class="oee-panel p-6 max-w-xl mx-auto my-8 space-y-3">'
+                '<h1 class="text-xl font-bold m-0">Workspace stopped</h1>'
+                '<p class="text-sm m-0" style="color: var(--muted)">'
+                f'Your local folder <code class="oee-code-inline">{browser.esc(self.server.root)}</code> is saved. '
+                'In the local launcher, return to your terminal and run '
+                '<code class="oee-code-inline">oee-workspace</code> to resume or open another folder.</p>'
+                '<p class="text-sm m-0" style="color: var(--muted)">You can close this tab.</p></section>')
+            self.respond(HTTPStatus.OK, browser.layout("Workspace stopped", stopped_body, scope=scope),
+                         cookie=cookie)
             return
         view = browser.Browser(self.server)
         try:

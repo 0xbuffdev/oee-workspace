@@ -427,7 +427,8 @@ class EvidenceService:
         result = {"outcome": "invalid", "record": None, "attemptId": None,
                   "course": None, "releaseId": None, "manifestSha256": None, "assessmentId": None,
                   "review": None, "findings": [], "sourceValidated": False,
-                  "outcomeIds": [], "artifactCount": None, "observationCount": None}
+                  "outcomeIds": [], "artifactCount": None, "observationCount": None,
+                  "recordedAt": None}
         # Preserve a diagnostic locator even when a canonical record is malformed.
         requested = Path(path)
         try:
@@ -439,6 +440,7 @@ class EvidenceService:
         try:
             record, rel = load_record(self.workspace, Path(path))
             result.update({"record": rel.as_posix(), "attemptId": record["attemptId"],
+                           "recordedAt": record["recordedAt"],
                            "course": record["course"]["code"],
                            "releaseId": record["course"]["releaseId"],
                            "manifestSha256": record["course"]["manifestSha256"],
