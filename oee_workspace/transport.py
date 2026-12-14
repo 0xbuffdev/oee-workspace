@@ -81,6 +81,12 @@ class LocalServer(HTTPServer):
             raise
         self.host = f"{LOOPBACK}:{self.server_port}"
         self.origin = f"http://{self.host}"
+        # Browsers treat localhost and 127.0.0.1 as the same loopback listener,
+        # and learners commonly type either name (notably in a Windows browser
+        # under WSL). Accept only those two exact loopback authorities, on this
+        # port, for Host and Origin; DNS-rebinding names still fail.
+        self.hosts = {self.host, f"localhost:{self.server_port}"}
+        self.origins = {self.origin, f"http://localhost:{self.server_port}"}
 
     def server_bind(self) -> None:
         if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
@@ -199,11 +205,13 @@ class LocalRequest(BaseHTTPRequestHandler):
         if sum(len(name) + len(value) + 4 for name, value in headers) > MAX_HEADERS:
             self.send_error(431)
             return None
-        if self.headers.get_all("Host") != [self.server.host]:
+        hosts = self.headers.get_all("Host", [])
+        if len(hosts) != 1 or hosts[0] not in self.server.hosts:
             self.send_error(403)
             return None
         origins = self.headers.get_all("Origin", [])
-        if ((origins or self.command == "POST") and origins != [self.server.origin]
+        if (((origins or self.command == "POST")
+                and not (len(origins) == 1 and origins[0] in self.server.origins))
                 or self.headers.get_all("Sec-Fetch-Site", ["none"]) not in (["none"], ["same-origin"])):
             self.send_error(403)
             return None
@@ -322,7 +330,10 @@ class LocalRequest(BaseHTTPRequestHandler):
                 return
             token = self.server.pair(form[0]["code"])
             if token is None:
-                self.send_error(403)
+                self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
+                    "<p>That code was invalid, already used, or expired. "
+                    "Return to the Workspace terminal and restart the launcher to pair again.</p>",
+                    scope=scope))
                 return
             cookie = f"{COOKIE}={token}; Path={scope}; HttpOnly; SameSite=Strict"
             self.respond(HTTPStatus.SEE_OTHER, cookie=cookie, location=scope)

@@ -308,6 +308,45 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                                    signed_in=True)[0], 400)
         self.assertEqual(list(outside.iterdir()), [])
 
+    def test_localhost_alias_host_and_origin_pair(self):
+        # Typing localhost instead of the announced 127.0.0.1 (common in a
+        # Windows browser under WSL) must reach the same loopback listener.
+        alias = f"localhost:{self.server.server_port}"
+        status, headers, _ = self.request("GET", "/", headers={"Host": alias})
+        self.assertEqual(status, 303)
+        status, _, screen = self.request("GET", headers["Location"], headers={"Host": alias})
+        self.assertEqual(status, 200)
+        self.assertIn("One-time code", screen)
+        status, headers, _ = self.request(
+            "POST", self.server.scope + "session", {"code": self.code},
+            headers={"Host": alias, "Origin": f"http://{alias}",
+                     "Content-Type": "application/x-www-form-urlencoded"})
+        self.assertEqual(status, 303)
+        cookie = headers["Set-Cookie"].split(";", 1)[0]
+        status, _, _ = self.request("GET", self.server.scope,
+                                     headers={"Host": alias, "Cookie": cookie})
+        self.assertEqual(status, 200)
+        for near_miss in (f"localhost:{self.server.server_port + 1}",
+                          f"127.0.0.1:{self.server.server_port + 1}",
+                          f"[::1]:{self.server.server_port}",
+                          "localhost", "127.0.0.1"):
+            with self.subTest(host=near_miss):
+                self.assertEqual(self.request("GET", "/", headers={"Host": near_miss})[0], 403)
+
+    def test_failed_pairing_explains_how_to_recover(self):
+        status, _, screen = self.form("session", {"code": "incorrect"})
+        self.assertEqual(status, 403)
+        self.assertIn("Session unavailable", screen)
+        self.assertIn("invalid, already used, or expired", screen)
+        self.assertIn("restart the launcher", screen)
+        self.assertNotIn("The local request was refused", screen)
+        # A wrong attempt does not consume the one-time code.
+        self.sign_in()
+        status, _, screen = self.form("session", {"code": self.code})
+        self.assertEqual(status, 403)
+        self.assertIn("Session unavailable", screen)
+        self.assertIn("restart the launcher", screen)
+
     def test_pairing_expires_and_listener_rejects_port_collisions(self):
         self.server.pairing_deadline = monotonic() - 1
         self.assertEqual(self.form("session", {"code": self.code})[0], 403)
