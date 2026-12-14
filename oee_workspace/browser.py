@@ -31,6 +31,7 @@ FORMS = {
     "clear-evaluation": ("attempt revision", None),
     "export": ("filename", "attempt"),
     "theme": ("theme", None),
+    "search": ("q", None),
 }
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
 ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
@@ -89,6 +90,34 @@ def topic_route(course, module, lesson) -> str:
     return f"topic/{course}/{module}/{lesson}"
 
 
+def lesson_sequence(course):
+    """Every (module number, lesson) pair in outline order."""
+    return [(module["number"], lesson)
+            for module in course["modules"] for lesson in module["lessons"]]
+
+
+def adjacent_lesson(course, module_number, lesson_number):
+    """(previous, next) (module, lesson) pairs around one topic, either may be None."""
+    sequence = lesson_sequence(course)
+    for index, (number, lesson) in enumerate(sequence):
+        if (number, lesson["ordinal"]) == (module_number, lesson_number):
+            previous = sequence[index - 1] if index else None
+            following = sequence[index + 1] if index + 1 < len(sequence) else None
+            return previous, following
+    return None, None
+
+
+def section_for_route(route: str) -> str:
+    """Primary navigation section that owns a route, for aria-current."""
+    if route.startswith(("catalog", "course/", "topic/")):
+        return "catalog"
+    if route.startswith("notes"):
+        return "notes"
+    if route.startswith(("evidence", "assessment/", "attempt/")):
+        return "evidence"
+    return "home"
+
+
 def note_path(filename: str, suffix: str = ".md") -> Path:
     relative = relative_artifact(filename)
     if (len(relative.parts) != 1 or len(filename) > 120 or relative.suffix != suffix
@@ -111,14 +140,14 @@ def read_note(root: Path, relative: Path) -> tuple[bytes, str]:
         invalid("This note uses a different text encoding. Edit it in your local text editor.", "WSB001")
 
 
-def layout(title, body, *, scope="", theme="system", nav="", notice="") -> str:
+def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="") -> str:
     style = f'<link rel="stylesheet" href="{esc(scope)}workspace.css">' if scope else ""
     status = f'<p class="notice" role="status">{esc(notice)}</p>' if notice else ""
     return (
         f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}'
         f'<title>{esc(title)}</title></head><body><a class="skip" href="#main">Skip to content</a>'
-        f'{nav}<main id="main" tabindex="-1"><h1>{esc(title)}</h1>{status}{body}</main></body></html>'
+        f'{nav}<main id="main" tabindex="-1"><h1>{esc(title)}</h1>{status}{body}</main>{footer}</body></html>'
     )
 
 
@@ -136,11 +165,105 @@ class Browser:
         return (f'<form method="post" action="{self.server.scope}{action}">'
                 f'{prefix}{contents}<button>{esc(label)}</button></form>')
 
-    def page(self, title, body, *, notice="") -> str:
-        links = "".join(self.href(path, label) for path, label in (
-            ("", "Home"), ("catalog", "Curriculum"), ("notes", "Notes"), ("evidence", "Evidence")))
-        nav = f'<header><nav aria-label="Workspace"><strong>OEE Workspace</strong>{links}</nav></header>'
-        return layout(title, body, scope=self.server.scope, theme=self.server.theme, nav=nav, notice=notice)
+    def _current_selection(self):
+        """Selected topic for the header pill; None when unavailable or unset."""
+        if "_selection_cache" not in self.__dict__:
+            try:
+                self._selection_cache = self.study().resume(
+                    include_resource_notice=False)["state"]["selection"]
+            except (EvidenceIssue, OSError, PublicationError, KeyError, TypeError):
+                self._selection_cache = None
+        return self._selection_cache
+
+    def _note_names(self) -> list:
+        """Sorted valid note filenames in the notes folder (never raises)."""
+        names = []
+        directory = self.root / "notes"
+        try:
+            if exists(directory):
+                real_directory(directory, "notes folder")
+                for candidate in sorted(directory.glob("*.md")):
+                    try:
+                        safe_file(self.root, note_path(candidate.name))
+                    except EvidenceIssue:
+                        continue
+                    names.append(candidate.name)
+        except (EvidenceIssue, OSError, PublicationError):
+            return names
+        return names
+
+    def _records_safe(self) -> list:
+        """Evidence records for counts/recent lists; empty when unavailable."""
+        try:
+            return self.records()
+        except (EvidenceIssue, OSError, PublicationError):
+            return []
+
+    def page(self, title, body, section="", *, notice="") -> str:
+        scope = self.server.scope
+        selection = self._current_selection()
+        notes_count = len(self._note_names())
+        valid_count = sum(1 for row in self._records_safe()
+                          if isinstance(row, dict) and row.get("outcome") == "valid")
+        counts = {"notes": notes_count, "evidence": valid_count}
+        items = (("home", "", "Home"), ("catalog", "catalog", "Curriculum"),
+                 ("notes", "notes", "Notes"), ("evidence", "evidence", "Evidence"))
+        links = ""
+        for key, path, label in items:
+            marker = ' aria-current="page"' if section == key else ""
+            count = f'<span class="nav-count">{counts[key]}</span>' if key in counts else ""
+            links += (f'<a href="{scope}{esc(path)}" class="nav-link"{marker}>'
+                      f'{esc(label)}{count}</a>')
+        current = ""
+        if selection is not None:
+            route = topic_route(selection["course"], selection["module"], selection["lesson"])
+            current = (f'<a class="current-pill" href="{scope}{esc(route)}" '
+                       f'aria-label="Resume current topic {esc(selection["course"])} '
+                       f'module {esc(selection["module"])} lesson {esc(selection["lesson"])}">'
+                       '<span class="current-dot" aria-hidden="true"></span>Current '
+                       f'<code>{esc(selection["course"])} {esc(selection["module"])}.'
+                       f'{esc(selection["lesson"])}</code></a>')
+        next_theme = {"system": "light", "light": "dark", "dark": "system"}.get(
+            self.server.theme, "light")
+        csrf = hidden("csrf", self.server.csrf)
+        mobile_links = ""
+        for key, path, label in items:
+            marker = ' aria-current="page"' if section == key else ""
+            mobile_links += (f'<a href="{scope}{esc(path)}" class="nav-link"{marker}>'
+                             f'{esc(label)}</a>')
+        nav = (
+            '<header class="site-header"><div class="header-inner">'
+            f'<a class="brand" href="{scope}"><span class="brand-mark" aria-hidden="true">OEE</span>'
+            f'<span class="brand-name">Workspace</span>'
+            f'<span class="release-badge">{esc(self.server.release)}</span></a>'
+            f'<nav aria-label="Workspace" class="primary-nav">{links}</nav>'
+            '<div class="header-actions">'
+            f'{current}'
+            f'<form method="post" action="{scope}search" class="jump-form" role="search">{csrf}'
+            '<label class="visually-hidden" for="workspace-search">Search the Workspace</label>'
+            '<input id="workspace-search" name="q" type="search" maxlength="120" required '
+            'placeholder="Jump to a course, lesson, note…">'
+            '<button type="submit" class="btn-secondary">Jump</button></form>'
+            f'<form method="post" action="{scope}theme" class="theme-form">{csrf}'
+            f'{hidden("theme", next_theme)}'
+            f'<button type="submit" class="btn-secondary" title="Color theme: {esc(THEMES.get(self.server.theme, self.server.theme))}" '
+            f'aria-label="Color theme: {esc(THEMES.get(self.server.theme, self.server.theme))}. '
+            f'Switch to {esc(THEMES[next_theme])}.">Theme: {esc(THEMES.get(self.server.theme, self.server.theme))}</button></form>'
+            '<details class="mobile-menu"><summary>Menu</summary>'
+            f'<nav aria-label="Workspace mobile" class="mobile-nav">{mobile_links}{current}</nav>'
+            '</details>'
+            '</div></div></header>'
+        )
+        footer = (
+            '<footer class="site-footer"><div class="footer-inner">'
+            f'<span>Folder <code>{esc(self.root)}</code></span><span aria-hidden="true">·</span>'
+            f'<span>Curriculum release <code>{esc(self.server.release)}</code></span>'
+            '<span class="footer-note">Local offline workspace · Records study activity and reported '
+            'evaluations; does not grade work or issue certificates.</span>'
+            '</div></footer>'
+        )
+        return layout(title, body, scope=scope, theme=self.server.theme, nav=nav,
+                      notice=notice, footer=footer)
 
     def study(self) -> StudyWorkspace:
         return StudyWorkspace(self.root, **self.options)
@@ -153,41 +276,99 @@ class Browser:
     def home(self) -> tuple[str, str]:
         view = self.study().resume(include_resource_notice=False)
         selection = view["state"]["selection"]
+        records = [row for row in self._records_safe()
+                   if isinstance(row, dict) and row.get("outcome") == "valid"]
+        note_names = self._note_names()
+        stats = (
+            '<div class="stats" aria-label="Workspace activity summary">'
+            f'<a class="stat" href="{self.server.scope}catalog"><strong>{len(view["state"].get("activity", []))}</strong>'
+            '<span>topics recorded</span></a>'
+            f'<a class="stat" href="{self.server.scope}notes"><strong>{len(note_names)}</strong>'
+            '<span>notes</span></a>'
+            f'<a class="stat" href="{self.server.scope}evidence"><strong>{len(records)}</strong>'
+            '<span>valid attempts</span></a>'
+            '</div>'
+        )
         if selection is None:
             entries = "".join(
                 f'<li>{esc(row["programTitle"])} · '
                 f'{self.href("course/" + row["course"], row["course"] + " " + row["courseTitle"])}</li>'
                 for row in view["startingCourses"]
             )
-            resume = ("<h2>Where to start</h2><p>Each link opens the first published course "
-                      "in a program.</p><ul>" + entries + "</ul>")
+            resume = ('<section class="panel" aria-labelledby="start-heading">'
+                      '<h2 id="start-heading">Where to start</h2>'
+                      '<p>Each link opens the first published course in a program.</p>'
+                      '<ul class="link-list">' + entries + '</ul></section>')
+            assessment = ""
         else:
             topic = view["topic"]
             lesson = topic["lesson"]["title"]
             route = topic_route(selection["course"], selection["module"], selection["lesson"])
             source = view["state"]["source"]
             resources = self.topic_resource_view(selection, source)
-            resume = (f'<h2>Resume study</h2><p>{esc(topic["course"])} · {esc(topic["module"])}</p>'
-                      f'<p>{self.href(route, "Resume " + lesson)}</p>'
+            recorded = selection in view["state"]["activity"]
+            chip = ('<span class="chip chip-success">Activity recorded</span>' if recorded
+                    else '<span class="chip">Activity unrecorded</span>')
+            resume = ('<section class="panel resume-panel" aria-labelledby="resume-heading">'
+                      '<div class="panel-head"><h2 id="resume-heading">Resume study</h2>'
+                      f'<span class="chip chip-accent">{esc(topic["course"])}</span>{chip}</div>'
+                      f'<p class="muted">{esc(topic["course"])} · {esc(topic["module"])}</p>'
                       f'{paragraph(resources["notice"])}')
-            if selection not in view["state"]["activity"]:
+            if not recorded:
                 resume += "<p>Study activity is still unrecorded for this topic.</p>"
-            elif topic["nextLesson"] is not None:
-                module, lesson = topic["nextLesson"]
-                next_route = topic_route(selection["course"], module, lesson["ordinal"])
-                resume += f'<p>Next in the outline {self.href(next_route, lesson["title"])}</p>'
-            resume += f'<p>{self.href("course/" + selection["course"], "View course outline")}</p>'
-            resume += self.assessment_next_action(selection["course"], source)
+            resume += ('<p class="actions">'
+                       f'<a class="btn btn-primary" href="{self.server.scope}{esc(route)}">'
+                       f'Resume {esc(lesson)}</a>')
+            if recorded and topic["nextLesson"] is not None:
+                module, following = topic["nextLesson"]
+                next_route = topic_route(selection["course"], module, following["ordinal"])
+                resume += (f'<a class="btn btn-secondary" href="{self.server.scope}{esc(next_route)}">'
+                           f'Next: {esc(following["title"])}</a>')
+            resume += (f'<a class="btn btn-secondary" href="{self.server.scope}course/'
+                       f'{esc(selection["course"])}">View course outline</a></p></section>')
+            assessment = self.assessment_next_action(selection["course"], source)
+        if note_names:
+            recent_notes = "".join(
+                f'<li>{self.href("notes/" + quote(name, safe=""), name)}</li>'
+                for name in note_names[:4])
+            notes_panel = ('<section class="panel" aria-labelledby="recent-notes-heading">'
+                           '<div class="panel-head"><h2 id="recent-notes-heading">Recent notes</h2></div>'
+                           f'<ul class="link-list">{recent_notes}</ul>'
+                           f'<p>{self.href("notes", "View all notes")}</p></section>')
+        else:
+            notes_panel = ('<section class="panel" aria-labelledby="recent-notes-heading">'
+                           '<h2 id="recent-notes-heading">Recent notes</h2>'
+                           '<p class="muted">No notes yet. Create your first note in '
+                           f'{self.href("notes", "Notes")}.</p></section>')
+        if records:
+            recent_attempts = "".join(
+                f'<li>{self.href("attempt/" + row["attemptId"], row["assessmentId"] + " · " + row["attemptId"][:8])} '
+                f'<span class="chip">{esc(DECISIONS[row["review"]["decision"]])}</span></li>'
+                for row in reversed(records[-3:]))
+            attempts_panel = ('<section class="panel" aria-labelledby="recent-attempts-heading">'
+                              '<h2 id="recent-attempts-heading">Recent evidence attempts</h2>'
+                              f'<ul class="link-list">{recent_attempts}</ul>'
+                              f'<p>{self.href("evidence", "Open Evidence")}</p></section>')
+        else:
+            attempts_panel = ('<section class="panel" aria-labelledby="recent-attempts-heading">'
+                              '<h2 id="recent-attempts-heading">Recent evidence attempts</h2>'
+                              '<p class="muted">No valid attempts yet. Open a course assessment '
+                              f'to start one via {self.href("evidence", "Evidence")}.</p></section>')
         settings = self.form("theme", choices("theme", "Color theme", THEMES, self.server.theme),
                              "Apply theme")
         return "Your Workspace", (
-            resume + '<details><summary>Workspace settings</summary>'
+            '<div class="home-grid"><div class="home-main">'
+            + stats + resume + assessment
+            + '</div><aside class="home-side">'
+            + notes_panel + attempts_panel
+            + '<details class="panel settings-panel"><summary>Workspace settings</summary>'
             f'<p>Folder <code>{esc(self.root)}</code></p>'
             f'<p>Curriculum release <code>{esc(self.server.release)}</code></p>'
             f'<p>Manifest SHA-256 <code>{esc(self.server.selection["source"]["manifestSha256"])}</code></p>'
             f'{settings}'
             '<p>Return to the launcher to open or create another folder.</p>'
             f'{self.form("stop", "", "Stop Workspace")}</details>'
+            '</aside></div>'
         )
 
     def assessment_next_action(self, code: str, source: dict) -> str:
@@ -201,39 +382,139 @@ class Browser:
         if active is None:
             return self.unavailable_assessment_status()
         if not active["assessments"]:
-            return "<h2>Assessment work</h2><p>No required assessments for this course.</p>"
+            return ('<section class="panel" aria-labelledby="assessment-work-heading">'
+                    '<h2 id="assessment-work-heading">Assessment work</h2>'
+                    '<p>No required assessments for this course.</p></section>')
         outstanding = {ident for outcome in active["outcomes"]
                        for ident in outcome["outstandingAssessmentIds"]}
         for row in active["assessments"]:
             ident = row["assessmentId"]
             route = "assessment/" + ident
             if not row["attempts"]:
-                return ("<h2>Assessment work</h2><p>"
+                return ('<section class="panel" aria-labelledby="assessment-work-heading">'
+                        '<h2 id="assessment-work-heading">Assessment work</h2><p>'
                         f'{self.href(route, f"Read {ident} requirements")}. '
-                        "No valid attempt recorded for this release.</p>")
+                        "No valid attempt recorded for this release.</p></section>")
             if ident in outstanding:
-                return ("<h2>Assessment work</h2><p>"
+                return ('<section class="panel" aria-labelledby="assessment-work-heading">'
+                        '<h2 id="assessment-work-heading">Assessment work</h2><p>'
                         f'{self.href(route, f"Review {ident} attempts")}. '
-                        "Some required outcomes still have no reported evaluation.</p>")
-        return ("<h2>Assessment work</h2><p>"
+                        "Some required outcomes still have no reported evaluation.</p></section>")
+        return ('<section class="panel" aria-labelledby="assessment-work-heading">'
+                '<h2 id="assessment-work-heading">Assessment work</h2><p>'
                 f'{self.href("course/" + code, "Review course assessments")}. '
-                "The required outcome decisions have been recorded.</p>")
+                "The required outcome decisions have been recorded.</p></section>")
 
     def unavailable_assessment_status(self) -> str:
-        return ("<h2>Assessment work</h2><p>Assessment status is unavailable. "
-                f'{self.href("evidence", "Open evidence records")}.</p>')
+        return ('<section class="panel" aria-labelledby="assessment-work-heading">'
+                '<h2 id="assessment-work-heading">Assessment work</h2>'
+                "<p>Assessment status is unavailable. "
+                f'{self.href("evidence", "Open evidence records")}.</p></section>')
 
-    def catalog(self) -> tuple[str, str]:
+    def catalog(self, program_key=None) -> tuple[str, str] | None:
         document = self.study().catalog()
-        body = []
-        for program in document["programs"]:
+        programs = document["programs"] if isinstance(document.get("programs"), list) else []
+        if program_key is not None:
+            programs = [program for program in programs
+                        if str(program.get("code", "")).lower() == program_key]
+            if not programs:
+                return None
+        all_programs = document["programs"] if isinstance(document.get("programs"), list) else []
+        total = sum(len(program.get("courses", [])) for program in all_programs
+                    if isinstance(program, dict))
+        all_marker = ' aria-current="page"' if program_key is None else ""
+        pills = ['<nav class="filter-pills" aria-label="Filter by program">'
+                 f'<a href="{self.server.scope}catalog" class="filter-pill"{all_marker}>'
+                 f'All programs <span class="chip">{total}</span></a>']
+        for program in all_programs:
+            if not isinstance(program, dict):
+                continue
+            key = str(program.get("code", "")).lower()
+            marker = ' aria-current="page"' if program_key == key else ""
+            pills.append(
+                f'<a href="{self.server.scope}catalog/{esc(key)}" class="filter-pill"{marker}>'
+                f'{esc(program.get("title", key))} '
+                f'<span class="chip">{len(program.get("courses", []))}</span></a>')
+        pills.append("</nav>")
+        body = ["".join(pills),
+                '<p class="lead">Browse the signed curriculum. Pick a program, then a course '
+                'to see its outline and lessons.</p>']
+        for program in programs:
             courses = "".join(
-                f'<li>{self.href("course/" + course["code"], course["code"] + " · " + course["title"])} '
-                f'<span class="muted">{esc(course["membership"].capitalize())}</span></li>'
+                f'<li class="course-card"><a class="course-link" href="{self.server.scope}course/'
+                f'{esc(course["code"])}"><span class="course-code">{esc(course["code"])}</span>'
+                f'<span>{esc(course["title"])}</span></a>'
+                f'<span class="chip">{esc(course["membership"].capitalize())}</span></li>'
                 for course in program["courses"]
             )
-            body.append(f'<section><h2>{esc(program["title"])}</h2><ol>{courses}</ol></section>')
+            body.append(
+                f'<section class="panel program-section" id="program-{esc(str(program.get("code", "")).lower())}">'
+                f'<div class="panel-head"><h2>{esc(program["title"])}</h2>'
+                f'<span class="chip">{len(program["courses"])} courses</span></div>'
+                f'<ol class="course-list">{courses}</ol></section>')
         return "Curriculum", "".join(body)
+
+    def breadcrumbs(self, *items) -> str:
+        """Nav trail; items are (href or None, label), the last is the current page."""
+        entries = []
+        for href, label in items:
+            if href is None:
+                entries.append(f'<li><span aria-current="page">{esc(label)}</span></li>')
+            else:
+                entries.append(f'<li><a href="{self.server.scope}{esc(href)}">{esc(label)}</a></li>')
+        return ('<nav aria-label="Breadcrumb" class="breadcrumb"><ol>'
+                + "".join(entries) + "</ol></nav>")
+
+    def course_sidebar(self, code, course, state, current=None) -> str:
+        """Outline navigation with recorded-activity progress (course and topic pages)."""
+        activity = {(entry["course"], entry["module"], entry["lesson"])
+                    for entry in state["activity"]}
+        selection = state["selection"]
+        selected = ((selection["course"], selection["module"], selection["lesson"])
+                    if selection and selection["course"] == code else None)
+        work_counts = {}
+        for entry in state["work"]:
+            locator = entry["topic"]
+            if locator["course"] == code:
+                key = (locator["module"], locator["lesson"])
+                work_counts[key] = work_counts.get(key, 0) + 1
+        sequence = lesson_sequence(course)
+        recorded = sum(1 for number, lesson in sequence
+                       if (code, number, lesson["ordinal"]) in activity)
+        modules = []
+        for position, module in enumerate(course["modules"]):
+            open_module = position == 0 or (current is not None and current[0] == module["number"]) \
+                or (selected is not None and selected[1] == module["number"])
+            lessons = []
+            for lesson in module["lessons"]:
+                key = (module["number"], lesson["ordinal"])
+                is_current = current == key
+                marker = ' aria-current="page"' if is_current else ""
+                item = (f'<li class="lesson-item{" is-current" if is_current else ""}">'
+                        f'<a class="lesson-link" href="{self.server.scope}'
+                        f'{esc(topic_route(code, *key))}"{marker}>'
+                        f'{esc(lesson["title"])}</a>')
+                if (code, *key) in activity:
+                    item += ('<span class="marker-done" aria-hidden="true">✓</span>'
+                             '<span class="visually-hidden">(activity recorded)</span>')
+                if selected == (code, *key):
+                    item += '<span class="chip chip-accent">Current</span>'
+                if work_counts.get(key):
+                    item += f'<span class="chip">{work_counts[key]} linked</span>'
+                lessons.append(item + "</li>")
+            modules.append(
+                f'<details class="sidebar-module"{" open" if open_module else ""}>'
+                f'<summary>{esc(module["title"])}<span class="chip">{len(module["lessons"])}</span></summary>'
+                f'<ol class="sidebar-lessons">{"".join(lessons)}</ol></details>')
+        return (
+            '<aside class="outline-sidebar"><div class="panel sidebar-panel">'
+            '<h2 id="outline-heading">Course outline</h2>'
+            f'<progress class="activity-progress" value="{recorded}" max="{max(len(sequence), 1)}" '
+            f'aria-label="{recorded} of {len(sequence)} topics with recorded activity"></progress>'
+            f'<p class="muted">{recorded} of {len(sequence)} topics with recorded activity</p>'
+            f'<nav aria-label="{esc(code)} outline">{"".join(modules)}</nav>'
+            '</div></aside>'
+        )
 
     def course(self, code: str) -> tuple[str, str]:
         view = self.study().outline(code)
@@ -244,7 +525,6 @@ class Browser:
         for prerequisite in course["prerequisites"]:
             activity = "Activity recorded" if prerequisite in recorded else "No activity recorded"
             prerequisites.append(f'<li>{self.href("course/" + prerequisite, prerequisite)} · {activity}</li>')
-        modules = []
         work = {}
         for entry in state["work"]:
             locator = entry["topic"]
@@ -253,11 +533,6 @@ class Browser:
                 work.setdefault(key, []).append(entry["path"])
         linked = []
         for module in course["modules"]:
-            lessons = "".join(
-                f'<li>{self.href(topic_route(code, module["number"], lesson["ordinal"]), lesson["title"])}</li>'
-                for lesson in module["lessons"]
-            )
-            modules.append(f'<section><h3>{esc(module["title"])}</h3><ol>{lessons}</ol></section>')
             for lesson in module["lessons"]:
                 key = module["number"], lesson["ordinal"]
                 if key in work:
@@ -268,16 +543,38 @@ class Browser:
             f'<li>{self.href("assessment/" + key, key)}</li>'
             for key, value in source["assessments"].items() if value["required"]
         )
-        return f'{code} · {course["title"]}', (
-            paragraph(metadata) + paragraph(course.get("duration")) + paragraph(course.get("workload"))
+        chips = "".join(f'<span class="chip">{esc(part)}</span>' for part in metadata.split(" · "))
+        overview = (
+            '<section class="panel" aria-labelledby="overview-heading">'
+            '<div class="panel-head"><h2 id="overview-heading">Overview</h2>'
+            f'<p class="chip-row">{chips}</p></div>'
+            + paragraph(course.get("duration"), "muted") + paragraph(course.get("workload"), "muted")
             + f'<p>{self.source_link(state["source"], course["location"], "Canonical course source")}</p>'
-            + '<h2>Prerequisites</h2>' + paragraph(course["prerequisiteText"], "verbatim")
-            + (f'<ul>{"".join(prerequisites)}</ul><p>Recorded study activity is a preparation advisory.</p>'
+            + '<h3>Prerequisites</h3>' + paragraph(course["prerequisiteText"], "verbatim")
+            + (f'<ul class="link-list">{"".join(prerequisites)}</ul>'
+               '<p class="muted">Recorded study activity is a preparation advisory.</p>'
                if prerequisites else "")
-            + f'<h2>Course outline</h2>{"".join(modules)}'
-            + f'<h2>Linked course work</h2>'
-            + (f'<ul>{"".join(linked)}</ul>' if linked else "<p>No local work linked to this course yet.</p>")
-            + f'<h2>Required assessments</h2><ul>{assessments}</ul>'
+            + '</section>'
+        )
+        linked_panel = (
+            '<section class="panel" aria-labelledby="linked-work-heading">'
+            '<h2 id="linked-work-heading">Linked course work</h2>'
+            + (f'<ul class="link-list">{"".join(linked)}</ul>' if linked
+               else '<p class="muted">No local work linked to this course yet.</p>')
+            + '</section>'
+        )
+        assessments_panel = (
+            '<section class="panel" aria-labelledby="assessments-heading">'
+            '<h2 id="assessments-heading">Required assessments</h2>'
+            + (f'<ul class="link-list">{assessments}</ul>' if assessments
+               else '<p class="muted">No required assessments for this course.</p>')
+            + '</section>'
+        )
+        return f'{code} · {course["title"]}', (
+            self.breadcrumbs(("catalog", "Curriculum"), (None, f'{code} · {course["title"]}'))
+            + '<div class="split-layout">' + self.course_sidebar(code, course, state)
+            + '<div class="split-main">' + overview + linked_panel + assessments_panel
+            + '</div></div>'
         )
 
     def topic(self, code: str, module_number: int, lesson_number: int) -> tuple[str, str]:
@@ -286,10 +583,24 @@ class Browser:
         module, lesson = view["topic"]
         locator = {"course": code, "courseSha256": course["courseSha256"],
                    "module": module_number, "lesson": lesson_number}
-        next_link = ""
-        if following_topic := next_lesson(course, module_number, lesson_number):
-            number, following = following_topic
-            next_link = f'<p>Next in the outline {self.href(topic_route(code, number, following["ordinal"]), following["title"])}</p>'
+        previous, following = adjacent_lesson(course, module_number, lesson_number)
+
+        def nav_link(pair, label, empty):
+            if pair is None:
+                return f'<span class="muted">{esc(empty)}</span>'
+            number, other = pair
+            route = topic_route(code, number, other["ordinal"])
+            return (f'<a class="btn btn-secondary" href="{self.server.scope}{esc(route)}">'
+                    f'{esc(label)}: {esc(other["title"])}</a>')
+
+        top_bar = ('<nav class="lesson-nav" aria-label="Lesson navigation">'
+                   + nav_link(previous, "Previous", "First topic in course")
+                   + nav_link(following, "Next in the outline", "Last topic in course")
+                   + '</nav>')
+        bottom_bar = ('<nav class="lesson-nav lesson-nav-bottom" aria-label="More lesson navigation">'
+                      + nav_link(previous, "Previous", "First topic in course")
+                      + nav_link(following, "Next", "Last topic in course")
+                      + '</nav>')
         if locator == state["selection"]:
             actions = ('<p>Study activity recorded.</p>' if locator in state["activity"] else
                        self.form("activity", "<p>Record that you studied this topic.</p>",
@@ -301,14 +612,34 @@ class Browser:
             actions = self.form("select", "", "Set as current topic", revision=revision,
                                 course=code, module=module_number, lesson=lesson_number)
         work = [item["path"] for item in state["work"] if item["topic"] == locator]
-        return lesson["title"], (
-            f'<p>{self.href("course/" + code, course["title"])} · {esc(module["title"])}</p>'
+        objective = (
+            '<section class="panel" aria-labelledby="objective-heading">'
+            '<div class="panel-head"><h2 id="objective-heading">Objective</h2>'
+            f'<span class="chip">{esc(module["title"])}</span></div>'
             f'<p>{self.source_link(state["source"], lesson["location"], "Canonical topic source")}</p>'
-            f'<h2>Objective</h2>{paragraph(lesson.get("objective", "See the canonical topic source."), "verbatim")}'
-            f'<h2>Optional study resources</h2>{self.resources(locator, state["source"])}'
-            f'<h2>Study and local work</h2>{actions}'
-            f'{text_list(work) if work else "<p>No local work linked to this topic.</p>"}'
-            f'<p>{self.href("notes", "Open study notes")}</p>{next_link}'
+            f'{paragraph(lesson.get("objective", "See the canonical topic source."), "verbatim")}'
+            '</section>'
+        )
+        resources_panel = (
+            '<section class="panel" aria-labelledby="resources-heading">'
+            '<h2 id="resources-heading">Optional study resources</h2>'
+            f'{self.resources(locator, state["source"])}</section>'
+        )
+        study_panel = (
+            '<section class="panel" aria-labelledby="study-work-heading">'
+            '<h2 id="study-work-heading">Study and local work</h2>'
+            f'{actions}'
+            + (text_list(work) if work else '<p class="muted">No local work linked to this topic.</p>')
+            + f'<p>{self.href("notes", "Open study notes")}</p></section>'
+        )
+        return lesson["title"], (
+            self.breadcrumbs(("catalog", "Curriculum"),
+                             ("course/" + code, f'{code} · {course["title"]}'),
+                             (None, lesson["title"]))
+            + '<div class="split-layout">'
+            + self.course_sidebar(code, course, state, current=(module_number, lesson_number))
+            + '<div class="split-main">' + top_bar + objective + resources_panel
+            + study_panel + bottom_bar + '</div></div>'
         )
 
     def topic_resource_view(self, locator: dict, source: dict) -> dict:
@@ -336,7 +667,7 @@ class Browser:
             identity = " · ".join(str(part) for part in (edition, item.get("year")) if part)
             companion = external(access.get("freeMaterialsUrl", ""), "Open free companion materials")
             cards.append(
-                f'<article><h3>{esc(item["title"])}</h3>{paragraph(identity)}'
+                f'<article class="resource-card"><h3>{esc(item["title"])}</h3>{paragraph(identity)}'
                 f'{paragraph(entry["locator"])}{paragraph(mapping["purpose"])}'
                 f'<p>{esc(access["mode"].capitalize())} · {esc(mapping["verification"].replace("-", " ").capitalize())}</p>'
                 f'{paragraph(access.get("notes"))}'
@@ -357,17 +688,23 @@ class Browser:
                   "or an available reviewed reference.</p>")
 
     def notes(self) -> tuple[str, str]:
-        directory = self.root / "notes"
+        try:
+            work = self.study().resume(include_resource_notice=False)["state"].get("work", [])
+        except (EvidenceIssue, OSError, PublicationError, KeyError, TypeError, AttributeError):
+            work = []
+        if not isinstance(work, list):
+            work = []
         paths = []
-        if exists(directory):
-            real_directory(directory, "notes folder")
-            for candidate in sorted(directory.glob("*.md")):
-                try:
-                    relative = note_path(candidate.name)
-                    safe_file(self.root, relative)
-                except EvidenceIssue:
-                    continue
-                paths.append(f'<li>{self.href("notes/" + quote(candidate.name, safe=""), candidate.name)}</li>')
+        for name in self._note_names():
+            linked = [entry["topic"] for entry in work
+                      if isinstance(entry, dict) and entry.get("path") == f"notes/{name}"]
+            chip = ""
+            if linked:
+                topic = linked[0]
+                chip = (f' <span class="chip chip-accent">Linked to {esc(topic.get("course", ""))} '
+                        f'{esc(topic.get("module", ""))}.{esc(topic.get("lesson", ""))}</span>')
+            paths.append(
+                f'<li class="note-row">{self.href("notes/" + quote(name, safe=""), name)}{chip}</li>')
         form = self.form("new-note", field("filename", "Markdown filename", required=True,
                                           placeholder="study-note.md")
                          + field("text", "Markdown text", multiline=True), "Create note")
@@ -382,39 +719,75 @@ class Browser:
                 'into the notes folder with a new Markdown filename, or merge it with the current note. '
                 'Keep the saved copies until you finish recovering the text.</p></details>'
             )
-        return "Study notes", (
-            "<p>These notes are saved in your local notes folder. Use a local text editor for larger or nested notes.</p>"
-            + (f'<ul>{"".join(paths)}</ul>' if paths else "<p>No notes in this folder yet.</p>")
-            + recovery + f'<h2>New note</h2>{form}'
+        listing = (
+            '<section class="panel" aria-labelledby="notes-list-heading">'
+            '<h2 id="notes-list-heading">Your notes</h2>'
+            '<p class="muted">These notes are saved in your local notes folder. Use a local text '
+            'editor for larger or nested notes.</p>'
+            + (f'<ul class="note-list">{"".join(paths)}</ul>' if paths
+               else '<p class="muted">No notes in this folder yet.</p>')
+            + '</section>'
         )
+        new_note = (
+            '<section class="panel" aria-labelledby="new-note-heading">'
+            '<h2 id="new-note-heading">New note</h2>' + form + '</section>'
+        )
+        return "Study notes", listing + recovery + new_note
 
     def note(self, filename) -> tuple[str, str]:
         raw, content = read_note(self.root, note_path(filename))
         form = self.form("edit-note", field("text", "Markdown text",
                                           value=content, multiline=True),
                          "Save note", filename=filename, revision=sha256(raw).hexdigest())
-        return filename, f'<p>{self.href("notes", "All study notes")}</p>{form}'
+        return filename, (
+            f'<p>{self.href("notes", "All study notes")}</p>'
+            f'<section class="panel" aria-labelledby="note-editor-heading">'
+            f'<h2 id="note-editor-heading">Edit note</h2>{form}</section>'
+        )
 
     def assessment(self, code, ident) -> tuple[str, str]:
         view = operations.read_assessment_requirements(self.root, code, ident, **self.options)
-        body = [f'<p>{self.href("course/" + code, "Course outline and assessments")}</p>']
+        body = [self.breadcrumbs(("catalog", "Curriculum"),
+                                  ("course/" + code, code),
+                                  (None, f"Assessment {ident}")),
+                f'<p>{self.href("course/" + code, "Course outline and assessments")}</p>']
         for key in ("work", "criteria", "evidence"):
-            body.append(f'<h2>{key.capitalize()}</h2>')
+            heading = f"{key}-heading"
             value = view[key]
-            body.append(text_list(value) if isinstance(value, list) else paragraph(value, "verbatim"))
-        body.append("<h2>Outcome IDs</h2>" + text_list(view["outcomeIds"]))
+            rendered = text_list(value) if isinstance(value, list) else paragraph(value, "verbatim")
+            body.append(
+                f'<section class="panel" aria-labelledby="{heading}">'
+                f'<h2 id="{heading}">{key.capitalize()}</h2>{rendered}</section>')
+        outcomes = "".join(f'<li><code>{esc(outcome)}</code></li>' for outcome in view["outcomeIds"])
+        body.append(
+            '<section class="panel" aria-labelledby="outcome-ids-heading">'
+            '<h2 id="outcome-ids-heading">Outcome IDs</h2>'
+            f'<ul class="outcome-list">{outcomes}</ul></section>')
         if view["applicability"] == "manual-resolution-required":
-            body.append("<h2>Manual review required</h2>" + paragraph(view["interpretationNotice"], "notice"))
-            body.extend(self.source_excerpt(row, row["path"]) for row in view["documents"])
+            excerpts = "".join(self.source_excerpt(row, row["path"]) for row in view["documents"])
+            body.append(
+                '<section class="panel" aria-labelledby="manual-review-heading">'
+                '<h2 id="manual-review-heading">Manual review required</h2>'
+                + paragraph(view["interpretationNotice"], "notice") + excerpts + '</section>')
         else:
-            body.append("<h2>Reviewed source requirements</h2>")
-            body.extend(self.source_excerpt(row, row["kind"].replace("-", " ").capitalize())
-                        for row in view["reviewedRequirements"])
+            excerpts = "".join(self.source_excerpt(row, row["kind"].replace("-", " ").capitalize())
+                               for row in view["reviewedRequirements"])
+            body.append(
+                '<section class="panel" aria-labelledby="reviewed-requirements-heading">'
+                '<h2 id="reviewed-requirements-heading">Reviewed source requirements</h2>'
+                + excerpts + '</section>')
         if view["optionalPractice"]:
-            body.append("<h2>Optional practice</h2>")
-            body.extend(self.source_excerpt(row, "Optional practice") for row in view["optionalPractice"])
-        body.append("<h2>Attempts</h2>" + self.attempt_rows(self.records(ident)))
-        body.append(self.form("start-attempt", "", "Start a new attempt", course=code, assessment=ident))
+            excerpts = "".join(self.source_excerpt(row, "Optional practice")
+                               for row in view["optionalPractice"])
+            body.append(
+                '<section class="panel" aria-labelledby="optional-practice-heading">'
+                '<h2 id="optional-practice-heading">Optional practice</h2>' + excerpts + '</section>')
+        body.append(
+            '<section class="panel" aria-labelledby="attempts-heading">'
+            '<h2 id="attempts-heading">Attempts</h2>'
+            + self.attempt_rows(self.records(ident))
+            + self.form("start-attempt", "", "Start a new attempt", course=code, assessment=ident)
+            + '</section>')
         return f'Assessment {ident}', "".join(body)
 
     def source_excerpt(self, row, label) -> str:
@@ -436,34 +809,73 @@ class Browser:
                 ident = row["attemptId"]
                 decision = DECISIONS[row["review"]["decision"]]
                 link = self.href("attempt/" + ident, f'{row["assessmentId"]} · {ident}')
-                entries.append(f'<li>{link} · {decision}</li>')
+                chip_class = "chip chip-success" if row["review"]["decision"] == "met" else "chip"
+                entries.append(f'<li class="attempt-row">{link} <span class="{chip_class}">{esc(decision)}</span></li>')
             else:
                 entry = row["record"] or "Attempt"
                 report = "; ".join(f'{item["code"]} {item["message"]}' for item in row["findings"])
                 release = row["releaseId"]
                 history = (paragraph(f"Recorded for release {release}. The original source is unavailable in this session.")
                            if release and release != self.server.release else "")
-                entries.append(f'<li><code>{esc(entry)}</code>{history}{paragraph(report)}</li>')
-        return f'<ul>{"".join(entries)}</ul>' if entries else "<p>No matching attempts recorded.</p>"
+                entries.append(
+                    f'<li class="attempt-row attempt-row-issue"><code>{esc(entry)}</code>'
+                    f'<span class="chip chip-error">Validation issue</span>{history}{paragraph(report)}</li>')
+        return (f'<ul class="attempt-list">{"".join(entries)}</ul>' if entries
+                else '<p class="muted">No matching attempts recorded.</p>')
 
-    def evidence(self) -> tuple[str, str]:
+    EVIDENCE_FILTERS = ("all", "valid", "issues", "unevaluated", "met")
+
+    def evidence(self, filter_mode="all") -> tuple[str, str] | None:
+        if filter_mode not in self.EVIDENCE_FILTERS:
+            return None
         records = self.records()
         eligible = [row for row in records if row["outcome"] == "valid"]
+
+        def decision(row):
+            return (row.get("review") or {}).get("decision")
+
+        counts = {
+            "all": len(records),
+            "valid": len(eligible),
+            "issues": len(records) - len(eligible),
+            "unevaluated": sum(1 for row in eligible if decision(row) is None),
+            "met": sum(1 for row in eligible if decision(row) == "met"),
+        }
+        filtered = {
+            "all": records,
+            "valid": eligible,
+            "issues": [row for row in records if row["outcome"] != "valid"],
+            "unevaluated": [row for row in eligible if decision(row) is None],
+            "met": [row for row in eligible if decision(row) == "met"],
+        }[filter_mode]
+        labels = {"all": "All", "valid": "Valid", "issues": "Issues",
+                  "unevaluated": "Unevaluated", "met": "Reported met"}
+        tabs = ['<nav class="filter-pills" aria-label="Filter evidence records">']
+        for mode in self.EVIDENCE_FILTERS:
+            href = "evidence" if mode == "all" else f"evidence/{mode}"
+            marker = ' aria-current="page"' if filter_mode == mode else ""
+            tabs.append(
+                f'<a href="{self.server.scope}{href}" class="filter-pill"{marker}>'
+                f'{labels[mode]} <span class="chip">{counts[mode]}</span></a>')
+        tabs.append("</nav>")
         export = ""
         if eligible:
             checks = "".join(checkbox("attempt", row["attemptId"],
                                      f'{row["assessmentId"]} · {row["attemptId"]}') for row in eligible)
-            export = "<h2>Export selected attempts</h2>" + self.form(
+            export = ('<section class="panel" aria-labelledby="export-heading">'
+                      '<h2 id="export-heading">Export selected attempts</h2>' + self.form(
                 "export", f'<p>Creates a new local JSON file in exports with the selected records. '
                 f'{esc(operations.EXPORT_PRIVACY_NOTICE)}</p>'
                 f'<fieldset><legend>Select attempts to include</legend>{checks}</fieldset>'
                 + field("filename", "Export filename", required=True, placeholder="evidence.json"),
-                "Write local JSON export")
-        return "Evidence", (
+                "Write local JSON export") + '</section>')
+        listing = (
+            '<section class="panel">'
             "<p>Attempt records show evidence preparation and reported evaluations. "
             "Course completion is undetermined. Reviewer identity is unverified.</p>"
-            + self.attempt_rows(records) + export
+            + self.attempt_rows(filtered) + '</section>'
         )
+        return "Evidence", "".join(tabs) + listing + export
 
     def attempt_path(self, ident) -> Path:
         candidates = EvidenceService(self.root, **self.options).paths()
@@ -499,36 +911,211 @@ class Browser:
             + field("criteria", "Criteria summary", required=True)
             + field("limits", "Limitations"), "Save reported evaluation", **context)
         source = view["source"]
-        return f'Attempt for {view["assessmentId"]}', (
-            f'<p>{self.href("assessment/" + view["assessmentId"], "Assessment requirements")}</p>'
+        meta = (
+            '<section class="panel" aria-labelledby="attempt-meta-heading">'
+            '<h2 id="attempt-meta-heading" class="visually-hidden">Attempt record</h2>'
             f'<p><code>{esc(ident)}</code> · {esc(view["recordedAt"])}</p>'
-            f'<p>Curriculum release {esc(source["releaseId"])}</p>'
-            f'<h2>Outcome scope</h2>{scope}'
-            f'<h2>Evidence preparation</h2>{evidence}{observations}{form}'
-            f'<h2>Reported evaluation</h2><p><strong>{decision}</strong></p>'
-            f'<p>Reviewer identity is unverified. Course completion is undetermined.</p>{reported}'
-            f'<details><summary>Report an evaluation</summary>{editor}</details>'
+            f'<p>Curriculum release {esc(source["releaseId"])}</p></section>'
+        )
+        scope_panel = (
+            '<section class="panel" aria-labelledby="outcome-scope-heading">'
+            '<h2 id="outcome-scope-heading">Outcome scope</h2>' + scope + '</section>'
+        )
+        evidence_panel = (
+            '<section class="panel" aria-labelledby="evidence-prep-heading">'
+            '<h2 id="evidence-prep-heading">Evidence preparation</h2>'
+            f'{evidence}{observations}{form}</section>'
+        )
+        evaluation_panel = (
+            '<section class="panel" aria-labelledby="reported-evaluation-heading">'
+            '<h2 id="reported-evaluation-heading">Reported evaluation</h2>'
+            f'<p><strong>{esc(decision)}</strong></p>'
+            '<p>Reviewer identity is unverified. Course completion is undetermined.</p>'
+            f'{reported}<details><summary>Report an evaluation</summary>{editor}</details></section>'
+        )
+        return f'Attempt for {view["assessmentId"]}', (
+            self.breadcrumbs(("evidence", "Evidence"),
+                             ("assessment/" + view["assessmentId"],
+                              f'Assessment {view["assessmentId"]}'),
+                             (None, f'Attempt {ident[:8]}'))
+            + f'<p>{self.href("assessment/" + view["assessmentId"], "Assessment requirements")}</p>'
+            + meta + scope_panel + evidence_panel + evaluation_panel
         )
 
+    def search(self, encoded_term) -> tuple[str, str] | None:
+        if "/" in encoded_term:
+            return None
+        term = unquote(encoded_term)
+        if quote(term, safe="") != encoded_term or not term.strip() or len(term) > 120:
+            return None
+        query = term.strip().casefold()
+        groups = []
+
+        def add_group(heading, items):
+            if items:
+                groups.append(
+                    f'<section class="panel" aria-labelledby="search-{esc(heading.lower())}-heading">'
+                    f'<div class="panel-head"><h2 id="search-{esc(heading.lower())}-heading">{esc(heading)}</h2>'
+                    f'<span class="chip">{len(items)}</span></div>'
+                    f'<ul class="search-list">{"".join(items)}</ul></section>')
+
+        document = self.study().catalog()
+        programs = document.get("programs") if isinstance(document, dict) else None
+        course_rows = []
+        if isinstance(programs, list):
+            for program in programs:
+                if isinstance(program, dict):
+                    for course in program.get("courses", []) if isinstance(program.get("courses"), list) else []:
+                        course_rows.append((course, program.get("title", "")))
+        course_items = [
+            f'<li class="search-row"><a href="{self.server.scope}course/{esc(course["code"])}">'
+            f'<code>{esc(course["code"])}</code> {esc(course["title"])}</a>'
+            f'<span class="muted">{esc(program_title)}</span><span class="chip">Course</span></li>'
+            for course, program_title in course_rows
+            if query in course["code"].casefold() or query in course["title"].casefold()
+        ]
+        add_group("Courses", course_items[:20])
+
+        topic_items = []
+        try:
+            outlines = self.study().courses()
+        except (EvidenceIssue, OSError, PublicationError):
+            outlines = {}
+        if isinstance(outlines, dict):
+            for course_row, _title in course_rows:
+                code = course_row["code"]
+                outline = outlines.get(code)
+                if not isinstance(outline, dict) or not isinstance(outline.get("modules"), list):
+                    continue
+                for module in outline["modules"]:
+                    for lesson in module.get("lessons", []) if isinstance(module.get("lessons"), list) else []:
+                        locator = f'{code} {module["number"]}.{lesson["ordinal"]}'
+                        if query in locator.casefold() or query in lesson["title"].casefold():
+                            topic_items.append(
+                                f'<li class="search-row"><a href="{self.server.scope}'
+                                f'{esc(topic_route(code, module["number"], lesson["ordinal"]))}">'
+                                f'{esc(locator)} · {esc(lesson["title"])}</a>'
+                                f'<span class="muted">{esc(module["title"])}</span>'
+                                '<span class="chip">Topic</span></li>')
+                if len(topic_items) >= 20:
+                    break
+        add_group("Topics", topic_items[:20])
+
+        assessment_items = []
+        wanted = {course["code"] for course, _t in course_rows
+                  if query in course["code"].casefold() or query in course["title"].casefold()}
+        match = re.search(r"[A-Z]{2,6}[1-9][0-9]*", term.upper())
+        if match:
+            wanted.add(match[0])
+        for code in sorted(wanted):
+            try:
+                source = operations.read_course(self.root, code, **self.options)
+            except (EvidenceIssue, OSError, PublicationError):
+                continue
+            for ident, value in source.get("assessments", {}).items():
+                if query in ident.casefold():
+                    chip = "Required" if value.get("required") else "Optional"
+                    assessment_items.append(
+                        f'<li class="search-row"><a href="{self.server.scope}assessment/{esc(ident)}">'
+                        f'{esc(ident)} · Requirements</a>'
+                        f'<span class="muted">{esc(code)}</span>'
+                        f'<span class="chip">{chip}</span></li>')
+        add_group("Assessments", assessment_items[:20])
+
+        note_items = []
+        for name in self._note_names():
+            content_match = False
+            if query not in name.casefold():
+                try:
+                    _raw, content = read_note(self.root, note_path(name))
+                    content_match = query in content.casefold()
+                except (EvidenceIssue, OSError, PublicationError):
+                    continue
+            if query in name.casefold() or content_match:
+                note_items.append(
+                    f'<li class="search-row"><a href="{self.server.scope}notes/{quote(name, safe="")}">'
+                    f'{esc(name)}</a>'
+                    + ('<span class="muted">text match</span>' if content_match else "")
+                    + '<span class="chip">Note</span></li>')
+        add_group("Notes", note_items[:20])
+
+        attempt_items = []
+        for row in self._records_safe():
+            if not isinstance(row, dict):
+                continue
+            haystack = f'{row.get("assessmentId", "")} {row.get("attemptId", "")}'.casefold()
+            if query not in haystack:
+                continue
+            if row.get("outcome") == "valid" and row.get("attemptId"):
+                attempt_items.append(
+                    f'<li class="search-row"><a href="{self.server.scope}attempt/{esc(row["attemptId"])}">'
+                    f'{esc(row.get("assessmentId", "Attempt"))} · {esc(str(row["attemptId"])[:8])}</a>'
+                    '<span class="chip">Attempt</span></li>')
+            else:
+                attempt_items.append(
+                    f'<li class="search-row"><a href="{self.server.scope}evidence">'
+                    f'{esc(row.get("assessmentId", "Attempt"))} record</a>'
+                    '<span class="chip chip-error">Validation issue</span></li>')
+        add_group("Attempts", attempt_items[:20])
+
+        if not groups:
+            groups = [
+                '<section class="panel"><h2>No results</h2>'
+                f'<p>No matches for <code>{esc(term.strip())}</code>. Try a course code such as '
+                '<code>SEF1</code>, words from a lesson title, a note name, or an attempt ID.</p>'
+                f'<p>{self.href("catalog", "Browse the Curriculum")}</p></section>'
+            ]
+        return "Search", (
+            f'<p class="lead">Results for <strong>{esc(term.strip())}</strong>. '
+            'Use the search box above to jump somewhere else.</p>' + "".join(groups))
+
     def get(self, route) -> tuple[str, str] | None:
-        if route in ("", "catalog", "notes", "evidence"):
-            return {"": self.home, "catalog": self.catalog, "notes": self.notes, "evidence": self.evidence}[route]()
+        def done(result, section):
+            return None if result is None else (*result, section)
+
+        if route == "":
+            return done(self.home(), "home")
+        if route == "catalog":
+            return done(self.catalog(), "catalog")
+        if route.startswith("catalog/"):
+            key = route[8:]
+            if re.fullmatch(r"[a-z]{2,6}", key):
+                return done(self.catalog(key), "catalog")
+            return None
+        if route == "notes":
+            return done(self.notes(), "notes")
+        if route == "evidence":
+            return done(self.evidence(), "evidence")
+        if route.startswith("evidence/"):
+            mode = route[9:]
+            if mode in self.EVIDENCE_FILTERS:
+                return done(self.evidence(mode), "evidence")
+            return None
+        if route.startswith("search/"):
+            return done(self.search(route[7:]), "")
         if route.startswith("course/") and COURSE.fullmatch(route[7:]):
-            return self.course(route[7:])
+            return done(self.course(route[7:]), "catalog")
         if match := TOPIC.fullmatch(route):
-            return self.topic(match["course"], int(match["module"]), int(match["lesson"]))
+            return done(self.topic(match["course"], int(match["module"]), int(match["lesson"])), "catalog")
         if route.startswith("assessment/") and (match := ASSESSMENT.fullmatch(route[11:])):
-            return self.assessment(match["course"], match[0])
+            return done(self.assessment(match["course"], match[0]), "evidence")
         if match := ATTEMPT.fullmatch(route):
-            return self.attempt(match[1])
+            return done(self.attempt(match[1]), "evidence")
         if route.startswith("notes/"):
             encoded = route[6:]
             decoded = unquote(encoded)
             if quote(decoded, safe="") == encoded and "/" not in decoded:
-                return self.note(decoded)
+                return done(self.note(decoded), "notes")
         return None
 
     def post(self, action, form, selected) -> tuple[str, str]:
+        if action == "search":
+            term = form["q"].strip()
+            if not term:
+                return "catalog", "Enter something to search for."
+            if len(term) > 120:
+                invalid("Keep the search within 120 characters.", "WSB001")
+            return "search/" + quote(term, safe=""), ""
         if action == "theme":
             if form["theme"] not in THEMES:
                 invalid("Choose system, light or dark theme.", "WSB001")

@@ -11,7 +11,7 @@ import secrets
 import socket
 from socketserver import TCPServer
 from time import monotonic
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, urlsplit
 
 from . import browser, operations
 from .evidence import EvidenceIssue
@@ -315,6 +315,25 @@ class LocalRequest(BaseHTTPRequestHandler):
         notice, self.server.notice = self.server.notice, ""
         self.respond(HTTPStatus.OK, view.page(*content, notice=notice))
 
+    def theme_return(self, scope: str, target: str) -> str:
+        """Same-scope page the theme form was submitted from, else the default target.
+
+        Only the path is used and the redirect stays inside this session scope,
+        so a forged Referer cannot produce an open redirect; traversal-like
+        segments are refused and fall back to the default target.
+        """
+        referer = self.headers.get("Referer", "")
+        path = urlsplit(referer).path if referer else ""
+        if not path.startswith(scope):
+            return target
+        route = path[len(scope):]
+        lowered = route.casefold()
+        if (not route or route in ACTION_FIELDS or route in ("session", "workspace.css")
+                or "?" in route or "#" in route or "\\" in route or "//" in route
+                or "%2e" in lowered or ".." in route.split("/")):
+            return target
+        return route
+
     def do_POST(self) -> None:
         route = self.verified_route()
         if route is None:
@@ -366,6 +385,8 @@ class LocalRequest(BaseHTTPRequestHandler):
                 self.respond(HTTPStatus.OK, view.page("Note created", "<p>Local Markdown note created.</p>"))
                 return
             target, self.server.notice = view.post(action, form, selected)
+            if action == "theme":
+                target = self.theme_return(scope, target)
         except (EvidenceIssue, PublicationError, OSError) as exc:
             status, body = view.failure(exc, draft=form.get("text"))
             if action == "note" and status == HTTPStatus.UNPROCESSABLE_ENTITY:

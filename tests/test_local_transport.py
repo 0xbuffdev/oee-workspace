@@ -496,6 +496,59 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("disagrees with selected workspace lock", unavailable)
         self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
 
+    def test_theme_form_returns_to_the_submitting_page(self):
+        self.sign_in()
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
+            extra_headers={"Referer": self.server.origin + self.server.scope + "notes"})
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope + "notes")
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "light"}, signed_in=True)
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope)
+
+    def test_redesign_header_sidebar_search_filters_and_platform_tokens(self):
+        _, _, style = self.get("workspace.css")
+        # Platform tokens are adopted; the workspace font family is unchanged.
+        self.assertIn("--brand-orange: light-dark(#c2410c, #ff7148)", style)
+        self.assertIn("--radius: 0.375rem", style)
+        self.assertIn("--font-interface: system-ui, sans-serif", style)
+        self.assertNotIn("Geist", style)
+
+        _, _, home = self.get("")
+        self.assertIn('aria-current="page"', home)
+        self.assertIn(f'action="{self.server.scope}search"', home)
+        self.assertIn("topics recorded", home)
+        self.assertIn("Recent notes", home)
+        self.assertIn("Recent evidence attempts", home)
+
+        status, _, filtered = self.get("catalog/sef")
+        self.assertEqual(status, 200)
+        self.assertIn("Demystifying the Computer System", filtered)
+        self.assertNotIn(f'{self.server.scope}course/APP1"', filtered)
+        self.assertEqual(self.get("catalog/bogus")[0], 404)
+
+        _, _, course = self.get("course/SEF1")
+        self.assertIn("Course outline", course)
+        self.assertIn("topics with recorded activity", course)
+        _, _, topic = self.get("topic/SEF1/1/1")
+        self.assertIn("First topic in course", topic)
+        self.assertIn("Next in the outline", topic)
+        self.assertIn("From Bits to Computers", topic)
+
+        found = self.follow(self.submit("search", q="From Bits"))
+        self.assertIn("From Bits to Computers", found)
+        self.assertIn("Topics", found)
+        empty = self.follow(self.submit("search", q="zzzznope"))
+        self.assertIn("No results", empty)
+
+        first = self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1")
+        attempt_id = first[1]["Location"].rsplit("/", 1)[1]
+        self.assertIn(attempt_id, self.get("evidence/unevaluated")[2])
+        self.assertNotIn(f'{self.server.scope}attempt/{attempt_id}', self.get("evidence/met")[2])
+        self.assertEqual(self.get("evidence/bogus")[0], 404)
+
     def test_home_uses_selected_topic_resources_assessment_work_and_release_identity(self):
         source = self.selection["source"]
         _, _, home = self.get("")
