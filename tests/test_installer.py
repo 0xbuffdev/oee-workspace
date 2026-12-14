@@ -29,6 +29,8 @@ class InstallerTests(unittest.TestCase):
         self.package = self.home / "installer.pyz"
         self.digest = build(self.package)
         self.env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home),
+                        XDG_DATA_HOME=str(self.home / ".local" / "share"),
+                        APPDATA=str(self.home / "AppData" / "Roaming"),
                         SHELL="/bin/bash", PYTHONPATH=str(self.home),
                         PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"])
         self.entry = self.root / "bin" / ("oee-workspace.cmd" if os.name == "nt" else "oee-workspace")
@@ -125,11 +127,53 @@ class InstallerTests(unittest.TestCase):
             command["remove_from_path"](directory, "windows")
         self.assertEqual(registry.SetValueEx.call_args.args[1:], ("Path", 0, 2, "%SystemRoot%;Other"))
 
+    def test_windows_shortcut_script_quotes_paths(self):
+        target = Path("C:/Users/O'Brien/.oee-workspace/bin/oee-workspace.cmd")
+        link = Path("C:/Users/O'Brien/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/OEE Workspace.lnk")
+        script = command["_windows_shortcut_script"](target, link, Path("C:/Users/O'Brien"))
+        self.assertIn("O''Brien/.oee-workspace/bin/oee-workspace.cmd", script)
+        self.assertIn("OEE Workspace.lnk", script)
+        self.assertTrue(script.endswith("$shortcut.Save()"))
+
+    def test_shortcut_on_unsupported_platform_creates_nothing(self):
+        self.entry.parent.mkdir(parents=True, exist_ok=True)
+        self.entry.write_text("launcher")
+        with patch.object(os, "name", "posix"), patch.object(sys, "platform", "darwin"):
+            self.assertEqual(command["create_shortcut"](self.entry), [])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux shortcut layout")
+    def test_linux_shortcut_creation_and_owned_removal(self):
+        self.entry.parent.mkdir(parents=True, exist_ok=True)
+        self.entry.write_text("launcher")
+        desktop_dir = self.home / "Desktop"
+        desktop_dir.mkdir()
+        env = {"HOME": str(self.home), "XDG_DATA_HOME": str(self.home / ".local" / "share")}
+        with patch.dict(os.environ, env):
+            created = command["create_shortcut"](self.entry)
+        menu_entry = self.home / ".local/share/applications/oee-workspace.desktop"
+        desktop_entry = desktop_dir / "oee-workspace.desktop"
+        self.assertEqual(sorted(created), sorted([menu_entry, desktop_entry]))
+        content = menu_entry.read_text()
+        self.assertIn(f'Exec="{self.entry}"', content)
+        self.assertIn("Terminal=true", content)
+        self.assertEqual(desktop_entry.read_text(), content)
+        receipt = self.home / "shortcut.json"
+        receipt.write_text(json.dumps(
+            [{"path": str(p), "sha256": sha256(p.read_bytes()).hexdigest()} for p in created]))
+        desktop_entry.write_text(content + "changed by the user\n")
+        with patch.dict(installer["remove_shortcuts"].__globals__, SHORTCUT_RECEIPT=receipt):
+            installer["remove_shortcuts"]()
+        self.assertFalse(menu_entry.exists())
+        self.assertTrue(desktop_entry.exists())
+        self.assertFalse(receipt.exists())
+
     @unittest.skipUnless(os.environ.get("OEE_INSTALLER_ASSETS"), "needs signed release cache")
     def test_install_repair_update_and_remove(self):
         assets = Path(os.environ["OEE_INSTALLER_ASSETS"]).resolve()
         (self.home / "oee_workspace.py").write_text("raise RuntimeError('untrusted import')")
-        self.invoke("--offline", assets, "--no-add-to-path", "--no-launch", installed=False)
+        self.invoke("--offline", assets, "--no-add-to-path", "--no-create-shortcut",
+                    "--no-launch", installed=False)
+        self.assertFalse((self.root / "shortcut.json").exists())
         moved = self.package.rename(self.home / "new installer.pyz")
         self.assertIn("passed (offline)", self.invoke("doctor"))
         self.invoke("create", "study folder", "--no-browser")
@@ -156,8 +200,17 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(original, self.entry.read_bytes())
         self.assertIn("passed (offline)", self.invoke("doctor"))
         (active / "runtime/venv/workspace.py").unlink()
-        self.invoke("setup", "--no-add-to-path")
+        self.invoke("setup", "--no-add-to-path", "--create-shortcut")
         self.assertIn("2026.12.1", self.invoke("open", "--no-browser"))
+        shortcut = None
+        if sys.platform.startswith("linux"):
+            shortcut = self.home / ".local/share/applications/oee-workspace.desktop"
+        elif os.name == "nt":
+            shortcut = (self.home / "AppData/Roaming/Microsoft/Windows/Start Menu/Programs"
+                        / "OEE Workspace.lnk")
+        if shortcut is not None:
+            self.assertTrue(shortcut.is_file(), shortcut)
+            self.assertTrue((self.root / "shortcut.json").is_file())
         self.invoke("update", moved, "--sha256", self.digest, "--offline", assets)
         self.assertIn("passed (offline)", self.invoke("doctor"))
         self.assertIn("2026.12.1", self.invoke("open", "--no-browser"))
@@ -167,5 +220,8 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(self.entry.exists())
         self.invoke("uninstall", "--yes")
         self.assertFalse(self.entry.exists())
+        if shortcut is not None:
+            self.assertFalse(shortcut.exists())
+            self.assertFalse((self.root / "shortcut.json").exists())
         self.assertEqual(extra.read_bytes(), b"unrelated")
         self.assertEqual(snapshot(), before)

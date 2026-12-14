@@ -58,12 +58,13 @@ Wait for **Workspace is ready**. Setup downloads six release files and the Pytho
 
 ### Answer the setup prompts
 
-Press Enter at both prompts to accept the defaults. Type `n` and press Enter to decline a choice.
+Press Enter at each prompt to accept the defaults. Type `n` and press Enter to decline a choice.
 
 1. **Add oee-workspace to your user PATH** lets your terminal find the command from any folder. PATH is the list of folders it searches. Setup updates your Windows user Path, `.zshrc` for Zsh, or the Bash startup file (`.bashrc` on Linux and `.bash_profile` on macOS). If you decline, use a [temporary PATH](#use-a-temporary-path).
-2. **Open Workspace now** starts the [first session](../README.md#open-workspace-in-your-browser). If you answer no, run `oee-workspace` when you're ready. After a PATH change, open a new terminal on Linux or macOS. On Windows, sign out and back in or use a temporary PATH.
+2. **Add OEE Workspace to your applications menu and Desktop** (Windows and Linux only) adds a shortcut that launches Workspace like any other app: the Start menu on Windows, the applications menu on Linux, and your Desktop folder if you have one. There is no shortcut on macOS yet. The shortcut points at the same command, so updates keep it working, and uninstalling Workspace removes the shortcut only if you haven't changed it.
+3. **Open Workspace now** starts the [first session](../README.md#open-workspace-in-your-browser). If you answer no, run `oee-workspace` when you're ready. After a PATH change, open a new terminal on Linux or macOS. On Windows, sign out and back in or use a temporary PATH.
 
-For an unattended installation, choose `--add-to-path` or `--no-add-to-path` and include `--no-launch`. Setup skips both prompts when it has no interactive input.
+For an unattended installation, choose `--add-to-path` or `--no-add-to-path` and `--create-shortcut` or `--no-create-shortcut`, and include `--no-launch`. Setup skips the prompts when it has no interactive input.
 
 ### Where the files go
 

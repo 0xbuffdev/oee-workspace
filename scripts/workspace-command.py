@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import shlex
+import subprocess
 import sys
 
 
@@ -36,6 +37,76 @@ def install_command(environment: Path, python: Path, app: Path) -> Path:
         command.write_text(f'#!/bin/sh\nexec {args} "$@"\n', encoding="utf-8")
         command.chmod(0o755)
     return command
+
+
+def _desktop_entry(command: Path) -> str:
+    # Desktop Entry Exec quoting: double-quote the program path and
+    # backslash-escape the characters that stay special inside quotes.
+    quoted = "".join("\\" + char if char in '\\"$`' else char for char in str(command))
+    return ("[Desktop Entry]\n"
+            "Type=Application\n"
+            "Name=OEE Workspace\n"
+            f'Exec="{quoted}"\n'
+            "Terminal=true\n"
+            "Categories=Education;\n")
+
+
+def _ps_quote(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def _windows_shortcut_script(target: Path, link: Path, working: Path) -> str:
+    return ("$shell = New-Object -ComObject WScript.Shell; "
+            f"$shortcut = $shell.CreateShortcut({_ps_quote(str(link))}); "
+            f"$shortcut.TargetPath = {_ps_quote(str(target))}; "
+            f"$shortcut.WorkingDirectory = {_ps_quote(str(working))}; "
+            "$shortcut.Description = 'OEE Workspace'; "
+            "$shortcut.Save()")
+
+
+def create_shortcut(command: Path) -> list[Path]:
+    """Create the opt-in Start/applications-menu shortcut (plus Desktop).
+
+    The shortcut points at the stable bin launcher, so updates that replace
+    the launcher keep it working. Unsupported platforms create nothing.
+    """
+    if not command.is_file():
+        raise ValueError(f"command not found at {command}")
+    created = []
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA", "")
+        if not appdata:
+            raise ValueError("APPDATA is not set; cannot locate the Start menu")
+        links = [Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+                 / "OEE Workspace.lnk"]
+        desktop = Path.home() / "Desktop"
+        if desktop.is_dir():
+            links.append(desktop / "OEE Workspace.lnk")
+        for link in links:
+            link.parent.mkdir(parents=True, exist_ok=True)
+            script = _windows_shortcut_script(command, link, Path.home())
+            result = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+                                    capture_output=True, timeout=120)
+            if result.returncode or not link.is_file():
+                detail = (result.stderr or result.stdout).decode(errors="replace").strip()
+                raise ValueError(detail[-500:] or f"could not create {link}")
+            created.append(link)
+        return created
+    if sys.platform.startswith("linux"):
+        data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+        if not data_home.is_absolute():
+            data_home = Path.home() / ".local" / "share"
+        targets = [data_home / "applications" / "oee-workspace.desktop"]
+        desktop = Path.home() / "Desktop"
+        if desktop.is_dir():
+            targets.append(desktop / "oee-workspace.desktop")
+        entry = _desktop_entry(command)
+        for target in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(entry, encoding="utf-8")
+            target.chmod(0o755)
+            created.append(target)
+    return created
 
 
 def add_to_path(directory: Path) -> str | None:
