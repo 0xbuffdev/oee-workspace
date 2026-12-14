@@ -333,6 +333,18 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
             with self.subTest(host=near_miss):
                 self.assertEqual(self.request("GET", "/", headers={"Host": near_miss})[0], 403)
 
+    def test_theme_form_returns_to_the_submitting_page(self):
+        self.sign_in()
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
+            extra_headers={"Referer": self.server.origin + self.server.scope + "notes"})
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope + "notes")
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "light"}, signed_in=True)
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope)
+
     def test_failed_pairing_explains_how_to_recover(self):
         status, _, screen = self.form("session", {"code": "incorrect"})
         self.assertEqual(status, 403)
@@ -497,7 +509,6 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
 
     def test_theme_form_returns_to_the_submitting_page(self):
-        self.sign_in()
         status, headers, _ = self.form(
             "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
             extra_headers={"Referer": self.server.origin + self.server.scope + "notes"})
