@@ -29,6 +29,7 @@ COMMAND = BIN / ("oee-workspace.cmd" if os.name == "nt" else "oee-workspace")
 ARCHIVE = Path(os.path.abspath(sys.argv[0]))
 LAST = "runtime/last-workspace.json"
 RECEIPT = ROOT / "path.json"
+SHORTCUT_RECEIPT = ROOT / "shortcut.json"
 LOCK = "oee-curriculum.lock.json"
 
 
@@ -293,6 +294,56 @@ def register(folder, choice):
             print(f"PATH needs attention: {error}. Use the full command path above.", file=sys.stderr)
 
 
+def shortcuts_supported():
+    return os.name == "nt" or sys.platform.startswith("linux")
+
+
+def register_shortcut(folder, choice):
+    if not shortcuts_supported():
+        if choice:
+            print("Desktop shortcuts are not created on this platform yet.", file=sys.stderr)
+        return
+    if choice is None:
+        where = "Start menu" if os.name == "nt" else "applications menu"
+        choice = ask(f"Add OEE Workspace to your {where} and Desktop?", True)
+    if choice:
+        try:
+            created = path_tools(folder)["create_shortcut"](COMMAND)
+            if created:
+                entries = [{"path": str(path), "sha256": digest(path)} for path in created]
+                if os.path.lexists(SHORTCUT_RECEIPT):
+                    regular(SHORTCUT_RECEIPT)
+                SHORTCUT_RECEIPT.write_text(json.dumps(entries), encoding="utf-8")
+                print("Shortcut created. Launch OEE Workspace from it any time.")
+        except (OSError, ValueError) as error:
+            print(f"Shortcut needs attention: {error}. Use the full command path above.",
+                  file=sys.stderr)
+
+
+def remove_shortcuts():
+    """Delete only shortcuts whose bytes still match the install receipt."""
+    if not os.path.lexists(SHORTCUT_RECEIPT):
+        return
+    try:
+        entries = json.loads(regular(SHORTCUT_RECEIPT).read_bytes())
+        require(isinstance(entries, list), "invalid shortcut receipt")
+        for entry in entries:
+            require(isinstance(entry, dict) and set(entry) == {"path", "sha256"}
+                    and isinstance(entry["path"], str) and isinstance(entry["sha256"], str),
+                    "invalid shortcut receipt")
+            path = Path(entry["path"])
+            if linked(path) or not path.is_file():
+                continue
+            if digest(path) == entry["sha256"]:
+                path.unlink()
+            else:
+                print(f"Kept changed shortcut for inspection: {path}", file=sys.stderr)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"Check your shortcut manually: {error}", file=sys.stderr)
+    with suppress(OSError):
+        SHORTCUT_RECEIPT.unlink()
+
+
 def uninstall(folder):
     with modifying(folder):
         if os.path.lexists(RECEIPT):
@@ -302,6 +353,7 @@ def uninstall(folder):
             except (OSError, ValueError) as error:
                 print(f"Check your user PATH manually: {error}", file=sys.stderr)
             RECEIPT.unlink()
+        remove_shortcuts()
         COMMAND.unlink()
         retire(folder)
     with suppress(OSError):
@@ -313,6 +365,8 @@ def uninstall(folder):
 def options(parser):
     parser.add_argument("--add-to-path", action=argparse.BooleanOptionalAction, default=None,
                         help="allow or skip user PATH setup (default: ask)")
+    parser.add_argument("--create-shortcut", action=argparse.BooleanOptionalAction, default=None,
+                        help="allow or skip Start/applications shortcut setup (default: ask)")
 
 
 def manage(folder, args):
@@ -336,6 +390,7 @@ def manage(folder, args):
         assets = None if choice.online else folder / "runtime/assets"
         new = install(folder / "setup.pyz", assets, folder)
         register(new, choice.add_to_path)
+        register_shortcut(new, choice.create_shortcut)
     else:
         parser.add_argument("installer", nargs="?", type=Path, help="downloaded Workspace installer")
         parser.add_argument("--sha256", help="independently approved release SHA-256")
@@ -376,6 +431,7 @@ def main():
         return 0
     folder = install(ARCHIVE, args.offline)
     register(folder, args.add_to_path)
+    register_shortcut(folder, args.create_shortcut)
     if not args.no_launch and ask("Open Workspace now?", True):
         return run_study(folder, [])
     return 0

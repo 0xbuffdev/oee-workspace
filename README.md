@@ -35,9 +35,10 @@ py -3.11 -I oee-workspace-setup.pyz
 python3.11 -I oee-workspace-setup.pyz
 ```
 
-Setup downloads and checks the curriculum. When you see **Workspace is ready**, press Enter at each of the next two questions to accept the defaults.
+Setup downloads and checks the curriculum. When you see **Workspace is ready**, press Enter at each question to accept the defaults.
 
 - **Add oee-workspace to your user PATH** lets you start Workspace from any folder.
+- **Add OEE Workspace to your Start/applications menu and Desktop** (Windows and Linux) creates a shortcut to the `oee-workspace` command. macOS has no shortcut yet.
 - **Open Workspace now** takes you straight to the study folder prompt.
 
 Keep Python 3.11 installed. You can move or delete the downloaded installer. If you answered no to **Open Workspace now**, [start Workspace from the terminal](#stop-and-come-back-later).
