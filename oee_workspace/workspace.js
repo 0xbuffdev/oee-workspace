@@ -485,8 +485,9 @@
       }
       settleScroll({}, previousPath);
       if (location.pathname === previousPath) {
-        if (!restoreFocus(activeName)) {
-          restoreFocus(isNoteForm ? "text" : "");
+        if (!restoreFocus(activeName) &&
+            !restoreFocus(isNoteForm ? "text" : "")) {
+          focusHeading();
         }
       } else {
         focusHeading();
