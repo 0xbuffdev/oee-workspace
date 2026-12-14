@@ -167,6 +167,12 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
             self.assertEqual(headers["Content-Type"], "image/x-icon")
             self.assertTrue(body.startswith(b"\x00\x00\x01\x00"), path)
             self.assertGreater(len(body), 100)
+        # The navigation script is public static content like the stylesheet.
+        status, headers, body = fetch(self.server.scope + "workspace.js")
+        self.assertEqual(status, 200)
+        self.assertTrue(headers["Content-Type"].startswith("text/javascript"))
+        self.assertIn(b"X-OEE-Partial", body)
+        self.assertIn(b"pushState", body)
 
     def test_note_preserves_external_save_at_the_move_boundary(self):
         self.sign_in()
@@ -609,6 +615,35 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 303)
         self.assertEqual(headers["Location"], self.server.scope)
 
+    def test_progressive_script_and_partial_post(self):
+        status, headers, script = self.get("workspace.js")
+        self.assertEqual(status, 200)
+        self.assertTrue(headers["Content-Type"].startswith("text/javascript"))
+        self.assertIn("script-src 'self'", headers["Content-Security-Policy"])
+        # fetch() is governed by connect-src, not script-src; without it the
+        # policy falls back to default-src 'none' and navigation reloads.
+        self.assertIn("connect-src 'self'", headers["Content-Security-Policy"])
+        self.assertIn("X-OEE-Partial", script)
+        self.assertIn("pushState", script)
+        # Slower enhanced requests get the delayed global loading indicator.
+        self.assertIn("LOADING_DELAY_MS = 300", script)
+        self.assertIn("oee-loading", script)
+        _, _, home = self.get("")
+        self.assertIn(f'<script src="{self.server.scope}workspace.js" defer></script>', home)
+        self.assertIn('id="oee-loading" class="oee-loading" role="status"', home)
+        self.assertIn('class="oee-loading-spinner"', home)
+        # A partial POST renders the redirect target directly (no 303), with
+        # the target named for history, and consumes the notice exactly once.
+        status, headers, page = self.form(
+            "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
+            extra_headers={"X-OEE-Partial": "1",
+                           "Referer": self.server.origin + self.server.scope + "notes"})
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["X-OEE-Target"], self.server.scope + "notes")
+        self.assertIn("Color theme updated.", page)
+        self.assertIn('data-theme="dark"', page)
+        self.assertNotIn("Color theme updated.", self.get("notes")[2])
+
     def test_browser_views_use_only_the_allowed_local_stylesheet(self):
         # The browser silently drops style attributes under the session policy.
         # Exercise populated rows as well as the shared header and footer.
@@ -653,6 +688,8 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("--line: light-dark(#94826e, #88796b)", style)
         self.assertIn("border: 1px solid var(--line)", style)
         self.assertIn("@keyframes oee-status-dismiss", style)
+        self.assertIn(".oee-loading", style)
+        self.assertIn("@keyframes oee-loading-spin", style)
         self.assertIn("prefers-reduced-motion: no-preference", style)
         # Markdown preview semantics + platform-style tiny scrollbars.
         self.assertIn(".oee-md", style)

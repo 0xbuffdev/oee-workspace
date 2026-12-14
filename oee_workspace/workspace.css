@@ -1658,6 +1658,45 @@ main p a { text-decoration-line: underline; }
   }
 }
 
+/* Global loading veil for slower progressive requests. The script shows
+   it after a short delay so fast local responses never flash it. */
+.oee-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--background) 62%, transparent);
+}
+.oee-loading[hidden] { display: none; }
+.oee-loading-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.22);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.oee-loading-spinner {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  border-radius: 999px;
+  border: 2px solid var(--line-soft);
+  border-top-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oee-loading-spinner { animation: oee-loading-spin 0.7s linear infinite; }
+}
+@keyframes oee-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* Markdown preview (note Preview + source excerpts), styled semantically
    because the compiled utility set ships no prose plugin. */
 .oee-md > :first-child { margin-top: 0; }
