@@ -6,6 +6,8 @@ For study, [install Workspace](../README.md#get-started) and run `oee-workspace`
 
 | Script | Purpose |
 | --- | --- |
+| `build-installer.py` | Build one reproducible Python archive from the reviewed checkout |
+| `installer.py` | Run first setup, repair, verified replacement and removal |
 | `workspace-command.py` | Install the launcher and optional PATH entry. CI also uses this script to test the same handlers against disposable stores. |
 | `setup-workspace.py` | Acquire approved assets and install an isolated runtime and launcher. See [verified setup](../docs/VERIFIED-SETUP.md) |
 | `install-official-curriculum.py` | Check the six release assets and verify and install the signed archive offline |
@@ -19,13 +21,26 @@ For study, [install Workspace](../README.md#get-started) and run `oee-workspace`
 | `verify-official-workspace.py` | Exercise real published Toolkit and curriculum assets against the Workspace CLI |
 | `verify-release-inventory.py` | Verify the signed course inventory, navigation, assessment contexts and rejection of an incompatible map |
 
+## Build the installer
+
+Use a clean checkout of the exact reviewed commit and CPython 3.11. Run the build from the repository root. On Windows, substitute `py -3.11` for `python3.11`. Choose a fresh output filename.
+
+```sh
+python3.11 -I scripts/build-installer.py ../oee-workspace-setup.pyz
+python3.11 -m zipfile -l ../oee-workspace-setup.pyz
+```
+
+The build reads tracked application files, the two locks, dependency requirements, templates, catalogue and notices. It normalizes line endings and ZIP metadata. It excludes learner folders, drafts, tests, keys and runtime binaries. Review the contents and compare the printed SHA-256 with a separate build from the same revision. An internal manifest detects damaged members. Authenticate the entire archive separately before running it.
+
+Follow [verified setup](../docs/VERIFIED-SETUP.md) in a clean test account. Set `OEE_INSTALLER_ASSETS` to the absolute path of a verified `assets` folder to include full offline lifecycle tests. The official workflow compares installer digests across runner systems. It publishes only test reports. A release requires separate approval.
+
 ## Validate repository contracts
 
 Use a separate [development environment](../CONTRIBUTING.md#run-checks-locally) for unit tests, JSON Schema and Markdown lint. Check [reading plans](../resources/README.md#reviewing-a-resource-map) against the installed source. The catalogue can pass with no active reading plans.
 
 ## Verify the published OEE release
 
-Start with [verified setup](../docs/VERIFIED-SETUP.md). The [official workflow](../.github/workflows/official-release-smoke.yml) acquires the six [approved files](../docs/OEE-RELEASE-TRUST.md) and dependency wheels, installs offline and runs `oee-workspace` outside the source directory. It compares the inventory, export, navigation and assessment context results across Ubuntu, macOS and Windows.
+The maintainer checks use a temporary runtime beside the checkout. From a separate development environment, run `python -I scripts/setup-workspace.py --runtime ../oee-runtime` to prepare it. This direct test runtime has no lifecycle commands. The [official workflow](../.github/workflows/official-release-smoke.yml) acquires the six [approved files](../docs/OEE-RELEASE-TRUST.md) and dependency wheels, installs offline and runs `oee-workspace` outside the source directory. It compares the inventory, export, navigation and assessment context results across Ubuntu, macOS and Windows.
 
 For the offline check, use the runtime's Python. The following examples assume the default runtime directory.
 

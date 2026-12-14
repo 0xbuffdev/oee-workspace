@@ -20,10 +20,16 @@ def separate(left: Path, right: Path) -> bool:
     return not (left == right or left.is_relative_to(right) or right.is_relative_to(left))
 
 
+def separate_from_installation(root: Path, runtime: Path) -> bool:
+    managed = Path.home().resolve() / ".oee-workspace"
+    return (separate(root, runtime) and separate(root, ROOT)
+            and (not runtime.is_relative_to(managed) or separate(root, managed)))
+
+
 def study_folder(destination: Path, runtime: Path) -> Path:
     """Only a separate, explicitly created folder can receive learner files."""
     root = operations.learner_root(destination)
-    if not separate(root, runtime) or not separate(root, ROOT):
+    if not separate_from_installation(root, runtime):
         invalid("choose a study folder separate from the application and runtime", "WSC004")
     if not exists(root / APP_LOCK.name):
         invalid("this folder has no curriculum lock. Select a study folder or use "
@@ -46,7 +52,7 @@ def prepare_workspace(destination: Path, runtime: Path, *, create: bool = False)
         relative_destination(Path(destination.name))
         parent = operations.learner_root(destination.parent)
         root = parent / destination.name
-        if not separate(root, runtime) or not separate(root, ROOT):
+        if not separate_from_installation(root, runtime):
             invalid("choose a learner folder separate from the application and runtime", "WSC004")
         if exists(root):
             invalid("new learner folder already exists; open it instead", "WSC004")

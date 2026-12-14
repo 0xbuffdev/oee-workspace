@@ -1,45 +1,43 @@
-# Shared local application operations
+# How Workspace reads and saves files
 
-The [command handlers](../oee_workspace/cli.py) and browser use the same [file and assessment operations](../oee_workspace/operations.py). The installed command supplies the application lock and runtime store. The [launcher](../oee_workspace/launcher.py) checks the study folder and starts the browser session. Operations return structured values without printing or starting a server.
+The [command line](../oee_workspace/cli.py) and browser call the same [Python functions](../oee_workspace/operations.py). Use these functions when you need to read course data or save work without starting a browser session. They return data to the caller without printing it.
+
+Pass an existing study directory as a `Path`. Workspace resolves relative paths inside that directory. The [launcher](../oee_workspace/launcher.py) checks the curriculum lock before starting a session. The installed command keeps study files separate from the application and runtime. Only the test harness accepts a temporary lock and store.
+
+## Choose an operation
 
 | Operation | Result |
 | --- | --- |
-| `read_course` | Verified Toolkit course export projection |
-| `read_course_resources` | Course projection, optional guide and availability notice |
-| `plan_course` | Read-only plan with selected root, source and file dispositions |
-| `publish_course_plan` | Created relative paths from a fresh trusted local plan |
-| `create_note` | Relative Markdown path; preview writes nothing |
+| `read_course` | Course data from the verified Toolkit export |
+| `read_course_resources` | Course data, any available guide and a notice about missing resources |
+| `plan_course` | Preview of the study directory, course source and files to create or keep |
+| `publish_course_plan` | Relative paths of the files created after a second check |
+| `create_note` | Relative path of the Markdown note. A preview writes nothing. |
 | `check_resource_map` | Verified map and warning count |
 | `read_assessment_context` | Verified original requirements and source context |
 | `read_assessment_requirements` | Work, criteria, evidence, outcome IDs and applicable signed-source excerpts for one assessment |
 | `create_attempt` | New unevaluated attempt path and source identity |
 | `read_attempt` | Learner attempt, actual outcome scope, reported evaluation and current revision |
 | `update_attempt` | Explicit revision-checked change to an existing attempt |
-| `check_attempt` | Existing record diagnostic, including invalid/incomplete states |
-| `evidence_status` | Existing read-only evidence projection and counts |
+| `check_attempt` | Problems with an invalid or incomplete attempt |
+| `evidence_status` | Evidence summary and counts without changing any records |
 | `export_attempts` | Selected JSON export path and record count |
 
-Pass an existing study directory as a `Path`. The operations resolve relative paths inside that directory. The installed command keeps writes out of the application and runtime and checks the folder's release lock. Only the internal test harness accepts disposable lock and store arguments. Templates, scripts and approved maps stay in the application directory.
+## Preview course files before writing
 
-Keep course plans inside trusted Python code. Publish the original plan only after confirmation. Do not deserialize a
-plan from a request. Explicit lock and store paths are fixed at preview time.
-Before writing any files, publication builds a fresh plan using the same root,
-selection and options. It verifies the current source and compares source
-identity, generated content and destination dispositions. A missing or changed
-selection, a changed generated plan or a newly created or removed destination
-requires a fresh preview. Existing learner files that remain in place are
-preserved even if their contents were edited. Each course-plan write rechecks
-path safety and requires a new destination. On interruption or conflict,
-generate a fresh plan to finish any remaining work.
+Keep the plan returned by `plan_course` in trusted Python code. After the user confirms the preview, pass that original plan to `publish_course_plan`. Never reconstruct a plan from a browser request.
 
-Domain rejection and unavailable-source errors retain `EvidenceIssue.code`
-and `kind`. File publication failures may raise
-`PublicationError`. The CLI maps these to its established diagnostics and
-exit codes. Unexpected I/O or implementation errors still propagate to the
-caller. Evidence check and status return diagnostic projections even when
-individual records are invalid or incomplete. Check the individual outcomes and counts before summarizing the results.
+The preview fixes the lock and store paths. Before creating files, Workspace checks the source again and builds a second plan with the same directory, selections and options. Request a new preview if the source, proposed content or set of existing files changes.
 
-## Assessment and attempt operations
+Workspace checks each destination before writing and creates only missing files. It keeps existing files even if the learner edited them. If a conflict or interruption stops the operation, preview the course again to see what remains.
+
+## Handle errors
+
+Read `EvidenceIssue.code` and `kind` to distinguish invalid input from an unavailable source. File creation can raise `PublicationError`. The command line converts these errors to messages and exit codes. Callers still need to handle unexpected I/O errors.
+
+`check_attempt` and `evidence_status` can return results that include invalid or incomplete records. Check the individual results and counts before reporting success.
+
+## Read requirements and edit an attempt
 
 `read_assessment_requirements(root, code, assessment_id)` exposes the original
 work, criteria and evidence fields from the verified Toolkit export. The
@@ -48,7 +46,7 @@ and permanent source links. When the assessment needs manual interpretation,
 `documents` supplies the full applicable course and briefs with an
 `interpretationNotice`.
 
-`create_attempt` generates the attempt identity and source provenance. An
+`create_attempt` assigns an ID and records the source of the requirements. An
 optional `outcome_ids` list narrows the attempt to the outcomes it addresses.
 Call `read_attempt(root, path)` before editing. Pass the returned `revision` as
 `expected_revision` to `update_attempt` with the edits to apply. Use
@@ -59,7 +57,7 @@ explicitly return the attempt to an unevaluated state. When changing the
 outcomes addressed by a reviewed attempt, supply a new report or clear the
 prior evaluation.
 
-The update path preserves the attempt ID, recorded date, pinned source and
+An edit preserves the attempt ID, recorded date, pinned source and
 optional assistance. It verifies all referenced files and any recorded hashes
 and records hashes for new attachments. A revision conflict raises
 `EvidenceIssue` with kind `conflict`. Reopen the attempt to get its latest
@@ -69,7 +67,6 @@ interrupted process leaves `.<attempt filename>.lock` beside the attempt,
 confirm that no edit is active before removing the lock and reopening the
 record.
 
-An attempt view shows the reported decision, evaluator label, limitations,
-and the actual outcome IDs addressed. Course completion stays independent
-of these reports. The selected JSON export uses an explicit destination
-and the CLI presents `EXPORT_PRIVACY_NOTICE` for review before sharing.
+## Export selected attempts
+
+Each attempt shows the reported decision, evaluator label, limitations and outcome IDs. A reported decision doesn't change course completion. Pass the selected attempts and a new destination to `export_attempts`. The command line displays `EXPORT_PRIVACY_NOTICE` so the learner can review the contents before sharing the JSON file.
