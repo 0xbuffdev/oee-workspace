@@ -178,7 +178,7 @@ If Workspace shows unsaved text, copy it somewhere safe before reopening the not
 
 Each launch starts a server on `127.0.0.1` with its own port and credentials. The server accepts one request at a time and limits each connection to one request. It checks the Host on every routed request and the Origin on every POST.
 
-The browser sends the one-time code in the body of a POST. After pairing, the server sets an HttpOnly, SameSite cookie for this session's path. Each write needs that cookie and a separate form token. Responses disable caching and cross-origin referrers. The content policy allows local forms, the Workspace stylesheet, and the same-origin Workspace script. That script only swaps server-rendered pages in place; with JavaScript disabled, links and forms still work as full page loads.
+The browser sends the one-time code in the body of a POST. After pairing, the server sets an HttpOnly, SameSite cookie for this session's path. Each write needs that cookie and a separate form token. Responses disable caching and cross-origin referrers. The content policy allows local forms, the Workspace stylesheet, and the same-origin Workspace script with its page fetches to this server. That script only swaps server-rendered pages in place; with JavaScript disabled, links and forms still work as full page loads.
 
 The browser edits one Markdown file at a time under `notes/`. Workspace refuses to replace a file when creating a new one. Before saving changes to a note, topic or attempt, it checks the version you saw. Stop each session separately.
 

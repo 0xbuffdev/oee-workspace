@@ -620,6 +620,9 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(headers["Content-Type"].startswith("text/javascript"))
         self.assertIn("script-src 'self'", headers["Content-Security-Policy"])
+        # fetch() is governed by connect-src, not script-src; without it the
+        # policy falls back to default-src 'none' and navigation reloads.
+        self.assertIn("connect-src 'self'", headers["Content-Security-Policy"])
         self.assertIn("X-OEE-Partial", script)
         self.assertIn("pushState", script)
         _, _, home = self.get("")

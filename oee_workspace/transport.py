@@ -26,7 +26,8 @@ MAX_FORM = 16384
 MAX_REPEATED_FIELDS = 100
 MAX_REQUEST = MAX_HEADERS + MAX_FORM
 CSP = ("default-src 'none'; base-uri 'none'; form-action 'self'; "
-       "frame-ancestors 'none'; img-src 'self'; style-src 'self'; script-src 'self'")
+       "frame-ancestors 'none'; img-src 'self'; style-src 'self'; script-src 'self'; "
+       "connect-src 'self'")
 ACTION_FIELDS = {**browser.FORMS, "note": ("filename", None), "stop": ("", None)}
 STYLE = Path(__file__).with_name("workspace.css")
 SCRIPT = Path(__file__).with_name("workspace.js")
