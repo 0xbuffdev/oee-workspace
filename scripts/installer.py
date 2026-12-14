@@ -295,7 +295,7 @@ def register(folder, choice):
 
 
 def shortcuts_supported():
-    return os.name == "nt" or sys.platform.startswith("linux")
+    return os.name == "nt" or sys.platform.startswith("linux") or sys.platform == "darwin"
 
 
 def register_shortcut(folder, choice):
@@ -304,11 +304,18 @@ def register_shortcut(folder, choice):
             print("Desktop shortcuts are not created on this platform yet.", file=sys.stderr)
         return
     if choice is None:
-        where = "Start menu" if os.name == "nt" else "applications menu"
-        choice = ask(f"Add OEE Workspace to your {where} and Desktop?", True)
+        if os.name == "nt":
+            question = "Add OEE Workspace to your Start menu and Desktop?"
+        elif sys.platform == "darwin":
+            question = "Add OEE Workspace to your Applications folder?"
+        else:
+            question = "Add OEE Workspace to your applications menu and Desktop?"
+        choice = ask(question, True)
     if choice:
         try:
-            created = path_tools(folder)["create_shortcut"](COMMAND)
+            icon = folder / "app" / "oee_workspace" / "favicon.ico"
+            created = path_tools(folder)["create_shortcut"](
+                COMMAND, icon if icon.is_file() else None)
             if created:
                 entries = [{"path": str(path), "sha256": digest(path)} for path in created]
                 if os.path.lexists(SHORTCUT_RECEIPT):
@@ -318,6 +325,19 @@ def register_shortcut(folder, choice):
         except (OSError, ValueError) as error:
             print(f"Shortcut needs attention: {error}. Use the full command path above.",
                   file=sys.stderr)
+
+
+def _prune_app_bundle(path):
+    """Remove emptied bundle directories, stopping at the .app root."""
+    for parent in path.parents:
+        if parent.name.endswith(".app"):
+            with suppress(OSError):
+                parent.rmdir()
+            return
+        if parent.name not in ("MacOS", "Contents", "Resources"):
+            return
+        with suppress(OSError):
+            parent.rmdir()
 
 
 def remove_shortcuts():
@@ -336,6 +356,7 @@ def remove_shortcuts():
                 continue
             if digest(path) == entry["sha256"]:
                 path.unlink()
+                _prune_app_bundle(path)
             else:
                 print(f"Kept changed shortcut for inspection: {path}", file=sys.stderr)
     except (OSError, ValueError, KeyError, TypeError) as error:
