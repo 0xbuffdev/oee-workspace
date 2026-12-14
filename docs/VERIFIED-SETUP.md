@@ -127,7 +127,7 @@ The offline installer checks the files again. When you see **Workspace is ready*
 
 ## Open a local session
 
-Run `oee-workspace` from a terminal. If Workspace remembers a folder, it opens that folder. Otherwise, enter `1` to create a folder or `2` to open an existing one. At the next prompt, type the path without quotes. To cancel, leave the prompt blank and press Enter.
+Run `oee-workspace` from a terminal. If Workspace remembers a folder, it opens that folder. Otherwise, enter `1` to create a folder or `2` to open an existing one. At the next prompt, type the path without quotes or press Enter to use the default `~/OEE Study` folder (created on a first run, reopened afterwards). To cancel, leave the first prompt blank and press Enter.
 
 To choose a specific folder, use one of these commands. On the command line, put quotes around paths with spaces. A relative path starts in the current directory.
 

@@ -61,6 +61,10 @@ def previous(runtime: Path) -> Path | None:
     return None
 
 
+def default_folder() -> Path:
+    return Path.home() / "OEE Study"
+
+
 def choose(runtime: Path, *, no_browser: bool, create: bool = False) -> tuple[Path, bool]:
     folder = None if create else previous(runtime)
     if folder is not None:
@@ -72,9 +76,16 @@ def choose(runtime: Path, *, no_browser: bool, create: bool = False) -> tuple[Pa
         print("Choose a study folder. Your work stays on this computer.")
         choice = "1" if create else input("[1] Create a new folder  [2] Open an existing folder  [Enter] Cancel: ").strip()
         if choice in ("1", "2"):
-            path = input("Folder path (without quotes): ").strip()
+            default = default_folder()
+            path = input(f"Folder path (without quotes) [Enter = {default}]: ").strip()
             if path:
                 return Path(path).expanduser(), choice == "1"
+            if choice == "1":
+                # Pressing Enter at the path prompt uses the home-folder
+                # default: create it on a first run, reopen it afterwards.
+                return default, not default.exists()
+            if default.exists():
+                return default, False
     except (EOFError, KeyboardInterrupt):
         pass
     incomplete("No folder selected. " + hint, "WSC003")
