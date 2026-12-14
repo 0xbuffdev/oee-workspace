@@ -8,7 +8,7 @@ For study, [install Workspace](../README.md#get-started) and run `oee-workspace`
 | --- | --- |
 | `build-installer.py` | Build one reproducible Python archive from the reviewed checkout |
 | `installer.py` | Run first setup, repair, verified replacement and removal |
-| `workspace-command.py` | Install the launcher, the optional PATH entry, and the optional desktop/Start shortcut. CI also uses this script to test the same handlers against disposable stores. |
+| `workspace-command.py` | Install the launcher, the optional PATH entry, and the optional shortcut (Start menu, applications menu, or macOS app). CI also uses this script to test the same handlers against disposable stores. |
 | `setup-workspace.py` | Acquire approved assets and install an isolated runtime and launcher. See [verified setup](../docs/VERIFIED-SETUP.md) |
 | `install-official-curriculum.py` | Check the six release assets and verify and install the signed archive offline |
 | `check-resources.py` | Validate the catalogue and any active release-keyed resource maps |

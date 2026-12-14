@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import plistlib
 import shlex
+import struct
 import subprocess
 import sys
 
@@ -64,7 +66,98 @@ def _windows_shortcut_script(target: Path, link: Path, working: Path) -> str:
             "$shortcut.Save()")
 
 
-def create_shortcut(command: Path) -> list[Path]:
+def _shell_quote(value: str) -> str:
+    return "'" + value.replace("'", "'\\''") + "'"
+
+
+_ICNS_TYPES = {16: b"icp4", 32: b"icp5", 48: b"icp6", 128: b"ic07",
+               256: b"ic08", 512: b"ic09", 1024: b"ic10"}
+
+
+def _ico_to_icns(data: bytes) -> bytes | None:
+    """Wrap the PNG entries of an .ico file as a macOS .icns icon."""
+    try:
+        reserved, kind, count = struct.unpack_from("<HHH", data, 0)
+        if reserved or kind != 1 or not 0 < count <= 64:
+            return None
+        chunks = []
+        for index in range(count):
+            width, height, _c, _r, _p, _b, size, offset = struct.unpack_from(
+                "<BBBBHHII", data, 6 + index * 16)
+            entry_type = _ICNS_TYPES.get(width or 256)
+            payload = data[offset:offset + size]
+            if entry_type is None or width != height or not payload.startswith(b"\x89PNG"):
+                continue
+            chunks.append(entry_type + struct.pack(">I", size + 8) + payload)
+    except (struct.error, OverflowError):
+        return None
+    if not chunks:
+        return None
+    body = b"".join(chunks)
+    return b"icns" + struct.pack(">I", len(body) + 8) + body
+
+
+def _macos_launcher(command: Path) -> str:
+    # Finder launches have no terminal, and the session needs one for its
+    # Workspace URL, one-time code and Ctrl+C stop. Reopen the command in
+    # Terminal in that case; run it directly when already in a terminal.
+    quoted = _shell_quote(str(command))
+    in_terminal = "exec " + quoted
+    # The command passes through three parsers: this shell script, the
+    # AppleScript string, and the login shell in Terminal. Escape for
+    # AppleScript first, then for the double-quoted shell argument.
+    applescript = in_terminal.replace("\\", "\\\\").replace('"', '\\"')
+    argument = (applescript.replace("\\", "\\\\").replace('"', '\\"')
+                .replace("$", "\\$").replace("`", "\\`"))
+    return ("#!/bin/sh\n"
+            "if [ -t 0 ] && [ -t 1 ]; then\n"
+            f"  {in_terminal}\n"
+            "fi\n"
+            "/usr/bin/osascript -e \"tell application \\\"Terminal\\\" to do script \\\"" + argument + "\\\"\"\n")
+
+
+def _macos_app(command: Path, icon: Path | None) -> list[Path]:
+    bundle = Path.home() / "Applications" / "OEE Workspace.app"
+    contents = bundle / "Contents"
+    executable = contents / "MacOS" / "OEE Workspace"
+    plist_path = contents / "Info.plist"
+    executable.parent.mkdir(parents=True, exist_ok=True)
+    created = []
+    plist = {
+        "CFBundleExecutable": "OEE Workspace",
+        "CFBundleIdentifier": "dev.buffdev.oee-workspace",
+        "CFBundleName": "OEE Workspace",
+        "CFBundleDisplayName": "OEE Workspace",
+        "CFBundlePackageType": "APPL",
+        "CFBundleShortVersionString": "1.0",
+        "CFBundleVersion": "1",
+    }
+    if icon is not None and icon.is_file():
+        icns = _ico_to_icns(icon.read_bytes())
+        if icns:
+            icon_path = contents / "Resources" / "icon.icns"
+            icon_path.parent.mkdir(parents=True, exist_ok=True)
+            icon_path.write_bytes(icns)
+            plist["CFBundleIconFile"] = "icon.icns"
+            created.append(icon_path)
+    with plist_path.open("wb") as stream:
+        plistlib.dump(plist, stream)
+    created.append(plist_path)
+    executable.write_text(_macos_launcher(command), encoding="utf-8")
+    executable.chmod(0o755)
+    created.append(executable)
+    lsregister = (Path("/System/Library/Frameworks/CoreServices.framework/Frameworks/"
+                       "LaunchServices.framework/Support/lsregister"))
+    if lsregister.is_file():
+        try:
+            subprocess.run([str(lsregister), "-f", str(bundle)],
+                           capture_output=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return created
+
+
+def create_shortcut(command: Path, icon: Path | None = None) -> list[Path]:
     """Create the opt-in Start/applications-menu shortcut (plus Desktop).
 
     The shortcut points at the stable bin launcher, so updates that replace
@@ -73,7 +166,23 @@ def create_shortcut(command: Path) -> list[Path]:
     if not command.is_file():
         raise ValueError(f"command not found at {command}")
     created = []
-    if os.name == "nt":
+    if sys.platform == "darwin":
+        created.extend(_macos_app(command, icon))
+    elif sys.platform.startswith("linux"):
+        data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+        if not data_home.is_absolute():
+            data_home = Path.home() / ".local" / "share"
+        targets = [data_home / "applications" / "oee-workspace.desktop"]
+        desktop = Path.home() / "Desktop"
+        if desktop.is_dir():
+            targets.append(desktop / "oee-workspace.desktop")
+        entry = _desktop_entry(command)
+        for target in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(entry, encoding="utf-8")
+            target.chmod(0o755)
+            created.append(target)
+    elif os.name == "nt":
         appdata = os.environ.get("APPDATA", "")
         if not appdata:
             raise ValueError("APPDATA is not set; cannot locate the Start menu")
@@ -91,21 +200,6 @@ def create_shortcut(command: Path) -> list[Path]:
                 detail = (result.stderr or result.stdout).decode(errors="replace").strip()
                 raise ValueError(detail[-500:] or f"could not create {link}")
             created.append(link)
-        return created
-    if sys.platform.startswith("linux"):
-        data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
-        if not data_home.is_absolute():
-            data_home = Path.home() / ".local" / "share"
-        targets = [data_home / "applications" / "oee-workspace.desktop"]
-        desktop = Path.home() / "Desktop"
-        if desktop.is_dir():
-            targets.append(desktop / "oee-workspace.desktop")
-        entry = _desktop_entry(command)
-        for target in targets:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(entry, encoding="utf-8")
-            target.chmod(0o755)
-            created.append(target)
     return created
 
 

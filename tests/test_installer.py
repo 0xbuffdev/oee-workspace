@@ -5,8 +5,10 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+import plistlib
 import runpy
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -139,8 +141,85 @@ class InstallerTests(unittest.TestCase):
     def test_shortcut_on_unsupported_platform_creates_nothing(self):
         self.entry.parent.mkdir(parents=True, exist_ok=True)
         self.entry.write_text("launcher")
-        with patch.object(os, "name", "posix"), patch.object(sys, "platform", "darwin"):
+        with patch.object(os, "name", "posix"), patch.object(sys, "platform", "freebsd13"):
             self.assertEqual(command["create_shortcut"](self.entry), [])
+
+    def test_ico_to_icns_wraps_png_entries(self):
+        def entry(size, payload, offset):
+            shown = size if size < 256 else 0
+            return struct.pack("<BBBBHHII", shown, shown, 0, 0, 1, 32, len(payload), offset)
+        png16 = b"\x89PNG" + b"a" * 20
+        bmp32 = b"not a png entry at all"
+        data = (struct.pack("<HHH", 0, 1, 2) + entry(16, png16, 6 + 32)
+                + entry(32, bmp32, 6 + 32 + len(png16)) + png16 + bmp32)
+        icns = command["_ico_to_icns"](data)
+        self.assertIsNotNone(icns)
+        self.assertTrue(icns.startswith(b"icns"))
+        self.assertEqual(struct.unpack_from(">I", icns, 4)[0], len(icns))
+        self.assertIn(b"icp4", icns)
+        self.assertNotIn(b"icp5", icns)
+        self.assertIsNone(command["_ico_to_icns"](b"garbage"))
+        self.assertIsNone(command["_ico_to_icns"](struct.pack("<HHH", 0, 2, 0)))
+
+    def test_macos_launcher_survives_three_parsers(self):
+        import shlex
+        command_path = Path("/Users/O'Brien $test/bin/oee-workspace")
+        expected = "exec '" + str(command_path).replace("'", "'\\''") + "'"
+        script = command["_macos_launcher"](command_path)
+        self.assertIn(expected, script)
+        line = next(l for l in script.splitlines() if "osascript" in l)
+        argument = shlex.split(line, posix=True)[2]
+        prefix = 'tell application "Terminal" to do script "'
+        self.assertTrue(argument.startswith(prefix) and argument.endswith('"'), argument)
+        inner, out, index = argument[len(prefix):-1], [], 0
+        while index < len(inner):
+            if inner[index] == "\\" and index + 1 < len(inner):
+                out.append(inner[index + 1])
+                index += 2
+            else:
+                out.append(inner[index])
+                index += 1
+        self.assertEqual("".join(out), expected)
+
+    def test_macos_app_bundle_creation_and_owned_removal(self):
+        self.entry.parent.mkdir(parents=True, exist_ok=True)
+        self.entry.write_text("launcher")
+        icon = self.home / "favicon.ico"
+        png48 = b"\x89PNG" + b"i" * 20
+        shown48 = 48
+        icon.write_bytes(struct.pack("<HHH", 0, 1, 1)
+                         + struct.pack("<BBBBHHII", shown48, shown48, 0, 0, 1, 32,
+                                       len(png48), 6 + 16) + png48)
+        bundle = self.home / "Applications" / "OEE Workspace.app"
+        env = {"HOME": str(self.home), "USERPROFILE": str(self.home)}
+        with patch.object(sys, "platform", "darwin"), patch.dict(os.environ, env):
+            created = command["create_shortcut"](self.entry, icon)
+        plist = plistlib.loads((bundle / "Contents/Info.plist").read_bytes())
+        self.assertEqual(plist["CFBundleExecutable"], "OEE Workspace")
+        self.assertEqual(plist["CFBundlePackageType"], "APPL")
+        self.assertEqual(plist["CFBundleIconFile"], "icon.icns")
+        self.assertIn(bundle / "Contents/Resources/icon.icns", created)
+        self.assertTrue((bundle / "Contents/Resources/icon.icns").read_bytes().startswith(b"icns"))
+        launcher = bundle / "Contents/MacOS/OEE Workspace"
+        script = launcher.read_text()
+        self.assertIn(f"exec '{self.entry}'", script)
+        self.assertIn('osascript -e "tell application', script)
+        if sys.platform != "win32":
+            self.assertTrue(launcher.stat().st_mode & 0o111)
+        receipt = self.home / "shortcut.json"
+        def forget():
+            receipt.write_text(json.dumps(
+                [{"path": str(p), "sha256": sha256(p.read_bytes()).hexdigest()} for p in created]))
+            with patch.dict(installer["remove_shortcuts"].__globals__, SHORTCUT_RECEIPT=receipt):
+                installer["remove_shortcuts"]()
+        forget()
+        self.assertFalse(bundle.exists())
+        self.assertFalse(receipt.exists())
+        with patch.object(sys, "platform", "darwin"), patch.dict(os.environ, env):
+            created = command["create_shortcut"](self.entry, icon)
+        (bundle / "Contents/keep.txt").write_text("mine")
+        forget()
+        self.assertTrue((bundle / "Contents/keep.txt").is_file())
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux shortcut layout")
     def test_linux_shortcut_creation_and_owned_removal(self):
@@ -209,8 +288,10 @@ class InstallerTests(unittest.TestCase):
         elif os.name == "nt":
             shortcut = (self.home / "AppData/Roaming/Microsoft/Windows/Start Menu/Programs"
                         / "OEE Workspace.lnk")
+        elif sys.platform == "darwin":
+            shortcut = self.home / "Applications" / "OEE Workspace.app"
         if shortcut is not None:
-            self.assertTrue(shortcut.is_file(), shortcut)
+            self.assertTrue(shortcut.is_file() or shortcut.is_dir(), shortcut)
             self.assertTrue((self.root / "shortcut.json").is_file())
         self.invoke("update", moved, "--sha256", self.digest, "--offline", assets)
         self.assertIn("passed (offline)", self.invoke("doctor"))
