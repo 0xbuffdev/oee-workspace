@@ -728,10 +728,15 @@ class Browser:
             resume += '</div></section>'
             assessment = self.assessment_next_action(selection["course"], state["source"])
         else:
-            resume = ('<section class="oee-panel p-4 space-y-2">'
+            first_route = topic_route("SEF1", 1, 1)
+            resume = ('<section class="oee-panel p-4 space-y-3">'
                       '<h2 class="text-base font-bold m-0">Where to start</h2>'
                       '<p class="text-sm m-0 oee-muted">No active topic is selected yet. '
-                      'Open any starting course below and choose <strong>Set as current topic</strong>.</p></section>')
+                      'Start with the first SEF1 lesson and choose '
+                      '<strong>Set as current topic</strong> there, or open any starting '
+                      'course below.</p>'
+                      f'<div><a class="oee-btn" href="{scope}{esc(first_route)}">'
+                      f'<span>Start SEF1 1.1</span>{icon("arrow-right", 14)}</a></div></section>')
             assessment = ""
 
         programs = self._starting_programs(view)

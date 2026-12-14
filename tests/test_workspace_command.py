@@ -85,6 +85,26 @@ class ShortcutTests(unittest.TestCase):
                 command.choose(self.runtime, no_browser=False)
         self.assertFalse(list(self.runtime.iterdir()))
 
+    def test_blank_folder_path_uses_default_study_folder(self):
+        default = self.home / "OEE Study"
+        with patch.object(sys.stderr, "isatty", return_value=True), patch.object(
+                sys.stdin, "isatty", return_value=True), patch.object(
+                command, "default_folder", return_value=default), redirect_stdout(StringIO()):
+            with patch("builtins.input", side_effect=["1", ""]):
+                self.assertEqual(command.choose(self.runtime, no_browser=False), (default, True))
+            with patch("builtins.input", return_value=""):
+                self.assertEqual(command.choose(self.runtime, no_browser=False, create=True),
+                                 (default, True))
+            # "Open existing" must not invent a folder that is not there yet.
+            with patch("builtins.input", side_effect=["2", ""]), self.assertRaises(EvidenceIssue):
+                command.choose(self.runtime, no_browser=False)
+            default.mkdir()
+            with patch("builtins.input", side_effect=["2", ""]):
+                self.assertEqual(command.choose(self.runtime, no_browser=False), (default, False))
+            # An existing default reopens instead of failing as a new folder.
+            with patch("builtins.input", side_effect=["1", ""]):
+                self.assertEqual(command.choose(self.runtime, no_browser=False), (default, False))
+
     def test_missing_or_invalid_last_folder_never_creates_a_replacement(self):
         missing = self.home / "gone"
         command.remember(self.runtime, missing)

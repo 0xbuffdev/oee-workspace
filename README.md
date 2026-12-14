@@ -45,13 +45,13 @@ Keep Python 3.11 installed. You can move or delete the downloaded installer. If 
 ### Open Workspace in your browser
 
 1. At **Choose a study folder**, type `1` and press Enter to create a folder. Choose `2` if you want to open a folder you created with Workspace earlier.
-2. At **Folder path (without quotes)**, enter a new name such as `~/my-study` or the path to your existing study folder. Press Enter. The `~` stands for your home folder.
+2. At **Folder path (without quotes)**, press Enter to use the default `~/OEE Study` folder, or enter a new name such as `~/my-study` or the path to your existing study folder. The `~` stands for your home folder.
 3. Leave the terminal open. It runs Workspace on your computer. If your browser doesn't open, copy the full **Workspace URL** from the terminal into the browser's address bar.
 4. Copy the **One-time Workspace code** into the browser and choose **Open Workspace**. The code expires after five minutes. [Get a new code](docs/VERIFIED-SETUP.md#if-the-browser-wont-open-or-the-code-expires) if you need one.
 
 ### Try your first lesson
 
-1. On **Home**, choose **Software Engineering Foundations**. In the course outline for **SEF1**, open **From Bits to Computers**.
+1. On **Home**, choose **Start SEF1 1.1** under **Where to start**.
 2. Read the objective and choose **Set as current topic** to save your place. If you see “No public resource map” under the optional readings, continue with the [course text](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md).
 3. Open **Notes** and choose **New note**. Enter `first.md` as the filename. In the text box, write a question such as “How can a computer store a number?” Choose **Create note**.
 4. Choose **Link to SEF1 1.1**. Look for `notes/first.md` under **Linked local files** on the lesson page.

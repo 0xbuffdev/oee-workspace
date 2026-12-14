@@ -705,6 +705,10 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("oee-brand", home)
         self.assertNotIn("<kbd", home)
         self.assertIn("Local Study Session", home)
+        # First run (no selection): one click into SEF1 1.1, no course hunt.
+        self.assertIn("Where to start", home)
+        self.assertIn("<span>Start SEF1 1.1</span>", home)
+        self.assertIn(f'href="{self.server.scope}topic/SEF1/1/1"', home)
         self.assertIn("topics recorded", home)
         self.assertIn("Programs &amp; starting courses", home)
         self.assertIn("Study notes", home)

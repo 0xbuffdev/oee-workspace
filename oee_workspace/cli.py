@@ -315,7 +315,7 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
         launch.add_argument("--no-browser", action="store_true",
                             help="verify the folder and source without starting the listener")
         if name == "create":
-            launch.add_argument("folder", type=Path, nargs="?", help="new study folder (default: ask)")
+            launch.add_argument("folder", type=Path, nargs="?", help="new study folder (default: prompt; Enter = ~/OEE Study)")
         else:
             launch.add_argument("folder", type=Path, nargs="?", help="existing folder (default: last opened)")
         launch.set_defaults(run=open_workspace, runtime=runtime, create=name == "create")
