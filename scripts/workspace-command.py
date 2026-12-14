@@ -166,7 +166,23 @@ def create_shortcut(command: Path, icon: Path | None = None) -> list[Path]:
     if not command.is_file():
         raise ValueError(f"command not found at {command}")
     created = []
-    if os.name == "nt":
+    if sys.platform == "darwin":
+        created.extend(_macos_app(command, icon))
+    elif sys.platform.startswith("linux"):
+        data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+        if not data_home.is_absolute():
+            data_home = Path.home() / ".local" / "share"
+        targets = [data_home / "applications" / "oee-workspace.desktop"]
+        desktop = Path.home() / "Desktop"
+        if desktop.is_dir():
+            targets.append(desktop / "oee-workspace.desktop")
+        entry = _desktop_entry(command)
+        for target in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(entry, encoding="utf-8")
+            target.chmod(0o755)
+            created.append(target)
+    elif os.name == "nt":
         appdata = os.environ.get("APPDATA", "")
         if not appdata:
             raise ValueError("APPDATA is not set; cannot locate the Start menu")
@@ -184,23 +200,6 @@ def create_shortcut(command: Path, icon: Path | None = None) -> list[Path]:
                 detail = (result.stderr or result.stdout).decode(errors="replace").strip()
                 raise ValueError(detail[-500:] or f"could not create {link}")
             created.append(link)
-        return created
-    if sys.platform.startswith("linux"):
-        data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
-        if not data_home.is_absolute():
-            data_home = Path.home() / ".local" / "share"
-        targets = [data_home / "applications" / "oee-workspace.desktop"]
-        desktop = Path.home() / "Desktop"
-        if desktop.is_dir():
-            targets.append(desktop / "oee-workspace.desktop")
-        entry = _desktop_entry(command)
-        for target in targets:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(entry, encoding="utf-8")
-            target.chmod(0o755)
-            created.append(target)
-    elif sys.platform == "darwin":
-        created.extend(_macos_app(command, icon))
     return created
 
 

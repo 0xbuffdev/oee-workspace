@@ -164,8 +164,9 @@ class InstallerTests(unittest.TestCase):
     def test_macos_launcher_survives_three_parsers(self):
         import shlex
         command_path = Path("/Users/O'Brien $test/bin/oee-workspace")
+        expected = "exec '" + str(command_path).replace("'", "'\\''") + "'"
         script = command["_macos_launcher"](command_path)
-        self.assertIn("exec '/Users/O'\\''Brien $test/bin/oee-workspace'", script)
+        self.assertIn(expected, script)
         line = next(l for l in script.splitlines() if "osascript" in l)
         argument = shlex.split(line, posix=True)[2]
         prefix = 'tell application "Terminal" to do script "'
@@ -178,7 +179,7 @@ class InstallerTests(unittest.TestCase):
             else:
                 out.append(inner[index])
                 index += 1
-        self.assertEqual("".join(out), "exec '/Users/O'\\''Brien $test/bin/oee-workspace'")
+        self.assertEqual("".join(out), expected)
 
     def test_macos_app_bundle_creation_and_owned_removal(self):
         self.entry.parent.mkdir(parents=True, exist_ok=True)
@@ -191,8 +192,7 @@ class InstallerTests(unittest.TestCase):
                                        len(png48), 6 + 16) + png48)
         bundle = self.home / "Applications" / "OEE Workspace.app"
         env = {"HOME": str(self.home), "USERPROFILE": str(self.home)}
-        with patch.object(os, "name", "posix"), patch.object(sys, "platform", "darwin"), \
-                patch.dict(os.environ, env):
+        with patch.object(sys, "platform", "darwin"), patch.dict(os.environ, env):
             created = command["create_shortcut"](self.entry, icon)
         plist = plistlib.loads((bundle / "Contents/Info.plist").read_bytes())
         self.assertEqual(plist["CFBundleExecutable"], "OEE Workspace")
@@ -215,8 +215,7 @@ class InstallerTests(unittest.TestCase):
         forget()
         self.assertFalse(bundle.exists())
         self.assertFalse(receipt.exists())
-        with patch.object(os, "name", "posix"), patch.object(sys, "platform", "darwin"), \
-                patch.dict(os.environ, env):
+        with patch.object(sys, "platform", "darwin"), patch.dict(os.environ, env):
             created = command["create_shortcut"](self.entry, icon)
         (bundle / "Contents/keep.txt").write_text("mine")
         forget()
