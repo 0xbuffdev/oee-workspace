@@ -100,7 +100,6 @@
   async function fetchDoc(url, init) {
     const response = await window.fetch(url, Object.assign(
       { credentials: "same-origin", headers: {} }, init || {}));
-    response.headers = response.headers || {};
     const text = await response.text();
     const doc = new DOMParser().parseFromString(text, "text/html");
     return { response: response, doc: doc };
