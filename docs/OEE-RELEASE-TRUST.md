@@ -1,8 +1,10 @@
-# Approved OEE software and curriculum selection
+# Verify the curriculum and Toolkit
 
-This Workspace pairs Toolkit `0.3.0` with [curriculum `2026.12.1`](../oee-curriculum.lock.json). The software lock records the Toolkit version, rule set, file sizes and hashes, and the steward key fingerprint. The installer checks the curriculum files separately. Maintainers review each selection independently.
+Workspace uses [Toolkit 0.3.0](../oee-toolkit.lock.json) to read [curriculum 2026.12.1](../oee-curriculum.lock.json). The two releases have separate checks. The Toolkit lock records the software version, rules, file sizes, hashes and steward key fingerprint. The curriculum lock identifies the signed content your study folder uses.
 
-The [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) identifies the signed archive and its source. Use [verified setup](VERIFIED-SETUP.md) to install this selection. The installed command takes its release and store from the application and runtime. It rejects a study folder whose lock disagrees.
+Follow [the installation guide](VERIFIED-SETUP.md) to set up Workspace. If the curriculum in a study folder differs from the installed release, Workspace stops before opening it. Keep the folder's original lock. Check the [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) and compare the values below when investigating a mismatch.
+
+## Approved versions and checksums
 
 | Property | Approved value |
 | --- | --- |
@@ -21,10 +23,14 @@ The [December release record](https://github.com/0xbuffdev/open-engineering-educ
 | Software selection | [Toolkit lock](../oee-toolkit.lock.json), export v2, context v1 |
 | Verification dependency wheels | [Hash-locked requirements](../oee-release-requirements.txt) |
 
-The steward's local release-script output reported the fingerprint recorded above. Check the downloaded public PEM against that independently approved value. Then verify its Ed25519 signature over the canonical attestation, which includes the archive and manifest digests. A matching tag name alone cannot establish authenticity.
+## How verification works
 
-The [offline installer](../scripts/install-official-curriculum.py) checks the hashes of all six published files, the trusted public-key fingerprint and the detached signature. It rejects altered files, missing locks and unexpected version changes. The installer leaves existing releases intact. Only the public key belongs in the download set; never commit or upload the steward's private key.
+The steward recorded the public key fingerprint during the release. Compare the fingerprint of the downloaded public key with the approved value above. Use that key to verify the Ed25519 signature on the attestation, which lists the archive and manifest digests. A tag name alone can't authenticate a download.
+
+The [offline installer](../scripts/install-official-curriculum.py) checks the hashes of all six published files, the trusted public-key fingerprint and the detached signature. It rejects altered files, missing locks and unexpected version changes. The installer leaves existing releases intact. Distribute only the public key. Never commit or upload the steward's private key.
 
 Workspace invokes the Toolkit through `run-pinned-toolkit.py` with isolated Python. The runner checks the installed distribution and module identity against the reviewed software selection. Course exports must declare the approved software and rule set. Assessment context must also match the course export and the verified manifest, including document and range hashes. Use the pinned dependency requirements for both download and offline installation.
 
-If the signing key is compromised or revoked, stop using it for new installations. The OEE steward must publish an advisory, review affected releases and approve a replacement key. Do not silently update learner locks or replace existing files. The signature authenticates the source. Academic readiness and learner achievement require separate reviews.
+## If the signing key changes
+
+If the steward revokes the signing key or suspects a compromise, stop using it for new installations. The OEE steward must publish an advisory, review affected releases and approve a replacement key. Do not silently update learner locks or replace existing files. The signature authenticates the source. Academic readiness and learner achievement require separate reviews.

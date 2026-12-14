@@ -35,7 +35,7 @@ python scripts/render-resource-guides.py --check
 npx --yes markdownlint-cli2@0.24.0
 ```
 
-Follow [verified setup](docs/VERIFIED-SETUP.md) to test the installed command. Set `OEE_BROWSER_TEST_RUNTIME` to the absolute path of the runtime and repeat the tests to include the installed command and browser. See the [maintenance guide](scripts/README.md#verify-the-published-oee-release) for the two release checks.
+[Build the installer](scripts/README.md#build-the-installer) and follow [verified setup](docs/VERIFIED-SETUP.md) in a disposable account. Set `OEE_INSTALLER_ASSETS` to a verified asset cache for lifecycle tests. Set `OEE_BROWSER_TEST_RUNTIME` to the absolute path of the runtime and repeat the tests to include the installed command and browser. See the [maintenance guide](scripts/README.md#verify-the-published-oee-release) for the two release checks.
 
 ## Templates and safe file creation
 
@@ -59,7 +59,19 @@ Follow the [Developer Certificate of Origin](DCO.md) and sign commits with `git 
 
 ## Releases
 
-Follow the [novice protocol](docs/WS-I23-NOVICE-PROTOCOL.md) and [readiness record](docs/WS-I23-READINESS.md). Before a browser release, document actual novice observations, independent resource and accessibility reviews, and the steward's decision.
+Check [Workspace readiness](docs/WORKSPACE-READINESS.md) before scheduling a release. Give beginners the [first-session tasks](docs/NOVICE-PROTOCOL.md). Facilitators should follow the [observation and consent procedure](tests/BEGINNER-SESSIONS.md). Obtain independent review before recruitment.
+
+Test the exact merged commit in a clean account on each supported system. Record the full commit ID and signature status, installer SHA-256, Toolkit version, signed curriculum manifest, operating system, architecture and browser. Use sample data.
+
+1. Follow [verified setup](docs/VERIFIED-SETUP.md). Move the installer and check command discovery outside the download folder. Record PATH changes, permission problems and recovery. Check offline setup, damaged downloads and incompatible locks.
+2. Run `oee-workspace --version` and `oee-workspace doctor`. Create a folder with spaces in its name, pair the browser, select the first SEF1 topic and link a note. Restart offline from another directory. Check the topic and note, conflicting edits, interrupted saves, manual browser launch and shutdown.
+3. Check that a failed open leaves the last folder intact. In a second location, run `oee-workspace create "./Trial folder" --no-browser` and `oee-workspace open "./Trial folder" --no-browser`. Verify that the next interactive launch resumes the original folder.
+4. Read SEF1-AS4 and SEF1-O8. Verify the manual review notice. Record two unevaluated attempts and export one. Check that the file excludes the other attempt and any supporting file contents.
+5. Check loopback binding, Host and Origin validation, authentication, request limits, paths and independent sessions. Verify that external resources stay unloaded and failed requests leave files intact.
+6. Compare installer digests across systems and inspect the packaged command, stylesheet, licenses and notices. Run `python -I -m pip list --format=json` and `python -I -m pip check` with the runtime interpreter. Compare dependencies with the [locked requirements](oee-release-requirements.txt).
+7. Try offline repair, an altered update, a verified replacement and removal. Compare study files and unrelated PATH entries before and after each step.
+
+Record exact workflow links, failures, skips and coverage limits. An independent reviewer should document whether beginners completed the core tasks without help on each supported system, whether fresh sessions confirmed each blocker was fixed, and which accessibility limits remain. Require independent approval of the [first reading](https://github.com/0xbuffdev/oee-workspace/issues/18) against the current course. Hold publication if any of these checks is missing or a blocker remains.
 
 Review the source lock, signing key, licenses and public instructions. After merge, check the exact `main` commit for quality, contracts and both release workflows. The [official](.github/workflows/official-release-smoke.yml) and [disposable](.github/workflows/release-readiness.yml) checks must pass on Ubuntu, macOS and Windows. Record the results with the pull request, Actions runs and [GitHub release](https://github.com/0xbuffdev/oee-workspace/releases). Publish only after approval. Keep each published tag on its original commit.
 

@@ -61,8 +61,8 @@ def previous(runtime: Path) -> Path | None:
     return None
 
 
-def choose(runtime: Path, *, no_browser: bool) -> tuple[Path, bool]:
-    folder = previous(runtime)
+def choose(runtime: Path, *, no_browser: bool, create: bool = False) -> tuple[Path, bool]:
+    folder = None if create else previous(runtime)
     if folder is not None:
         return folder, False
     hint = "Use oee-workspace create PATH or oee-workspace open PATH."
@@ -70,7 +70,7 @@ def choose(runtime: Path, *, no_browser: bool) -> tuple[Path, bool]:
         incomplete(hint, "WSC003")
     try:
         print("Choose a study folder. Your work stays on this computer.")
-        choice = input("[1] Create a new folder  [2] Open an existing folder  [Enter] Cancel: ").strip()
+        choice = "1" if create else input("[1] Create a new folder  [2] Open an existing folder  [Enter] Cancel: ").strip()
         if choice in ("1", "2"):
             path = input("Folder path (without quotes): ").strip()
             if path:

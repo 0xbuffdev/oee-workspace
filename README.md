@@ -13,33 +13,37 @@ The signed [December curriculum](https://github.com/0xbuffdev/open-engineering-e
 
 ### Install once
 
-1. Install CPython 3.11 with `pip` and `venv`. See [supported systems and offline setup](docs/VERIFIED-SETUP.md).
-2. Download the [Workspace source](https://github.com/0xbuffdev/oee-workspace) from a revision you trust. On GitHub, choose **Code → Download ZIP**. Extract it somewhere you can keep it. The v0.1.0 release predates this command.
-3. Open a terminal in the extracted folder that contains `scripts`. While online, run the command for your system.
+The single-file installer is [under review](docs/WORKSPACE-READINESS.md). The [published release](https://github.com/0xbuffdev/oee-workspace/releases) doesn't include it yet. If you're joining a [practice session](docs/NOVICE-PROTOCOL.md), use the file your facilitator verified. Contributors can [build it from reviewed source](scripts/README.md#build-the-installer).
+
+1. Install CPython 3.11 with `pip` and `venv`. Check [supported systems](docs/VERIFIED-SETUP.md).
+2. Save `oee-workspace-setup.pyz`. [Check the file](docs/VERIFIED-SETUP.md#check-the-installer) before running it.
+3. Open a terminal in the download folder. While online, run the command for your system.
 
 #### Windows PowerShell
 
 ```powershell
-py -3.11 -I scripts/setup-workspace.py --add-to-path
+py -3.11 -I oee-workspace-setup.pyz
 ```
 
 #### Linux or macOS
 
 ```sh
-python3.11 -I scripts/setup-workspace.py --add-to-path
+python3.11 -I oee-workspace-setup.pyz
 ```
 
-Setup puts the software and signed curriculum in `oee-runtime` beside the application folder. The optional `--add-to-path` flag lets your terminal find Workspace. It updates your Windows user Path or Bash or Zsh startup file. Sign out and back in on Windows, or open a new terminal on Linux or macOS. You can also [enable the command for one terminal](docs/VERIFIED-SETUP.md#use-a-temporary-path).
+Setup installs the application and signed curriculum in your home folder. Say yes to the PATH prompt to make `oee-workspace` available from any directory. Choose **Open Workspace now** to start immediately. You can move or delete the downloaded file after setup.
+
+For your next session, open a new terminal on Linux or macOS. On Windows, sign out and back in to refresh your user Path. You can also [use the command in this terminal](docs/VERIFIED-SETUP.md#use-a-temporary-path).
 
 ### Open Workspace in your browser
 
-Run this from any folder.
+If you skipped the launch offer or want to return later, run this from any folder.
 
 ```sh
 oee-workspace
 ```
 
-1. On your first run, enter `1` to create a study folder. At the next prompt, type `~/my-study` without quotes. Pick a new name if that folder exists. Keep your study folder separate from the application and `oee-runtime`.
+1. On your first run, enter `1` to create a study folder. At the next prompt, type `~/my-study` without quotes. Pick a new name if that folder exists. Keep your study folder outside the installation directory.
 2. Enter the one-time code from the terminal in your browser. If the browser stays closed, open the local address printed in the terminal. Leave the terminal open.
 3. Choose **Curriculum → SEF1 → From Bits to Computers**. Select **Set as current topic**.
 4. Open **Notes**. Create `first.md` and write down one thing you understood or one question you still have. Back on the topic page, link `notes/first.md` to the lesson.
@@ -74,6 +78,9 @@ Workspace records what you did and any review you report. It cannot grade your w
 | `oee-workspace` | Resume the last folder or choose one |
 | `oee-workspace create "~/My study"` | Create a new study folder and open it |
 | `oee-workspace open "~/My study"` | Switch to an existing study folder |
+| `oee-workspace setup` | Rebuild the installation from its verified local files |
+| `oee-workspace update` | Install a [verified replacement](docs/VERIFIED-SETUP.md#update-workspace) you choose |
+| `oee-workspace uninstall` | Remove the application after confirmation and keep your study folders |
 | `oee-workspace doctor` | Check the installed curriculum offline |
 | `oee-workspace --version` | Show the source build, Toolkit and curriculum versions |
 | `oee-workspace --help` | List the commands |

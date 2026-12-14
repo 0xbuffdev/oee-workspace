@@ -315,7 +315,7 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
         launch.add_argument("--no-browser", action="store_true",
                             help="verify the folder and source without starting the listener")
         if name == "create":
-            launch.add_argument("folder", type=Path, help="new study folder")
+            launch.add_argument("folder", type=Path, nargs="?", help="new study folder (default: ask)")
         else:
             launch.add_argument("folder", type=Path, nargs="?", help="existing folder (default: last opened)")
         launch.set_defaults(run=open_workspace, runtime=runtime, create=name == "create")
@@ -452,7 +452,7 @@ def main(argv: list[str] | None = None, *, runtime: Path | None = None) -> int:
             from .command import choose
             args.dest = args.folder
             if args.dest is None:
-                args.dest, args.create = choose(runtime, no_browser=args.no_browser)
+                args.dest, args.create = choose(runtime, no_browser=args.no_browser, create=args.create)
         elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context"):
             from .launcher import study_folder
             args.dest = study_folder(args.dest, runtime)

@@ -77,6 +77,10 @@ class ShortcutTests(unittest.TestCase):
             for answer, create in (("1", True), ("2", False)):
                 with patch("builtins.input", side_effect=[answer, "a folder"]):
                     self.assertEqual(command.choose(self.runtime, no_browser=False), (Path("a folder"), create))
+            with patch("builtins.input", return_value="new folder") as prompt:
+                self.assertEqual(command.choose(self.runtime, no_browser=False, create=True),
+                                 (Path("new folder"), True))
+                prompt.assert_called_once()
             with patch("builtins.input", return_value=""), self.assertRaises(EvidenceIssue):
                 command.choose(self.runtime, no_browser=False)
         self.assertFalse(list(self.runtime.iterdir()))

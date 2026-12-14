@@ -56,11 +56,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Acquire reviewed release and dependency assets
+      - name: Build the single-file installer and acquire verified assets
         shell: bash
         run: |
           set -euo pipefail
-          python -I scripts/setup-workspace.py --runtime "$RUNNER_TEMP/oee-runtime" --mode acquire
+          python -I scripts/build-installer.py "$RUNNER_TEMP/oee-workspace-setup.pyz"
+          python -I "$RUNNER_TEMP/oee-workspace-setup.pyz" --acquire "$RUNNER_TEMP/oee-runtime"
       - name: Install only from the acquired offline asset cache
         shell: bash
         run: |
@@ -86,6 +87,10 @@ jobs:
         shell: bash
         run: |
           "$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_local_transport.py' -v
+      - name: Exercise the installer, offline repair, update and uninstall
+        env:
+          OEE_INSTALLER_ASSETS: ${{ runner.temp }}/oee-runtime/assets
+        run: python -m unittest discover -s tests -p "test_installer.py" -v
       - name: Real published archive, signature, lock and learner smoke
         shell: bash
         env:
@@ -94,6 +99,18 @@ jobs:
           "$VERIFY_PYTHON" scripts/verify-official-workspace.py \
             --artifacts "$RUNNER_TEMP/oee-runtime/assets" \
             --report "$OFFICIAL_REPORT"
+      - name: Record installer digest for cross-platform comparison
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          report = root / "oee-workspace-official-release.json"
+          data = json.loads(report.read_bytes())
+          data["installerSha256"] = hashlib.sha256((root / "oee-workspace-setup.pyz").read_bytes()).hexdigest()
+          report.write_text(json.dumps(data, indent=2), encoding="utf-8")
+          PY
       - name: Store audit without the archive, signature or any learner data
         if: always()
         uses: actions/upload-artifact@v4
@@ -118,7 +135,7 @@ jobs:
           from pathlib import Path
           reports = [json.loads(path.read_text(encoding="utf-8")) for path in Path("reports").rglob("*.json")]
           assert len(reports) == 3
-          for field in ("toolkitExportSha256", "assessmentContextSha256",
+          for field in ("installerSha256", "toolkitExportSha256", "assessmentContextSha256",
                         "manualContextSha256", "workspaceNavigationSha256"):
               assert len({row[field] for row in reports}) == 1, field
           assert all(row["inventory"] == reports[0]["inventory"] for row in reports)

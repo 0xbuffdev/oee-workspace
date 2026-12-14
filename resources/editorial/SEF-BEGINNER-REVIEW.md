@@ -82,4 +82,4 @@ A reviewer can approve a partial map with explicit later gaps. For SEF1 the firs
 
 Have a second person check the proposed route, limitations and exclusions. Record approval, requested changes or a hold against the exact draft. Resolve changes and repeat affected checks before publishing. Revisit these decisions when the course, resource, access conditions or edition changes. Never carry an earlier approval onto a new release without comparison.
 
-Run the [resource and guide checks](../README.md#reviewing-a-resource-map). They check structure and source alignment. Report beginner observations only from [consented sessions](../../docs/WS-I23-NOVICE-PROTOCOL.md). Finding a link in Workspace does not establish comprehension or academic readiness.
+Run the [resource and guide checks](../README.md#reviewing-a-resource-map). They check structure and source alignment. Report beginner observations only from [consented sessions](../../tests/BEGINNER-SESSIONS.md). Finding a link in Workspace does not establish comprehension or academic readiness.
