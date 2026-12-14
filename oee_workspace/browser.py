@@ -4,7 +4,8 @@ The Figma Make views use the local stylesheet's Tailwind utilities and
 oee-* classes. Keep presentation in workspace.css so the browser can apply
 it under the session's same-origin stylesheet policy. Server routes and
 forms handle navigation and edits. Native disclosures and popovers handle
-the menu and course outline without JavaScript.
+the menu and course outline without JavaScript; workspace.js only swaps
+server-rendered pages in place as progressive enhancement.
 """
 from hashlib import sha256
 from html import escape
@@ -451,9 +452,11 @@ def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="
         status = (f'<div role="status" class="oee-notice oee-status mb-4 text-sm">'
                   f'<span>{esc(notice)}</span></div>'
                   if notice else "")
+        script = (f'<script src="{esc(scope)}workspace.js" defer></script>'
+                  if scope else "")
         return (
             f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}{script}'
             f'<title>{esc(title)}</title></head><body>'
             f'<div class="min-h-dvh flex flex-col">'
             f'<a class="skip-link" href="#main">Skip to content</a>'

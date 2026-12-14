@@ -26,9 +26,10 @@ MAX_FORM = 16384
 MAX_REPEATED_FIELDS = 100
 MAX_REQUEST = MAX_HEADERS + MAX_FORM
 CSP = ("default-src 'none'; base-uri 'none'; form-action 'self'; "
-       "frame-ancestors 'none'; img-src 'self'; style-src 'self'")
+       "frame-ancestors 'none'; img-src 'self'; style-src 'self'; script-src 'self'")
 ACTION_FIELDS = {**browser.FORMS, "note": ("filename", None), "stop": ("", None)}
 STYLE = Path(__file__).with_name("workspace.css")
+SCRIPT = Path(__file__).with_name("workspace.js")
 FAVICON = Path(__file__).with_name("favicon.ico")
 
 
@@ -167,7 +168,7 @@ class LocalRequest(BaseHTTPRequestHandler):
 
     def respond(self, status: HTTPStatus, text: str = "", *, cookie: str | None = None,
                 location: str | None = None, content_type: str = "text/html",
-                raw: bytes | None = None) -> None:
+                raw: bytes | None = None, headers: dict | None = None) -> None:
         body = raw if raw is not None else text.encode("utf-8")
         self.close_connection = True
         if self.request_version == "HTTP/0.9":
@@ -188,6 +189,8 @@ class LocalRequest(BaseHTTPRequestHandler):
             self.send_header("Set-Cookie", cookie)
         if location is not None:
             self.send_header("Location", location)
+        for name, value in (headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
@@ -297,6 +300,10 @@ class LocalRequest(BaseHTTPRequestHandler):
         if path == "workspace.css":
             self.respond(HTTPStatus.OK, STYLE.read_text(encoding="utf-8"), content_type="text/css")
             return
+        if path == "workspace.js":
+            self.respond(HTTPStatus.OK, SCRIPT.read_text(encoding="utf-8"),
+                         content_type="text/javascript")
+            return
         if path == "favicon.ico":
             self.respond(HTTPStatus.OK, raw=FAVICON.read_bytes(), content_type="image/x-icon")
             return
@@ -350,7 +357,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             return target
         route = path[len(scope):]
         lowered = route.casefold()
-        if (not route or route in ACTION_FIELDS or route in ("session", "workspace.css", "favicon.ico")
+        if (not route or route in ACTION_FIELDS or route in ("session", "workspace.css", "workspace.js", "favicon.ico")
                 or "?" in route or "#" in route or "\\" in route or "//" in route
                 or "%2e" in lowered or ".." in route.split("/")):
             return target
@@ -420,6 +427,18 @@ class LocalRequest(BaseHTTPRequestHandler):
             target, self.server.notice = view.post(action, form, selected)
             if action == "theme":
                 target = self.theme_return(scope, target)
+            if self.headers.get("X-OEE-Partial") == "1":
+                # Progressive navigation: render the redirect target directly
+                # so the page script can swap it in without a document reload.
+                # The notice is consumed exactly as the following GET would.
+                content = view.get(target)
+                if content is None:
+                    self.send_error(404)
+                    return
+                notice, self.server.notice = self.server.notice, ""
+                self.respond(HTTPStatus.OK, view.page(*content, notice=notice),
+                             headers={"X-OEE-Target": scope + target})
+                return
         except (EvidenceIssue, PublicationError, OSError) as exc:
             status, body = view.failure(exc, draft=form.get("text"))
             if action == "note" and status == HTTPStatus.UNPROCESSABLE_ENTITY:

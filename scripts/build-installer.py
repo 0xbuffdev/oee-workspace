@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXED = {
     "AUTHORS", "LICENSE", "LICENSE-MIT", "NOTICE", "TRADEMARKS.md",
     "oee-curriculum.lock.json", "oee-toolkit.lock.json", "oee-release-requirements.txt",
-    "oee_workspace/workspace.css", "oee_workspace/favicon.ico",
+    "oee_workspace/workspace.css", "oee_workspace/workspace.js", "oee_workspace/favicon.ico",
     "evidence/schemas/attempt-v2.schema.json",
     "scripts/check-resources.py", "scripts/install-official-curriculum.py",
     "scripts/render-resource-guides.py", "scripts/run-pinned-toolkit.py",
