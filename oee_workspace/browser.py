@@ -1,13 +1,10 @@
 """Server-rendered views for one verified, authenticated learner session.
 
-Markup, class names and inline styles follow the Figma Make prototype in
-``oee-workspace-design`` (WorkspaceShell, CourseSidebar, Icons and the eight
-views) exactly, so the design stylesheet's Tailwind utilities and ``oee-*``
-primitives apply unchanged. The prototype's React state and handlers are
-replaced by the real server routes and forms: navigation buttons become
-links, state toggles become ``<details>``, and filters/quick-jump become
-server-side pages. Demo-only controls with no server equivalent (Reset,
-Resume session, note Preview of unsaved text) are noted at their call sites.
+The Figma Make views use the local stylesheet's Tailwind utilities and
+oee-* classes. Keep presentation in workspace.css so the browser can apply
+it under the session's same-origin stylesheet policy. Server routes and
+forms handle navigation and edits. Native disclosures and popovers handle
+the menu and course outline without JavaScript.
 """
 from hashlib import sha256
 from html import escape
@@ -59,19 +56,6 @@ ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
 TOPIC = re.compile(r"topic/" + COURSE_SEGMENT + r"/(?P<module>[1-9][0-9]{0,5})/(?P<lesson>[1-9][0-9]{0,5})")
 ATTEMPT = re.compile(r"attempt/([a-f0-9-]{36})")
 
-# Inline style snippets translated from the prototype's React style objects.
-S_MUTED = 'style="color: var(--muted)"'
-S_ACCENT = 'style="color: var(--accent)"'
-S_TEXT = 'style="color: var(--text)"'
-S_BORDER = 'style="border-color: var(--line-soft)"'
-S_BORDER_MUTED = 'style="border-color: var(--line-soft); color: var(--muted)"'
-S_PANEL_HEAD = 'style="border-color: var(--line-soft); background: var(--surface-subtle)"'
-S_PANEL_HEAD_MUTED = ('style="border-color: var(--line-soft); '
-                      'background: var(--surface-subtle); color: var(--muted)"')
-S_SUBTLE_BOX = 'style="background: var(--surface-subtle); border-color: var(--line-soft)"'
-S_SURFACE_BOX = 'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)"'
-
-
 def esc(value) -> str:
     return escape(str(value), quote=True)
 
@@ -80,7 +64,7 @@ def decision_label(decision) -> str:
     return DECISIONS.get(decision, "Unevaluated")
 
 
-def icon(name, size=15, cls="", style="") -> str:
+def icon(name, size=15, cls="") -> str:
     """SVG icon ported from the prototype's Icons.tsx (same paths/attrs)."""
     inner = _ICON_INNER[name]
     attrs = (f'width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
@@ -88,8 +72,6 @@ def icon(name, size=15, cls="", style="") -> str:
              f'stroke-linejoin="round" aria-hidden="true"')
     if cls:
         attrs += f' class="{esc(cls)}"'
-    if style:
-        attrs += f' style="{esc(style)}"'
     return f"<svg {attrs}>{inner}</svg>"
 
 
@@ -137,7 +119,7 @@ def external(url, label, *, cls="", icon_size=0, online=True) -> str:
     except ValueError:
         return ""
     cls_attr = f' class="{esc(cls)}"' if cls else ""
-    online_html = '<span class="text-[11px]" style="color: var(--muted)">(online)</span>' if online else ""
+    online_html = '<span class="text-[11px] oee-muted">(online)</span>' if online else ""
     icon_html = icon("external", icon_size) if icon_size else ""
     return (f'<a href="{esc(url)}"{cls_attr} target="_blank" '
             f'rel="noreferrer noopener external">{esc(label)}{online_html}{icon_html}</a>')
@@ -267,10 +249,14 @@ class Browser:
 
     def form_button(self, action, contents, button_html, button_class="", button_attrs="",
                     form_attrs="", **fields) -> str:
-        prefix = hidden("csrf", self.server.csrf) + "".join(hidden(k, v) for k, v in fields.items())
         cls_attr = f' class="{esc(button_class)}"' if button_class else ""
+        button = f'<button{cls_attr}{button_attrs}>{button_html}</button>'
+        return self.post_form(action, contents + button, form_attrs, **fields)
+
+    def post_form(self, action, contents, form_attrs="", **fields) -> str:
+        prefix = hidden("csrf", self.server.csrf) + "".join(hidden(k, v) for k, v in fields.items())
         return (f'<form method="post" action="{self.server.scope}{esc(action)}"{form_attrs}>'
-                f'{prefix}{contents}<button{cls_attr}{button_attrs}>{button_html}</button></form>')
+                f'{prefix}{contents}</form>')
 
     def _current_selection(self):
         """Selected topic for the header pill; None when unavailable or unset."""
@@ -321,11 +307,6 @@ class Browser:
                  ("notes", icon("notes", 14), "notes", "Notes"),
                  ("evidence", icon("evidence", 14), "evidence", "Evidence"))
 
-        def nav_style(active):
-            return ('style="background: var(--accent-subtle); color: var(--accent); '
-                    'border-color: var(--notice-border); font-weight: 600"' if active else
-                    'style="background: transparent; color: var(--muted); border-color: transparent"')
-
         links = ""
         mobile_links = ""
         for key, glyph, path, label in items:
@@ -333,22 +314,16 @@ class Browser:
             marker = ' aria-current="page"' if active else ""
             count_html = ""
             if key in counts:
-                bg = "var(--surface)" if active else "var(--surface-subtle)"
-                fg = "var(--accent)" if active else "var(--muted)"
-                count_html = (f'<span class="font-mono text-[11px] tabular-nums px-1 rounded-md" '
-                              f'style="background: {bg}; color: {fg}">{counts[key]}</span>')
-            links += (f'<a href="{scope}{esc(path)}" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 '
+                count_html = (f'<span class="oee-count font-mono text-[11px] tabular-nums px-1 rounded-md">'
+                              f'{counts[key]}</span>')
+            links += (f'<a href="{scope}{esc(path)}" class="oee-nav inline-flex items-center gap-1.5 px-2.5 py-1.5 '
                       f'rounded-md text-[0.84rem] font-medium cursor-pointer border transition-colors"'
-                      f'{marker} {nav_style(active)}>{glyph}<span>{esc(label)}</span>{count_html}</a>')
-            mobile_style = ('style="background: var(--accent-subtle); color: var(--accent); '
-                            'border-color: var(--notice-border)"' if active else
-                            'style="background: var(--surface-subtle); color: var(--text); '
-                            'border-color: var(--line-soft)"')
+                      f'{marker}>{glyph}<span>{esc(label)}</span>{count_html}</a>')
             mobile_count = (f'<span class="font-mono text-xs tabular-nums">{counts[key]}</span>'
                             if key in counts else "")
             mobile_links += (
                 f'<a href="{scope}{esc(path)}" class="flex items-center justify-between px-2.5 py-2 '
-                f'rounded-md text-sm font-medium border cursor-pointer"{marker} {mobile_style}>'
+                f'rounded-md text-sm font-medium border cursor-pointer oee-mobile-link"{marker}>'
                 f'<span class="inline-flex items-center gap-1.5">{glyph}{esc(label)}</span>{mobile_count}</a>')
         current = ""
         mobile_current = ""
@@ -359,15 +334,13 @@ class Browser:
                 f'<a href="{scope}{esc(route)}" title="Jump to current study topic" '
                 f'aria-label="Resume current topic {esc(label_code)}" '
                 f'class="hidden lg:inline-flex items-center gap-1.5 px-2 py-1 rounded-md border text-xs '
-                f'cursor-pointer transition-colors hover:bg-[var(--surface-hover)]" '
-                f'style="background: var(--surface-subtle); border-color: var(--line-soft); color: var(--text)">'
-                f'<span class="w-1.5 h-1.5 rounded-md" style="background: var(--accent)"></span>'
-                f'<span style="color: var(--muted)">Current</span>'
+                f'cursor-pointer transition-colors hover:bg-[var(--surface-hover)] oee-subtle oee-text">'
+                f'<span class="w-1.5 h-1.5 rounded-md oee-dot"></span>'
+                f'<span class="oee-muted">Current</span>'
                 f'<span class="font-mono font-semibold tabular-nums">{esc(label_code)}</span></a>')
             mobile_current = (
                 f'<a href="{scope}{esc(route)}" class="w-full flex items-center justify-between px-2.5 py-1.5 '
-                f'rounded-md border text-xs cursor-pointer" '
-                f'style="background: var(--notice); border-color: var(--notice-border); color: var(--text)">'
+                f'rounded-md border text-xs cursor-pointer oee-current">'
                 f'<span>Resume current topic</span>'
                 f'<span class="font-mono font-semibold">{esc(label_code)}</span></a>')
         theme_label = THEMES.get(self.server.theme, self.server.theme)
@@ -377,48 +350,42 @@ class Browser:
             self.server.theme, icon("monitor", 14))
         csrf = hidden("csrf", self.server.csrf)
         nav = (
-            '<header class="sticky top-0 z-30 border-b" style="background: var(--surface); border-color: var(--line-soft)">'
-            '<div class="max-w-[78rem] mx-auto px-3 sm:px-5 h-12 flex items-center gap-2">'
+            '<header class="sticky top-0 z-30 border-b oee-surface">'
+            '<div class="oee-topbar max-w-[78rem] mx-auto px-3 sm:px-5 h-12 flex items-center gap-2">'
             f'<a href="{scope}" class="flex items-center gap-2 px-1.5 py-1 rounded-md text-left cursor-pointer '
-            'border-0 bg-transparent hover:bg-[var(--surface-subtle)] transition-colors" style="color: var(--text)">'
-            '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold tracking-tight" '
-            'style="background: var(--button); color: var(--button-text)">OEE</span>'
+            'border-0 bg-transparent hover:bg-[var(--surface-subtle)] transition-colors oee-text">'
+            '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold tracking-tight oee-brand">OEE</span>'
             '<span class="font-semibold text-sm tracking-tight whitespace-nowrap">Workspace</span>'
-            '<span class="hidden xl:inline-block font-mono text-[11px] px-1.5 py-0.5 rounded-md border" '
-            f'style="color: var(--muted); background: var(--surface-subtle); border-color: var(--line-soft)">'
+            '<span class="hidden xl:inline-block font-mono text-[11px] px-1.5 py-0.5 rounded-md border oee-subtle oee-muted">'
             f'{esc(self.server.release)}</span></a>'
             f'<nav aria-label="Workspace" class="hidden md:flex items-center gap-0.5 ml-2">{links}</nav>'
             '<div class="ml-auto flex items-center gap-1.5">'
             f'{current}'
             f'<a href="{scope}search" aria-label="Quick jump to course, topic, note, or attempt" '
             'class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs cursor-pointer '
-            'transition-colors hover:bg-[var(--surface-subtle)]" '
-            'style="background: var(--surface); border-color: var(--line-soft); color: var(--muted)">'
+            'transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-muted">'
             f'{icon("search", 13)}<span class="hidden sm:inline">Jump</span>'
-            '<kbd class="hidden sm:inline-block font-mono text-[10px] px-1 py-0.5 rounded-md border" '
-            'style="border-color: var(--line-soft); background: var(--surface-subtle); color: var(--muted)">/</kbd></a>'
+            '<kbd class="hidden sm:inline-block font-mono text-[10px] px-1 py-0.5 rounded-md border oee-subtle oee-muted">/</kbd></a>'
             f'<form method="post" action="{scope}theme">{csrf}{hidden("theme", next_theme)}'
             '<button type="submit" class="inline-flex items-center gap-1.5 h-8 px-2 rounded-md border text-xs '
-            'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)]" '
-            'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)" '
+            'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-text" '
             f'aria-label="Color theme: {esc(theme_label)}. Click to switch." title="Theme: {esc(theme_label)}">'
             f'{theme_icon}<span class="hidden sm:inline font-medium">{esc(theme_label)}</span></button></form>'
-            '<details class="md:hidden">'
-            '<summary aria-label="Open navigation menu" class="inline-flex items-center justify-center w-8 h-8 '
-            'rounded-md border cursor-pointer [&::-webkit-details-marker]:hidden" '
-            'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)">'
-            f'{icon("menu", 16)}</summary>'
-            '<div class="md:hidden border-t px-3 py-2 space-y-1.5" '
-            'style="background: var(--surface); border-color: var(--line-soft)">'
+            '</div></div>'
+            '<details class="md:hidden oee-menu">'
+            '<summary aria-label="Navigation menu" class="inline-flex items-center justify-center w-8 h-8 '
+            'rounded-md border cursor-pointer [&::-webkit-details-marker]:hidden oee-surface oee-text">'
+            f'{icon("menu", 16)}{icon("x", 16)}</summary>'
+            '<div class="md:hidden border-t px-3 py-2 space-y-1.5 oee-surface">'
             f'<nav aria-label="Workspace mobile" class="grid grid-cols-2 gap-1.5">{mobile_links}</nav>'
             f'{mobile_current}'
             '</div></details>'
-            '</div></div></header>'
+            '</header>'
         )
         footer = (
-            '<footer class="border-t mt-auto" style="border-color: var(--line-soft); background: var(--surface)">'
+            '<footer class="border-t mt-auto oee-surface">'
             '<div class="max-w-[78rem] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between '
-            'gap-x-4 gap-y-1 text-xs" style="color: var(--muted)">'
+            'gap-x-4 gap-y-1 text-xs oee-muted">'
             '<div class="inline-flex items-center gap-2 min-w-0">'
             f'{icon("folder", 13)}<code class="font-mono truncate">{esc(self.root)}</code><span>·</span>'
             f'<span class="font-mono">release {esc(self.server.release)}</span></div>'
@@ -459,10 +426,10 @@ class Browser:
         scope = self.server.scope
 
         def stat(path, glyph, count, label):
-            return (f'<a href="{scope}{path}" class="oee-panel px-2.5 py-1.5 flex items-center gap-2 text-xs '
-                    f'cursor-pointer hover:bg-[var(--surface-subtle)]">{icon(glyph, 13, style="color: var(--accent)")}'
+            return (f'<a href="{scope}{path}" class="oee-panel oee-text px-2.5 py-1.5 flex items-center gap-2 text-xs '
+                    f'cursor-pointer hover:bg-[var(--surface-subtle)]">{icon(glyph, 13, cls="oee-accent")}'
                     f'<span class="font-mono font-bold tabular-nums">{count}</span>'
-                    f'<span style="color: var(--muted)">{esc(label)}</span></a>')
+                    f'<span class="oee-muted">{esc(label)}</span></a>')
 
         stats = ('<div class="flex flex-wrap items-center gap-2">'
                  + stat("catalog", "book", len(activity), "topics recorded")
@@ -471,7 +438,7 @@ class Browser:
                  + '</div>')
         # The header row stays a flex sibling in the prototype (space-y-5 parent).
         header = ('<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">'
-                  '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0" style="color: var(--accent)">'
+                  '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                   'Local Study Session</p>'
                   '<h1 class="text-2xl font-bold m-0 mt-0.5">Your Workspace</h1></div>' + stats + '</div>')
 
@@ -483,20 +450,20 @@ class Browser:
             chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 12) + 'Activity recorded</span>'
                     if recorded else '<span class="oee-chip">Activity unrecorded</span>')
             notice = self.topic_resource_view(selection, state["source"])["notice"]
-            notice_html = (f'<p class="text-xs m-0" style="color: var(--muted)">{esc(notice)}</p>'
+            notice_html = (f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p>'
                            if notice else "")
             resume = (
                 '<section class="oee-panel p-4 space-y-3" aria-labelledby="resume-heading">'
                 '<div class="flex flex-wrap items-center justify-between gap-2">'
                 '<div class="flex items-center gap-2">'
-                '<h2 id="resume-heading" class="text-sm font-bold uppercase tracking-wider m-0" '
-                'style="color: var(--muted)">Resume study</h2>'
+                '<h2 id="resume-heading" class="text-sm font-bold uppercase tracking-wider m-0 oee-muted">Resume study</h2>'
                 f'<span class="oee-chip oee-chip-accent font-mono">{esc(selection["course"])} · '
                 f'{esc(selection["module"])}.{esc(selection["lesson"])}</span></div>' + chip + '</div>'
                 '<div>'
-                f'<p class="text-xs m-0" style="color: var(--muted)">{esc(topic["course"])} · {esc(topic["module"])}</p>'
+                f'<p class="text-xs m-0 oee-muted">{esc(topic["course"])} · '
+                f'Module {selection["module"]} · {esc(topic["module"])}</p>'
                 f'<h3 class="text-lg font-bold m-0 mt-0.5">{esc(lesson["title"])}</h3>'
-                f'<p class="text-sm m-0 mt-1.5 line-clamp-2" style="color: var(--muted)">'
+                f'<p class="text-sm m-0 mt-1.5 line-clamp-2 oee-muted">'
                 f'{esc(lesson.get("objective") or "See the canonical topic source.")}</p>'
                 f'{notice_html}</div>'
                 '<div class="flex flex-wrap items-center gap-2 pt-1">'
@@ -513,7 +480,7 @@ class Browser:
         else:
             resume = ('<section class="oee-panel p-4 space-y-2">'
                       '<h2 class="text-base font-bold m-0">Where to start</h2>'
-                      '<p class="text-sm m-0" style="color: var(--muted)">No active topic is selected yet. '
+                      '<p class="text-sm m-0 oee-muted">No active topic is selected yet. '
                       'Open any starting course below and choose <strong>Set as current topic</strong>.</p></section>')
             assessment = ""
 
@@ -525,41 +492,38 @@ class Browser:
                             else f'{scope}catalog/{esc(str(program["code"]).lower())}')
             starter_html = ""
             if starter:
-                starter_html = (f'<div class="text-xs mt-0.5 truncate" style="color: var(--muted)">'
+                starter_html = (f'<div class="text-xs mt-0.5 truncate oee-muted">'
                                 f'Start with <span class="font-mono font-semibold">{esc(starter["code"])}</span> · '
                                 f'{esc(starter["title"])}</div>')
             program_rows += (
                 f'<a href="{starter_href}" class="w-full px-4 py-2.5 flex items-center justify-between gap-3 '
-                f'text-left bg-transparent border-0 cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors" '
-                f'style="border-color: var(--line-soft); color: var(--text)">'
+                f'text-left bg-transparent border-0 cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors oee-line oee-text">'
                 '<div class="min-w-0"><div class="flex items-center gap-2">'
                 f'<span class="oee-chip font-mono">{esc(program["code"])}</span>'
                 f'<span class="text-sm font-semibold truncate">{esc(program["title"])}</span></div>'
-                f'{starter_html}</div>{icon("chevron-right", 15, "shrink-0")}</a>')
+                f'{starter_html}</div>{icon("chevron-right", 15, "shrink-0 oee-muted")}</a>')
         programs_panel = (
             '<section class="oee-panel overflow-hidden" aria-labelledby="programs-heading">'
-            '<div class="px-4 py-2.5 border-b flex items-center justify-between" ' + S_PANEL_HEAD + '>'
+            '<div class="px-4 py-2.5 border-b flex items-center justify-between oee-subtle">'
             '<div><h2 id="programs-heading" class="text-sm font-bold m-0">Programs &amp; starting courses</h2>'
-            '<p class="text-xs m-0" style="color: var(--muted)">Open the first published course in any of the '
+            '<p class="text-xs m-0 oee-muted">Open the first published course in any of the '
             'five OEE programs.</p></div>'
-            f'<a class="oee-btn oee-btn-ghost text-xs" href="{scope}catalog">All curriculum{icon("chevron-right", 13)}</a>'
+            f'<a class="oee-btn oee-btn-ghost text-xs text-center" href="{scope}catalog">All curriculum{icon("chevron-right", 13)}</a>'
             '</div>'
-            f'<div class="divide-y" style="border-color: var(--line-soft)">{program_rows}</div></section>'
+            f'<div class="divide-y oee-line">{program_rows}</div></section>'
         )
 
         def panel_header(heading_id, heading, href_path):
-            return ('<div class="px-3.5 py-2 border-b flex items-center justify-between" ' + S_PANEL_HEAD + '>'
-                    f'<h2 id="{heading_id}" class="text-xs font-bold uppercase tracking-wider m-0" '
-                    f'style="color: var(--muted)">{esc(heading)}</h2>'
-                    f'<a href="{scope}{href_path}" class="text-xs font-medium bg-transparent border-0 cursor-pointer p-0" '
-                    'style="color: var(--accent)">Open all</a></div>')
+            return ('<div class="px-3.5 py-2 border-b flex items-center justify-between oee-subtle">'
+                    f'<h2 id="{heading_id}" class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">{esc(heading)}</h2>'
+                    f'<a href="{scope}{href_path}" class="text-xs font-medium bg-transparent border-0 cursor-pointer p-0 oee-accent">Open all</a></div>')
 
         note_rows = "".join(
             f'<a href="{scope}notes/{quote(name, safe="")}" class="w-full flex items-center justify-between gap-2 '
             f'px-2 py-1.5 rounded-md text-left bg-transparent border-0 cursor-pointer '
-            f'hover:bg-[var(--surface-subtle)]" style="color: var(--text)">'
+            f'hover:bg-[var(--surface-subtle)] oee-text">'
             f'<span class="font-mono text-xs truncate">{esc(name)}</span>'
-            f'{icon("chevron-right", 13, style="color: var(--muted)")}</a>'
+            f'{icon("chevron-right", 13, cls="oee-muted")}</a>'
             for name in note_names[:4])
         notes_panel = ('<section class="oee-panel overflow-hidden">'
                        + panel_header("recent-notes-heading", "Study notes", "notes")
@@ -584,10 +548,10 @@ class Browser:
             attempt_rows += (
                 f'<a href="{scope}{esc(href_path)}" class="w-full flex items-center justify-between gap-2 px-2 '
                 f'py-1.5 rounded-md text-left bg-transparent border-0 cursor-pointer '
-                f'hover:bg-[var(--surface-subtle)]" style="color: var(--text)">'
+                f'hover:bg-[var(--surface-subtle)] oee-text">'
                 '<div class="min-w-0">'
                 f'<div class="font-mono text-xs font-semibold">{esc(row.get("assessmentId", ""))}</div>'
-                f'<div class="font-mono text-[11px] truncate" style="color: var(--muted)">'
+                f'<div class="font-mono text-[11px] truncate oee-muted">'
                 f'{esc(str(row.get("attemptId") or "")[:8])}…</div></div>'
                 f'<span class="{chip_class}">{esc(chip_label)}</span></a>')
         attempts_panel = ('<section class="oee-panel overflow-hidden">'
@@ -600,25 +564,26 @@ class Browser:
                     label_class="block font-semibold",
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs"),
             "Apply theme", "oee-btn oee-btn-secondary w-full",
-            form_attrs=' class="space-y-2 pt-2 border-t" style="border-color: var(--line-soft)"')
+            form_attrs=' class="space-y-2 pt-2 border-t oee-line"')
         settings = (
             '<details class="oee-panel p-3.5" open>'
             '<summary class="text-sm font-semibold cursor-pointer select-none">Workspace settings</summary>'
             '<div class="mt-3 space-y-3 text-xs">'
             '<dl class="m-0 space-y-2">'
-            '<div><dt class="font-semibold" style="color: var(--muted)">Folder</dt>'
+            '<div><dt class="font-semibold oee-muted">Folder</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline break-all">{esc(self.root)}</code></dd></div>'
-            '<div><dt class="font-semibold" style="color: var(--muted)">Curriculum release</dt>'
+            '<div><dt class="font-semibold oee-muted">Curriculum release</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline">{esc(self.server.release)}</code></dd></div>'
-            '<div><dt class="font-semibold" style="color: var(--muted)">Manifest SHA-256</dt>'
+            '<div><dt class="font-semibold oee-muted">Manifest SHA-256</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline break-all text-[11px]">'
             f'{esc(self.server.selection["source"]["manifestSha256"])}</code></dd></div>'
             '</dl>'
             f'{theme_form}'
-            '<div class="pt-2 border-t space-y-2" style="border-color: var(--line-soft)">'
-            '<p class="m-0" style="color: var(--muted)">Return to the launcher to open or create another folder.</p>'
+            '<div class="pt-2 border-t space-y-2 oee-line">'
+            '<p class="m-0 oee-muted">Return to the launcher to open or create another folder.</p>'
             '<div class="flex items-center gap-2">'
-            + self.form_button("stop", "", "Stop Workspace", "oee-btn oee-btn-danger flex-1")
+            + self.form_button("stop", "", "Stop Workspace", "oee-btn oee-btn-danger w-full",
+                               form_attrs=' class="flex-1"')
             # Prototype also shows a Reset button here; it only resets demo seed
             # state and has no server equivalent, so it is omitted for now.
             + '</div></div></div></details>')
@@ -660,8 +625,7 @@ class Browser:
                             f'{icon("evidence", 14)}<span>{esc(cta)}</span></a>')
             return ('<section class="oee-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" '
                     'aria-labelledby="assessment-work-heading"><div class="space-y-0.5">'
-                    '<h2 id="assessment-work-heading" class="text-xs font-bold uppercase tracking-wider m-0" '
-                    'style="color: var(--muted)">Assessment work</h2>'
+                    '<h2 id="assessment-work-heading" class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">Assessment work</h2>'
                     f'<p class="text-sm m-0">{esc(title)}</p></div>{cta_html}</section>')
 
         try:
@@ -708,16 +672,10 @@ class Browser:
         total = sum(len(program.get("courses", [])) for program in all_programs
                     if isinstance(program, dict))
 
-        def pill_style(active):
-            return ('style="background: var(--button); color: var(--button-text); border-color: transparent"'
-                    if active else
-                    'style="background: var(--surface); color: var(--muted); border-color: var(--line-soft)"')
-
         pills = ['<div role="tablist" aria-label="Filter by program" class="flex flex-wrap items-center gap-1.5">']
         pills.append(
             f'<a href="{self.server.scope}catalog" role="tab" aria-selected="{"true" if program_key is None else "false"}" '
-            f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors" '
-            f'{pill_style(program_key is None)}>All programs ({total})</a>')
+            f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors oee-tab">All programs ({total})</a>')
         for program in all_programs:
             if not isinstance(program, dict):
                 continue
@@ -726,8 +684,7 @@ class Browser:
             active = program_key == key
             pills.append(
                 f'<a href="{self.server.scope}catalog/{esc(key)}" role="tab" aria-selected="{"true" if active else "false"}" '
-                f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors" '
-                f'{pill_style(active)}><span class="font-mono">{esc(code)}</span> · '
+                f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors oee-tab"><span class="font-mono">{esc(code)}</span> · '
                 f'{len(program.get("courses", []))}</a>')
         pills.append("</div>")
 
@@ -751,45 +708,44 @@ class Browser:
                     prereq_html = ('<span>·</span><span>Prereq: '
                                    + esc(", ".join(str(item) for item in course["prerequisites"])) + '</span>')
                 rows += (
-                    f'<li style="border-color: var(--line-soft)">'
+                    f'<li class="oee-line">'
                     f'<a href="{self.server.scope}course/{esc(course["code"])}" class="w-full px-4 py-2.5 flex flex-wrap '
                     f'sm:flex-nowrap items-center justify-between gap-3 text-left bg-transparent border-0 '
-                    f'cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors" style="color: var(--text)">'
+                    f'cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors oee-text">'
                     '<div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2">'
-                    f'<span class="font-mono text-sm font-bold" style="color: var(--accent)">{esc(course["code"])}</span>'
+                    f'<span class="font-mono text-sm font-bold oee-accent">{esc(course["code"])}</span>'
                     f'<span class="text-sm font-semibold">{esc(course["title"])}</span>{current_html}</div>'
-                    '<div class="text-xs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5" style="color: var(--muted)">'
+                    '<div class="text-xs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 oee-muted">'
                     f'<span class="capitalize">{esc(course.get("membership", ""))}</span><span>·</span>'
                     f'<span class="capitalize">{esc(course.get("type", ""))}</span><span>·</span>'
                     f'<span>{esc(course.get("duration", ""))}</span>{prereq_html}</div></div>'
                     '<div class="flex items-center gap-2.5 shrink-0">'
                     f'<span class="oee-chip font-mono tabular-nums">{recorded_topics}/{total_topics} topics</span>'
-                    f'{icon("chevron-right", 15, style="color: var(--muted)")}</div></a></li>')
+                    f'{icon("chevron-right", 15, cls="oee-muted")}</div></a></li>')
             summary = PROGRAM_SUMMARIES.get(str(program.get("code", "")), "")
             sections.append(
                 '<section class="oee-panel overflow-hidden">'
-                '<div class="px-4 py-2.5 border-b flex flex-wrap items-baseline justify-between gap-2" ' + S_PANEL_HEAD + '>'
+                '<div class="px-4 py-2.5 border-b flex flex-wrap items-baseline justify-between gap-2 oee-subtle">'
                 '<div class="flex items-center gap-2">'
                 f'<span class="oee-chip oee-chip-accent font-mono">{esc(program.get("code", ""))}</span>'
                 f'<h2 class="text-sm font-bold m-0">{esc(program.get("title", ""))}</h2></div>'
-                f'<p class="text-xs m-0" style="color: var(--muted)">{esc(summary)}</p></div>'
-                f'<ol class="list-none m-0 p-0 divide-y" style="border-color: var(--line-soft)">{rows}</ol></section>')
+                f'<p class="text-xs m-0 oee-muted">{esc(summary)}</p></div>'
+                f'<ol class="list-none m-0 p-0 divide-y oee-line">{rows}</ol></section>')
         if not sections:
-            sections = ['<div class="oee-panel p-6 text-sm" style="color: var(--muted)">No courses match &ldquo;&rdquo;.</div>']
+            sections = ['<div class="oee-panel p-6 text-sm oee-muted">No courses match &ldquo;&rdquo;.</div>']
         # The prototype's header filter is client-side; here it submits to the
         # server-side jump search (see quick_jump). Filtering only the catalog
         # by text is a post-port update.
         filter_form = (
             f'<form method="post" action="{self.server.scope}search"><div class="relative w-full md:w-72">'
-            + icon("search", 14, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none",
-                   "color: var(--muted)")
+            + icon("search", 14, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="search" name="q" maxlength="120" required placeholder="Filter courses by code or title…" '
               'aria-label="Filter courses by code or title" class="w-full pl-8 pr-3 py-1.5 text-sm">'
             + '</div></form>')
         body = ('<div class="space-y-4">'
                 '<div class="flex flex-col md:flex-row md:items-end justify-between gap-3"><div>'
-                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0" style="color: var(--accent)">'
+                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 f'Curriculum · Release {esc(self.server.release)}</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Curriculum</h1></div>'
                 f'{filter_form}</div>'
@@ -805,24 +761,19 @@ class Browser:
             mono = len(item) > 2 and item[2]
             if index:
                 parts.append(icon("chevron-right", 12))
-            if href is None:
+            if href is None and index < len(items) - 1:
+                parts.append(f'<span>{esc(label)}</span>')
+            elif href is None:
                 cls = "font-mono font-semibold" if mono else "font-semibold"
-                parts.append(f'<span class="{cls}" style="color: var(--text)">{esc(label)}</span>')
+                parts.append(f'<span class="{cls} oee-text">{esc(label)}</span>')
             else:
                 cls = ("bg-transparent border-0 p-0 cursor-pointer font-mono hover:underline" if mono else
                        "bg-transparent border-0 p-0 cursor-pointer hover:underline")
-                parts.append(f'<a href="{self.server.scope}{esc(href)}" class="{cls}" '
-                             f'style="color: var(--accent)">{esc(label)}</a>')
-        return ('<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs" '
-                'style="color: var(--muted)">' + "".join(parts) + '</nav>')
+                parts.append(f'<a href="{self.server.scope}{esc(href)}" class="{cls} oee-accent">{esc(label)}</a>')
+        return ('<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs oee-muted">' + "".join(parts) + '</nav>')
 
     def course_sidebar(self, code, course, state, current=None, assessment_id=None) -> str:
-        """CourseSidebar port: sticky desktop aside plus a mobile <details> drawer.
-
-        The prototype toggles both with React state; the mobile trigger is a
-        <details> summary carrying the same button classes (its marker is
-        hidden so it reads as the prototype button).
-        """
+        """Display the same outline in a sticky sidebar or a native mobile popover."""
         activity = {(entry["course"], entry["module"], entry["lesson"])
                     for entry in state.get("activity") or [] if isinstance(entry, dict)}
         selection = state.get("selection") if isinstance(state.get("selection"), dict) else None
@@ -838,9 +789,7 @@ class Browser:
                 attempts_by_assessment[row["assessmentId"]] = \
                     attempts_by_assessment.get(row["assessmentId"], 0) + 1
         scope = self.server.scope
-        overview_style = ('style="background: var(--accent-subtle); border-color: var(--notice-border); '
-                          'color: var(--accent)"' if current is None and assessment_id is None else
-                          'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)"')
+        overview = ' aria-current="page"' if current is None and assessment_id is None else ""
         modules_html = ""
         for module in course["modules"]:
             lessons_html = ""
@@ -851,32 +800,25 @@ class Browser:
                 is_selected = same_topic(selection, loc)
                 is_done = (code, key[0], key[1]) in activity
                 marker = ' aria-current="page"' if is_route else ""
-                row_style = ('style="background: var(--accent-subtle); border-color: var(--notice-border); '
-                             'color: var(--accent); font-weight: 600"' if is_route else
-                             'style="background: transparent; border-color: transparent; color: var(--text)"')
-                num_color = "var(--accent)" if is_route else "var(--muted)"
-                dot = ('<span title="Current workspace topic" class="w-1.5 h-1.5 rounded-md" '
-                       'style="background: var(--accent)"></span>' if is_selected else "")
-                done = (f'<span title="Study activity recorded" style="color: var(--success-text)">'
+                dot = ('<span title="Current workspace topic" class="w-1.5 h-1.5 rounded-md oee-dot"></span>' if is_selected else "")
+                done = (f'<span title="Study activity recorded" class="oee-success-text">'
                         f'{icon("check", 12)}</span>' if is_done else "")
                 lessons_html += (
                     f'<li><a href="{scope}{esc(topic_route(code, *key))}"{marker} '
                     f'class="w-full flex items-start gap-2 px-2 py-1.5 rounded-md text-left text-xs '
-                    f'cursor-pointer border transition-colors" {row_style}>'
-                    f'<span class="font-mono text-[11px] tabular-nums shrink-0 mt-0.5" '
-                    f'style="color: {num_color}">{key[0]}.{key[1]}</span>'
+                    f'cursor-pointer border transition-colors oee-outline-row">'
+                    f'<span class="font-mono text-[11px] tabular-nums shrink-0 mt-0.5 oee-ordinal">{key[0]}.{key[1]}</span>'
                     f'<span class="flex-1 leading-snug">{esc(lesson["title"])}</span>'
                     f'<span class="shrink-0 flex items-center gap-1 mt-0.5">{dot}{done}</span></a></li>')
             modules_html += (
-                '<div class="space-y-0.5">'
-                '<details open>'
+                '<details class="oee-module space-y-0.5" open>'
                 '<summary class="w-full flex items-center gap-1.5 px-2 py-1 rounded-md text-left text-xs '
                 'font-semibold cursor-pointer border-0 bg-transparent hover:bg-[var(--surface-subtle)] '
-                '[&::-webkit-details-marker]:hidden" style="color: var(--muted)">'
+                '[&::-webkit-details-marker]:hidden oee-muted">'
                 + icon("chevron-down", 13)
-                + f'<span class="truncate">{esc(module["title"])}</span></summary>'
+                + f'<span class="truncate">Module {module["number"]} · {esc(module["title"])}</span></summary>'
                 f'<ol class="list-none m-0 p-0 space-y-0.5 pl-1">{lessons_html}</ol>'
-                '</details></div>')
+                '</details>')
         assessments_html = ""
         source_assessments = []
         try:
@@ -888,47 +830,45 @@ class Browser:
             for ident in source_assessments:
                 active = assessment_id == ident
                 marker = ' aria-current="page"' if active else ""
-                row_style = ('style="background: var(--accent-subtle); border-color: var(--notice-border); '
-                             'color: var(--accent); font-weight: 600"' if active else
-                             'style="background: transparent; border-color: transparent; color: var(--text)"')
                 items += (
                     f'<a href="{scope}assessment/{esc(ident)}"{marker} class="w-full flex items-center '
                     f'justify-between gap-2 px-2 py-1.5 rounded-md text-xs cursor-pointer border '
-                    f'transition-colors" {row_style}>'
+                    f'transition-colors oee-outline-row">'
                     f'<span class="inline-flex items-center gap-1.5 font-mono">{icon("evidence", 13)}{esc(ident)}</span>'
-                    f'<span class="font-mono text-[11px] tabular-nums">{attempts_by_assessment.get(ident, 0)} att.</span></a>')
+                    f'<span class="font-mono text-[11px] tabular-nums oee-muted">{attempts_by_assessment.get(ident, 0)} att.</span></a>')
             assessments_html = (
-                '<div class="pt-2 border-t space-y-1" style="border-color: var(--line-soft)">'
-                '<div class="px-2 text-[11px] font-semibold uppercase tracking-wider" '
-                'style="color: var(--muted)">Assessments</div>' + items + '</div>')
+                '<div class="pt-2 border-t space-y-1 oee-line">'
+                '<div class="px-2 text-[11px] font-semibold uppercase tracking-wider oee-muted">Assessments</div>' + items + '</div>')
         content = (
             f'<nav aria-label="{esc(code)} outline" class="space-y-3">'
             '<div class="space-y-2">'
-            f'<a href="{scope}course/{esc(code)}" class="w-full text-left px-2.5 py-2 rounded-md border '
-            f'cursor-pointer transition-colors" {overview_style}>'
+            f'<a href="{scope}course/{esc(code)}" class="block w-full text-left px-2.5 py-2 rounded-md border '
+            f'cursor-pointer transition-colors oee-overview"{overview}>'
             '<div class="flex items-center justify-between gap-1">'
             f'<span class="font-mono text-xs font-bold">{esc(code)}</span>'
-            f'<span class="font-mono text-[11px] tabular-nums" style="color: var(--muted)">{recorded}/{total}</span></div>'
+            f'<span class="font-mono text-[11px] tabular-nums oee-muted">{recorded}/{total}</span></div>'
             f'<div class="text-xs font-semibold leading-snug mt-0.5 line-clamp-2">{esc(course["title"])}</div>'
-            f'<div class="h-1.5 w-full rounded-md overflow-hidden mt-2" style="background: var(--line-soft)" '
-            f'role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100" '
-            f'aria-label="{recorded} of {total} topics with recorded activity">'
-            f'<div class="h-full rounded-md" style="width: {pct}%; background: var(--accent)"></div></div>'
+            f'<progress class="oee-progress block h-1.5 w-full rounded-md overflow-hidden mt-2" '
+            f'value="{pct}" max="100" aria-label="{recorded} of {total} topics with recorded activity">'
+            f'{pct}%</progress>'
             '</a></div>'
             f'<div class="space-y-1.5">{modules_html}</div>'
             f'{assessments_html}'
             '</nav>')
         return (
-            '<div class="lg:hidden mb-3"><details>'
-            '<summary class="oee-btn oee-btn-secondary w-full justify-between [&::-webkit-details-marker]:hidden">'
+            '<div class="lg:hidden mb-3">'
+            '<button type="button" popovertarget="course-outline" class="oee-btn oee-btn-secondary w-full justify-between">'
             '<span class="inline-flex items-center gap-2">' + icon("sidebar", 14)
             + f'<span>{esc(code)} Outline ({recorded}/{total} topics)</span></span>'
-            + icon("chevron-right", 14) + '</summary>'
-            '<div class="w-72 max-w-[85vw] overflow-y-auto p-3 border rounded-md mt-2" '
-            'style="background: var(--background); border-color: var(--line-soft)">'
+            + icon("chevron-right", 14) + '</button>'
+            f'<div id="course-outline" popover role="dialog" aria-label="{esc(code)} course outline" '
+            'class="oee-drawer w-72 max-w-[85vw] h-full overflow-y-auto p-3 border-r">'
             '<div class="flex items-center justify-between mb-2">'
-            '<span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--muted)">Course Outline</span>'
-            '</div>' + content + '</div></details></div>'
+            '<span class="text-xs font-semibold uppercase tracking-wider oee-muted">Course Outline</span>'
+            '<button type="button" popovertarget="course-outline" popovertargetaction="hide" '
+            'aria-label="Close course outline" class="oee-btn-ghost w-7 h-7 inline-flex items-center '
+            'justify-center rounded-md border-0 cursor-pointer">' + icon("x", 15) + '</button>'
+            '</div>' + content + '</div></div>'
             '<aside class="hidden lg:block w-64 shrink-0">'
             '<div class="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto pr-1">'
             + content + '</div></aside>')
@@ -981,14 +921,13 @@ class Browser:
             f'<h1 class="text-xl sm:text-2xl font-bold m-0">{esc(course["title"])}</h1></div>'
             + self.source_link(state["source"], course["location"], "Canonical course source")
             + '</div>'
-            '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pt-2 border-t" '
-            'style="border-color: var(--line-soft); color: var(--muted)">'
-            f'<span>Duration: <strong style="color: var(--text)">{esc(course.get("duration", ""))}</strong></span>'
-            f'<span>Workload: <strong style="color: var(--text)">{esc(course.get("workload", ""))}</strong></span>'
-            f'<span class="font-mono tabular-nums">Activity: <strong style="color: var(--text)">'
+            '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pt-2 border-t oee-line oee-muted">'
+            f'<span>Duration: <strong class="oee-text">{esc(course.get("duration", ""))}</strong></span>'
+            f'<span>Workload: <strong class="oee-text">{esc(course.get("workload", ""))}</strong></span>'
+            f'<span class="font-mono tabular-nums">Activity: <strong class="oee-text">'
             f'{recorded_count}/{len(sequence)}</strong> topics</span>'
             f'<span class="font-mono tabular-nums">Linked files: '
-            f'<strong style="color: var(--text)">{len(course_work)}</strong></span>'
+            f'<strong class="oee-text">{len(course_work)}</strong></span>'
             '</div></section>')
         modules_html = ""
         for module in course["modules"]:
@@ -1006,22 +945,22 @@ class Browser:
                 state_chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 11) + 'Recorded</span>'
                               if is_done else '<span class="oee-chip">Not recorded</span>')
                 lessons_html += (
-                    f'<li style="border-color: var(--line-soft)">'
+                    f'<li class="oee-line">'
                     f'<a href="{scope}{esc(topic_route(code, *key))}" class="w-full px-3.5 py-2 flex items-center '
                     f'justify-between gap-2 text-left bg-transparent border-0 cursor-pointer '
-                    f'hover:bg-[var(--surface-subtle)] transition-colors" style="color: var(--text)">'
+                    f'hover:bg-[var(--surface-subtle)] transition-colors oee-text">'
                     '<div class="flex items-baseline gap-2.5 min-w-0">'
-                    f'<span class="font-mono text-xs tabular-nums shrink-0" style="color: var(--muted)">'
+                    f'<span class="font-mono text-xs tabular-nums shrink-0 oee-muted">'
                     f'{key[0]}.{key[1]}</span>'
                     f'<span class="text-sm font-medium truncate">{esc(lesson["title"])}</span></div>'
                     f'<div class="flex items-center gap-1.5 shrink-0">{work_html}{current_html}{state_chip}</div>'
                     '</a></li>')
             modules_html += (
                 '<section class="oee-panel overflow-hidden">'
-                '<div class="px-3.5 py-2 border-b flex items-center justify-between gap-2" ' + S_PANEL_HEAD + '>'
-                f'<h3 class="text-sm font-bold m-0">{esc(module["title"])}</h3>'
+                '<div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 oee-subtle">'
+                f'<h3 class="text-sm font-bold m-0">Module {module["number"]} · {esc(module["title"])}</h3>'
                 f'<span class="oee-chip font-mono tabular-nums">{len(module["lessons"])} lessons</span></div>'
-                f'<ol class="list-none m-0 p-0 divide-y" style="border-color: var(--line-soft)">{lessons_html}</ol></section>')
+                f'<ol class="list-none m-0 p-0 divide-y oee-line">{lessons_html}</ol></section>')
         source = operations.read_course(self.root, code, **self.options)
         latest = self._latest_decisions()
         attempt_counts = {}
@@ -1037,37 +976,34 @@ class Browser:
             chip_class = "oee-chip oee-chip-success" if decision == "met" else "oee-chip"
             chip_label = decision_label(decision) if attempt_counts.get(ident) else "No attempt"
             assessment_buttons += (
-                f'<a href="{scope}assessment/{esc(ident)}" class="w-full p-2.5 rounded-md border text-left '
-                f'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)]" '
-                f'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)">'
+                f'<a href="{scope}assessment/{esc(ident)}" class="block w-full p-2.5 rounded-md border text-left '
+                f'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-text">'
                 '<div class="flex items-center justify-between gap-2">'
-                f'<span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold" '
-                f'style="color: var(--accent)">{icon("evidence", 13)}{esc(ident)}</span>'
+                f'<span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold oee-accent">{icon("evidence", 13)}{esc(ident)}</span>'
                 f'<span class="{chip_class}">{esc(chip_label)}</span></div>'
-                f'<div class="text-[11px] font-mono mt-1" style="color: var(--muted)">Outcomes: '
+                f'<div class="text-[11px] font-mono mt-1 oee-muted">Outcomes: '
                 f'{esc(", ".join(value.get("outcomeIds", [])))}</div></a>')
         assessments_panel = (
             '<section class="oee-panel overflow-hidden">'
-            '<div class="px-3.5 py-2 border-b" ' + S_PANEL_HEAD + '>'
-            '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">Required assessments</h2></div>'
+            '<div class="px-3.5 py-2 border-b oee-subtle">'
+            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">Required assessments</h2></div>'
             f'<div class="p-2.5 space-y-1.5">{assessment_buttons}</div></section>')
         prereq_items = ""
         for prerequisite in course.get("prerequisites") or []:
             has_activity = prerequisite in recorded_courses
             prereq_items += (
-                '<li class="flex items-center justify-between gap-2 text-xs py-1 border-t" '
-                'style="border-color: var(--line-soft)">'
+                '<li class="flex items-center justify-between gap-2 text-xs py-1 border-t oee-line">'
                 f'<a href="{scope}course/{esc(prerequisite)}" class="font-mono font-semibold bg-transparent '
-                f'border-0 p-0 cursor-pointer hover:underline" style="color: var(--accent)">{esc(prerequisite)}</a>'
+                f'border-0 p-0 cursor-pointer hover:underline oee-accent">{esc(prerequisite)}</a>'
                 + (f'<span class="oee-chip oee-chip-success">Activity recorded</span>' if has_activity else
                    '<span class="oee-chip">No activity recorded</span>') + '</li>')
         prereq_panel = (
             '<section class="oee-panel p-3.5 space-y-2">'
-            '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">Prerequisites</h2>'
+            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">Prerequisites</h2>'
             f'<p class="text-xs m-0 whitespace-pre-wrap">{esc(course.get("prerequisiteText", ""))}</p>')
         if course.get("prerequisites"):
             prereq_panel += (f'<ul class="list-none m-0 p-0 space-y-1">{prereq_items}</ul>'
-                             '<p class="text-[11px] m-0" style="color: var(--muted)">'
+                             '<p class="text-[11px] m-0 oee-muted">'
                              'Recorded study activity is a preparation advisory.</p>')
         prereq_panel += '</section>'
         if course_work:
@@ -1079,33 +1015,31 @@ class Browser:
                 edit_html = ""
                 if note_name and note_name in note_names:
                     edit_html = (f'<a href="{scope}notes/{quote(note_name, safe="")}" class="text-[11px] '
-                                 f'bg-transparent border-0 p-0 cursor-pointer hover:underline" '
-                                 f'style="color: var(--accent)">Edit note</a>')
+                                 f'bg-transparent border-0 p-0 cursor-pointer hover:underline oee-accent">Edit note</a>')
                 work_items += (
-                    '<li class="text-xs p-2 rounded-md border" '
-                    'style="border-color: var(--line-soft); background: var(--surface-subtle)">'
+                    '<li class="text-xs p-2 rounded-md border oee-subtle">'
                     '<div class="flex items-center justify-between gap-2">'
                     f'<a href="{scope}{esc(topic_route(code, locator["module"], locator["lesson"]))}" '
                     f'class="font-mono text-[11px] font-semibold bg-transparent border-0 p-0 cursor-pointer '
-                    f'hover:underline" style="color: var(--accent)">Topic {esc(locator["module"])}.{esc(locator["lesson"])}</a>'
+                    f'hover:underline oee-accent">Topic {esc(locator["module"])}.{esc(locator["lesson"])}</a>'
                     f'{edit_html}</div>'
                     f'<code class="block font-mono text-[11px] mt-0.5 break-all">{esc(path)}</code></li>')
             linked_panel = ('<section class="oee-panel p-3.5 space-y-2">'
-                            '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">'
+                            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
                             'Linked course work</h2>'
                             f'<ul class="list-none m-0 p-0 space-y-1.5">{work_items}</ul></section>')
         else:
             linked_panel = ('<section class="oee-panel p-3.5 space-y-2">'
-                            '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">'
+                            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
                             'Linked course work</h2>'
-                            '<p class="text-xs m-0" style="color: var(--muted)">'
+                            '<p class="text-xs m-0 oee-muted">'
                             'No local work linked to this course yet.</p></section>')
         body = ('<div class="lg:flex lg:gap-5 items-start">'
                 + self.course_sidebar(code, course, state)
                 + '<div class="flex-1 min-w-0 space-y-4">' + breadcrumb + header
                 + '<div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">'
                 + '<div class="xl:col-span-8 space-y-3">'
-                + '<h2 class="text-sm font-bold uppercase tracking-wider m-0" style="color: var(--muted)">Course outline</h2>'
+                + '<h2 class="text-sm font-bold uppercase tracking-wider m-0 oee-muted">Course outline</h2>'
                 + modules_html + '</div>'
                 + '<div class="xl:col-span-4 space-y-3">' + assessments_panel + prereq_panel + linked_panel + '</div>'
                 + '</div></div></div>')
@@ -1161,20 +1095,19 @@ class Browser:
             f'<span class="oee-chip font-mono">{esc(code)} · {module_number}.{lesson_number}</span>'
             f'{current_chip}{recorded_chip}</div>'
             f'<h1 class="text-xl sm:text-2xl font-bold m-0">{esc(lesson["title"])}</h1>'
-            f'<p class="text-xs m-0 mt-0.5" style="color: var(--muted)">{esc(course["title"])} · '
-            f'{esc(module["title"])}</p></div>'
+            f'<p class="text-xs m-0 mt-0.5 oee-muted">{esc(course["title"])} · '
+            f'Module {module["number"]} · {esc(module["title"])}</p></div>'
             + self.source_link(state["source"], lesson["location"], "Canonical topic source")
             + '</div>'
-            '<div class="p-3 rounded-md border" style="background: var(--surface-subtle); border-color: var(--line-soft)">'
-            '<h2 class="text-[11px] font-bold uppercase tracking-wider m-0 mb-1" style="color: var(--muted)">Objective</h2>'
+            '<div class="p-3 rounded-md border oee-subtle">'
+            '<h2 class="text-[11px] font-bold uppercase tracking-wider m-0 mb-1 oee-muted">Objective</h2>'
             f'<p class="text-sm m-0 whitespace-pre-wrap leading-relaxed">'
             f'{esc(lesson.get("objective") or "See the canonical topic source.")}</p></div></section>')
 
         if not is_current:
             study_action = (
-                '<div class="p-3 rounded-md border flex flex-wrap items-center justify-between gap-3" '
-                'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
-                '<p class="text-xs m-0" style="color: var(--muted)">Set this lesson as your current '
+                '<div class="p-3 rounded-md border flex flex-wrap items-center justify-between gap-3 oee-subtle">'
+                '<p class="text-xs m-0 oee-muted">Set this lesson as your current '
                 'workspace topic to record study activity or link local files.</p>'
                 + self.form_button("select", "", "Set as current topic", "oee-btn", "",
                                    course=code, module=module_number, lesson=lesson_number,
@@ -1182,8 +1115,7 @@ class Browser:
                 + '</div>')
         else:
             if is_recorded:
-                record_html = ('<div class="inline-flex items-center gap-1.5 text-xs font-semibold" '
-                               'style="color: var(--success-text)">' + icon("check", 14)
+                record_html = ('<div class="inline-flex items-center gap-1.5 text-xs font-semibold oee-success-text">' + icon("check", 14)
                                + '<span>Study activity recorded</span></div>')
                 record_text = "Study activity is recorded for this topic in your local state."
             else:
@@ -1197,11 +1129,10 @@ class Browser:
                     pick_forms.append(self.form_button(
                         "link", "", f"notes/{esc(name)}",
                         "px-1.5 py-0.5 rounded-md border text-[11px] font-mono cursor-pointer "
-                        "hover:bg-[var(--surface-hover)]",
-                        ' style="background: var(--surface); border-color: var(--line-soft); color: var(--text)"',
+                        "hover:bg-[var(--surface-hover)] oee-surface oee-text",
                         revision=revision, artifact=f"notes/{name}"))
                 quick_picks = ('<div class="flex flex-wrap items-center gap-1">'
-                               '<span class="text-[11px]" style="color: var(--muted)">Quick pick:</span>'
+                               '<span class="text-[11px] oee-muted">Quick pick:</span>'
                                + "".join(pick_forms) + '</div>')
             # Quick-pick forms are siblings of the link form (nested forms are
             # invalid); each submits its own artifact directly.
@@ -1217,13 +1148,11 @@ class Browser:
                 + quick_picks)
             study_action = (
                 '<div class="grid grid-cols-1 md:grid-cols-12 gap-3">'
-                '<div class="md:col-span-5 p-3 rounded-md border flex flex-col justify-between gap-2.5" '
-                'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+                '<div class="md:col-span-5 p-3 rounded-md border flex flex-col justify-between gap-2.5 oee-subtle">'
                 '<div><div class="text-xs font-semibold">Study activity</div>'
-                f'<p class="text-xs m-0 mt-1" style="color: var(--muted)">{record_text}</p></div>'
+                f'<p class="text-xs m-0 mt-1 oee-muted">{record_text}</p></div>'
                 f'{record_html}</div>'
-                f'<div class="md:col-span-7 p-3 rounded-md border space-y-2" '
-                f'style="background: var(--surface-subtle); border-color: var(--line-soft)">{link_form}</div>'
+                f'<div class="md:col-span-7 p-3 rounded-md border space-y-2 oee-subtle">{link_form}</div>'
                 '</div>')
         linked_html = ""
         if linked_work:
@@ -1233,25 +1162,23 @@ class Browser:
                 if name and name in note_names:
                     items += (f'<li><a href="{scope}notes/{quote(name, safe="")}" class="inline-flex items-center '
                               f'gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono cursor-pointer '
-                              f'hover:bg-[var(--surface-subtle)]" style="background: var(--surface); '
-                              f'border-color: var(--line-soft); color: var(--accent)">'
+                              f'hover:bg-[var(--surface-subtle)] oee-surface oee-accent">'
                               f'{icon("link", 12)}<span>{esc(path)}</span></a></li>')
                 else:
                     items += (f'<li><span class="oee-chip font-mono">{icon("link", 11)}{esc(path)}</span></li>')
             linked_html = f'<ul class="list-none m-0 p-0 flex flex-wrap gap-1.5">{items}</ul>'
         else:
-            linked_html = ('<p class="text-xs m-0" style="color: var(--muted)">'
+            linked_html = ('<p class="text-xs m-0 oee-muted">'
                            'No local work linked to this topic yet.</p>')
         study_panel = (
             '<section class="oee-panel p-4 space-y-3" aria-labelledby="study-work-heading">'
             '<div class="flex flex-wrap items-center justify-between gap-2">'
-            '<h2 id="study-work-heading" class="text-sm font-bold uppercase tracking-wider m-0" '
-            'style="color: var(--muted)">Study and local work</h2>'
+            '<h2 id="study-work-heading" class="text-sm font-bold uppercase tracking-wider m-0 oee-muted">Study and local work</h2>'
             f'<a href="{scope}notes" class="oee-btn oee-btn-ghost text-xs min-h-[1.75rem] px-2">'
             f'{icon("notes", 13)}<span>Open study notes</span></a></div>'
             f'{study_action}'
             '<div class="pt-1">'
-            f'<div class="text-xs font-semibold mb-1.5" style="color: var(--muted)">'
+            f'<div class="text-xs font-semibold mb-1.5 oee-muted">'
             f'Linked local files ({len(linked_work)})</div>{linked_html}</div></section>')
 
         resources_panel = self.resources(locator, state["source"])
@@ -1260,10 +1187,9 @@ class Browser:
             number, other = previous
             prev_html = (
                 f'<a href="{scope}{esc(topic_route(code, number, other["ordinal"]))}" class="oee-panel p-3 flex '
-                f'items-center gap-2.5 text-left cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors" '
-                f'style="color: var(--text)">{icon("arrow-left", 15, "shrink-0", "color: var(--muted)")}'
+                f'items-center gap-2.5 text-left cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors oee-text">{icon("arrow-left", 15, "shrink-0 oee-muted")}'
                 '<div class="min-w-0">'
-                f'<div class="text-[11px]" style="color: var(--muted)">Previous · {number}.{other["ordinal"]}</div>'
+                f'<div class="text-[11px] oee-muted">Previous · {number}.{other["ordinal"]}</div>'
                 f'<div class="text-xs font-semibold truncate">{esc(other["title"])}</div></div></a>')
         else:
             prev_html = "<div></div>"
@@ -1273,11 +1199,11 @@ class Browser:
             next_html = (
                 f'<a href="{scope}{esc(topic_route(code, number, other["ordinal"]))}" class="oee-panel p-3 flex '
                 f'items-center justify-end gap-2.5 text-right cursor-pointer hover:bg-[var(--surface-subtle)] '
-                f'transition-colors" style="color: var(--text)">'
+                f'transition-colors oee-text">'
                 '<div class="min-w-0">'
-                f'<div class="text-[11px]" style="color: var(--muted)">Next in outline · {number}.{other["ordinal"]}</div>'
+                f'<div class="text-[11px] oee-muted">Next in outline · {number}.{other["ordinal"]}</div>'
                 f'<div class="text-xs font-semibold truncate">{esc(other["title"])}</div></div>'
-                f'{icon("arrow-right", 15, "shrink-0", "color: var(--accent)")}</a>')
+                f'{icon("arrow-right", 15, "shrink-0 oee-accent")}</a>')
         bottom_bar = (f'<nav aria-label="Lesson sequence" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">'
                       f'{prev_html}{next_html}</nav>')
         body = ('<div class="lg:flex lg:gap-5 items-start">'
@@ -1297,15 +1223,14 @@ class Browser:
             gap_html = f'<p class="oee-notice text-xs m-0 leading-relaxed">{esc(view["gap"])}</p>'
         head = ('<section class="oee-panel p-4 space-y-3" aria-labelledby="resources-heading">'
                 '<div class="flex flex-wrap items-center justify-between gap-2">'
-                '<h2 id="resources-heading" class="text-sm font-bold uppercase tracking-wider m-0" '
-                'style="color: var(--muted)">Optional study resources</h2>' + chip + '</div>'
+                '<h2 id="resources-heading" class="text-sm font-bold uppercase tracking-wider m-0 oee-muted">Optional study resources</h2>' + chip + '</div>'
                 + gap_html)
         if not view["resources"]:
             # Real signed data carries its own notice (e.g. no public resource
             # map); it is shown in the prototype empty-state slot.
             notice = view.get("notice") or ("No external study resources are mapped for this topic. "
                                             "Continue with the canonical topic source.")
-            return (head + f'<p class="text-xs m-0" style="color: var(--muted)">{esc(notice)}</p></section>')
+            return (head + f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p></section>')
         cards = []
         free = []
         for entry in view["resources"]:
@@ -1336,16 +1261,15 @@ class Browser:
                                      icon_size=11, online=True)
             resource_button = source_link if source_link else '<span class="text-xs">No official URL listed.</span>'
             cards.append(
-                '<article class="p-3 rounded-md border flex flex-col justify-between gap-2" '
-                'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+                '<article class="p-3 rounded-md border flex flex-col justify-between gap-2 oee-subtle">'
                 '<div class="space-y-1.5">'
                 '<div class="flex flex-wrap items-center gap-1.5">'
                 f'<span class="oee-chip font-mono">{esc(item.get("id", ""))}</span>{access_chip}{verification_chip}</div>'
                 f'<h3 class="text-sm font-bold m-0 leading-snug">{esc(item["title"])}</h3>'
-                + (f'<p class="text-[11px] m-0" style="color: var(--muted)">{esc(edition)}</p>' if edition else "")
+                + (f'<p class="text-[11px] m-0 oee-muted">{esc(edition)}</p>' if edition else "")
                 + f'<p class="text-xs font-medium m-0">{esc(entry["locator"])}</p>'
-                + f'<p class="text-xs m-0" style="color: var(--muted)">{esc(mapping.get("purpose", ""))}</p>'
-                + (f'<p class="text-[11px] italic m-0" style="color: var(--muted)">{esc(access["notes"])}</p>'
+                + f'<p class="text-xs m-0 oee-muted">{esc(mapping.get("purpose", ""))}</p>'
+                + (f'<p class="text-[11px] italic m-0 oee-muted">{esc(access["notes"])}</p>'
                    if access.get("notes") else "")
                 + '</div>'
                 f'<div class="pt-1 flex flex-wrap items-center gap-2">{resource_button}{companion}</div>'
@@ -1354,13 +1278,13 @@ class Browser:
         has_paid = any(row["item"]["access"]["mode"] != "free" for row in view["resources"])
         if has_paid and free:
             links = ", ".join(plain for plain, _title in free)
-            alternative = ('<div class="p-2.5 rounded-md border text-xs" ' + S_SUBTLE_BOX + '>'
+            alternative = ('<div class="p-2.5 rounded-md border text-xs oee-subtle">'
                            '<span class="font-semibold">Free resources listed for this topic: </span>'
                            + links + '</div>')
         return (head
                 + '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + "".join(cards) + '</div>'
                 + alternative
-                + '<p class="text-[11px] m-0" style="color: var(--muted)">Resource links require internet '
+                + '<p class="text-[11px] m-0 oee-muted">Resource links require internet '
                   'access. If a resource is unavailable, continue with the canonical topic source or an '
                   'available reviewed reference.</p></section>')
 
@@ -1381,10 +1305,9 @@ class Browser:
             elif line.startswith("## "):
                 parts.append(f'<h2 class="text-base font-bold m-0 pt-2">{esc(line[3:])}</h2>')
             elif line.startswith("# "):
-                parts.append(f'<h1 class="text-lg font-bold m-0 pb-1 border-b" '
-                             f'style="border-color: var(--line-soft)">{esc(line[2:])}</h1>')
+                parts.append(f'<h1 class="text-lg font-bold m-0 pb-1 border-b oee-line">{esc(line[2:])}</h1>')
             elif line.startswith("- "):
-                parts.append(f'<div class="flex gap-2 pl-2"><span style="color: var(--accent)">•</span>'
+                parts.append(f'<div class="flex gap-2 pl-2"><span class="oee-accent">•</span>'
                              f'<span>{esc(line[2:])}</span></div>')
             elif not line.strip():
                 parts.append('<div class="h-1"></div>')
@@ -1444,28 +1367,23 @@ class Browser:
             if count:
                 link_html = (f'<span class="inline-flex items-center gap-0.5 shrink-0 font-mono">'
                              f'{icon("link", 10)}{count}</span>')
-            name_color = "var(--accent)" if active else "var(--text)"
-            rows_style = ('style="background: var(--accent-subtle); color: var(--text); border-color: var(--line-soft)"'
-                          if active else
-                          'style="background: transparent; color: var(--text); border-color: var(--line-soft)"')
             marker = ' aria-current="page"' if active else ""
             rows += (
-                f'<a href="{scope}notes/{quote(name, safe="")}"{marker} class="w-full px-3 py-2.5 text-left '
-                f'border-0 cursor-pointer transition-colors" {rows_style}>'
+                f'<a href="{scope}notes/{quote(name, safe="")}"{marker} class="block w-full px-3 py-2.5 text-left '
+                f'border-0 cursor-pointer transition-colors oee-note-row">'
                 '<div class="flex items-center justify-between gap-2">'
-                f'<span class="font-mono text-xs font-semibold truncate" style="color: {name_color}">{esc(name)}</span>'
-                f'<span class="font-mono text-[11px] tabular-nums shrink-0" style="color: var(--muted)">{nbytes} B</span></div>'
-                '<div class="text-[11px] mt-0.5 flex items-center justify-between gap-2" style="color: var(--muted)">'
+                f'<span class="font-mono text-xs font-semibold truncate oee-note-name">{esc(name)}</span>'
+                f'<span class="font-mono text-[11px] tabular-nums shrink-0 oee-muted">{nbytes} B</span></div>'
+                '<div class="text-[11px] mt-0.5 flex items-center justify-between gap-2 oee-muted">'
                 f'<span class="truncate">{esc(first_line)}</span>{link_html}</div></a>')
         if not rows:
-            rows = ('<p class="p-4 text-xs m-0" style="color: var(--muted)">No notes match this filter.</p>'
+            rows = ('<p class="p-4 text-xs m-0 oee-muted">No notes match this filter.</p>'
                     if names else
-                    '<p class="p-4 text-xs m-0" style="color: var(--muted)">No notes match this filter.</p>')
+                    '<p class="p-4 text-xs m-0 oee-muted">No notes match this filter.</p>')
         filter_form = (
             f'<form method="post" action="{scope}search">'
-            '<div class="p-2.5 border-b" style="border-color: var(--line-soft)"><div class="relative">'
-            + icon("search", 13, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none",
-                   "color: var(--muted)")
+            '<div class="p-2.5 border-b oee-line"><div class="relative">'
+            + icon("search", 13, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="search" name="q" maxlength="120" required placeholder="Filter notes…" '
               'aria-label="Filter notes" class="w-full pl-8 pr-2.5 py-1 text-xs">'
@@ -1473,13 +1391,13 @@ class Browser:
         left_pane = (
             '<aside class="lg:col-span-4 oee-panel overflow-hidden">'
             + filter_form
-            + '<div class="divide-y max-h-[26rem] overflow-y-auto" style="border-color: var(--line-soft)">'
+            + '<div class="divide-y max-h-[26rem] overflow-y-auto oee-line">'
             + rows + '</div></aside>')
 
         if creating:
             right_pane = (
                 '<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
-                + self.form_button(
+                + self.post_form(
                     "new-note",
                     '<div class="flex items-center justify-between gap-2">'
                     '<h2 class="text-base font-bold m-0">New Markdown note</h2>'
@@ -1489,12 +1407,13 @@ class Browser:
                             control_class="mt-1 w-full px-2.5 py-1.5 text-sm font-mono")
                     + '<label class="block text-xs font-semibold">'
                       '<span class="flex items-center justify-between"><span>Markdown text</span>'
-                      f'<span class="font-mono tabular-nums text-[11px]" style="color: var(--muted)">'
+                      f'<span class="font-mono tabular-nums text-[11px] oee-muted">'
                       f'0 / {NOTE_BYTES} UTF-8 bytes</span></span>'
                       '<textarea name="text" rows="12" placeholder="# Topic summary&#10;&#10;Write down what you '
                       'understood or one question to verify…" class="mt-1 w-full p-2.5 text-xs leading-relaxed">\n</textarea></label>'
-                    + '<div class="flex items-center justify-end gap-2"></div>',
-                    "Create note", "oee-btn")
+                    + '<div class="flex items-center justify-end gap-2">'
+                      '<button type="submit" class="oee-btn">Create note</button></div>',
+                    form_attrs=' class="space-y-3"')
                 + '</section>')
         elif selected is not None:
             raw, content = loaded[selected]
@@ -1502,10 +1421,8 @@ class Browser:
             current_linked = bool(selection) and any(
                 isinstance(entry, dict) and entry.get("path") == f"notes/{selected}"
                 and same_topic(entry.get("topic"), selection) for entry in work)
-            mode_edit_style = ('style="background: var(--surface); color: var(--text)"' if not preview else
-                               'style="background: transparent; color: var(--muted)"')
-            mode_preview_style = ('style="background: var(--surface); color: var(--text)"' if preview else
-                                  'style="background: transparent; color: var(--muted)"')
+            edit_current = '' if preview else ' aria-current="page"'
+            preview_current = ' aria-current="page"' if preview else ''
             quoted = quote(selected, safe="")
             link_html = ""
             if selection:
@@ -1521,39 +1438,36 @@ class Browser:
                         f' title="Link notes/{esc(selected)} to {esc(target)}"',
                         revision=study_revision, artifact=f"notes/{selected}")
             toolbar = (
-                '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" '
-                'style="border-color: var(--line-soft)">'
+                '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b oee-line">'
                 '<div class="min-w-0"><div class="flex items-center gap-2">'
-                + icon("notes", 15, style="color: var(--accent)")
+                + icon("notes", 15, cls="oee-accent")
                 + f'<h2 class="font-mono text-sm font-bold m-0 truncate">{esc(selected)}</h2></div>'
-                + '<div class="text-[11px] font-mono mt-0.5 flex flex-wrap items-center gap-x-2" '
-                  'style="color: var(--muted)">'
+                + '<div class="text-[11px] font-mono mt-0.5 flex flex-wrap items-center gap-x-2 oee-muted">'
                 + f'<span>rev {esc(sha256(raw).hexdigest()[:10])}</span><span>·</span>'
                 + f'<span class="tabular-nums">{nbytes} / {NOTE_BYTES} B</span></div></div>'
                 + '<div class="flex flex-wrap items-center gap-1.5">'
-                + '<div class="inline-flex rounded-md border p-0.5" style="border-color: var(--line-soft); '
-                  'background: var(--surface-subtle)">'
+                + '<div class="inline-flex rounded-md border p-0.5 oee-subtle">'
                 + f'<a href="{scope}notes/{quoted}" class="px-2 py-0.5 rounded-md text-xs font-medium border-0 '
-                  f'cursor-pointer" {mode_edit_style}>Markdown</a>'
+                  f'cursor-pointer oee-mode"{edit_current}>Markdown</a>'
                 + f'<a href="{scope}notes/{quoted}/preview" class="px-2 py-0.5 rounded-md text-xs font-medium '
-                  f'border-0 cursor-pointer" {mode_preview_style}>Preview</a>'
+                  f'border-0 cursor-pointer oee-mode"{preview_current}>Preview</a>'
                 + '</div>' + link_html + '</div></div>')
             if preview:
-                editor_html = ('<div class="p-3.5 rounded-md border min-h-[16rem]" '
-                               'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+                editor_html = ('<div class="p-3.5 rounded-md border min-h-[16rem] oee-subtle">'
                                + self._markdown_preview(content) + '</div>')
             else:
                 editor_html = (f'<textarea name="text" aria-label="Markdown text" rows="14" '
                                f'maxlength="{NOTE_BYTES}" class="w-full p-3 text-xs leading-relaxed">\n'
                                f'{esc(content)}</textarea>')
-            editor_form = self.form_button(
-                "edit-note",
-                editor_html
-                + '<div class="flex flex-wrap items-center justify-between gap-2">'
-                  '<p class="text-[11px] m-0" style="color: var(--muted)">Saved locally in '
+            editor_html += (
+                '<div class="flex flex-wrap items-center justify-between gap-2">'
+                  '<p class="text-[11px] m-0 oee-muted">Saved locally in '
                   f'<code class="oee-code-inline">notes/{esc(selected)}</code>. Use a local text editor '
-                  'for larger or nested notes.</p></div>',
-                "Save note", "oee-btn", "", form_attrs=' class="space-y-3"',
+                  'for larger or nested notes.</p>'
+                + ('<button type="button" class="oee-btn" disabled>Save note</button>' if preview else
+                   '<button type="submit" class="oee-btn">Save note</button>') + '</div>')
+            editor_form = editor_html if preview else self.post_form(
+                "edit-note", editor_html, form_attrs=' class="space-y-3"',
                 filename=selected, revision=sha256(raw).hexdigest())
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
                           + toolbar + editor_form + '</section>')
@@ -1564,7 +1478,7 @@ class Browser:
         else:
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3">'
                           '<div class="py-8 text-center space-y-2">'
-                          '<p class="text-sm m-0" style="color: var(--muted)">No notes in this folder yet.</p>'
+                          '<p class="text-sm m-0 oee-muted">No notes in this folder yet.</p>'
                           f'<a href="{scope}notes/new" class="oee-btn">Create your first note</a>'
                           '</div></section>')
         recovery = ""
@@ -1572,7 +1486,7 @@ class Browser:
             recovery = (
                 '<details class="oee-panel p-3.5 text-xs">'
                 '<summary class="font-semibold cursor-pointer">Recover a note after an interrupted or conflicting save</summary>'
-                '<p class="mt-2 mb-0 leading-relaxed" style="color: var(--muted)">'
+                '<p class="mt-2 mb-0 leading-relaxed oee-muted">'
                 'Stop Workspace sessions for this folder. In your file manager open '
                 f'<code class="oee-code-inline">{esc(self.root / NOTE_RECOVERY)}</code> and show hidden files '
                 'if needed. Open the folder for the note and compare '
@@ -1582,7 +1496,7 @@ class Browser:
                 'Keep the saved copies until you finish recovering the text.</p></details>')
         body = ('<div class="space-y-4">'
                 '<div class="flex flex-wrap items-end justify-between gap-3"><div>'
-                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0" style="color: var(--accent)">'
+                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 'Local Markdown Folder · notes/</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Study notes</h1></div>'
                 f'<a href="{scope}notes/new" class="oee-btn">{icon("plus", 14)}<span>New note</span></a></div>'
@@ -1613,7 +1527,7 @@ class Browser:
             f'<span class="oee-chip oee-chip-accent font-mono">{esc(ident)}</span>'
             '<span class="oee-chip">Required</span>' + outcome_chips + '</div>'
             f'<h1 class="text-xl sm:text-2xl font-bold m-0">Assessment {esc(ident)}</h1>'
-            f'<p class="text-xs m-0" style="color: var(--muted)">{esc(code)} · {esc(course_title)}</p></div>'
+            f'<p class="text-xs m-0 oee-muted">{esc(code)} · {esc(course_title)}</p></div>'
             + self.form_button("start-attempt", "", icon("plus", 14) + "<span>Start a new attempt</span>",
                                "oee-btn shrink-0", "", course=code, assessment=ident)
             + '</section>')
@@ -1632,13 +1546,11 @@ class Browser:
                                for index, row in enumerate(requirements_rows))
             heading = "Source documents" if manual else "Reviewed source requirements"
             excerpt_groups += ('<div class="space-y-2">'
-                               f'<h2 class="text-xs font-bold uppercase tracking-wider m-0" '
-                               f'style="color: var(--muted)">{heading}</h2>' + excerpts + '</div>')
+                               f'<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">{heading}</h2>' + excerpts + '</div>')
         if view["optionalPractice"]:
             excerpts = "".join(self.source_excerpt(row, "Optional practice") for row in view["optionalPractice"])
             excerpt_groups += ('<div class="space-y-2">'
-                               '<h2 class="text-xs font-bold uppercase tracking-wider m-0" '
-                               'style="color: var(--muted)">Optional practice</h2>' + excerpts + '</div>')
+                               '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">Optional practice</h2>' + excerpts + '</div>')
 
         def text_section(heading, value):
             rendered = (('<ul class="m-0 pl-4 space-y-1.5 text-sm">'
@@ -1646,19 +1558,18 @@ class Browser:
                         if isinstance(value, list) else
                         f'<p class="text-sm m-0 whitespace-pre-wrap leading-relaxed">{esc(value)}</p>')
             return ('<section class="oee-panel p-4 space-y-2">'
-                    f'<h2 class="text-xs font-bold uppercase tracking-wider m-0" '
-                    f'style="color: var(--muted)">{esc(heading.capitalize())}</h2>{rendered}</section>')
+                    f'<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">{esc(heading.capitalize())}</h2>{rendered}</section>')
 
         attempts = self.records(ident)
         attempt_rows = self.assessment_attempt_rows(attempts)
         attempts_panel = (
             '<section class="oee-panel overflow-hidden">'
-            '<div class="px-3.5 py-2 border-b flex items-center justify-between" ' + S_PANEL_HEAD + '>'
-            '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">'
+            '<div class="px-3.5 py-2 border-b flex items-center justify-between oee-subtle">'
+            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
             f'Attempts ({len(attempts)})</h2>'
             + self.form_button("start-attempt", "", "+ New",
                                "text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer",
-                               ' style="color: var(--accent)"', course=code, assessment=ident)
+                               ' class="oee-accent"', course=code, assessment=ident)
             + '</div>'
             f'<div class="p-2.5 space-y-2">{attempt_rows}</div></section>')
         body = ('<div class="lg:flex lg:gap-5 items-start">' + sidebar
@@ -1675,7 +1586,7 @@ class Browser:
 
     def assessment_attempt_rows(self, records) -> str:
         if not records:
-            return ('<p class="text-xs m-0 p-1" style="color: var(--muted)">'
+            return ('<p class="text-xs m-0 p-1 oee-muted">'
                     'No matching attempts recorded yet.</p>')
         rows = ""
         for row in records:
@@ -1684,15 +1595,12 @@ class Browser:
                 decision = (row.get("review") or {}).get("decision")
                 chip_class = "oee-chip oee-chip-success" if decision == "met" else "oee-chip"
                 rows += (
-                    f'<a href="{self.server.scope}attempt/{esc(ident)}" class="w-full p-2.5 rounded-md border '
-                    f'text-left cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors" '
-                    f'style="background: var(--surface); border-color: var(--line-soft); color: var(--text)">'
+                    f'<a href="{self.server.scope}attempt/{esc(ident)}" class="block w-full p-2.5 rounded-md border '
+                    f'text-left cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors oee-surface oee-text">'
                     '<div class="flex items-center justify-between gap-2">'
-                    f'<span class="inline-flex items-center gap-1 font-mono text-xs font-semibold" '
-                    f'style="color: var(--accent)">{icon("evidence", 12)}{esc(str(ident)[:8])}…</span>'
+                    f'<span class="inline-flex items-center gap-1 font-mono text-xs font-semibold oee-accent">{icon("evidence", 12)}{esc(str(ident)[:8])}…</span>'
                     f'<span class="{chip_class}">{esc(decision_label(decision))}</span></div>'
-                    '<div class="text-[11px] font-mono mt-1 flex items-center justify-between" '
-                    'style="color: var(--muted)">'
+                    '<div class="text-[11px] font-mono mt-1 flex items-center justify-between oee-muted">'
                     f'<span>{esc(month_day(row.get("recordedAt")))}</span>'
                     f'<span>{row.get("artifactCount") or 0} files · {row.get("observationCount") or 0} obs.</span>'
                     '</div></a>')
@@ -1758,13 +1666,9 @@ class Browser:
         for mode, label in tabs_spec:
             active = filter_mode == mode
             href = "evidence" if mode == "all" else f"evidence/{mode}"
-            tab_style = ('style="background: var(--button); color: var(--button-text); border-color: transparent"'
-                         if active else
-                         'style="background: var(--surface); color: var(--muted); border-color: var(--line-soft)"')
             tabs.append(
                 f'<a href="{scope}{href}" role="tab" aria-selected="{"true" if active else "false"}" '
-                f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors" '
-                f'{tab_style}>{esc(label)} <span class="font-mono tabular-nums">({counts[mode]})</span></a>')
+                f'class="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer transition-colors oee-tab">{esc(label)} <span class="font-mono tabular-nums">({counts[mode]})</span></a>')
         tabs.append("</div>")
 
         rows = ""
@@ -1780,19 +1684,17 @@ class Browser:
                 outcomes = ", ".join(row.get("outcomeIds") or []) or "No outcomes"
                 rows += (
                     '<div class="px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 '
-                    'hover:bg-[var(--surface-subtle)] transition-colors" style="border-color: var(--line-soft)">'
+                    'hover:bg-[var(--surface-subtle)] transition-colors oee-line">'
                     '<div class="flex items-start gap-2.5 min-w-0 flex-1">'
                     + f'<input type="checkbox" name="attempt" value="{esc(ident)}" checked '
                       f'aria-label="Include {esc(row["assessmentId"])} {esc(ident)} in export" '
                       f'class="mt-1 w-4 h-4 shrink-0 cursor-pointer">'
                     + f'<a href="{scope}attempt/{esc(ident)}" class="text-left min-w-0 flex-1 bg-transparent '
-                      f'border-0 p-0 cursor-pointer" style="color: var(--text)">'
+                      f'border-0 p-0 cursor-pointer oee-text">'
                       '<div class="flex flex-wrap items-center gap-2">'
-                      f'<span class="inline-flex items-center gap-1 font-mono text-sm font-bold" '
-                      f'style="color: var(--accent)">{icon("evidence", 13)}{esc(row["assessmentId"])}</span>'
-                      f'<code class="font-mono text-xs truncate" style="color: var(--muted)">{esc(ident)}</code></div>'
-                      '<div class="text-xs mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5" '
-                      'style="color: var(--muted)">'
+                      f'<span class="inline-flex items-center gap-1 font-mono text-sm font-bold oee-accent">{icon("evidence", 13)}{esc(row["assessmentId"])}</span>'
+                      f'<code class="font-mono text-xs truncate oee-muted">{esc(ident)}</code></div>'
+                      '<div class="text-xs mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 oee-muted">'
                       f'<span class="font-mono">{esc(month_day(row.get("recordedAt")))}</span><span>·</span>'
                       f'<span>{row.get("artifactCount") or 0} file(s)</span><span>·</span>'
                       f'<span>{row.get("observationCount") or 0} observation(s)</span><span>·</span>'
@@ -1812,20 +1714,17 @@ class Browser:
                     f'<p class="text-xs m-0"><code class="oee-code-inline">{esc(item["code"])}</code> '
                     f'{esc(item["message"])}</p>' for item in row.get("findings") or [])
                 rows += (
-                    '<div class="px-4 py-3 space-y-1.5" style="border-color: var(--line-soft); '
-                    'background: var(--error)">'
+                    '<div class="px-4 py-3 space-y-1.5 oee-line oee-error-bg">'
                     '<div class="flex flex-wrap items-center justify-between gap-2">'
-                    f'<span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold break-all" '
-                    f'style="color: var(--error-border)">{icon("alert", 14)}{esc(row["record"] or "")}</span>'
+                    f'<span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold break-all oee-error-border">{icon("alert", 14)}{esc(row["record"] or "")}</span>'
                     '<span class="oee-chip oee-chip-error">Invalid record</span></div>'
                     f'{release_html}{findings_html}</div>')
         listing = (
             '<section class="lg:col-span-8 oee-panel overflow-hidden">'
-            '<div class="px-4 py-2 border-b flex items-center justify-between text-xs font-semibold" '
-            + S_PANEL_HEAD_MUTED + '>'
+            '<div class="px-4 py-2 border-b flex items-center justify-between text-xs font-semibold oee-subtle oee-muted">'
             f'<span>Attempt records ({len(filtered)})</span><span>Release {esc(self.server.release)}</span></div>'
-            + (f'<div class="divide-y" style="border-color: var(--line-soft)">{rows}</div>' if rows else
-               '<p class="p-4 text-xs m-0" style="color: var(--muted)">No matching attempts recorded.</p>')
+            + (f'<div class="divide-y oee-line">{rows}</div>' if rows else
+               '<p class="p-4 text-xs m-0 oee-muted">No matching attempts recorded.</p>')
             + '</section>')
         export_panel = ""
         if eligible:
@@ -1838,11 +1737,10 @@ class Browser:
             export_panel = (
                 '<aside class="lg:col-span-4 space-y-3"><section class="oee-panel p-4 space-y-3">'
                 '<div><h2 class="text-sm font-bold m-0">Export selected attempts</h2>'
-                '<p class="text-xs m-0 mt-1 leading-relaxed" style="color: var(--muted)">'
+                '<p class="text-xs m-0 mt-1 leading-relaxed oee-muted">'
                 f'Creates a new local JSON file in <code class="oee-code-inline">exports/</code> with the '
                 f'selected records. {esc(EXPORT_PRIVACY_NOTICE)}</p></div>'
-                '<fieldset class="p-2.5 rounded-md border m-0 space-y-1.5" '
-                'style="border-color: var(--line-soft); background: var(--surface-subtle)">'
+                '<fieldset class="p-2.5 rounded-md border m-0 space-y-1.5 oee-subtle">'
                 f'<legend class="text-xs font-semibold px-1">Selected attempts ({len(eligible)}/{len(eligible)})</legend>'
                 f'{checks}</fieldset>'
                 + field("filename", "Export filename", required=True, value="evidence.json",
@@ -1862,7 +1760,7 @@ class Browser:
             grid = (f'<form method="post" action="{scope}export">'
                     + hidden("csrf", self.server.csrf) + grid + '</form>')
         body = ('<div class="space-y-4"><div>'
-                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0" style="color: var(--accent)">'
+                '<p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 'Local Evidence Records · evidence/</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Evidence</h1></div>'
                 '<p class="oee-notice text-xs m-0">Attempt records show evidence preparation and reported '
@@ -1889,24 +1787,22 @@ class Browser:
                 if name and name in note_names:
                     items += (f'<li><a href="{scope}notes/{quote(name, safe="")}" class="inline-flex items-center '
                               f'gap-1 px-2 py-1 rounded-md border text-xs font-mono cursor-pointer '
-                              f'hover:bg-[var(--surface-subtle)]" style="background: var(--surface); '
-                              f'border-color: var(--line-soft); color: var(--accent)">'
+                              f'hover:bg-[var(--surface-subtle)] oee-surface oee-accent">'
                               f'{icon("link", 11)}<span>{esc(path)}</span></a></li>')
                 else:
                     items += f'<li><span class="oee-chip font-mono">{icon("link", 11)}{esc(path)}</span></li>'
             artifacts_html = f'<ul class="list-none m-0 p-0 flex flex-wrap gap-1.5">{items}</ul>'
         else:
-            artifacts_html = '<p class="text-xs m-0" style="color: var(--muted)">No files attached.</p>'
+            artifacts_html = '<p class="text-xs m-0 oee-muted">No files attached.</p>'
         if view["observations"]:
             observations_html = (
                 '<ul class="list-none m-0 p-0 space-y-1.5">' + "".join(
-                    '<li class="p-2.5 rounded-md border text-xs space-y-1" '
-                    'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+                    '<li class="p-2.5 rounded-md border text-xs space-y-1 oee-subtle">'
                     f'<span class="oee-chip font-mono">{esc(item["kind"])}</span>'
                     f'<p class="m-0 leading-relaxed">{esc(item["summary"])}</p></li>'
                     for item in view["observations"]) + '</ul>')
         else:
-            observations_html = ('<p class="text-xs m-0" style="color: var(--muted)">'
+            observations_html = ('<p class="text-xs m-0 oee-muted">'
                                  'No observations recorded yet.</p>')
         quick_picks = ""
         if note_names:
@@ -1914,12 +1810,11 @@ class Browser:
             for name in note_names[:3]:
                 pick_forms.append(self.form_button(
                     "add-evidence", "", f"notes/{esc(name)}",
-                    "px-1.5 py-0.5 rounded-md border text-[11px] font-mono cursor-pointer hover:bg-[var(--surface-hover)]",
-                    ' style="background: var(--surface); border-color: var(--line-soft); color: var(--text)"',
+                    "px-1.5 py-0.5 rounded-md border text-[11px] font-mono cursor-pointer hover:bg-[var(--surface-hover)] oee-surface oee-text",
                     attempt=ident, revision=view["revision"], artifact=f"notes/{name}",
                     kind="self-note", observation=""))
             quick_picks = ('<div class="flex flex-wrap items-center gap-1">'
-                           '<span class="text-[11px]" style="color: var(--muted)">Quick pick:</span>'
+                           '<span class="text-[11px] oee-muted">Quick pick:</span>'
                            + "".join(pick_forms) + '</div>')
         evidence_form = self.form_button(
             "add-evidence",
@@ -1941,8 +1836,7 @@ class Browser:
         # The prototype's bordered box becomes a wrapper div: the quick-pick
         # mini-forms are siblings of the add-evidence form (no nested forms),
         # so they follow it inside the same box.
-        evidence_form = ('<div class="p-3 rounded-md border space-y-2.5" '
-                         'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+        evidence_form = ('<div class="p-3 rounded-md border space-y-2.5 oee-subtle">'
                          + evidence_form + quick_picks + '</div>')
         checkboxes = "".join(
             checkbox("outcome", outcome, outcome, checked=outcome in view["outcomeIds"],
@@ -1950,11 +1844,10 @@ class Browser:
             for outcome in view["assessmentOutcomeIds"])
         scope_form = self.form_button(
             "scope-attempt",
-            '<fieldset class="p-2.5 rounded-md border m-0 flex flex-wrap gap-3" '
-            'style="border-color: var(--line-soft); background: var(--surface-subtle)">'
+            '<fieldset class="p-2.5 rounded-md border m-0 flex flex-wrap gap-3 oee-subtle">'
             '<legend class="text-xs font-semibold px-1">Outcome IDs addressed</legend>'
             + checkboxes + '</fieldset>',
-            "Update outcome scope", "oee-btn oee-btn-secondary", "", **context)
+            "Update outcome scope", "oee-btn oee-btn-secondary", form_attrs=' class="space-y-2.5"', **context)
         decision = evaluation["decision"] if evaluation else None
         chip_class = "oee-chip"
         if decision == "met":
@@ -1966,21 +1859,20 @@ class Browser:
         if evaluation:
             def row_dt(label, value, *, cls="font-semibold"):
                 return ('<div class="flex justify-between gap-2">'
-                        f'<dt style="color: var(--muted)">{esc(label)}</dt>'
+                        f'<dt class="oee-muted">{esc(label)}</dt>'
                         f'<dd class="m-0 {cls}">{esc(value)}</dd></div>')
             evaluation_rows = (
                 row_dt("Evaluator kind", evaluation["evaluatorKind"], cls="font-semibold capitalize")
                 + row_dt("Reviewer label", evaluation["reviewerLabel"], cls="font-semibold text-right")
                 + row_dt("Recorded review date", evaluation["reviewedAt"], cls="font-mono text-[11px]"))
-            evaluation_rows += ('<div class="pt-1 border-t" style="border-color: var(--line-soft)">'
+            evaluation_rows += ('<div class="pt-1 border-t oee-line">'
                                 '<dt class="font-semibold mb-0.5">Criteria summary</dt>'
                                 f'<dd class="m-0">{esc(evaluation["criteriaSummary"])}</dd></div>')
             if evaluation.get("limitations"):
                 evaluation_rows += ('<div><dt class="font-semibold mb-0.5">Limitations</dt>'
                                     f'<dd class="m-0">{esc(evaluation["limitations"])}</dd></div>')
             reported = (
-                '<div class="p-3 rounded-md border space-y-2 text-xs" '
-                'style="background: var(--surface-subtle); border-color: var(--line-soft)">'
+                '<div class="p-3 rounded-md border space-y-2 text-xs oee-subtle">'
                 f'<dl class="m-0 space-y-1.5">{evaluation_rows}</dl>'
                 + self.form_button("clear-evaluation", "", "Clear reported evaluation",
                                    "oee-btn oee-btn-danger w-full mt-2", "", **context)
@@ -2019,17 +1911,17 @@ class Browser:
             + f'<span class="{chip_class}">{header_chip_icon}{esc(decision_label(decision))}</span>'
             + f'<span class="oee-chip font-mono">release {esc(view["source"]["releaseId"])}</span></div>'
             + f'<h1 class="text-xl sm:text-2xl font-bold m-0">Attempt for {esc(view["assessmentId"])}</h1>'
-            + f'<p class="text-xs font-mono m-0 break-all" style="color: var(--muted)">'
+            + f'<p class="text-xs font-mono m-0 break-all oee-muted">'
               f'{esc(ident)} · recorded {esc(view["recordedAt"])}</p></div>'
             + f'<a href="{scope}assessment/{esc(view["assessmentId"])}" class="oee-btn oee-btn-secondary '
               f'text-xs shrink-0">Assessment requirements</a></section>'
             + '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">'
             + '<div class="lg:col-span-7 space-y-4">'
             + '<section class="oee-panel p-4 space-y-2.5">'
-              '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">Outcome scope</h2>'
+              '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">Outcome scope</h2>'
             + scope_form + '</section>'
             + '<section class="oee-panel p-4 space-y-3">'
-              '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">'
+              '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
               'Evidence preparation</h2>'
             + '<div class="space-y-1.5"><div class="text-xs font-semibold">'
               f'Attached local files ({len(artifact_values)})</div>{artifacts_html}</div>'
@@ -2039,13 +1931,13 @@ class Browser:
             + '</section></div>'
             + '<div class="lg:col-span-5 space-y-4"><section class="oee-panel p-4 space-y-3">'
               '<div class="flex items-center justify-between gap-2">'
-              '<h2 class="text-xs font-bold uppercase tracking-wider m-0" style="color: var(--muted)">'
+              '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
               'Reported evaluation</h2>'
             + f'<span class="{chip_class}">{header_chip_icon}{esc(decision_label(decision))}</span></div>'
             + '<p class="oee-notice text-xs m-0">Reviewer identity is unverified. '
               'Course completion is undetermined.</p>'
             + reported
-            + '<details class="rounded-md border p-3" style="border-color: var(--line-soft)"'
+            + '<details class="rounded-md border p-3 oee-line"'
             + ("" if evaluation else " open") + '>'
               f'<summary class="text-xs font-bold cursor-pointer">'
               f'{"Update reported evaluation" if evaluation else "Report an evaluation"}</summary>'
@@ -2163,37 +2055,32 @@ class Browser:
         rows = ""
         for index, (group, label, meta, path, _text) in enumerate(items):
             active = index == 0
-            row_style = ('style="background: var(--accent-subtle); color: var(--accent)"' if active else
-                         'style="background: transparent; color: var(--text)"')
+            highlight = "oee-highlight" if active else "oee-text"
             rows += (
                 f'<a href="{scope}{esc(path)}" class="w-full flex items-center justify-between gap-2 px-2.5 '
-                f'py-1.5 rounded-md text-left cursor-pointer border-0" {row_style}>'
+                f'py-1.5 rounded-md text-left cursor-pointer border-0 {highlight}">'
                 '<div class="min-w-0">'
                 f'<div class="text-sm font-medium truncate">{esc(label)}</div>'
-                f'<div class="text-xs truncate" style="color: var(--muted)">{esc(meta)}</div></div>'
+                f'<div class="text-xs truncate oee-muted">{esc(meta)}</div></div>'
                 f'<span class="oee-chip shrink-0">{esc(group)}</span></a>')
         if not rows:
-            rows = ('<p class="text-xs px-3 py-4 m-0" style="color: var(--muted)">'
+            rows = ('<p class="text-xs px-3 py-4 m-0 oee-muted">'
                     'No matching courses, topics, notes, or evidence records.</p>')
         body = (
-            '<div class="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-3" '
-            'style="background: rgba(18, 15, 12, 0.48)">'
+            '<div class="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-3 oee-scrim">'
             '<div role="dialog" aria-modal="true" aria-label="Quick jump navigation" '
             'class="oee-panel w-full max-w-lg overflow-hidden shadow-lg">'
-            '<form method="post" action="' + scope + 'search" class="flex items-center gap-2 px-3 py-2 border-b" '
-            'style="border-color: var(--line-soft)">'
-            + icon("search", 15, style="color: var(--muted)")
+            '<form method="post" action="' + scope + 'search" class="flex items-center gap-2 px-3 py-2 border-b oee-line">'
+            + icon("search", 15, cls="oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="text" name="q" maxlength="120" required autocomplete="off" autofocus '
               f'value="{esc(term)}" placeholder="Jump to course, lesson, note, assessment, or attempt…" '
-              'aria-label="Quick jump" class="w-full border-0 bg-transparent text-sm py-1 focus:outline-none" '
-              'style="border: none; box-shadow: none">'
+              'aria-label="Quick jump" class="w-full border-0 bg-transparent text-sm py-1 focus:outline-none oee-jump-input">'
             + f'<a href="{scope}" aria-label="Close quick jump" class="oee-btn-ghost w-6 h-6 inline-flex '
               f'items-center justify-center rounded-md border-0 cursor-pointer">{icon("x", 14)}</a>'
             + '</form>'
             f'<div class="max-h-72 overflow-y-auto p-1.5">{rows}</div>'
-            '<div class="px-3 py-1.5 border-t flex items-center justify-between text-[11px]" '
-            'style="border-color: var(--line-soft); background: var(--surface-subtle); color: var(--muted)">'
+            '<div class="px-3 py-1.5 border-t flex items-center justify-between text-[11px] oee-subtle oee-muted">'
             '<span>Up/Down to select · Enter to open</span><span>Esc to close</span></div>'
             '</div></div>')
         return "Quick jump", body
@@ -2340,7 +2227,7 @@ class Browser:
         body = ('<h1 class="text-xl sm:text-2xl font-bold m-0">Workspace action unavailable</h1>'
                 f'<div role="alert" class="oee-alert text-sm"><p class="m-0">{esc(message)}</p></div>')
         if draft is not None:
-            body += ('<p class="text-sm m-0" style="color: var(--muted)">Copy your draft before reopening the note.</p>'
+            body += ('<p class="text-sm m-0 oee-muted">Copy your draft before reopening the note.</p>'
                      + field("draft", "Unsaved Markdown text", value=draft, multiline=True,
                              label_class="block text-xs font-semibold",
                              control_class="w-full p-3 text-xs leading-relaxed"))

@@ -389,11 +389,11 @@ class LocalRequest(BaseHTTPRequestHandler):
             stopped_body = (
                 '<section class="oee-panel p-6 max-w-xl mx-auto my-8 space-y-3">'
                 '<h1 class="text-xl font-bold m-0">Workspace stopped</h1>'
-                '<p class="text-sm m-0" style="color: var(--muted)">'
+                '<p class="text-sm m-0 oee-muted">'
                 f'Your local folder <code class="oee-code-inline">{browser.esc(self.server.root)}</code> is saved. '
                 'In the local launcher, return to your terminal and run '
                 '<code class="oee-code-inline">oee-workspace</code> to resume or open another folder.</p>'
-                '<p class="text-sm m-0" style="color: var(--muted)">You can close this tab.</p></section>')
+                '<p class="text-sm m-0 oee-muted">You can close this tab.</p></section>')
             self.respond(HTTPStatus.OK, browser.layout("Workspace stopped", stopped_body, scope=scope),
                          cookie=cookie)
             return
