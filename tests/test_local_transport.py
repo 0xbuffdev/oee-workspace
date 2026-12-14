@@ -88,6 +88,13 @@ class LocalClient:
     def revision(self, html):
         return re.search(r'name="revision" value="([^"]+)"', html)[1]
 
+    def form_revision(self, html, action):
+        """Revision hidden field inside one named form (notes pages mix two)."""
+        match = re.search(rf'action="{re.escape(self.server.scope + action)}".*?'
+                          r'name="revision" value="([^"]+)"', html, re.S)
+        self.assertIsNotNone(match, action)
+        return match[1]
+
 
 class LocalTransportTests(LocalClient, unittest.TestCase):
     def setUp(self):
@@ -333,6 +340,18 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
             with self.subTest(host=near_miss):
                 self.assertEqual(self.request("GET", "/", headers={"Host": near_miss})[0], 403)
 
+    def test_theme_form_returns_to_the_submitting_page(self):
+        self.sign_in()
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
+            extra_headers={"Referer": self.server.origin + self.server.scope + "notes"})
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope + "notes")
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "light"}, signed_in=True)
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope)
+
     def test_failed_pairing_explains_how_to_recover(self):
         status, _, screen = self.form("session", {"code": "incorrect"})
         self.assertEqual(status, 403)
@@ -449,7 +468,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Computer History Museum", topic)
         self.assertIn("Computing developments in historical and societal context",
                       self.get("topic/SEF1/8/5")[2])
-        self.assertIn("Next in the outline", topic)
+        self.assertIn("Next in outline", topic)
         self.assertIn("no public resource map", self.get("topic/SEF4/1/1")[2].lower())
         self.assertEqual(self.request("GET", self.server.scope + "notes")[0], 403)
         self.assertEqual(self.get("select")[0], 405)
@@ -462,7 +481,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("&lt;/textarea&gt;&lt;em&gt;learner&lt;/em&gt;", note)
         self.assertNotIn("<em>learner</em>", note)
         self.assertEqual(self.get("notes/%2e%2e%2foutside.md")[0], 404)
-        revision = self.revision(note)
+        revision = self.form_revision(note, "edit-note")
         self.follow(self.submit("edit-note", filename="study note.md",
                                 revision=revision, text="# Captured locally"))
         status, _, conflict = self.submit("edit-note", filename="study note.md",
@@ -484,7 +503,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Resume From Bits to Computers", home)
         self.assertIn('data-theme="system"', home)
         _, _, resumed = self.get("topic/SEF1/1/1")
-        self.assertIn("Study activity recorded.", resumed)
+        self.assertIn("Study activity recorded</span>", resumed)
         self.assertIn("notes/study note.md", resumed)
 
         workspace_lock = self.root / "oee-curriculum.lock.json"
@@ -496,11 +515,76 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("disagrees with selected workspace lock", unavailable)
         self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
 
+    def test_theme_form_returns_to_the_submitting_page(self):
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "dark"}, signed_in=True,
+            extra_headers={"Referer": self.server.origin + self.server.scope + "notes"})
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope + "notes")
+        status, headers, _ = self.form(
+            "theme", {"csrf": self.csrf, "theme": "light"}, signed_in=True)
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], self.server.scope)
+
+    def test_figma_design_port_header_sidebar_search_and_css(self):
+        _, _, style = self.get("workspace.css")
+        # The design's own index.css, compiled with Tailwind v4: its tokens
+        # and primitives are present verbatim; no platform tokens remain.
+        self.assertIn("--background: light-dark(#fcfaf7, #191714)", style)
+        self.assertIn("--surface: light-dark(#ffffff, #24211d)", style)
+        self.assertIn("--radius-md: 0.375rem", style)
+        self.assertIn("--font-interface: system-ui, -apple-system", style)
+        self.assertIn(".oee-panel", style)
+        self.assertIn(r".max-w-\[78rem\]", style)
+        self.assertIn(":focus-visible", style)
+        self.assertNotIn("--brand-orange", style)
+
+        _, _, home = self.get("")
+        self.assertIn('aria-current="page"', home)
+        self.assertIn(f'href="{self.server.scope}search"', home)
+        self.assertIn("Local Study Session", home)
+        self.assertIn("topics recorded", home)
+        self.assertIn("Programs &amp; starting courses", home)
+        self.assertIn("Study notes", home)
+        self.assertIn("Evidence records", home)
+
+        status, _, filtered = self.get("catalog/sef")
+        self.assertEqual(status, 200)
+        self.assertIn("Demystifying the Computer System", filtered)
+        self.assertNotIn(f'{self.server.scope}course/APP1"', filtered)
+        self.assertEqual(self.get("catalog/bogus")[0], 404)
+
+        _, _, course = self.get("course/SEF1")
+        self.assertIn("Course outline", course)
+        self.assertIn("topics with recorded activity", course)
+        _, _, topic = self.get("topic/SEF1/1/1")
+        self.assertIn("First topic in course", topic)
+        self.assertIn("Next in outline", topic)
+        self.assertIn("From Bits to Computers", topic)
+
+        palette = self.get("search")[2]
+        self.assertIn('aria-label="Quick jump navigation"', palette)
+        self.assertIn(f'action="{self.server.scope}search"', palette)
+        found = self.follow(self.submit("search", q="From Bits"))
+        self.assertIn("From Bits to Computers", found)
+        self.assertIn(">Topics<", found)
+        empty = self.follow(self.submit("search", q="zzzznope"))
+        self.assertIn("No matching courses, topics, notes, or evidence records.", empty)
+
+        first = self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1")
+        attempt_id = first[1]["Location"].rsplit("/", 1)[1]
+        self.assertIn(attempt_id, self.get("evidence/unevaluated")[2])
+        self.assertNotIn(f'{self.server.scope}attempt/{attempt_id}', self.get("evidence/met")[2])
+        self.assertEqual(self.get("evidence/bogus")[0], 404)
+
     def test_home_uses_selected_topic_resources_assessment_work_and_release_identity(self):
         source = self.selection["source"]
         _, _, home = self.get("")
-        self.assertIn(f'Curriculum release <code>{source["releaseId"]}</code>', home)
-        self.assertIn(f'Manifest SHA-256 <code>{source["manifestSha256"]}</code>', home)
+        self.assertIn("Curriculum release", home)
+        self.assertIn(f'<code class="oee-code-inline">{source["releaseId"]}</code>', home)
+        self.assertIn("Manifest SHA-256", home)
+        self.assertIn(
+            f'<code class="oee-code-inline break-all text-[11px]">{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
         self.assertEqual(status, 200)
         resource_notice = "No public resource map"
@@ -512,13 +596,13 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(resource_notice, home)
         self.assertIn("Read SEF1-AS1 requirements", home)
         self.assertIn("No valid attempt recorded for this release", home)
-        self.assertIn("Study activity is still unrecorded", home)
+        self.assertIn("Activity unrecorded", home)
 
         self.follow(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1"))
         home = self.get("")[2]
         self.assertIn("Review SEF1-AS1 attempts", home)
         self.assertIn("Some required outcomes still have no reported evaluation", home)
-        self.assertIn("Study activity is still unrecorded", home)
+        self.assertIn("Activity unrecorded", home)
 
     def test_launcher_leaves_november_folder_unchanged(self):
         previous = self.root.parent / "November"
@@ -587,7 +671,12 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Review user-authored text for private data", export)
         self.assertEqual(self.submit("export", attempt=first_id, filename="../unconfined.json")[0], 422)
-        self.assertEqual(self.submit("export", attempt=[first_id, first_id], filename="bad.json")[0], 422)
+        # The page submits one value per synced checkbox (row + panel), so a
+        # duplicated value is one selection, exported once. Direct callers of
+        # operations.export_attempts still reject duplicate IDs.
+        deduped = self.follow(self.submit("export", attempt=[first_id, first_id], filename="bad.json"))
+        self.assertIn("Exported 1 attempt record(s) to exports/bad.json.", deduped)
+        self.assertEqual(len(json.loads((self.root / "exports" / "bad.json").read_text())["records"]), 1)
         self.follow(self.submit("export", attempt=[first_id], filename="selected.json"))
         output = self.root / "exports" / "selected.json"
         before = output.read_bytes()

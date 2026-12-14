@@ -276,6 +276,11 @@ class StudyWorkspace:
         }
         return view
 
+    def courses(self) -> dict:
+        """Return every course outline projection from one navigation snapshot."""
+        courses, _, _ = self._snapshot()
+        return courses
+
     def outline(self, code: str, locator: tuple[int, int] | None = None) -> dict:
         """Read the canonical course outline and optional exact topic with its study state."""
         courses, state, revision = self._snapshot()
