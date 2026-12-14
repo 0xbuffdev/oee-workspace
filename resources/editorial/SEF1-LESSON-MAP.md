@@ -1,8 +1,8 @@
-# November SEF1 lesson research
+# SEF1 lesson research for curriculum 2026.11.1
 
-This archive is **not** a published or approved resource map. See the [December proposal](SEF1-2026.12.1-REVIEW.md) for the current 42 lessons. The [activation review](SEF1-ACTIVATION-REVIEW.md) records the earlier proposal.
+This archive contains research for an earlier course. It is **not an approved or published resource map**. For the 42 lessons in curriculum 2026.12.1, see the [proposed reading plan](SEF1-2026.12.1-REVIEW.md). The [activation review](SEF1-ACTIVATION-REVIEW.md) records the earlier proposal.
 
-We studied [SEF1 at `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), a draft under specification v0.2.0. The [November release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) covered eight modules, 41 lessons, seven outcomes and three assessments. AS1 covered O1 and O2, AS2 covered O3 and O4, and AS3 covered O5 through O7. The books and project descriptions were optional.
+We studied [SEF1 at `216553f10d20ed5fcb40dda46a147c68d7895555`](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), a draft under specification v0.2.0. The [2026.11.1 release](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.11.1) covered eight modules, 41 lessons, seven outcomes and three assessments. AS1 covered O1 and O2, AS2 covered O3 and O4, and AS3 covered O5 through O7. The books and project descriptions were optional.
 
 ## Findings from the Content resource comparison
 
@@ -184,6 +184,6 @@ Outcome coverage: SEF1-O5, SEF1-O6, SEF1-O7. Relevant summative requirement: SEF
 
 ## What changed
 
-The December course adds a lesson and revises the final assessment. See the [comparison](../../docs/OEE-UPSTREAM-DRIFT.md#december-sef1-review) and [beginner standard](SEF-BEGINNER-REVIEW.md) before using any historical suggestions.
+In curriculum 2026.12.1, SEF1 adds lesson 8.5 and replaces assessment AS3 with AS4. See the [comparison](../../docs/OEE-UPSTREAM-DRIFT.md#sef1-release-comparison) and [beginner standard](SEF-BEGINNER-REVIEW.md) before using any historical suggestions.
 
 **References:** [source OEE SEF1](https://github.com/0xbuffdev/open-engineering-education/blob/216553f10d20ed5fcb40dda46a147c68d7895555/curriculum/SEF/SEF1.md), [Workspace v3 resource schema](../schemas/course-map.schema.json), [earlier SEF1 source review](SEF1-REVIEW.md), [tracking issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18).

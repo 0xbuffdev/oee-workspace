@@ -39,7 +39,7 @@ class SEF1EditorialResourceAlignmentTests(unittest.TestCase):
             self.assertTrue(row[3].strip(), "empty OEE source lesson title")
             self.assertTrue(row[4].strip(), "empty optional resource/gap source")
             self.assertTrue(row[6].strip(), "undeclared OEE-specific gap")
-        self.assertIn("**not** a published or approved resource map", text)
+        self.assertIn("**not an approved or published resource map**", text)
         self.assertIn("216553f10d20ed5fcb40dda46a147c68d7895555", text)
 
     def test_all_41_lesson_resource_ids_have_catalogue_records(self) -> None:

@@ -2,7 +2,7 @@
 
 Workspace uses [Toolkit 0.3.0](../oee-toolkit.lock.json) to read [curriculum 2026.12.1](../oee-curriculum.lock.json). The two releases have separate checks. The Toolkit lock records the software version, rules, file sizes, hashes and steward key fingerprint. The curriculum lock identifies the signed content your study folder uses.
 
-Follow [the installation guide](VERIFIED-SETUP.md) to set up Workspace. If the curriculum in a study folder differs from the installed release, Workspace stops before opening it. Keep the folder's original lock. Check the [December release record](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) and compare the values below when investigating a mismatch.
+Follow [the installation guide](VERIFIED-SETUP.md) to set up Workspace. If the curriculum in a study folder differs from the installed release, Workspace stops before opening it. Keep the folder's original lock. Check the [release record for 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/main/tooling/RELEASE-2026.12.1.md) and compare the values below when investigating a mismatch.
 
 ## Approved versions and checksums
 

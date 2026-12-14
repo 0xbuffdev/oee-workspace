@@ -1,8 +1,15 @@
 # Notes and technical retrospectives
 
-In **Notes**, create a short Markdown file such as `first.md`. Explain one idea in your own words and write down what still puzzles you. On the topic page, use **Link work** with `notes/first.md` to find it again when you resume.
+A note can be a single question. A file ending in `.md` is a Markdown file. You can write ordinary text in it.
 
-The browser editor works with individual files directly under `notes/`. Use a text editor for the optional course folders below.
+1. [Choose a lesson](../README.md#try-your-first-lesson) and select **Set as current topic**.
+2. Go to **Notes → New note**. Enter a filename such as `first.md`. Leave out the folder name. Write your question and choose **Create note**.
+3. Use **Link to SEF1 1.1** if you're on the first lesson. The button shows the topic you've selected. You can also return to the topic, enter `notes/first.md` under **Link existing local file path** and choose **Link work**.
+4. To change the note, open it in **Notes**, edit the text and choose **Save note** before switching to **Preview** or leaving the page.
+
+Workspace lists the note under **Linked local files** on the topic page. To record that you've studied the topic, choose **Record study activity** separately.
+
+The browser editor opens individual files directly under `notes/`. Use a text editor for files in the optional course folders below. If a save fails, [keep your draft and recover the note](../docs/VERIFIED-SETUP.md#recover-a-note-after-an-interrupted-save).
 
 ## Create your course notes
 
@@ -24,7 +31,7 @@ notes/<program>/<COURSE_CODE>/
   weekly.md
 ```
 
-Use the files you need. Keep notes focused, and avoid duplicating material that is already maintained in the canonical course definition.
+Use only the files that help you study. Link to the course for its requirements and use your notes to explain what you tried.
 
 ## Resource log
 
@@ -32,7 +39,7 @@ Use the files you need. Keep notes focused, and avoid duplicating material that 
 
 ## Course summary
 
-Write a summary when you have completed the course's required work. The summary should explain what you can now demonstrate and link to the artifacts supporting that claim.
+Write a summary when you have completed the course's required work. Explain what you can now demonstrate and link to the files that show how you did it.
 
 Here is one way to organize a summary.
 
@@ -70,15 +77,15 @@ Identify what is still unclear and the next action that will address it.
 
 ## Technical retrospective
 
-Use a retrospective to answer these questions.
+Think of a time when your result surprised you.
 
-- The assumption or approach you started with.
-- The result you observed.
-- The evidence that contradicted or refined your understanding.
-- The correction you made.
-- What you would do differently next time.
+- What did you expect to happen?
+- What happened when you tried it?
+- Which observation changed your mind?
+- What did you change, and how did you check the result?
+- What would you try first next time?
 
-Use concrete examples from your work rather than general statements such as "the project was challenging" or "I learned a lot".
+For example, if a diagram didn't match your circuit's output, record the input you used and the first point where the result differed from your prediction.
 
 ## Optional weekly log
 

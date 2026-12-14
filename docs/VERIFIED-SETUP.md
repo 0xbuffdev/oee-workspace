@@ -1,10 +1,21 @@
 # Install and run Workspace
 
-For your first session, follow [Get started](../README.md#get-started). If the computer you study on has no internet connection, [prepare the files on another computer](#offline-acquisition-and-installation).
+For your first session, follow [Get started](../README.md#get-started). If your study computer has no internet connection, you can [prepare the files on another computer](#offline-acquisition-and-installation). If Workspace is already installed, [open a session](#open-a-local-session) or [troubleshoot a problem](#if-you-get-stuck).
 
 ## What you need
 
-Use CPython 3.11 with `venv` and `pip`, a browser and a terminal. Some Linux distributions package `venv` and `pip` separately. The installer needs prebuilt Python packages, also called wheels, for your system.
+You need a browser and Python 3.11 (CPython). Workspace uses `venv` to keep its software separate from your other programs and `pip` to install the packages it needs.
+
+A terminal is a window where you type commands. Open PowerShell on Windows or Terminal on Linux or macOS. Run the check for your system and press Enter.
+
+| System | Check Python | If you need Python 3.11 |
+| --- | --- | --- |
+| Windows | `py -3.11 --version` | Get the [Python install manager](https://www.python.org/downloads/windows/). Open a new PowerShell window and run `py install 3.11` with the manager. |
+| Linux or macOS | `python3.11 --version` | If your package manager offers Python 3.11, install it there. Another option is to [install uv](https://docs.astral.sh/uv/getting-started/installation/), then run [`uv python install 3.11`](https://docs.astral.sh/uv/guides/install-python/). |
+
+The version should start with `Python 3.11` followed by a dot and a number. If you just installed Python, open a new terminal and check again. Some Linux distributions package `venv` and `pip` separately. If either is missing, install the matching package for Python 3.11.
+
+### Supported computers
 
 | System | Processor |
 | --- | --- |
@@ -12,13 +23,24 @@ Use CPython 3.11 with `venv` and `pip`, a browser and a terminal. Some Linux dis
 | Linux with glibc | x86-64 or ARM64 |
 | macOS | Intel or Apple silicon |
 
-We run automated tests on Windows, Linux and macOS. They cover one processor type per system. The installer doesn't support Windows ARM64, Linux distributions that use musl, or other Python versions.
+Automated tests cover one processor type per system. Setup needs prebuilt Python packages (wheels) for your computer. Windows on ARM64, Linux distributions that use musl and Python versions other than 3.11 are unsupported.
+
+## Open a terminal in Downloads
+
+Save `oee-workspace-setup.pyz` in your Downloads folder. Keep the filename and extension as they are. If you saved it elsewhere, use that folder in the steps below.
+
+- On Windows, open **Downloads** in File Explorer. Click the address bar, type `powershell` and press Enter. Run `dir` to list the files.
+- On Linux or macOS, open Terminal, type `cd ~/Downloads` and press Enter. Run `ls` to list the files.
+
+Look for `oee-workspace-setup.pyz` in the list before continuing. The GitHub source ZIP doesn't contain a ready-to-run installer. If you only have that ZIP, [check where to get the installer](../README.md#install-once).
 
 ## Check the installer
 
-A SHA-256 checksum identifies the exact file you downloaded. During a trial, ask the person who verified your copy of `oee-workspace-setup.pyz` for its checksum. They can also check the file for you before handing it over. For a published installer, get the checksum from a release record you can verify independently. Anyone who replaces a download can also replace a checksum posted beside it.
+Before running the installer, check that you have the file you expected. A SHA-256 checksum is a string of 64 letters and numbers calculated from the file.
 
-Open a terminal in the download folder and run the command for your system. Compare all 64 characters with the checksum you received. Uppercase and lowercase letters mean the same thing. If the checksum is missing or differs, stop before running the file.
+For a [practice session](NOVICE-PROTOCOL.md), ask the person running it for the checksum or have them verify your copy with you. For a published installer, use a release record you can verify independently. Someone who replaces a download could also change a checksum posted alongside it.
+
+Run the command for your system in the folder that contains the installer.
 
 | System | Command in the download folder |
 | --- | --- |
@@ -26,11 +48,26 @@ Open a terminal in the download folder and run the command for your system. Comp
 | Linux | `sha256sum oee-workspace-setup.pyz` |
 | macOS | `shasum -a 256 oee-workspace-setup.pyz` |
 
+Compare all 64 characters with the checksum you received. Uppercase and lowercase letters count as a match. **Stop if you can't verify the checksum or if it differs.** Ask for a verified copy before proceeding.
+
 ## Install from one file
 
-Use [the command for your system](../README.md#install-once). If Windows associates `.pyz` files with CPython 3.11, you can also open the verified installer by double-clicking it. Use PowerShell to see errors if a window closes. The terminal command selects the right interpreter explicitly.
+While online, run [the command for your system](../README.md#install-once) in the same terminal. If Windows associates `.pyz` files with CPython 3.11, you can also open the verified installer by double-clicking it. Use PowerShell to see errors if a window closes. The terminal command selects the right interpreter explicitly.
 
-Setup puts the application in `.oee-workspace` under your home folder. It downloads six release files and the dependency wheels. It checks [the approved hashes, steward key and signature](OEE-RELEASE-TRUST.md) and runs `doctor` offline before making the new command available. Keep Python 3.11 installed in the same location. You can delete the original download.
+Wait for **Workspace is ready**. Setup downloads six release files and the Python packages it needs, [verifies the curriculum and software](OEE-RELEASE-TRUST.md) and runs an offline check called `doctor`. Keep Python 3.11 installed in the same location. You can delete the downloaded installer after setup.
+
+### Answer the setup prompts
+
+Press Enter at both prompts to accept the defaults. Type `n` and press Enter to decline a choice.
+
+1. **Add oee-workspace to your user PATH** lets your terminal find the command from any folder. PATH is the list of folders it searches. Setup updates your Windows user Path, `.zshrc` for Zsh, or the Bash startup file (`.bashrc` on Linux and `.bash_profile` on macOS). If you decline, use a [temporary PATH](#use-a-temporary-path).
+2. **Open Workspace now** starts the [first session](../README.md#open-workspace-in-your-browser). If you answer no, run `oee-workspace` when you're ready. After a PATH change, open a new terminal on Linux or macOS. On Windows, sign out and back in or use a temporary PATH.
+
+For an unattended installation, choose `--add-to-path` or `--no-add-to-path` and include `--no-launch`. Setup skips both prompts when it has no interactive input.
+
+### Where the files go
+
+Workspace keeps the application in `.oee-workspace` under your home folder. Choose a separate study folder such as `~/my-study` for your work. You can find your study folder under **Home → Workspace settings**.
 
 | Inside the installation | Purpose |
 | --- | --- |
@@ -39,13 +76,6 @@ Setup puts the application in `.oee-workspace` under your home folder. It downlo
 | `build-…/runtime/` | The isolated Python environment, checked downloads in `assets/` and signed curriculum in `store/` |
 | `build-…/runtime/last-workspace.json` | Path to the last study folder you opened successfully |
 | `build-…/setup.pyz` and `inventory.json` | The installer used for repairs and the list of installed files |
-
-### Answer the setup prompts
-
-1. PATH is the list of folders your terminal searches for commands. Say yes to add the Workspace command folder. Setup updates your Windows user Path, `.zshrc` for Zsh, or the Bash startup file (`.bashrc` on Linux and `.bash_profile` on macOS). If you decline, you can still use a [temporary PATH](#use-a-temporary-path).
-2. Choose **Open Workspace now** to start your first session immediately. To use the command later, open a new terminal on Linux or macOS. On Windows, sign out and back in.
-
-For an unattended installation, choose `--add-to-path` or `--no-add-to-path` and include `--no-launch`. Setup skips both prompts when it has no interactive input.
 
 ## Use a temporary PATH
 
@@ -67,23 +97,33 @@ command -v oee-workspace
 oee-workspace doctor
 ```
 
-Check that the reported path points inside your home folder's `.oee-workspace/bin` directory. A different copy of the command earlier on PATH can take precedence.
+Look for a path inside `.oee-workspace/bin` under your home folder and the message `OEE Workspace doctor: passed (offline)`. Run `oee-workspace` in this same window. The PATH change lasts until you close it.
 
 ## Offline acquisition and installation
 
-Use a connected computer with the same operating system, processor architecture and Python version as the study computer. On Windows, use `py -3.11` in place of `python3.11`. Choose a new folder name for the cache.
+Both computers need Python 3.11. Use a connected computer with the same operating system and processor type as the study computer. [Verify the installer](#check-the-installer) on both computers.
+
+On Windows, replace `python3.11` with `py -3.11` in both commands below.
+
+### On the computer with internet access
+
+Open a terminal in the folder that contains the installer. The next command downloads the files into a new folder named `offline-kit`. If that name is already in use, choose a new name and use it in both commands.
 
 ```sh
 python3.11 -I oee-workspace-setup.pyz --acquire offline-kit
 ```
 
-Copy the installer and the entire `offline-kit` folder to the study computer. Verify the installer on that computer. From the folder containing both, run the following.
+Copy the installer and the entire `offline-kit` folder to the study computer, for example on a USB drive.
+
+### On the study computer
+
+Keep the installer and `offline-kit` side by side. Open a terminal in the folder that contains both. After checking the installer, run this command.
 
 ```sh
 python3.11 -I oee-workspace-setup.pyz --offline offline-kit/assets
 ```
 
-The offline installer checks the files again. If a wheel or release file is missing, incompatible or damaged, it stops without downloading replacements.
+The offline installer checks the files again. When you see **Workspace is ready**, [answer the setup prompts](#answer-the-setup-prompts). If a wheel or release file is missing, incompatible or damaged, it stops without downloading replacements.
 
 ## Open a local session
 
@@ -98,15 +138,32 @@ oee-workspace open "~/My study"
 
 Use `create` once. It verifies the source and writes a new folder with its curriculum lock. Use `open` to switch folders. It checks the lock before starting the session. A missing or conflicting lock stops the launch. Check the path and restore the original folder from backup if needed.
 
-The terminal shows a local address and a one-time code. Open that address if the browser doesn't start. Enter the code within five minutes. Restart Workspace if the code expires or you want to pair a different browser. Keep the code private.
+Keep the terminal open. It shows a **Workspace URL** beginning with `http://127.0.0.1` and a **One-time Workspace code**. That address opens a page on your own computer. Enter the code in the browser within five minutes and choose **Open Workspace**. Keep the address and code private.
 
 Use **Home → Workspace settings** to check the folder, curriculum release and manifest digest, change the theme or select **Stop Workspace**. Ctrl+C in the terminal also stops the server. Closing a browser tab can leave the server running.
 
-The next `oee-workspace` launch resumes the last folder. If you moved it, use `oee-workspace open PATH`. To reset the choice, stop Workspace and remove only `last-workspace.json` from the runtime.
+The next `oee-workspace` launch reopens the last folder. If you moved it, use `oee-workspace open PATH`. Replace `PATH` with the new location. To clear the remembered location, stop Workspace and remove only `last-workspace.json` from the [runtime folder](#where-the-files-go).
+
+## If you get stuck
+
+| What you see | What to do |
+| --- | --- |
+| The terminal can't find `py` or `python3.11` | [Check Python 3.11](#what-you-need) and open a new terminal. |
+| Python can't open `oee-workspace-setup.pyz` | [Check the folder and filename](#open-a-terminal-in-downloads). Your browser may have renamed a second download. |
+| `Already installed` | Start with `oee-workspace`. Use [repair](#repair-the-installation) if the installation is broken or [update](#update-workspace) for a new installer. |
+| `oee-workspace` is unknown or gives “command not found” | [Set PATH in this terminal](#use-a-temporary-path), then try again. |
+| The study folder already exists | Use `oee-workspace open "~/my-study"` if that's your Workspace folder. Otherwise choose a new folder name. |
+| The folder has no curriculum lock | Look for the study folder containing `oee-curriculum.lock.json`. Keep the original lock with your work. |
+
+### If the browser won't open or the code expires
+
+Copy the full **Workspace URL** from the running terminal into your browser. Use the code from that same window. Each session has its own address and code.
+
+If you see **Session unavailable**, save any unsaved text elsewhere. Press Ctrl+C in the Workspace terminal, run `oee-workspace` again and use the new address and code. Do the same if you want to switch browsers.
 
 ## Back up and recover your work
 
-Stop Workspace and copy your entire study folder, including hidden files, to a private location. Check a restored copy with `oee-workspace open PATH --no-browser`. This checks the folder and source without starting a session or changing the remembered path. It doesn't inspect every note or attempt.
+Stop Workspace and copy your entire study folder, including hidden files, to a private location. Check a restored copy with `oee-workspace open PATH --no-browser`. Replace `PATH` with the location of the restored folder. This checks the folder and curriculum without starting a session or changing the remembered path. It doesn't inspect every note or attempt.
 
 ### Recover a note after an interrupted save
 
@@ -137,7 +194,12 @@ If setup stopped halfway, first make sure all Workspace sessions and installers 
 
 ## Update Workspace
 
-There are no background update checks. Get the new installer and its independently approved SHA-256. Stop all sessions, run `oee-workspace update` and supply the file path and digest when prompted. For a local cache, use the following form with the actual digest in place of `SHA256`.
+Workspace only checks for a replacement when you supply one. Save the new installer and [check its SHA-256](#check-the-installer). Stop all sessions and run `oee-workspace update` from the folder containing the new installer.
+
+1. At **New installer path**, enter `oee-workspace-setup.pyz`.
+2. At **SHA-256 from the trusted release record**, paste the approved 64-character checksum.
+
+For an offline update, use a matching [offline kit](#offline-acquisition-and-installation) and replace `SHA256` below with the actual checksum.
 
 ```sh
 oee-workspace update oee-workspace-setup.pyz --sha256 SHA256 --offline offline-kit/assets

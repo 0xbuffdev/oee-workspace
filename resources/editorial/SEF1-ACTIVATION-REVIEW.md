@@ -1,6 +1,6 @@
-# November SEF1 activation review
+# SEF1 activation review for curriculum 2026.11.1
 
-This record covers the November proposal. The same person wrote the map and this review. The [maintainer decision](https://github.com/0xbuffdev/oee-workspace/issues/18#issuecomment-7344048004) applied to that version alone. The [December proposal](SEF1-2026.12.1-REVIEW.md) needs its own independent review.
+The author of the SEF1 resource map for 2026.11.1 also wrote this review. The [maintainer decision](https://github.com/0xbuffdev/oee-workspace/issues/18#issuecomment-7344048004) applied to that version alone. The [proposal for 2026.12.1](SEF1-2026.12.1-REVIEW.md) needs its own independent review.
 
 ## Source and access evidence
 
