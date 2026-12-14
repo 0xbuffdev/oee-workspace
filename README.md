@@ -57,6 +57,9 @@ Keep Python 3.11 installed. You can move or delete the downloaded installer. If 
 4. Choose **Link to SEF1 1.1**. Look for `notes/first.md` under **Linked local files** on the lesson page.
 5. When you've studied the topic, choose **Record study activity**. Linking a note and recording activity are separate steps.
 
+<img width="1899" height="978" alt="workspace" src="https://github.com/user-attachments/assets/2cbc4983-ec9c-4fc6-ae9f-c5092eed2f00" />
+
+
 ### Stop and come back later
 
 Save any edits, then choose **Home → Workspace settings → Stop Workspace**. Closing the browser tab alone can leave Workspace running.
