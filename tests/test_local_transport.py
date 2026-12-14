@@ -628,10 +628,19 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         # Slower enhanced requests get the delayed global loading indicator.
         self.assertIn("LOADING_DELAY_MS = 300", script)
         self.assertIn("oee-loading", script)
+        # A newer click or Back press supersedes an in-flight request rather
+        # than being ignored, and links prefetch into a short-lived cache.
+        self.assertIn("AbortController", script)
+        self.assertIn("oee-nav-progress", script)
+        self.assertIn("PREFETCH_DELAY_MS = 150", script)
+        self.assertIn("oee-announcer", script)
         _, _, home = self.get("")
         self.assertIn(f'<script src="{self.server.scope}workspace.js" defer></script>', home)
         self.assertIn('id="oee-loading" class="oee-loading" role="status"', home)
         self.assertIn('class="oee-loading-spinner"', home)
+        self.assertIn('id="oee-nav-progress" class="oee-nav-progress"', home)
+        self.assertIn('id="oee-announcer" class="oee-sr-only"', home)
+        self.assertIn('id="oee-loading-label"', home)
         # A partial POST renders the redirect target directly (no 303), with
         # the target named for history, and consumes the notice exactly once.
         status, headers, page = self.form(
@@ -690,6 +699,14 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("@keyframes oee-status-dismiss", style)
         self.assertIn(".oee-loading", style)
         self.assertIn("@keyframes oee-loading-spin", style)
+        # Navigation feedback: immediate progress bar, busy marks, swap
+        # transition, and the screen-reader-only live announcer.
+        self.assertIn(".oee-nav-progress", style)
+        self.assertIn("@keyframes oee-nav-progress-slide", style)
+        self.assertIn(".oee-nav-pending", style)
+        self.assertIn(".oee-nav-enter", style)
+        self.assertIn(".oee-btn-spinner", style)
+        self.assertIn(".oee-sr-only", style)
         self.assertIn("prefers-reduced-motion: no-preference", style)
         # Markdown preview semantics + platform-style tiny scrollbars.
         self.assertIn(".oee-md", style)
