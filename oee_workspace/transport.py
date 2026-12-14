@@ -26,9 +26,10 @@ MAX_FORM = 16384
 MAX_REPEATED_FIELDS = 100
 MAX_REQUEST = MAX_HEADERS + MAX_FORM
 CSP = ("default-src 'none'; base-uri 'none'; form-action 'self'; "
-       "frame-ancestors 'none'; style-src 'self'")
+       "frame-ancestors 'none'; img-src 'self'; style-src 'self'")
 ACTION_FIELDS = {**browser.FORMS, "note": ("filename", None), "stop": ("", None)}
 STYLE = Path(__file__).with_name("workspace.css")
+FAVICON = Path(__file__).with_name("favicon.ico")
 
 
 def secret_matches(candidate: str, expected: str | None) -> bool:
@@ -165,13 +166,16 @@ class LocalRequest(BaseHTTPRequestHandler):
         pass
 
     def respond(self, status: HTTPStatus, text: str = "", *, cookie: str | None = None,
-                location: str | None = None, content_type: str = "text/html") -> None:
-        body = text.encode("utf-8")
+                location: str | None = None, content_type: str = "text/html",
+                raw: bytes | None = None) -> None:
+        body = raw if raw is not None else text.encode("utf-8")
         self.close_connection = True
         if self.request_version == "HTTP/0.9":
             self.request_version = "HTTP/1.0"
         self.send_response(status)
-        self.send_header("Content-Type", content_type + "; charset=utf-8")
+        # Binary bodies (favicon) carry their exact type, no charset suffix.
+        self.send_header("Content-Type", content_type if raw is not None
+                         else content_type + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
         self.send_header("Cache-Control", "no-store")
@@ -281,12 +285,20 @@ class LocalRequest(BaseHTTPRequestHandler):
         if route == "/":
             self.respond(HTTPStatus.SEE_OTHER, location=scope)
             return
+        # The icon is public static content (like the stylesheet): browsers
+        # may ask for it before pairing or outside the session scope.
+        if route == "/favicon.ico":
+            self.respond(HTTPStatus.OK, raw=FAVICON.read_bytes(), content_type="image/x-icon")
+            return
         if not route.startswith(scope) or "?" in route or "#" in route:
             self.send_error(404)
             return
         path = route[len(scope):]
         if path == "workspace.css":
             self.respond(HTTPStatus.OK, STYLE.read_text(encoding="utf-8"), content_type="text/css")
+            return
+        if path == "favicon.ico":
+            self.respond(HTTPStatus.OK, raw=FAVICON.read_bytes(), content_type="image/x-icon")
             return
         # GET on a POST action is refused, except the quick-jump palette page,
         # which is read-only and shares the search action's path.
@@ -302,7 +314,8 @@ class LocalRequest(BaseHTTPRequestHandler):
                     '<p>Enter the one-time code shown in the Workspace terminal.</p>'
                     '<form method="post" action="session" class="space-y-3">'
                     '<label class="block text-xs font-semibold">One-time code'
-                    '<input name="code" type="password" autocomplete="off" required '
+                    '<input name="code" type="password" autocomplete="one-time-code" '
+                    'autocapitalize="off" required '
                     'class="mt-1 w-full px-2.5 py-1.5 text-sm font-mono"></label>'
                     '<button type="submit" class="oee-btn">Open Workspace</button></form>', scope=scope))
             else:
@@ -337,7 +350,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             return target
         route = path[len(scope):]
         lowered = route.casefold()
-        if (not route or route in ACTION_FIELDS or route in ("session", "workspace.css")
+        if (not route or route in ACTION_FIELDS or route in ("session", "workspace.css", "favicon.ico")
                 or "?" in route or "#" in route or "\\" in route or "//" in route
                 or "%2e" in lowered or ".." in route.split("/")):
             return target

@@ -154,7 +154,7 @@ def choices(name, label, options, selected=None, *, label_class="", control_clas
     return f'<label{label_attr}>{esc(label)}<select name="{name}"{control_attr}>{entries}</select></label>'
 
 
-def checkbox(name, value, label, *, checked=False, input_class="", label_class="inline-flex items-center gap-1.5 text-xs font-mono cursor-pointer") -> str:
+def checkbox(name, value, label, *, checked=False, input_class="", label_class="inline-flex items-center gap-1.5 py-1 text-xs font-mono cursor-pointer") -> str:
     flags = " checked" if checked else ""
     cls_attr = f' class="{esc(input_class)}"' if input_class else ""
     return (f'<label class="{esc(label_class)}"><input type="checkbox" name="{name}" '
@@ -183,6 +183,221 @@ def matches_tokens(term, text) -> bool:
     """Every whitespace-separated token of term appears in text (case-insensitive)."""
     folded = str(text).casefold()
     return all(token in folded for token in term.casefold().split())
+
+
+_MD_PROTECT_RE = re.compile(
+    r"`([^`]+)`|<((?:[a-z][a-z0-9+.-]*):[^>\s]+)>", re.IGNORECASE)
+_MD_LINK_RE = re.compile(
+    r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)"
+    r"|\[([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+_MD_ITEM_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
+
+
+def _md_emphasis(text):
+    """Emphasis spans in already-escaped text."""
+    text = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", text)
+    text = re.sub(r"\*\*((?:[^*]|\*(?!\*))+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<![A-Za-z0-9_])__((?:[^_]|_(?!_))+?)__(?![A-Za-z0-9_])",
+                  r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<![A-Za-z0-9_*])\*([^*\s](?:[^*]*[^*\s])?)\*(?![A-Za-z0-9_*])",
+                  r"<em>\1</em>", text)
+    text = re.sub(r"(?<![A-Za-z0-9_])_([^_\s](?:[^_]*[^_\s])?)_(?![A-Za-z0-9_])",
+                  r"<em>\1</em>", text)
+    return re.sub(r"~~([^~]+)~~", r"<del>\1</del>", text)
+
+
+def _md_link_ok(url):
+    """Only absolute http/https/mailto links become anchors (offline-safe)."""
+    if re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        return False
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    if parsed.scheme in ("http", "https"):
+        return bool(parsed.hostname) and parsed.username is None
+    return parsed.scheme == "mailto" and bool(parsed.path)
+
+
+def _md_inline(text):
+    """Inline Markdown (code spans, links, emphasis); all input escaped.
+
+    Code spans/autolinks are placeholder-protected first so emphasis can
+    wrap across them (e.g. **bold `code` text**) and inside link labels.
+    """
+    protected = []
+
+    def stash(html):
+        protected.append(html)
+        return f"\x00{len(protected) - 1}\x00"
+
+    def protect(match):
+        code, auto = match.groups()
+        if code is not None:
+            return stash(f"<code>{esc(code)}</code>")
+        return stash(f'<a href="{esc(auto)}" target="_blank" '
+                     f'rel="noreferrer noopener external">{esc(auto)}</a>'
+                     if _md_link_ok(auto) else esc(match.group(0)))
+
+    def link(match):
+        alt, _image_url, label, url = match.groups()
+        if alt is not None:
+            return alt
+        if not _md_link_ok(url):
+            return label
+        return (f'<a href="{url}" target="_blank" '
+                f'rel="noreferrer noopener external">{label}</a>')
+
+    text = _MD_PROTECT_RE.sub(protect, text.replace("\x00", " "))
+    rendered = _md_emphasis(_MD_LINK_RE.sub(link, esc(text)))
+    return re.sub(r"\x00(\d+)\x00", lambda match: protected[int(match.group(1))],
+                  rendered)
+
+
+def _md_table_cells(line):
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def _md_table_aligns(line):
+    """Column alignments if line is a table separator row, else None."""
+    aligns = []
+    for cell in _md_table_cells(line):
+        if not re.fullmatch(r":?-+:?", cell):
+            return None
+        aligns.append("c" if cell.startswith(":") and cell.endswith(":")
+                      else "r" if cell.endswith(":") else "")
+    return aligns or None
+
+
+def _md_table(header, rows, aligns):
+    def cell(tag, text, index):
+        align = aligns[index] if index < len(aligns) else ""
+        cls = ' class="oee-md-c"' if align == "c" else \
+            ' class="oee-md-r"' if align == "r" else ""
+        return f"<{tag}{cls}>{_md_inline(text)}</{tag}>"
+
+    head = "".join(cell("th", text, i) for i, text in enumerate(header))
+    body = "".join("<tr>" + "".join(
+        cell("td", (row + [""] * len(header))[i], i) for i in range(len(header)))
+        + "</tr>" for row in rows)
+    return ('<div class="oee-md-table"><table><thead><tr>' + head + "</tr></thead>"
+            + (f"<tbody>{body}</tbody>" if body else "") + "</table></div>")
+
+
+def _md_list(lines, start):
+    """Render one list block (nested by indent); returns (html, next index)."""
+    entries = []  # (indent, ordered, number, text)
+    i = start
+    while i < len(lines):
+        match = _MD_ITEM_RE.match(lines[i])
+        if match:
+            marker = match.group(2)
+            entries.append((len(match.group(1).expandtabs(4)), marker[0].isdigit(),
+                            int(marker[:-1]) if marker[0].isdigit() else 0,
+                            match.group(3).strip()))
+            i += 1
+        elif entries and lines[i][:1] in (" ", "\t") and lines[i].strip():
+            indent, ordered, number, text = entries[-1]
+            entries[-1] = (indent, ordered, number,
+                           (text + " " + lines[i].strip()).strip())
+            i += 1
+        else:
+            break
+
+    def render(pos, indent):
+        ordered = entries[pos][1]
+        tag = "ol" if ordered else "ul"
+        start_attr = f' start="{entries[pos][2]}"' if ordered and entries[pos][2] != 1 else ""
+        items = []
+        while pos < len(entries) and entries[pos][0] == indent and entries[pos][1] == ordered:
+            text = entries[pos][3]
+            pos += 1
+            child = ""
+            while pos < len(entries) and entries[pos][0] > indent:
+                nested, pos = render(pos, entries[pos][0])
+                child += nested
+            check = re.match(r"\[([ xX])\]\s+(.*)", text)
+            if check:
+                glyph = "☑" if check.group(1).lower() == "x" else "☐"
+                text_html = (f'<span class="oee-md-check" aria-hidden="true">{glyph}</span>'
+                             + _md_inline(check.group(2)))
+            else:
+                text_html = _md_inline(text)
+            items.append(f"<li>{text_html}{child}</li>")
+        return f"<{tag}{start_attr}>" + "".join(items) + f"</{tag}>", pos
+
+    html, pos = render(0, entries[0][0])
+    while pos < len(entries):
+        more, pos = render(pos, entries[pos][0])
+        html += more
+    return html, i
+
+
+def _md_blocks(lines):
+    """Block Markdown (headings, lists, tables, quotes, fences) to HTML."""
+    blocks, paragraph, i = [], [], 0
+
+    def flush():
+        if paragraph:
+            blocks.append("<p>" + _md_inline(" ".join(paragraph)) + "</p>")
+            paragraph.clear()
+
+    while i < len(lines):
+        line, stripped = lines[i], lines[i].strip()
+        if not stripped:
+            flush()
+            i += 1
+            continue
+        if stripped.startswith("```"):
+            flush()
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i = min(i + 1, len(lines))
+            blocks.append("<pre><code>" + esc("\n".join(code)) + "</code></pre>")
+            continue
+        heading = re.match(r"(#{1,6})\s+(.*?)\s*#*\s*$", stripped)
+        if heading:
+            flush()
+            level = len(heading.group(1))
+            blocks.append(f"<h{level}>{_md_inline(heading.group(2))}</h{level}>")
+            i += 1
+            continue
+        if re.fullmatch(r"([-*_])(\s*\1){2,}", stripped):
+            flush()
+            blocks.append("<hr>")
+            i += 1
+            continue
+        if stripped.startswith(">"):
+            flush()
+            quoted = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quoted.append(re.sub(r"^\s*>+\s?", "", lines[i]))
+                i += 1
+            blocks.append(f"<blockquote>{_md_blocks(quoted)}</blockquote>")
+            continue
+        aligns = _md_table_aligns(lines[i + 1]) \
+            if "|" in line and i + 1 < len(lines) else None
+        if aligns:
+            flush()
+            header, rows = _md_table_cells(line), []
+            i += 2
+            while i < len(lines) and lines[i].strip() and "|" in lines[i]:
+                rows.append(_md_table_cells(lines[i]))
+                i += 1
+            blocks.append(_md_table(header, rows, aligns))
+            continue
+        if _MD_ITEM_RE.match(line):
+            flush()
+            html, i = _md_list(lines, i)
+            blocks.append(html)
+            continue
+        paragraph.append(stripped)
+        i += 1
+    flush()
+    return "".join(blocks)
 
 
 def lesson_sequence(course):
@@ -230,12 +445,15 @@ def read_note(root: Path, relative: Path) -> tuple[bytes, str]:
 
 def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="") -> str:
     style = f'<link rel="stylesheet" href="{esc(scope)}workspace.css">' if scope else ""
+    icon = (f'<link rel="icon" href="{esc(scope)}favicon.ico" sizes="16x16 32x32 48x48">'
+            '<meta name="color-scheme" content="light dark">')
     if nav:
-        status = (f'<div role="status" class="oee-notice mb-4 text-sm"><span>{esc(notice)}</span></div>'
+        status = (f'<div role="status" class="oee-notice oee-status mb-4 text-sm">'
+                  f'<span>{esc(notice)}</span></div>'
                   if notice else "")
         return (
             f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}'
             f'<title>{esc(title)}</title></head><body>'
             f'<div class="min-h-dvh flex flex-col">'
             f'<a class="skip-link" href="#main">Skip to content</a>'
@@ -245,7 +463,7 @@ def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="
         )
     return (
         f'<!doctype html><html lang="en" data-theme="{esc(theme)}"><head><meta charset="utf-8">'
-        f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">{style}{icon}'
         f'<title>{esc(title)}</title></head><body><a class="skip-link" href="#main">Skip to content</a>'
         f'<main id="main" tabindex="-1" class="flex-1 w-full max-w-[78rem] mx-auto px-3 sm:px-5 py-4 sm:py-5">'
         f'{body}</main></body></html>'
@@ -376,7 +594,9 @@ class Browser:
             '<div class="oee-topbar max-w-[78rem] mx-auto px-3 sm:px-5 h-12 flex items-center gap-2">'
             f'<a href="{scope}" class="flex items-center gap-2 px-1.5 py-1 rounded-md text-left cursor-pointer '
             'border-0 bg-transparent hover:bg-[var(--surface-subtle)] transition-colors oee-text">'
-            '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold tracking-tight oee-brand">OEE</span>'
+            '<svg class="oee-logo w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path class="oee-logo-front" d="M2.5 22.5V16h6v-5h6v-5h6v16.5Z"/>'
+            '<path class="oee-logo-top" d="M2.5 16h6v2.6h-6zM8.5 11h6v2.6h-6zM14.5 6h6v2.6h-6z"/></svg>'
             '<span class="font-semibold text-sm tracking-tight whitespace-nowrap">Workspace</span>'
             '<span class="hidden xl:inline-block font-mono text-[11px] px-1.5 py-0.5 rounded-md border oee-subtle oee-muted">'
             f'{esc(self.server.release)}</span></a>'
@@ -1327,24 +1547,9 @@ class Browser:
             return None, message
 
     def _markdown_preview(self, content) -> str:
-        """SimpleMarkdownPreview port from NotesView (headings, bullets, blanks)."""
-        parts = ['<div class="space-y-2 text-sm leading-relaxed">']
-        for line in content.split("\n"):
-            if line.startswith("### "):
-                parts.append(f'<h3 class="text-sm font-bold m-0 pt-2">{esc(line[4:])}</h3>')
-            elif line.startswith("## "):
-                parts.append(f'<h2 class="text-base font-bold m-0 pt-2">{esc(line[3:])}</h2>')
-            elif line.startswith("# "):
-                parts.append(f'<h1 class="text-lg font-bold m-0 pb-1 border-b oee-line">{esc(line[2:])}</h1>')
-            elif line.startswith("- "):
-                parts.append(f'<div class="flex gap-2 pl-2"><span class="oee-accent">•</span>'
-                             f'<span>{esc(line[2:])}</span></div>')
-            elif not line.strip():
-                parts.append('<div class="h-1"></div>')
-            else:
-                parts.append(f'<p class="m-0">{esc(line)}</p>')
-        parts.append("</div>")
-        return "".join(parts)
+        """Formatted Markdown for note Preview and source excerpts."""
+        return ('<div class="oee-md text-sm leading-relaxed">'
+                + _md_blocks(content.split("\n")) + "</div>")
 
     def notes_view(self, filename=None, *, creating=False, preview=False, filter_term=None) -> tuple[str, str]:
         try:
@@ -1662,7 +1867,7 @@ class Browser:
                 f'<summary class="text-sm font-semibold cursor-pointer">{esc(label)}</summary>'
                 '<div class="mt-2.5 space-y-2">'
                 f'{link}'
-                f'<pre class="oee-source-pre m-0">{esc(row["markdown"])}</pre>'
+                f'{self._markdown_preview(row["markdown"])}'
                 '</div></details>')
 
     def records(self, assessment=None):
@@ -1727,7 +1932,7 @@ class Browser:
                     '<div class="flex items-start gap-2.5 min-w-0 flex-1">'
                     + f'<input type="checkbox" name="attempt" value="{esc(ident)}" checked '
                       f'aria-label="Include {esc(row["assessmentId"])} {esc(ident)} in export" '
-                      f'class="mt-1 w-4 h-4 shrink-0 cursor-pointer">'
+                      f'class="mt-0.5 w-5 h-5 shrink-0 cursor-pointer">'
                     + f'<a href="{scope}attempt/{esc(ident)}" class="text-left min-w-0 flex-1 bg-transparent '
                       f'border-0 p-0 cursor-pointer oee-text">'
                       '<div class="flex flex-wrap items-center gap-2">'
@@ -1872,7 +2077,7 @@ class Browser:
                          + evidence_form + quick_picks + '</div>')
         checkboxes = "".join(
             checkbox("outcome", outcome, outcome, checked=outcome in view["outcomeIds"],
-                     input_class="w-3.5 h-3.5")
+                     input_class="w-4 h-4")
             for outcome in view["assessmentOutcomeIds"])
         scope_form = self.form_button(
             "scope-attempt",

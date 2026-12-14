@@ -51,11 +51,15 @@ class InstallerTests(unittest.TestCase):
         with zipfile.ZipFile(other) as archive:
             names = set(archive.namelist())
             self.assertTrue({"app/LICENSE", "app/LICENSE-MIT", "app/NOTICE",
-                             "app/oee_workspace/workspace.css", "app/oee_workspace/cli.py",
+                             "app/oee_workspace/workspace.css", "app/oee_workspace/favicon.ico",
+                             "app/oee_workspace/cli.py",
                              "app/templates/course-workspace/resources.md"} <= names)
             for name in names:
                 self.assertFalse(any(part in name for part in (
                     "tests/", "editorial/", "__pycache__", ".git/", "notes/", ".pem", ".whl")))
+            # Binary assets round-trip byte-exact (no CRLF folding in build).
+            self.assertEqual(archive.read("app/oee_workspace/favicon.ico"),
+                             (ROOT / "oee_workspace" / "favicon.ico").read_bytes())
         installer["unpack"](other, self.home / "app")
 
     def test_corruption_and_unsafe_members_rejected(self):
