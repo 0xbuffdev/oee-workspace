@@ -14,7 +14,7 @@ import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlencode
 
-from oee_workspace import launcher, transport
+from oee_workspace import browser, launcher, transport
 from oee_workspace.evidence import EvidenceIssue
 from oee_workspace.local import NOTE_RECOVERY
 
@@ -417,6 +417,68 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
         self.assertEqual(self.request("GET", "/")[0], 303)
 
 
+class MarkdownPreviewTests(unittest.TestCase):
+    """The shared notes/source renderer: inline spans, blocks, escaping."""
+
+    def render(self, text):
+        return browser._md_blocks(text.split("\n"))
+
+    def test_inline_formatting_links_and_escaping(self):
+        html = self.render(
+            "**Program:** `course` *how* [SEF10](../SEF/SEF10.md) "
+            "[Web](https://example.test/x) <script>alert(1)</script> "
+            "[x](javascript:alert(1)) snake_case_name")
+        self.assertIn("<strong>Program:</strong>", html)
+        self.assertIn("<code>course</code>", html)
+        self.assertIn("<em>how</em>", html)
+        self.assertIn('href="https://example.test/x"', html)
+        # Relative source links render as readable text, never dead anchors.
+        self.assertIn("SEF10", html)
+        self.assertNotIn("../SEF/SEF10.md", html)
+        self.assertNotIn("javascript:", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
+        self.assertIn("snake_case_name", html)
+        self.assertNotIn("<em>case</em>", html)
+        # Emphasis wraps across code spans (real course-file pattern).
+        wrapped = self.render("**without changing `PC`, registers** and [**bold**](https://example.test)")
+        self.assertIn("<strong>without changing <code>PC</code>, registers</strong>", wrapped)
+        self.assertIn("<strong>bold</strong>", wrapped)
+        nested = self.render("**a *b* c** and *d **e** f*")
+        self.assertIn("<strong>a <em>b</em> c</strong>", nested)
+        self.assertIn("<em>d <strong>e</strong> f</em>", nested)
+
+    def test_blocks_lists_tables_quotes_and_fences(self):
+        html = self.render(
+            "# Title\n\n- one\n- two\n  - nested\n\n- [x] done\n- [ ] todo\n\n"
+            "3. third\n4. fourth\n\n> quoted **text**\n\n"
+            "| A | B |\n| :--- | ---: |\n| `x` | y |\n\n"
+            "```\n<b>code</b>\n```\n\nwrapped\nparagraph line")
+        self.assertIn("<h1>Title</h1>", html)
+        self.assertIn("<ul><li>one</li><li>two<ul><li>nested</li></ul></li>", html)
+        self.assertIn("☑", html)
+        self.assertIn("☐", html)
+        self.assertIn('<ol start="3"><li>third</li><li>fourth</li></ol>', html)
+        self.assertIn("<blockquote><p>quoted <strong>text</strong></p></blockquote>", html)
+        self.assertIn('<th class="oee-md-r">B</th>', html)
+        self.assertIn("<td><code>x</code></td>", html)
+        self.assertIn("<pre><code>&lt;b&gt;code&lt;/b&gt;</code></pre>", html)
+        self.assertIn("<p>wrapped paragraph line</p>", html)
+
+    def test_course_header_sample(self):
+        html = self.render(
+            "**Program:** APP — Application Engineering\n"
+            "**Type:** `course`\n"
+            "**Prerequisites:** [SEF10](../SEF/SEF10.md) — Software Engineering Foundations\n\n"
+            "> [Application Engineering](README.md) · [OEE curriculum](../README.md)")
+        self.assertIn("<strong>Program:</strong> APP — Application Engineering", html)
+        self.assertIn("<code>course</code>", html)
+        self.assertIn("<blockquote><p>", html)
+        self.assertIn("Application Engineering", html)
+        self.assertNotIn("**", html)
+        self.assertNotIn("`course`", html)
+
+
 class ForegroundLauncherTests(unittest.TestCase):
     def test_failed_default_launch_reports_url_and_interrupt_closes_listener(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -592,6 +654,10 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("border: 1px solid var(--line)", style)
         self.assertIn("@keyframes oee-status-dismiss", style)
         self.assertIn("prefers-reduced-motion: no-preference", style)
+        # Markdown preview semantics + platform-style tiny scrollbars.
+        self.assertIn(".oee-md", style)
+        self.assertIn("scrollbar-width: thin", style)
+        self.assertIn("*::-webkit-scrollbar", style)
 
         _, _, home = self.get("")
         self.assertIn('aria-current="page"', home)
@@ -724,7 +790,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("attributable credible source items", page)
         # Source excerpts render formatted (like note Preview), not raw.
         self.assertIn("Open canonical source (online)", page)
-        self.assertIn('<div class="space-y-2 text-sm leading-relaxed">', page)
+        self.assertIn('<div class="oee-md text-sm leading-relaxed">', page)
         self.assertNotIn("oee-source-pre", page)
         self.assertEqual(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS3")[0], 422)
         self.assertFalse((self.root / "evidence").exists())
