@@ -640,6 +640,16 @@ class CollaborationManager:
         self._participants: dict[str, dict] = {}
         self._invites: dict[str, dict] = {}
         self._chat: list[dict] = []
+        self._chat_truncated = False
+        # Host chat mirrors the relay token bucket (burst 5, one per 2s) so
+        # locally echoed messages are not silently dropped by the relay.
+        self._chat_tokens = 5.0
+        self._chat_at = time.monotonic()
+        # Host-presence announces are serialized on their own thread with at
+        # least the relay's one-per-second spacing, so rapid approvals do
+        # not consume each other's slot or block the HTTP thread.
+        self._presence_lock = threading.Lock()
+        self._last_host_presence_at = 0.0
         # Panel actions never block the HTTP thread on relay I/O longer
         # than this; the local server stays responsive (WSC-013).
         self._send_timeout = 2.0
@@ -676,6 +686,7 @@ class CollaborationManager:
                 "participants": [dict(row) for row in self._participants.values()],
                 "invites": [dict(row) for row in self._invites.values()],
                 "chat": [dict(row) for row in self._chat],
+                "chatTruncated": self._chat_truncated,
             }
 
     def start(self) -> bool:
@@ -686,6 +697,7 @@ class CollaborationManager:
             self._status = "starting"
             self._error = ""
             self._chat = []
+            self._chat_truncated = False
             self._stop.clear()
             self._starter = threading.Thread(
                 target=self._start_room, name="oee-collab-start", daemon=True)
@@ -743,7 +755,30 @@ class CollaborationManager:
         """Append one chat entry under the lock, keeping only the tail."""
         self._chat.append(entry)
         if len(self._chat) > MAX_CHAT_MESSAGES:
+            self._chat_truncated = True
             del self._chat[:len(self._chat) - MAX_CHAT_MESSAGES]
+
+    def _announce_host_presence(self, session) -> None:
+        """Re-send host presence off the caller's thread (see ``_decide``).
+
+        A daemon thread owns the send and the relay's one-per-second
+        presence spacing, so approvals never block the HTTP thread on it
+        and rapid approvals queue instead of dropping each other.
+        """
+        def run():
+            with self._presence_lock:
+                wait = self._last_host_presence_at + 1.05 - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                try:
+                    session.send("presence", {
+                        "displayName": HOST_DISPLAY_NAME, "following": True})
+                except Exception:
+                    return  # advisory only; the room itself already exists
+                self._last_host_presence_at = time.monotonic()
+
+        threading.Thread(target=run, name="oee-collab-host-presence",
+                         daemon=True).start()
 
     def _read_loop(self) -> None:
         while not self._stop.is_set():
@@ -781,21 +816,14 @@ class CollaborationManager:
                 if self._on_event is not None:
                     self._on_event("join.request", row)
             elif kind == "presence":
-                # The envelope sender is authoritative (the relay constructs
-                # presence from bound state, WSC-007); payload identity or
-                # role claims from peers are never trusted beyond the known
-                # participant row and the guest role set.
+                # The envelope sender is the identity (WSC-007): payload
+                # participantId/displayName/role claims are ignored — the
+                # row's name and role stay as the host approved them. Only
+                # the sender's own following self-report is adopted.
                 with self._lock:
                     person = self._participants.get(sender)
                     if person is not None:
-                        name = clean_display_name(payload.get("displayName", ""))
-                        if name:
-                            person["displayName"] = name
-                        role = payload.get("role")
-                        if role in GUEST_ROLES:
-                            person["role"] = role
                         person["following"] = payload.get("following") is not False
-                        person["lastPresenceAt"] = int(message.get("ts") or _now_ms())
             elif kind == "chat.post":
                 # Only approved participants' messages are retained, in
                 # memory for the live panel only (WSC-010). Bodies never go
@@ -805,23 +833,35 @@ class CollaborationManager:
                     with self._lock:
                         person = self._participants.get(sender)
                         if person is not None:
-                            seq = message.get("seq")
                             self._append_chat_locked({
                                 "participantId": sender,
                                 "displayName": person.get("displayName") or sender,
                                 "text": text,
                                 "ts": int(message.get("ts") or _now_ms()),
-                                "seq": seq if isinstance(seq, int) else None,
                             })
             elif kind == "error":
                 with self._lock:
                     self._error = clean_display_name(payload.get("message", ""))[:120]
                 if self._on_event is not None:
                     self._on_event("error", {"message": self._error})
+            elif kind == "participant.remove":
+                # A peer left or was removed (relay-broadcast): drop the
+                # row so presence lists never show departed guests.
+                removed_id = str(payload.get("participantId") or "")
+                with self._lock:
+                    self._participants.pop(removed_id, None)
+                    self._pending.pop(removed_id, None)
             elif kind == "room.end":
                 with self._lock:
                     if not self._stop.is_set():
                         self._status = "ended"
+                    # The room is gone: discard the thread and membership
+                    # exactly as a host-initiated end() would (WSC-010).
+                    self._chat = []
+                    self._chat_truncated = False
+                    self._pending.clear()
+                    self._participants.clear()
+                    self._invites.clear()
                 return
 
     def _mark_unavailable(self, detail: str) -> None:
@@ -908,19 +948,15 @@ class CollaborationManager:
             with self._lock:
                 self._participants[participant_id] = {
                     **row, "role": role, "joinedAt": _now_ms(),
-                    # Guests follow by default (WSC-009) until their own
-                    # presence reports otherwise (WS-I28/WS-I29).
-                    "following": True, "lastPresenceAt": 0,
+                    # Unknown until the guest's own presence reports it;
+                    # the panel says "not reported" rather than guessing.
+                    "following": None,
                 }
             # Re-announce the host so the new guest can list it: the relay
             # broadcasts presence only to current participants (WSC-010).
-            # Best effort off the HTTP thread; approval already succeeded.
-            try:
-                self._call_bounded(
-                    lambda: session.send("presence", {
-                        "displayName": HOST_DISPLAY_NAME, "following": True}))
-            except CollabError:
-                pass
+            # Fire-and-forget on a daemon thread: approval must stay within
+            # the one bounded send above, never two.
+            self._announce_host_presence(session)
 
     def set_role(self, participant_id: str, role: str) -> None:
         participant_id = _clean_participant_id(participant_id)
@@ -942,21 +978,28 @@ class CollaborationManager:
         """Post one host chat message to the room (WSC-010).
 
         The relay excludes the sender, so the host's own entry is appended
-        locally. Sends stay bounded off the HTTP thread like every other
-        panel action; a relay that drops the message by rate limit leaves
-        the local entry as the host's record of what was attempted.
+        locally after the bounded send. A local token bucket mirroring the
+        relay's (WSC-007) rejects over-rate sends before they are echoed,
+        so the panel never shows a message the relay silently dropped.
         """
         cleaned = clean_chat_text(text)
         if not cleaned.strip():
             raise CollabError("Write a message before sending.")
         if len(cleaned) > MAX_CHAT_CHARS:
             raise CollabError(f"chat text is limited to {MAX_CHAT_CHARS} characters")
+        with self._lock:
+            now = time.monotonic()
+            self._chat_tokens = min(5.0, self._chat_tokens + (now - self._chat_at) / 2)
+            self._chat_at = now
+            if self._chat_tokens < 1:
+                raise CollabError("Sending too quickly — wait a moment and try again.")
+            self._chat_tokens -= 1
         session = self._session_or_raise()
         self._call_bounded(lambda: session.send("chat.post", {"text": cleaned}))
         with self._lock:
             self._append_chat_locked({
                 "participantId": "host", "displayName": HOST_DISPLAY_NAME,
-                "text": cleaned, "ts": _now_ms(), "seq": None,
+                "text": cleaned, "ts": _now_ms(),
             })
 
     def remove(self, participant_id: str) -> None:
@@ -1018,6 +1061,7 @@ class CollaborationManager:
             self._participants.clear()
             self._invites.clear()
             self._chat = []
+            self._chat_truncated = False
             session = self._session
             self._session = None
             reader = self._reader

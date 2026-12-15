@@ -130,6 +130,7 @@ class _Room:
         self.participants = {}  # participant_id -> _Connection
         self.join_attempts = []  # timestamps (ms) of join.request attempts (room cap)
         self.join_by_ip = {}    # client IP -> join.request timestamps (per-IP cap)
+        self.presence_state = {}  # participant_id -> last constructed presence payload
 
     def stamped(self, message_type, room_id, sender_id, payload):
         """Fresh relay-stamped envelope; sender-supplied fields never pass."""
@@ -192,10 +193,19 @@ class _Handler(socketserver.BaseRequestHandler):
                 if room is not None:
                     if room.host is conn:
                         room.host = None
+                    departed = conn.participant_id if conn.role != "host" else None
+                    was_known = departed is not None and (
+                        departed in room.participants or departed in room.pending)
                     for store in (room.pending, room.participants):
                         for pid, peer in list(store.items()):
                             if peer is conn:
                                 del store[pid]
+                    if departed:
+                        room.presence_state.pop(departed, None)
+                    if was_known:
+                        room.broadcast("participant.remove",
+                                       {"participantId": departed}, "relay",
+                                       exclude=conn)
         finally:
             if conn is not None:
                 conn.close()
@@ -393,6 +403,11 @@ class _Handler(socketserver.BaseRequestHandler):
             room.participants[target_id] = target
             target.send_message(room.stamped("join.decided", room_id, "host", {
                 "decision": "approved", "role": role, "participantId": target_id}))
+            # Late-joiner presence replay (WSC-010), session memory only.
+            for stored in room.presence_state.values():
+                if stored["participantId"] != target_id:
+                    target.send_message(room.stamped(
+                        "presence", room_id, stored["participantId"], dict(stored)))
             return
 
         # Revocation is re-checked on every message from a bound guest
@@ -418,11 +433,16 @@ class _Handler(socketserver.BaseRequestHandler):
                 conn.reply_error(room_id, "host only")
                 return
             if message_type == "participant.remove":
-                target = room.participants.pop(payload.get("participantId", ""), None)
+                target_id = payload.get("participantId", "")
+                target = room.participants.pop(target_id, None)
                 if target is not None:
+                    room.presence_state.pop(target_id, None)
                     target.role = None
                     target.participant_id = None
                     target.invite_digest = None
+                    room.broadcast("participant.remove",
+                                   {"participantId": target_id}, "relay",
+                                   exclude=conn)
                     target.close()
                 return
             if message_type == "role.set":
@@ -470,12 +490,15 @@ class _Handler(socketserver.BaseRequestHandler):
                 return
             conn.presence_at_ms = now_ms
             # Constructed from bound state; guests cannot claim a role (WSC-007).
-            room.broadcast("presence", {
+            presence_payload = {
                 "participantId": conn.participant_id,
                 "role": conn.role,
                 "displayName": str(payload.get("displayName", ""))[:40],
                 "following": payload.get("following") is not False,
-            }, conn.participant_id, exclude=conn)
+            }
+            room.presence_state[conn.participant_id] = presence_payload
+            room.broadcast("presence", presence_payload,
+                           conn.participant_id, exclude=conn)
             return
 
         if message_type == "ping":

@@ -547,6 +547,76 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(refusal["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
 
+    def test_late_joiner_receives_presence_replay(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        ada = self._guest()
+        ada_id = self._join(ada, secret, name="Ada")
+        self.assertEqual(ada.recv_message(timeout=5)["type"], "join.decided")
+        ada.send_message(make_message(
+            "presence", self.host.room_id, ada_id,
+            {"displayName": "Ada", "following": False}))
+        self.assertEqual(self.host.recv(timeout=5)["type"], "presence")
+        # Host presence is stored too, so Bo learns both without re-sends.
+        self.host.send("presence", {"displayName": "Host", "following": True})
+        bo = self._guest()
+        bo_id = self._join(bo, secret, name="Bo")
+        self.assertEqual(bo.recv_message(timeout=5)["type"], "join.decided")
+        replayed = {}
+        for _ in range(2):
+            seen = bo.recv_message(timeout=5)
+            self.assertEqual(seen["type"], "presence")
+            replayed[seen["from"]] = seen["payload"]
+        self.assertEqual(set(replayed), {ada_id, "host"})
+        self.assertIs(replayed[ada_id]["following"], False)
+        self.assertEqual(replayed[ada_id]["displayName"], "Ada")
+        self.assertNotIn(bo_id, replayed)
+
+    def test_removal_and_disconnect_broadcast_to_peers(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        ada = self._guest()
+        ada_id = self._join(ada, secret, name="Ada")
+        self.assertEqual(ada.recv_message(timeout=5)["type"], "join.decided")
+        bo = self._guest()
+        bo_id = self._join(bo, secret, name="Bo")
+        self.assertEqual(bo.recv_message(timeout=5)["type"], "join.decided")
+
+        # Host removal notifies the remaining guests so presence evicts Bo.
+        self.host.send("participant.remove", {"participantId": bo_id})
+        seen = ada.recv_message(timeout=5)
+        self.assertEqual(seen["type"], "participant.remove")
+        self.assertEqual(seen["payload"]["participantId"], bo_id)
+        bo.close()
+
+        # A plain disconnect broadcasts the same leave signal.
+        cy = self._guest()
+        cy_id = self._join(cy, secret, name="Cy")
+        self.assertEqual(cy.recv_message(timeout=5)["type"], "join.decided")
+        cy.close()
+        seen = ada.recv_message(timeout=5)
+        self.assertEqual(seen["type"], "participant.remove")
+        self.assertEqual(seen["payload"]["participantId"], cy_id)
+        self._wait_for(lambda: cy_id not in self._room().presence_state)
+
+    def test_astral_chat_counts_code_points(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+        # 4000 astral characters: 4000 code points (at the cap) but 8000
+        # UTF-16 units — counted the same on host, relay and guest.
+        guest.send_message(make_message(
+            "chat.post", self.host.room_id, participant_id,
+            {"text": "\U0001f600" * 4000}))
+        chat = self.host.recv(timeout=5)
+        self.assertEqual(chat["type"], "chat.post")
+        self.assertEqual(len(chat["payload"]["text"]), 4000)
+
     def test_unjoined_and_unknown_messages_error_without_disconnect(self):
         guest = self._guest()
         guest.send_message({"v": 1, "type": "bogus.type", "room": self.host.room_id,

@@ -117,15 +117,18 @@ class FakeCollaboration:
                          "requestedAt": 1765000000000}],
             "participants": [{"participantId": "p-3333cccc", "displayName": "Ada",
                               "publicKeyFingerprint": "fp-ada-2",
-                              "role": "viewer", "following": True}],
+                              "role": "viewer", "following": True},
+                             {"participantId": "p-4444dddd", "displayName": "Cy",
+                              "publicKeyFingerprint": "fp-cy",
+                              "role": "viewer", "following": None}],
             "invites": [{"digest": "a" * 64,
                          "url": "http://127.0.0.1:8787/join/room-1#i=secret",
                          "expiresAt": 1765100000000}],
             "chat": [{"participantId": "p-3333cccc", "displayName": "Ada",
-                      "text": "<b>hello room</b>", "ts": 1765000000000,
-                      "seq": 7},
+                      "text": "<b>hello room</b>", "ts": 1765000000000},
                      {"participantId": "host", "displayName": "Host",
-                      "text": "welcome", "ts": 1765000060000, "seq": None}],
+                      "text": "welcome", "ts": 1765000060000}],
+            "chatTruncated": True,
             "events": [],
         }
 
@@ -268,6 +271,8 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertIn("relay operator can read", html)
         # WS-I28: presence following state and escaped chat with pause control.
         self.assertIn("Following host", html)
+        self.assertIn("Following state not reported", html)
+        self.assertIn("most recent 200 messages", html)
         self.assertIn("Chat (2)", html)
         self.assertIn("&lt;b&gt;hello room&lt;/b&gt;", html)
         self.assertNotIn("<b>hello room</b>", html)

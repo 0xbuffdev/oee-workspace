@@ -17,8 +17,9 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from .collab import (
-    GUEST_ROLES, GUEST_ROLE_ORDER, CollabError, MAX_CHAT_CHARS, MAX_INVITE_HOURS,
-    MAX_PARTICIPANTS, MIN_INVITE_HOURS, MIN_PARTICIPANTS, resolve_relay_url,
+    GUEST_ROLES, GUEST_ROLE_ORDER, CollabError, MAX_CHAT_CHARS, MAX_CHAT_MESSAGES,
+    MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS, MIN_PARTICIPANTS,
+    resolve_relay_url,
 )
 
 from . import operations
@@ -988,7 +989,10 @@ class Browser:
             '<p class="text-xs m-0 oee-muted">Everyone in the room can read these '
             'messages, and so can the relay operator in this phase. They are not '
             'saved anywhere; ending the room discards them.</p>'
-            '<label class="inline-flex items-center gap-1.5 py-1 text-xs font-semibold cursor-pointer">'
+            + (f'<p class="text-xs m-0 oee-muted">Showing the most recent '
+               f'{MAX_CHAT_MESSAGES} messages.</p>'
+               if snapshot.get("chatTruncated") else "")
+            + '<label class="inline-flex items-center gap-1.5 py-1 text-xs font-semibold cursor-pointer">'
             '<input type="checkbox" id="collab-chat-pause"> '
             '<span>Pause live updates</span></label>'
             '<div id="collab-chat-log" aria-live="polite" aria-label="Chat messages">'

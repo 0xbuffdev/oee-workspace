@@ -69,7 +69,14 @@ class GuestPageTests(unittest.TestCase):
         self.assertIn('id="presence-list"', body)
         self.assertIn('id="chat-messages"', body)
         self.assertIn('id="chat-pause"', body)
+        self.assertIn('id="following-toggle"', body)
+        self.assertIn("schedulePresence", body)
+        self.assertIn("participant.remove", body)
         self.assertIn('aria-live="polite"', body)
+        # No var declarations anywhere in the guest client.
+        self.assertNotRegex(body, r"(?m)^\s*var\s")
+        # Presence identity comes from the envelope sender, not the payload.
+        self.assertIn("String(message.from", body)
         # Peer text is rendered as text, never injected as HTML.
         self.assertIn("textContent", body)
         self.assertNotIn("innerHTML = ", body)

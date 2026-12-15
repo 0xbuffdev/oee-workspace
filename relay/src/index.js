@@ -46,6 +46,7 @@ export class Room {
     this.rate = new Map();        // WebSocket -> { chatTokens, chatAt, presenceAt }
     this.joinAttempts = [];       // timestamps (ms) of join.request attempts (room cap)
     this.joinByIp = new Map();    // client IP -> join.request timestamps (per-IP cap)
+    this.presenceState = new Map(); // participantId -> last constructed presence payload
   }
 
   async fetch(request) {
@@ -273,7 +274,9 @@ export class Room {
 
     if (type === "chat.post") {
       const text = String(payload.text ?? "");
-      if (text.length > MAX_CHAT_CHARS) {
+      // Code points, matching the host adapter's client-side cap (WSC-007):
+      // UTF-16 length would reject astral text the host already counted.
+      if ([...text].length > MAX_CHAT_CHARS) {
         this.error(ws, roomId, `chat text is limited to ${MAX_CHAT_CHARS} characters`);
         return;
       }
@@ -289,12 +292,16 @@ export class Room {
       if (!this.allowPresence(ws)) return;
       // Presence is constructed from bound state, never forwarded verbatim:
       // a guest cannot claim another role or participant id (WSC-007).
-      this.broadcast(this.stamp(roomId, meta.id, "presence", {
+      const presencePayload = {
         participantId: meta.id,
         role: meta.role,
         displayName: String(payload.displayName ?? "").slice(0, 40),
         following: payload.following !== false,
-      }), ws);
+      };
+      // Kept (session memory only) so late joiners can be replayed the
+      // current presence list at approval (WSC-010).
+      this.presenceState.set(meta.id, presencePayload);
+      this.broadcast(this.stamp(roomId, meta.id, "presence", presencePayload), ws);
       return;
     }
 
@@ -354,6 +361,13 @@ export class Room {
       this.send(target, this.stamp(roomId, "host", "join.decided", {
         decision: "approved", role, participantId: targetId,
       }));
+      // Late-joiner presence replay (WSC-010): the new guest learns who is
+      // already here without anyone re-sending. Session memory only.
+      for (const stored of this.presenceState.values()) {
+        if (stored.participantId !== targetId) {
+          this.send(target, this.stamp(roomId, stored.participantId, "presence", stored));
+        }
+      }
       return;
     }
     if (type === "participant.remove") {
@@ -361,6 +375,7 @@ export class Room {
       const target = this.participants.get(targetId);
       if (target) {
         this.participants.delete(targetId);
+        this.presenceState.delete(targetId);
         // Unbind before closing so nothing further from this connection
         // can be authorized, even if close delivery lags (WSC-006).
         const targetMeta = this.meta.get(target);
@@ -369,6 +384,9 @@ export class Room {
           targetMeta.role = null;
           targetMeta.inviteDigest = null;
         }
+        // Remaining guests drop the departed peer from presence (WSC-010).
+        this.broadcast(this.stamp(roomId, "relay", "participant.remove",
+          { participantId: targetId }), ws);
         try { target.close(); } catch { /* already gone */ }
       }
       return;
@@ -426,6 +444,7 @@ export class Room {
     this.invites.clear();
     this.pending.clear();
     this.participants.clear();
+    this.presenceState.clear();
   }
 
   handleClose(ws) {
@@ -441,8 +460,14 @@ export class Room {
       return;
     }
     if (meta.id) {
+      const wasKnown = this.participants.has(meta.id) || this.pending.has(meta.id);
       this.pending.delete(meta.id);
       this.participants.delete(meta.id);
+      this.presenceState.delete(meta.id);
+      if (wasKnown) {
+        this.broadcast(this.stamp(meta.roomId, "relay", "participant.remove",
+          { participantId: meta.id }), ws);
+      }
     }
   }
 
@@ -521,6 +546,8 @@ function guestJoinPage(connectOrigin) {
        ending the room discards them.</p>
     <label class="pause-label"><input type="checkbox" id="chat-pause">
       <span>Pause announcements</span></label>
+    <label class="pause-label"><input type="checkbox" id="following-toggle" checked>
+      <span>Follow the host</span></label>
     <div id="chat-log" aria-live="polite" aria-label="Chat messages">
       <ol id="chat-messages"></ol>
     </div>
@@ -537,32 +564,36 @@ function guestJoinPage(connectOrigin) {
 <script>
 (function () {
   "use strict";
-  var segments = window.location.pathname.split("/").filter(Boolean);
-  var roomId = segments.length ? segments[segments.length - 1] : "";
-  var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-  var inviteSecret = params.get("i") || "";
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  const roomId = segments.length ? segments[segments.length - 1] : "";
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  let inviteSecret = params.get("i") || "";
   try { window.history.replaceState(null, "", window.location.pathname); } catch (e) { /* address bar cleanup is best effort */ }
-  var form = document.getElementById("join-form");
-  var nameInput = document.getElementById("display-name");
-  var submit = document.getElementById("join-submit");
-  var status = document.getElementById("status");
-  var fingerprint = "";
-  var sessionKeyPair = null;
-  var socket = null;
-  var participantId = "";
-  var role = "";
-  var phase = "preparing";
-  var displayName = "";
-  var following = true;
-  var people = {}; // participantId -> { displayName, role, following }
-  var roomStatus = document.getElementById("room-status");
-  var presenceList = document.getElementById("presence-list");
-  var chatMessages = document.getElementById("chat-messages");
-  var chatLog = document.getElementById("chat-log");
-  var chatPause = document.getElementById("chat-pause");
-  var chatForm = document.getElementById("chat-form");
-  var chatText = document.getElementById("chat-text");
-  var chatSend = document.getElementById("chat-send");
+  const form = document.getElementById("join-form");
+  const nameInput = document.getElementById("display-name");
+  const submit = document.getElementById("join-submit");
+  const status = document.getElementById("status");
+  let fingerprint = "";
+  let sessionKeyPair = null;
+  let socket = null;
+  let participantId = "";
+  let role = "";
+  let phase = "preparing";
+  let displayName = "";
+  let following = true;
+  let people = {}; // participantId -> { displayName, role, following }
+  const roomStatus = document.getElementById("room-status");
+  const presenceList = document.getElementById("presence-list");
+  const chatMessages = document.getElementById("chat-messages");
+  const chatLog = document.getElementById("chat-log");
+  const chatPause = document.getElementById("chat-pause");
+  const chatForm = document.getElementById("chat-form");
+  const chatText = document.getElementById("chat-text");
+  const chatSend = document.getElementById("chat-send");
+  const followingToggle = document.getElementById("following-toggle");
+  let presenceTimer = null;
+  let chatTokens = 5;
+  let chatTokenAt = Date.now();
 
   function setStatus(text) { status.textContent = text; }
   function setRoomStatus(text) { roomStatus.textContent = text; }
@@ -583,33 +614,43 @@ function guestJoinPage(connectOrigin) {
   function renderPresence() {
     // Every peer-supplied string lands via textContent only (WSC-007).
     presenceList.textContent = "";
-    var ids = Object.keys(people);
+    const ids = Object.keys(people);
     ids.sort(function (a, b) {
       function rank(id) { return id === "host" ? 0 : id === participantId ? 1 : 2; }
       return rank(a) - rank(b) ||
         String(people[a].displayName).localeCompare(String(people[b].displayName));
     });
     ids.forEach(function (id) {
-      var person = people[id];
-      var roleLabel = person.role ? person.role.charAt(0).toUpperCase() + person.role.slice(1) : "";
-      var followText = id === "host" ? "Leading" :
+      const person = people[id];
+      const roleLabel = person.role ? person.role.charAt(0).toUpperCase() + person.role.slice(1) : "";
+      const followText = id === "host" ? "Leading" :
         (person.following ? "Following host" : "Not following");
-      var item = document.createElement("li");
+      const item = document.createElement("li");
       item.textContent = senderLabel(id) + " · " + roleLabel + " · " + followText;
       presenceList.appendChild(item);
     });
   }
   function addChat(fromId, text) {
-    var item = document.createElement("li");
-    var name = document.createElement("strong");
+    const item = document.createElement("li");
+    const name = document.createElement("strong");
     name.textContent = senderLabel(fromId);
     item.appendChild(name);
     item.appendChild(document.createTextNode(": " + text));
     chatMessages.appendChild(item);
+    // Bounded like the host panel: keep only the most recent messages.
+    while (chatMessages.children.length > 200) {
+      chatMessages.removeChild(chatMessages.firstChild);
+    }
     chatLog.scrollTop = chatLog.scrollHeight;
   }
   function sendPresence() {
     send("presence", { displayName: displayName, following: following });
+  }
+  function schedulePresence() {
+    // Presence is rate-limited to one per second at the relay; deferring
+    // avoids a silent drop right after the approval-time announcement.
+    if (presenceTimer) clearTimeout(presenceTimer);
+    presenceTimer = setTimeout(sendPresence, 1100);
   }
   function enableRetry() {
     phase = "ready";
@@ -637,8 +678,8 @@ function guestJoinPage(connectOrigin) {
       // request from this tab, and phase 2 signing uses this key pair.
       sessionKeyPair = await crypto.subtle.generateKey(
         { name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
-      var spki = await crypto.subtle.exportKey("spki", sessionKeyPair.publicKey);
-      var digest = await crypto.subtle.digest("SHA-256", spki);
+      const spki = await crypto.subtle.exportKey("spki", sessionKeyPair.publicKey);
+      const digest = await crypto.subtle.digest("SHA-256", spki);
       fingerprint = Array.from(new Uint8Array(digest))
         .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
       document.getElementById("fingerprint").textContent = fingerprint;
@@ -655,7 +696,7 @@ function guestJoinPage(connectOrigin) {
     event.preventDefault();
     if (phase !== "ready") return;
     displayName = nameInput.value.trim();
-    var chars = Array.from(displayName).length;
+    const chars = Array.from(displayName).length;
     if (chars < 1 || chars > 40) {
       setStatus("Display name must be 1–40 characters.");
       nameInput.focus();
@@ -666,7 +707,7 @@ function guestJoinPage(connectOrigin) {
     nameInput.disabled = true;
     submit.textContent = "Waiting for host approval";
     setStatus("Connecting to the session…");
-    var scheme = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const scheme = window.location.protocol === "https:" ? "wss:" : "ws:";
     socket = new WebSocket(scheme + "//" + window.location.host +
       "/rooms/" + encodeURIComponent(roomId));
     socket.addEventListener("open", function () {
@@ -679,7 +720,7 @@ function guestJoinPage(connectOrigin) {
       });
     });
     socket.addEventListener("message", function (event) {
-      var message;
+      let message;
       try { message = JSON.parse(event.data); } catch (e) { return; }
       if (message.type === "join.decided" && message.payload) {
         if (message.payload.decision === "approved") {
@@ -700,10 +741,12 @@ function guestJoinPage(connectOrigin) {
         if (message.payload.role === "viewer" || message.payload.role === "collaborator") {
           role = message.payload.role;
           if (people[participantId]) people[participantId].role = role;
-          if (phase === "approved") { showJoined(); renderPresence(); sendPresence(); }
+          if (phase === "approved") { showJoined(); renderPresence(); schedulePresence(); }
         }
       } else if (message.type === "presence" && message.payload) {
-        var pid = String(message.payload.participantId || message.from || "");
+        // The envelope sender is the identity; payload participantId claims
+        // are ignored (WSC-007) — the relay constructs payloads to match.
+        const pid = String(message.from || "");
         if (pid) {
           people[pid] = {
             displayName: String(message.payload.displayName || pid).slice(0, 40),
@@ -716,13 +759,24 @@ function guestJoinPage(connectOrigin) {
         if (typeof message.payload.text === "string") {
           addChat(String(message.from || ""), message.payload.text);
         }
+      } else if (message.type === "participant.remove" && message.payload) {
+        const removedId = String(message.payload.participantId || "");
+        if (removedId && people[removedId]) {
+          delete people[removedId];
+          renderPresence();
+        }
       } else if (message.type === "room.end") {
         phase = "ended";
-        setRoomStatus("The host ended the session. Closing this page discards this chat.");
+        // The room ending discards the thread and presence (WSC-010).
+        people = {};
+        chatMessages.textContent = "";
+        renderPresence();
+        setRoomStatus("The host ended the session. This chat has been discarded.");
         chatText.disabled = true;
         chatSend.disabled = true;
+        followingToggle.disabled = true;
       } else if (message.type === "error" && message.payload) {
-        var text = String(message.payload.message || "The relay refused this request.");
+        const text = String(message.payload.message || "The relay refused this request.");
         if (phase === "approved" || phase === "ended") {
           setRoomStatus(text);
         } else {
@@ -749,15 +803,30 @@ function guestJoinPage(connectOrigin) {
   chatPause.addEventListener("change", function () {
     chatLog.setAttribute("aria-live", chatPause.checked ? "off" : "polite");
   });
+  followingToggle.addEventListener("change", function () {
+    following = followingToggle.checked;
+    if (people[participantId]) people[participantId].following = following;
+    renderPresence();
+    schedulePresence();
+  });
   chatForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (phase !== "approved") return;
-    var text = chatText.value;
+    const text = chatText.value;
     if (!text.trim()) return;
     if (Array.from(text).length > 4000) {
       setRoomStatus("Messages are limited to 4000 characters.");
       return;
     }
+    // Mirror the relay bucket so the local echo is never relay-dropped.
+    const nowMs = Date.now();
+    chatTokens = Math.min(5, chatTokens + (nowMs - chatTokenAt) / 2000);
+    chatTokenAt = nowMs;
+    if (chatTokens < 1) {
+      setRoomStatus("Sending too quickly — wait a moment and try again.");
+      return;
+    }
+    chatTokens -= 1;
     // The relay excludes the sender from its own broadcast, so the local
     // echo is appended here; relay rejections surface in the room status.
     if (send("chat.post", { text: text })) {
