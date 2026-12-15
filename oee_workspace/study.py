@@ -169,6 +169,132 @@ def next_lesson(course: dict, module: int, lesson: int) -> tuple[int, dict] | No
     return None
 
 
+_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
+_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
+_FENCE_RE = re.compile(r"^\s*```")
+
+
+def _inline_text(value: str) -> str:
+    """Plain text for shared blocks: link labels only, emphasis marks dropped."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", value)
+    return text.replace("**", "").replace("__", "").replace("`", "").strip()
+
+
+def md_blocks(lines) -> list[dict]:
+    """Structured plain-text blocks (WSC-009) from canonical Markdown lines.
+
+    Headings, paragraphs, lists and fenced code only; inline markup is
+    flattened to text. Shared content stays data: guests render every
+    block with textContent (WSC-007), never as HTML.
+    """
+    blocks: list[dict] = []
+    paragraph: list[str] = []
+    items: list[str] | None = None
+    code: list[str] | None = None
+
+    def flush_paragraph() -> None:
+        if paragraph:
+            text = _inline_text(" ".join(paragraph))
+            if text:
+                blocks.append({"kind": "paragraph", "text": text})
+            paragraph.clear()
+
+    def flush_list() -> None:
+        nonlocal items
+        if items:
+            blocks.append({"kind": "list", "items": items})
+        items = None
+
+    for raw in lines:
+        line = str(raw).rstrip("\n").rstrip("\r")
+        if code is not None:
+            if _FENCE_RE.match(line):
+                blocks.append({"kind": "code", "text": "\n".join(code)})
+                code = None
+            else:
+                code.append(line)
+            continue
+        if not line.strip():
+            flush_paragraph()
+            flush_list()
+            continue
+        if _FENCE_RE.match(line):
+            flush_paragraph()
+            flush_list()
+            code = []
+            continue
+        heading = _HEADING_RE.match(line)
+        if heading:
+            flush_paragraph()
+            flush_list()
+            text = _inline_text(heading.group(2))
+            if text:
+                blocks.append({"kind": "heading", "level": len(heading.group(1)),
+                               "text": text})
+            continue
+        item = _LIST_ITEM_RE.match(line)
+        if item:
+            flush_paragraph()
+            if items is None:
+                items = []
+            items.append(_inline_text(item.group(1)))
+            continue
+        if items is not None and line[:1] in (" ", "\t"):
+            items[-1] = _inline_text(items[-1] + " " + line.strip())
+            continue
+        flush_list()
+        paragraph.append(line.strip())
+    if code is not None:
+        blocks.append({"kind": "code", "text": "\n".join(code)})
+    flush_paragraph()
+    flush_list()
+    return blocks
+
+
+def snapshot_blocks(text: str, title: str, start_line: int, bound_lines) -> list[dict]:
+    """Blocks for one lesson's canonical section (WS-I29, WSC-009).
+
+    The section runs from the lesson's signed locator line to the nearest
+    later locator boundary (next lesson/module) or top-level heading.
+    The lesson title becomes the first heading; a repeated title prefix in
+    the section text (the canonical ``N. **Title** — objective`` item) is
+    not duplicated.
+    """
+    heading = {"kind": "heading", "level": 3, "text": _inline_text(title)}
+    lines = text.split("\n")
+    start = start_line - 1
+    if not 0 <= start < len(lines):
+        return [heading]
+    end = len(lines)
+    for bound in bound_lines:
+        candidate = int(bound) - 1
+        if start < candidate < end:
+            end = candidate
+    for index in range(start + 1, len(lines)):
+        found = _HEADING_RE.match(lines[index])
+        if found and len(found.group(1)) <= 2:
+            end = min(end, index)
+            break
+    blocks = md_blocks(lines[start:end])
+    clean_title = heading["text"]
+    prefix = clean_title + " — "
+    if blocks and clean_title:
+        first = blocks[0]
+        if first["kind"] == "paragraph" and first["text"].startswith(prefix):
+            rest = first["text"][len(prefix):].strip()
+            blocks = ([{"kind": "paragraph", "text": rest}] if rest else []) + blocks[1:]
+        elif (first["kind"] == "list" and first["items"]
+              and first["items"][0].startswith(prefix)):
+            items = [first["items"][0][len(prefix):].strip()] + first["items"][1:]
+            items = [item for item in items if item]
+            blocks = ([{"kind": "list", "items": items}] if items else []) + blocks[1:]
+    # The canonical lesson item is a one-entry list (``1. **Title** — …``);
+    # as the lesson's opening prose it reads as a paragraph, not a bullet.
+    if blocks and blocks[0]["kind"] == "list" and len(blocks[0]["items"]) == 1:
+        blocks[0] = {"kind": "paragraph", "text": blocks[0]["items"][0]}
+    return [heading] + blocks
+
+
 class StudyWorkspace:
     """One selected learner root and immutable curriculum release."""
     def __init__(self, root: Path, lock: Path | None = None, store: Path | None = None):
@@ -317,6 +443,53 @@ class StudyWorkspace:
                                                 "module": locator[0], "lesson": locator[1]})
             selected = (module, lesson)
         return {"course": course, "state": state, "revision": revision, "topic": selected}
+
+    def lesson_snapshot(self, code: str, module_number: int,
+                        lesson_number: int) -> dict | None:
+        """Verified-release lesson identity and snapshot for sharing (WSC-009).
+
+        Advisory only: returns None when the canonical section cannot be
+        read or bound to the navigation course digest, so local study
+        never depends on sharing succeeding. The course text comes through
+        the one verified Toolkit reader and is bound to the signed
+        navigation digest before any block is built.
+        """
+        try:
+            document, courses = self._navigation()
+            course = courses.get(code)
+            if course is None:
+                return None
+            module = next((row for row in course["modules"]
+                           if row["number"] == module_number), None)
+            if module is None:
+                return None
+            lesson = next((row for row in module["lessons"]
+                           if row["ordinal"] == lesson_number), None)
+            if lesson is None:
+                return None
+            payload = load_reader().read_pinned_artifact(
+                self.lock, self.store, code, "lesson")
+            text = payload.get("text") if isinstance(payload, dict) else None
+            if not isinstance(text, str) or payload.get("sha256") != course["courseSha256"]:
+                return None
+            bounds = []
+            for row in course["modules"]:
+                bounds.append(row["location"]["line"])
+                for entry in row["lessons"]:
+                    bounds.append(entry["location"]["line"])
+            blocks = snapshot_blocks(text, lesson["title"],
+                                     lesson["location"]["line"], bounds)
+            source = document["source"]
+            focus = {"releaseId": source["releaseId"],
+                     "manifestSha256": source["manifestSha256"],
+                     "course": code, "module": module_number,
+                     "lesson": lesson_number}
+            title = _inline_text(lesson["title"])
+            snapshot = {**focus, "courseSha256": course["courseSha256"],
+                        "title": title, "blocks": blocks}
+            return {"focus": focus, "title": title, "snapshot": snapshot}
+        except Exception:
+            return None
 
     def _save(self, state: dict, revision: str, expected: str) -> str:
         if expected != revision:

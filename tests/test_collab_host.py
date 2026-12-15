@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 import unittest
+from types import SimpleNamespace
 from collections import deque
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -18,8 +19,8 @@ from unittest.mock import patch
 from oee_workspace import cli
 from oee_workspace.browser import Browser
 from oee_workspace.collab import (
-    CollabError, CollaborationManager, _FairLock, invite_url, make_message,
-    sha256_digest,
+    MAX_SNAPSHOT_BYTES, CollabError, CollaborationManager, _FairLock,
+    decoded_size, invite_url, make_message, sha256_digest,
 )
 from oee_workspace.evidence import EvidenceIssue
 
@@ -410,6 +411,183 @@ class ManagerLifecycleTests(unittest.TestCase):
         self.assertEqual(labels["p-2"], "ada (2)")
         self.assertEqual(labels["p-3"], "Bob")
         self.assertEqual(labels["p-4"], "Ada (3)")
+
+
+def _lesson_focus(course="SEF1", module=1, lesson=1):
+    return {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
+            "course": course, "module": module, "lesson": lesson}
+
+
+def _lesson_snapshot(focus, title="Title", text="Objective text."):
+    return {**focus, "courseSha256": "cd" * 32, "title": title,
+            "blocks": [{"kind": "heading", "level": 3, "text": title},
+                       {"kind": "paragraph", "text": text}]}
+
+
+def _wait_sent(session, message_type, timeout=5):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if any(kind == message_type for kind, _ in session.sent):
+            return
+        time.sleep(0.02)
+    raise AssertionError(f"{message_type} was not sent; sent={session.sent!r}")
+
+
+def _sent_of(session, message_type):
+    return [payload for kind, payload in session.sent if kind == message_type]
+
+
+class LessonPublishingTests(unittest.TestCase):
+    """WS-I29: debounced focus/snapshot publishing behind the panel."""
+
+    def test_focus_then_snapshot_once_per_lesson(self):
+        manager, sessions = make_manager(lesson_delay=0.05)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        focus_a = _lesson_focus()
+        manager.note_lesson_view(focus_a, "Alpha", lambda: _lesson_snapshot(focus_a, "Alpha"))
+        _wait_sent(session, "lesson.snapshot")
+        self.assertEqual(_sent_of(session, "lesson.focus"), [focus_a])
+        self.assertEqual(len(_sent_of(session, "lesson.snapshot")), 1)
+        # Same lesson viewed again: nothing is resent.
+        manager.note_lesson_view(focus_a, "Alpha", lambda: _lesson_snapshot(focus_a, "Alpha"))
+        time.sleep(0.3)
+        self.assertEqual(len(_sent_of(session, "lesson.focus")), 1)
+        self.assertEqual(len(_sent_of(session, "lesson.snapshot")), 1)
+        # A different course: focus and its first snapshot.
+        focus_b = _lesson_focus(course="AI1", module=2, lesson=3)
+        manager.note_lesson_view(focus_b, "Beta", lambda: _lesson_snapshot(focus_b, "Beta"))
+        time.sleep(0.3)
+        self.assertEqual(_sent_of(session, "lesson.focus"), [focus_a, focus_b])
+        self.assertEqual(len(_sent_of(session, "lesson.snapshot")), 2)
+        # Back to the first lesson: focus only, snapshot already published.
+        manager.note_lesson_view(focus_a, "Alpha", lambda: _lesson_snapshot(focus_a, "Alpha"))
+        time.sleep(0.3)
+        self.assertEqual(_sent_of(session, "lesson.focus"), [focus_a, focus_b, focus_a])
+        self.assertEqual(len(_sent_of(session, "lesson.snapshot")), 2)
+        shared = manager.snapshot()["lesson"]
+        self.assertEqual(
+            (shared["course"], shared["module"], shared["lesson"], shared["title"]),
+            ("SEF1", 1, 1, "Alpha"))
+        self.assertFalse(manager.snapshot()["lessonPending"])
+
+    def test_debounce_supersedes_unopened_view(self):
+        manager, sessions = make_manager(lesson_delay=0.3)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        focus_a = _lesson_focus()
+        focus_b = _lesson_focus(lesson=2)
+        manager.note_lesson_view(focus_a, "Alpha", lambda: _lesson_snapshot(focus_a, "Alpha"))
+        manager.note_lesson_view(focus_b, "Beta", lambda: _lesson_snapshot(focus_b, "Beta"))
+        time.sleep(0.8)
+        self.assertEqual(_sent_of(session, "lesson.focus"), [focus_b])
+        snapshots = _sent_of(session, "lesson.snapshot")
+        self.assertEqual(len(snapshots), 1)
+        self.assertEqual(snapshots[0]["lesson"], 2)
+
+    def test_view_before_start_flushes_when_ready(self):
+        manager, sessions = make_manager(lesson_delay=0.05)
+        self.addCleanup(manager.shutdown)
+        focus = _lesson_focus()
+        manager.note_lesson_view(focus, "Alpha", lambda: _lesson_snapshot(focus, "Alpha"))
+        manager.start()
+        wait_status(manager, "ready")
+        _wait_sent(sessions[0], "lesson.snapshot")
+        self.assertEqual(_sent_of(sessions[0], "lesson.focus"), [focus])
+
+    def test_room_end_clears_published_marks(self):
+        manager, sessions = make_manager(lesson_delay=0.05)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        focus = _lesson_focus()
+        manager.note_lesson_view(focus, "Alpha", lambda: _lesson_snapshot(focus, "Alpha"))
+        _wait_sent(sessions[0], "lesson.snapshot")
+        sessions[0].incoming.append(make_message("room.end", "room-test-1", "host", {}))
+        wait_status(manager, "ended")
+        self.assertIsNone(manager.snapshot()["lesson"])
+        manager.start()
+        wait_status(manager, "ready")
+        fresh = sessions[-1]
+        self.assertIsNot(fresh, sessions[0])
+        manager.note_lesson_view(focus, "Alpha", lambda: _lesson_snapshot(focus, "Alpha"))
+        _wait_sent(fresh, "lesson.snapshot")
+        self.assertEqual(_sent_of(fresh, "lesson.focus"), [focus])
+
+    def test_failed_snapshot_build_still_sends_focus(self):
+        manager, sessions = make_manager(lesson_delay=0.05)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        focus = _lesson_focus()
+        manager.note_lesson_view(focus, "Alpha", lambda: None)
+        _wait_sent(sessions[0], "lesson.focus")
+        time.sleep(0.3)
+        self.assertEqual(_sent_of(sessions[0], "lesson.snapshot"), [])
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["lesson"]["course"], "SEF1")
+        self.assertTrue(snapshot["lessonPending"])
+
+    def test_oversize_snapshot_truncated_to_cap(self):
+        manager, sessions = make_manager(lesson_delay=0.05)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        focus = _lesson_focus()
+
+        def build():
+            return _lesson_snapshot(focus, "Alpha", "x" * 300_000)
+
+        manager.note_lesson_view(focus, "Alpha", build)
+        _wait_sent(sessions[0], "lesson.snapshot")
+        payload = _sent_of(sessions[0], "lesson.snapshot")[0]
+        message = make_message("lesson.snapshot", "room-test-1", "host", payload)
+        self.assertLessEqual(decoded_size(message), MAX_SNAPSHOT_BYTES)
+        self.assertIn("truncated", payload["blocks"][-1]["text"])
+
+
+class BrowserLessonHookTests(unittest.TestCase):
+    """The topic-view hook records focus only with a manager and identity."""
+
+    def _browser(self, manager):
+        study = SimpleNamespace(
+            lesson_snapshot=lambda code, m, l: {"snapshot": {"blocks": []}})
+        return SimpleNamespace(
+            server=SimpleNamespace(collaboration=manager), study=lambda: study)
+
+    def test_no_manager_is_a_silent_noop(self):
+        browser = self._browser(None)
+        Browser._note_lesson_view(
+            browser, "SEF1", 1, 1,
+            {"source": {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32}},
+            {"title": "First"})
+
+    def test_incomplete_identity_records_nothing(self):
+        calls = []
+        manager = SimpleNamespace(note_lesson_view=lambda *args: calls.append(args))
+        browser = self._browser(manager)
+        Browser._note_lesson_view(browser, "SEF1", 1, 1, {"source": {}}, {"title": "First"})
+        self.assertEqual(calls, [])
+
+    def test_focus_and_builder_recorded(self):
+        calls = []
+        manager = SimpleNamespace(note_lesson_view=lambda *args: calls.append(args))
+        browser = self._browser(manager)
+        Browser._note_lesson_view(
+            browser, "SEF1", 1, 1,
+            {"source": {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32}},
+            {"title": "First"})
+        self.assertEqual(len(calls), 1)
+        focus, title, build = calls[0]
+        self.assertEqual(focus, {
+            "releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
+            "course": "SEF1", "module": 1, "lesson": 1})
+        self.assertEqual(title, "First")
+        self.assertEqual(build(), {"blocks": []})
 
 
 class ShareCommandTests(unittest.TestCase):

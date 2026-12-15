@@ -722,6 +722,31 @@ class Browser:
             invalid("Start collaboration before using this panel.", "WSB001")
         return manager
 
+    def _note_lesson_view(self, code, module_number, lesson_number, state, lesson):
+        """Offer this topic to lesson following (WS-I29, WSC-009).
+
+        Recording is synchronous and cheap; the verified-release snapshot
+        is built later on the manager's own thread, so topic renders —
+        prefetches included — never wait on the relay or the release read.
+        """
+        manager = getattr(self.server, "collaboration", None)
+        if manager is None:
+            return
+        source = state.get("source") or {}
+        focus = {
+            "releaseId": source.get("releaseId", ""),
+            "manifestSha256": source.get("manifestSha256", ""),
+            "course": code, "module": module_number, "lesson": lesson_number,
+        }
+        if not focus["releaseId"] or not focus["manifestSha256"]:
+            return
+
+        def build():
+            result = self.study().lesson_snapshot(code, module_number, lesson_number)
+            return result["snapshot"] if result else None
+
+        manager.note_lesson_view(focus, lesson.get("title", ""), build)
+
     @staticmethod
     def _collab_int(value, label, low, high):
         try:
@@ -961,6 +986,24 @@ class Browser:
             f'In the room ({len(participants) + 1})</h2>'
             f'<ul class="list-none m-0 p-0 space-y-2">{people_rows}</ul></section>')
 
+        shared_lesson = snapshot.get("lesson") or {}
+        if shared_lesson.get("course"):
+            lesson_detail = (
+                f'Guests who follow you see <strong>{esc(shared_lesson["course"])} · '
+                f'{esc(str(shared_lesson.get("module")))}.'
+                f'{esc(str(shared_lesson.get("lesson")))}'
+                f' — {esc(shared_lesson.get("title") or "")}</strong>. '
+                'Guests can unfollow without affecting your study.')
+        elif snapshot.get("lessonPending"):
+            lesson_detail = "Sharing the lesson you are viewing…"
+        else:
+            lesson_detail = ("Not sharing a lesson yet. Open any topic and guests who "
+                             "follow you will see it here.")
+        lesson_panel = (
+            '<section class="oee-panel p-4 space-y-2" aria-labelledby="collab-lesson-heading">'
+            '<h2 id="collab-lesson-heading" class="text-sm font-bold m-0">Current lesson</h2>'
+            f'<p class="text-xs m-0 oee-muted">{lesson_detail}</p></section>')
+
         chat_entries = snapshot.get("chat") or []
         chat_rows = ""
         for entry in chat_entries:
@@ -1020,7 +1063,7 @@ class Browser:
                 '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 'Invite-only study room</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Collaboration</h1></div>'
-                + disclosure + invites_panel + pending_panel + people_panel + chat_panel + end_panel
+                + disclosure + invites_panel + pending_panel + people_panel + lesson_panel + chat_panel + end_panel
                 + '</div>')
         return "Collaboration", body
 
@@ -1854,6 +1897,7 @@ class Browser:
                 + '<div class="flex-1 min-w-0 space-y-4">'
                 + top_bar + header + study_panel + resources_panel + bottom_bar
                 + '</div></div>')
+        self._note_lesson_view(code, module_number, lesson_number, state, lesson)
         return lesson["title"], body
 
     def resources(self, locator, source) -> str:

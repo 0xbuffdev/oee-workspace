@@ -305,7 +305,7 @@ def read_pinned_artifact(lock: Path, store: Path | None, course: str | None, ope
 
 def _read_pinned_artifact_uncached(lock: Path, store: Path | None, course: str | None, operation: str) -> dict:
     """Call only the installed first-party Toolkit release consumer (no Git)."""
-    if operation not in ("export", "assessment-context", "manifest", "navigation"):
+    if operation not in ("export", "assessment-context", "manifest", "navigation", "lesson"):
         raise PinnedSourceError("invalid_reference", "unsupported Toolkit operation")
     if (course is None and operation not in ("navigation", "manifest")
             or course is not None and (not isinstance(course, str) or not CODE.fullmatch(course))

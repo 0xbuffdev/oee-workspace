@@ -81,6 +81,23 @@ class GuestPageTests(unittest.TestCase):
         self.assertIn("textContent", body)
         self.assertNotIn("innerHTML = ", body)
 
+    def test_guest_client_renders_shared_lessons(self):
+        self.assertIsNotNone(self.result, self.stderr)
+        body = self.result["body"]
+        # Lesson following is the WS-I29 phase 1 surface.
+        self.assertIn('id="lesson-body"', body)
+        self.assertIn('id="lesson-list"', body)
+        self.assertIn('id="lesson-status"', body)
+        self.assertIn('"lesson.focus"', body)
+        self.assertIn('"lesson.snapshot"', body)
+        self.assertIn("showLesson", body)
+        self.assertIn("renderLessonList", body)
+        # Only host-stamped lesson messages are followed, and blocks
+        # render as text, never as page HTML (WSC-007/WSC-009).
+        self.assertIn('message.from === "host"', body)
+        self.assertIn("createElement", body)
+        self.assertNotIn("innerHTML", body)
+
     def test_nothing_persisted_and_secret_not_embedded(self):
         self.assertIsNotNone(self.result, self.stderr)
         body = self.result["body"]

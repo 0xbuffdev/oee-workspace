@@ -10,6 +10,9 @@ const MAX_MESSAGE_BYTES = 64 * 1024;
 const MAX_SNAPSHOT_BYTES = 256 * 1024;
 const MAX_CHAT_CHARS = 4000;
 const HOST_GRACE_MS = 60_000;
+// Latest-snapshot-per-lesson retention for late joiners (WSC-009), session
+// memory only; the focused lesson is never evicted under another.
+const MAX_LESSONS = 32;
 
 const HOST_ONLY = new Set([
   "room.create", "invite.register", "join.decided", "lesson.focus",
@@ -19,6 +22,62 @@ const HOST_ONLY = new Set([
 
 function sizeLimit(type) {
   return type === "lesson.snapshot" ? MAX_SNAPSHOT_BYTES : MAX_MESSAGE_BYTES;
+}
+
+// Lesson identity (WSC-009): exact release/manifest/course locators. The
+// relay validates and reconstructs payloads; host-supplied extras never
+// pass (WSC-007), and snapshot text stays untrusted on every client.
+function lessonIdentity(payload) {
+  if (!payload || typeof payload !== "object") return null;
+  const { releaseId, manifestSha256, course, module, lesson } = payload;
+  if (typeof releaseId !== "string" || !releaseId || releaseId.length > 64) return null;
+  if (typeof manifestSha256 !== "string" || !/^[0-9a-f]{64}$/i.test(manifestSha256)) return null;
+  if (typeof course !== "string" || !course || course.length > 32) return null;
+  if (!Number.isInteger(module) || module < 1 || module > 10000) return null;
+  if (!Number.isInteger(lesson) || lesson < 1 || lesson > 10000) return null;
+  return {
+    releaseId, manifestSha256: manifestSha256.toLowerCase(), course,
+    module, lesson,
+  };
+}
+
+function cleanLessonBlock(block) {
+  if (!block || typeof block !== "object") return null;
+  if (block.kind === "heading") {
+    if (!Number.isInteger(block.level) || block.level < 1 || block.level > 6) return null;
+    if (typeof block.text !== "string" || block.text.length > 1000) return null;
+    return { kind: "heading", level: block.level, text: block.text };
+  }
+  if (block.kind === "paragraph" || block.kind === "code") {
+    if (typeof block.text !== "string" || block.text.length > 32000) return null;
+    return { kind: block.kind, text: block.text };
+  }
+  if (block.kind === "list") {
+    if (!Array.isArray(block.items) || block.items.length > 128) return null;
+    if (!block.items.every((item) => typeof item === "string" && item.length <= 2000)) return null;
+    return { kind: "list", items: [...block.items] };
+  }
+  return null;
+}
+
+function lessonSnapshotPayload(payload) {
+  const identity = lessonIdentity(payload);
+  if (!identity) return null;
+  if (typeof payload.courseSha256 !== "string"
+      || !/^[0-9a-f]{64}$/i.test(payload.courseSha256)) return null;
+  if (typeof payload.title !== "string" || payload.title.length > 1000) return null;
+  if (!Array.isArray(payload.blocks) || payload.blocks.length > 512) return null;
+  const blocks = payload.blocks.map(cleanLessonBlock);
+  if (blocks.some((block) => block === null)) return null;
+  return {
+    ...identity, courseSha256: payload.courseSha256.toLowerCase(),
+    title: payload.title, blocks,
+  };
+}
+
+function lessonKeyOf(identity) {
+  return [identity.releaseId, identity.manifestSha256, identity.course,
+    identity.module, identity.lesson].join("|");
 }
 
 async function sha256Hex(value) {
@@ -47,6 +106,8 @@ export class Room {
     this.joinAttempts = [];       // timestamps (ms) of join.request attempts (room cap)
     this.joinByIp = new Map();    // client IP -> join.request timestamps (per-IP cap)
     this.presenceState = new Map(); // participantId -> last constructed presence payload
+    this.lessonFocus = null;        // last validated lesson.focus payload
+    this.lessonSnapshots = new Map(); // lessonKey -> last validated lesson.snapshot payload
   }
 
   async fetch(request) {
@@ -368,6 +429,15 @@ export class Room {
           this.send(target, this.stamp(roomId, stored.participantId, "presence", stored));
         }
       }
+      // Late-joiner lesson replay (WSC-009): focus first, then every stored
+      // snapshot, so the guest lands on the host's current lesson without
+      // the host re-sending anything. Session memory only.
+      if (this.lessonFocus) {
+        this.send(target, this.stamp(roomId, "host", "lesson.focus", this.lessonFocus));
+      }
+      for (const snapshot of this.lessonSnapshots.values()) {
+        this.send(target, this.stamp(roomId, "host", "lesson.snapshot", snapshot));
+      }
       return;
     }
     if (type === "participant.remove") {
@@ -422,8 +492,43 @@ export class Room {
       await this.ctx.storage.deleteAlarm();
       return;
     }
-    // lesson.focus, lesson.snapshot, note.data, file.offer, file.chunk:
-    // host-published content forwarded to participants (WSC-006/009/011/012).
+    if (type === "lesson.focus") {
+      const identity = lessonIdentity(payload);
+      if (!identity) {
+        this.error(ws, roomId, "invalid lesson focus");
+        return;
+      }
+      // Kept (session memory only) so late joiners land on the current
+      // lesson at approval (WSC-009).
+      this.lessonFocus = identity;
+      this.broadcast(this.stamp(roomId, "host", type, identity), ws);
+      return;
+    }
+    if (type === "lesson.snapshot") {
+      const snapshot = lessonSnapshotPayload(payload);
+      if (!snapshot) {
+        this.error(ws, roomId, "invalid lesson snapshot");
+        return;
+      }
+      // Latest snapshot per lesson (WSC-009); bounded and never evicting
+      // the focused lesson out from under late joiners.
+      const key = lessonKeyOf(snapshot);
+      this.lessonSnapshots.delete(key);
+      this.lessonSnapshots.set(key, snapshot);
+      while (this.lessonSnapshots.size > MAX_LESSONS) {
+        let evict = this.lessonSnapshots.keys().next().value;
+        if (this.lessonFocus && evict === lessonKeyOf(this.lessonFocus)) {
+          for (const candidate of this.lessonSnapshots.keys()) {
+            if (candidate !== evict) { evict = candidate; break; }
+          }
+        }
+        this.lessonSnapshots.delete(evict);
+      }
+      this.broadcast(this.stamp(roomId, "host", type, snapshot), ws);
+      return;
+    }
+    // note.data, file.offer, file.chunk: host-published content forwarded
+    // to participants (WSC-006/011/012).
     this.broadcast(this.stamp(roomId, "host", type, payload), ws);
   }
 
@@ -445,6 +550,8 @@ export class Room {
     this.pending.clear();
     this.participants.clear();
     this.presenceState.clear();
+    this.lessonFocus = null;
+    this.lessonSnapshots.clear();
   }
 
   handleClose(ws) {
@@ -513,6 +620,10 @@ function guestJoinPage(connectOrigin) {
   #status, #room-status { font-size: 0.9rem; min-height: 1.4em; }
   h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
   #presence-list, #chat-messages { margin: 0.5rem 0; padding-left: 1.25rem; }
+  #lesson-list { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #lesson-list button { margin: 0; }
+  #lesson-body { overflow-wrap: anywhere; }
+  #lesson-body pre { overflow-x: auto; background: #f6f6f4; padding: 0.75rem; border-radius: 8px; }
   #chat-log { max-height: 16rem; overflow-y: auto; border: 1px solid #d8d8d2; border-radius: 8px; padding: 0.75rem; }
   #chat-messages li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
   .pause-label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
@@ -540,6 +651,10 @@ function guestJoinPage(connectOrigin) {
     <p id="room-status" role="status"></p>
     <h3>People in this room</h3>
     <ul id="presence-list"></ul>
+    <h3>Current lesson</h3>
+    <p id="lesson-status" role="status">Waiting for the host to open a lesson…</p>
+    <ul id="lesson-list"></ul>
+    <article id="lesson-body" aria-label="Shared lesson"></article>
     <h3>Chat</h3>
     <p class="notice">Everyone in the room can read these messages, and so can
        the relay operator in this phase. Messages are not saved; the host
@@ -591,6 +706,13 @@ function guestJoinPage(connectOrigin) {
   const chatText = document.getElementById("chat-text");
   const chatSend = document.getElementById("chat-send");
   const followingToggle = document.getElementById("following-toggle");
+  const lessonStatus = document.getElementById("lesson-status");
+  const lessonList = document.getElementById("lesson-list");
+  const lessonBody = document.getElementById("lesson-body");
+  // Host-published snapshots (untrusted text, WSC-007): key -> payload.
+  const lessons = new Map();
+  let lessonFocusKey = "";
+  let shownLessonKey = "";
   let presenceTimer = null;
   let chatTokens = 5;
   let chatTokenAt = Date.now();
@@ -602,8 +724,9 @@ function guestJoinPage(connectOrigin) {
     document.getElementById("joined").hidden = false;
     document.getElementById("joined-title").textContent = "You are in as " + role;
     document.getElementById("joined-text").textContent =
-      "Presence and chat are live. Lesson following arrives with the next " +
-      "phase; this page stays open while the session runs.";
+      "Presence, chat and lesson following are live. When the host opens a " +
+      "lesson, it appears here while you follow; this page stays open " +
+      "while the session runs.";
   }
   function senderLabel(id) {
     if (people[id]) {
@@ -642,6 +765,92 @@ function guestJoinPage(connectOrigin) {
       chatMessages.removeChild(chatMessages.firstChild);
     }
     chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function lessonKeyFromPayload(p) {
+    return String(p.releaseId) + "|" + String(p.manifestSha256) + "|" +
+      String(p.course) + "|" + String(p.module) + "|" + String(p.lesson);
+  }
+  function validLessonPayload(p) {
+    return Boolean(p) && typeof p === "object" &&
+      typeof p.releaseId === "string" && Boolean(p.releaseId) &&
+      typeof p.manifestSha256 === "string" && Boolean(p.manifestSha256) &&
+      typeof p.course === "string" && Boolean(p.course) &&
+      Number.isInteger(p.module) && Number.isInteger(p.lesson);
+  }
+  function renderLessonList() {
+    lessonList.textContent = "";
+    for (const [key, snap] of lessons) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(snap.course) + " " + String(snap.module) + "." +
+        String(snap.lesson) + (snap.title ? " — " + String(snap.title) : "") +
+        (key === lessonFocusKey ? " (host is here)" : "");
+      if (key === shownLessonKey) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", function () {
+        // Reading another published snapshot unfollows (WSC-009); the
+        // host's own study state is never touched by guest choices.
+        if (following) {
+          following = false;
+          followingToggle.checked = false;
+          if (people[participantId]) people[participantId].following = false;
+          renderPresence();
+          schedulePresence();
+        }
+        showLesson(key);
+      });
+      item.appendChild(button);
+      lessonList.appendChild(item);
+    }
+  }
+  function showLesson(key) {
+    const snap = lessons.get(key);
+    shownLessonKey = key;
+    lessonBody.textContent = "";
+    if (!snap) {
+      lessonStatus.textContent = "Waiting for the host to share this lesson…";
+      renderLessonList();
+      return;
+    }
+    lessonStatus.textContent = "From the host's verified release " +
+      String(snap.releaseId) + " (manifest " +
+      String(snap.manifestSha256).slice(0, 12) + "…).";
+    const head = document.createElement("p");
+    head.className = "eyebrow";
+    head.textContent = String(snap.course) + " · Module " + String(snap.module) +
+      " · Lesson " + String(snap.lesson);
+    lessonBody.appendChild(head);
+    // Every block renders as textContent only (WSC-007): host- or
+    // peer-supplied markup can never become page HTML.
+    const blocks = Array.isArray(snap.blocks) ? snap.blocks : [];
+    for (const block of blocks) {
+      if (!block || typeof block !== "object") continue;
+      if (block.kind === "heading") {
+        const level = Math.min(6, Math.max(2, Number(block.level) || 3));
+        const el = document.createElement("h" + level);
+        el.textContent = String(block.text ?? "");
+        lessonBody.appendChild(el);
+      } else if (block.kind === "paragraph") {
+        const el = document.createElement("p");
+        el.textContent = String(block.text ?? "");
+        lessonBody.appendChild(el);
+      } else if (block.kind === "list" && Array.isArray(block.items)) {
+        const el = document.createElement("ul");
+        for (const itemText of block.items) {
+          const li = document.createElement("li");
+          li.textContent = String(itemText);
+          el.appendChild(li);
+        }
+        lessonBody.appendChild(el);
+      } else if (block.kind === "code") {
+        const pre = document.createElement("pre");
+        const codeEl = document.createElement("code");
+        codeEl.textContent = String(block.text ?? "");
+        pre.appendChild(codeEl);
+        lessonBody.appendChild(pre);
+      }
+    }
+    renderLessonList();
   }
   function sendPresence() {
     send("presence", { displayName: displayName, following: following });
@@ -759,6 +968,33 @@ function guestJoinPage(connectOrigin) {
         if (typeof message.payload.text === "string") {
           addChat(String(message.from || ""), message.payload.text);
         }
+      } else if (message.type === "lesson.focus" && message.payload
+          && message.from === "host") {
+        if (validLessonPayload(message.payload)) {
+          lessonFocusKey = lessonKeyFromPayload(message.payload);
+          if (following) showLesson(lessonFocusKey);
+          else renderLessonList();
+        }
+      } else if (message.type === "lesson.snapshot" && message.payload
+          && message.from === "host") {
+        const p = message.payload;
+        if (validLessonPayload(p) && typeof p.title === "string"
+            && Array.isArray(p.blocks)) {
+          const key = lessonKeyFromPayload(p);
+          lessons.delete(key);
+          lessons.set(key, p);
+          while (lessons.size > 32) {
+            let evict = lessons.keys().next().value;
+            if (evict === lessonFocusKey) {
+              for (const candidate of lessons.keys()) {
+                if (candidate !== lessonFocusKey) { evict = candidate; break; }
+              }
+            }
+            lessons.delete(evict);
+          }
+          if (following) showLesson(lessonFocusKey || key);
+          else renderLessonList();
+        }
       } else if (message.type === "participant.remove" && message.payload) {
         const removedId = String(message.payload.participantId || "");
         if (removedId && people[removedId]) {
@@ -767,9 +1003,17 @@ function guestJoinPage(connectOrigin) {
         }
       } else if (message.type === "room.end") {
         phase = "ended";
-        // The room ending discards the thread and presence (WSC-010).
+        // The room ending discards the thread, presence and shared
+        // lessons (WSC-009/WSC-010).
         people = {};
         chatMessages.textContent = "";
+        lessons.clear();
+        lessonFocusKey = "";
+        shownLessonKey = "";
+        lessonBody.textContent = "";
+        lessonList.textContent = "";
+        lessonStatus.textContent =
+          "The host ended the session; shared lessons were discarded.";
         renderPresence();
         setRoomStatus("The host ended the session. This chat has been discarded.");
         chatText.disabled = true;
@@ -808,6 +1052,8 @@ function guestJoinPage(connectOrigin) {
     if (people[participantId]) people[participantId].following = following;
     renderPresence();
     schedulePresence();
+    // Following again returns to the host's current lesson (WSC-009).
+    if (following && lessonFocusKey) showLesson(lessonFocusKey);
   });
   chatForm.addEventListener("submit", function (event) {
     event.preventDefault();

@@ -50,6 +50,9 @@ MAX_FINGERPRINT_CHARS = 128
 # In-memory chat retained only for the live panel (WSC-010): bounded, never
 # written to disk or logs, and discarded when the room ends.
 MAX_CHAT_MESSAGES = 200
+# Lesson following (WS-I29): topic views settle briefly before the room is
+# told, so hover prefetches that are never opened do not move guests.
+LESSON_PUBLISH_DELAY_SECONDS = 0.8
 HOST_DISPLAY_NAME = "Host"
 GUEST_ROLE_ORDER = ("viewer", "collaborator")
 GUEST_ROLES = frozenset(GUEST_ROLE_ORDER)
@@ -166,6 +169,12 @@ def clean_chat_text(value) -> str:
         return ""
     return "".join(char if (char.isprintable() or char in "\n\t") else " "
                    for char in value)
+
+
+def lesson_key(focus: dict) -> tuple:
+    """Identity of one lesson in a room: release binding plus locator."""
+    return (str(focus.get("releaseId") or ""), str(focus.get("manifestSha256") or ""),
+            str(focus.get("course") or ""), focus.get("module"), focus.get("lesson"))
 
 
 def _clean_participant_id(value) -> str:
@@ -615,7 +624,8 @@ class CollaborationManager:
     def __init__(self, relay_url: str | None = None, *,
                  participant_limit: int = DEFAULT_PARTICIPANTS,
                  invite_hours: int = DEFAULT_INVITE_HOURS,
-                 session_factory=None, on_invite=None, on_event=None):
+                 session_factory=None, on_invite=None, on_event=None,
+                 lesson_delay: float = LESSON_PUBLISH_DELAY_SECONDS):
         if not MIN_PARTICIPANTS <= participant_limit <= MAX_PARTICIPANTS:
             raise CollabError(
                 f"participant limit must be {MIN_PARTICIPANTS}..{MAX_PARTICIPANTS}")
@@ -653,6 +663,17 @@ class CollaborationManager:
         # Panel actions never block the HTTP thread on relay I/O longer
         # than this; the local server stays responsive (WSC-013).
         self._send_timeout = 2.0
+        # Lesson following (WS-I29): the last topic the host viewed, what
+        # this room has already been sent, and the debounce generation.
+        # The view survives room restarts (it is the host's current topic,
+        # not room content); published marks do not.
+        self._lesson_delay = lesson_delay
+        self._lesson_view = None
+        self._lesson_gen = 0
+        self._lesson_focus_sent = None
+        self._lesson_published: set = set()
+        self._lesson_shared = None
+        self._lesson_pending = False
 
     @property
     def status(self) -> str:
@@ -687,6 +708,8 @@ class CollaborationManager:
                 "invites": [dict(row) for row in self._invites.values()],
                 "chat": [dict(row) for row in self._chat],
                 "chatTruncated": self._chat_truncated,
+                "lesson": dict(self._lesson_shared) if self._lesson_shared else None,
+                "lessonPending": self._lesson_pending,
             }
 
     def start(self) -> bool:
@@ -698,6 +721,7 @@ class CollaborationManager:
             self._error = ""
             self._chat = []
             self._chat_truncated = False
+            self._reset_lesson_locked()
             self._stop.clear()
             self._starter = threading.Thread(
                 target=self._start_room, name="oee-collab-start", daemon=True)
@@ -743,6 +767,8 @@ class CollaborationManager:
             # would only consume the relay's one-per-second presence slot.
             # Approvals announce the host instead (see _decide).
             reader.start()
+            # A topic viewed before the room existed is shared now (WS-I29).
+            self._schedule_lesson_publish()
         except Exception as exc:  # relay thread must never die silently
             if session is not None:
                 session.close()
@@ -862,6 +888,7 @@ class CollaborationManager:
                     self._pending.clear()
                     self._participants.clear()
                     self._invites.clear()
+                    self._reset_lesson_locked()
                 return
 
     def _mark_unavailable(self, detail: str) -> None:
@@ -1002,6 +1029,129 @@ class CollaborationManager:
                 "text": cleaned, "ts": _now_ms(),
             })
 
+    def _reset_lesson_locked(self) -> None:
+        """Forget what this room has published (call under ``_lock``).
+
+        The last viewed topic stays recorded so a restarted room re-shares
+        it; only the per-room published marks are room content.
+        """
+        self._lesson_focus_sent = None
+        self._lesson_published.clear()
+        self._lesson_shared = None
+        self._lesson_pending = self._lesson_view is not None
+
+    def note_lesson_view(self, focus: dict, title: str, build_snapshot) -> None:
+        """Record the host's current topic for lesson following (WSC-009).
+
+        Called on every topic render, prefetches included; publication is
+        debounced in ``_publish_lesson_quiet`` so unopened hovers never
+        move the room. Safe before a room exists: the last view is shared
+        once the room is ready. Never raises into local study (WSC-013).
+        """
+        with self._lock:
+            self._lesson_view = (dict(focus), str(title or ""), build_snapshot)
+            self._lesson_pending = True
+            self._lesson_gen += 1
+            gen = self._lesson_gen
+        threading.Thread(target=self._publish_lesson_quiet, args=(gen,),
+                         name="oee-collab-lesson", daemon=True).start()
+
+    def _schedule_lesson_publish(self) -> None:
+        with self._lock:
+            if self._lesson_view is None:
+                return
+            self._lesson_gen += 1
+            gen = self._lesson_gen
+        threading.Thread(target=self._publish_lesson_quiet, args=(gen,),
+                         name="oee-collab-lesson", daemon=True).start()
+
+    def _snapshot_size(self, payload: dict) -> int:
+        return decoded_size({
+            "v": PROTOCOL_VERSION, "type": "lesson.snapshot",
+            "room": self._room_id or "room", "from": "host",
+            "ts": _now_ms(), "payload": payload,
+        })
+
+    def _fit_snapshot(self, payload: dict) -> dict:
+        """Trim trailing blocks until the snapshot fits its wire cap.
+
+        Canonical lesson sections are far below the cap; trimming is the
+        bounded fallback for unexpected formats, and the marker keeps the
+        truncation visible to guests instead of silent. Headroom absorbs
+        timestamp digit variance at send time.
+        """
+        if not isinstance(payload, dict) or not isinstance(payload.get("blocks"), list):
+            return payload
+        limit = MAX_SNAPSHOT_BYTES - 64
+        fitted = {**payload, "blocks": list(payload["blocks"])}
+        dropped = False
+        while fitted["blocks"] and self._snapshot_size(fitted) > limit:
+            fitted["blocks"].pop()
+            dropped = True
+        if dropped:
+            fitted["blocks"].append({
+                "kind": "paragraph",
+                "text": "[Shared lesson text truncated for this phase.]"})
+            while (len(fitted["blocks"]) > 1
+                   and self._snapshot_size(fitted) > limit):
+                fitted["blocks"].pop(-2)
+        return fitted
+
+    def _publish_lesson_quiet(self, gen: int) -> None:
+        """Publish the latest recorded view once topic changes settle.
+
+        Building the snapshot (a verified-release read) happens here, off
+        the HTTP thread, after the debounce confirms this view is still
+        the host's current topic (WSC-009/WSC-013).
+        """
+        if self._stop.wait(self._lesson_delay):
+            return
+        with self._lock:
+            if gen != self._lesson_gen or self._stop.is_set():
+                return
+            view = self._lesson_view
+            session = self._session
+            if view is None or session is None or self._status != "ready":
+                return  # flushed by _start_room once the room is ready
+            focus, title, build = view
+            key = lesson_key(focus)
+            need_focus = key != self._lesson_focus_sent
+            need_snapshot = key not in self._lesson_published
+            if not need_focus and not need_snapshot:
+                self._lesson_pending = False
+                return
+        snapshot = None
+        if need_snapshot:
+            try:
+                snapshot = build() if callable(build) else None
+            except Exception:
+                snapshot = None
+            if snapshot is not None:
+                try:
+                    snapshot = self._fit_snapshot(snapshot)
+                except Exception:
+                    snapshot = None
+        try:
+            if need_focus:
+                session.send("lesson.focus", focus)
+            if need_snapshot and snapshot is not None:
+                session.send("lesson.snapshot", snapshot)
+        except Exception:
+            return  # advisory; the next topic view retries
+        with self._lock:
+            if need_focus:
+                self._lesson_focus_sent = key
+            if need_snapshot and snapshot is not None:
+                self._lesson_published.add(key)
+            if need_focus or (need_snapshot and snapshot is not None):
+                self._lesson_shared = {
+                    "course": focus.get("course"), "module": focus.get("module"),
+                    "lesson": focus.get("lesson"), "title": title}
+            if gen == self._lesson_gen:
+                self._lesson_pending = (
+                    key != self._lesson_focus_sent
+                    or key not in self._lesson_published)
+
     def remove(self, participant_id: str) -> None:
         participant_id = _clean_participant_id(participant_id)
         with self._lock:
@@ -1062,6 +1212,7 @@ class CollaborationManager:
             self._invites.clear()
             self._chat = []
             self._chat_truncated = False
+            self._reset_lesson_locked()
             session = self._session
             self._session = None
             reader = self._reader

@@ -200,7 +200,8 @@ class LiveInteropTests(unittest.TestCase):
 
         # Host-published lesson focus reaches the viewer.
         self.host.send("lesson.focus", {
-            "releaseId": "2026.12.1", "course": "SEF1", "module": 1, "lesson": 1})
+            "releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
+            "course": "SEF1", "module": 1, "lesson": 1})
         focus = guest.recv_message(timeout=5)
         self.assertEqual(focus["type"], "lesson.focus")
         self.assertEqual(focus["payload"]["lesson"], 1)
@@ -290,7 +291,8 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(created["type"], "room.created")
         legit.send_message(make_message(
             "lesson.focus", self.host.room_id, "host",
-            {"course": "SEF1", "module": 1, "lesson": 2}))
+            {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
+             "course": "SEF1", "module": 1, "lesson": 2}))
         focus = guest.recv_message(timeout=5)
         self.assertEqual(focus["type"], "lesson.focus")
         legit.close()
@@ -572,6 +574,109 @@ class LiveInteropTests(unittest.TestCase):
         self.assertIs(replayed[ada_id]["following"], False)
         self.assertEqual(replayed[ada_id]["displayName"], "Ada")
         self.assertNotIn(bo_id, replayed)
+
+    def _lesson_focus(self, course="SEF1", module=1, lesson=1):
+        return {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
+                "course": course, "module": module, "lesson": lesson}
+
+    def _lesson_snapshot(self, focus, title="Title"):
+        return {**focus, "courseSha256": "cd" * 32, "title": title,
+                "blocks": [{"kind": "heading", "level": 3, "text": title},
+                           {"kind": "paragraph", "text": "Objective text."}]}
+
+    def _recv_types(self, conn, count, timeout=5):
+        seen = []
+        deadline = time.time() + timeout
+        while len(seen) < count and time.time() < deadline:
+            message = conn.recv_message(
+                timeout=max(0.05, deadline - time.time()))
+            if message is not None:
+                seen.append(message)
+        return seen
+
+    def test_lesson_following_and_late_joiner_replay(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest1 = self._guest()
+        self._join(guest1, secret)
+        self.assertEqual(guest1.recv_message(timeout=5)["type"], "join.decided")
+        focus_a = self._lesson_focus()
+        snap_a = self._lesson_snapshot(focus_a, "Alpha")
+        focus_b = self._lesson_focus(course="AI1", module=2, lesson=3)
+        snap_b = self._lesson_snapshot(focus_b, "Beta")
+        self.host.send("lesson.focus", focus_a)
+        self.host.send("lesson.snapshot", snap_a)
+        self.host.send("lesson.focus", focus_b)
+        self.host.send("lesson.snapshot", snap_b)
+        got = self._recv_types(guest1, 4)
+        self.assertEqual([m["type"] for m in got],
+                         ["lesson.focus", "lesson.snapshot",
+                          "lesson.focus", "lesson.snapshot"])
+        self.assertEqual(got[1]["payload"]["title"], "Alpha")
+        self.assertEqual(got[3]["payload"]["course"], "AI1")
+        # A late joiner receives the current focus plus every stored
+        # snapshot without the host re-sending (WSC-009).
+        guest2 = self._guest()
+        self._join(guest2, secret)
+        self.assertEqual(guest2.recv_message(timeout=5)["type"], "join.decided")
+        replay = self._recv_types(guest2, 3)
+        self.assertEqual([m["type"] for m in replay],
+                         ["lesson.focus", "lesson.snapshot", "lesson.snapshot"])
+        self.assertEqual(replay[0]["payload"]["course"], "AI1")
+        self.assertEqual(replay[0]["payload"]["lesson"], 3)
+        self.assertEqual({m["payload"]["title"] for m in replay[1:]},
+                         {"Alpha", "Beta"})
+
+    def test_guest_cannot_publish_lessons(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+        guest.send_message(make_message(
+            "lesson.focus", self.host.room_id, participant_id,
+            self._lesson_focus()))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+        # Nothing was stored for late joiners either.
+        guest2 = self._guest()
+        self._join(guest2, secret)
+        self.assertEqual(guest2.recv_message(timeout=5)["type"], "join.decided")
+        self.assertIsNone(guest2.recv_message(timeout=0.5))
+
+    def test_invalid_lesson_payloads_rejected_and_reconstructed(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+        # Focus without the manifest binding is refused, not forwarded.
+        self.host.send("lesson.focus", {
+            "releaseId": "2026.12.1", "course": "SEF1", "module": 1, "lesson": 1})
+        self.assertEqual(self.host.recv(timeout=5)["type"], "error")
+        self.assertIsNone(guest.recv_message(timeout=0.5))
+        # A snapshot whose blocks are not structured blocks is refused.
+        bad = self._lesson_snapshot(self._lesson_focus(), "Alpha")
+        bad["blocks"] = "not-blocks"
+        self.host.send("lesson.snapshot", bad)
+        self.assertEqual(self.host.recv(timeout=5)["type"], "error")
+        self.assertIsNone(guest.recv_message(timeout=0.5))
+        # Valid messages are reconstructed field by field: extras drop.
+        focus = self._lesson_focus()
+        self.host.send("lesson.focus", {**focus, "role": "claimed-host"})
+        seen_focus = guest.recv_message(timeout=5)
+        self.assertEqual(seen_focus["payload"], focus)
+        snapshot = self._lesson_snapshot(focus, "Alpha")
+        snapshot["blocks"] = [
+            {"kind": "paragraph", "text": "hi", "html": "<b>x</b>"}]
+        self.host.send("lesson.snapshot", snapshot)
+        seen_snapshot = guest.recv_message(timeout=5)
+        self.assertEqual(seen_snapshot["payload"]["blocks"],
+                         [{"kind": "paragraph", "text": "hi"}])
+        self.assertNotIn("html", seen_snapshot["payload"]["blocks"][0])
 
     def test_removal_and_disconnect_broadcast_to_peers(self):
         secret = new_secret()

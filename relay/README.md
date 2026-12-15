@@ -7,12 +7,15 @@ reconnect grace) and message payloads are never logged or persisted.
 
 ## Status
 
-Scaffold plus guest client (WS-I27). The relay source, host adapter and
-guest browser client are built and the protocol is tested against an
-independent minimal relay (see `tests/test_collab_protocol.py`). `/join/<room>`
-serves the guest page: it reads the invite secret from the URL fragment,
-generates a room-scoped WebCrypto key pair, sends one `join.request`, and
-waits for the host's approval. Nothing is persisted in the guest browser.
+Room, guest client, presence/chat and lesson following (WS-I26–WS-I29).
+The relay source, host adapter and guest browser client are built and the
+protocol is tested against an independent minimal relay (see
+`tests/test_collab_protocol.py`). `/join/<room>` serves the guest page: it
+reads the invite secret from the URL fragment, generates a room-scoped
+WebCrypto key pair, sends one `join.request`, and waits for the host's
+approval. Approved guests see presence, ephemeral chat and the host's
+current lesson (follow-the-host; the relay replays the latest snapshot per
+lesson to late joiners). Nothing is persisted in the guest browser.
 
 **Not deployed. No learner should be directed to this relay yet.** The
 deployment record below must be complete first (WS-I26 acceptance).
