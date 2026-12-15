@@ -329,13 +329,17 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                                    signed_in=True)[0], 400)
         self.assertEqual(list(self.root.iterdir()), [])
 
+    def course_plan(self, *, preserved=False, exercises=False):
+        return {"root": self.root, "source": {"releaseId": "2026.11.1"},
+                "code": "SEF1", "lock": None, "store": None,
+                "localLockPresent": True, "labs": False, "exercises": exercises,
+                "url": "https://example.invalid/SEF1.md", "notice": "",
+                "entries": ((Path("notes/SEF/SEF1/resources.md"), b"# Resources",
+                             preserved),)}
+
     def test_course_file_preview_holds_the_plan_server_side(self):
         self.sign_in()
-        plan = {"root": self.root, "source": {"releaseId": "2026.11.1"},
-                "code": "SEF1", "lock": None, "store": None,
-                "localLockPresent": True, "labs": False, "exercises": True,
-                "url": "https://example.invalid/SEF1.md", "notice": "",
-                "entries": ((Path("notes/SEF/SEF1/resources.md"), b"# Resources", False),)}
+        plan = self.course_plan(exercises=True)
         with patch("oee_workspace.browser.operations.plan_course", return_value=plan) as planning, \
              patch("oee_workspace.browser.operations.publish_course_plan",
                    return_value=[Path("notes/SEF/SEF1/resources.md")]) as publishing:
@@ -353,6 +357,9 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
 
             rejected = self.submit("course-create", course="SEF1", token="wrong")
             self.assertNotEqual(rejected[0], 303)
+            # A non-ASCII token must not reach compare_digest (which raises).
+            self.assertEqual(self.submit("course-create", course="SEF1",
+                                         token="wröng")[0], 422)
             publishing.assert_not_called()
 
             status, headers, _ = self.submit("course-create", course="SEF1", token=token)
@@ -361,11 +368,7 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
 
     def test_course_file_preview_can_be_cancelled(self):
         self.sign_in()
-        plan = {"root": self.root, "source": {"releaseId": "2026.11.1"},
-                "code": "SEF1", "lock": None, "store": None,
-                "localLockPresent": True, "labs": False, "exercises": False,
-                "url": "https://example.invalid/SEF1.md", "notice": "",
-                "entries": ((Path("notes/SEF/SEF1/resources.md"), b"# Resources", True),)}
+        plan = self.course_plan(preserved=True)
         with patch("oee_workspace.browser.operations.plan_course", return_value=plan):
             self.submit("course-plan", course="SEF1", labs="", exercises="")
             self.assertEqual(self.get("course/SEF1/setup")[0], 200)
@@ -389,15 +392,26 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                          "# Updated")
         self.assertEqual(self.get("notes/SEF%2F%2E%2E%2Foutside.md")[0], 404)
         self.assertIn("SEF/SEF1/resources.md", self.get("notes/filter/resources")[2])
+        recovery = self.root / NOTE_RECOVERY / "draft.md"
+        recovery.parent.mkdir(parents=True, exist_ok=True)
+        recovery.write_text("recovery copy", encoding="utf-8")
+        page = self.get("notes")[2]
+        self.assertNotIn("notes%2F.oee-note-saves", page)
+        self.assertNotIn("recovery copy", page)
 
     def test_evidence_page_shows_required_decision_coverage(self):
         projection = {
             "courses": [{
                 "course": "SEF1", "releaseId": "2026.11.1", "manifestSha256": "a" * 64,
-                "assessments": [{"assessmentId": "SEF1-AS1", "reportedStates": ["met"],
-                                 "attempts": 2,
-                                 "evidencePreparation": {"attemptsWithArtifactReferences": 1,
-                                                         "attemptsWithObservations": 1}}],
+                "assessments": [
+                    {"assessmentId": "SEF1-AS1", "reportedStates": ["met"],
+                     "decisionRecorded": True, "attempts": 2,
+                     "evidencePreparation": {"attemptsWithArtifactReferences": 1,
+                                             "attemptsWithObservations": 1}},
+                    {"assessmentId": "SEF1-AS2", "reportedStates": ["no-evidence"],
+                     "decisionRecorded": False, "attempts": 0,
+                     "evidencePreparation": {"attemptsWithArtifactReferences": 0,
+                                             "attemptsWithObservations": 0}}],
                 "outcomes": [{"outcomeId": "SEF1-O1",
                               "reportedDecisionsByAssessment": {"SEF1-AS1": ["met"]},
                               "outstandingAssessmentIds": ["SEF1-AS2"]}],
@@ -409,7 +423,7 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                    return_value=projection):
             html = browser.Browser(self.server).evidence()[1]
         self.assertIn("Required decision coverage", html)
-        self.assertIn("1/1 assessments with reported decisions", html)
+        self.assertIn("1/2 assessments with reported decisions", html)
         self.assertIn("required decisions outstanding", html)
         self.assertIn("SEF1-O1: SEF1-AS2", html)
         self.assertIn("not mastery", html)

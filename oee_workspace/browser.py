@@ -9,19 +9,17 @@ server-rendered pages in place as progressive enhancement.
 """
 import copy
 from hashlib import sha256
-from hmac import compare_digest
 from html import escape
 from http import HTTPStatus
 from pathlib import Path
 import re
-import secrets
 from urllib.parse import quote, unquote, urlsplit
 
 from . import operations
 from .evidence import COURSE, EvidenceIssue, EvidenceService, invalid, relative_artifact, safe_file
 from .local import (
     NOTE_RECOVERY, NoteSaveConflict, PublicationConflict, PublicationError,
-    exists, real_directory, save_note_at_revision,
+    exists, note_relative, real_directory, save_note_at_revision,
 )
 from .study import StudyWorkspace, markdown_blocks
 
@@ -365,9 +363,14 @@ def note_path(filename: str, suffix: str = ".md") -> Path:
         if suffix == ".md":
             invalid("Provide a relative Markdown path under notes.", "WSC004")
         invalid(f"Provide one {suffix} filename without a folder.", "WSC004")
-    if suffix != ".md" and len(relative.parts) != 1:
+    if suffix == ".md":
+        try:
+            return note_relative(Path("notes") / relative)
+        except PublicationError:
+            invalid("Provide a relative Markdown path under notes.", "WSC004")
+    if len(relative.parts) != 1:
         invalid("Provide one export filename without a folder.", "WSC004")
-    return Path("notes" if suffix == ".md" else "exports") / relative
+    return Path("exports") / relative
 
 
 def read_note(root: Path, relative: Path) -> tuple[bytes, str]:
@@ -474,11 +477,13 @@ class Browser:
                 real_directory(directory, "notes folder")
                 for candidate in sorted(directory.rglob("*.md")):
                     try:
-                        relative = candidate.relative_to(directory).as_posix()
-                        safe_file(self.root, note_path(relative))
+                        relative = candidate.relative_to(directory)
+                        if any(part.startswith(".") for part in relative.parts):
+                            continue
+                        safe_file(self.root, note_path(relative.as_posix()))
                     except (EvidenceIssue, ValueError):
                         continue
-                    names.append(relative)
+                    names.append(relative.as_posix())
         except (EvidenceIssue, OSError, PublicationError):
             pass
         self._note_names_cache = names
@@ -1315,7 +1320,7 @@ class Browser:
 
     def course_setup(self, code: str) -> tuple[str, str] | None:
         """Preview page for one pending course plan; the plan stays server-side."""
-        pending = getattr(self.server, "course_setup", None)
+        pending = self.server.pending_course
         if not pending or pending["plan"]["code"] != code:
             return None
         plan = pending["plan"]
@@ -1931,10 +1936,14 @@ class Browser:
                 f'{self._markdown_preview(row["markdown"])}'
                 '</div></details>')
 
-    def records(self, assessment=None):
+    def status_projection(self):
+        """One validated status projection shared by the evidence views."""
         if "_status_projection" not in self.__dict__:
             self._status_projection = operations.evidence_status(self.root, **self.options)
-        records = self._status_projection["records"]
+        return self._status_projection
+
+    def records(self, assessment=None):
+        records = self.status_projection()["records"]
         if assessment is None:
             return records
         return [row for row in records if row["record"]
@@ -1949,7 +1958,7 @@ class Browser:
             return ""
         blocks = ""
         for item in courses:
-            covered = sum(1 for row in item["assessments"] if row["reportedStates"])
+            covered = sum(1 for row in item["assessments"] if row["decisionRecorded"])
             status = ("all required decisions recorded"
                       if item["allRequiredAssessmentDecisionsRecorded"]
                       else "required decisions outstanding")
@@ -1983,7 +1992,7 @@ class Browser:
             return None
         records = self.records()
         eligible = [row for row in records if row["outcome"] == "valid"]
-        coverage = self.coverage_summary(self._status_projection)
+        coverage = self.coverage_summary(self.status_projection())
         scope = self.server.scope
 
         def decision(row):
@@ -2508,21 +2517,22 @@ class Browser:
             plan = operations.plan_course(
                 self.root, code, labs=form["labs"] == "1",
                 exercises=form["exercises"] == "1", **self.options)
-            self.server.course_setup = {"token": secrets.token_urlsafe(32), "plan": plan}
+            self.server.stage_course_plan(plan)
             return f"course/{code}/setup", ""
         if action == "course-create":
             code = form["course"]
-            pending = getattr(self.server, "course_setup", None)
-            if (not pending or pending["plan"]["code"] != code
-                    or not compare_digest(pending["token"], form["token"])):
+            plan = self.server.take_course_plan(code, form["token"])
+            if plan is None:
                 invalid("preview the course files again before creating them", "WSB001")
-            created = operations.publish_course_plan(pending["plan"])
-            self.server.course_setup = None
+            created = operations.publish_course_plan(plan)
             return f"course/{code}", (
                 f"Created {len(created)} new course file(s); existing learner work preserved.")
         if action == "course-cancel":
-            self.server.course_setup = None
-            return f"course/{form['course']}", "Course file preview cancelled; nothing changed."
+            code = form["course"]
+            if not COURSE.fullmatch(code):
+                invalid("Choose a course from the curriculum.", "WSB001")
+            self.server.pending_course = None
+            return f"course/{code}", "Course file preview cancelled; nothing changed."
         if action in ("select", "activity", "link"):
             study = self.study()
             if action == "select":
