@@ -105,7 +105,6 @@ def launch_local(selection: dict, start_local, *, open_browser=None) -> dict:
 
 def serve_workspace(destination: Path, runtime: Path, *, create: bool,
                     announce, report, open_browser=None, on_ready=None,
-                    collaboration: dict | None = None,
                     launch_browser: bool = True) -> None:
     """Verify one selection and serve it in the foreground until stopped."""
     try:
@@ -115,7 +114,7 @@ def serve_workspace(destination: Path, runtime: Path, *, create: bool,
     try:
         with listener:
             selection = prepare_workspace(destination, runtime, create=create)
-            code = listener.activate(selection, collaboration=collaboration)
+            code = listener.activate(selection)
             url = local_url(listener.origin + "/")
             if on_ready is not None:
                 on_ready(selection["root"])
