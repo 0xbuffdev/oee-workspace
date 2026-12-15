@@ -283,89 +283,6 @@ def open_workspace(args) -> None:
                     report=lambda message: print(message, flush=True), on_ready=on_ready)
 
 
-def _terminal_safe(text: object, limit: int = 120) -> str:
-    """Untrusted peer text for the host console: printable characters only."""
-    cleaned = "".join(char if char.isprintable() else " " for char in str(text))
-    return cleaned[:limit]
-
-
-def share_room(args) -> None:
-    """Start the local session and an invite-only room (WSC-001, WS-I27).
-
-    The local session starts exactly like ``open`` (folder choice, pairing
-    code, browser); collaboration creation then runs on the manager's own
-    thread, the invitation is printed here and shown in the browser panel,
-    and approvals happen in that panel. A relay failure never touches local
-    study (WSC-013), and stopping the local session ends the room.
-    """
-    from .collab import (
-        CollabError, MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS,
-        MIN_PARTICIPANTS, resolve_relay_url,
-    )
-    from .launcher import serve_workspace
-
-    try:
-        relay = resolve_relay_url(getattr(args, "relay", None))
-    except CollabError as exc:
-        incomplete(f"collaboration unavailable: {_terminal_safe(exc)} "
-                   "Your local workspace is unaffected.", "WSC003")
-    participants = getattr(args, "participants", 12)
-    expiry_hours = getattr(args, "expiry_hours", 24)
-    if not MIN_PARTICIPANTS <= participants <= MAX_PARTICIPANTS:
-        incomplete(f"participant limit must be {MIN_PARTICIPANTS}-{MAX_PARTICIPANTS}.",
-                   "WSC003")
-    if not MIN_INVITE_HOURS <= expiry_hours <= MAX_INVITE_HOURS:
-        incomplete(f"invitation expiry must be {MIN_INVITE_HOURS}-{MAX_INVITE_HOURS} hours.",
-                   "WSC003")
-    runtime = getattr(args, "runtime", None)
-    if runtime is None:
-        incomplete("Run the installed oee-workspace command.", "WSC003")
-    if not sys.stderr.isatty():
-        incomplete("start collaboration from an interactive terminal to receive the "
-                   "one-time code", "WSC003")
-
-    def announce(url, code):
-        print(f"Workspace URL: {url}", flush=True)
-        print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
-        print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
-        print("Pairing opens the Collaboration panel. The invitation link "
-              "prints here when the room is ready.", flush=True)
-
-    def on_ready(root):
-        from .command import remember
-        remember(runtime, root)
-
-    def on_invite(url, room_id, relay_url):
-        print("Collaboration session started.", flush=True)
-        print(f"Relay: {_terminal_safe(relay_url, 200)}", flush=True)
-        print(f"Room: {_terminal_safe(room_id, 200)}", flush=True)
-        print(f"Invitation (share privately; expires in {expiry_hours}h): "
-              f"{_terminal_safe(url, 500)}", flush=True)
-        print("The relay operator can read chat and shared lessons in this phase.",
-              flush=True)
-        print("Approvals happen in the browser Collaboration panel. "
-              "Use Ctrl+C or Stop Workspace to end the session.", flush=True)
-
-    def on_event(kind, payload):
-        if kind == "join.request":
-            print(f"Join request in the Collaboration panel: "
-                  f"{_terminal_safe(payload.get('displayName', ''), 40)} "
-                  f"key {_terminal_safe(payload.get('publicKeyFingerprint', ''), 16)}",
-                  flush=True)
-        elif kind == "error":
-            print(f"[error] {_terminal_safe(payload.get('message', ''))}", flush=True)
-
-    serve_workspace(
-        args.dest, runtime, create=args.create, announce=announce,
-        report=lambda message: print(message, flush=True), on_ready=on_ready,
-        launch_browser=not getattr(args, "no_browser", False),
-        collaboration={"relay": relay, "participants": participants,
-                       "expiry_hours": expiry_hours, "start": True,
-                       "landing": "collaboration",
-                       "on_invite": on_invite, "on_event": on_event})
-
-
-
 class BuildVersion(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         from .command import version
@@ -520,20 +437,6 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
                                 help="UUID to include; repeat for additional attempts")
     export_command.set_defaults(run=export)
 
-    share = commands.add_parser(
-        "share",
-        help="start the local session and an invite-only collaboration room")
-    share.add_argument("folder", nargs="?", type=Path,
-                       help="existing study folder (default: last opened)")
-    share.add_argument("--no-browser", action="store_true",
-                       help="serve without opening the browser automatically")
-    share.add_argument("--relay",
-                       help="relay base URL (default: OEE_COLLAB_RELAY_URL, then the reference relay)")
-    share.add_argument("--participants", type=int, default=12,
-                       help="participant limit, 2-50 (default 12)")
-    share.add_argument("--expiry-hours", type=int, default=24,
-                       help="invitation expiry in hours, 1-168 (default 24)")
-    share.set_defaults(run=share_room)
     return p
 
 
@@ -551,17 +454,7 @@ def main(argv: list[str] | None = None, *, runtime: Path | None = None) -> int:
             args.dest = args.folder
             if args.dest is None:
                 args.dest, args.create = choose(runtime, no_browser=args.no_browser, create=args.create)
-        elif args.run is share_room:
-            if runtime is None:
-                incomplete("Run the installed oee-workspace command.", "WSC003")
-            from .command import choose
-            args.runtime = runtime
-            args.dest = args.folder
-            args.create = False
-            if args.dest is None:
-                args.dest, args.create = choose(
-                    runtime, no_browser=args.no_browser, create=False)
-        elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context", "share"):
+        elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context"):
             from .launcher import study_folder
             args.dest = study_folder(args.dest, runtime)
         if sys.version_info < (3, 11):

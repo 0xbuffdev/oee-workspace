@@ -11,7 +11,7 @@ import tempfile
 
 from .evidence import COURSE, EvidenceIssue, incomplete, invalid, load_reader, resolve_lock, safe_file
 from .local import inspect_destination, relative_destination
-from .operations import ROOT, learner_root, study_guide, topic_resources
+from .operations import ROOT, learner_root, study_guide
 
 # Verified navigation results by (lock digest, store). The pinned release
 # is immutable for a given lock, and the browser builds a fresh
@@ -174,12 +174,6 @@ _LIST_ITEM_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
 _HR_RE = re.compile(r"([-*_])(\s*\1){2,}")
 
 
-def _inline_text(value: str) -> str:
-    """Plain text for shared blocks: link labels only, emphasis marks dropped."""
-    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", value)
-    return text.replace("**", "").replace("__", "").replace("`", "").strip()
-
-
 def _table_cells(line: str) -> list:
     return [cell.strip() for cell in line.strip().strip("|").split("|")]
 
@@ -198,11 +192,10 @@ def _table_aligns(line: str):
 def markdown_blocks(lines) -> list[dict]:
     """Parse Markdown lines into typed blocks (the one block parser).
 
-    Owner of block segmentation for both renderers: the browser renders
-    these blocks to HTML and lesson snapshots project them to wire
-    blocks (``_wire_blocks``). Inline markup stays raw here; each
-    renderer decides how to present it. List items keep indent/order
-    so nested lists survive for HTML; quotes carry parsed children.
+    Owner of block segmentation for the browser renderer, which renders
+    these blocks to HTML. Inline markup stays raw here; the renderer
+    decides how to present it. List items keep indent/order so nested
+    lists survive for HTML; quotes carry parsed children.
     """
     blocks: list[dict] = []
     paragraph: list[str] = []
@@ -288,123 +281,6 @@ def markdown_blocks(lines) -> list[dict]:
         i += 1
     flush()
     return blocks
-
-
-def _wire_blocks(blocks) -> list[dict]:
-    """Project parsed blocks to WSC-009 wire blocks (plain text only).
-
-    Headings/paragraphs/lists/code survive; quotes flatten to their
-    children, tables become code text, rules drop. Inline markup is
-    flattened so guests receive text, never markup.
-    """
-    wire: list[dict] = []
-    for block in blocks:
-        kind = block.get("kind")
-        if kind == "heading":
-            text = _inline_text(str(block.get("text") or ""))
-            if text:
-                wire.append({"kind": "heading", "level": block.get("level", 3),
-                             "text": text})
-        elif kind == "paragraph":
-            text = _inline_text(str(block.get("text") or ""))
-            if text:
-                wire.append({"kind": "paragraph", "text": text})
-        elif kind == "list":
-            items = [_inline_text(str(item.get("text") or ""))
-                     for item in block.get("items", [])]
-            items = [item for item in items if item]
-            if items:
-                wire.append({"kind": "list", "items": items})
-        elif kind == "code":
-            wire.append({"kind": "code", "text": str(block.get("text") or "")})
-        elif kind == "quote":
-            wire.extend(_wire_blocks(block.get("blocks") or []))
-        elif kind == "table":
-            rows = [block.get("header") or []] + list(block.get("rows") or [])
-            text = "\n".join(
-                " | ".join(_inline_text(str(cell)) for cell in row) for row in rows)
-            if text:
-                wire.append({"kind": "code", "text": text})
-    return wire
-
-def snapshot_blocks(text: str, title: str, start_line: int, bound_lines) -> list[dict]:
-    """Blocks for one lesson's canonical section (WS-I29, WSC-009).
-
-    The section runs from the lesson's signed locator line to the nearest
-    later locator boundary (next lesson/module) or top-level heading.
-    The lesson title becomes the first heading; a repeated title prefix in
-    the section text (the canonical ``N. **Title** — objective`` item) is
-    not duplicated.
-    """
-    heading = {"kind": "heading", "level": 3, "text": _inline_text(title)}
-    lines = text.split("\n")
-    start = start_line - 1
-    if not 0 <= start < len(lines):
-        return [heading]
-    end = len(lines)
-    for bound in bound_lines:
-        candidate = int(bound) - 1
-        if start < candidate < end:
-            end = candidate
-    for index in range(start + 1, len(lines)):
-        found = _HEADING_RE.match(lines[index])
-        if found and len(found.group(1)) <= 2:
-            end = min(end, index)
-            break
-    blocks = _wire_blocks(markdown_blocks(lines[start:end]))
-    clean_title = heading["text"]
-    prefix = clean_title + " — "
-    if blocks and clean_title:
-        first = blocks[0]
-        if first["kind"] == "paragraph" and first["text"].startswith(prefix):
-            rest = first["text"][len(prefix):].strip()
-            blocks = ([{"kind": "paragraph", "text": rest}] if rest else []) + blocks[1:]
-        elif (first["kind"] == "list" and first["items"]
-              and first["items"][0].startswith(prefix)):
-            items = [first["items"][0][len(prefix):].strip()] + first["items"][1:]
-            items = [item for item in items if item]
-            blocks = ([{"kind": "list", "items": items}] if items else []) + blocks[1:]
-    # The canonical lesson item is a one-entry list (``1. **Title** — …``);
-    # as the lesson's opening prose it reads as a paragraph, not a bullet.
-    if blocks and blocks[0]["kind"] == "list" and len(blocks[0]["items"]) == 1:
-        blocks[0] = {"kind": "paragraph", "text": blocks[0]["items"][0]}
-    return [heading] + blocks
-
-
-def _shared_resources(code: str, identity: dict, module_number: int,
-                      lesson_number: int, lock, store) -> list[dict]:
-    """Reviewed resource metadata for one lesson snapshot (WSC-009).
-
-    Reuses the one reviewed projection (``topic_resources``): without a
-    reviewed map for this release the list is empty, so unreviewed or
-    draft mappings never reach a room. Only metadata travels — title,
-    locator, access category and an optional https URL; downloaded
-    book content is never included (WSC-002).
-    """
-    try:
-        view = topic_resources(code, identity, module_number, lesson_number,
-                               lock=lock, store=store)
-    except Exception:
-        return []
-    resources = []
-    for entry in view.get("resources") or []:
-        if not isinstance(entry, dict):
-            continue
-        item = entry.get("item") or {}
-        access = item.get("access") or {}
-        title = item.get("title")
-        locator = entry.get("locator")
-        if not isinstance(title, str) or not title or not isinstance(locator, str):
-            continue
-        url = access.get("url") if isinstance(access, dict) else None
-        mode = access.get("mode") if isinstance(access, dict) else None
-        resources.append({
-            "title": title,
-            "locator": locator,
-            "url": url if isinstance(url, str) and url.startswith("https://") else "",
-            "access": mode if mode in ("free", "paid", "mixed") else "paid",
-        })
-    return resources
 
 
 class StudyWorkspace:
@@ -555,58 +431,6 @@ class StudyWorkspace:
                                                 "module": locator[0], "lesson": locator[1]})
             selected = (module, lesson)
         return {"course": course, "state": state, "revision": revision, "topic": selected}
-
-    def lesson_snapshot(self, code: str, module_number: int,
-                        lesson_number: int) -> dict | None:
-        """Verified-release lesson identity and snapshot for sharing (WSC-009).
-
-        Advisory only: returns None when the canonical section cannot be
-        read or bound to the navigation course digest, so local study
-        never depends on sharing succeeding. The course text comes through
-        the one verified Toolkit reader and is bound to the signed
-        navigation digest before any block is built.
-        """
-        try:
-            document, courses = self._navigation()
-            course = courses.get(code)
-            if course is None:
-                return None
-            module = next((row for row in course["modules"]
-                           if row["number"] == module_number), None)
-            if module is None:
-                return None
-            lesson = next((row for row in module["lessons"]
-                           if row["ordinal"] == lesson_number), None)
-            if lesson is None:
-                return None
-            payload = load_reader().read_pinned_artifact(
-                self.lock, self.store, code, "lesson")
-            text = payload.get("text") if isinstance(payload, dict) else None
-            if not isinstance(text, str) or payload.get("sha256") != course["courseSha256"]:
-                return None
-            bounds = []
-            for row in course["modules"]:
-                bounds.append(row["location"]["line"])
-                for entry in row["lessons"]:
-                    bounds.append(entry["location"]["line"])
-            blocks = snapshot_blocks(text, lesson["title"],
-                                     lesson["location"]["line"], bounds)
-            source = document["source"]
-            focus = {"releaseId": source["releaseId"],
-                     "manifestSha256": source["manifestSha256"],
-                     "course": code, "module": module_number,
-                     "lesson": lesson_number}
-            title = _inline_text(lesson["title"])
-            # The course digest binds the text locally (checked above);
-            # the wire identity is exactly the WSC-009 five fields.
-            identity = {**source, "courseSha256": course["courseSha256"]}
-            resources = _shared_resources(code, identity, module_number,
-                                          lesson_number, self.lock, self.store)
-            snapshot = {**focus, "title": title, "blocks": blocks,
-                        "resources": resources}
-            return {"focus": focus, "title": title, "snapshot": snapshot}
-        except Exception:
-            return None
 
     def _save(self, state: dict, revision: str, expected: str) -> str:
         if expected != revision:

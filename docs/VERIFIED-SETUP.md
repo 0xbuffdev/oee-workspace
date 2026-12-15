@@ -181,8 +181,6 @@ Each launch starts a server on `127.0.0.1` with its own port and credentials. Th
 
 The browser sends the one-time code in the body of a POST. After pairing, the server sets an HttpOnly, SameSite cookie for this session's path. Each write needs that cookie and a separate form token. Responses disable caching and cross-origin referrers. The content policy allows local forms, the Workspace stylesheet, and the same-origin Workspace script with its page fetches to this server. That script only swaps server-rendered pages in place and shows a delayed loading indicator for slower requests; with JavaScript disabled, links and forms still work as full page loads.
 
-Collaboration does not change this boundary. The local server still binds `127.0.0.1` only and guests never receive its session cookie or form token. If — and only if — you start a collaboration session (`oee-workspace share` or **Start collaboration**), the host application opens one outbound TLS connection to the relay named in the panel; guests talk only to that relay. Stopping the local session ends the room. A session that never starts collaboration makes no outbound connection, and a relay failure never blocks or alters local study.
-
 The browser edits one Markdown file at a time under `notes/`. Workspace refuses to replace a file when creating a new one. Before saving changes to a note, topic or attempt, it checks the version you saw. Stop each session separately.
 
 Use a trusted account and browser. Another process on the same computer may be able to read terminal output, inspect browser memory or change your files directly.

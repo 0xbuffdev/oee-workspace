@@ -18,7 +18,6 @@
     return;
   }
   const PARTIAL = "X-OEE-Partial";
-  const PREFETCH = "X-OEE-Prefetch";
   const EXCLUDED = ["session", "stop", "export"];
   const LOADING_DELAY_MS = 300;
   const PREFETCH_DELAY_MS = 150;
@@ -71,7 +70,6 @@
       evidence: "Loading evidence...",
       assessment: "Loading assessment...",
       attempt: "Loading attempt...",
-      collaboration: "Loading collaboration...",
       search: "Loading search..."
     };
     const label = labels[firstSegment(url)];
@@ -345,7 +343,7 @@
     const promise = (async function () {
       try {
         const result = await fetchDoc(url, {
-          headers: { [PARTIAL]: "1", [PREFETCH]: "1" }
+          headers: { [PARTIAL]: "1" }
         });
         if (version === cacheVersion && enhancedPage(result.doc)) {
           storeDoc(url, result.doc);
@@ -374,10 +372,7 @@
       prefetchTimer = null;
     }
     const url = new URL(link.href, location.href);
-    /* The collaboration panel changes on the host's behalf; never prefetch
-       a stale copy of its approval queue. */
-    if (!inScope(url) || excluded(url) || cachedDoc(url) ||
-        firstSegment(url) === "collaboration") {
+    if (!inScope(url) || excluded(url) || cachedDoc(url)) {
       return;
     }
     prefetchTimer = window.setTimeout(function () {
@@ -397,43 +392,20 @@
   async function loadDoc(url, signal) {
     const cached = cachedDoc(url);
     if (cached) {
-      return { doc: cached, finalUrl: url, cached: true };
+      return { doc: cached, finalUrl: url };
     }
     const pendingPrefetch = prefetching.get(cacheKey(url));
     if (pendingPrefetch) {
       const doc = await pendingPrefetch;
       if (doc) {
-        return { doc: doc, finalUrl: url, cached: true };
+        return { doc: doc, finalUrl: url };
       }
     }
     const result = await fetchDoc(url, {
       headers: { [PARTIAL]: "1" }, signal: signal
     });
     const finalUrl = result.response.url ? new URL(result.response.url) : url;
-    return { doc: result.doc, finalUrl: finalUrl, cached: false };
-  }
-
-  /* A cache-hit navigation makes no request, so its (prefetch-ignored)
-     topic render never reached the server. After a committed swap to a
-     lesson, signal that view with a plain partial fetch whose response
-     is discarded; the server records it for lesson following (WSC-009).
-     Fresh fetches already recorded their render and skip the signal. */
-  function noteCommittedLesson() {
-    const scope = scopePrefix();
-    if (!scope || location.pathname.indexOf(scope) !== 0) {
-      return;
-    }
-    const parts = location.pathname.slice(scope.length).split("/");
-    if (parts[0] !== "topic" || parts.length !== 4) {
-      return;
-    }
-    try {
-      window.fetch(location.href, {
-        credentials: "same-origin", headers: { [PARTIAL]: "1" }
-      }).then(function (response) {
-        return response.text();
-      }).catch(function () { /* lesson following is advisory */ });
-    } catch (error) { /* lesson following is advisory */ }
+    return { doc: result.doc, finalUrl: finalUrl };
   }
 
   async function navigate(url, options, link) {
@@ -469,9 +441,6 @@
       settleScroll(options, previousPath);
       focusHeading();
       announce(document.title);
-      if (loaded.cached) {
-        noteCommittedLesson();
-      }
     } catch (error) {
       if (!isCurrent(token) || isAbort(error)) {
         return;
@@ -618,50 +587,4 @@
       scrollY: scrollByUrl[location.href]
     });
   });
-
-  /* While the collaboration panel is open, poll it so join requests and
-     role changes appear without a reload. A poll never swaps the panel
-     while the host is focused on one of its controls. */
-  function pollCollaborationPanel() {
-    const panel = document.querySelector("[data-collab-panel]");
-    if (!panel || formPending || document.hidden) {
-      return;
-    }
-    /* The host can pause live updates (WSC-013): while paused, polls skip
-       entirely so presence/chat queues stay put until resumed or refreshed. */
-    const pause = document.querySelector("#collab-chat-pause");
-    if (pause && pause.checked) {
-      return;
-    }
-    const active = document.activeElement;
-    if (active && panel.contains(active) &&
-        /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(active.tagName)) {
-      return;
-    }
-    const url = new URL(location.href);
-    url.hash = "";
-    fetchDoc(url, { headers: { [PARTIAL]: "1" } }).then(function (result) {
-      if (formPending || !enhancedPage(result.doc)) {
-        return;
-      }
-      /* Re-check focus at swap time, not just fetch time: the host may
-         have tabbed into a panel control while the poll was in flight. */
-      const panelNow = document.querySelector("[data-collab-panel]");
-      const pauseNow = document.querySelector("#collab-chat-pause");
-      const activeNow = document.activeElement;
-      if (!panelNow || (pauseNow && pauseNow.checked) ||
-          (activeNow && panelNow.contains(activeNow) &&
-          /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(activeNow.tagName))) {
-        return;
-      }
-      const current = document.querySelector("main#main");
-      const fresh = result.doc.querySelector("main#main");
-      if (!current || !fresh || current.innerHTML === fresh.innerHTML) {
-        return;
-      }
-      swapDocument(result.doc);
-      announce("Collaboration panel updated.");
-    }).catch(function () { /* the next poll retries; local study is unaffected */ });
-  }
-  window.setInterval(pollCollaborationPanel, 5000);
 })();
