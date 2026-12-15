@@ -9,10 +9,12 @@ server-rendered pages in place as progressive enhancement.
 """
 import copy
 from hashlib import sha256
+from hmac import compare_digest
 from html import escape
 from http import HTTPStatus
 from pathlib import Path
 import re
+import secrets
 from urllib.parse import quote, unquote, urlsplit
 
 from . import operations
@@ -57,6 +59,9 @@ FORMS = {
     "search": ("q", None),
     "catalog-filter": ("q", None),
     "notes-filter": ("q", None),
+    "course-plan": ("course labs exercises", None),
+    "course-create": ("course token", None),
+    "course-cancel": ("course", None),
 }
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
 ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
@@ -355,9 +360,13 @@ def same_topic(a, b) -> bool:
 
 def note_path(filename: str, suffix: str = ".md") -> Path:
     relative = relative_artifact(filename)
-    if (len(relative.parts) != 1 or len(filename) > 120 or relative.suffix != suffix
+    if (len(filename) > 120 or relative.suffix != suffix
             or re.search(r"%[a-fA-F0-9]{2}", filename)):
+        if suffix == ".md":
+            invalid("Provide a relative Markdown path under notes.", "WSC004")
         invalid(f"Provide one {suffix} filename without a folder.", "WSC004")
+    if suffix != ".md" and len(relative.parts) != 1:
+        invalid("Provide one export filename without a folder.", "WSC004")
     return Path("notes" if suffix == ".md" else "exports") / relative
 
 
@@ -455,7 +464,7 @@ class Browser:
         return self._selection_cache
 
     def _note_names(self) -> list:
-        """Sorted valid note filenames in the notes folder (never raises)."""
+        """Sorted valid note paths in the notes folder (never raises)."""
         if "_note_names_cache" in self.__dict__:
             return self._note_names_cache
         names = []
@@ -463,12 +472,13 @@ class Browser:
         try:
             if exists(directory):
                 real_directory(directory, "notes folder")
-                for candidate in sorted(directory.glob("*.md")):
+                for candidate in sorted(directory.rglob("*.md")):
                     try:
-                        safe_file(self.root, note_path(candidate.name))
-                    except EvidenceIssue:
+                        relative = candidate.relative_to(directory).as_posix()
+                        safe_file(self.root, note_path(relative))
+                    except (EvidenceIssue, ValueError):
                         continue
-                    names.append(candidate.name)
+                    names.append(relative)
         except (EvidenceIssue, OSError, PublicationError):
             pass
         self._note_names_cache = names
@@ -1280,9 +1290,71 @@ class Browser:
                 + '<div class="xl:col-span-8 space-y-3">'
                 + '<h2 class="text-sm font-bold uppercase tracking-wider m-0 oee-muted">Course outline</h2>'
                 + modules_html + '</div>'
-                + '<div class="xl:col-span-4 space-y-3">' + assessments_panel + prereq_panel + linked_panel + '</div>'
+                + '<div class="xl:col-span-4 space-y-3">' + assessments_panel + prereq_panel + linked_panel
+                + self.course_setup_panel(code) + '</div>'
                 + '</div></div></div>')
         return f'{code} · {course["title"]}', body
+
+    def course_setup_panel(self, code) -> str:
+        return (
+            '<section class="oee-panel p-3.5 space-y-2">'
+            '<h2 class="text-xs font-bold uppercase tracking-wider m-0 oee-muted">'
+            'Course workspace files</h2>'
+            '<p class="text-xs m-0 oee-muted">Preview the resources note, reading plan, '
+            'lab or exercise logs, and project brief. Nothing is written until you confirm, '
+            'and existing files are never replaced.</p>'
+            + self.post_form(
+                "course-plan",
+                choices("labs", "Lab log", {"": "No", "1": "Include"},
+                        label_class="block text-xs font-semibold")
+                + choices("exercises", "Exercise notes", {"": "No", "1": "Include"},
+                          label_class="block text-xs font-semibold")
+                + '<button type="submit" class="oee-btn w-full">Preview files</button>',
+                form_attrs=' class="space-y-2"', course=code)
+            + '</section>')
+
+    def course_setup(self, code: str) -> tuple[str, str] | None:
+        """Preview page for one pending course plan; the plan stays server-side."""
+        pending = getattr(self.server, "course_setup", None)
+        if not pending or pending["plan"]["code"] != code:
+            return None
+        plan = pending["plan"]
+        rows = "".join(
+            '<li class="flex items-center justify-between gap-2 text-xs py-1.5 border-t oee-line">'
+            f'<code class="font-mono text-[11px] break-all">{esc(rel.as_posix())}</code>'
+            + ('<span class="oee-chip shrink-0">Keep existing</span>' if preserved else
+               '<span class="oee-chip oee-chip-success shrink-0">Create</span>')
+            + '</li>'
+            for rel, _content, preserved in plan["entries"])
+        remaining = sum(1 for _rel, _content, preserved in plan["entries"] if not preserved)
+        source = f'{plan["code"]} @ {plan["source"]["releaseId"]}'
+        notice = (f'<p class="text-xs m-0 oee-muted">{esc(plan["notice"])}</p>'
+                  if plan["notice"] else "")
+        if remaining:
+            confirm = self.post_form(
+                "course-create",
+                f'<button type="submit" class="oee-btn">Create {remaining} missing file(s)</button>',
+                course=code, token=pending["token"])
+        else:
+            confirm = ('<p class="text-xs m-0 oee-muted">'
+                       'Every planned file already exists. Nothing will be created or replaced.</p>')
+        breadcrumb = self.breadcrumbs(("catalog", "Curriculum"), (f"course/{code}", code, True),
+                                     (None, "Workspace files", True))
+        body = (breadcrumb
+                + '<section class="oee-panel p-4 space-y-3 max-w-3xl">'
+                + '<div><h1 class="text-xl font-bold m-0">Course workspace files</h1>'
+                + f'<p class="text-xs m-0 mt-1 oee-muted">Preview for '
+                  f'<span class="font-mono">{esc(source)}</span>. '
+                  'Existing learner files are kept as they are.</p></div>'
+                + notice
+                + f'<ul class="list-none m-0 p-0">{rows}</ul>'
+                + '<div class="flex flex-wrap items-center gap-2">' + confirm
+                + self.post_form(
+                    "course-cancel",
+                    '<button type="submit" class="oee-btn oee-btn-secondary">Cancel</button>',
+                    course=code)
+                + '</div></section>')
+        return f"{code} · Workspace files", body
 
     def topic(self, code: str, module_number: int, lesson_number: int) -> tuple[str, str]:
         view = self.study().outline(code, (module_number, lesson_number))
@@ -1631,8 +1703,8 @@ class Browser:
                     '<div class="flex items-center justify-between gap-2">'
                     '<h2 class="text-base font-bold m-0">New Markdown note</h2>'
                     f'<a href="{scope}notes" class="oee-btn oee-btn-secondary text-xs min-h-[1.85rem]">Cancel</a></div>'
-                    + field("filename", "Markdown filename (without folder)", required=True,
-                            placeholder="study-note.md", label_class="block text-xs font-semibold",
+                    + field("filename", "Markdown path under notes/", required=True,
+                            placeholder="study-note.md or SEF/SEF1/resources.md", label_class="block text-xs font-semibold",
                             control_class="mt-1 w-full px-2.5 py-1.5 text-sm font-mono")
                     + '<label class="block text-xs font-semibold">'
                       '<span class="flex items-center justify-between"><span>Markdown text</span>'
@@ -1692,7 +1764,7 @@ class Browser:
                 '<div class="flex flex-wrap items-center justify-between gap-2">'
                   '<p class="text-[11px] m-0 oee-muted">Saved locally in '
                   f'<code class="oee-code-inline">notes/{esc(selected)}</code>. Use a local text editor '
-                  'for larger or nested notes.</p>'
+                  'for larger notes.</p>'
                 + ('' if preview else
                    '<button type="submit" class="oee-btn">Save note</button>') + '</div>')
             editor_form = editor_html if preview else self.post_form(
@@ -1860,7 +1932,9 @@ class Browser:
                 '</div></details>')
 
     def records(self, assessment=None):
-        records = operations.evidence_status(self.root, **self.options)["records"]
+        if "_status_projection" not in self.__dict__:
+            self._status_projection = operations.evidence_status(self.root, **self.options)
+        records = self._status_projection["records"]
         if assessment is None:
             return records
         return [row for row in records if row["record"]
@@ -1868,11 +1942,48 @@ class Browser:
 
     EVIDENCE_FILTERS = ("all", "valid", "issues", "unevaluated", "met")
 
+    def coverage_summary(self, projection) -> str:
+        """Per-course required-decision coverage; read-only, never mastery."""
+        courses = projection.get("courses") or []
+        if not courses:
+            return ""
+        blocks = ""
+        for item in courses:
+            covered = sum(1 for row in item["assessments"] if row["reportedStates"])
+            status = ("all required decisions recorded"
+                      if item["allRequiredAssessmentDecisionsRecorded"]
+                      else "required decisions outstanding")
+            assessment_rows = "".join(
+                '<li class="flex items-center justify-between gap-2 py-0.5">'
+                f'<span class="font-mono">{esc(row["assessmentId"])}</span>'
+                f'<span class="oee-muted">{row["attempts"]} attempt(s)'
+                + (f' · {esc(", ".join(row["reportedStates"]))}' if row["reportedStates"] else "")
+                + '</span></li>'
+                for row in item["assessments"])
+            outstanding = "".join(
+                f'<li>{esc(row["outcomeId"])}: {esc(", ".join(row["outstandingAssessmentIds"]))}</li>'
+                for row in item["outcomes"] if row["outstandingAssessmentIds"])
+            blocks += (
+                '<details class="py-1.5 border-t oee-line">'
+                f'<summary class="text-xs font-semibold cursor-pointer">{esc(item["course"])} '
+                f'@ {esc(item["releaseId"])} · {covered}/{len(item["assessments"])} '
+                f'assessments with reported decisions · {esc(status)}</summary>'
+                f'<ul class="list-none m-0 py-1 text-xs space-y-0.5">{assessment_rows}</ul>'
+                + (f'<ul class="m-0 pl-4 text-xs oee-muted">{outstanding}</ul>'
+                   if outstanding else "")
+                + '</details>')
+        return ('<section class="oee-panel p-4 space-y-1">'
+                '<h2 class="text-sm font-bold m-0">Required decision coverage</h2>'
+                '<p class="text-xs m-0 oee-muted">Preparation and reported reviews only. '
+                'This is not mastery, a grade, or course completion.</p>'
+                + blocks + '</section>')
+
     def evidence(self, filter_mode="all") -> tuple[str, str] | None:
         if filter_mode not in self.EVIDENCE_FILTERS:
             return None
         records = self.records()
         eligible = [row for row in records if row["outcome"] == "valid"]
+        coverage = self.coverage_summary(self._status_projection)
         scope = self.server.scope
 
         def decision(row):
@@ -1991,7 +2102,7 @@ class Browser:
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Evidence</h1></div>'
                 '<p class="oee-notice text-xs m-0">Attempt records show evidence preparation and reported '
                 'evaluations. Course completion is undetermined. Reviewer identity is unverified.</p>'
-                + "".join(tabs) + grid + '</div>')
+                + coverage + "".join(tabs) + grid + '</div>')
         return "Evidence", body
 
     def attempt_path(self, ident) -> Path:
@@ -2345,6 +2456,11 @@ class Browser:
             return done(self.quick_jump(), "")
         if route.startswith("search/"):
             return done(self.quick_jump(route[7:]), "")
+        if route.startswith("course/") and route.endswith("/setup"):
+            code = route[7:-len("/setup")]
+            if COURSE.fullmatch(code):
+                return done(self.course_setup(code), "catalog")
+            return None
         if route.startswith("course/") and COURSE.fullmatch(route[7:]):
             return done(self.course(route[7:]), "catalog")
         if match := TOPIC.fullmatch(route):
@@ -2355,10 +2471,10 @@ class Browser:
             return done(self.attempt(match[1]), "evidence")
         if route.startswith("notes/"):
             rest = route[6:]
-            preview = rest.endswith("/preview") and rest.count("/") == 1
+            preview = rest.endswith("/preview")
             encoded = rest[:-len("/preview")] if preview else rest
             decoded = unquote(encoded)
-            if quote(decoded, safe="") == encoded and "/" not in decoded:
+            if decoded and quote(decoded, safe="") == encoded:
                 return done(self.notes_view(decoded, preview=preview), "notes")
         return None
 
@@ -2383,6 +2499,30 @@ class Browser:
                 invalid("Choose system, light or dark theme.", "WSB001")
             self.server.theme = form["theme"]
             return "", "Color theme updated."
+        if action == "course-plan":
+            code = form["course"]
+            if not COURSE.fullmatch(code):
+                invalid("Choose a course from the curriculum.", "WSB001")
+            if form["labs"] not in ("", "1") or form["exercises"] not in ("", "1"):
+                invalid("Choose whether to include lab and exercise files.", "WSB001")
+            plan = operations.plan_course(
+                self.root, code, labs=form["labs"] == "1",
+                exercises=form["exercises"] == "1", **self.options)
+            self.server.course_setup = {"token": secrets.token_urlsafe(32), "plan": plan}
+            return f"course/{code}/setup", ""
+        if action == "course-create":
+            code = form["course"]
+            pending = getattr(self.server, "course_setup", None)
+            if (not pending or pending["plan"]["code"] != code
+                    or not compare_digest(pending["token"], form["token"])):
+                invalid("preview the course files again before creating them", "WSB001")
+            created = operations.publish_course_plan(pending["plan"])
+            self.server.course_setup = None
+            return f"course/{code}", (
+                f"Created {len(created)} new course file(s); existing learner work preserved.")
+        if action == "course-cancel":
+            self.server.course_setup = None
+            return f"course/{form['course']}", "Course file preview cancelled; nothing changed."
         if action in ("select", "activity", "link"):
             study = self.study()
             if action == "select":

@@ -254,10 +254,11 @@ def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes
 
 def save_note_at_revision(root: Path, rel: Path, previous: bytes, data: bytes) -> None:
     """Save a browser draft and retain the inode displaced by an external editor race."""
-    if rel.parent != Path("notes") or rel.suffix != ".md":
-        raise PublicationError("provide one relative Markdown filename in notes")
+    notes = Path("notes")
+    if rel.suffix != ".md" or not rel.is_relative_to(notes) or rel == notes:
+        raise PublicationError("provide a relative Markdown path in notes")
     inspect_destination(root, rel)
-    versions = NOTE_RECOVERY / rel.name
+    versions = NOTE_RECOVERY / rel.parent.relative_to(notes) / rel.name
     safe_parents(root, versions / "draft.md")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     folder = Path(tempfile.mkdtemp(prefix=f"{stamp}-", dir=root / versions))

@@ -105,6 +105,7 @@ class LocalServer(HTTPServer):
         self.selection = selection
         self.theme = "system"
         self.notice = ""
+        self.course_setup = None
         self.root = selection["root"]
         self.release = selection["source"]["releaseId"]
         metadata = self.root.stat()

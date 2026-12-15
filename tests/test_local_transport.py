@@ -12,7 +12,7 @@ from threading import Event, Thread
 from time import monotonic
 import unittest
 from unittest.mock import Mock, patch
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from oee_workspace import browser, launcher, transport
 from oee_workspace.evidence import EvidenceIssue
@@ -313,8 +313,8 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
 
     def test_form_limits_and_confined_note_paths(self):
         self.sign_in()
-        for filename in ("../outside.md", "nested/example.md", "C:/elsewhere.md",
-                         "notes%2Fencoded.md", "plain.txt", "CON.md"):
+        for filename in ("../outside.md", "SEF/../outside.md", "/absolute.md",
+                         "C:/elsewhere.md", "notes%2Fencoded.md", "plain.txt", "CON.md"):
             with self.subTest(filename=filename):
                 form = {"csrf": self.csrf, "filename": filename}
                 self.assertEqual(self.form("note", form, signed_in=True)[0], 400)
@@ -328,6 +328,91 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
         self.assertEqual(self.form("note", {"csrf": self.csrf, "filename": "a.md", "root": "."},
                                    signed_in=True)[0], 400)
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_course_file_preview_holds_the_plan_server_side(self):
+        self.sign_in()
+        plan = {"root": self.root, "source": {"releaseId": "2026.11.1"},
+                "code": "SEF1", "lock": None, "store": None,
+                "localLockPresent": True, "labs": False, "exercises": True,
+                "url": "https://example.invalid/SEF1.md", "notice": "",
+                "entries": ((Path("notes/SEF/SEF1/resources.md"), b"# Resources", False),)}
+        with patch("oee_workspace.browser.operations.plan_course", return_value=plan) as planning, \
+             patch("oee_workspace.browser.operations.publish_course_plan",
+                   return_value=[Path("notes/SEF/SEF1/resources.md")]) as publishing:
+            status, headers, _ = self.submit("course-plan", course="SEF1", labs="",
+                                             exercises="1")
+            self.assertEqual(status, 303, headers)
+            self.assertTrue(headers["Location"].endswith("/course/SEF1/setup"), headers)
+            self.assertTrue(planning.call_args.kwargs["exercises"])
+            self.assertFalse(planning.call_args.kwargs["labs"])
+
+            page = self.follow((status, headers, ""))
+            self.assertIn("notes/SEF/SEF1/resources.md", page)
+            self.assertIn("Create 1 missing file(s)", page)
+            token = re.search(r'name="token" value="([^"]+)"', page)[1]
+
+            rejected = self.submit("course-create", course="SEF1", token="wrong")
+            self.assertNotEqual(rejected[0], 303)
+            publishing.assert_not_called()
+
+            status, headers, _ = self.submit("course-create", course="SEF1", token=token)
+            self.assertEqual(status, 303, headers)
+            publishing.assert_called_once_with(plan)
+
+    def test_course_file_preview_can_be_cancelled(self):
+        self.sign_in()
+        plan = {"root": self.root, "source": {"releaseId": "2026.11.1"},
+                "code": "SEF1", "lock": None, "store": None,
+                "localLockPresent": True, "labs": False, "exercises": False,
+                "url": "https://example.invalid/SEF1.md", "notice": "",
+                "entries": ((Path("notes/SEF/SEF1/resources.md"), b"# Resources", True),)}
+        with patch("oee_workspace.browser.operations.plan_course", return_value=plan):
+            self.submit("course-plan", course="SEF1", labs="", exercises="")
+            self.assertEqual(self.get("course/SEF1/setup")[0], 200)
+            status, headers, _ = self.submit("course-cancel", course="SEF1")
+            self.assertEqual(status, 303, headers)
+            self.assertEqual(self.get("course/SEF1/setup")[0], 404)
+
+    def test_nested_notes_are_created_listed_and_edited(self):
+        self.sign_in()
+        page = self.follow(self.submit("new-note", filename="SEF/SEF1/resources.md",
+                                       text="# Resources"))
+        self.assertIn("SEF/SEF1/resources.md", page)
+        self.assertIn("SEF/SEF1/resources.md", self.get("notes")[2])
+        quoted = quote("SEF/SEF1/resources.md", safe="")
+        _, _, note = self.get("notes/" + quoted)
+        self.assertIn("Resources", note)
+        revision = self.form_revision(note, "edit-note")
+        self.follow(self.submit("edit-note", filename="SEF/SEF1/resources.md",
+                                revision=revision, text="# Updated"))
+        self.assertEqual((self.root / "notes/SEF/SEF1/resources.md").read_text(encoding="utf-8"),
+                         "# Updated")
+        self.assertEqual(self.get("notes/SEF%2F%2E%2E%2Foutside.md")[0], 404)
+        self.assertIn("SEF/SEF1/resources.md", self.get("notes/filter/resources")[2])
+
+    def test_evidence_page_shows_required_decision_coverage(self):
+        projection = {
+            "courses": [{
+                "course": "SEF1", "releaseId": "2026.11.1", "manifestSha256": "a" * 64,
+                "assessments": [{"assessmentId": "SEF1-AS1", "reportedStates": ["met"],
+                                 "attempts": 2,
+                                 "evidencePreparation": {"attemptsWithArtifactReferences": 1,
+                                                         "attemptsWithObservations": 1}}],
+                "outcomes": [{"outcomeId": "SEF1-O1",
+                              "reportedDecisionsByAssessment": {"SEF1-AS1": ["met"]},
+                              "outstandingAssessmentIds": ["SEF1-AS2"]}],
+                "allRequiredAssessmentDecisionsRecorded": False,
+            }],
+            "records": [], "counts": {"valid": 0, "invalid": 0, "incomplete": 0},
+        }
+        with patch("oee_workspace.browser.operations.evidence_status",
+                   return_value=projection):
+            html = browser.Browser(self.server).evidence()[1]
+        self.assertIn("Required decision coverage", html)
+        self.assertIn("1/1 assessments with reported decisions", html)
+        self.assertIn("required decisions outstanding", html)
+        self.assertIn("SEF1-O1: SEF1-AS2", html)
+        self.assertIn("not mastery", html)
 
     def test_refuses_linked_note_directory(self):
         outside = self.root.parent / "outside"

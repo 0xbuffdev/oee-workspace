@@ -3,13 +3,13 @@
 A note can be a single question. A file ending in `.md` is a Markdown file. You can write ordinary text in it.
 
 1. [Choose a lesson](../README.md#try-your-first-lesson) and select **Set as current topic**.
-2. Go to **Notes → New note**. Enter a filename such as `first.md`. Leave out the folder name. Write your question and choose **Create note**.
+2. Go to **Notes → New note**. Enter a filename such as `first.md`. To keep notes together, enter a relative path such as `SEF/SEF1/resources.md`. Write your question and choose **Create note**.
 3. Use **Link to SEF1 1.1** if you're on the first lesson. The button shows the topic you've selected. You can also return to the topic, enter `notes/first.md` under **Link existing local file path** and choose **Link work**.
 4. To change the note, open it in **Notes**, edit the text and choose **Save note** before switching to **Preview** or leaving the page.
 
 Workspace lists the note under **Linked local files** on the topic page. To record that you've studied the topic, choose **Record study activity** separately.
 
-The browser editor opens individual files directly under `notes/`. Use a text editor for files in the optional course folders below. If a save fails, [keep your draft and recover the note](../docs/VERIFIED-SETUP.md#recover-a-note-after-an-interrupted-save).
+The browser editor opens `.md` files anywhere under `notes/`, including the course folders below. Use a text editor for very large notes. If a save fails, [keep your draft and recover the note](../docs/VERIFIED-SETUP.md#recover-a-note-after-an-interrupted-save).
 
 ## Create your course notes
 
@@ -20,6 +20,8 @@ oee-workspace course add SEF1 --dest .
 ```
 
 The command creates `notes/SEF/SEF1/resources.md` if missing. It preserves existing files and does not create lab or exercise folders unless requested. SEF1 has no approved reading plan yet. You can add your own references to the note.
+
+The course page in the browser offers the same preview and creation under **Course workspace files**.
 
 ## Suggested structure
 
