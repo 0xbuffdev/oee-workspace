@@ -177,8 +177,13 @@ class ManagerLifecycleTests(unittest.TestCase):
         self.assertEqual(snapshot["pending"], [])
         self.assertEqual(snapshot["participants"][0]["role"], "viewer")
 
-        # Presence/chat state is WS-I28 scope: the WS-I27 manager ignores
-        # those payloads entirely (no bodies, counts or following state).
+        # Following is unknown until the guest's own presence reports it.
+        self.assertIsNone(manager.snapshot()["participants"][0]["following"])
+
+        # Presence/chat are live panel state now (WS-I28, WSC-010): only the
+        # sender-keyed following self-report is adopted — claimed renames
+        # and roles never stick — and chat bodies live only in the bounded
+        # in-memory chat list.
         session.incoming.append(make_message(
             "presence", "room-test-1", "p-1234abcd",
             {"displayName": "Ada", "role": "host", "following": False}))
@@ -188,9 +193,23 @@ class ManagerLifecycleTests(unittest.TestCase):
         row = manager.snapshot()["participants"][0]
         self.assertEqual(row["displayName"], "<script>x</script>")
         self.assertEqual(row["role"], "viewer")
-        self.assertNotIn("following", row)
-        self.assertNotIn("chatCount", row)
-        self.assertNotIn("secret body", repr(manager.snapshot()))
+        self.assertIs(row["following"], False)
+        self.assertNotIn("lastPresenceAt", row)
+        self.assertNotIn("secret body", repr(row))
+        chat = manager.snapshot()["chat"]
+        self.assertEqual(len(chat), 1)
+        self.assertEqual(chat[0]["participantId"], "p-1234abcd")
+        self.assertEqual(chat[0]["displayName"], "<script>x</script>")
+        self.assertEqual(chat[0]["text"], "secret body")
+        self.assertNotIn("seq", chat[0])
+        # Approval re-announced the host (on its spacing thread) so the new
+        # guest can list it.
+        deadline = time.time() + 5
+        while ("presence", {"displayName": "Host", "following": True}) \
+                not in session.sent and time.time() < deadline:
+            time.sleep(0.02)
+        self.assertIn(("presence", {"displayName": "Host", "following": True}),
+                      session.sent)
 
         manager.set_role("p-1234abcd", "collaborator")
         self.assertEqual(manager.snapshot()["participants"][0]["role"], "collaborator")
@@ -204,6 +223,7 @@ class ManagerLifecycleTests(unittest.TestCase):
         snapshot = manager.snapshot()
         self.assertEqual(snapshot["status"], "ended")
         self.assertEqual(snapshot["invites"], [])
+        self.assertEqual(snapshot["chat"], [])  # room end discards the thread
 
     def test_reject_and_failed_decision_restores_pending(self):
         manager, sessions = make_manager()
@@ -242,6 +262,99 @@ class ManagerLifecycleTests(unittest.TestCase):
             manager.approve("p-1234abcd", "viewer")
         self.assertLess(time.monotonic() - started, 0.9)
         self.assertEqual(len(manager.snapshot()["pending"]), 1)
+
+    def test_send_chat_records_host_message_and_rejects_bad_text(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        manager.send_chat("hello room")
+        self.assertIn(("chat.post", {"text": "hello room"}), session.sent)
+        chat = manager.snapshot()["chat"]
+        self.assertEqual(len(chat), 1)
+        self.assertEqual(chat[0]["participantId"], "host")
+        self.assertEqual(chat[0]["text"], "hello room")
+        for bad in ("", "   ", "x" * 4001, None):
+            with self.assertRaises(CollabError, msg=repr(bad)[:30]):
+                manager.send_chat(bad)
+        self.assertEqual(len(manager.snapshot()["chat"]), 1)
+
+    def test_chat_and_presence_from_unapproved_senders_ignored(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        session.incoming.append(make_message(
+            "chat.post", "room-test-1", "p-stranger", {"text": "not approved"}))
+        session.incoming.append(make_message(
+            "presence", "room-test-1", "p-stranger",
+            {"displayName": "Mallory", "role": "collaborator", "following": True}))
+        session.incoming.append(make_message(
+            "chat.post", "room-test-1", "host", {"text": "spoofed host"}))
+        time.sleep(0.3)
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["chat"], [])
+        self.assertEqual(snapshot["participants"], [])
+
+    def test_relay_room_end_discards_chat_and_membership(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        session.incoming.append(join_message())
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+        manager.approve("p-1234abcd", "viewer")
+        session.incoming.append(make_message(
+            "chat.post", "room-test-1", "p-1234abcd", {"text": "last words"}))
+        deadline = time.time() + 5
+        while not manager.snapshot()["chat"] and time.time() < deadline:
+            time.sleep(0.02)
+        self.assertEqual(len(manager.snapshot()["chat"]), 1)
+        # Relay-initiated room end discards the thread, not just host end().
+        session.incoming.append(make_message("room.end", "room-test-1", "host", {}))
+        deadline = time.time() + 5
+        while manager.status != "ended" and time.time() < deadline:
+            time.sleep(0.02)
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["chat"], [])
+        self.assertEqual(snapshot["participants"], [])
+        self.assertEqual(snapshot["invites"], [])
+
+    def test_participant_remove_broadcast_evicts_row(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        session.incoming.append(join_message())
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+        manager.approve("p-1234abcd", "viewer")
+        self.assertEqual(len(manager.snapshot()["participants"]), 1)
+        session.incoming.append(make_message(
+            "participant.remove", "room-test-1", "relay",
+            {"participantId": "p-1234abcd"}))
+        deadline = time.time() + 5
+        while manager.snapshot()["participants"] and time.time() < deadline:
+            time.sleep(0.02)
+        self.assertEqual(manager.snapshot()["participants"], [])
+
+    def test_send_chat_rate_limit_rejects_before_echo(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        for index in range(5):  # relay burst allowance
+            manager.send_chat(f"burst {index}")
+        with self.assertRaises(CollabError):
+            manager.send_chat("one too many")
+        self.assertEqual(len(manager.snapshot()["chat"]), 5)
 
     def test_expired_invites_purged_from_snapshot(self):
         manager, sessions = make_manager()

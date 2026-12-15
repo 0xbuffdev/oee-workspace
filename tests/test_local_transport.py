@@ -117,10 +117,18 @@ class FakeCollaboration:
                          "requestedAt": 1765000000000}],
             "participants": [{"participantId": "p-3333cccc", "displayName": "Ada",
                               "publicKeyFingerprint": "fp-ada-2",
-                              "role": "viewer", "following": True}],
+                              "role": "viewer", "following": True},
+                             {"participantId": "p-4444dddd", "displayName": "Cy",
+                              "publicKeyFingerprint": "fp-cy",
+                              "role": "viewer", "following": None}],
             "invites": [{"digest": "a" * 64,
                          "url": "http://127.0.0.1:8787/join/room-1#i=secret",
                          "expiresAt": 1765100000000}],
+            "chat": [{"participantId": "p-3333cccc", "displayName": "Ada",
+                      "text": "<b>hello room</b>", "ts": 1765000000000},
+                     {"participantId": "host", "displayName": "Host",
+                      "text": "welcome", "ts": 1765000060000}],
+            "chatTruncated": True,
             "events": [],
         }
 
@@ -149,6 +157,9 @@ class FakeCollaboration:
 
     def revoke_invite(self, digest):
         self.calls.append(("revoke_invite", digest))
+
+    def send_chat(self, text):
+        self.calls.append(("send_chat", text))
 
     def end(self):
         self.calls.append(("end",))
@@ -258,6 +269,23 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertIn("Approval queue (2)", html)
         self.assertIn("Revoke invitation", html)
         self.assertIn("relay operator can read", html)
+        # WS-I28: presence following state and escaped chat with pause control.
+        self.assertIn("Following host", html)
+        self.assertIn("Following state not reported", html)
+        self.assertIn("most recent 200 messages", html)
+        self.assertIn("Chat (2)", html)
+        self.assertIn("&lt;b&gt;hello room&lt;/b&gt;", html)
+        self.assertNotIn("<b>hello room</b>", html)
+        self.assertIn("Pause live updates", html)
+        self.assertIn('id="collab-chat-log"', html)
+
+        status, headers, _ = self.submit("collab-chat", text="hello room")
+        self.assertEqual(status, 303)
+        self.assertTrue(headers["Location"].endswith("/collaboration"), headers)
+        self.assertIn(("send_chat", "hello room"), fake.calls)
+
+        status, _, _ = self.submit("collab-chat", text="   ")
+        self.assertNotEqual(status, 303)
 
         status, headers, _ = self.submit(
             "collab-approve", participant="p-2222bbbb", role="collaborator")

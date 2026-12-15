@@ -17,8 +17,9 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from .collab import (
-    GUEST_ROLES, GUEST_ROLE_ORDER, CollabError, MAX_INVITE_HOURS,
-    MAX_PARTICIPANTS, MIN_INVITE_HOURS, MIN_PARTICIPANTS, resolve_relay_url,
+    GUEST_ROLES, GUEST_ROLE_ORDER, CollabError, MAX_CHAT_CHARS, MAX_CHAT_MESSAGES,
+    MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS, MIN_PARTICIPANTS,
+    resolve_relay_url,
 )
 
 from . import operations
@@ -70,6 +71,7 @@ FORMS = {
     "collab-remove": ("participant", None),
     "collab-invite": ("expiry_hours", None),
     "collab-revoke": ("digest", None),
+    "collab-chat": ("text", None),
     "collab-end": ("", None),
 }
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
@@ -931,11 +933,17 @@ class Browser:
             '<span class="oee-muted">this device</span></div></li>')
         for row in participants:
             label = labels.get(row["participantId"], row.get("displayName") or "Guest")
+            # Following state is text, never colour alone (WSC-013).
+            following = row.get("following")
+            following_text = ("Following host" if following is True else
+                              "Not following" if following is False else
+                              "Following state not reported")
             people_rows += (
                 '<li class="p-3 rounded-md border space-y-2 oee-subtle">'
                 '<div class="flex flex-wrap items-center gap-2">'
                 f'<span class="text-sm font-semibold">{esc(label)}</span>'
-                f'<span class="oee-chip capitalize">{esc(str(row.get("role") or "viewer"))}</span></div>'
+                f'<span class="oee-chip capitalize">{esc(str(row.get("role") or "viewer"))}</span>'
+                f'<span class="text-[11px] oee-muted">{esc(following_text)}</span></div>'
                 f'<div class="text-[11px]">Key fingerprint: {fingerprint(row)}</div>'
                 + self.form_button(
                     "collab-role", role_select(row, label),
@@ -953,6 +961,53 @@ class Browser:
             f'In the room ({len(participants) + 1})</h2>'
             f'<ul class="list-none m-0 p-0 space-y-2">{people_rows}</ul></section>')
 
+        chat_entries = snapshot.get("chat") or []
+        chat_rows = ""
+        for entry in chat_entries:
+            sender_id = str(entry.get("participantId") or "")
+            if sender_id == "host":
+                sender_label = "You"
+            elif sender_id in labels:
+                sender_label = labels[sender_id]
+            else:
+                sender_label = str(entry.get("displayName") or sender_id or "Guest")
+            when = self._collab_when(entry.get("ts"))
+            when_html = (f'<span class="text-[11px] oee-muted">{esc(when)}</span>'
+                         if when else "")
+            chat_rows += (
+                '<li class="space-y-0.5">'
+                '<div class="flex flex-wrap items-baseline gap-x-2">'
+                f'<span class="text-xs font-semibold">{esc(sender_label)}</span>{when_html}</div>'
+                f'<p class="text-sm m-0 whitespace-pre-wrap break-words">{esc(entry.get("text", ""))}</p></li>')
+        if not chat_rows:
+            chat_rows = ('<li class="text-xs oee-muted">No messages yet. Messages '
+                         'appear here while the room is live.</li>')
+        chat_panel = (
+            '<section class="oee-panel p-4 space-y-3" aria-labelledby="collab-chat-heading">'
+            '<h2 id="collab-chat-heading" class="text-sm font-bold m-0">'
+            f'Chat ({len(chat_entries)})</h2>'
+            '<p class="text-xs m-0 oee-muted">Everyone in the room can read these '
+            'messages, and so can the relay operator in this phase. They are not '
+            'saved anywhere; ending the room discards them.</p>'
+            + (f'<p class="text-xs m-0 oee-muted">Showing the most recent '
+               f'{MAX_CHAT_MESSAGES} messages.</p>'
+               if snapshot.get("chatTruncated") else "")
+            + '<label class="inline-flex items-center gap-1.5 py-1 text-xs font-semibold cursor-pointer">'
+            '<input type="checkbox" id="collab-chat-pause"> '
+            '<span>Pause live updates</span></label>'
+            '<div id="collab-chat-log" aria-live="polite" aria-label="Chat messages">'
+            f'<ol class="list-none m-0 p-0 space-y-2">{chat_rows}</ol></div>'
+            + self.post_form(
+                "collab-chat",
+                field("text",
+                      f"Message (up to {MAX_CHAT_CHARS} characters)",
+                      required=True,
+                      label_class="block text-xs font-semibold",
+                      control_class="mt-1 w-full px-2.5 py-1.5 text-sm")
+                + '<div><button type="submit" class="oee-btn">Send message</button></div>',
+                form_attrs=' class="space-y-2"')
+            + '</section>')
+
         end_panel = (
             '<section class="oee-panel p-4 space-y-2" aria-labelledby="collab-end-heading">'
             '<h2 id="collab-end-heading" class="text-sm font-bold m-0">End session</h2>'
@@ -965,7 +1020,7 @@ class Browser:
                 '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 'Invite-only study room</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Collaboration</h1></div>'
-                + disclosure + invites_panel + pending_panel + people_panel + end_panel
+                + disclosure + invites_panel + pending_panel + people_panel + chat_panel + end_panel
                 + '</div>')
         return "Collaboration", body
 
@@ -2778,6 +2833,14 @@ class Browser:
                 elif action == "collab-revoke":
                     manager.revoke_invite(form["digest"])
                     notice = "Invitation revoked."
+                elif action == "collab-chat":
+                    text = form["text"]
+                    if not text.strip():
+                        invalid("Write a message before sending.", "WSB001")
+                    if len(text) > MAX_CHAT_CHARS:
+                        invalid(f"Keep messages within {MAX_CHAT_CHARS} characters.", "WSB001")
+                    manager.send_chat(text)
+                    notice = "Message sent to the room."
                 elif action == "collab-end":
                     manager.end()
                     notice = "Collaboration session ended."
