@@ -1,0 +1,447 @@
+"""Independent minimal relay for WS-I26 protocol tests.
+
+Implements the Specification 0007 room behavior with the standard library
+only, written against the spec text alone. It shares no code with the host
+adapter or the reference (Cloudflare) relay, which is the point: interop
+with this relay proves the protocol is vendor-neutral (WSC-007, WS-I26).
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import secrets
+import socketserver
+import threading
+import time
+from urllib.parse import unquote, urlsplit
+
+MAX_MESSAGE_BYTES = 64 * 1024
+MAX_SNAPSHOT_BYTES = 256 * 1024
+MAX_FRAME_BYTES = 1 << 20
+_WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+
+HOST_ONLY = {
+    "room.create", "invite.register", "join.decided", "lesson.focus",
+    "lesson.snapshot", "note.data", "file.offer", "file.chunk", "role.set",
+    "participant.remove", "invite.revoke", "room.end",
+}
+
+
+def _size_limit(message_type):
+    return MAX_SNAPSHOT_BYTES if message_type == "lesson.snapshot" else MAX_MESSAGE_BYTES
+
+
+class _Connection:
+    def __init__(self, sock, rfile, handler):
+        self.sock = sock
+        self.rfile = rfile
+        self.handler = handler
+        self.lock = threading.Lock()
+        self.participant_id = None
+        self.role = None  # "host" | "viewer" | "collaborator"
+        self.room_id = None
+        self.invite_digest = None  # invite this connection was admitted under
+        self.chat_tokens = 5.0
+        self.chat_at_ms = time.time() * 1000
+        self.presence_at_ms = 0
+        self.closed = False
+
+    def send_frame(self, opcode, payload: bytes) -> None:
+        header = bytearray([0x80 | opcode])
+        length = len(payload)
+        if length < 126:
+            header.append(length)
+        elif length < 65536:
+            header.append(126)
+            header.extend(length.to_bytes(2, "big"))
+        else:
+            header.append(127)
+            header.extend(length.to_bytes(8, "big"))
+        with self.lock:
+            try:
+                self.sock.sendall(bytes(header) + payload)
+            except OSError:
+                self.closed = True
+
+    def send_message(self, message: dict) -> None:
+        self.send_frame(0x1, json.dumps(message).encode("utf-8"))
+
+    def reply_error(self, room_id, text):
+        self.send_message({
+            "v": 1, "type": "error", "room": room_id or "",
+            "from": "relay", "ts": int(time.time() * 1000),
+            "payload": {"message": text},
+        })
+
+    def read_frame(self):
+        """Return (fin, opcode, payload) or None on close."""
+        head = self.rfile.read(2)
+        if len(head) < 2:
+            return None
+        fin = bool(head[0] & 0x80)
+        opcode = head[0] & 0x0F
+        masked = bool(head[1] & 0x80)
+        length = head[1] & 0x7F
+        if length == 126:
+            length = int.from_bytes(self.rfile.read(2), "big")
+        elif length == 127:
+            length = int.from_bytes(self.rfile.read(8), "big")
+        if length > MAX_FRAME_BYTES:
+            return None
+        mask = self.rfile.read(4) if masked else None
+        payload = self.rfile.read(length) if length else b""
+        if len(payload) < length:
+            return None
+        if mask:
+            payload = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+        return fin, opcode, payload
+
+    def close(self) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        try:
+            self.send_frame(0x8, b"")
+        except OSError:
+            pass
+        try:
+            self.sock.shutdown(socketserver.socket.SHUT_RDWR)
+        except OSError:
+            pass
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+
+class _Room:
+    def __init__(self, room_id):
+        self.room_id = room_id
+        self.seq = 0
+        self.host = None
+        self.credential_digest = None
+        self.participant_limit = 12
+        self.invites = {}       # digest -> expiresAt (ms)
+        self.pending = {}       # participant_id -> _Connection
+        self.participants = {}  # participant_id -> _Connection
+
+    def stamped(self, message_type, room_id, sender_id, payload):
+        """Fresh relay-stamped envelope; sender-supplied fields never pass."""
+        self.seq += 1
+        return {
+            "v": 1, "type": message_type, "room": room_id, "from": sender_id,
+            "ts": int(time.time() * 1000), "seq": self.seq, "payload": payload,
+        }
+
+    def broadcast(self, message_type, payload, sender_id, exclude=None):
+        stamped = self.stamped(message_type, self.room_id, sender_id, payload)
+        targets = [peer for peer in self.participants.values() if peer is not exclude]
+        if self.host is not None and self.host is not exclude:
+            targets.append(self.host)
+        for conn in targets:
+            conn.send_message(stamped)
+
+
+class _Handler(socketserver.BaseRequestHandler):
+    def handle(self):
+        relay = self.server.relay
+        rfile = self.request.makefile("rb")
+        conn = None
+        try:
+            path = self._handshake(rfile)
+            if path is None:
+                return
+            room_id = unquote(path.rsplit("/", 1)[-1])
+            conn = _Connection(self.request, rfile, self)
+            with relay.lock:
+                room = relay.rooms.get(room_id)
+            fragments = bytearray()
+            while True:
+                frame = conn.read_frame()
+                if frame is None:
+                    break
+                fin, opcode, payload = frame
+                if opcode == 0x8:
+                    break
+                if opcode == 0x9:
+                    conn.send_frame(0xA, payload)
+                    continue
+                if opcode == 0xA:
+                    continue
+                if opcode in (0x1, 0x2):
+                    fragments = bytearray(payload)
+                elif opcode == 0x0:
+                    fragments.extend(payload)
+                else:
+                    conn.reply_error(room_id, "unsupported frame")
+                    continue
+                if fin:
+                    self._dispatch(relay, conn, room_id, bytes(fragments))
+                    fragments = bytearray()
+                    if conn.closed:
+                        break
+            with relay.lock:
+                room = relay.rooms.get(room_id)
+                if room is not None:
+                    if room.host is conn:
+                        room.host = None
+                    for store in (room.pending, room.participants):
+                        for pid, peer in list(store.items()):
+                            if peer is conn:
+                                del store[pid]
+        finally:
+            if conn is not None:
+                conn.close()
+            try:
+                rfile.close()
+            except OSError:
+                pass
+
+    def _handshake(self, rfile):
+        request_line = rfile.readline(8192).decode("iso-8859-1", "ignore")
+        headers = {}
+        while True:
+            line = rfile.readline(8192).decode("iso-8859-1", "ignore")
+            if line in ("\r\n", "\n", ""):
+                break
+            name, _, value = line.partition(":")
+            headers[name.strip().lower()] = value.strip()
+        if "websocket" not in headers.get("upgrade", "").lower():
+            return None
+        key = headers.get("sec-websocket-key", "")
+        accept = base64.b64encode(
+            hashlib.sha1((key + _WS_GUID).encode("ascii")).digest()).decode("ascii")
+        parts = request_line.split()
+        path = parts[1] if len(parts) > 1 else "/"
+        response = (
+            "HTTP/1.1 101 Switching Protocols\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Accept: {accept}\r\n"
+            "\r\n"
+        )
+        self.request.sendall(response.encode("ascii"))
+        return urlsplit(path).path
+
+    def _dispatch(self, relay, conn, room_id, raw: bytes):
+        try:
+            message = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            conn.reply_error(room_id, "malformed JSON")
+            return
+        if not isinstance(message, dict) or message.get("v") != 1:
+            conn.reply_error(room_id, "unsupported message")
+            return
+        message_type = message.get("type", "")
+        if len(raw) > _size_limit(message_type):
+            conn.reply_error(room_id, "message exceeds size cap")
+            return
+        if message.get("room") != room_id:
+            conn.reply_error(room_id, "room mismatch")
+            return
+        payload = message.get("payload") or {}
+        with relay.lock:
+            self._route(relay, conn, room_id, message_type, payload, message)
+
+    def _route(self, relay, conn, room_id, message_type, payload, message):
+        if message_type == "room.create":
+            room = relay.rooms.get(room_id)
+            if room is not None and room.host is not None:
+                conn.reply_error(room_id, "room already has a host")
+                return
+            presented = str(payload.get("credential", ""))
+            if room is not None and room.credential_digest:
+                # Rebind after a host disconnect: prove possession of the
+                # credential that registered the room (WSC-006/WSC-008).
+                digest = hashlib.sha256(presented.encode()).hexdigest() if presented else ""
+                if digest != room.credential_digest:
+                    conn.reply_error(
+                        room_id, "valid host credential required to reclaim this room")
+                    return
+            else:
+                if room is None:
+                    room = _Room(room_id)
+                    relay.rooms[room_id] = room
+                room.credential_digest = (
+                    hashlib.sha256(presented.encode()).hexdigest() if presented
+                    else str(payload.get("credentialDigest", "")))
+            room.host = conn
+            try:
+                limit = int(payload.get("participantLimit", 12))
+            except (TypeError, ValueError):
+                limit = 12
+            room.participant_limit = min(50, max(2, limit))
+            conn.room_id = room_id
+            conn.participant_id = "host"
+            conn.role = "host"
+            conn.send_message(room.stamped("room.created", room_id, "relay", {}))
+            return
+
+        room = relay.rooms.get(room_id)
+        if room is None:
+            conn.reply_error(room_id, "unknown room")
+            return
+
+        if message_type == "invite.register":
+            if conn.role != "host":
+                conn.reply_error(room_id, "host only")
+                return
+            room.invites[payload.get("digest", "")] = int(payload.get("expiresAt", 0))
+            return
+
+        if message_type == "join.request":
+            secret = payload.get("inviteSecret", "")
+            digest = hashlib.sha256(secret.encode("utf-8")).hexdigest()
+            expires = room.invites.get(digest)
+            if expires is None or expires < int(time.time() * 1000):
+                conn.reply_error(room_id, "invitation invalid or expired")
+                return
+            if len(room.participants) + len(room.pending) >= room.participant_limit:
+                conn.reply_error(room_id, "room is full")
+                return
+            participant_id = "p-" + secrets.token_hex(4)
+            conn.room_id = room_id
+            conn.participant_id = participant_id
+            conn.invite_digest = digest
+            room.pending[participant_id] = conn
+            if room.host is None:
+                conn.reply_error(room_id, "host is offline")
+                return
+            room.host.send_message(room.stamped("join.request", room_id, participant_id, {
+                "displayName": str(payload.get("displayName", ""))[:40],
+                "publicKeyFingerprint": str(payload.get("publicKeyFingerprint", ""))[:128],
+            }))
+            return
+
+        if message_type == "join.decided":
+            if conn.role != "host":
+                conn.reply_error(room_id, "host only")
+                return
+            target_id = payload.get("participantId", "")
+            target = room.pending.pop(target_id, None)
+            if target is None:
+                conn.reply_error(room_id, "unknown pending participant")
+                return
+            if payload.get("decision") != "approved":
+                target.send_message(room.stamped(
+                    "join.decided", room_id, "host", {"decision": "rejected"}))
+                target.close()
+                return
+            role = payload.get("role", "viewer")
+            if role not in ("viewer", "collaborator"):
+                role = "viewer"
+            target.role = role
+            room.participants[target_id] = target
+            target.send_message(room.stamped("join.decided", room_id, "host", {
+                "decision": "approved", "role": role, "participantId": target_id}))
+            return
+
+        # Everything below needs a bound participant or the host.
+        if conn.role is None:
+            conn.reply_error(room_id, "not joined")
+            return
+
+        if conn.role != "host":
+            # Revocation is re-checked on every message (WSC-004).
+            expires = room.invites.get(conn.invite_digest or "")
+            if expires is None or expires < int(time.time() * 1000):
+                conn.reply_error(room_id, "invitation revoked or expired")
+                room.pending.pop(conn.participant_id, None)
+                room.participants.pop(conn.participant_id, None)
+                conn.close()
+                return
+
+        if message_type in HOST_ONLY:
+            if conn.role != "host":
+                conn.reply_error(room_id, "host only")
+                return
+            if message_type == "participant.remove":
+                target = room.participants.pop(payload.get("participantId", ""), None)
+                if target is not None:
+                    target.role = None
+                    target.close()
+                return
+            if message_type == "role.set":
+                target = room.participants.get(payload.get("participantId", ""))
+                if target is not None and payload.get("role") in ("viewer", "collaborator"):
+                    target.role = payload["role"]
+                return
+            if message_type == "invite.revoke":
+                room.invites.pop(payload.get("digest", ""), None)
+                return
+            if message_type == "room.end":
+                notice = room.stamped("room.end", room_id, "host", {})
+                for peer in list(room.participants.values()):
+                    peer.send_message(notice)
+                    peer.close()
+                for peer in list(room.pending.values()):
+                    peer.close()
+                relay.rooms.pop(room_id, None)
+                conn.role = None
+                return
+            room.broadcast(message_type, payload, "host", exclude=conn)
+            return
+
+        if message_type == "chat.post":
+            text = payload.get("text", "")
+            if not isinstance(text, str) or len(text) > 4000:
+                conn.reply_error(room_id, "chat text is limited to 4000 characters")
+                return
+            now_ms = time.time() * 1000
+            conn.chat_tokens = min(5.0, conn.chat_tokens + (now_ms - conn.chat_at_ms) / 2000)
+            conn.chat_at_ms = now_ms
+            if conn.chat_tokens < 1:
+                conn.reply_error(room_id, "chat rate limit exceeded")
+                return
+            conn.chat_tokens -= 1
+            room.broadcast("chat.post", {"text": text}, conn.participant_id, exclude=conn)
+            return
+
+        if message_type == "presence":
+            now_ms = time.time() * 1000
+            if now_ms - conn.presence_at_ms < 1000:
+                return
+            conn.presence_at_ms = now_ms
+            # Constructed from bound state; guests cannot claim a role (WSC-007).
+            room.broadcast("presence", {
+                "participantId": conn.participant_id,
+                "role": conn.role,
+                "displayName": str(payload.get("displayName", ""))[:40],
+                "following": payload.get("following") is not False,
+            }, conn.participant_id, exclude=conn)
+            return
+
+        if message_type == "ping":
+            conn.send_message(room.stamped("pong", room_id, "relay", {}))
+            return
+
+        conn.reply_error(room_id, f"unknown type {message_type!r}")
+
+
+class MinimalRelay:
+    """Threaded test relay on an ephemeral loopback port."""
+
+    def __init__(self):
+        self.rooms = {}
+        self.lock = threading.Lock()
+        self._server = socketserver.ThreadingTCPServer(
+            ("127.0.0.1", 0), _Handler, bind_and_activate=True)
+        self._server.daemon_threads = True
+        self._server.handle_error = lambda *args: None  # teardown races are expected
+        self._server.relay = self
+        self.port = self._server.server_address[1]
+        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+
+    @property
+    def url(self) -> str:
+        return f"ws://127.0.0.1:{self.port}"
+
+    def start(self) -> "MinimalRelay":
+        self._thread.start()
+        return self
+
+    def stop(self) -> None:
+        self._server.shutdown()
+        self._server.server_close()
+        self._thread.join(timeout=5)
