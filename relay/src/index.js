@@ -57,7 +57,7 @@ export class Room {
     const client = pair[0];
     const server = pair[1];
     server.accept();
-    this.meta.set(server, { id: null, role: null, roomId });
+    this.meta.set(server, { id: null, role: null, roomId, inviteDigest: null });
     this.rate.set(server, { chatTokens: 5, chatAt: Date.now(), presenceAt: 0 });
     server.addEventListener("message", (event) => {
       this.handle(server, roomId, event.data).catch(() => {
@@ -133,6 +133,10 @@ export class Room {
       this.error(ws, roomId, "message exceeds size cap");
       return;
     }
+    if (message.room !== roomId) {
+      this.error(ws, roomId, "room mismatch");
+      return;
+    }
     const payload = message.payload ?? {};
     const meta = this.meta.get(ws);
     if (!meta) return;
@@ -143,8 +147,22 @@ export class Room {
         return;
       }
       await this.ctx.storage.deleteAlarm();
+      const presented = String(payload.credential ?? "");
+      if (this.credentialDigest) {
+        // Rebind during the reconnect grace (WSC-003): possession of the
+        // room credential is proved over TLS and compared by digest
+        // (WSC-006/WSC-008). Knowing the room id alone grants nothing.
+        const presentedDigest = presented ? await sha256Hex(presented) : "";
+        if (presentedDigest !== this.credentialDigest) {
+          this.error(ws, roomId, "valid host credential required to reclaim this room");
+          return;
+        }
+      } else {
+        this.credentialDigest = presented
+          ? await sha256Hex(presented)
+          : String(payload.credentialDigest ?? "");
+      }
       this.host = ws;
-      this.credentialDigest = String(payload.credentialDigest ?? "");
       const limit = Number(payload.participantLimit ?? 12);
       this.participantLimit = Number.isFinite(limit) ? Math.min(50, Math.max(2, limit)) : 12;
       meta.id = "host";
@@ -170,6 +188,7 @@ export class Room {
       }
       const participantId = `p-${crypto.randomUUID().slice(0, 8)}`;
       meta.id = participantId;
+      meta.inviteDigest = digest;
       this.pending.set(participantId, ws);
       this.send(this.host, this.stamp(roomId, participantId, "join.request", {
         displayName: String(payload.displayName ?? "").slice(0, 40),
@@ -181,6 +200,18 @@ export class Room {
     if (!meta.role) {
       this.error(ws, roomId, "not joined");
       return;
+    }
+
+    if (meta.role !== "host") {
+      // Revocation is re-checked on every message (WSC-004), not only at join.
+      const expires = this.invites.get(meta.inviteDigest ?? "");
+      if (expires === undefined || expires < Date.now()) {
+        this.error(ws, roomId, "invitation revoked or expired");
+        this.pending.delete(meta.id);
+        this.participants.delete(meta.id);
+        try { ws.close(); } catch { /* already gone */ }
+        return;
+      }
     }
 
     if (HOST_ONLY.has(type)) {
@@ -208,7 +239,14 @@ export class Room {
 
     if (type === "presence") {
       if (!this.allowPresence(ws)) return;
-      this.broadcast(this.stamp(roomId, meta.id, "presence", payload), ws);
+      // Presence is constructed from bound state, never forwarded verbatim:
+      // a guest cannot claim another role or participant id (WSC-007).
+      this.broadcast(this.stamp(roomId, meta.id, "presence", {
+        participantId: meta.id,
+        role: meta.role,
+        displayName: String(payload.displayName ?? "").slice(0, 40),
+        following: payload.following !== false,
+      }), ws);
       return;
     }
 
@@ -287,8 +325,17 @@ export class Room {
   }
 
   clearRoom() {
+    if (this.host) {
+      const hostMeta = this.meta.get(this.host);
+      if (hostMeta) {
+        hostMeta.id = null;
+        hostMeta.role = null;
+        hostMeta.inviteDigest = null;
+      }
+    }
     this.host = null;
     this.credentialDigest = null;
+    this.seq = 0;
     this.invites.clear();
     this.pending.clear();
     this.participants.clear();

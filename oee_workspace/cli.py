@@ -306,7 +306,7 @@ def share_room(args) -> None:
     except CollabError as exc:
         if session is not None:
             session.close()
-        incomplete(f"collaboration unavailable: {exc} "
+        incomplete(f"collaboration unavailable: {_terminal_safe(exc)} "
                    "Your local workspace is unaffected.", "WSC003")
     print("Collaboration session started.", flush=True)
     print(f"Relay: {session.relay_url}", flush=True)
@@ -315,12 +315,16 @@ def share_room(args) -> None:
     print("The relay operator can read chat and shared lessons in this phase.",
           flush=True)
     print("Use Ctrl+C to end the session.", flush=True)
+    failure = None
     try:
         while True:
             try:
                 message = session.recv()
             except ConnectionClosed:
                 print("The collaboration session has ended.", flush=True)
+                break
+            except CollabError as exc:
+                failure = exc
                 break
             if message is None:
                 continue
@@ -338,6 +342,9 @@ def share_room(args) -> None:
         pass
     finally:
         session.end()
+    if failure is not None:
+        incomplete(f"collaboration session failed: {_terminal_safe(failure)} "
+                   "Your local workspace is unaffected.", "WSC003")
 
 
 

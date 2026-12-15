@@ -229,6 +229,92 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
 
+    def test_revocation_cuts_admitted_guest(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+
+        self.host.send("invite.revoke", {"digest": sha256_digest(secret)})
+        self._wait_for(lambda: not self._room().invites)
+        guest.send_message(make_message(
+            "chat.post", self.host.room_id, participant_id,
+            {"text": "after revoke"}))
+
+        seen = []
+        try:
+            for _ in range(3):
+                message = guest.recv_message(timeout=5)
+                if message is not None:
+                    seen.append(message["type"])
+        except ConnectionClosed:
+            pass
+        self.assertIn("error", seen)
+        self._wait_for(lambda: participant_id not in self._room().participants)
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
+    def test_host_takeover_rejected_and_legit_rebind_accepted(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+        real_credential = self.host._credential
+
+        # Host disconnects without ending the room (reconnect-grace case).
+        self.host.close()
+        self._wait_for(lambda: self._room().host is None)
+
+        attacker = self._guest()
+        attacker.send_message(make_message(
+            "room.create", self.host.room_id, "mallory",
+            {"credential": "wrong-credential", "participantLimit": 12}))
+        refusal = attacker.recv_message(timeout=5)
+        self.assertEqual(refusal["type"], "error")
+        self.assertIsNone(self._room().host)
+
+        # The real credential rebinds the room; publishing works again.
+        legit = RelayConnection.connect(
+            room_endpoint(self.relay.url, self.host.room_id))
+        self.addCleanup(legit.close)
+        legit.send_message(make_message(
+            "room.create", self.host.room_id, "host",
+            {"credential": real_credential, "participantLimit": 12}))
+        created = legit.recv_message(timeout=5)
+        self.assertEqual(created["type"], "room.created")
+        legit.send_message(make_message(
+            "lesson.focus", self.host.room_id, "host",
+            {"course": "SEF1", "module": 1, "lesson": 2}))
+        focus = guest.recv_message(timeout=5)
+        self.assertEqual(focus["type"], "lesson.focus")
+        legit.close()
+
+    def test_guest_cannot_claim_role_or_wrong_room(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+
+        guest.send_message(make_message(
+            "presence", self.host.room_id, participant_id,
+            {"displayName": "Ada", "role": "host", "participantId": "host",
+             "following": True}))
+        presence = self.host.recv(timeout=5)
+        self.assertEqual(presence["type"], "presence")
+        self.assertEqual(presence["payload"]["role"], "viewer")
+        self.assertEqual(presence["payload"]["participantId"], participant_id)
+        self.assertEqual(presence["from"], participant_id)
+
+        guest.send_message(make_message(
+            "chat.post", "some-other-room", participant_id, {"text": "x"}))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
     def test_unjoined_and_unknown_messages_error_without_disconnect(self):
         guest = self._guest()
         guest.send_message({"v": 1, "type": "bogus.type", "room": self.host.room_id,

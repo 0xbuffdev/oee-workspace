@@ -53,13 +53,6 @@ MESSAGE_TYPES = frozenset({
     "invite.revoke", "room.end", "ping", "pong", "error",
 })
 
-# Types only the host connection may originate (Specification 0007, WSC-006).
-HOST_ONLY_TYPES = frozenset({
-    "room.create", "invite.register", "join.decided", "lesson.focus",
-    "lesson.snapshot", "note.data", "file.offer", "file.chunk", "role.set",
-    "participant.remove", "invite.revoke", "room.end",
-})
-
 _WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 _LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
@@ -261,7 +254,8 @@ class RelayConnection:
         self._buffer = bytearray(rest)
         lines = head.decode("iso-8859-1").split("\r\n")
         if " 101 " not in f" {lines[0]} ":
-            raise CollabError(f"relay refused the WebSocket upgrade ({lines[0]})")
+            # !r keeps any relay-controlled control bytes inert as text.
+            raise CollabError(f"relay refused the WebSocket upgrade ({lines[0]!r})")
         expected = base64.b64encode(
             hashlib.sha1((key + _WS_GUID).encode("ascii")).digest()).decode("ascii")
         headers = {}
@@ -309,11 +303,12 @@ class RelayConnection:
     def send_message(self, message: dict) -> None:
         self._send_frame(0x1, encode_message(message))
 
-    def send_raw_frame(self, opcode: int, payload: bytes) -> None:
-        self._send_frame(opcode, payload)
-
     def recv_message(self, timeout: float | None = None) -> dict | None:
-        """Return the next message, or None when the timeout simply expires."""
+        """Return the next message, or None when the timeout simply expires.
+
+        A timeout mid-message discards byte-wise frame assembly progress for
+        that message (raw bytes stay buffered); treat a stall accordingly.
+        """
         if timeout is not None:
             self._sock.settimeout(timeout)
         fragments = bytearray()
@@ -399,7 +394,12 @@ class HostSession:
             room_endpoint(base, room_id), timeout=timeout)
         session = cls(room_id, credential, connection, base)
         try:
+            # Fresh rooms register the digest (WSC-008). The credential rides
+            # along over TLS so a later rebind during the reconnect grace can
+            # prove possession; relays hash-compare it against the digest
+            # they stored and never log either value.
             session.send("room.create", {
+                "credential": credential,
                 "credentialDigest": sha256_digest(credential),
                 "participantLimit": participant_limit,
             })
@@ -414,10 +414,6 @@ class HostSession:
             session.close()
             raise CollabError("relay confirmed a different room")
         return session
-
-    @property
-    def credential_digest(self) -> str:
-        return sha256_digest(self._credential)
 
     def send(self, message_type: str, payload: dict) -> None:
         self._connection.send_message(
