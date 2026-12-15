@@ -97,6 +97,13 @@ class GuestPageTests(unittest.TestCase):
         self.assertIn('message.from === "host"', body)
         self.assertIn("createElement", body)
         self.assertNotIn("innerHTML", body)
+        # Retention limit disclosed before joining (WSC-014), reviewed
+        # resources render as click-only links, cap is the shared bound.
+        self.assertIn("most recent", body)
+        self.assertIn("Further reading (reviewed resources)", body)
+        self.assertIn("Open resource", body)
+        self.assertIn("trimStoredLessons", body)
+        self.assertIn("MAX_GUEST_LESSONS", body)
 
     def test_nothing_persisted_and_secret_not_embedded(self):
         self.assertIsNotNone(self.result, self.stderr)

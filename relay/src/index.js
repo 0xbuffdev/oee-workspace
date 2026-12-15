@@ -11,7 +11,8 @@ const MAX_SNAPSHOT_BYTES = 256 * 1024;
 const MAX_CHAT_CHARS = 4000;
 const HOST_GRACE_MS = 60_000;
 // Latest-snapshot-per-lesson retention for late joiners (WSC-009), session
-// memory only; the focused lesson is never evicted under another.
+// memory only; the focused lesson is never evicted under another. This
+// stricter-than-spec bound is disclosed on the guest join page (WSC-014).
 const MAX_LESSONS = 32;
 
 const HOST_ONLY = new Set([
@@ -60,18 +61,39 @@ function cleanLessonBlock(block) {
   return null;
 }
 
+// Reviewed resource metadata only (WSC-002 Class A / WSC-009): title,
+// locator, access category and an optional https URL. No book content.
+function cleanLessonResources(resources) {
+  if (resources === undefined || resources === null) return [];
+  if (!Array.isArray(resources) || resources.length > 16) return null;
+  const cleaned = [];
+  for (const entry of resources) {
+    if (!entry || typeof entry !== "object") return null;
+    if (typeof entry.title !== "string" || !entry.title || entry.title.length > 500) return null;
+    if (typeof entry.locator !== "string" || entry.locator.length > 500) return null;
+    if (typeof entry.url !== "string" || entry.url.length > 1000) return null;
+    if (entry.url && !/^https:\/\//i.test(entry.url)) return null;
+    if (!["free", "paid", "mixed"].includes(entry.access)) return null;
+    cleaned.push({
+      title: entry.title, locator: entry.locator,
+      url: entry.url, access: entry.access,
+    });
+  }
+  return cleaned;
+}
+
 function lessonSnapshotPayload(payload) {
   const identity = lessonIdentity(payload);
   if (!identity) return null;
-  if (typeof payload.courseSha256 !== "string"
-      || !/^[0-9a-f]{64}$/i.test(payload.courseSha256)) return null;
   if (typeof payload.title !== "string" || payload.title.length > 1000) return null;
   if (!Array.isArray(payload.blocks) || payload.blocks.length > 512) return null;
   const blocks = payload.blocks.map(cleanLessonBlock);
   if (blocks.some((block) => block === null)) return null;
+  const resources = cleanLessonResources(payload.resources);
+  if (resources === null) return null;
   return {
-    ...identity, courseSha256: payload.courseSha256.toLowerCase(),
-    title: payload.title, blocks,
+    ...identity,
+    title: payload.title, blocks, resources,
   };
 }
 
@@ -512,24 +534,28 @@ export class Room {
       }
       // Latest snapshot per lesson (WSC-009); bounded and never evicting
       // the focused lesson out from under late joiners.
-      const key = lessonKeyOf(snapshot);
-      this.lessonSnapshots.delete(key);
-      this.lessonSnapshots.set(key, snapshot);
-      while (this.lessonSnapshots.size > MAX_LESSONS) {
-        let evict = this.lessonSnapshots.keys().next().value;
-        if (this.lessonFocus && evict === lessonKeyOf(this.lessonFocus)) {
-          for (const candidate of this.lessonSnapshots.keys()) {
-            if (candidate !== evict) { evict = candidate; break; }
-          }
-        }
-        this.lessonSnapshots.delete(evict);
-      }
+      this.storeLessonSnapshot(snapshot);
       this.broadcast(this.stamp(roomId, "host", type, snapshot), ws);
       return;
     }
     // note.data, file.offer, file.chunk: host-published content forwarded
     // to participants (WSC-006/011/012).
     this.broadcast(this.stamp(roomId, "host", type, payload), ws);
+  }
+
+  storeLessonSnapshot(snapshot) {
+    const key = lessonKeyOf(snapshot);
+    this.lessonSnapshots.delete(key);
+    this.lessonSnapshots.set(key, snapshot);
+    while (this.lessonSnapshots.size > MAX_LESSONS) {
+      let evict = this.lessonSnapshots.keys().next().value;
+      if (this.lessonFocus && evict === lessonKeyOf(this.lessonFocus)) {
+        for (const candidate of this.lessonSnapshots.keys()) {
+          if (candidate !== evict) { evict = candidate; break; }
+        }
+      }
+      this.lessonSnapshots.delete(evict);
+    }
   }
 
   clearRoom() {
@@ -636,6 +662,11 @@ function guestJoinPage(connectOrigin) {
   <h1>Join study session</h1>
   <p>The host sees your display name and key fingerprint and approves
      requests one by one. Display names are not unique and prove nothing.</p>
+  <p class="notice">Relay limits, stated before you join: this relay keeps
+     only the most recent ${MAX_LESSONS} shared lessons in memory for late
+     joiners; older snapshots may no longer be available until the host
+     opens those lessons again. The relay operator can read chat and
+     shared lesson content in this phase.</p>
   <form id="join-form">
     <label for="display-name">Display name</label>
     <input id="display-name" name="displayName" type="text" required
@@ -770,12 +801,37 @@ function guestJoinPage(connectOrigin) {
     return String(p.releaseId) + "|" + String(p.manifestSha256) + "|" +
       String(p.course) + "|" + String(p.module) + "|" + String(p.lesson);
   }
+  // Same bounds as the relay's lessonIdentity, re-checked here: guest
+  // clients never trust relay-forwarded payloads (WSC-007).
   function validLessonPayload(p) {
     return Boolean(p) && typeof p === "object" &&
       typeof p.releaseId === "string" && Boolean(p.releaseId) &&
-      typeof p.manifestSha256 === "string" && Boolean(p.manifestSha256) &&
+      p.releaseId.length <= 64 &&
+      typeof p.manifestSha256 === "string" &&
+      /^[0-9a-f]{64}$/i.test(p.manifestSha256) &&
       typeof p.course === "string" && Boolean(p.course) &&
-      Number.isInteger(p.module) && Number.isInteger(p.lesson);
+      p.course.length <= 32 &&
+      Number.isInteger(p.module) && p.module >= 1 && p.module <= 10000 &&
+      Number.isInteger(p.lesson) && p.lesson >= 1 && p.lesson <= 10000;
+  }
+  const MAX_GUEST_LESSONS = ${MAX_LESSONS};
+  function trimStoredLessons() {
+    while (lessons.size > MAX_GUEST_LESSONS) {
+      let evict = lessons.keys().next().value;
+      if (evict === lessonFocusKey) {
+        for (const candidate of lessons.keys()) {
+          if (candidate !== lessonFocusKey) { evict = candidate; break; }
+        }
+      }
+      lessons.delete(evict);
+      if (evict === shownLessonKey) {
+        shownLessonKey = "";
+        lessonBody.textContent = "";
+        lessonStatus.textContent =
+          "This lesson is no longer held by the relay. " +
+          "Open another lesson below, or follow the host.";
+      }
+    }
   }
   function renderLessonList() {
     lessonList.textContent = "";
@@ -849,6 +905,35 @@ function guestJoinPage(connectOrigin) {
         pre.appendChild(codeEl);
         lessonBody.appendChild(pre);
       }
+    }
+    // Reviewed resource metadata (WSC-009): links open only when the
+    // guest clicks them; titles/locators render as text, never HTML.
+    const resources = Array.isArray(snap.resources) ? snap.resources : [];
+    if (resources.length) {
+      const sub = document.createElement("h4");
+      sub.textContent = "Further reading (reviewed resources)";
+      lessonBody.appendChild(sub);
+      const list = document.createElement("ul");
+      for (const entry of resources) {
+        if (!entry || typeof entry !== "object") continue;
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = String(entry.title ?? "") +
+          (entry.locator ? " — " + String(entry.locator) : "") +
+          (entry.access ? " (" + String(entry.access) + ")" : "");
+        li.appendChild(label);
+        if (typeof entry.url === "string" && /^https:\/\//i.test(entry.url)) {
+          const anchor = document.createElement("a");
+          anchor.href = entry.url;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.textContent = "Open resource";
+          li.appendChild(document.createTextNode(" "));
+          li.appendChild(anchor);
+        }
+        list.appendChild(li);
+      }
+      if (list.childNodes.length) lessonBody.appendChild(list);
     }
     renderLessonList();
   }
@@ -979,19 +1064,12 @@ function guestJoinPage(connectOrigin) {
           && message.from === "host") {
         const p = message.payload;
         if (validLessonPayload(p) && typeof p.title === "string"
-            && Array.isArray(p.blocks)) {
+            && Array.isArray(p.blocks)
+            && (p.resources === undefined || Array.isArray(p.resources))) {
           const key = lessonKeyFromPayload(p);
           lessons.delete(key);
           lessons.set(key, p);
-          while (lessons.size > 32) {
-            let evict = lessons.keys().next().value;
-            if (evict === lessonFocusKey) {
-              for (const candidate of lessons.keys()) {
-                if (candidate !== lessonFocusKey) { evict = candidate; break; }
-              }
-            }
-            lessons.delete(evict);
-          }
+          trimStoredLessons();
           if (following) showLesson(lessonFocusKey || key);
           else renderLessonList();
         }

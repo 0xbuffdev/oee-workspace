@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from oee_workspace.evidence import EvidenceIssue
 from oee_workspace.study import (
-    STATE, WRITE_LOCK, StudyWorkspace, catalog_courses, md_blocks,
+    STATE, WRITE_LOCK, StudyWorkspace, catalog_courses, markdown_blocks,
     snapshot_blocks,
 )
 
@@ -163,7 +163,7 @@ class LessonSnapshotTests(unittest.TestCase):
         reader.return_value.read_pinned_artifact.return_value = payload
         return reader.return_value
 
-    def test_md_blocks_kinds(self):
+    def test_markdown_blocks_kinds(self):
         lines = [
             "## Heading",
             "",
@@ -176,12 +176,22 @@ class LessonSnapshotTests(unittest.TestCase):
             "x = 1",
             "```",
         ]
-        self.assertEqual(md_blocks(lines), [
+        # Rich parsed blocks: inline markup stays raw for each renderer;
+        # the wire projection (snapshot_blocks) flattens it to text.
+        self.assertEqual(markdown_blocks(lines), [
             {"kind": "heading", "level": 2, "text": "Heading"},
-            {"kind": "paragraph", "text": "A paragraph with bold and a link."},
-            {"kind": "list", "items": ["one", "two"]},
+            {"kind": "paragraph",
+             "text": "A paragraph with **bold** and a [link](https://example.invalid)."},
+            {"kind": "list", "items": [
+                {"indent": 0, "ordered": False, "number": 0, "text": "one"},
+                {"indent": 0, "ordered": False, "number": 0, "text": "two"},
+            ]},
             {"kind": "code", "text": "x = 1"},
         ])
+        wire = snapshot_blocks("\n".join(lines), "Heading", 1, [])
+        self.assertIn({
+            "kind": "paragraph", "text": "A paragraph with bold and a link."}, wire)
+        self.assertIn({"kind": "list", "items": ["one", "two"]}, wire)
 
     def test_snapshot_blocks_strip_title_prefix_and_bound_section(self):
         blocks = snapshot_blocks(self.COURSE_MD, "First", 9, [5, 9, 10, 12, 14])
@@ -203,7 +213,8 @@ class LessonSnapshotTests(unittest.TestCase):
         self.assertEqual(result["focus"], {
             "releaseId": "2026.12.1", "manifestSha256": "b" * 64,
             "course": "SEF1", "module": 1, "lesson": 1})
-        self.assertEqual(result["snapshot"]["courseSha256"], self.course_sha)
+        self.assertNotIn("courseSha256", result["snapshot"])
+        self.assertEqual(result["snapshot"]["resources"], [])
         self.assertEqual(result["snapshot"]["blocks"], [
             {"kind": "heading", "level": 3, "text": "First"},
             {"kind": "paragraph", "text": "Do the first thing."},
@@ -211,6 +222,30 @@ class LessonSnapshotTests(unittest.TestCase):
         reader.read_pinned_artifact.assert_called_once()
         self.assertEqual(
             reader.read_pinned_artifact.call_args.args[2:], ("SEF1", "lesson"))
+
+    def test_lesson_snapshot_carries_reviewed_resource_metadata(self):
+        self._reader()
+        reviewed = patch("oee_workspace.study.topic_resources", return_value={
+            "resources": [
+                {"item": {"title": "Ref", "access": {
+                    "mode": "free", "url": "https://example.invalid/r"}},
+                 "locator": "Ch 1", "mapping": {}},
+                {"item": {"title": "Book", "access": {
+                    "mode": "paid", "notes": "no url"}},
+                 "locator": "Ch 2", "mapping": {}},
+                {"item": {"title": "Insecure", "access": {
+                    "mode": "free", "url": "http://example.invalid/"}},
+                 "locator": "Ch 3", "mapping": {}},
+            ]})
+        reviewed.start()
+        self.addCleanup(reviewed.stop)
+        result = self.workspace.lesson_snapshot("SEF1", 1, 1)
+        self.assertEqual(result["snapshot"]["resources"], [
+            {"title": "Ref", "locator": "Ch 1",
+             "url": "https://example.invalid/r", "access": "free"},
+            {"title": "Book", "locator": "Ch 2", "url": "", "access": "paid"},
+            {"title": "Insecure", "locator": "Ch 3", "url": "", "access": "free"},
+        ])
 
     def test_lesson_snapshot_unbound_or_missing_returns_none(self):
         self._reader(sha="f" * 64)

@@ -15,7 +15,10 @@ reads the invite secret from the URL fragment, generates a room-scoped
 WebCrypto key pair, sends one `join.request`, and waits for the host's
 approval. Approved guests see presence, ephemeral chat and the host's
 current lesson (follow-the-host; the relay replays the latest snapshot per
-lesson to late joiners). Nothing is persisted in the guest browser.
+lesson to late joiners). Lesson retention is bounded and the bound is
+disclosed on the guest join page before joining (WSC-014); the host
+re-sends a lesson's snapshot when returning to it. Nothing is persisted
+in the guest browser.
 
 **Not deployed. No learner should be directed to this relay yet.** The
 deployment record below must be complete first (WS-I26 acceptance).

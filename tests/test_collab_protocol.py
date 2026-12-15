@@ -23,6 +23,7 @@ from oee_workspace.collab import (
     invite_url, make_message, new_host_credential, new_room_id, new_secret,
     resolve_relay_url, room_endpoint, sha256_digest, validate_message,
 )
+from test_collab_host import _lesson_focus, _lesson_snapshot
 
 
 class RelayUrlTests(unittest.TestCase):
@@ -575,15 +576,6 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(replayed[ada_id]["displayName"], "Ada")
         self.assertNotIn(bo_id, replayed)
 
-    def _lesson_focus(self, course="SEF1", module=1, lesson=1):
-        return {"releaseId": "2026.12.1", "manifestSha256": "ab" * 32,
-                "course": course, "module": module, "lesson": lesson}
-
-    def _lesson_snapshot(self, focus, title="Title"):
-        return {**focus, "courseSha256": "cd" * 32, "title": title,
-                "blocks": [{"kind": "heading", "level": 3, "text": title},
-                           {"kind": "paragraph", "text": "Objective text."}]}
-
     def _recv_types(self, conn, count, timeout=5):
         seen = []
         deadline = time.time() + timeout
@@ -601,10 +593,12 @@ class LiveInteropTests(unittest.TestCase):
         guest1 = self._guest()
         self._join(guest1, secret)
         self.assertEqual(guest1.recv_message(timeout=5)["type"], "join.decided")
-        focus_a = self._lesson_focus()
-        snap_a = self._lesson_snapshot(focus_a, "Alpha")
-        focus_b = self._lesson_focus(course="AI1", module=2, lesson=3)
-        snap_b = self._lesson_snapshot(focus_b, "Beta")
+        focus_a = _lesson_focus()
+        snap_a = _lesson_snapshot(focus_a, "Alpha")
+        focus_b = _lesson_focus(course="AI1", module=2, lesson=3)
+        snap_b = _lesson_snapshot(focus_b, "Beta", resources=[{
+            "title": "Ref", "locator": "Ch 1",
+            "url": "https://example.invalid/r", "access": "free"}])
         self.host.send("lesson.focus", focus_a)
         self.host.send("lesson.snapshot", snap_a)
         self.host.send("lesson.focus", focus_b)
@@ -627,6 +621,10 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(replay[0]["payload"]["lesson"], 3)
         self.assertEqual({m["payload"]["title"] for m in replay[1:]},
                          {"Alpha", "Beta"})
+        beta = [m for m in replay[1:] if m["payload"]["title"] == "Beta"][0]
+        self.assertEqual(beta["payload"]["resources"], [{
+            "title": "Ref", "locator": "Ch 1",
+            "url": "https://example.invalid/r", "access": "free"}])
 
     def test_guest_cannot_publish_lessons(self):
         secret = new_secret()
@@ -637,7 +635,7 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
         guest.send_message(make_message(
             "lesson.focus", self.host.room_id, participant_id,
-            self._lesson_focus()))
+            _lesson_focus()))
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
         # Nothing was stored for late joiners either.
@@ -659,24 +657,33 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(self.host.recv(timeout=5)["type"], "error")
         self.assertIsNone(guest.recv_message(timeout=0.5))
         # A snapshot whose blocks are not structured blocks is refused.
-        bad = self._lesson_snapshot(self._lesson_focus(), "Alpha")
+        bad = _lesson_snapshot(_lesson_focus(), "Alpha")
         bad["blocks"] = "not-blocks"
         self.host.send("lesson.snapshot", bad)
         self.assertEqual(self.host.recv(timeout=5)["type"], "error")
         self.assertIsNone(guest.recv_message(timeout=0.5))
+        # A snapshot carrying a non-https resource URL is refused.
+        bad = _lesson_snapshot(_lesson_focus(), "Alpha", resources=[{
+            "title": "X", "locator": "L",
+            "url": "http://insecure.invalid/", "access": "free"}])
+        self.host.send("lesson.snapshot", bad)
+        self.assertEqual(self.host.recv(timeout=5)["type"], "error")
+        self.assertIsNone(guest.recv_message(timeout=0.5))
         # Valid messages are reconstructed field by field: extras drop.
-        focus = self._lesson_focus()
+        focus = _lesson_focus()
         self.host.send("lesson.focus", {**focus, "role": "claimed-host"})
         seen_focus = guest.recv_message(timeout=5)
         self.assertEqual(seen_focus["payload"], focus)
-        snapshot = self._lesson_snapshot(focus, "Alpha")
+        snapshot = _lesson_snapshot(focus, "Alpha")
         snapshot["blocks"] = [
             {"kind": "paragraph", "text": "hi", "html": "<b>x</b>"}]
+        snapshot["courseSha256"] = "cd" * 32  # not a wire field: dropped
         self.host.send("lesson.snapshot", snapshot)
         seen_snapshot = guest.recv_message(timeout=5)
         self.assertEqual(seen_snapshot["payload"]["blocks"],
                          [{"kind": "paragraph", "text": "hi"}])
         self.assertNotIn("html", seen_snapshot["payload"]["blocks"][0])
+        self.assertNotIn("courseSha256", seen_snapshot["payload"])
 
     def test_removal_and_disconnect_broadcast_to_peers(self):
         secret = new_secret()

@@ -14,6 +14,7 @@ and ``invite.register`` (WSC-004 digest registration).
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
 import hashlib
 import json
 import os
@@ -50,8 +51,10 @@ MAX_FINGERPRINT_CHARS = 128
 # In-memory chat retained only for the live panel (WSC-010): bounded, never
 # written to disk or logs, and discarded when the room ends.
 MAX_CHAT_MESSAGES = 200
-# Lesson following (WS-I29): topic views settle briefly before the room is
-# told, so hover prefetches that are never opened do not move guests.
+# Lesson following (WS-I29): committed topic views settle briefly before
+# the room is told, coalescing rapid glances into the settled current
+# lesson. Prefetch renders are never recorded (see transport), so this
+# delay only governs committed views.
 LESSON_PUBLISH_DELAY_SECONDS = 0.8
 HOST_DISPLAY_NAME = "Host"
 GUEST_ROLE_ORDER = ("viewer", "collaborator")
@@ -171,10 +174,51 @@ def clean_chat_text(value) -> str:
                    for char in value)
 
 
-def lesson_key(focus: dict) -> tuple:
-    """Identity of one lesson in a room: release binding plus locator."""
-    return (str(focus.get("releaseId") or ""), str(focus.get("manifestSha256") or ""),
-            str(focus.get("course") or ""), focus.get("module"), focus.get("lesson"))
+@dataclass(frozen=True)
+class LessonFocus:
+    """One lesson identity on the wire (WSC-009): exactly five fields."""
+
+    releaseId: str
+    manifestSha256: str
+    course: str
+    module: int
+    lesson: int
+
+    def key(self) -> tuple:
+        return (self.releaseId, self.manifestSha256, self.course,
+                self.module, self.lesson)
+
+    def locator(self) -> tuple:
+        return (self.course, self.module, self.lesson)
+
+    def to_dict(self) -> dict:
+        return {"releaseId": self.releaseId,
+                "manifestSha256": self.manifestSha256,
+                "course": self.course, "module": self.module,
+                "lesson": self.lesson}
+
+
+def _lesson_focus_from(payload) -> LessonFocus | None:
+    """Validated LessonFocus from untrusted/study-built fields, else None."""
+    if not isinstance(payload, dict):
+        return None
+    release_id = payload.get("releaseId")
+    digest = payload.get("manifestSha256")
+    course = payload.get("course")
+    module = payload.get("module")
+    lesson = payload.get("lesson")
+    if not isinstance(release_id, str) or not release_id or len(release_id) > 64:
+        return None
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+        return None
+    if not isinstance(course, str) or not course or len(course) > 32:
+        return None
+    if type(module) is not int or not 1 <= module <= 10000:
+        return None
+    if type(lesson) is not int or not 1 <= lesson <= 10000:
+        return None
+    return LessonFocus(releaseId=release_id, manifestSha256=digest.lower(),
+                       course=course, module=module, lesson=lesson)
 
 
 def _clean_participant_id(value) -> str:
@@ -671,6 +715,7 @@ class CollaborationManager:
         self._lesson_view = None
         self._lesson_gen = 0
         self._lesson_focus_sent = None
+        self._lesson_focus_locator_sent = None
         self._lesson_published: set = set()
         self._lesson_shared = None
         self._lesson_pending = False
@@ -1036,24 +1081,28 @@ class CollaborationManager:
         it; only the per-room published marks are room content.
         """
         self._lesson_focus_sent = None
+        self._lesson_focus_locator_sent = None
         self._lesson_published.clear()
         self._lesson_shared = None
         self._lesson_pending = self._lesson_view is not None
 
-    def note_lesson_view(self, focus: dict, title: str, build_snapshot) -> None:
-        """Record the host's current topic for lesson following (WSC-009).
+    def note_lesson_view(self, course, module, lesson, build_snapshot) -> None:
+        """Record the host's committed current topic (WSC-009).
 
-        Called on every topic render, prefetches included; publication is
-        debounced in ``_publish_lesson_quiet`` so unopened hovers never
-        move the room. Safe before a room exists: the last view is shared
-        once the room is ready. Never raises into local study (WSC-013).
+        Called only for committed views (transport ignores prefetches);
+        publication settles briefly in ``_publish_lesson_when_settled``.
+        The builder returns the study-owned result (focus + snapshot);
+        this manager never builds a wire identity itself. Safe before a
+        room exists: the last view is shared once the room is ready.
+        Never raises into local study (WSC-013).
         """
+        locator = (str(course), module, lesson)
         with self._lock:
-            self._lesson_view = (dict(focus), str(title or ""), build_snapshot)
+            self._lesson_view = (locator, build_snapshot)
             self._lesson_pending = True
             self._lesson_gen += 1
             gen = self._lesson_gen
-        threading.Thread(target=self._publish_lesson_quiet, args=(gen,),
+        threading.Thread(target=self._publish_lesson_when_settled, args=(gen,),
                          name="oee-collab-lesson", daemon=True).start()
 
     def _schedule_lesson_publish(self) -> None:
@@ -1062,7 +1111,7 @@ class CollaborationManager:
                 return
             self._lesson_gen += 1
             gen = self._lesson_gen
-        threading.Thread(target=self._publish_lesson_quiet, args=(gen,),
+        threading.Thread(target=self._publish_lesson_when_settled, args=(gen,),
                          name="oee-collab-lesson", daemon=True).start()
 
     def _snapshot_size(self, payload: dict) -> int:
@@ -1072,37 +1121,16 @@ class CollaborationManager:
             "ts": _now_ms(), "payload": payload,
         })
 
-    def _fit_snapshot(self, payload: dict) -> dict:
-        """Trim trailing blocks until the snapshot fits its wire cap.
-
-        Canonical lesson sections are far below the cap; trimming is the
-        bounded fallback for unexpected formats, and the marker keeps the
-        truncation visible to guests instead of silent. Headroom absorbs
-        timestamp digit variance at send time.
-        """
-        if not isinstance(payload, dict) or not isinstance(payload.get("blocks"), list):
-            return payload
-        limit = MAX_SNAPSHOT_BYTES - 64
-        fitted = {**payload, "blocks": list(payload["blocks"])}
-        dropped = False
-        while fitted["blocks"] and self._snapshot_size(fitted) > limit:
-            fitted["blocks"].pop()
-            dropped = True
-        if dropped:
-            fitted["blocks"].append({
-                "kind": "paragraph",
-                "text": "[Shared lesson text truncated for this phase.]"})
-            while (len(fitted["blocks"]) > 1
-                   and self._snapshot_size(fitted) > limit):
-                fitted["blocks"].pop(-2)
-        return fitted
-
-    def _publish_lesson_quiet(self, gen: int) -> None:
-        """Publish the latest recorded view once topic changes settle.
+    def _publish_lesson_when_settled(self, gen: int) -> None:
+        """Publish focus+snapshot atomically once topic changes settle.
 
         Building the snapshot (a verified-release read) happens here, off
-        the HTTP thread, after the debounce confirms this view is still
-        the host's current topic (WSC-009/WSC-013).
+        the HTTP thread, after the settle confirms this view is still the
+        host's current topic. Focus and snapshot are sent together from
+        the one study-built identity; any mismatch, build failure or
+        oversize snapshot drops the publish whole (WSC-007) and leaves
+        the previously shared lesson untouched. Revisiting a lesson
+        re-sends its snapshot so a bounded relay (WSC-014) regains it.
         """
         if self._stop.wait(self._lesson_delay):
             return
@@ -1113,45 +1141,62 @@ class CollaborationManager:
             session = self._session
             if view is None or session is None or self._status != "ready":
                 return  # flushed by _start_room once the room is ready
-            focus, title, build = view
-            key = lesson_key(focus)
-            need_focus = key != self._lesson_focus_sent
-            need_snapshot = key not in self._lesson_published
-            if not need_focus and not need_snapshot:
+            locator, build = view
+            if (locator == self._lesson_focus_locator_sent
+                    and locator in self._lesson_published):
                 self._lesson_pending = False
                 return
-        snapshot = None
-        if need_snapshot:
-            try:
-                snapshot = build() if callable(build) else None
-            except Exception:
-                snapshot = None
-            if snapshot is not None:
-                try:
-                    snapshot = self._fit_snapshot(snapshot)
-                except Exception:
-                    snapshot = None
+        result = None
+        try:
+            result = build() if callable(build) else None
+        except Exception:
+            result = None
+        if not isinstance(result, dict):
+            return  # advisory; a later committed view retries
+        focus = _lesson_focus_from(result.get("focus"))
+        built = result.get("snapshot")
+        if focus is None or not isinstance(built, dict) or focus.locator() != locator:
+            return  # identity mismatch: never send a split focus/snapshot
+        title = built.get("title")
+        blocks = built.get("blocks")
+        if not isinstance(title, str) or not isinstance(blocks, list) or not blocks:
+            return
+        resources = []
+        for entry in built.get("resources") or []:
+            if not isinstance(entry, dict):
+                continue
+            title_r, locator_r = entry.get("title"), entry.get("locator")
+            url_r, access_r = entry.get("url"), entry.get("access")
+            if (isinstance(title_r, str) and title_r
+                    and isinstance(locator_r, str)
+                    and isinstance(url_r, str)
+                    and access_r in ("free", "paid", "mixed")):
+                resources.append({
+                    "title": title_r, "locator": locator_r,
+                    "url": url_r, "access": access_r})
+        wire = {**focus.to_dict(), "title": title, "blocks": blocks,
+                "resources": resources}
+        if self._snapshot_size(wire) > MAX_SNAPSHOT_BYTES:
+            return  # oversize messages are dropped whole (WSC-007)
+        with self._lock:
+            if gen != self._lesson_gen or self._stop.is_set():
+                return
+            need_focus = focus != self._lesson_focus_sent
         try:
             if need_focus:
-                session.send("lesson.focus", focus)
-            if need_snapshot and snapshot is not None:
-                session.send("lesson.snapshot", snapshot)
+                session.send("lesson.focus", focus.to_dict())
+            session.send("lesson.snapshot", wire)
         except Exception:
-            return  # advisory; the next topic view retries
+            return  # advisory; the next committed view retries
         with self._lock:
-            if need_focus:
-                self._lesson_focus_sent = key
-            if need_snapshot and snapshot is not None:
-                self._lesson_published.add(key)
-            if need_focus or (need_snapshot and snapshot is not None):
-                self._lesson_shared = {
-                    "course": focus.get("course"), "module": focus.get("module"),
-                    "lesson": focus.get("lesson"), "title": title}
+            self._lesson_focus_sent = focus
+            self._lesson_focus_locator_sent = locator
+            self._lesson_published.add(locator)
+            self._lesson_shared = {
+                "course": focus.course, "module": focus.module,
+                "lesson": focus.lesson, "title": title}
             if gen == self._lesson_gen:
-                self._lesson_pending = (
-                    key != self._lesson_focus_sent
-                    or key not in self._lesson_published)
-
+                self._lesson_pending = False
     def remove(self, participant_id: str) -> None:
         participant_id = _clean_participant_id(participant_id)
         with self._lock:

@@ -11,7 +11,7 @@ import tempfile
 
 from .evidence import COURSE, EvidenceIssue, incomplete, invalid, load_reader, resolve_lock, safe_file
 from .local import inspect_destination, relative_destination
-from .operations import ROOT, learner_root, study_guide
+from .operations import ROOT, learner_root, study_guide, topic_resources
 
 # Verified navigation results by (lock digest, store). The pinned release
 # is immutable for a given lock, and the browser builds a fresh
@@ -169,9 +169,9 @@ def next_lesson(course: dict, module: int, lesson: int) -> tuple[int, dict] | No
     return None
 
 
-_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
-_FENCE_RE = re.compile(r"^\s*```")
+_HEADING_RE = re.compile(r"^\s*(#{1,6})\s+(.*?)\s*#*\s*$")
+_LIST_ITEM_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
+_HR_RE = re.compile(r"([-*_])(\s*\1){2,}")
 
 
 def _inline_text(value: str) -> str:
@@ -180,76 +180,152 @@ def _inline_text(value: str) -> str:
     return text.replace("**", "").replace("__", "").replace("`", "").strip()
 
 
-def md_blocks(lines) -> list[dict]:
-    """Structured plain-text blocks (WSC-009) from canonical Markdown lines.
+def _table_cells(line: str) -> list:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
 
-    Headings, paragraphs, lists and fenced code only; inline markup is
-    flattened to text. Shared content stays data: guests render every
-    block with textContent (WSC-007), never as HTML.
+
+def _table_aligns(line: str):
+    """Column alignments if line is a table separator row, else None."""
+    aligns = []
+    for cell in _table_cells(line):
+        if not re.fullmatch(r":?-+:?", cell):
+            return None
+        aligns.append("c" if cell.startswith(":") and cell.endswith(":")
+                      else "r" if cell.endswith(":") else "")
+    return aligns or None
+
+
+def markdown_blocks(lines) -> list[dict]:
+    """Parse Markdown lines into typed blocks (the one block parser).
+
+    Owner of block segmentation for both renderers: the browser renders
+    these blocks to HTML and lesson snapshots project them to wire
+    blocks (``_wire_blocks``). Inline markup stays raw here; each
+    renderer decides how to present it. List items keep indent/order
+    so nested lists survive for HTML; quotes carry parsed children.
     """
     blocks: list[dict] = []
     paragraph: list[str] = []
-    items: list[str] | None = None
-    code: list[str] | None = None
+    lines = [str(line).rstrip("\n").rstrip("\r") for line in lines]
+    i = 0
 
-    def flush_paragraph() -> None:
+    def flush() -> None:
         if paragraph:
-            text = _inline_text(" ".join(paragraph))
-            if text:
-                blocks.append({"kind": "paragraph", "text": text})
+            blocks.append({"kind": "paragraph", "text": " ".join(paragraph)})
             paragraph.clear()
 
-    def flush_list() -> None:
-        nonlocal items
-        if items:
-            blocks.append({"kind": "list", "items": items})
-        items = None
-
-    for raw in lines:
-        line = str(raw).rstrip("\n").rstrip("\r")
-        if code is not None:
-            if _FENCE_RE.match(line):
-                blocks.append({"kind": "code", "text": "\n".join(code)})
-                code = None
-            else:
-                code.append(line)
+    while i < len(lines):
+        line, stripped = lines[i], lines[i].strip()
+        if not stripped:
+            flush()
+            i += 1
             continue
-        if not line.strip():
-            flush_paragraph()
-            flush_list()
-            continue
-        if _FENCE_RE.match(line):
-            flush_paragraph()
-            flush_list()
+        if stripped.startswith("```"):
+            flush()
             code = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i = min(i + 1, len(lines))
+            blocks.append({"kind": "code", "text": "\n".join(code)})
             continue
-        heading = _HEADING_RE.match(line)
+        heading = _HEADING_RE.match(stripped)
         if heading:
-            flush_paragraph()
-            flush_list()
-            text = _inline_text(heading.group(2))
-            if text:
-                blocks.append({"kind": "heading", "level": len(heading.group(1)),
-                               "text": text})
+            flush()
+            blocks.append({"kind": "heading", "level": len(heading.group(1)),
+                           "text": heading.group(2)})
+            i += 1
             continue
-        item = _LIST_ITEM_RE.match(line)
-        if item:
-            flush_paragraph()
-            if items is None:
-                items = []
-            items.append(_inline_text(item.group(1)))
+        if _HR_RE.fullmatch(stripped):
+            flush()
+            blocks.append({"kind": "hr"})
+            i += 1
             continue
-        if items is not None and line[:1] in (" ", "\t"):
-            items[-1] = _inline_text(items[-1] + " " + line.strip())
+        if stripped.startswith(">"):
+            flush()
+            quoted = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quoted.append(re.sub(r"^\s*>+\s?", "", lines[i]))
+                i += 1
+            blocks.append({"kind": "quote", "blocks": markdown_blocks(quoted)})
             continue
-        flush_list()
-        paragraph.append(line.strip())
-    if code is not None:
-        blocks.append({"kind": "code", "text": "\n".join(code)})
-    flush_paragraph()
-    flush_list()
+        aligns = _table_aligns(lines[i + 1]) \
+            if "|" in line and i + 1 < len(lines) else None
+        if aligns:
+            flush()
+            header, rows = _table_cells(line), []
+            i += 2
+            while i < len(lines) and lines[i].strip() and "|" in lines[i]:
+                rows.append(_table_cells(lines[i]))
+                i += 1
+            blocks.append({"kind": "table", "header": header, "rows": rows,
+                           "aligns": aligns})
+            continue
+        if _LIST_ITEM_RE.match(line):
+            flush()
+            items = []
+            while i < len(lines):
+                match = _LIST_ITEM_RE.match(lines[i])
+                if match:
+                    marker = match.group(2)
+                    items.append({
+                        "indent": len(match.group(1).expandtabs(4)),
+                        "ordered": marker[0].isdigit(),
+                        "number": int(marker[:-1]) if marker[0].isdigit() else 0,
+                        "text": match.group(3).strip(),
+                    })
+                    i += 1
+                elif items and lines[i][:1] in (" ", "\t") and lines[i].strip():
+                    items[-1]["text"] = (
+                        items[-1]["text"] + " " + lines[i].strip()).strip()
+                    i += 1
+                else:
+                    break
+            blocks.append({"kind": "list", "items": items})
+            continue
+        paragraph.append(stripped)
+        i += 1
+    flush()
     return blocks
 
+
+def _wire_blocks(blocks) -> list[dict]:
+    """Project parsed blocks to WSC-009 wire blocks (plain text only).
+
+    Headings/paragraphs/lists/code survive; quotes flatten to their
+    children, tables become code text, rules drop. Inline markup is
+    flattened so guests receive text, never markup.
+    """
+    wire: list[dict] = []
+    for block in blocks:
+        kind = block.get("kind")
+        if kind == "heading":
+            text = _inline_text(str(block.get("text") or ""))
+            if text:
+                wire.append({"kind": "heading", "level": block.get("level", 3),
+                             "text": text})
+        elif kind == "paragraph":
+            text = _inline_text(str(block.get("text") or ""))
+            if text:
+                wire.append({"kind": "paragraph", "text": text})
+        elif kind == "list":
+            items = [_inline_text(str(item.get("text") or ""))
+                     for item in block.get("items", [])]
+            items = [item for item in items if item]
+            if items:
+                wire.append({"kind": "list", "items": items})
+        elif kind == "code":
+            wire.append({"kind": "code", "text": str(block.get("text") or "")})
+        elif kind == "quote":
+            wire.extend(_wire_blocks(block.get("blocks") or []))
+        elif kind == "table":
+            rows = [block.get("header") or []] + list(block.get("rows") or [])
+            text = "\n".join(
+                " | ".join(_inline_text(str(cell)) for cell in row) for row in rows)
+            if text:
+                wire.append({"kind": "code", "text": text})
+    return wire
 
 def snapshot_blocks(text: str, title: str, start_line: int, bound_lines) -> list[dict]:
     """Blocks for one lesson's canonical section (WS-I29, WSC-009).
@@ -275,7 +351,7 @@ def snapshot_blocks(text: str, title: str, start_line: int, bound_lines) -> list
         if found and len(found.group(1)) <= 2:
             end = min(end, index)
             break
-    blocks = md_blocks(lines[start:end])
+    blocks = _wire_blocks(markdown_blocks(lines[start:end]))
     clean_title = heading["text"]
     prefix = clean_title + " — "
     if blocks and clean_title:
@@ -293,6 +369,42 @@ def snapshot_blocks(text: str, title: str, start_line: int, bound_lines) -> list
     if blocks and blocks[0]["kind"] == "list" and len(blocks[0]["items"]) == 1:
         blocks[0] = {"kind": "paragraph", "text": blocks[0]["items"][0]}
     return [heading] + blocks
+
+
+def _shared_resources(code: str, identity: dict, module_number: int,
+                      lesson_number: int, lock, store) -> list[dict]:
+    """Reviewed resource metadata for one lesson snapshot (WSC-009).
+
+    Reuses the one reviewed projection (``topic_resources``): without a
+    reviewed map for this release the list is empty, so unreviewed or
+    draft mappings never reach a room. Only metadata travels — title,
+    locator, access category and an optional https URL; downloaded
+    book content is never included (WSC-002).
+    """
+    try:
+        view = topic_resources(code, identity, module_number, lesson_number,
+                               lock=lock, store=store)
+    except Exception:
+        return []
+    resources = []
+    for entry in view.get("resources") or []:
+        if not isinstance(entry, dict):
+            continue
+        item = entry.get("item") or {}
+        access = item.get("access") or {}
+        title = item.get("title")
+        locator = entry.get("locator")
+        if not isinstance(title, str) or not title or not isinstance(locator, str):
+            continue
+        url = access.get("url") if isinstance(access, dict) else None
+        mode = access.get("mode") if isinstance(access, dict) else None
+        resources.append({
+            "title": title,
+            "locator": locator,
+            "url": url if isinstance(url, str) and url.startswith("https://") else "",
+            "access": mode if mode in ("free", "paid", "mixed") else "paid",
+        })
+    return resources
 
 
 class StudyWorkspace:
@@ -485,8 +597,13 @@ class StudyWorkspace:
                      "course": code, "module": module_number,
                      "lesson": lesson_number}
             title = _inline_text(lesson["title"])
-            snapshot = {**focus, "courseSha256": course["courseSha256"],
-                        "title": title, "blocks": blocks}
+            # The course digest binds the text locally (checked above);
+            # the wire identity is exactly the WSC-009 five fields.
+            identity = {**source, "courseSha256": course["courseSha256"]}
+            resources = _shared_resources(code, identity, module_number,
+                                          lesson_number, self.lock, self.store)
+            snapshot = {**focus, "title": title, "blocks": blocks,
+                        "resources": resources}
             return {"focus": focus, "title": title, "snapshot": snapshot}
         except Exception:
             return None

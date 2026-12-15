@@ -74,16 +74,41 @@ def _clean_block(block):
     return None
 
 
+def _clean_resources(resources):
+    """Reviewed resource metadata (WSC-002/WSC-009), rebuilt field by field."""
+    if resources is None:
+        return []
+    if not isinstance(resources, list) or len(resources) > 16:
+        return None
+    cleaned = []
+    for entry in resources:
+        if not isinstance(entry, dict):
+            return None
+        title = entry.get("title")
+        locator = entry.get("locator")
+        url = entry.get("url")
+        access = entry.get("access")
+        if not isinstance(title, str) or not title or len(title) > 500:
+            return None
+        if not isinstance(locator, str) or len(locator) > 500:
+            return None
+        if not isinstance(url, str) or len(url) > 1000:
+            return None
+        if url and not url.lower().startswith("https://"):
+            return None
+        if access not in ("free", "paid", "mixed"):
+            return None
+        cleaned.append({"title": title, "locator": locator,
+                        "url": url, "access": access})
+    return cleaned
+
+
 def _lesson_snapshot(payload):
     identity = _lesson_identity(payload)
     if identity is None:
         return None
-    course_sha = payload.get("courseSha256")
     title = payload.get("title")
     blocks = payload.get("blocks")
-    if not isinstance(course_sha, str) or not re.fullmatch(
-            r"[0-9a-f]{64}", course_sha, re.IGNORECASE):
-        return None
     if not isinstance(title, str) or len(title) > 1000:
         return None
     if not isinstance(blocks, list) or len(blocks) > 512:
@@ -91,8 +116,11 @@ def _lesson_snapshot(payload):
     cleaned = [_clean_block(block) for block in blocks]
     if any(block is None for block in cleaned):
         return None
-    return {**identity, "courseSha256": course_sha.lower(),
-            "title": title, "blocks": cleaned}
+    resources = _clean_resources(payload.get("resources"))
+    if resources is None:
+        return None
+    return {**identity, "title": title, "blocks": cleaned,
+            "resources": resources}
 
 
 def _lesson_key(identity) -> str:

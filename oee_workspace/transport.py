@@ -395,6 +395,9 @@ class LocalRequest(BaseHTTPRequestHandler):
                     scope=scope))
             return
         view = browser.Browser(self.server)
+        # Prefetch renders must not move lesson-following guests (WSC-009);
+        # only committed topic views are recorded by the browser hook.
+        view.lesson_prefetch = self.headers.get("X-OEE-Prefetch") == "1"
         try:
             self.server.verify_root()
             content = view.get(path)
