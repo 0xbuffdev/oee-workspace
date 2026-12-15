@@ -41,7 +41,7 @@ IMPLEMENTATION = (
 # source/guide verification functions. This is an allowlist, not a sandbox.
 ALLOWED_SUBPROCESS_CALLS = {
     ("oee_workspace/operations.py", "_check_resources"),
-    ("scripts/check-resources.py", "read_pinned_artifact"),
+    ("scripts/check-resources.py", "_read_pinned_artifact_uncached"),
 }
 BANNED_ROOT_IMPORTS = {
     "requests", "httpx", "aiohttp", "websockets", "websocket",

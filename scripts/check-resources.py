@@ -6,7 +6,9 @@ Standard-library only. No historical-schema adapter or moving-HEAD source fallba
 from __future__ import annotations
 
 import argparse
+import copy
 import functools
+import hashlib
 import importlib.util
 import subprocess
 import json
@@ -266,7 +268,42 @@ def read_pinned_export(lock: Path, store: Path | None, course: str) -> dict:
     return read_pinned_artifact(lock, store, course, "export")
 
 
+_ARTIFACT_CACHE: dict = {}
+_ARTIFACT_CACHE_LIMIT = 512
+
+
+def _artifact_cache_key(lock: Path, store: Path | None, course: str | None, operation: str):
+    try:
+        digest = hashlib.sha256(Path(lock).read_bytes()).hexdigest()
+    except OSError:
+        return None
+    return (digest, str(store) if store is not None else "", course, operation)
+
+
 def read_pinned_artifact(lock: Path, store: Path | None, course: str | None, operation: str) -> dict:
+    """Verified pinned reads, memoized for this process.
+
+    Each uncached read spawns the Toolkit consumer subprocess (~0.4s) to
+    verify immutable release bytes against the lock. Within one process the
+    lock digest, store, course and operation fully determine the result, so
+    repeat reads (the browser session renders many pages per launch) reuse
+    the verified export instead of re-verifying. Only successes are cached;
+    callers receive copies they may freely mutate.
+    """
+    key = _artifact_cache_key(lock, store, course, operation)
+    if key is None:
+        return _read_pinned_artifact_uncached(lock, store, course, operation)
+    cached = _ARTIFACT_CACHE.get(key)
+    if cached is not None:
+        return copy.deepcopy(cached)
+    exported = _read_pinned_artifact_uncached(lock, store, course, operation)
+    if len(_ARTIFACT_CACHE) >= _ARTIFACT_CACHE_LIMIT:
+        _ARTIFACT_CACHE.pop(next(iter(_ARTIFACT_CACHE)))
+    _ARTIFACT_CACHE[key] = copy.deepcopy(exported)
+    return exported
+
+
+def _read_pinned_artifact_uncached(lock: Path, store: Path | None, course: str | None, operation: str) -> dict:
     """Call only the installed first-party Toolkit release consumer (no Git)."""
     if operation not in ("export", "assessment-context", "manifest", "navigation"):
         raise PinnedSourceError("invalid_reference", "unsupported Toolkit operation")

@@ -13,6 +13,12 @@ from .evidence import COURSE, EvidenceIssue, incomplete, invalid, load_reader, r
 from .local import inspect_destination, relative_destination
 from .operations import ROOT, learner_root, study_guide
 
+# Verified navigation results by (lock digest, store). The pinned release
+# is immutable for a given lock, and the browser builds a fresh
+# StudyWorkspace per request, so process-level memoization is what makes
+# repeat renders avoid re-reading and re-verifying the release artifacts.
+_NAVIGATION_CACHE: dict = {}
+
 STATE = Path("oee-study-state.json")
 WRITE_LOCK = Path(".oee-study-state.lock")
 MAX_STATE_BYTES = 1_000_000
@@ -170,7 +176,20 @@ class StudyWorkspace:
         self.lock = resolve_lock(self.root, lock)
         self.store = Path(store).expanduser().absolute() if store is not None else None
 
+    def _navigation_key(self):
+        try:
+            digest = sha256(self.lock.read_bytes()).hexdigest()
+        except OSError:
+            return None
+        return (digest, str(self.store) if self.store is not None else "")
+
     def _navigation(self) -> tuple[dict, dict]:
+        key = self._navigation_key()
+        if key is not None and key in _NAVIGATION_CACHE:
+            # Callers treat the navigation document and course maps as
+            # read-only (verified across study/browser/operations), so the
+            # cached objects are shared instead of deep-copied per render.
+            return _NAVIGATION_CACHE[key]
         reader = load_reader()
         consumer = reader.load_consumer()
         try:
@@ -178,7 +197,12 @@ class StudyWorkspace:
             pin = runpy.run_path(str(ROOT / "scripts/run-pinned-toolkit.py"))["selection"]()
             document = reader.read_pinned_artifact(self.lock, self.store, None, "navigation")
             manifest = reader.read_pinned_artifact(self.lock, self.store, None, "manifest")
-            return document, catalog_courses(document, expected, pin, manifest)
+            result = (document, catalog_courses(document, expected, pin, manifest))
+            if key is not None:
+                if len(_NAVIGATION_CACHE) >= 4:
+                    _NAVIGATION_CACHE.clear()
+                _NAVIGATION_CACHE[key] = result
+            return result
         except reader.PinnedSourceError as exc:
             unavailable = {"source_missing", "store_missing", "lock_digest_not_found", "unsupported_format"}
             if exc.category in unavailable:

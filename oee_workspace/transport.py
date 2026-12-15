@@ -10,6 +10,7 @@ import re
 import secrets
 import socket
 from socketserver import TCPServer
+from threading import Thread
 from time import monotonic
 from urllib.parse import parse_qsl, urlsplit
 
@@ -110,7 +111,19 @@ class LocalServer(HTTPServer):
         self.root_identity = (metadata.st_dev, metadata.st_ino)
         self.bootstrap_code = secrets.token_urlsafe(18)
         self.pairing_deadline = monotonic() + PAIRING_SECONDS
+        # Warm the verified-release and evidence caches while the learner
+        # reads the pairing code, so the first pages render immediately.
+        # Best-effort only: real requests surface any error themselves.
+        Thread(target=self._warm_caches, daemon=True, name="oee-cache-warm").start()
         return self.bootstrap_code
+
+    def _warm_caches(self) -> None:
+        try:
+            view = browser.Browser(self)
+            view.study().catalog()
+            view._records_safe()
+        except Exception:
+            pass
 
     def pair(self, code: str) -> str | None:
         if monotonic() >= self.pairing_deadline:

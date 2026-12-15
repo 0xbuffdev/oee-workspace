@@ -7,6 +7,7 @@ forms handle navigation and edits. Native disclosures and popovers handle
 the menu and course outline without JavaScript; workspace.js only swaps
 server-rendered pages in place as progressive enhancement.
 """
+import copy
 from hashlib import sha256
 from html import escape
 from http import HTTPStatus
@@ -27,6 +28,9 @@ THEMES = {"system": "System", "light": "Light", "dark": "Dark"}
 THEME_ORDER = ("system", "light", "dark")
 DECISIONS = {"met": "Reported met", "not-met": "Reported not met",
              "insufficient": "Reported insufficient", None: "Unevaluated"}
+# Validated evidence records by (root, lock digest, evidence fingerprint);
+# see Browser._records_cache_key. One browser session serves one folder.
+_RECORDS_CACHE: dict = {}
 # Program summaries from the design prototype's PROGRAMS seed data; the signed
 # navigation document carries no summary text for its programs.
 PROGRAM_SUMMARIES = {
@@ -543,13 +547,50 @@ class Browser:
         self._note_names_cache = names
         return names
 
+    def _records_cache_key(self):
+        """Fingerprint of every evidence record file plus the curriculum lock.
+
+        Status validation re-reads and re-validates each record, so the
+        header counts paid for it on every render. Any record write,
+        edit, addition, or removal changes the fingerprint; a lock change
+        changes the digest. Unreadable inputs simply skip the cache.
+        """
+        try:
+            lock_digest = sha256(Path(self.options["lock"]).read_bytes()).hexdigest()
+        except (OSError, TypeError, KeyError):
+            return None
+        directory = self.root / "evidence"
+        try:
+            found = []
+            for path in directory.rglob("*.json"):
+                try:
+                    stamp = path.lstat()
+                    found.append((str(path.relative_to(directory)), stamp.st_size,
+                                  stamp.st_mtime_ns))
+                except OSError:
+                    found.append((str(path.relative_to(directory)), -1, -1))
+            entries = tuple(sorted(found))
+        except OSError:
+            return None
+        return (str(self.root), lock_digest, entries)
+
     def _records_safe(self) -> list:
         """Evidence records for counts/recent lists; empty when unavailable."""
         if "_records_cache" not in self.__dict__:
-            try:
-                self._records_cache = self.records()
-            except (EvidenceIssue, OSError, PublicationError):
-                self._records_cache = []
+            cache_key = self._records_cache_key()
+            if cache_key is not None and cache_key in _RECORDS_CACHE:
+                self._records_cache = copy.deepcopy(_RECORDS_CACHE[cache_key])
+            else:
+                try:
+                    records = self.records()
+                except (EvidenceIssue, OSError, PublicationError):
+                    records = []
+                    cache_key = None
+                if cache_key is not None:
+                    if len(_RECORDS_CACHE) >= 4:
+                        _RECORDS_CACHE.clear()
+                    _RECORDS_CACHE[cache_key] = copy.deepcopy(records)
+                self._records_cache = records
         return self._records_cache
 
     def page(self, title, body, section="", *, notice="") -> str:
