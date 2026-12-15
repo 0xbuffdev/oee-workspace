@@ -18,7 +18,6 @@
     return;
   }
   const PARTIAL = "X-OEE-Partial";
-  const PREFETCH = "X-OEE-Prefetch";
   const EXCLUDED = ["session", "stop", "export"];
   const LOADING_DELAY_MS = 300;
   const PREFETCH_DELAY_MS = 150;
@@ -344,7 +343,7 @@
     const promise = (async function () {
       try {
         const result = await fetchDoc(url, {
-          headers: { [PARTIAL]: "1", [PREFETCH]: "1" }
+          headers: { [PARTIAL]: "1" }
         });
         if (version === cacheVersion && enhancedPage(result.doc)) {
           storeDoc(url, result.doc);
@@ -393,20 +392,20 @@
   async function loadDoc(url, signal) {
     const cached = cachedDoc(url);
     if (cached) {
-      return { doc: cached, finalUrl: url, cached: true };
+      return { doc: cached, finalUrl: url };
     }
     const pendingPrefetch = prefetching.get(cacheKey(url));
     if (pendingPrefetch) {
       const doc = await pendingPrefetch;
       if (doc) {
-        return { doc: doc, finalUrl: url, cached: true };
+        return { doc: doc, finalUrl: url };
       }
     }
     const result = await fetchDoc(url, {
       headers: { [PARTIAL]: "1" }, signal: signal
     });
     const finalUrl = result.response.url ? new URL(result.response.url) : url;
-    return { doc: result.doc, finalUrl: finalUrl, cached: false };
+    return { doc: result.doc, finalUrl: finalUrl };
   }
 
   async function navigate(url, options, link) {
@@ -587,4 +586,5 @@
       push: false,
       scrollY: scrollByUrl[location.href]
     });
-  });})();
+  });
+})();
