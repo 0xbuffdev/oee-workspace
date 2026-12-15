@@ -1,0 +1,241 @@
+"""WS-I26: relay URL policy, WSC-007 envelopes, and host adapter interop.
+
+Live cases run the host adapter against the independent minimal relay in
+collab_test_relay.py (standard library only, written from Specification
+0007 alone), proving the protocol does not depend on one vendor.
+"""
+import hashlib
+import os
+import sys
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from collab_test_relay import MinimalRelay
+from oee_workspace.collab import (
+    MAX_CHAT_CHARS, CollabError, ConnectionClosed, HostSession, RelayConnection,
+    invite_url, make_message, new_host_credential, new_room_id, new_secret,
+    resolve_relay_url, room_endpoint, sha256_digest, validate_message,
+)
+
+
+class RelayUrlTests(unittest.TestCase):
+    def test_remote_wss_accepted(self):
+        self.assertEqual(resolve_relay_url("wss://relay.example.com/"),
+                         "wss://relay.example.com")
+
+    def test_remote_ws_rejected(self):
+        with self.assertRaises(CollabError):
+            resolve_relay_url("ws://relay.example.com")
+
+    def test_loopback_ws_accepted_for_development(self):
+        self.assertEqual(resolve_relay_url("ws://127.0.0.1:8787"),
+                         "ws://127.0.0.1:8787")
+        self.assertEqual(resolve_relay_url("ws://localhost:8787/"),
+                         "ws://localhost:8787")
+
+    def test_env_var_precedence(self):
+        with patch.dict(os.environ, {"OEE_COLLAB_RELAY_URL": "wss://env.example.com"}):
+            self.assertEqual(resolve_relay_url(), "wss://env.example.com")
+            self.assertEqual(resolve_relay_url("wss://arg.example.com"),
+                             "wss://arg.example.com")
+
+    def test_credentials_and_fragments_rejected(self):
+        for url in ("wss://user:pass@relay.example.com",
+                    "wss://relay.example.com/#i=secret",
+                    "https://relay.example.com",
+                    "relay.example.com"):
+            with self.assertRaises(CollabError, msg=url):
+                resolve_relay_url(url)
+
+
+class EnvelopeTests(unittest.TestCase):
+    def test_make_and_validate_round_trip(self):
+        message = make_message("chat.post", "room1", "host", {"text": "hello"})
+        self.assertEqual(message["v"], 1)
+        self.assertEqual(validate_message(message), message)
+
+    def test_chat_length_cap(self):
+        make_message("chat.post", "r", "host", {"text": "x" * MAX_CHAT_CHARS})
+        with self.assertRaises(CollabError):
+            make_message("chat.post", "r", "host", {"text": "x" * (MAX_CHAT_CHARS + 1)})
+
+    def test_unknown_type_rejected_locally(self):
+        with self.assertRaises(CollabError):
+            make_message("bogus.type", "r", "host", {})
+
+    def test_snapshot_cap_larger_than_general_cap(self):
+        big = "x" * (70 * 1024)  # over the 64 KiB general cap, under snapshot cap
+        make_message("lesson.snapshot", "r", "host", {"text": big})
+        with self.assertRaises(CollabError):
+            make_message("chat.post", "r", "host", {"text": big})
+        with self.assertRaises(CollabError):
+            make_message("lesson.snapshot", "r", "host", {"text": "x" * (300 * 1024)})
+
+    def test_validate_rejects_bad_envelopes(self):
+        good = make_message("presence", "r", "host", {})
+        for broken in (None, [], {**good, "v": 2}, {**good, "type": "nope"},
+                       {**good, "room": ""}, {**good, "payload": []}):
+            with self.assertRaises(CollabError, msg=repr(broken)):
+                validate_message(broken)
+
+
+class CredentialTests(unittest.TestCase):
+    def test_room_and_secret_entropy_lengths(self):
+        # token_urlsafe(16) encodes 128 bits; token_urlsafe(32) 256 bits.
+        self.assertGreaterEqual(len(new_room_id()), 22)
+        self.assertGreaterEqual(len(new_secret()), 22)
+        self.assertGreaterEqual(len(new_host_credential()), 43)
+
+    def test_digest_is_sha256_of_secret(self):
+        secret = new_secret()
+        self.assertEqual(sha256_digest(secret),
+                         hashlib.sha256(secret.encode()).hexdigest())
+        self.assertNotIn(secret, sha256_digest(secret))
+
+    def test_invite_secret_travels_in_fragment_only(self):
+        url = invite_url("wss://relay.example.com", "room1", "s3cr3t")
+        self.assertEqual(url, "https://relay.example.com/join/room1#i=s3cr3t")
+        self.assertNotIn("?i=", url)
+
+    def test_participant_limit_bounds_checked_before_connect(self):
+        for bad in (1, 51):
+            with self.assertRaises(CollabError):
+                HostSession.create("wss://127.0.0.1:9", participant_limit=bad)
+
+
+class LiveInteropTests(unittest.TestCase):
+    def setUp(self):
+        self.relay = MinimalRelay().start()
+        self.addCleanup(self.relay.stop)
+        self.host = HostSession.create(self.relay.url)
+        self.addCleanup(self.host.close)
+
+    def _guest(self):
+        connection = RelayConnection.connect(
+            room_endpoint(self.relay.url, self.host.room_id))
+        self.addCleanup(connection.close)
+        return connection
+
+    def _wait_for(self, predicate, timeout=5):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if predicate():
+                return
+            time.sleep(0.02)
+        self.fail("relay state did not reach the expected condition in time")
+
+    def _room(self):
+        return self.relay.rooms[self.host.room_id]
+
+    def _join(self, guest, secret, name="Ada"):
+        self._wait_for(lambda: bool(self._room().invites))
+        return self._send_join(guest, secret, name)
+
+    def _send_join(self, guest, secret, name="Ada"):
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": name, "publicKeyFingerprint": "fp-123",
+             "inviteSecret": secret}))
+        request = self.host.recv(timeout=5)
+        self.assertIsNotNone(request)
+        self.assertEqual(request["type"], "join.request")
+        participant_id = request["from"]
+        self.host.send("join.decided", {
+            "participantId": participant_id, "decision": "approved",
+            "role": "viewer"})
+        return participant_id
+
+    def test_full_guest_flow_enforcement_and_room_end(self):
+        secret = new_secret()
+        url = self.host.register_invite(secret)
+        self.assertTrue(url.endswith(f"#i={secret}"))
+        self.assertTrue(url.startswith("http://127.0.0.1:"))
+
+        # A wrong invite secret is refused by the relay before the host sees it.
+        intruder = self._guest()
+        intruder.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Mallory", "publicKeyFingerprint": "x",
+             "inviteSecret": "wrong"}))
+        refusal = intruder.recv_message(timeout=5)
+        self.assertEqual(refusal["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
+        # Approval binds the guest as Viewer.
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        decided = guest.recv_message(timeout=5)
+        self.assertEqual(decided["type"], "join.decided")
+        self.assertEqual(decided["payload"]["role"], "viewer")
+
+        # Viewer chat reaches the host, stamped with the relay sequence.
+        guest.send_message(make_message(
+            "chat.post", self.host.room_id, participant_id, {"text": "hello room"}))
+        chat = self.host.recv(timeout=5)
+        self.assertEqual(chat["type"], "chat.post")
+        self.assertEqual(chat["payload"]["text"], "hello room")
+        self.assertEqual(chat["from"], participant_id)
+        self.assertIsInstance(chat["seq"], int)
+
+        # A viewer cannot publish lessons: relay errors and forwards nothing.
+        guest.send_message(make_message(
+            "lesson.snapshot", self.host.room_id, participant_id,
+            {"text": "forged lesson"}))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
+        # Oversize traffic is dropped with an error, connection stays up.
+        oversize = {"v": 1, "type": "chat.post", "room": self.host.room_id,
+                    "from": participant_id, "ts": 1,
+                    "payload": {"text": "x" * (70 * 1024)}}
+        guest.send_message(oversize)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+
+        # Host-published lesson focus reaches the viewer.
+        self.host.send("lesson.focus", {
+            "releaseId": "2026.12.1", "course": "SEF1", "module": 1, "lesson": 1})
+        focus = guest.recv_message(timeout=5)
+        self.assertEqual(focus["type"], "lesson.focus")
+        self.assertEqual(focus["payload"]["lesson"], 1)
+
+        # Removal closes the guest connection; later host messages stop there.
+        self.host.send("participant.remove", {"participantId": participant_id})
+        with self.assertRaises(ConnectionClosed):
+            guest.recv_message(timeout=5)
+        guest.close()
+
+        # Ending the room removes relay state entirely.
+        self.host.end()
+        deadline = time.time() + 5
+        while self.relay.rooms and time.time() < deadline:
+            time.sleep(0.05)
+        self.assertEqual(self.relay.rooms, {})
+
+    def test_revoked_invite_admits_no_one(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        self.host.send("invite.revoke", {"digest": sha256_digest(secret)})
+        self._wait_for(lambda: not self._room().invites)
+        guest = self._guest()
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Late", "publicKeyFingerprint": "x",
+             "inviteSecret": secret}))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
+    def test_unjoined_and_unknown_messages_error_without_disconnect(self):
+        guest = self._guest()
+        guest.send_message({"v": 1, "type": "bogus.type", "room": self.host.room_id,
+                            "from": "x", "ts": 1, "payload": {}})
+        reply = guest.recv_message(timeout=5)
+        self.assertEqual(reply["type"], "error")
+
+
+if __name__ == "__main__":
+    unittest.main()

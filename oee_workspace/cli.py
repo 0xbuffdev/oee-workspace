@@ -283,6 +283,64 @@ def open_workspace(args) -> None:
                     report=lambda message: print(message, flush=True), on_ready=on_ready)
 
 
+def _terminal_safe(text: object, limit: int = 120) -> str:
+    """Untrusted peer text for the host console: printable characters only."""
+    cleaned = "".join(char if char.isprintable() else " " for char in str(text))
+    return cleaned[:limit]
+
+
+def share_room(args) -> None:
+    """Start an invite-only collaboration room (WSC-001, WS-I26 scaffold).
+
+    The full entry-point flow (start the local session if none is running,
+    approval queue UI) arrives with WS-I27; this scaffold creates the room,
+    prints the invitation, and reports room events until Ctrl+C. A relay
+    failure never touches local study (WSC-013).
+    """
+    from .collab import CollabError, ConnectionClosed, HostSession, new_secret
+
+    session = None
+    try:
+        session = HostSession.create(args.relay, participant_limit=args.participants)
+        url = session.register_invite(new_secret(), expires_in_hours=args.expiry_hours)
+    except CollabError as exc:
+        if session is not None:
+            session.close()
+        incomplete(f"collaboration unavailable: {exc} "
+                   "Your local workspace is unaffected.", "WSC003")
+    print("Collaboration session started.", flush=True)
+    print(f"Relay: {session.relay_url}", flush=True)
+    print(f"Room: {session.room_id}", flush=True)
+    print(f"Invitation (share privately; expires in {args.expiry_hours}h): {url}", flush=True)
+    print("The relay operator can read chat and shared lessons in this phase.",
+          flush=True)
+    print("Use Ctrl+C to end the session.", flush=True)
+    try:
+        while True:
+            try:
+                message = session.recv()
+            except ConnectionClosed:
+                print("The collaboration session has ended.", flush=True)
+                break
+            if message is None:
+                continue
+            kind = message["type"]
+            payload = message["payload"]
+            if kind == "join.request":
+                print(f"Join request: {_terminal_safe(payload.get('displayName', ''), 40)} "
+                      f"key {_terminal_safe(payload.get('publicKeyFingerprint', ''), 16)}",
+                      flush=True)
+            elif kind == "chat.post":
+                print(f"Chat: {_terminal_safe(payload.get('text', ''))}", flush=True)
+            elif kind == "error":
+                print(f"[error] {_terminal_safe(payload.get('message', ''))}", flush=True)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        session.end()
+
+
+
 class BuildVersion(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
         from .command import version
@@ -436,6 +494,17 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
     export_command.add_argument("--attempt", action="append", required=True,
                                 help="UUID to include; repeat for additional attempts")
     export_command.set_defaults(run=export)
+
+    share = commands.add_parser(
+        "share",
+        help="start an invite-only collaboration session at a relay (WS-I26 scaffold)")
+    share.add_argument("--relay",
+                       help="relay base URL (default: OEE_COLLAB_RELAY_URL, then the reference relay)")
+    share.add_argument("--participants", type=int, default=12,
+                       help="participant limit, 2-50 (default 12)")
+    share.add_argument("--expiry-hours", type=int, default=24,
+                       help="invitation expiry in hours, 1-168 (default 24)")
+    share.set_defaults(run=share_room)
     return p
 
 
@@ -453,7 +522,7 @@ def main(argv: list[str] | None = None, *, runtime: Path | None = None) -> int:
             args.dest = args.folder
             if args.dest is None:
                 args.dest, args.create = choose(runtime, no_browser=args.no_browser, create=args.create)
-        elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context"):
+        elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context", "share"):
             from .launcher import study_folder
             args.dest = study_folder(args.dest, runtime)
         if sys.version_info < (3, 11):
