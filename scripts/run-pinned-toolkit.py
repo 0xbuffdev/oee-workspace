@@ -94,6 +94,33 @@ def manifest():
     sys.stdout.buffer.write(canonical_json(source.manifest))
 
 
+def lesson():
+    """Verified canonical course Markdown for lesson following (WS-I29).
+
+    resolve_release re-hashes every installed file against the signed
+    manifest, so the returned text is release-verified exactly like the
+    JSON operations; the caller binds it to the manifest course digest.
+    """
+    parser = argparse.ArgumentParser()
+    parser.add_argument("course")
+    parser.add_argument("--lock", type=Path, required=True)
+    parser.add_argument("--store", type=Path)
+    parser.add_argument("--output", choices=["-"], required=True)
+    args = parser.parse_args(sys.argv[2:])
+    if not re.fullmatch(r"[A-Z]{2,6}[1-9][0-9]*", args.course):
+        raise ValueError("invalid canonical course code")
+    from oee_toolkit.release_source import resolve_release
+    from oee_toolkit.core import canonical_json
+    source = resolve_release(args.lock, args.store)
+    program = re.match(r"[A-Z]{2,6}", args.course).group()
+    path = f"curriculum/{program}/{args.course}.md"
+    sys.stdout.buffer.write(canonical_json({
+        "path": path,
+        "sha256": source.course_sha256(path),
+        "text": source.read_file(path),
+    }))
+
+
 if __name__ == "__main__":
     try:
         if sys.argv[1:2] == ["--selected-version"]:
@@ -110,6 +137,9 @@ if __name__ == "__main__":
         verify_toolkit()
         if sys.argv[1:2] == ["manifest"]:
             manifest()
+            raise SystemExit(0)
+        if sys.argv[1:2] == ["lesson"]:
+            lesson()
             raise SystemExit(0)
     except (ValueError, OSError, ImportError, IndexError) as exc:
         print("Toolkit identity rejected: " + str(exc), file=sys.stderr)

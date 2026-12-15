@@ -20,7 +20,112 @@ from urllib.parse import unquote, urlsplit
 MAX_MESSAGE_BYTES = 64 * 1024
 MAX_SNAPSHOT_BYTES = 256 * 1024
 MAX_FRAME_BYTES = 1 << 20
+MAX_LESSONS = 32
 _WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+
+
+def _lesson_identity(payload):
+    """Validated lesson.focus identity (WSC-009), reconstructed field by field."""
+    if not isinstance(payload, dict):
+        return None
+    release_id = payload.get("releaseId")
+    digest = payload.get("manifestSha256")
+    course = payload.get("course")
+    module = payload.get("module")
+    lesson = payload.get("lesson")
+    if not isinstance(release_id, str) or not release_id or len(release_id) > 64:
+        return None
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest, re.IGNORECASE):
+        return None
+    if not isinstance(course, str) or not course or len(course) > 32:
+        return None
+    if type(module) is not int or not 1 <= module <= 10000:
+        return None
+    if type(lesson) is not int or not 1 <= lesson <= 10000:
+        return None
+    return {"releaseId": release_id, "manifestSha256": digest.lower(),
+            "course": course, "module": module, "lesson": lesson}
+
+
+def _clean_block(block):
+    if not isinstance(block, dict):
+        return None
+    kind = block.get("kind")
+    if kind == "heading":
+        level = block.get("level")
+        text = block.get("text")
+        if type(level) is not int or not 1 <= level <= 6:
+            return None
+        if not isinstance(text, str) or len(text) > 1000:
+            return None
+        return {"kind": "heading", "level": level, "text": text}
+    if kind in ("paragraph", "code"):
+        text = block.get("text")
+        if not isinstance(text, str) or len(text) > 32000:
+            return None
+        return {"kind": kind, "text": text}
+    if kind == "list":
+        items = block.get("items")
+        if not isinstance(items, list) or len(items) > 128:
+            return None
+        if not all(isinstance(item, str) and len(item) <= 2000 for item in items):
+            return None
+        return {"kind": "list", "items": list(items)}
+    return None
+
+
+def _clean_resources(resources):
+    """Reviewed resource metadata (WSC-002/WSC-009), rebuilt field by field."""
+    if resources is None:
+        return []
+    if not isinstance(resources, list) or len(resources) > 16:
+        return None
+    cleaned = []
+    for entry in resources:
+        if not isinstance(entry, dict):
+            return None
+        title = entry.get("title")
+        locator = entry.get("locator")
+        url = entry.get("url")
+        access = entry.get("access")
+        if not isinstance(title, str) or not title or len(title) > 500:
+            return None
+        if not isinstance(locator, str) or len(locator) > 500:
+            return None
+        if not isinstance(url, str) or len(url) > 1000:
+            return None
+        if url and not url.lower().startswith("https://"):
+            return None
+        if access not in ("free", "paid", "mixed"):
+            return None
+        cleaned.append({"title": title, "locator": locator,
+                        "url": url, "access": access})
+    return cleaned
+
+
+def _lesson_snapshot(payload):
+    identity = _lesson_identity(payload)
+    if identity is None:
+        return None
+    title = payload.get("title")
+    blocks = payload.get("blocks")
+    if not isinstance(title, str) or len(title) > 1000:
+        return None
+    if not isinstance(blocks, list) or len(blocks) > 512:
+        return None
+    cleaned = [_clean_block(block) for block in blocks]
+    if any(block is None for block in cleaned):
+        return None
+    resources = _clean_resources(payload.get("resources"))
+    if resources is None:
+        return None
+    return {**identity, "title": title, "blocks": cleaned,
+            "resources": resources}
+
+
+def _lesson_key(identity) -> str:
+    return "|".join(str(identity[field]) for field in
+                    ("releaseId", "manifestSha256", "course", "module", "lesson"))
 
 HOST_ONLY = {
     "room.create", "invite.register", "join.decided", "lesson.focus",
@@ -131,6 +236,8 @@ class _Room:
         self.join_attempts = []  # timestamps (ms) of join.request attempts (room cap)
         self.join_by_ip = {}    # client IP -> join.request timestamps (per-IP cap)
         self.presence_state = {}  # participant_id -> last constructed presence payload
+        self.lesson_focus = None  # last validated lesson.focus payload
+        self.lesson_snapshots = {}  # lesson key -> last validated lesson.snapshot payload
 
     def stamped(self, message_type, room_id, sender_id, payload):
         """Fresh relay-stamped envelope; sender-supplied fields never pass."""
@@ -408,6 +515,13 @@ class _Handler(socketserver.BaseRequestHandler):
                 if stored["participantId"] != target_id:
                     target.send_message(room.stamped(
                         "presence", room_id, stored["participantId"], dict(stored)))
+            # Late-joiner lesson replay (WSC-009): focus, then snapshots.
+            if room.lesson_focus is not None:
+                target.send_message(room.stamped(
+                    "lesson.focus", room_id, "host", dict(room.lesson_focus)))
+            for stored_snapshot in room.lesson_snapshots.values():
+                target.send_message(room.stamped(
+                    "lesson.snapshot", room_id, "host", dict(stored_snapshot)))
             return
 
         # Revocation is re-checked on every message from a bound guest
@@ -465,6 +579,34 @@ class _Handler(socketserver.BaseRequestHandler):
                     peer.close()
                 relay.rooms.pop(room_id, None)
                 conn.role = None
+                return
+            if message_type == "lesson.focus":
+                identity = _lesson_identity(payload)
+                if identity is None:
+                    conn.reply_error(room_id, "invalid lesson focus")
+                    return
+                room.lesson_focus = identity
+                room.broadcast(message_type, identity, "host", exclude=conn)
+                return
+            if message_type == "lesson.snapshot":
+                snapshot = _lesson_snapshot(payload)
+                if snapshot is None:
+                    conn.reply_error(room_id, "invalid lesson snapshot")
+                    return
+                key = _lesson_key(snapshot)
+                room.lesson_snapshots.pop(key, None)
+                room.lesson_snapshots[key] = snapshot
+                while len(room.lesson_snapshots) > MAX_LESSONS:
+                    oldest = next(iter(room.lesson_snapshots))
+                    evict = oldest
+                    if (room.lesson_focus is not None
+                            and oldest == _lesson_key(room.lesson_focus)):
+                        for candidate in room.lesson_snapshots:
+                            if candidate != oldest:
+                                evict = candidate
+                                break
+                    room.lesson_snapshots.pop(evict, None)
+                room.broadcast(message_type, snapshot, "host", exclude=conn)
                 return
             room.broadcast(message_type, payload, "host", exclude=conn)
             return

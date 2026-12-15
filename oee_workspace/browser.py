@@ -28,7 +28,7 @@ from .local import (
     NOTE_RECOVERY, NoteSaveConflict, PublicationConflict, PublicationError,
     exists, real_directory, save_note_at_revision,
 )
-from .study import StudyWorkspace
+from .study import StudyWorkspace, markdown_blocks
 
 NOTE_BYTES = 4096
 THEMES = {"system": "System", "light": "Light", "dark": "Dark"}
@@ -211,7 +211,6 @@ _MD_PROTECT_RE = re.compile(
 _MD_LINK_RE = re.compile(
     r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)"
     r"|\[([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-_MD_ITEM_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
 
 
 def _md_emphasis(text):
@@ -275,29 +274,14 @@ def _md_inline(text):
                   rendered)
 
 
-def _md_table_cells(line):
-    return [cell.strip() for cell in line.strip().strip("|").split("|")]
-
-
-def _md_table_aligns(line):
-    """Column alignments if line is a table separator row, else None."""
-    aligns = []
-    for cell in _md_table_cells(line):
-        if not re.fullmatch(r":?-+:?", cell):
-            return None
-        aligns.append("c" if cell.startswith(":") and cell.endswith(":")
-                      else "r" if cell.endswith(":") else "")
-    return aligns or None
-
-
 def _md_table(header, rows, aligns):
-    def cell(tag, text, index):
+    def cell(tag, text_value, index):
         align = aligns[index] if index < len(aligns) else ""
         cls = ' class="oee-md-c"' if align == "c" else \
             ' class="oee-md-r"' if align == "r" else ""
-        return f"<{tag}{cls}>{_md_inline(text)}</{tag}>"
+        return f"<{tag}{cls}>{_md_inline(text_value)}</{tag}>"
 
-    head = "".join(cell("th", text, i) for i, text in enumerate(header))
+    head = "".join(cell("th", text_value, i) for i, text_value in enumerate(header))
     body = "".join("<tr>" + "".join(
         cell("td", (row + [""] * len(header))[i], i) for i in range(len(header)))
         + "</tr>" for row in rows)
@@ -305,122 +289,65 @@ def _md_table(header, rows, aligns):
             + (f"<tbody>{body}</tbody>" if body else "") + "</table></div>")
 
 
-def _md_list(lines, start):
-    """Render one list block (nested by indent); returns (html, next index)."""
-    entries = []  # (indent, ordered, number, text)
-    i = start
-    while i < len(lines):
-        match = _MD_ITEM_RE.match(lines[i])
-        if match:
-            marker = match.group(2)
-            entries.append((len(match.group(1).expandtabs(4)), marker[0].isdigit(),
-                            int(marker[:-1]) if marker[0].isdigit() else 0,
-                            match.group(3).strip()))
-            i += 1
-        elif entries and lines[i][:1] in (" ", "\t") and lines[i].strip():
-            indent, ordered, number, text = entries[-1]
-            entries[-1] = (indent, ordered, number,
-                           (text + " " + lines[i].strip()).strip())
-            i += 1
-        else:
-            break
+def _md_list_html(items):
+    """Render one parsed list block (nested by indent) to HTML."""
+    entries = [(item["indent"], item["ordered"], item["number"], item["text"])
+               for item in items]
 
     def render(pos, indent):
         ordered = entries[pos][1]
         tag = "ol" if ordered else "ul"
         start_attr = f' start="{entries[pos][2]}"' if ordered and entries[pos][2] != 1 else ""
-        items = []
+        rendered = []
         while pos < len(entries) and entries[pos][0] == indent and entries[pos][1] == ordered:
-            text = entries[pos][3]
+            text_value = entries[pos][3]
             pos += 1
             child = ""
             while pos < len(entries) and entries[pos][0] > indent:
                 nested, pos = render(pos, entries[pos][0])
                 child += nested
-            check = re.match(r"\[([ xX])\]\s+(.*)", text)
+            check = re.match(r"\[([ xX])\]\s+(.*)", text_value)
             if check:
                 glyph = "☑" if check.group(1).lower() == "x" else "☐"
                 text_html = (f'<span class="oee-md-check" aria-hidden="true">{glyph}</span>'
                              + _md_inline(check.group(2)))
             else:
-                text_html = _md_inline(text)
-            items.append(f"<li>{text_html}{child}</li>")
-        return f"<{tag}{start_attr}>" + "".join(items) + f"</{tag}>", pos
+                text_html = _md_inline(text_value)
+            rendered.append(f"<li>{text_html}{child}</li>")
+        return f"<{tag}{start_attr}>" + "".join(rendered) + f"</{tag}>", pos
 
     html, pos = render(0, entries[0][0])
     while pos < len(entries):
         more, pos = render(pos, entries[pos][0])
         html += more
-    return html, i
+    return html
+
+
+def _md_block_html(block):
+    """Render one parsed block (study.markdown_blocks) to HTML."""
+    kind = block["kind"]
+    if kind == "heading":
+        level = block["level"]
+        return f"<h{level}>{_md_inline(block['text'])}</h{level}>"
+    if kind == "paragraph":
+        return "<p>" + _md_inline(block["text"]) + "</p>"
+    if kind == "code":
+        return "<pre><code>" + esc(block["text"]) + "</code></pre>"
+    if kind == "hr":
+        return "<hr>"
+    if kind == "quote":
+        return "<blockquote>" + "".join(
+            _md_block_html(child) for child in block["blocks"]) + "</blockquote>"
+    if kind == "table":
+        return _md_table(block["header"], block["rows"], block["aligns"])
+    if kind == "list":
+        return _md_list_html(block["items"])
+    return ""
 
 
 def _md_blocks(lines):
-    """Block Markdown (headings, lists, tables, quotes, fences) to HTML."""
-    blocks, paragraph, i = [], [], 0
-
-    def flush():
-        if paragraph:
-            blocks.append("<p>" + _md_inline(" ".join(paragraph)) + "</p>")
-            paragraph.clear()
-
-    while i < len(lines):
-        line, stripped = lines[i], lines[i].strip()
-        if not stripped:
-            flush()
-            i += 1
-            continue
-        if stripped.startswith("```"):
-            flush()
-            code = []
-            i += 1
-            while i < len(lines) and not lines[i].strip().startswith("```"):
-                code.append(lines[i])
-                i += 1
-            i = min(i + 1, len(lines))
-            blocks.append("<pre><code>" + esc("\n".join(code)) + "</code></pre>")
-            continue
-        heading = re.match(r"(#{1,6})\s+(.*?)\s*#*\s*$", stripped)
-        if heading:
-            flush()
-            level = len(heading.group(1))
-            blocks.append(f"<h{level}>{_md_inline(heading.group(2))}</h{level}>")
-            i += 1
-            continue
-        if re.fullmatch(r"([-*_])(\s*\1){2,}", stripped):
-            flush()
-            blocks.append("<hr>")
-            i += 1
-            continue
-        if stripped.startswith(">"):
-            flush()
-            quoted = []
-            while i < len(lines) and lines[i].strip().startswith(">"):
-                quoted.append(re.sub(r"^\s*>+\s?", "", lines[i]))
-                i += 1
-            blocks.append(f"<blockquote>{_md_blocks(quoted)}</blockquote>")
-            continue
-        aligns = _md_table_aligns(lines[i + 1]) \
-            if "|" in line and i + 1 < len(lines) else None
-        if aligns:
-            flush()
-            header, rows = _md_table_cells(line), []
-            i += 2
-            while i < len(lines) and lines[i].strip() and "|" in lines[i]:
-                rows.append(_md_table_cells(lines[i]))
-                i += 1
-            blocks.append(_md_table(header, rows, aligns))
-            continue
-        if _MD_ITEM_RE.match(line):
-            flush()
-            html, i = _md_list(lines, i)
-            blocks.append(html)
-            continue
-        paragraph.append(stripped)
-        i += 1
-    flush()
-    return "".join(blocks)
-
-
+    """Block Markdown to HTML, via the shared parser in study.py."""
+    return "".join(_md_block_html(block) for block in markdown_blocks(lines))
 def lesson_sequence(course):
     """Every (module number, lesson) pair in outline order."""
     return [(module["number"], lesson)
@@ -722,6 +649,27 @@ class Browser:
             invalid("Start collaboration before using this panel.", "WSB001")
         return manager
 
+    def _note_lesson_view(self, code, module_number, lesson_number):
+        """Offer this topic to lesson following (WS-I29, WSC-009).
+
+        Recording is synchronous and cheap; the verified-release snapshot
+        is built later on the manager's own thread, so topic renders
+        never wait on the relay or the release read. Study owns the wire
+        identity: the builder returns its full result and the manager
+        publishes only that identity, never a browser-built copy.
+        Prefetch renders (``lesson_prefetch``, set by transport) are
+        ignored — only committed views are recorded; the page script
+        signals cache-hit navigations explicitly.
+        """
+        if getattr(self, "lesson_prefetch", False):
+            return
+        manager = getattr(self.server, "collaboration", None)
+        if manager is None:
+            return
+        manager.note_lesson_view(
+            code, module_number, lesson_number,
+            lambda: self.study().lesson_snapshot(code, module_number, lesson_number))
+
     @staticmethod
     def _collab_int(value, label, low, high):
         try:
@@ -961,6 +909,27 @@ class Browser:
             f'In the room ({len(participants) + 1})</h2>'
             f'<ul class="list-none m-0 p-0 space-y-2">{people_rows}</ul></section>')
 
+        shared_lesson = snapshot.get("lesson") or {}
+        if shared_lesson.get("course"):
+            lesson_detail = (
+                f'Guests who follow you see <strong>{esc(shared_lesson["course"])} · '
+                f'{esc(str(shared_lesson.get("module")))}.'
+                f'{esc(str(shared_lesson.get("lesson")))}'
+                f' — {esc(shared_lesson.get("title") or "")}</strong>. '
+                + ("Sharing the lesson you are viewing… "
+                   if snapshot.get("lessonPending") else "")
+                + 'Guests can unfollow without affecting your study. '
+                'Late joiners receive the shared lessons the relay still holds.')
+        elif snapshot.get("lessonPending"):
+            lesson_detail = "Sharing the lesson you are viewing…"
+        else:
+            lesson_detail = ("Not sharing a lesson yet. Open any topic and guests who "
+                             "follow you will see it here.")
+        lesson_panel = (
+            '<section class="oee-panel p-4 space-y-2" aria-labelledby="collab-lesson-heading">'
+            '<h2 id="collab-lesson-heading" class="text-sm font-bold m-0">Current lesson</h2>'
+            f'<p class="text-xs m-0 oee-muted">{lesson_detail}</p></section>')
+
         chat_entries = snapshot.get("chat") or []
         chat_rows = ""
         for entry in chat_entries:
@@ -1020,7 +989,7 @@ class Browser:
                 '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
                 'Invite-only study room</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Collaboration</h1></div>'
-                + disclosure + invites_panel + pending_panel + people_panel + chat_panel + end_panel
+                + disclosure + invites_panel + pending_panel + people_panel + lesson_panel + chat_panel + end_panel
                 + '</div>')
         return "Collaboration", body
 
@@ -1854,6 +1823,7 @@ class Browser:
                 + '<div class="flex-1 min-w-0 space-y-4">'
                 + top_bar + header + study_panel + resources_panel + bottom_bar
                 + '</div></div>')
+        self._note_lesson_view(code, module_number, lesson_number)
         return lesson["title"], body
 
     def resources(self, locator, source) -> str:

@@ -18,6 +18,7 @@
     return;
   }
   const PARTIAL = "X-OEE-Partial";
+  const PREFETCH = "X-OEE-Prefetch";
   const EXCLUDED = ["session", "stop", "export"];
   const LOADING_DELAY_MS = 300;
   const PREFETCH_DELAY_MS = 150;
@@ -343,7 +344,9 @@
     const version = cacheVersion;
     const promise = (async function () {
       try {
-        const result = await fetchDoc(url, { headers: { [PARTIAL]: "1" } });
+        const result = await fetchDoc(url, {
+          headers: { [PARTIAL]: "1", [PREFETCH]: "1" }
+        });
         if (version === cacheVersion && enhancedPage(result.doc)) {
           storeDoc(url, result.doc);
           return result.doc;
@@ -394,20 +397,43 @@
   async function loadDoc(url, signal) {
     const cached = cachedDoc(url);
     if (cached) {
-      return { doc: cached, finalUrl: url };
+      return { doc: cached, finalUrl: url, cached: true };
     }
     const pendingPrefetch = prefetching.get(cacheKey(url));
     if (pendingPrefetch) {
       const doc = await pendingPrefetch;
       if (doc) {
-        return { doc: doc, finalUrl: url };
+        return { doc: doc, finalUrl: url, cached: true };
       }
     }
     const result = await fetchDoc(url, {
       headers: { [PARTIAL]: "1" }, signal: signal
     });
     const finalUrl = result.response.url ? new URL(result.response.url) : url;
-    return { doc: result.doc, finalUrl: finalUrl };
+    return { doc: result.doc, finalUrl: finalUrl, cached: false };
+  }
+
+  /* A cache-hit navigation makes no request, so its (prefetch-ignored)
+     topic render never reached the server. After a committed swap to a
+     lesson, signal that view with a plain partial fetch whose response
+     is discarded; the server records it for lesson following (WSC-009).
+     Fresh fetches already recorded their render and skip the signal. */
+  function noteCommittedLesson() {
+    const scope = scopePrefix();
+    if (!scope || location.pathname.indexOf(scope) !== 0) {
+      return;
+    }
+    const parts = location.pathname.slice(scope.length).split("/");
+    if (parts[0] !== "topic" || parts.length !== 4) {
+      return;
+    }
+    try {
+      window.fetch(location.href, {
+        credentials: "same-origin", headers: { [PARTIAL]: "1" }
+      }).then(function (response) {
+        return response.text();
+      }).catch(function () { /* lesson following is advisory */ });
+    } catch (error) { /* lesson following is advisory */ }
   }
 
   async function navigate(url, options, link) {
@@ -443,6 +469,9 @@
       settleScroll(options, previousPath);
       focusHeading();
       announce(document.title);
+      if (loaded.cached) {
+        noteCommittedLesson();
+      }
     } catch (error) {
       if (!isCurrent(token) || isAbort(error)) {
         return;
