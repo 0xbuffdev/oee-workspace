@@ -40,6 +40,12 @@ Optional tests skip unless their assets exist:
 - Sources are immutable releases. The app has no Git/HEAD/network fallback; select through `oee-curriculum.lock.json` and `oee-toolkit.lock.json`.
 - `oee_workspace/` is stdlib-only at runtime (plus the first-party toolkit). Adding a third-party import is a design change; `scripts/` may use `cryptography` for release verification.
 
+## Conventions
+
+- SSOT/DRY is non-negotiable: every rule, schema and piece of domain logic has exactly one owner. Extend the owner instead of copying it. Shared operations live in `oee_workspace/operations.py` (used by both `cli.py` and the browser/transport), attempt rules in `evidence.py`, publication in `local.py`.
+- Curriculum requirements stay in OEE. Read them from the verified Toolkit export; never copy course Markdown, outcomes or assessment text into this repo or into resource maps.
+- Documentation links to the owning document (`CONTRIBUTING.md`, `docs/`, `scripts/README.md`) instead of restating its rules.
+
 ## Workflow
 
 - Specs, ADRs and tickets live in the separate public `0xbuffdev/context` repository under `repos/oee-workspace/`; read the current spec before changing a contract. Work is tracked as WS-Ixx tickets with WSCxxx requirements.
