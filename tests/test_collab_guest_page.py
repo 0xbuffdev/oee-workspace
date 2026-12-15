@@ -57,10 +57,22 @@ class GuestPageTests(unittest.TestCase):
         self.assertIn("publicKeyFingerprint", body)
         self.assertIn("history.replaceState", body)
         self.assertIn('params.get("i")', body)
-        # Key pair retained in page memory for the session, never persisted;
-        # presence/chat belong to WS-I28 and are not sent by this client.
+        # Key pair retained in page memory for the session, never persisted.
         self.assertIn("sessionKeyPair = await crypto.subtle.generateKey", body)
-        self.assertNotIn('send("presence"', body)
+
+    def test_guest_client_shows_presence_and_chat(self):
+        self.assertIsNotNone(self.result, self.stderr)
+        body = self.result["body"]
+        # Presence and ephemeral chat are the WS-I28 phase 1 surface.
+        self.assertIn('send("presence"', body)
+        self.assertIn('send("chat.post"', body)
+        self.assertIn('id="presence-list"', body)
+        self.assertIn('id="chat-messages"', body)
+        self.assertIn('id="chat-pause"', body)
+        self.assertIn('aria-live="polite"', body)
+        # Peer text is rendered as text, never injected as HTML.
+        self.assertIn("textContent", body)
+        self.assertNotIn("innerHTML = ", body)
 
     def test_nothing_persisted_and_secret_not_embedded(self):
         self.assertIsNotNone(self.result, self.stderr)

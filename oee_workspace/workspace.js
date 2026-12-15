@@ -598,6 +598,12 @@
     if (!panel || formPending || document.hidden) {
       return;
     }
+    /* The host can pause live updates (WSC-013): while paused, polls skip
+       entirely so presence/chat queues stay put until resumed or refreshed. */
+    const pause = document.querySelector("#collab-chat-pause");
+    if (pause && pause.checked) {
+      return;
+    }
     const active = document.activeElement;
     if (active && panel.contains(active) &&
         /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(active.tagName)) {
@@ -612,8 +618,10 @@
       /* Re-check focus at swap time, not just fetch time: the host may
          have tabbed into a panel control while the poll was in flight. */
       const panelNow = document.querySelector("[data-collab-panel]");
+      const pauseNow = document.querySelector("#collab-chat-pause");
       const activeNow = document.activeElement;
-      if (!panelNow || (activeNow && panelNow.contains(activeNow) &&
+      if (!panelNow || (pauseNow && pauseNow.checked) ||
+          (activeNow && panelNow.contains(activeNow) &&
           /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(activeNow.tagName))) {
         return;
       }

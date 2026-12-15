@@ -23,7 +23,7 @@ Use a browser and computer account you trust. Other programs with access to your
 | Study folder and file paths | Checks paths, rejects unsafe links and protects existing files. Edits use the version you saw. | A program with access to your account can read or change files directly. |
 | Assessment attempts | Creates a fresh ID and records any review you supply. | Workspace cannot verify a reviewer's identity or infer mastery from test results. |
 | Exports | Writes selected records to a new local JSON file. Referenced file contents stay separate. | The credential check catches only some patterns. Read the text yourself before sharing. |
-| Collaboration sessions | Only after you start one: connects to the relay shown in the panel and exchanges join requests, roles and (in later phases) chat/shared lessons through it. Guests hold no local session credential and cannot open your server, notes or evidence. | The relay operator can read chat and shared lesson content in this phase. Share invitation links privately; revoke a link to cut everyone admitted under it. |
+| Collaboration sessions | Only after you start one: connects to the relay shown in the panel and exchanges join requests, roles, presence and ephemeral chat through it (shared lessons arrive in a later phase). Guests hold no local session credential and cannot open your server, notes or evidence. | The relay operator can read chat and shared lesson content in this phase. Chat is kept only in memory while the room is live and discarded when it ends. Share invitation links privately; revoke a link to cut everyone admitted under it. |
 
 ## Using an outside assistant
 

@@ -485,7 +485,13 @@ function guestJoinPage(connectOrigin) {
   button:disabled { opacity: 0.55; cursor: default; }
   code { font-size: 0.72rem; word-break: break-all; }
   .help, .notice { font-size: 0.8rem; color: #555; }
-  #status { font-size: 0.9rem; min-height: 1.4em; }
+  #status, #room-status { font-size: 0.9rem; min-height: 1.4em; }
+  h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
+  #presence-list, #chat-messages { margin: 0.5rem 0; padding-left: 1.25rem; }
+  #chat-log { max-height: 16rem; overflow-y: auto; border: 1px solid #d8d8d2; border-radius: 8px; padding: 0.75rem; }
+  #chat-messages li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+  .pause-label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+  #chat-pause { display: inline; width: auto; margin: 0; }
 </style>
 </head>
 <body>
@@ -503,9 +509,26 @@ function guestJoinPage(connectOrigin) {
     <p id="status" role="status" aria-live="polite">Preparing your session key…</p>
     <button id="join-submit" type="submit" disabled>Request to join</button>
   </form>
-  <section id="joined" hidden aria-live="polite">
+  <section id="joined" hidden>
     <h2 id="joined-title">You are in</h2>
     <p id="joined-text"></p>
+    <p id="room-status" role="status"></p>
+    <h3>People in this room</h3>
+    <ul id="presence-list"></ul>
+    <h3>Chat</h3>
+    <p class="notice">Everyone in the room can read these messages, and so can
+       the relay operator in this phase. Messages are not saved; the host
+       ending the room discards them.</p>
+    <label class="pause-label"><input type="checkbox" id="chat-pause">
+      <span>Pause announcements</span></label>
+    <div id="chat-log" aria-live="polite" aria-label="Chat messages">
+      <ol id="chat-messages"></ol>
+    </div>
+    <form id="chat-form">
+      <label for="chat-text">Message</label>
+      <input id="chat-text" type="text" maxlength="4000" autocomplete="off">
+      <button id="chat-send" type="submit">Send</button>
+    </form>
   </section>
   <p class="notice">The relay operator can read chat and shared lesson
      content in this phase. Your name, fingerprint and join request go to
@@ -530,16 +553,63 @@ function guestJoinPage(connectOrigin) {
   var role = "";
   var phase = "preparing";
   var displayName = "";
+  var following = true;
+  var people = {}; // participantId -> { displayName, role, following }
+  var roomStatus = document.getElementById("room-status");
+  var presenceList = document.getElementById("presence-list");
+  var chatMessages = document.getElementById("chat-messages");
+  var chatLog = document.getElementById("chat-log");
+  var chatPause = document.getElementById("chat-pause");
+  var chatForm = document.getElementById("chat-form");
+  var chatText = document.getElementById("chat-text");
+  var chatSend = document.getElementById("chat-send");
 
   function setStatus(text) { status.textContent = text; }
+  function setRoomStatus(text) { roomStatus.textContent = text; }
   function showJoined() {
     form.hidden = true;
     document.getElementById("joined").hidden = false;
     document.getElementById("joined-title").textContent = "You are in as " + role;
     document.getElementById("joined-text").textContent =
-      "The host can now share lessons and chat with you. Viewing and " +
-      "following arrive with the next phase; this page stays open while " +
-      "the session runs.";
+      "Presence and chat are live. Lesson following arrives with the next " +
+      "phase; this page stays open while the session runs.";
+  }
+  function senderLabel(id) {
+    if (people[id]) {
+      return people[id].displayName + (id === participantId ? " (you)" : "");
+    }
+    return id === "host" ? "Host" : id;
+  }
+  function renderPresence() {
+    // Every peer-supplied string lands via textContent only (WSC-007).
+    presenceList.textContent = "";
+    var ids = Object.keys(people);
+    ids.sort(function (a, b) {
+      function rank(id) { return id === "host" ? 0 : id === participantId ? 1 : 2; }
+      return rank(a) - rank(b) ||
+        String(people[a].displayName).localeCompare(String(people[b].displayName));
+    });
+    ids.forEach(function (id) {
+      var person = people[id];
+      var roleLabel = person.role ? person.role.charAt(0).toUpperCase() + person.role.slice(1) : "";
+      var followText = id === "host" ? "Leading" :
+        (person.following ? "Following host" : "Not following");
+      var item = document.createElement("li");
+      item.textContent = senderLabel(id) + " · " + roleLabel + " · " + followText;
+      presenceList.appendChild(item);
+    });
+  }
+  function addChat(fromId, text) {
+    var item = document.createElement("li");
+    var name = document.createElement("strong");
+    name.textContent = senderLabel(fromId);
+    item.appendChild(name);
+    item.appendChild(document.createTextNode(": " + text));
+    chatMessages.appendChild(item);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function sendPresence() {
+    send("presence", { displayName: displayName, following: following });
   }
   function enableRetry() {
     phase = "ready";
@@ -617,7 +687,10 @@ function guestJoinPage(connectOrigin) {
           role = message.payload.role || "viewer";
           phase = "approved";
           inviteSecret = "";
+          people[participantId] = { displayName: displayName, role: role, following: following };
           showJoined();
+          renderPresence();
+          sendPresence();
         } else {
           phase = "closed";
           setStatus("The host rejected this request.");
@@ -626,12 +699,32 @@ function guestJoinPage(connectOrigin) {
       } else if (message.type === "role.set" && message.payload) {
         if (message.payload.role === "viewer" || message.payload.role === "collaborator") {
           role = message.payload.role;
-          if (phase === "approved") showJoined();
+          if (people[participantId]) people[participantId].role = role;
+          if (phase === "approved") { showJoined(); renderPresence(); sendPresence(); }
         }
+      } else if (message.type === "presence" && message.payload) {
+        var pid = String(message.payload.participantId || message.from || "");
+        if (pid) {
+          people[pid] = {
+            displayName: String(message.payload.displayName || pid).slice(0, 40),
+            role: String(message.payload.role || ""),
+            following: message.payload.following !== false
+          };
+          renderPresence();
+        }
+      } else if (message.type === "chat.post" && message.payload) {
+        if (typeof message.payload.text === "string") {
+          addChat(String(message.from || ""), message.payload.text);
+        }
+      } else if (message.type === "room.end") {
+        phase = "ended";
+        setRoomStatus("The host ended the session. Closing this page discards this chat.");
+        chatText.disabled = true;
+        chatSend.disabled = true;
       } else if (message.type === "error" && message.payload) {
         var text = String(message.payload.message || "The relay refused this request.");
-        if (phase === "approved") {
-          setStatus(text);
+        if (phase === "approved" || phase === "ended") {
+          setRoomStatus(text);
         } else {
           setStatus(text);
           enableRetry();
@@ -640,8 +733,10 @@ function guestJoinPage(connectOrigin) {
     });
     socket.addEventListener("close", function () {
       if (phase === "approved") {
-        setStatus("The session connection closed. The host may have ended " +
-          "the room or removed this participant.");
+        setRoomStatus("Connection closed — the host may appear offline. " +
+          "Messages below are the last received and may be stale.");
+        chatText.disabled = true;
+        chatSend.disabled = true;
       } else if (phase === "connecting" || phase === "pending") {
         setStatus("Connection closed before approval. You can try again.");
         enableRetry();
@@ -650,6 +745,25 @@ function guestJoinPage(connectOrigin) {
     socket.addEventListener("error", function () {
       if (phase !== "approved") setStatus("Could not connect to the relay.");
     });
+  });
+  chatPause.addEventListener("change", function () {
+    chatLog.setAttribute("aria-live", chatPause.checked ? "off" : "polite");
+  });
+  chatForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (phase !== "approved") return;
+    var text = chatText.value;
+    if (!text.trim()) return;
+    if (Array.from(text).length > 4000) {
+      setRoomStatus("Messages are limited to 4000 characters.");
+      return;
+    }
+    // The relay excludes the sender from its own broadcast, so the local
+    // echo is appended here; relay rejections surface in the room status.
+    if (send("chat.post", { text: text })) {
+      addChat(participantId, text);
+      chatText.value = "";
+    }
   });
   prepare();
 })();
