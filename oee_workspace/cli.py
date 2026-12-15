@@ -290,61 +290,78 @@ def _terminal_safe(text: object, limit: int = 120) -> str:
 
 
 def share_room(args) -> None:
-    """Start an invite-only collaboration room (WSC-001, WS-I26 scaffold).
+    """Start the local session and an invite-only room (WSC-001, WS-I27).
 
-    The full entry-point flow (start the local session if none is running,
-    approval queue UI) arrives with WS-I27; this scaffold creates the room,
-    prints the invitation, and reports room events until Ctrl+C. A relay
-    failure never touches local study (WSC-013).
+    The local session starts exactly like ``open`` (folder choice, pairing
+    code, browser); collaboration creation then runs on the manager's own
+    thread, the invitation is printed here and shown in the browser panel,
+    and approvals happen in that panel. A relay failure never touches local
+    study (WSC-013), and stopping the local session ends the room.
     """
-    from .collab import CollabError, ConnectionClosed, HostSession, new_secret
+    from .collab import (
+        CollabError, MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS,
+        MIN_PARTICIPANTS, resolve_relay_url,
+    )
+    from .launcher import serve_workspace
 
-    session = None
     try:
-        session = HostSession.create(args.relay, participant_limit=args.participants)
-        url = session.register_invite(new_secret(), expires_in_hours=args.expiry_hours)
+        relay = resolve_relay_url(getattr(args, "relay", None))
     except CollabError as exc:
-        if session is not None:
-            session.close()
         incomplete(f"collaboration unavailable: {_terminal_safe(exc)} "
                    "Your local workspace is unaffected.", "WSC003")
-    print("Collaboration session started.", flush=True)
-    print(f"Relay: {session.relay_url}", flush=True)
-    print(f"Room: {session.room_id}", flush=True)
-    print(f"Invitation (share privately; expires in {args.expiry_hours}h): {url}", flush=True)
-    print("The relay operator can read chat and shared lessons in this phase.",
-          flush=True)
-    print("Use Ctrl+C to end the session.", flush=True)
-    failure = None
-    try:
-        while True:
-            try:
-                message = session.recv()
-            except ConnectionClosed:
-                print("The collaboration session has ended.", flush=True)
-                break
-            except CollabError as exc:
-                failure = exc
-                break
-            if message is None:
-                continue
-            kind = message["type"]
-            payload = message["payload"]
-            if kind == "join.request":
-                print(f"Join request: {_terminal_safe(payload.get('displayName', ''), 40)} "
-                      f"key {_terminal_safe(payload.get('publicKeyFingerprint', ''), 16)}",
-                      flush=True)
-            elif kind == "chat.post":
-                print(f"Chat: {_terminal_safe(payload.get('text', ''))}", flush=True)
-            elif kind == "error":
-                print(f"[error] {_terminal_safe(payload.get('message', ''))}", flush=True)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        session.end()
-    if failure is not None:
-        incomplete(f"collaboration session failed: {_terminal_safe(failure)} "
-                   "Your local workspace is unaffected.", "WSC003")
+    participants = getattr(args, "participants", 12)
+    expiry_hours = getattr(args, "expiry_hours", 24)
+    if not MIN_PARTICIPANTS <= participants <= MAX_PARTICIPANTS:
+        incomplete(f"participant limit must be {MIN_PARTICIPANTS}-{MAX_PARTICIPANTS}.",
+                   "WSC003")
+    if not MIN_INVITE_HOURS <= expiry_hours <= MAX_INVITE_HOURS:
+        incomplete(f"invitation expiry must be {MIN_INVITE_HOURS}-{MAX_INVITE_HOURS} hours.",
+                   "WSC003")
+    runtime = getattr(args, "runtime", None)
+    if runtime is None:
+        incomplete("Run the installed oee-workspace command.", "WSC003")
+    if not sys.stderr.isatty():
+        incomplete("start collaboration from an interactive terminal to receive the "
+                   "one-time code", "WSC003")
+
+    def announce(url, code):
+        print(f"Workspace URL: {url}", flush=True)
+        print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
+        print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
+        print("After pairing, open the Collaboration panel from Home. The "
+              "invitation link prints here when the room is ready.", flush=True)
+
+    def on_ready(root):
+        from .command import remember
+        remember(runtime, root)
+
+    def on_invite(url, room_id, relay_url):
+        print("Collaboration session started.", flush=True)
+        print(f"Relay: {_terminal_safe(relay_url, 200)}", flush=True)
+        print(f"Room: {_terminal_safe(room_id, 200)}", flush=True)
+        print(f"Invitation (share privately; expires in {expiry_hours}h): "
+              f"{_terminal_safe(url, 500)}", flush=True)
+        print("The relay operator can read chat and shared lessons in this phase.",
+              flush=True)
+        print("Approvals happen in the browser Collaboration panel. "
+              "Use Ctrl+C or Stop Workspace to end the session.", flush=True)
+
+    def on_event(kind, payload):
+        if kind == "join.request":
+            print(f"Join request in the Collaboration panel: "
+                  f"{_terminal_safe(payload.get('displayName', ''), 40)} "
+                  f"key {_terminal_safe(payload.get('publicKeyFingerprint', ''), 16)}",
+                  flush=True)
+        elif kind == "error":
+            print(f"[error] {_terminal_safe(payload.get('message', ''))}", flush=True)
+
+    serve_workspace(
+        args.dest, runtime, create=args.create, announce=announce,
+        report=lambda message: print(message, flush=True), on_ready=on_ready,
+        launch_browser=not getattr(args, "no_browser", False),
+        collaboration={"relay": relay, "participants": participants,
+                       "expiry_hours": expiry_hours, "start": True,
+                       "on_invite": on_invite, "on_event": on_event})
 
 
 
@@ -504,7 +521,11 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
 
     share = commands.add_parser(
         "share",
-        help="start an invite-only collaboration session at a relay (WS-I26 scaffold)")
+        help="start the local session and an invite-only collaboration room")
+    share.add_argument("folder", nargs="?", type=Path,
+                       help="existing study folder (default: last opened)")
+    share.add_argument("--no-browser", action="store_true",
+                       help="serve without opening the browser automatically")
     share.add_argument("--relay",
                        help="relay base URL (default: OEE_COLLAB_RELAY_URL, then the reference relay)")
     share.add_argument("--participants", type=int, default=12,
@@ -529,6 +550,16 @@ def main(argv: list[str] | None = None, *, runtime: Path | None = None) -> int:
             args.dest = args.folder
             if args.dest is None:
                 args.dest, args.create = choose(runtime, no_browser=args.no_browser, create=args.create)
+        elif args.run is share_room:
+            if runtime is None:
+                incomplete("Run the installed oee-workspace command.", "WSC003")
+            from .command import choose
+            args.runtime = runtime
+            args.dest = args.folder
+            args.create = False
+            if args.dest is None:
+                args.dest, args.create = choose(
+                    runtime, no_browser=args.no_browser, create=False)
         elif runtime is not None and args.command not in ("doctor", "resources", "assessment-context", "share"):
             from .launcher import study_folder
             args.dest = study_folder(args.dest, runtime)

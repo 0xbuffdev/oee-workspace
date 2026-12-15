@@ -8,12 +8,18 @@ the menu and course outline without JavaScript; workspace.js only swaps
 server-rendered pages in place as progressive enhancement.
 """
 import copy
+from datetime import datetime
 from hashlib import sha256
 from html import escape
 from http import HTTPStatus
 from pathlib import Path
 import re
 from urllib.parse import quote, unquote, urlsplit
+
+from .collab import (
+    CollabError, MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS,
+    MIN_PARTICIPANTS, resolve_relay_url,
+)
 
 from . import operations
 from .evidence import COURSE, EvidenceIssue, EvidenceService, invalid, relative_artifact, safe_file
@@ -57,6 +63,14 @@ FORMS = {
     "search": ("q", None),
     "catalog-filter": ("q", None),
     "notes-filter": ("q", None),
+    "collab-start": ("participants expiry_hours", None),
+    "collab-approve": ("participant role", None),
+    "collab-reject": ("participant", None),
+    "collab-role": ("participant role", None),
+    "collab-remove": ("participant", None),
+    "collab-invite": ("expiry_hours", None),
+    "collab-revoke": ("digest", None),
+    "collab-end": ("", None),
 }
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
 ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
@@ -693,6 +707,265 @@ class Browser:
         return layout(title, body, scope=scope, theme=self.server.theme, nav=nav,
                       notice=notice, footer=footer)
 
+    def _collaboration_snapshot(self):
+        manager = getattr(self.server, "collaboration", None)
+        return manager.snapshot() if manager is not None else None
+
+    def _collab_manager(self, options=None):
+        ensure = getattr(self.server, "ensure_collaboration", None)
+        if callable(ensure):
+            return ensure(options)
+        manager = getattr(self.server, "collaboration", None)
+        if manager is None:
+            invalid("Start collaboration before using this panel.", "WSB001")
+        return manager
+
+    @staticmethod
+    def _collab_int(value, label, low, high):
+        try:
+            number = int(str(value).strip())
+        except (TypeError, ValueError):
+            invalid(f"Choose a numeric {label}.", "WSB001")
+        if not low <= number <= high:
+            invalid(f"{label.capitalize()} must be between {low} and {high}.", "WSB001")
+        return number
+
+    @staticmethod
+    def _collab_labels(*groups):
+        """Display labels unique within the panel: duplicates gain (2), (3)…"""
+        counts, labels = {}, {}
+        for group in groups:
+            for row in group:
+                name = str(row.get("displayName") or "Guest")
+                key = name.casefold()
+                counts[key] = counts.get(key, 0) + 1
+                suffix = f" ({counts[key]})" if counts[key] > 1 else ""
+                labels[row.get("participantId", "")] = name + suffix
+        return labels
+
+    @staticmethod
+    def _collab_when(ms) -> str:
+        try:
+            return datetime.fromtimestamp(int(ms) / 1000).strftime("%Y-%m-%d %H:%M")
+        except (OSError, OverflowError, TypeError, ValueError):
+            return ""
+
+    def collaboration_summary(self) -> str:
+        """Compact Home panel linking to the full collaboration panel."""
+        scope = self.server.scope
+        snapshot = self._collaboration_snapshot()
+        if snapshot is None or snapshot["status"] in ("idle", "ended"):
+            detail = "No session is running. Your local study stays offline until you start one."
+            chip = ""
+        elif snapshot["status"] == "ready":
+            pending = len(snapshot["pending"])
+            detail = (f"Room {snapshot['roomId']} is live at the configured relay. "
+                      f"{pending} request(s) waiting for your decision.")
+            chip = (f'<span class="oee-chip">{pending} waiting</span>' if pending else "")
+        elif snapshot["status"] == "starting":
+            detail, chip = "The room is being created at the relay…", ""
+        else:
+            detail, chip = "Collaboration is unavailable; local study is unaffected.", ""
+        return ('<section class="oee-panel p-4 space-y-2" aria-labelledby="collaboration-home-heading">'
+                '<div class="flex flex-wrap items-center justify-between gap-2">'
+                '<h2 id="collaboration-home-heading" class="text-sm font-bold m-0">Study together</h2>'
+                + chip + '</div>'
+                f'<p class="text-xs m-0 oee-muted">{esc(detail)}</p>'
+                f'<div><a class="oee-btn oee-btn-secondary text-xs" href="{scope}collaboration">'
+                'Open collaboration panel</a></div></section>')
+
+    def collaboration(self) -> tuple[str, str]:
+        """Host collaboration panel: invites, approval queue, participants."""
+        scope = self.server.scope
+        snapshot = self._collaboration_snapshot()
+        options = getattr(self.server, "collab_options", None) or {}
+        default_participants = options.get("participants", 12)
+        default_expiry = options.get("expiry_hours", 24)
+        try:
+            relay_url = resolve_relay_url(options.get("relay"))
+        except CollabError:
+            relay_url = "configured relay"
+        if snapshot is not None:
+            relay_url = snapshot.get("relayUrl") or relay_url
+        disclosure = (
+            '<p class="oee-notice text-xs m-0">The relay operator can read chat and shared '
+            'lesson content in this phase. Guests cannot open your local Workspace, notes, '
+            'study state or evidence.</p>')
+
+        def start_form():
+            return (
+                '<section class="oee-panel p-4 space-y-3" aria-labelledby="collab-start-heading">'
+                '<h2 id="collab-start-heading" class="text-sm font-bold m-0">Start a session</h2>'
+                f'<p class="text-xs m-0 oee-muted">Guests connect only to the relay at '
+                f'<code class="oee-code-inline break-all">{esc(relay_url)}</code>. '
+                'Starting opens one outbound connection; nothing is published yet.</p>'
+                + self.post_form(
+                    "collab-start",
+                    field("participants", "Participant limit (2–50)", value=str(default_participants),
+                          required=True, label_class="block text-xs font-semibold",
+                          control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
+                    + field("expiry_hours", "First invitation expiry in hours (1–168)",
+                            value=str(default_expiry), required=True,
+                            label_class="block text-xs font-semibold",
+                            control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
+                    + '<div><button type="submit" class="oee-btn">Start collaboration</button></div>',
+                    form_attrs=' class="space-y-3"')
+                + '</section>')
+
+        status = snapshot["status"] if snapshot else "idle"
+        if snapshot is None or status in ("idle", "ended", "unavailable"):
+            alert = ""
+            if status == "unavailable":
+                alert = (f'<p role="alert" class="oee-alert text-sm m-0">Collaboration is '
+                         f'unavailable: {esc(snapshot.get("error") or "the relay could not be reached.")} '
+                         'Your local workspace is unaffected.</p>')
+            ended = ('<p class="text-sm m-0 oee-muted">The previous room has ended.</p>'
+                     if status == "ended" else "")
+            body = ('<div class="space-y-4"><div><h1 class="text-2xl font-bold m-0">Collaboration</h1>'
+                    f'<p class="text-xs m-0 mt-1 oee-muted">Study together through a relay, '
+                    f'on your invitation only.</p></div>{alert}{ended}{disclosure}{start_form()}</div>')
+            return "Collaboration", body
+
+        if status == "starting":
+            body = ('<div class="space-y-4" data-collab-panel><div><h1 class="text-2xl font-bold m-0">Collaboration</h1>'
+                    '<p role="status" class="text-sm m-0 mt-1 oee-muted">Creating the room at the '
+                    'relay…</p></div>' + disclosure
+                    + f'<p class="text-sm m-0"><a href="{scope}collaboration">Refresh panel</a></p></div>')
+            return "Collaboration", body
+
+        pending = snapshot["pending"]
+        participants = snapshot["participants"]
+        labels = self._collab_labels(pending, participants)
+        invite_rows = ""
+        for invite in snapshot["invites"]:
+            expires = self._collab_when(invite.get("expiresAt"))
+            invite_rows += (
+                '<div class="p-3 rounded-md border space-y-2 oee-subtle">'
+                f'<label class="block text-xs font-semibold">Invitation link'
+                f'{" (expires " + esc(expires) + ")" if expires else ""}'
+                f'<input readonly value="{esc(invite.get("url", ""))}" '
+                'class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono" '
+                'aria-label="Invitation link; copy it privately"></label>'
+                + self.form_button(
+                    "collab-revoke", "", "Revoke invitation", "oee-btn oee-btn-danger text-xs",
+                    ' aria-label="Revoke this invitation"',
+                    digest=invite.get("digest", ""))
+                + '</div>')
+        if not invite_rows:
+            invite_rows = '<p class="text-xs m-0 oee-muted">No active invitations.</p>'
+        invites_panel = (
+            '<section class="oee-panel p-4 space-y-3" aria-labelledby="collab-invites-heading">'
+            '<h2 id="collab-invites-heading" class="text-sm font-bold m-0">Invitations</h2>'
+            f'<p class="text-xs m-0 oee-muted">Room <code class="oee-code-inline break-all">'
+            f'{esc(snapshot["roomId"])}</code> at <code class="oee-code-inline break-all">'
+            f'{esc(relay_url)}</code>. Share each link privately; a link alone never '
+            'admits a guest without your approval below.</p>'
+            + invite_rows
+            + self.post_form(
+                "collab-invite",
+                field("expiry_hours", "New invitation expiry in hours (1–168)", value="24",
+                      required=True, label_class="block text-xs font-semibold",
+                      control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
+                + '<div><button type="submit" class="oee-btn oee-btn-secondary">Create invitation</button></div>',
+                form_attrs=' class="space-y-2"')
+            + '</section>')
+
+        def fingerprint(row):
+            value = str(row.get("publicKeyFingerprint") or "")
+            if not value:
+                return '<span class="oee-muted">No fingerprint supplied</span>'
+            return (f'<code class="oee-code-inline break-all text-[11px]">{esc(value)}</code>')
+
+        def role_select(row, label):
+            current = row.get("role") if row.get("role") in ("viewer", "collaborator") else "viewer"
+            return ('<label class="block text-xs font-semibold">Role'
+                    f'<select name="role" aria-label="Role for {esc(label)}" '
+                    'class="mt-1 w-full px-2.5 py-1.5 text-xs">'
+                    f'<option value="viewer"{" selected" if current == "viewer" else ""}>Viewer</option>'
+                    f'<option value="collaborator"{" selected" if current == "collaborator" else ""}>Collaborator</option>'
+                    '</select></label>')
+
+        pending_rows = ""
+        for row in pending:
+            label = labels.get(row["participantId"], row.get("displayName") or "Guest")
+            requested = self._collab_when(row.get("requestedAt"))
+            pending_rows += (
+                '<li class="p-3 rounded-md border space-y-2 oee-subtle">'
+                '<div class="flex flex-wrap items-center gap-2">'
+                f'<span class="text-sm font-semibold">{esc(label)}</span>'
+                '<span class="oee-chip">Waiting</span>'
+                + (f'<span class="text-[11px] oee-muted">requested {esc(requested)}</span>'
+                   if requested else "")
+                + '</div>'
+                f'<div class="text-[11px]">Key fingerprint: {fingerprint(row)}</div>'
+                + self.form_button(
+                    "collab-approve", role_select(row, label),
+                    icon("check", 13) + "<span>Approve</span>", "oee-btn",
+                    f' aria-label="Approve {esc(label)}"',
+                    participant=row["participantId"])
+                + self.form_button(
+                    "collab-reject", "", "Reject", "oee-btn oee-btn-secondary",
+                    f' aria-label="Reject {esc(label)}"',
+                    participant=row["participantId"])
+                + '</li>')
+        if not pending_rows:
+            pending_rows = ('<li class="text-xs oee-muted">No one is waiting. New '
+                            'requests appear here while this panel is open.</li>')
+        pending_panel = (
+            '<section class="oee-panel p-4 space-y-3" aria-labelledby="collab-queue-heading">'
+            '<h2 id="collab-queue-heading" class="text-sm font-bold m-0">'
+            f'Approval queue ({len(pending)})</h2>'
+            f'<ul class="list-none m-0 p-0 space-y-2">{pending_rows}</ul></section>')
+
+        people_rows = (
+            '<li class="p-3 rounded-md border space-y-2 oee-subtle">'
+            '<div class="flex flex-wrap items-center gap-2">'
+            '<span class="text-sm font-semibold">You</span>'
+            '<span class="oee-chip oee-chip-accent">Host</span></div>'
+            '<div class="text-[11px]">Key fingerprint: '
+            '<span class="oee-muted">this device</span></div></li>')
+        for row in participants:
+            label = labels.get(row["participantId"], row.get("displayName") or "Guest")
+            following = "Following the host" if row.get("following") is not False else "Not following"
+            people_rows += (
+                '<li class="p-3 rounded-md border space-y-2 oee-subtle">'
+                '<div class="flex flex-wrap items-center gap-2">'
+                f'<span class="text-sm font-semibold">{esc(label)}</span>'
+                f'<span class="oee-chip capitalize">{esc(str(row.get("role") or "viewer"))}</span>'
+                f'<span class="text-[11px] oee-muted">{esc(following)}</span></div>'
+                f'<div class="text-[11px]">Key fingerprint: {fingerprint(row)}</div>'
+                + self.form_button(
+                    "collab-role", role_select(row, label),
+                    "Set role", "oee-btn oee-btn-secondary",
+                    f' aria-label="Set role for {esc(label)}"',
+                    participant=row["participantId"])
+                + self.form_button(
+                    "collab-remove", "", "Remove", "oee-btn oee-btn-danger",
+                    f' aria-label="Remove {esc(label)}"',
+                    participant=row["participantId"])
+                + '</li>')
+        people_panel = (
+            '<section class="oee-panel p-4 space-y-3" aria-labelledby="collab-people-heading">'
+            '<h2 id="collab-people-heading" class="text-sm font-bold m-0">'
+            f'In the room ({len(participants) + 1})</h2>'
+            f'<ul class="list-none m-0 p-0 space-y-2">{people_rows}</ul></section>')
+
+        end_panel = (
+            '<section class="oee-panel p-4 space-y-2" aria-labelledby="collab-end-heading">'
+            '<h2 id="collab-end-heading" class="text-sm font-bold m-0">End session</h2>'
+            '<p class="text-xs m-0 oee-muted">Ending the room disconnects every guest and '
+            'discards the invitations. Your local notes and evidence stay untouched.</p>'
+            + self.form_button("collab-end", "", "End collaboration session",
+                               "oee-btn oee-btn-danger", "")
+            + '</section>')
+        body = ('<div class="space-y-4" data-collab-panel>'
+                '<div><p class="text-[11px] font-semibold uppercase tracking-wider m-0 oee-accent">'
+                'Invite-only study room</p>'
+                '<h1 class="text-2xl font-bold m-0 mt-0.5">Collaboration</h1></div>'
+                + disclosure + invites_panel + pending_panel + people_panel + end_panel
+                + '</div>')
+        return "Collaboration", body
+
     def study(self) -> StudyWorkspace:
         return StudyWorkspace(self.root, **self.options)
 
@@ -892,7 +1165,8 @@ class Browser:
         body = ('<div class="space-y-5">' + header
                 + '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">'
                 + '<div class="lg:col-span-8 space-y-4">' + resume + assessment + programs_panel + '</div>'
-                + '<div class="lg:col-span-4 space-y-4">' + notes_panel + attempts_panel + settings + '</div>'
+                + '<div class="lg:col-span-4 space-y-4">' + notes_panel + attempts_panel \
+                + self.collaboration_summary() + settings + '</div>'
                 + '</div></div>')
         return "Your Workspace", body
 
@@ -2413,6 +2687,8 @@ class Browser:
             if mode in self.EVIDENCE_FILTERS:
                 return done(self.evidence(mode), "evidence")
             return None
+        if route == "collaboration":
+            return done(self.collaboration(), "")
         if route == "search":
             return done(self.quick_jump(), "")
         if route.startswith("search/"):
@@ -2455,6 +2731,58 @@ class Browser:
                 invalid("Choose system, light or dark theme.", "WSB001")
             self.server.theme = form["theme"]
             return "", "Color theme updated."
+        if action == "collab-start":
+            participants = self._collab_int(
+                form["participants"], "participant limit", MIN_PARTICIPANTS, MAX_PARTICIPANTS)
+            expiry = self._collab_int(
+                form["expiry_hours"], "invitation expiry in hours",
+                MIN_INVITE_HOURS, MAX_INVITE_HOURS)
+            try:
+                manager = self._collab_manager(
+                    {"participants": participants, "expiry_hours": expiry})
+                started = manager.start()
+            except CollabError as exc:
+                invalid(f"Collaboration could not start: {exc}", "WSB001")
+            return "collaboration", ("Collaboration session is starting." if started
+                                     else "Collaboration session is already active.")
+        if action.startswith("collab-"):
+            try:
+                manager = self._collab_manager()
+                if action == "collab-approve":
+                    role = form["role"]
+                    if role not in ("viewer", "collaborator"):
+                        invalid("Choose Viewer or Collaborator.", "WSB001")
+                    manager.approve(form["participant"], role)
+                    notice = "Guest approved."
+                elif action == "collab-reject":
+                    manager.reject(form["participant"])
+                    notice = "Guest rejected."
+                elif action == "collab-role":
+                    role = form["role"]
+                    if role not in ("viewer", "collaborator"):
+                        invalid("Choose Viewer or Collaborator.", "WSB001")
+                    manager.set_role(form["participant"], role)
+                    notice = "Participant role updated."
+                elif action == "collab-remove":
+                    manager.remove(form["participant"])
+                    notice = "Participant removed."
+                elif action == "collab-invite":
+                    expiry = self._collab_int(
+                        form["expiry_hours"], "invitation expiry in hours",
+                        MIN_INVITE_HOURS, MAX_INVITE_HOURS)
+                    manager.add_invite(expiry)
+                    notice = "Invitation created."
+                elif action == "collab-revoke":
+                    manager.revoke_invite(form["digest"])
+                    notice = "Invitation revoked."
+                elif action == "collab-end":
+                    manager.end()
+                    notice = "Collaboration session ended."
+                else:  # pragma: no cover - ACTION_FIELDS gates the action names
+                    invalid("Unknown collaboration action.", "WSB001")
+            except CollabError as exc:
+                invalid(f"Collaboration action could not finish: {exc}", "WSB001")
+            return "collaboration", notice
         if action in ("select", "activity", "link"):
             study = self.study()
             if action == "select":

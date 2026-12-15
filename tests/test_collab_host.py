@@ -1,0 +1,275 @@
+"""WS-I27: host-side CollaborationManager state and CLI share wiring.
+
+The manager runs against a fake session here (no relay process): the fake
+records every send and feeds queued relay messages to the reader thread,
+which is exactly the surface the browser panel depends on.
+"""
+import argparse
+import io
+import sys
+import time
+import unittest
+from collections import deque
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+from oee_workspace import cli
+from oee_workspace.browser import Browser
+from oee_workspace.collab import (
+    CollabError, CollaborationManager, invite_url, make_message, sha256_digest,
+)
+from oee_workspace.evidence import EvidenceIssue
+
+
+class FakeSession:
+    def __init__(self, relay_url, participant_limit=12):
+        self.relay_url = relay_url
+        self.room_id = "room-test-1"
+        self.participant_limit = participant_limit
+        self.sent = []
+        self.incoming = deque()
+        self.invite_secrets = []
+        self.closed = False
+        self.ended = False
+        self.fail_decide = False
+
+    def register_invite(self, secret, *, expires_in_hours=24):
+        self.invite_secrets.append(secret)
+        return invite_url(self.relay_url, self.room_id, secret)
+
+    def send(self, message_type, payload):
+        if message_type == "join.decided" and self.fail_decide:
+            raise CollabError("relay refused the decision")
+        self.sent.append((message_type, payload))
+
+    def decide_join(self, participant_id, approved, *, role="viewer"):
+        if approved:
+            self.send("join.decided", {
+                "participantId": participant_id, "decision": "approved", "role": role})
+        else:
+            self.send("join.decided", {
+                "participantId": participant_id, "decision": "rejected"})
+
+    def set_role(self, participant_id, role):
+        self.send("role.set", {"participantId": participant_id, "role": role})
+
+    def remove_participant(self, participant_id):
+        self.send("participant.remove", {"participantId": participant_id})
+
+    def revoke_invite(self, secret=None, *, digest=None):
+        self.send("invite.revoke", {"digest": digest})
+
+    def recv(self, timeout=None):
+        if self.incoming:
+            return self.incoming.popleft()
+        time.sleep(min(timeout or 0, 0.05))
+        return None
+
+    def end(self):
+        self.ended = True
+        self.closed = True
+
+    def close(self):
+        self.closed = True
+
+
+def make_manager(**kwargs):
+    sessions = []
+
+    def factory(relay_url, participant_limit=12):
+        session = FakeSession(relay_url, participant_limit)
+        sessions.append(session)
+        return session
+
+    manager = CollaborationManager(
+        "ws://127.0.0.1:8787", session_factory=factory, **kwargs)
+    return manager, sessions
+
+
+def wait_status(manager, status, timeout=5):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if manager.status == status:
+            return
+        time.sleep(0.02)
+    raise AssertionError(f"manager status is {manager.status!r}, expected {status!r}")
+
+
+def join_message(participant_id="p-1234abcd", name="Ada", fingerprint="fp-1"):
+    return make_message("join.request", "room-test-1", participant_id, {
+        "displayName": name, "publicKeyFingerprint": fingerprint})
+
+
+class ManagerLifecycleTests(unittest.TestCase):
+    def test_start_pending_approve_presence_role_remove_end(self):
+        invites = []
+        manager, sessions = make_manager(
+            on_invite=lambda url, room, relay: invites.append((url, room, relay)))
+        self.addCleanup(manager.shutdown)
+        self.assertTrue(manager.start())
+        self.assertFalse(manager.start())  # already starting/ready
+        wait_status(manager, "ready")
+        session = sessions[0]
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["roomId"], "room-test-1")
+        self.assertEqual(len(snapshot["invites"]), 1)
+        self.assertEqual(invites[0][1], "room-test-1")
+        self.assertIn(session.invite_secrets[0], invites[0][0])
+
+        session.incoming.append(join_message(name="<script>x</script>"))
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+        pending = manager.snapshot()["pending"]
+        self.assertEqual(len(pending), 1)
+        self.assertEqual(pending[0]["participantId"], "p-1234abcd")
+
+        manager.approve("p-1234abcd", "viewer")
+        self.assertIn(("join.decided", {
+            "participantId": "p-1234abcd", "decision": "approved", "role": "viewer"}),
+            session.sent)
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["pending"], [])
+        self.assertEqual(snapshot["participants"][0]["role"], "viewer")
+
+        session.incoming.append(make_message(
+            "presence", "room-test-1", "p-1234abcd",
+            {"displayName": "Ada", "role": "host", "following": False}))
+        session.incoming.append(make_message(
+            "chat.post", "room-test-1", "p-1234abcd", {"text": "secret body"}))
+        deadline = time.time() + 5
+        while time.time() < deadline:
+            row = manager.snapshot()["participants"][0]
+            if row["following"] is False and row.get("chatCount") == 1:
+                break
+            time.sleep(0.02)
+        row = manager.snapshot()["participants"][0]
+        self.assertEqual(row["displayName"], "Ada")
+        self.assertEqual(row["role"], "viewer")  # presence cannot claim host
+        self.assertNotIn("secret body", repr(manager.snapshot()))
+
+        manager.set_role("p-1234abcd", "collaborator")
+        self.assertEqual(manager.snapshot()["participants"][0]["role"], "collaborator")
+
+        manager.remove("p-1234abcd")
+        self.assertEqual(manager.snapshot()["participants"], [])
+        self.assertIn(("participant.remove", {"participantId": "p-1234abcd"}), session.sent)
+
+        manager.end()
+        self.assertTrue(session.ended)
+        snapshot = manager.snapshot()
+        self.assertEqual(snapshot["status"], "ended")
+        self.assertEqual(snapshot["invites"], [])
+
+    def test_reject_and_failed_decision_restores_pending(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        session.incoming.append(join_message())
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+
+        session.fail_decide = True
+        with self.assertRaises(CollabError):
+            manager.approve("p-1234abcd", "viewer")
+        self.assertEqual(len(manager.snapshot()["pending"]), 1)
+
+        session.fail_decide = False
+        manager.reject("p-1234abcd")
+        self.assertEqual(manager.snapshot()["pending"], [])
+
+    def test_add_and_revoke_invite(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        url = manager.add_invite(2)
+        digest = sha256_digest(session.invite_secrets[-1])
+        self.assertEqual(url, invite_url(manager.snapshot()["relayUrl"],
+                                         "room-test-1", session.invite_secrets[-1]))
+        self.assertIn(digest, {row["digest"] for row in manager.snapshot()["invites"]})
+        manager.revoke_invite(digest)
+        self.assertNotIn(digest,
+                         {row["digest"] for row in manager.snapshot()["invites"]})
+        self.assertIn(("invite.revoke", {"digest": digest}), session.sent)
+
+    def test_unreachable_relay_marks_unavailable_not_crash(self):
+        def factory(relay_url, participant_limit=12):
+            raise CollabError("could not reach the relay")
+
+        manager = CollaborationManager("ws://127.0.0.1:9", session_factory=factory)
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "unavailable")
+        self.assertIn("could not reach", manager.snapshot()["error"])
+        manager.end()
+        self.assertEqual(manager.status, "ended")
+
+    def test_duplicate_display_names_disambiguated_in_order(self):
+        pending = [{"participantId": "p-1", "displayName": "Ada"},
+                   {"participantId": "p-2", "displayName": "ada"},
+                   {"participantId": "p-3", "displayName": "Bob"}]
+        participants = [{"participantId": "p-4", "displayName": "Ada"}]
+        labels = Browser._collab_labels(pending, participants)
+        self.assertEqual(labels["p-1"], "Ada")
+        self.assertEqual(labels["p-2"], "ada (2)")
+        self.assertEqual(labels["p-3"], "Bob")
+        self.assertEqual(labels["p-4"], "Ada (3)")
+
+
+class ShareCommandTests(unittest.TestCase):
+    def _args(self):
+        return argparse.Namespace(
+            relay="ws://127.0.0.1:8787", participants=12, expiry_hours=24,
+            runtime=Path("/runtime"), dest=Path("/folder"), create=False)
+
+    def test_share_starts_local_session_with_collaboration(self):
+        captured = {}
+
+        def fake_serve(destination, runtime, *, create, announce, report,
+                       on_ready=None, collaboration=None, launch_browser=True):
+            captured.update(destination=destination, runtime=runtime,
+                            create=create, collaboration=collaboration,
+                            launch_browser=launch_browser)
+            announce("http://127.0.0.1:1234/", "code-1")
+            collaboration["on_invite"](
+                "http://127.0.0.1:8787/join/room#i=secret", "room", "ws://127.0.0.1:8787")
+            collaboration["on_event"]("join.request", {
+                "displayName": "\x1b[31mAda\x1b[0m", "publicKeyFingerprint": "fp-1"})
+
+        out = io.StringIO()
+        with patch("oee_workspace.launcher.serve_workspace", fake_serve), \
+                patch.object(sys.stderr, "isatty", return_value=True), \
+                redirect_stdout(out):
+            cli.share_room(self._args())
+        printed = out.getvalue()
+        self.assertEqual(captured["destination"], Path("/folder"))
+        self.assertEqual(captured["runtime"], Path("/runtime"))
+        self.assertTrue(captured["launch_browser"])
+        self.assertTrue(captured["collaboration"]["start"])
+        self.assertEqual(captured["collaboration"]["relay"], "ws://127.0.0.1:8787")
+        self.assertIn("Invitation (share privately", printed)
+        self.assertIn("Collaboration panel", printed)
+        self.assertNotIn("\x1b", printed)  # terminal-safe rendering
+
+    def test_share_rejects_bad_relay_before_serving(self):
+        args = self._args()
+        args.relay = "ws://relay.example.com"
+        with self.assertRaises(EvidenceIssue):
+            cli.share_room(args)
+
+    def test_parser_accepts_folder_and_no_browser(self):
+        parsed = cli.parser(Path("/runtime")).parse_args(
+            ["share", "some-folder", "--no-browser", "--relay", "ws://127.0.0.1:8787"])
+        self.assertEqual(parsed.folder, Path("some-folder"))
+        self.assertTrue(parsed.no_browser)
+        self.assertIs(parsed.run, cli.share_room)
+
+
+if __name__ == "__main__":
+    unittest.main()

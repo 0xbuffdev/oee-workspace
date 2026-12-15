@@ -74,6 +74,9 @@ class LocalServer(HTTPServer):
         self.csrf = None
         self.root = None
         self.stopping = False
+        self.collaboration = None
+        self.collab_options = None
+        self._collaboration_factory = None
         # The browser may retain this route. It does not convey authorization.
         self.scope = f"/w/{secrets.token_hex(16)}/"
         super().__init__((LOOPBACK, port), LocalRequest, bind_and_activate=False)
@@ -99,12 +102,13 @@ class LocalServer(HTTPServer):
         TCPServer.server_bind(self)
         self.server_name, self.server_port = self.server_address
 
-    def activate(self, selection: dict) -> str:
+    def activate(self, selection: dict, collaboration: dict | None = None) -> str:
         if self.root is not None or self.stopping:
             raise RuntimeError("local Workspace has already been started")
         self.selection = selection
         self.theme = "system"
         self.notice = ""
+        self.collab_options = dict(collaboration) if collaboration else None
         self.root = selection["root"]
         self.release = selection["source"]["releaseId"]
         metadata = self.root.stat()
@@ -115,7 +119,41 @@ class LocalServer(HTTPServer):
         # reads the pairing code, so the first pages render immediately.
         # Best-effort only: real requests surface any error themselves.
         Thread(target=self._warm_caches, daemon=True, name="oee-cache-warm").start()
+        if self.collab_options and self.collab_options.get("start"):
+            self.ensure_collaboration(self.collab_options, start=True)
         return self.bootstrap_code
+
+    def ensure_collaboration(self, options: dict | None = None, *, start: bool = True):
+        """Return the active collaboration manager, creating one when needed.
+
+        A ready/starting manager is reused as-is; an ended or unavailable
+        one is replaced so the panel's Start action can retry with fresh
+        participant/expiry settings. Creation never blocks on the relay:
+        the manager connects on its own thread (WSC-013).
+        """
+        options = dict(options or self.collab_options or {})
+        current = self.collaboration
+        if current is not None and current.status in ("starting", "ready"):
+            return current
+        if current is not None:
+            # Replace a dead manager only after its room is ended, so no
+            # ghost host connection is left holding the old room open.
+            try:
+                current.shutdown()
+            except Exception:
+                pass
+        from .collab import CollaborationManager
+        manager = CollaborationManager(
+            options.get("relay"),
+            participant_limit=options.get("participants", 12),
+            invite_hours=options.get("expiry_hours", 24),
+            session_factory=self._collaboration_factory,
+            on_invite=options.get("on_invite"),
+            on_event=options.get("on_event"))
+        self.collaboration = manager
+        if start:
+            manager.start()
+        return manager
 
     def _warm_caches(self) -> None:
         try:
@@ -138,6 +176,14 @@ class LocalServer(HTTPServer):
     def stop(self) -> None:
         self.stopping = True
         self.bootstrap_code = self.session = self.csrf = None
+        # Stopping the local session ends the room (WSC-001). Best-effort:
+        # a relay failure here must never block local shutdown.
+        manager, self.collaboration = self.collaboration, None
+        if manager is not None:
+            try:
+                manager.shutdown()
+            except Exception:
+                pass
 
     def server_close(self) -> None:
         self.stop()

@@ -315,6 +315,106 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
 
+    def test_expired_invite_admits_no_one(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        self._room().invites[sha256_digest(secret)] = 1  # expired in 1970
+        guest = self._guest()
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Late", "publicKeyFingerprint": "fp-123",
+             "inviteSecret": secret}))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+        self.assertIsNone(self.host.recv(timeout=0.5))
+
+    def test_join_request_validation(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        bad_payloads = (
+            {"displayName": "", "publicKeyFingerprint": "fp-123"},
+            {"displayName": "x" * 41, "publicKeyFingerprint": "fp-123"},
+            {"displayName": "Ada", "publicKeyFingerprint": ""},
+            {"displayName": "Ada", "publicKeyFingerprint": "has space"},
+        )
+        for payload in bad_payloads:
+            guest = self._guest()
+            guest.send_message(make_message(
+                "join.request", self.host.room_id, "pending",
+                {**payload, "inviteSecret": secret}))
+            refusal = guest.recv_message(timeout=5)
+            self.assertEqual(refusal["type"], "error", payload)
+            self.assertIsNone(self.host.recv(timeout=0.2))
+
+    def test_duplicate_join_request_on_one_connection_refused(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Ada Again", "publicKeyFingerprint": "fp-999",
+             "inviteSecret": secret}))
+        refusal = guest.recv_message(timeout=5)
+        self.assertEqual(refusal["type"], "error")
+        self.assertIn("already", refusal["payload"]["message"])
+        self.assertIsNone(self.host.recv(timeout=0.5))
+        self.assertEqual(len(self._room().pending), 0)
+
+    def test_join_attempt_rate_limit_closes_connection(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        messages = []
+        for _ in range(6):
+            guest.send_message(make_message(
+                "join.request", self.host.room_id, "pending",
+                {"displayName": "Mallory", "publicKeyFingerprint": "fp-x",
+                 "inviteSecret": "wrong"}))
+            messages.append(guest.recv_message(timeout=5)["payload"]["message"])
+        self.assertEqual(messages[:5], ["invitation invalid or expired"] * 5)
+        self.assertEqual(messages[5], "too many join attempts")
+        with self.assertRaises(ConnectionClosed):
+            guest.recv_message(timeout=5)
+
+    def test_role_set_notifies_and_binds_next_messages(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        participant_id = self._join(guest, secret)
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
+
+        self.host.set_role(participant_id, "collaborator")
+        notice = guest.recv_message(timeout=5)
+        self.assertEqual(notice["type"], "role.set")
+        self.assertEqual(notice["payload"]["role"], "collaborator")
+
+        guest.send_message(make_message(
+            "presence", self.host.room_id, participant_id,
+            {"displayName": "Ada", "following": True}))
+        presence = self.host.recv(timeout=5)
+        self.assertEqual(presence["payload"]["role"], "collaborator")
+
+        # Downgrade binds immediately: presence (constructed from bound
+        # state) and host-only rejection both reflect Viewer again.
+        self.host.set_role(participant_id, "viewer")
+        self.assertEqual(guest.recv_message(timeout=5)["payload"]["role"], "viewer")
+        time.sleep(1.1)  # relay presence rate limit: one per second
+        guest.send_message(make_message(
+            "presence", self.host.room_id, participant_id,
+            {"displayName": "Ada", "following": True}))
+        presence = self.host.recv(timeout=5)
+        self.assertEqual(presence["payload"]["role"], "viewer")
+        guest.send_message(make_message(
+            "lesson.snapshot", self.host.room_id, participant_id,
+            {"text": "forged"}))
+        self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+
     def test_unjoined_and_unknown_messages_error_without_disconnect(self):
         guest = self._guest()
         guest.send_message({"v": 1, "type": "bogus.type", "room": self.host.room_id,

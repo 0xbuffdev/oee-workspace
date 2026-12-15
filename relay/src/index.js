@@ -44,6 +44,7 @@ export class Room {
     this.participants = new Map(); // participantId -> WebSocket
     this.meta = new Map();        // WebSocket -> { id, role }
     this.rate = new Map();        // WebSocket -> { chatTokens, chatAt, presenceAt }
+    this.joinAttempts = [];       // timestamps (ms) of join.request attempts
   }
 
   async fetch(request) {
@@ -58,7 +59,7 @@ export class Room {
     const server = pair[1];
     server.accept();
     this.meta.set(server, { id: null, role: null, roomId, inviteDigest: null });
-    this.rate.set(server, { chatTokens: 5, chatAt: Date.now(), presenceAt: 0 });
+    this.rate.set(server, { chatTokens: 5, chatAt: Date.now(), presenceAt: 0, joinCount: 0 });
     server.addEventListener("message", (event) => {
       this.handle(server, roomId, event.data).catch(() => {
         this.send(server, envelope("error", roomId, "relay", { message: "internal error" }));
@@ -172,6 +173,34 @@ export class Room {
     }
 
     if (type === "join.request") {
+      // Rate limit join attempts (WS-I27): at most 5 per connection and
+      // 60 per room per minute. Guessing invite secrets is blunt-force
+      // work against 128 bits; this keeps it slow and noisy instead.
+      const now = Date.now();
+      this.joinAttempts = this.joinAttempts.filter((ts) => now - ts < 60_000);
+      const rate = this.rate.get(ws);
+      if (rate) rate.joinCount = (rate.joinCount || 0) + 1;
+      if (this.joinAttempts.length >= 60 || (rate && rate.joinCount > 5)) {
+        this.joinAttempts.push(now);
+        this.error(ws, roomId, "too many join attempts");
+        try { ws.close(); } catch { /* already gone */ }
+        return;
+      }
+      this.joinAttempts.push(now);
+      if (meta.id || meta.role) {
+        this.error(ws, roomId, "already requested or joined");
+        return;
+      }
+      const displayName = String(payload.displayName ?? "").trim();
+      if (!displayName || [...displayName].length > 40) {
+        this.error(ws, roomId, "display name must be 1-40 characters");
+        return;
+      }
+      const fingerprint = String(payload.publicKeyFingerprint ?? "");
+      if (!fingerprint || fingerprint.length > 128 || /[\s\x00-\x1f\x7f]/.test(fingerprint)) {
+        this.error(ws, roomId, "valid key fingerprint required");
+        return;
+      }
       const digest = await sha256Hex(String(payload.inviteSecret ?? ""));
       const expires = this.invites.get(digest);
       if (expires === undefined || expires < Date.now()) {
@@ -191,8 +220,8 @@ export class Room {
       meta.inviteDigest = digest;
       this.pending.set(participantId, ws);
       this.send(this.host, this.stamp(roomId, participantId, "join.request", {
-        displayName: String(payload.displayName ?? "").slice(0, 40),
-        publicKeyFingerprint: String(payload.publicKeyFingerprint ?? "").slice(0, 128),
+        displayName,
+        publicKeyFingerprint: fingerprint,
       }));
       return;
     }
@@ -260,7 +289,14 @@ export class Room {
 
   async handleHostMessage(ws, roomId, type, payload) {
     if (type === "invite.register") {
-      this.invites.set(String(payload.digest ?? ""), Number(payload.expiresAt ?? 0));
+      const digest = String(payload.digest ?? "");
+      const expires = Number(payload.expiresAt ?? 0);
+      if (!/^[0-9a-f]{64}$/i.test(digest) || !Number.isFinite(expires)
+          || expires <= Date.now() || expires > Date.now() + 7 * 86_400_000 + 60_000) {
+        this.error(ws, roomId, "invalid invitation registration");
+        return;
+      }
+      this.invites.set(digest.toLowerCase(), expires);
       return;
     }
     if (type === "join.decided") {
@@ -295,10 +331,16 @@ export class Room {
       return;
     }
     if (type === "role.set") {
-      const target = this.participants.get(String(payload.participantId ?? ""));
+      const targetId = String(payload.participantId ?? "");
+      const target = this.participants.get(targetId);
       const targetMeta = target ? this.meta.get(target) : null;
       if (targetMeta && (payload.role === "viewer" || payload.role === "collaborator")) {
         targetMeta.role = payload.role;
+        // Tell the participant directly; the change also binds the next
+        // message through the per-message role check (WSC-006).
+        this.send(target, this.stamp(roomId, "host", "role.set", {
+          participantId: targetId, role: payload.role,
+        }));
       }
       return;
     }
@@ -336,6 +378,7 @@ export class Room {
     this.host = null;
     this.credentialDigest = null;
     this.seq = 0;
+    this.joinAttempts = [];
     this.invites.clear();
     this.pending.clear();
     this.participants.clear();
@@ -370,6 +413,213 @@ export class Room {
   }
 }
 
+// Guest join page (WS-I27, WSC-005). Served inline by the relay: a guest
+// needs nothing beyond a browser. The invite secret arrives in the URL
+// fragment, is read once, and the fragment is removed from the address bar
+// immediately; the WebCrypto private key is non-extractable and lives only
+// in page memory, and nothing is written to browser storage (WSC-008).
+// The room id is derived from the path by the page itself, so no
+// server-controlled string is interpolated into the script.
+function guestJoinPage(connectOrigin) {
+  const csp = "default-src 'none'; base-uri 'none'; form-action 'self'; "
+    + "style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+    + "connect-src " + connectOrigin + "; frame-ancestors 'none'";
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join OEE Workspace session</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 1rem; background: #f6f6f4; color: #1c2420; }
+  main { max-width: 32rem; margin: 0 auto; background: #fff; border: 1px solid #d8d8d2; border-radius: 12px; padding: 1.5rem; }
+  h1 { font-size: 1.4rem; margin: 0.25rem 0 0.75rem; }
+  .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #14664d; margin: 0; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 1rem; }
+  input { display: block; width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.5rem 0.6rem; font-size: 1rem; }
+  button { margin-top: 1rem; padding: 0.55rem 1rem; font-size: 0.95rem; font-weight: 600; background: #14664d; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  code { font-size: 0.72rem; word-break: break-all; }
+  .help, .notice { font-size: 0.8rem; color: #555; }
+  #status { font-size: 0.9rem; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">OEE Workspace</p>
+  <h1>Join study session</h1>
+  <p>The host sees your display name and key fingerprint and approves
+     requests one by one. Display names are not unique and prove nothing.</p>
+  <form id="join-form">
+    <label for="display-name">Display name</label>
+    <input id="display-name" name="displayName" type="text" required
+           maxlength="40" autocomplete="nickname">
+    <p class="help">1–40 characters. Shown to the host as text.</p>
+    <p>Key fingerprint: <code id="fingerprint">generating…</code></p>
+    <p id="status" role="status" aria-live="polite">Preparing your session key…</p>
+    <button id="join-submit" type="submit" disabled>Request to join</button>
+  </form>
+  <section id="joined" hidden aria-live="polite">
+    <h2 id="joined-title">You are in</h2>
+    <p id="joined-text"></p>
+  </section>
+  <p class="notice">The relay operator can read chat and shared lesson
+     content in this phase. Your name, fingerprint and join request go to
+     the host only through this relay.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var segments = window.location.pathname.split("/").filter(Boolean);
+  var roomId = segments.length ? segments[segments.length - 1] : "";
+  var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  var inviteSecret = params.get("i") || "";
+  try { window.history.replaceState(null, "", window.location.pathname); } catch (e) { /* address bar cleanup is best effort */ }
+  var form = document.getElementById("join-form");
+  var nameInput = document.getElementById("display-name");
+  var submit = document.getElementById("join-submit");
+  var status = document.getElementById("status");
+  var fingerprint = "";
+  var socket = null;
+  var participantId = "";
+  var role = "";
+  var phase = "preparing";
+  var displayName = "";
+
+  function setStatus(text) { status.textContent = text; }
+  function showJoined() {
+    form.hidden = true;
+    document.getElementById("joined").hidden = false;
+    document.getElementById("joined-title").textContent = "You are in as " + role;
+    document.getElementById("joined-text").textContent =
+      "The host can now share lessons and chat with you. Viewing and " +
+      "following arrive with the next phase; this page stays open while " +
+      "the session runs.";
+  }
+  function enableRetry() {
+    phase = "ready";
+    submit.disabled = false;
+    nameInput.disabled = false;
+    submit.textContent = "Request to join";
+  }
+  function send(type, payload) {
+    if (!socket || socket.readyState !== WebSocket.OPEN) return false;
+    socket.send(JSON.stringify({
+      v: 1, type: type, room: roomId, from: participantId || "guest",
+      ts: Date.now(), payload: payload
+    }));
+    return true;
+  }
+  async function prepare() {
+    if (!roomId || !inviteSecret) {
+      phase = "blocked";
+      setStatus("This invitation link is incomplete. Ask the host for a fresh link.");
+      return;
+    }
+    try {
+      var keyPair = await crypto.subtle.generateKey(
+        { name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
+      var spki = await crypto.subtle.exportKey("spki", keyPair.publicKey);
+      var digest = await crypto.subtle.digest("SHA-256", spki);
+      fingerprint = Array.from(new Uint8Array(digest))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      document.getElementById("fingerprint").textContent = fingerprint;
+      phase = "ready";
+      submit.disabled = false;
+      setStatus("Enter a display name, then request to join.");
+      nameInput.focus();
+    } catch (e) {
+      phase = "blocked";
+      setStatus("This browser could not create a session key (WebCrypto is required).");
+    }
+  }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (phase !== "ready") return;
+    displayName = nameInput.value.trim();
+    var chars = Array.from(displayName).length;
+    if (chars < 1 || chars > 40) {
+      setStatus("Display name must be 1–40 characters.");
+      nameInput.focus();
+      return;
+    }
+    phase = "connecting";
+    submit.disabled = true;
+    nameInput.disabled = true;
+    submit.textContent = "Waiting for host approval";
+    setStatus("Connecting to the session…");
+    var scheme = window.location.protocol === "https:" ? "wss:" : "ws:";
+    socket = new WebSocket(scheme + "//" + window.location.host +
+      "/rooms/" + encodeURIComponent(roomId));
+    socket.addEventListener("open", function () {
+      phase = "pending";
+      setStatus("Waiting for host approval…");
+      send("join.request", {
+        displayName: displayName,
+        publicKeyFingerprint: fingerprint,
+        inviteSecret: inviteSecret
+      });
+    });
+    socket.addEventListener("message", function (event) {
+      var message;
+      try { message = JSON.parse(event.data); } catch (e) { return; }
+      if (message.type === "join.decided" && message.payload) {
+        if (message.payload.decision === "approved") {
+          participantId = message.payload.participantId || "";
+          role = message.payload.role || "viewer";
+          phase = "approved";
+          inviteSecret = "";
+          showJoined();
+          send("presence", { displayName: displayName, following: true });
+        } else {
+          phase = "closed";
+          setStatus("The host rejected this request.");
+          if (socket) socket.close();
+        }
+      } else if (message.type === "role.set" && message.payload) {
+        if (message.payload.role === "viewer" || message.payload.role === "collaborator") {
+          role = message.payload.role;
+          if (phase === "approved") showJoined();
+        }
+      } else if (message.type === "error" && message.payload) {
+        var text = String(message.payload.message || "The relay refused this request.");
+        if (phase === "approved") {
+          setStatus(text);
+        } else {
+          setStatus(text);
+          enableRetry();
+        }
+      }
+    });
+    socket.addEventListener("close", function () {
+      if (phase === "approved") {
+        setStatus("The session connection closed. The host may have ended " +
+          "the room or removed this participant.");
+      } else if (phase === "connecting" || phase === "pending") {
+        setStatus("Connection closed before approval. You can try again.");
+        enableRetry();
+      }
+    });
+    socket.addEventListener("error", function () {
+      if (phase !== "approved") setStatus("Could not connect to the relay.");
+    });
+  });
+  prepare();
+})();
+</script>
+</body>
+</html>`;
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "content-security-policy": csp,
+      "cache-control": "no-store",
+      "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -381,13 +631,10 @@ export default {
     }
 
     if (segments[0] === "join" && segments[1]) {
-      // Guest client arrives with WS-I27; until then this page says so
-      // plainly instead of pretending to be a join flow.
-      return new Response(
-        "<!doctype html><title>OEE Workspace session</title>" +
-        "<p>This invitation link is not live yet: the guest client is " +
-        "part of WS-I27. Ask the host to share a session once it ships.</p>",
-        { headers: { "content-type": "text/html; charset=utf-8" } });
+      // Guest client (WS-I27). The page reads the invite secret from the
+      // URL fragment only, so the secret never reaches this handler.
+      const wsOrigin = (url.protocol === "https:" ? "wss://" : "ws://") + url.host;
+      return guestJoinPage(wsOrigin);
     }
 
     return new Response("oee-workspace relay: connect to /rooms/<room-id>\n", {

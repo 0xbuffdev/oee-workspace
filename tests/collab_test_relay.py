@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import secrets
 import socketserver
 import threading
@@ -45,6 +46,7 @@ class _Connection:
         self.chat_tokens = 5.0
         self.chat_at_ms = time.time() * 1000
         self.presence_at_ms = 0
+        self.join_count = 0
         self.closed = False
 
     def send_frame(self, opcode, payload: bytes) -> None:
@@ -125,6 +127,7 @@ class _Room:
         self.invites = {}       # digest -> expiresAt (ms)
         self.pending = {}       # participant_id -> _Connection
         self.participants = {}  # participant_id -> _Connection
+        self.join_attempts = []  # timestamps (ms) of join.request attempts
 
     def stamped(self, message_type, room_id, sender_id, payload):
         """Fresh relay-stamped envelope; sender-supplied fields never pass."""
@@ -287,15 +290,50 @@ class _Handler(socketserver.BaseRequestHandler):
             if conn.role != "host":
                 conn.reply_error(room_id, "host only")
                 return
-            room.invites[payload.get("digest", "")] = int(payload.get("expiresAt", 0))
+            digest = str(payload.get("digest", ""))
+            try:
+                expires = int(payload.get("expiresAt", 0))
+            except (TypeError, ValueError):
+                expires = 0
+            now_ms = int(time.time() * 1000)
+            if (not re.fullmatch(r"[0-9a-f]{64}", digest, re.IGNORECASE)
+                    or expires <= now_ms or expires > now_ms + 7 * 86_400_000 + 60_000):
+                conn.reply_error(room_id, "invalid invitation registration")
+                return
+            room.invites[digest.lower()] = expires
             return
 
         if message_type == "join.request":
+            # Same join-attempt limits as the reference relay (WS-I27).
+            now_ms = int(time.time() * 1000)
+            room.join_attempts = [ts for ts in room.join_attempts if now_ms - ts < 60_000]
+            conn.join_count += 1
+            if len(room.join_attempts) >= 60 or conn.join_count > 5:
+                room.join_attempts.append(now_ms)
+                conn.reply_error(room_id, "too many join attempts")
+                conn.close()
+                return
+            room.join_attempts.append(now_ms)
+            if conn.participant_id is not None or conn.role is not None:
+                conn.reply_error(room_id, "already requested or joined")
+                return
+            display_name = str(payload.get("displayName", "")).strip()
+            if not display_name or len(display_name) > 40:
+                conn.reply_error(room_id, "display name must be 1-40 characters")
+                return
+            fingerprint = str(payload.get("publicKeyFingerprint", ""))
+            if (not fingerprint or len(fingerprint) > 128
+                    or any(char.isspace() or not char.isprintable() for char in fingerprint)):
+                conn.reply_error(room_id, "valid key fingerprint required")
+                return
             secret = payload.get("inviteSecret", "")
-            digest = hashlib.sha256(secret.encode("utf-8")).hexdigest()
+            digest = hashlib.sha256(str(secret).encode("utf-8")).hexdigest()
             expires = room.invites.get(digest)
-            if expires is None or expires < int(time.time() * 1000):
+            if expires is None or expires < now_ms:
                 conn.reply_error(room_id, "invitation invalid or expired")
+                return
+            if room.host is None:
+                conn.reply_error(room_id, "host is offline")
                 return
             if len(room.participants) + len(room.pending) >= room.participant_limit:
                 conn.reply_error(room_id, "room is full")
@@ -305,12 +343,9 @@ class _Handler(socketserver.BaseRequestHandler):
             conn.participant_id = participant_id
             conn.invite_digest = digest
             room.pending[participant_id] = conn
-            if room.host is None:
-                conn.reply_error(room_id, "host is offline")
-                return
             room.host.send_message(room.stamped("join.request", room_id, participant_id, {
-                "displayName": str(payload.get("displayName", ""))[:40],
-                "publicKeyFingerprint": str(payload.get("publicKeyFingerprint", ""))[:128],
+                "displayName": display_name,
+                "publicKeyFingerprint": fingerprint,
             }))
             return
 
@@ -363,9 +398,12 @@ class _Handler(socketserver.BaseRequestHandler):
                     target.close()
                 return
             if message_type == "role.set":
-                target = room.participants.get(payload.get("participantId", ""))
+                target_id = payload.get("participantId", "")
+                target = room.participants.get(target_id)
                 if target is not None and payload.get("role") in ("viewer", "collaborator"):
                     target.role = payload["role"]
+                    target.send_message(room.stamped("role.set", room_id, "host", {
+                        "participantId": target_id, "role": payload["role"]}))
                 return
             if message_type == "invite.revoke":
                 room.invites.pop(payload.get("digest", ""), None)

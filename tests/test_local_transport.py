@@ -96,6 +96,66 @@ class LocalClient:
         return match[1]
 
 
+class FakeCollaboration:
+    """Panel-facing fake with the manager's snapshot/action surface."""
+
+    status = "ready"
+
+    def __init__(self):
+        self.calls = []
+        self.snapshot_data = {
+            "status": "ready", "error": "", "roomId": "room-1",
+            "relayUrl": "ws://127.0.0.1:8787", "participantLimit": 12,
+            "inviteHours": 24,
+            "pending": [{"participantId": "p-1111aaaa",
+                         "displayName": "<script>alert(1)</script>",
+                         "publicKeyFingerprint": "fp-pending",
+                         "requestedAt": 1765000000000},
+                        {"participantId": "p-2222bbbb", "displayName": "Ada",
+                         "publicKeyFingerprint": "fp-ada-1",
+                         "requestedAt": 1765000000000}],
+            "participants": [{"participantId": "p-3333cccc", "displayName": "Ada",
+                              "publicKeyFingerprint": "fp-ada-2",
+                              "role": "viewer", "following": True}],
+            "invites": [{"digest": "a" * 64,
+                         "url": "http://127.0.0.1:8787/join/room-1#i=secret",
+                         "expiresAt": 1765100000000}],
+            "events": [],
+        }
+
+    def snapshot(self):
+        return self.snapshot_data
+
+    def start(self):
+        self.calls.append(("start",))
+        return True
+
+    def approve(self, participant_id, role):
+        self.calls.append(("approve", participant_id, role))
+
+    def reject(self, participant_id):
+        self.calls.append(("reject", participant_id))
+
+    def set_role(self, participant_id, role):
+        self.calls.append(("set_role", participant_id, role))
+
+    def remove(self, participant_id):
+        self.calls.append(("remove", participant_id))
+
+    def add_invite(self, expires_hours):
+        self.calls.append(("add_invite", expires_hours))
+        return "unused"
+
+    def revoke_invite(self, digest):
+        self.calls.append(("revoke_invite", digest))
+
+    def end(self):
+        self.calls.append(("end",))
+
+    def shutdown(self):
+        self.calls.append(("shutdown",))
+
+
 class LocalTransportTests(LocalClient, unittest.TestCase):
     def setUp(self):
         self.local_folder()
@@ -173,6 +233,43 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertTrue(headers["Content-Type"].startswith("text/javascript"))
         self.assertIn(b"X-OEE-Partial", body)
         self.assertIn(b"pushState", body)
+
+    def test_collaboration_panel_escapes_and_decides(self):
+        self.sign_in()
+        fake = FakeCollaboration()
+        self.server.collaboration = fake
+
+        status, _, home = self.get("")
+        self.assertEqual(status, 200)
+        self.assertIn("Study together", home)
+        self.assertIn("collaboration", home)
+
+        status, _, html = self.get("collaboration")
+        self.assertEqual(status, 200)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+        self.assertNotIn("<script>alert(1)</script>", html)
+        self.assertIn("Ada (2)", html)  # duplicate names disambiguated
+        self.assertIn("Approval queue (2)", html)
+        self.assertIn("Revoke invitation", html)
+        self.assertIn("relay operator can read", html)
+
+        status, headers, _ = self.submit(
+            "collab-approve", participant="p-2222bbbb", role="collaborator")
+        self.assertEqual(status, 303)
+        self.assertTrue(headers["Location"].endswith("/collaboration"), headers)
+        self.assertIn(("approve", "p-2222bbbb", "collaborator"), fake.calls)
+
+        status, _, _ = self.submit("collab-remove", participant="p-3333cccc")
+        self.assertEqual(status, 303)
+        self.assertIn(("remove", "p-3333cccc"), fake.calls)
+
+        status, _, _ = self.submit("collab-revoke", digest="a" * 64)
+        self.assertEqual(status, 303)
+        self.assertIn(("revoke_invite", "a" * 64), fake.calls)
+
+        status, _, _ = self.submit("collab-end")
+        self.assertEqual(status, 303)
+        self.assertIn(("end",), fake.calls)
 
     def test_note_preserves_external_save_at_the_move_boundary(self):
         self.sign_in()

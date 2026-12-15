@@ -17,9 +17,11 @@ import base64
 import hashlib
 import json
 import os
+import re
 import secrets
 import socket
 import ssl
+import threading
 import time
 from urllib.parse import quote, urlsplit, urlunsplit
 
@@ -42,6 +44,12 @@ MAX_PARTICIPANTS = 50
 DEFAULT_INVITE_HOURS = 24
 MIN_INVITE_HOURS = 1
 MAX_INVITE_HOURS = 7 * 24
+
+MAX_DISPLAY_NAME_CHARS = 40
+MAX_FINGERPRINT_CHARS = 128
+GUEST_ROLES = frozenset({"viewer", "collaborator"})
+_PARTICIPANT_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
+_DIGEST_RE = re.compile(r"[0-9a-fA-F]{64}\Z")
 
 # Message types required by Specification 0007 (WSC-007), plus the two setup
 # types named in this module's docstring.
@@ -125,6 +133,26 @@ def new_host_credential() -> str:
 def sha256_digest(value: str) -> str:
     """Only digests of secrets are registered at the relay (WSC-004/008)."""
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def clean_display_name(value) -> str:
+    """Untrusted guest display name, bounded for host-side state (WSC-005)."""
+    text = "".join(char if char.isprintable() else " " for char in str(value or ""))
+    return " ".join(text.split())[:MAX_DISPLAY_NAME_CHARS]
+
+
+def clean_fingerprint(value) -> str:
+    """Untrusted key fingerprint, whitespace/control-free and bounded."""
+    text = "".join(char for char in str(value or "")
+                   if char.isprintable() and not char.isspace())
+    return text[:MAX_FINGERPRINT_CHARS]
+
+
+def _clean_participant_id(value) -> str:
+    participant_id = str(value or "")
+    if not _PARTICIPANT_ID_RE.fullmatch(participant_id):
+        raise CollabError("unknown participant")
+    return participant_id
 
 
 def size_limit(message_type: str) -> int:
@@ -434,6 +462,38 @@ class HostSession:
         })
         return invite_url(self.relay_url, self.room_id, secret)
 
+    def revoke_invite(self, secret: str | None = None, *, digest: str | None = None) -> None:
+        """Revoke one invitation by secret or by its registered digest."""
+        if digest is None:
+            if not secret:
+                raise CollabError("an invite secret or digest is required to revoke")
+            digest = sha256_digest(secret)
+        elif not _DIGEST_RE.fullmatch(digest):
+            raise CollabError("invitation digest is invalid")
+        self.send("invite.revoke", {"digest": digest.lower()})
+
+    def decide_join(self, participant_id: str, approved: bool, *,
+                    role: str = "viewer") -> None:
+        """Approve one pending guest with a role, or reject the request."""
+        payload = {"participantId": _clean_participant_id(participant_id)}
+        if approved:
+            if role not in GUEST_ROLES:
+                raise CollabError("role must be viewer or collaborator")
+            payload.update(decision="approved", role=role)
+        else:
+            payload["decision"] = "rejected"
+        self.send("join.decided", payload)
+
+    def set_role(self, participant_id: str, role: str) -> None:
+        if role not in GUEST_ROLES:
+            raise CollabError("role must be viewer or collaborator")
+        self.send("role.set", {
+            "participantId": _clean_participant_id(participant_id), "role": role})
+
+    def remove_participant(self, participant_id: str) -> None:
+        self.send("participant.remove", {
+            "participantId": _clean_participant_id(participant_id)})
+
     def end(self) -> None:
         """End the room at the relay, then close the connection (WSC-003)."""
         try:
@@ -445,3 +505,328 @@ class HostSession:
 
     def close(self) -> None:
         self._connection.close()
+
+
+class CollaborationManager:
+    """Thread-owned host room state behind the local collaboration panel.
+
+    One reader thread owns ``recv``; HTTP handlers act through the locked
+    methods below and render ``snapshot()``. Only room/participant
+    identifiers, roles, fingerprints, timestamps and event kinds are kept:
+    chat bodies and invite secrets beyond the host-only invitation URL are
+    never stored (WSC-008; activity attribution itself is WS-I30).
+    """
+
+    def __init__(self, relay_url: str | None = None, *,
+                 participant_limit: int = DEFAULT_PARTICIPANTS,
+                 invite_hours: int = DEFAULT_INVITE_HOURS,
+                 session_factory=None, on_invite=None, on_event=None):
+        if not MIN_PARTICIPANTS <= participant_limit <= MAX_PARTICIPANTS:
+            raise CollabError(
+                f"participant limit must be {MIN_PARTICIPANTS}..{MAX_PARTICIPANTS}")
+        if not MIN_INVITE_HOURS <= invite_hours <= MAX_INVITE_HOURS:
+            raise CollabError(
+                f"invite expiry must be {MIN_INVITE_HOURS}..{MAX_INVITE_HOURS} hours")
+        self._relay_arg = relay_url
+        self._relay_url = resolve_relay_url(relay_url)
+        self._participant_limit = participant_limit
+        self._invite_hours = invite_hours
+        self._session_factory = session_factory
+        self._on_invite = on_invite
+        self._on_event = on_event
+        self._lock = threading.Lock()
+        self._stop = threading.Event()
+        self._session = None
+        self._reader = None
+        self._starter = None
+        self._status = "idle"
+        self._error = ""
+        self._room_id = ""
+        self._pending: dict[str, dict] = {}
+        self._participants: dict[str, dict] = {}
+        self._invites: dict[str, dict] = {}
+        self._events: list[dict] = []
+
+    @property
+    def status(self) -> str:
+        with self._lock:
+            return self._status
+
+    def snapshot(self) -> dict:
+        """Copy of panel state; safe to render from any thread."""
+        with self._lock:
+            return {
+                "status": self._status,
+                "error": self._error,
+                "roomId": self._room_id,
+                "relayUrl": self._relay_url,
+                "participantLimit": self._participant_limit,
+                "inviteHours": self._invite_hours,
+                "pending": [dict(row) for row in self._pending.values()],
+                "participants": [dict(row) for row in self._participants.values()],
+                "invites": [dict(row) for row in self._invites.values()],
+                "events": [dict(row) for row in self._events[-20:]],
+            }
+
+    def start(self) -> bool:
+        """Create the room on a daemon thread; False when already active."""
+        with self._lock:
+            if self._status in ("starting", "ready"):
+                return False
+            self._status = "starting"
+            self._error = ""
+            self._stop.clear()
+            self._starter = threading.Thread(
+                target=self._start_room, name="oee-collab-start", daemon=True)
+            starter = self._starter
+        starter.start()
+        return True
+
+    def _start_room(self) -> None:
+        session = None
+        try:
+            if self._session_factory is not None:
+                session = self._session_factory(
+                    self._relay_url, participant_limit=self._participant_limit)
+            else:
+                session = HostSession.create(
+                    self._relay_url, participant_limit=self._participant_limit)
+            secret = new_secret()
+            url = session.register_invite(
+                secret, expires_in_hours=self._invite_hours)
+            invite = {
+                "digest": sha256_digest(secret),
+                "url": url,
+                "expiresAt": _now_ms() + self._invite_hours * 3600 * 1000,
+            }
+            with self._lock:
+                stopping = self._stop.is_set()
+                if not stopping:
+                    self._session = session
+                    self._room_id = session.room_id
+                    self._relay_url = session.relay_url
+                    self._invites[invite["digest"]] = invite
+                    self._status = "ready"
+                    self._reader = threading.Thread(
+                        target=self._read_loop, name="oee-collab-read", daemon=True)
+                    reader = self._reader
+            if stopping:
+                session.end()
+                return
+            self._record_event("room.ready", "")
+            if self._on_invite is not None:
+                self._on_invite(url, session.room_id, session.relay_url)
+            reader.start()
+        except Exception as exc:  # relay thread must never die silently
+            if session is not None:
+                session.close()
+            with self._lock:
+                if not self._stop.is_set():
+                    self._status = "unavailable"
+                    self._error = str(exc)
+            self._record_event("room.unavailable", "")
+
+    def _read_loop(self) -> None:
+        while not self._stop.is_set():
+            with self._lock:
+                session = self._session
+            if session is None:
+                return
+            try:
+                message = session.recv(timeout=0.25)
+            except ConnectionClosed:
+                self._mark_unavailable("The relay connection ended.")
+                return
+            except Exception as exc:  # keep panel state honest, not a dead thread
+                self._mark_unavailable(str(exc))
+                return
+            if message is None:
+                continue
+            kind = message.get("type", "")
+            payload = message.get("payload") or {}
+            sender = message.get("from", "")
+            if kind == "join.request":
+                row = {
+                    "participantId": sender,
+                    "displayName": clean_display_name(payload.get("displayName", "")),
+                    "publicKeyFingerprint": clean_fingerprint(
+                        payload.get("publicKeyFingerprint", "")),
+                    "requestedAt": int(message.get("ts") or _now_ms()),
+                }
+                with self._lock:
+                    if sender and sender not in self._participants:
+                        self._pending[sender] = row
+                self._record_event("join.requested", sender)
+                if self._on_event is not None:
+                    self._on_event("join.request", row)
+            elif kind == "presence":
+                with self._lock:
+                    person = self._participants.get(sender)
+                    if person is not None:
+                        name = clean_display_name(payload.get("displayName", ""))
+                        if name:
+                            person["displayName"] = name
+                        person["following"] = payload.get("following") is not False
+            elif kind == "chat.post":
+                with self._lock:
+                    person = self._participants.get(sender)
+                    if person is not None:
+                        person["chatCount"] = int(person.get("chatCount", 0)) + 1
+                self._record_event("chat.post", sender)
+            elif kind == "error":
+                with self._lock:
+                    self._error = clean_display_name(payload.get("message", ""))[:120]
+                self._record_event("error", "")
+                if self._on_event is not None:
+                    self._on_event("error", {"message": self._error})
+            elif kind == "room.end":
+                with self._lock:
+                    if not self._stop.is_set():
+                        self._status = "ended"
+                self._record_event("room.ended", "")
+                return
+
+    def _mark_unavailable(self, detail: str) -> None:
+        with self._lock:
+            if self._stop.is_set():
+                self._status = "ended"
+                return
+            self._status = "unavailable"
+            self._error = detail
+        self._record_event("room.unavailable", "")
+
+    def _record_event(self, kind: str, participant_id: str) -> None:
+        with self._lock:
+            self._events.append({
+                "kind": kind, "participantId": participant_id, "ts": _now_ms()})
+            del self._events[:-100]
+
+    def _session_or_raise(self):
+        with self._lock:
+            if self._status != "ready" or self._session is None:
+                raise CollabError("collaboration session is not active")
+            return self._session
+
+    def approve(self, participant_id: str, role: str = "viewer") -> None:
+        participant_id = _clean_participant_id(participant_id)
+        if role not in GUEST_ROLES:
+            raise CollabError("role must be viewer or collaborator")
+        with self._lock:
+            row = self._pending.pop(participant_id, None)
+            if row is None:
+                raise CollabError("unknown pending participant")
+            session = self._session
+        try:
+            assert session is not None  # status ready implies a session
+            session.decide_join(participant_id, True, role=role)
+        except CollabError:
+            with self._lock:
+                self._pending[participant_id] = row
+            raise
+        with self._lock:
+            self._participants[participant_id] = {
+                **row, "role": role, "following": True,
+                "joinedAt": _now_ms(), "chatCount": 0,
+            }
+        self._record_event("join.approved", participant_id)
+
+    def reject(self, participant_id: str) -> None:
+        participant_id = _clean_participant_id(participant_id)
+        with self._lock:
+            row = self._pending.pop(participant_id, None)
+            if row is None:
+                raise CollabError("unknown pending participant")
+            session = self._session
+        try:
+            assert session is not None
+            session.decide_join(participant_id, False)
+        except CollabError:
+            with self._lock:
+                self._pending[participant_id] = row
+            raise
+        self._record_event("join.rejected", participant_id)
+
+    def set_role(self, participant_id: str, role: str) -> None:
+        participant_id = _clean_participant_id(participant_id)
+        if role not in GUEST_ROLES:
+            raise CollabError("role must be viewer or collaborator")
+        with self._lock:
+            person = self._participants.get(participant_id)
+            if person is None:
+                raise CollabError("unknown participant")
+            session = self._session
+        assert session is not None
+        session.set_role(participant_id, role)
+        with self._lock:
+            if participant_id in self._participants:
+                self._participants[participant_id]["role"] = role
+        self._record_event("role.changed", participant_id)
+
+    def remove(self, participant_id: str) -> None:
+        participant_id = _clean_participant_id(participant_id)
+        with self._lock:
+            person = self._participants.pop(participant_id, None)
+            if person is None:
+                raise CollabError("unknown participant")
+            session = self._session
+        try:
+            assert session is not None
+            session.remove_participant(participant_id)
+        except CollabError:
+            with self._lock:
+                self._participants[participant_id] = person
+            raise
+        self._record_event("participant.removed", participant_id)
+
+    def add_invite(self, expires_hours: int | None = None) -> str:
+        hours = self._invite_hours if expires_hours is None else expires_hours
+        if not MIN_INVITE_HOURS <= hours <= MAX_INVITE_HOURS:
+            raise CollabError(
+                f"invite expiry must be {MIN_INVITE_HOURS}..{MAX_INVITE_HOURS} hours")
+        session = self._session_or_raise()
+        secret = new_secret()
+        url = session.register_invite(secret, expires_in_hours=hours)
+        with self._lock:
+            self._invites[sha256_digest(secret)] = {
+                "digest": sha256_digest(secret), "url": url,
+                "expiresAt": _now_ms() + hours * 3600 * 1000,
+            }
+        if self._on_invite is not None:
+            self._on_invite(url, self.snapshot()["roomId"], self._relay_url)
+        return url
+
+    def revoke_invite(self, digest: str) -> None:
+        if not _DIGEST_RE.fullmatch(str(digest or "")):
+            raise CollabError("invitation digest is invalid")
+        digest = str(digest).lower()
+        session = self._session_or_raise()
+        session.revoke_invite(digest=digest)
+        with self._lock:
+            self._invites.pop(digest, None)
+        self._record_event("invite.revoked", "")
+
+    def end(self) -> None:
+        """End the room and discard session state (idempotent)."""
+        with self._lock:
+            was_active = self._status in ("starting", "ready", "unavailable")
+            self._status = "ended"
+            self._error = ""
+            self._pending.clear()
+            self._participants.clear()
+            self._invites.clear()
+            session = self._session
+            self._session = None
+            reader = self._reader
+        self._stop.set()
+        if session is not None:
+            session.end()
+        # The reader thread object exists before start() runs; only join
+        # once the starter has actually launched it.
+        if (reader is not None and reader.ident is not None
+                and reader is not threading.current_thread()):
+            reader.join(timeout=1.0)
+        if was_active:
+            self._record_event("room.ended", "")
+
+    def shutdown(self) -> None:
+        self.end()
