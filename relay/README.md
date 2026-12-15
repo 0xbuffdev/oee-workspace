@@ -7,9 +7,12 @@ reconnect grace) and message payloads are never logged or persisted.
 
 ## Status
 
-Scaffold. The relay source and host adapter are built and the protocol is
-tested against an independent minimal relay (see `tests/test_collab_protocol.py`).
-The guest browser client arrives with WS-I27; `/join/<room>` says so plainly.
+Scaffold plus guest client (WS-I27). The relay source, host adapter and
+guest browser client are built and the protocol is tested against an
+independent minimal relay (see `tests/test_collab_protocol.py`). `/join/<room>`
+serves the guest page: it reads the invite secret from the URL fragment,
+generates a room-scoped WebCrypto key pair, sends one `join.request`, and
+waits for the host's approval. Nothing is persisted in the guest browser.
 
 **Not deployed. No learner should be directed to this relay yet.** The
 deployment record below must be complete first (WS-I26 acceptance).
@@ -26,9 +29,11 @@ deployment record below must be complete first (WS-I26 acceptance).
       requests/duration at expected study-group scale (12 participants
       default, WSC-003) and record the cost model here.
 - [ ] Confirm the custom-domain route/DNS for `workspace.0xbuff.com`.
-- [ ] Abuse handling: per-message authorization, size caps and rate limits
-      are in `src/index.js` (WSC-006/007). Record account-level response
-      (suspension/kill switch) before learners are invited.
+- [ ] Abuse handling: per-message authorization, size caps, chat/presence
+      rate limits and join-attempt limits (5 per connection, 60 per room
+      per minute) are in `src/index.js` (WSC-006/007, WS-I27). Record
+      account-level response (suspension/kill switch) before learners are
+      invited.
 - [ ] Run the protocol conformance checks against the deployed relay
       (the Python suite currently proves the host adapter against the
       independent minimal relay; repeat against this Worker via
@@ -44,7 +49,10 @@ npx wrangler dev   # ws://127.0.0.1:8787 is an allowed development relay
 ```
 
 The host adapter accepts `ws://` only for loopback hosts (WSC-001); any
-remote relay must use `wss://`.
+remote relay must use `wss://`. End-to-end local check: start the relay,
+run `oee-workspace share --relay ws://127.0.0.1:8787`, pair the local
+session, open the Collaboration panel, send the printed invitation link
+to a second browser, then approve the request there.
 
 ## Self-hosting
 

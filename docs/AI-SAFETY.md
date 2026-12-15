@@ -6,6 +6,8 @@ You can study offline after [setup](VERIFIED-SETUP.md). Workspace doesn't need a
 
 [Check the installer](VERIFIED-SETUP.md#check-the-installer) before you run it. Setup downloads the [signed curriculum and software](OEE-RELEASE-TRUST.md) and checks them against the approved hashes, public key and signature. You can also request a download during an update or online repair. During study, Workspace uses the files on your computer. Your browser visits outside sites only when you follow a link.
 
+Collaboration is the one exception during study, and only when you start it yourself (`oee-workspace share` or **Start collaboration** in the panel): Workspace then opens one outbound connection to the relay named in the panel, and invited guests connect to that relay — never to your local server, notes or evidence. The relay operator can read chat and shared lessons in this phase; the panel and guest page say so. Studies that never start a session make no such connection.
+
 ## Who can open a session
 
 Workspace starts a local web server at `127.0.0.1`. Enter the one-time code only at the address in your terminal. Keep both private. When you're done, choose **Stop Workspace** or press Ctrl+C in the terminal. Closing the tab can leave the session running.
@@ -21,6 +23,7 @@ Use a browser and computer account you trust. Other programs with access to your
 | Study folder and file paths | Checks paths, rejects unsafe links and protects existing files. Edits use the version you saw. | A program with access to your account can read or change files directly. |
 | Assessment attempts | Creates a fresh ID and records any review you supply. | Workspace cannot verify a reviewer's identity or infer mastery from test results. |
 | Exports | Writes selected records to a new local JSON file. Referenced file contents stay separate. | The credential check catches only some patterns. Read the text yourself before sharing. |
+| Collaboration sessions | Only after you start one: connects to the relay shown in the panel and exchanges join requests, roles and (in later phases) chat/shared lessons through it. Guests hold no local session credential and cannot open your server, notes or evidence. | The relay operator can read chat and shared lesson content in this phase. Share invitation links privately; revoke a link to cut everyone admitted under it. |
 
 ## Using an outside assistant
 
@@ -52,7 +55,7 @@ Before adding an assistant, document the risks, review the design and test how p
 | Read learner files | Denied | Per-workspace/path consent, secret exclusions and tests |
 | Create or edit learner files | Denied | Explicit target scope, collision handling, review of proposed diff |
 | Run builds, tests, shell commands or scripts | Denied | Explicit user review and a credible platform-isolated execution environment |
-| Access the network or call remote models | Denied | Separate opt-in, destination and data-exposure review, timeout and egress controls |
+| Access the network or call remote models | Denied, except the reviewed opt-in collaboration relay (ADR-0007) when the host starts a session | Separate opt-in, destination and data-exposure review, timeout and egress controls |
 | Inspect credentials or private datasets | Denied | Necessity justification and enforceable secret protection. File access alone grants no such permission. |
 | Edit OEE source, change reviewed evidence or award completion | Denied | Separate source-review and assessment governance |
 

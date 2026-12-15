@@ -70,6 +70,7 @@
       evidence: "Loading evidence...",
       assessment: "Loading assessment...",
       attempt: "Loading attempt...",
+      collaboration: "Loading collaboration...",
       search: "Loading search..."
     };
     const label = labels[firstSegment(url)];
@@ -370,7 +371,10 @@
       prefetchTimer = null;
     }
     const url = new URL(link.href, location.href);
-    if (!inScope(url) || excluded(url) || cachedDoc(url)) {
+    /* The collaboration panel changes on the host's behalf; never prefetch
+       a stale copy of its approval queue. */
+    if (!inScope(url) || excluded(url) || cachedDoc(url) ||
+        firstSegment(url) === "collaboration") {
       return;
     }
     prefetchTimer = window.setTimeout(function () {
@@ -585,4 +589,42 @@
       scrollY: scrollByUrl[location.href]
     });
   });
+
+  /* While the collaboration panel is open, poll it so join requests and
+     role changes appear without a reload. A poll never swaps the panel
+     while the host is focused on one of its controls. */
+  function pollCollaborationPanel() {
+    const panel = document.querySelector("[data-collab-panel]");
+    if (!panel || formPending || document.hidden) {
+      return;
+    }
+    const active = document.activeElement;
+    if (active && panel.contains(active) &&
+        /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(active.tagName)) {
+      return;
+    }
+    const url = new URL(location.href);
+    url.hash = "";
+    fetchDoc(url, { headers: { [PARTIAL]: "1" } }).then(function (result) {
+      if (formPending || !enhancedPage(result.doc)) {
+        return;
+      }
+      /* Re-check focus at swap time, not just fetch time: the host may
+         have tabbed into a panel control while the poll was in flight. */
+      const panelNow = document.querySelector("[data-collab-panel]");
+      const activeNow = document.activeElement;
+      if (!panelNow || (activeNow && panelNow.contains(activeNow) &&
+          /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(activeNow.tagName))) {
+        return;
+      }
+      const current = document.querySelector("main#main");
+      const fresh = result.doc.querySelector("main#main");
+      if (!current || !fresh || current.innerHTML === fresh.innerHTML) {
+        return;
+      }
+      swapDocument(result.doc);
+      announce("Collaboration panel updated.");
+    }).catch(function () { /* the next poll retries; local study is unaffected */ });
+  }
+  window.setInterval(pollCollaborationPanel, 5000);
 })();
