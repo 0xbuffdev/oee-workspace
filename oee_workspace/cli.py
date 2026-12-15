@@ -328,8 +328,8 @@ def share_room(args) -> None:
         print(f"Workspace URL: {url}", flush=True)
         print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
         print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
-        print("After pairing, open the Collaboration panel from Home. The "
-              "invitation link prints here when the room is ready.", flush=True)
+        print("Pairing opens the Collaboration panel. The invitation link "
+              "prints here when the room is ready.", flush=True)
 
     def on_ready(root):
         from .command import remember
@@ -361,6 +361,7 @@ def share_room(args) -> None:
         launch_browser=not getattr(args, "no_browser", False),
         collaboration={"relay": relay, "participants": participants,
                        "expiry_hours": expiry_hours, "start": True,
+                       "landing": "collaboration",
                        "on_invite": on_invite, "on_event": on_event})
 
 

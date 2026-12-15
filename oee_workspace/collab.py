@@ -47,7 +47,8 @@ MAX_INVITE_HOURS = 7 * 24
 
 MAX_DISPLAY_NAME_CHARS = 40
 MAX_FINGERPRINT_CHARS = 128
-GUEST_ROLES = frozenset({"viewer", "collaborator"})
+GUEST_ROLE_ORDER = ("viewer", "collaborator")
+GUEST_ROLES = frozenset(GUEST_ROLE_ORDER)
 _PARTICIPANT_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 _DIGEST_RE = re.compile(r"[0-9a-fA-F]{64}\Z")
 
@@ -142,10 +143,12 @@ def clean_display_name(value) -> str:
 
 
 def clean_fingerprint(value) -> str:
-    """Untrusted key fingerprint, whitespace/control-free and bounded."""
+    """Guest key fingerprint: only the 64-hex SHA-256 form is kept."""
     text = "".join(char for char in str(value or "")
                    if char.isprintable() and not char.isspace())
-    return text[:MAX_FINGERPRINT_CHARS]
+    if re.fullmatch(r"[0-9a-f]{64}", text, re.IGNORECASE):
+        return text.lower()
+    return ""
 
 
 def _clean_participant_id(value) -> str:
@@ -210,6 +213,58 @@ def validate_message(message: object) -> dict:
     return message
 
 
+class _FairLock:
+    """Re-entrant FIFO lock: waiters are served in arrival order.
+
+    A plain lock lets the reader thread barge ahead of a waiting sender on
+    every 0.25s poll cycle (release and immediate reacquire on the same
+    running thread), starving panel sends past their timeout. Ticketing
+    guarantees the sender queued during one poll runs before the reader's
+    next poll. Re-entry by the owning thread (pong replies mid-recv,
+    close) bypasses the queue.
+    """
+
+    def __init__(self):
+        self._cond = threading.Condition(threading.Lock())
+        self._owner: int | None = None
+        self._depth = 0
+        self._next_ticket = 0
+        self._serving = 0
+
+    def acquire(self) -> bool:
+        ident = threading.get_ident()
+        with self._cond:
+            if self._owner == ident:
+                self._depth += 1
+                return True
+            ticket = self._next_ticket
+            self._next_ticket += 1
+            while self._owner is not None or ticket != self._serving:
+                self._cond.wait()
+            self._owner = ident
+            self._depth = 1
+            return True
+
+    def release(self) -> None:
+        ident = threading.get_ident()
+        with self._cond:
+            if self._owner != ident:
+                raise RuntimeError("_FairLock released by a non-owner thread")
+            self._depth -= 1
+            if self._depth == 0:
+                self._owner = None
+                self._serving += 1
+                self._cond.notify_all()
+
+    def __enter__(self):
+        self.acquire()
+        return self
+
+    def __exit__(self, *exc):
+        self.release()
+        return False
+
+
 class RelayConnection:
     """Minimal standard-library WebSocket client for one relay connection.
 
@@ -222,6 +277,11 @@ class RelayConnection:
         self._sock.settimeout(timeout)
         self._buffer = bytearray()
         self._closed = False
+        # Serializes send/recv across the reader and HTTP threads: the
+        # per-call socket timeout is mutated per recv, so sends must set
+        # and restore their own timeout under the same lock. Fair (FIFO)
+        # so the reader's poll loop cannot starve a queued sender.
+        self._io_lock = _FairLock()
 
     @classmethod
     def connect(cls, url: str, *, timeout: float = 10.0) -> "RelayConnection":
@@ -309,8 +369,6 @@ class RelayConnection:
         return data
 
     def _send_frame(self, opcode: int, payload: bytes) -> None:
-        if self._closed:
-            raise ConnectionClosed("connection is closed")
         mask = os.urandom(4)
         masked = bytes(byte ^ mask[index % 4] for index, byte in enumerate(payload))
         header = bytearray([0x80 | opcode])
@@ -323,15 +381,32 @@ class RelayConnection:
         else:
             header.append(0x80 | 127)
             header.extend(length.to_bytes(8, "big"))
-        try:
-            self._sock.sendall(bytes(header) + mask + masked)
-        except OSError as exc:
-            raise CollabError(f"sending to the relay failed: {exc}") from exc
+        with self._io_lock:
+            if self._closed:
+                raise ConnectionClosed("connection is closed")
+            previous = self._sock.gettimeout()
+            try:
+                # Sends always get a sane timeout regardless of the recv
+                # poll timeout the reader last installed; restored after.
+                self._sock.settimeout(10.0)
+                self._sock.sendall(bytes(header) + mask + masked)
+            except OSError as exc:
+                raise CollabError(f"sending to the relay failed: {exc}") from exc
+            finally:
+                try:
+                    self._sock.settimeout(previous)
+                except OSError:
+                    pass
 
     def send_message(self, message: dict) -> None:
         self._send_frame(0x1, encode_message(message))
 
     def recv_message(self, timeout: float | None = None) -> dict | None:
+        """Next message under the I/O lock; None when the timeout expires."""
+        with self._io_lock:
+            return self._recv_message_once(timeout)
+
+    def _recv_message_once(self, timeout: float | None = None) -> dict | None:
         """Return the next message, or None when the timeout simply expires.
 
         A timeout mid-message discards byte-wise frame assembly progress for
@@ -384,17 +459,18 @@ class RelayConnection:
         return validate_message(parsed)
 
     def close(self) -> None:
-        if self._closed:
-            return
-        self._closed = True
-        try:
-            self._send_frame(0x8, b"")
-        except CollabError:
-            pass
-        try:
-            self._sock.close()
-        except OSError:
-            pass
+        with self._io_lock:
+            if self._closed:
+                return
+            self._closed = True
+            try:
+                self._send_frame(0x8, b"")
+            except CollabError:
+                pass
+            try:
+                self._sock.close()
+            except OSError:
+                pass
 
 
 class HostSession:
@@ -527,7 +603,6 @@ class CollaborationManager:
         if not MIN_INVITE_HOURS <= invite_hours <= MAX_INVITE_HOURS:
             raise CollabError(
                 f"invite expiry must be {MIN_INVITE_HOURS}..{MAX_INVITE_HOURS} hours")
-        self._relay_arg = relay_url
         self._relay_url = resolve_relay_url(relay_url)
         self._participant_limit = participant_limit
         self._invite_hours = invite_hours
@@ -545,16 +620,31 @@ class CollaborationManager:
         self._pending: dict[str, dict] = {}
         self._participants: dict[str, dict] = {}
         self._invites: dict[str, dict] = {}
-        self._events: list[dict] = []
+        # Panel actions never block the HTTP thread on relay I/O longer
+        # than this; the local server stays responsive (WSC-013).
+        self._send_timeout = 2.0
 
     @property
     def status(self) -> str:
         with self._lock:
             return self._status
 
+    def _purge_expired_locked(self) -> None:
+        """Drop expired invitations and pending rows bound to them."""
+        now = _now_ms()
+        stale = {digest for digest, row in self._invites.items()
+                 if int(row.get("expiresAt") or 0) <= now}
+        for digest in stale:
+            del self._invites[digest]
+        for participant_id, row in list(self._pending.items()):
+            digest = str(row.get("inviteDigest") or "")
+            if digest and digest not in self._invites:
+                del self._pending[participant_id]
+
     def snapshot(self) -> dict:
         """Copy of panel state; safe to render from any thread."""
         with self._lock:
+            self._purge_expired_locked()
             return {
                 "status": self._status,
                 "error": self._error,
@@ -565,7 +655,6 @@ class CollaborationManager:
                 "pending": [dict(row) for row in self._pending.values()],
                 "participants": [dict(row) for row in self._participants.values()],
                 "invites": [dict(row) for row in self._invites.values()],
-                "events": [dict(row) for row in self._events[-20:]],
             }
 
     def start(self) -> bool:
@@ -613,7 +702,6 @@ class CollaborationManager:
             if stopping:
                 session.end()
                 return
-            self._record_event("room.ready", "")
             if self._on_invite is not None:
                 self._on_invite(url, session.room_id, session.relay_url)
             reader.start()
@@ -624,7 +712,6 @@ class CollaborationManager:
                 if not self._stop.is_set():
                     self._status = "unavailable"
                     self._error = str(exc)
-            self._record_event("room.unavailable", "")
 
     def _read_loop(self) -> None:
         while not self._stop.is_set():
@@ -646,44 +733,30 @@ class CollaborationManager:
             payload = message.get("payload") or {}
             sender = message.get("from", "")
             if kind == "join.request":
+                digest = str(payload.get("inviteDigest") or "")
                 row = {
                     "participantId": sender,
                     "displayName": clean_display_name(payload.get("displayName", "")),
                     "publicKeyFingerprint": clean_fingerprint(
                         payload.get("publicKeyFingerprint", "")),
+                    "inviteDigest": digest.lower()
+                    if _DIGEST_RE.fullmatch(digest) else "",
                     "requestedAt": int(message.get("ts") or _now_ms()),
                 }
                 with self._lock:
                     if sender and sender not in self._participants:
                         self._pending[sender] = row
-                self._record_event("join.requested", sender)
                 if self._on_event is not None:
                     self._on_event("join.request", row)
-            elif kind == "presence":
-                with self._lock:
-                    person = self._participants.get(sender)
-                    if person is not None:
-                        name = clean_display_name(payload.get("displayName", ""))
-                        if name:
-                            person["displayName"] = name
-                        person["following"] = payload.get("following") is not False
-            elif kind == "chat.post":
-                with self._lock:
-                    person = self._participants.get(sender)
-                    if person is not None:
-                        person["chatCount"] = int(person.get("chatCount", 0)) + 1
-                self._record_event("chat.post", sender)
             elif kind == "error":
                 with self._lock:
                     self._error = clean_display_name(payload.get("message", ""))[:120]
-                self._record_event("error", "")
                 if self._on_event is not None:
                     self._on_event("error", {"message": self._error})
             elif kind == "room.end":
                 with self._lock:
                     if not self._stop.is_set():
                         self._status = "ended"
-                self._record_event("room.ended", "")
                 return
 
     def _mark_unavailable(self, detail: str) -> None:
@@ -693,13 +766,6 @@ class CollaborationManager:
                 return
             self._status = "unavailable"
             self._error = detail
-        self._record_event("room.unavailable", "")
-
-    def _record_event(self, kind: str, participant_id: str) -> None:
-        with self._lock:
-            self._events.append({
-                "kind": kind, "participantId": participant_id, "ts": _now_ms()})
-            del self._events[:-100]
 
     def _session_or_raise(self):
         with self._lock:
@@ -707,44 +773,77 @@ class CollaborationManager:
                 raise CollabError("collaboration session is not active")
             return self._session
 
-    def approve(self, participant_id: str, role: str = "viewer") -> None:
-        participant_id = _clean_participant_id(participant_id)
-        if role not in GUEST_ROLES:
-            raise CollabError("role must be viewer or collaborator")
+    def _call_bounded(self, fn):
+        """Run one relay send off the caller's thread, capped in time.
+
+        Panel actions run on the single HTTP thread; a stalled relay must
+        not freeze local study (WSC-013, VERIFIED-SETUP single-request
+        boundary). Raises CollabError on timeout or relay failure.
+        """
+        result: dict = {}
+
+        def run():
+            try:
+                result["value"] = fn()
+            except BaseException as exc:  # relayed to the caller below
+                result["error"] = exc
+
+        worker = threading.Thread(target=run, name="oee-collab-send", daemon=True)
+        worker.start()
+        worker.join(self._send_timeout)
+        if worker.is_alive():
+            raise CollabError("relay did not respond in time")
+        if "error" in result:
+            error = result["error"]
+            if isinstance(error, CollabError):
+                raise error
+            if isinstance(error, OSError):
+                raise CollabError(str(error)) from error
+            raise error
+        return result.get("value")
+
+    def _take_pending(self, participant_id: str):
+        """Pop a pending row, revalidating its invitation under the lock."""
         with self._lock:
-            row = self._pending.pop(participant_id, None)
+            self._purge_expired_locked()
+            row = self._pending.get(participant_id)
             if row is None:
                 raise CollabError("unknown pending participant")
+            digest = str(row.get("inviteDigest") or "")
+            if digest and digest not in self._invites:
+                del self._pending[participant_id]
+                raise CollabError("invitation revoked or expired")
             session = self._session
-        try:
-            assert session is not None  # status ready implies a session
-            session.decide_join(participant_id, True, role=role)
-        except CollabError:
-            with self._lock:
-                self._pending[participant_id] = row
-            raise
+            if session is None:
+                raise CollabError("collaboration session is not active")
+            return self._pending.pop(participant_id), session
+
+    def _restore_pending(self, participant_id: str, row: dict) -> None:
         with self._lock:
-            self._participants[participant_id] = {
-                **row, "role": role, "following": True,
-                "joinedAt": _now_ms(), "chatCount": 0,
-            }
-        self._record_event("join.approved", participant_id)
+            self._pending[participant_id] = row
+
+    def approve(self, participant_id: str, role: str = "viewer") -> None:
+        self._decide(participant_id, True, role)
 
     def reject(self, participant_id: str) -> None:
+        self._decide(participant_id, False, "viewer")
+
+    def _decide(self, participant_id: str, approved: bool, role: str) -> None:
         participant_id = _clean_participant_id(participant_id)
-        with self._lock:
-            row = self._pending.pop(participant_id, None)
-            if row is None:
-                raise CollabError("unknown pending participant")
-            session = self._session
+        if approved and role not in GUEST_ROLES:
+            raise CollabError("role must be viewer or collaborator")
+        row, session = self._take_pending(participant_id)
         try:
-            assert session is not None
-            session.decide_join(participant_id, False)
+            self._call_bounded(
+                lambda: session.decide_join(participant_id, approved, role=role))
         except CollabError:
-            with self._lock:
-                self._pending[participant_id] = row
+            self._restore_pending(participant_id, row)
             raise
-        self._record_event("join.rejected", participant_id)
+        if approved:
+            with self._lock:
+                self._participants[participant_id] = {
+                    **row, "role": role, "joinedAt": _now_ms(),
+                }
 
     def set_role(self, participant_id: str, role: str) -> None:
         participant_id = _clean_participant_id(participant_id)
@@ -755,12 +854,12 @@ class CollaborationManager:
             if person is None:
                 raise CollabError("unknown participant")
             session = self._session
-        assert session is not None
-        session.set_role(participant_id, role)
+            if session is None:
+                raise CollabError("collaboration session is not active")
+        self._call_bounded(lambda: session.set_role(participant_id, role))
         with self._lock:
             if participant_id in self._participants:
                 self._participants[participant_id]["role"] = role
-        self._record_event("role.changed", participant_id)
 
     def remove(self, participant_id: str) -> None:
         participant_id = _clean_participant_id(participant_id)
@@ -769,14 +868,16 @@ class CollaborationManager:
             if person is None:
                 raise CollabError("unknown participant")
             session = self._session
+            if session is None:
+                self._participants[participant_id] = person
+                raise CollabError("collaboration session is not active")
         try:
-            assert session is not None
-            session.remove_participant(participant_id)
+            self._call_bounded(
+                lambda: session.remove_participant(participant_id))
         except CollabError:
             with self._lock:
                 self._participants[participant_id] = person
             raise
-        self._record_event("participant.removed", participant_id)
 
     def add_invite(self, expires_hours: int | None = None) -> str:
         hours = self._invite_hours if expires_hours is None else expires_hours
@@ -785,7 +886,8 @@ class CollaborationManager:
                 f"invite expiry must be {MIN_INVITE_HOURS}..{MAX_INVITE_HOURS} hours")
         session = self._session_or_raise()
         secret = new_secret()
-        url = session.register_invite(secret, expires_in_hours=hours)
+        url = self._call_bounded(
+            lambda: session.register_invite(secret, expires_in_hours=hours))
         with self._lock:
             self._invites[sha256_digest(secret)] = {
                 "digest": sha256_digest(secret), "url": url,
@@ -800,15 +902,18 @@ class CollaborationManager:
             raise CollabError("invitation digest is invalid")
         digest = str(digest).lower()
         session = self._session_or_raise()
-        session.revoke_invite(digest=digest)
+        self._call_bounded(lambda: session.revoke_invite(digest=digest))
         with self._lock:
             self._invites.pop(digest, None)
-        self._record_event("invite.revoked", "")
+            # Pending rows bound to this invite can never be approved now;
+            # drop them here as well as at the relay's recheck (WSC-004).
+            for participant_id, row in list(self._pending.items()):
+                if str(row.get("inviteDigest") or "") == digest:
+                    del self._pending[participant_id]
 
     def end(self) -> None:
         """End the room and discard session state (idempotent)."""
         with self._lock:
-            was_active = self._status in ("starting", "ready", "unavailable")
             self._status = "ended"
             self._error = ""
             self._pending.clear()
@@ -819,14 +924,18 @@ class CollaborationManager:
             reader = self._reader
         self._stop.set()
         if session is not None:
-            session.end()
+            # Bounded like every other relay send: ending the room must
+            # not stall the HTTP thread on a dead relay (WSC-013).
+            try:
+                self._call_bounded(session.end)
+            except CollabError:
+                session.close()
         # The reader thread object exists before start() runs; only join
-        # once the starter has actually launched it.
+        # once the starter has actually launched it, and only briefly —
+        # it polls at 0.25s and exits on the stop event/session close.
         if (reader is not None and reader.ident is not None
                 and reader is not threading.current_thread()):
-            reader.join(timeout=1.0)
-        if was_active:
-            self._record_event("room.ended", "")
+            reader.join(timeout=0.25)
 
     def shutdown(self) -> None:
         self.end()

@@ -15,6 +15,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from collab_test_relay import MinimalRelay
+FP = "ab" * 32  # a valid 64-hex guest fingerprint
+
+
 from oee_workspace.collab import (
     MAX_CHAT_CHARS, CollabError, ConnectionClosed, HostSession, RelayConnection,
     invite_url, make_message, new_host_credential, new_room_id, new_secret,
@@ -138,7 +141,7 @@ class LiveInteropTests(unittest.TestCase):
     def _send_join(self, guest, secret, name="Ada"):
         guest.send_message(make_message(
             "join.request", self.host.room_id, "pending",
-            {"displayName": name, "publicKeyFingerprint": "fp-123",
+            {"displayName": name, "publicKeyFingerprint": FP,
              "inviteSecret": secret}))
         request = self.host.recv(timeout=5)
         self.assertIsNotNone(request)
@@ -159,7 +162,7 @@ class LiveInteropTests(unittest.TestCase):
         intruder = self._guest()
         intruder.send_message(make_message(
             "join.request", self.host.room_id, "pending",
-            {"displayName": "Mallory", "publicKeyFingerprint": "x",
+            {"displayName": "Mallory", "publicKeyFingerprint": FP,
              "inviteSecret": "wrong"}))
         refusal = intruder.recv_message(timeout=5)
         self.assertEqual(refusal["type"], "error")
@@ -224,7 +227,7 @@ class LiveInteropTests(unittest.TestCase):
         guest = self._guest()
         guest.send_message(make_message(
             "join.request", self.host.room_id, "pending",
-            {"displayName": "Late", "publicKeyFingerprint": "x",
+            {"displayName": "Late", "publicKeyFingerprint": FP,
              "inviteSecret": secret}))
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
@@ -323,7 +326,7 @@ class LiveInteropTests(unittest.TestCase):
         guest = self._guest()
         guest.send_message(make_message(
             "join.request", self.host.room_id, "pending",
-            {"displayName": "Late", "publicKeyFingerprint": "fp-123",
+            {"displayName": "Late", "publicKeyFingerprint": FP,
              "inviteSecret": secret}))
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
         self.assertIsNone(self.host.recv(timeout=0.5))
@@ -333,10 +336,12 @@ class LiveInteropTests(unittest.TestCase):
         self.host.register_invite(secret)
         self._wait_for(lambda: bool(self._room().invites))
         bad_payloads = (
-            {"displayName": "", "publicKeyFingerprint": "fp-123"},
-            {"displayName": "x" * 41, "publicKeyFingerprint": "fp-123"},
+            {"displayName": "", "publicKeyFingerprint": FP},
+            {"displayName": "x" * 41, "publicKeyFingerprint": FP},
             {"displayName": "Ada", "publicKeyFingerprint": ""},
             {"displayName": "Ada", "publicKeyFingerprint": "has space"},
+            {"displayName": "Ada", "publicKeyFingerprint": "g" * 64},
+            {"displayName": "Ada", "publicKeyFingerprint": "ab" * 31},
         )
         for payload in bad_payloads:
             guest = self._guest()
@@ -356,7 +361,7 @@ class LiveInteropTests(unittest.TestCase):
         self.assertEqual(guest.recv_message(timeout=5)["type"], "join.decided")
         guest.send_message(make_message(
             "join.request", self.host.room_id, "pending",
-            {"displayName": "Ada Again", "publicKeyFingerprint": "fp-999",
+            {"displayName": "Ada Again", "publicKeyFingerprint": FP,
              "inviteSecret": secret}))
         refusal = guest.recv_message(timeout=5)
         self.assertEqual(refusal["type"], "error")
@@ -373,7 +378,7 @@ class LiveInteropTests(unittest.TestCase):
         for _ in range(6):
             guest.send_message(make_message(
                 "join.request", self.host.room_id, "pending",
-                {"displayName": "Mallory", "publicKeyFingerprint": "fp-x",
+                {"displayName": "Mallory", "publicKeyFingerprint": FP,
                  "inviteSecret": "wrong"}))
             messages.append(guest.recv_message(timeout=5)["payload"]["message"])
         self.assertEqual(messages[:5], ["invitation invalid or expired"] * 5)
@@ -414,6 +419,73 @@ class LiveInteropTests(unittest.TestCase):
             "lesson.snapshot", self.host.room_id, participant_id,
             {"text": "forged"}))
         self.assertEqual(guest.recv_message(timeout=5)["type"], "error")
+
+    def test_revoked_while_pending_cannot_be_approved(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Pending", "publicKeyFingerprint": FP,
+             "inviteSecret": secret}))
+        request = self.host.recv(timeout=5)
+        self.assertEqual(request["type"], "join.request")
+        participant_id = request["from"]
+        self.assertEqual(request["payload"]["inviteDigest"],
+                         sha256_digest(secret))
+
+        # Revoke, then host tries to approve anyway: relay rechecks and
+        # rejects; the guest is closed, never admitted (WSC-004).
+        self.host.send("invite.revoke", {"digest": sha256_digest(secret)})
+        self._wait_for(lambda: not self._room().invites)
+        self.host.send("join.decided", {
+            "participantId": participant_id, "decision": "approved",
+            "role": "viewer"})
+        decided = guest.recv_message(timeout=5)
+        self.assertEqual(decided["type"], "join.decided")
+        self.assertEqual(decided["payload"]["decision"], "rejected")
+        self._wait_for(lambda: participant_id not in self._room().pending)
+        self.assertNotIn(participant_id, self._room().participants)
+        with self.assertRaises(ConnectionClosed):
+            guest.recv_message(timeout=5)
+
+    def test_pending_guest_cut_when_invite_revoked(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        guest = self._guest()
+        guest.send_message(make_message(
+            "join.request", self.host.room_id, "pending",
+            {"displayName": "Pending", "publicKeyFingerprint": FP,
+             "inviteSecret": secret}))
+        request = self.host.recv(timeout=5)
+        participant_id = request["from"]
+        self.host.send("invite.revoke", {"digest": sha256_digest(secret)})
+        self._wait_for(lambda: not self._room().invites)
+        guest.send_message(make_message(
+            "chat.post", self.host.room_id, participant_id, {"text": "hi"}))
+        refusal = guest.recv_message(timeout=5)
+        self.assertEqual(refusal["type"], "error")
+        self.assertIn("revoked", refusal["payload"]["message"])
+        self._wait_for(lambda: participant_id not in self._room().pending)
+
+    def test_join_rate_limit_survives_reconnect_from_same_ip(self):
+        secret = new_secret()
+        self.host.register_invite(secret)
+        self._wait_for(lambda: bool(self._room().invites))
+        messages = []
+        for _ in range(11):
+            guest = self._guest()
+            guest.send_message(make_message(
+                "join.request", self.host.room_id, "pending",
+                {"displayName": "Mallory", "publicKeyFingerprint": FP,
+                 "inviteSecret": "wrong"}))
+            messages.append(guest.recv_message(timeout=5)["payload"]["message"])
+            guest.close()
+        self.assertEqual(messages[:10], ["invitation invalid or expired"] * 10)
+        self.assertEqual(messages[10], "too many join attempts")
+        self.assertIsNone(self.host.recv(timeout=0.5))
 
     def test_unjoined_and_unknown_messages_error_without_disconnect(self):
         guest = self._guest()

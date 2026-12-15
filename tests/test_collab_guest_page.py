@@ -57,6 +57,10 @@ class GuestPageTests(unittest.TestCase):
         self.assertIn("publicKeyFingerprint", body)
         self.assertIn("history.replaceState", body)
         self.assertIn('params.get("i")', body)
+        # Key pair retained in page memory for the session, never persisted;
+        # presence/chat belong to WS-I28 and are not sent by this client.
+        self.assertIn("sessionKeyPair = await crypto.subtle.generateKey", body)
+        self.assertNotIn('send("presence"', body)
 
     def test_nothing_persisted_and_secret_not_embedded(self):
         self.assertIsNotNone(self.result, self.stderr)

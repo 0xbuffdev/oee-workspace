@@ -76,6 +76,7 @@ class LocalServer(HTTPServer):
         self.stopping = False
         self.collaboration = None
         self.collab_options = None
+        self.landing_path = ""
         self._collaboration_factory = None
         # The browser may retain this route. It does not convey authorization.
         self.scope = f"/w/{secrets.token_hex(16)}/"
@@ -109,6 +110,8 @@ class LocalServer(HTTPServer):
         self.theme = "system"
         self.notice = ""
         self.collab_options = dict(collaboration) if collaboration else None
+        landing = (self.collab_options or {}).get("landing", "")
+        self.landing_path = landing if landing in ("collaboration",) else ""
         self.root = selection["root"]
         self.release = selection["source"]["releaseId"]
         metadata = self.root.stat()
@@ -445,7 +448,10 @@ class LocalRequest(BaseHTTPRequestHandler):
                     scope=scope))
                 return
             cookie = f"{COOKIE}={token}; Path={scope}; HttpOnly; SameSite=Strict"
-            self.respond(HTTPStatus.SEE_OTHER, cookie=cookie, location=scope)
+            # A share-launched session lands on its collaboration panel
+            # right after pairing (WSC-001); plain launches land on Home.
+            self.respond(HTTPStatus.SEE_OTHER, cookie=cookie,
+                         location=scope + self.server.landing_path)
             return
         if action not in ACTION_FIELDS:
             self.send_error(404)

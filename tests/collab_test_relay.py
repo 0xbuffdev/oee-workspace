@@ -47,6 +47,7 @@ class _Connection:
         self.chat_at_ms = time.time() * 1000
         self.presence_at_ms = 0
         self.join_count = 0
+        self.ip = "unknown"
         self.closed = False
 
     def send_frame(self, opcode, payload: bytes) -> None:
@@ -127,7 +128,8 @@ class _Room:
         self.invites = {}       # digest -> expiresAt (ms)
         self.pending = {}       # participant_id -> _Connection
         self.participants = {}  # participant_id -> _Connection
-        self.join_attempts = []  # timestamps (ms) of join.request attempts
+        self.join_attempts = []  # timestamps (ms) of join.request attempts (room cap)
+        self.join_by_ip = {}    # client IP -> join.request timestamps (per-IP cap)
 
     def stamped(self, message_type, room_id, sender_id, payload):
         """Fresh relay-stamped envelope; sender-supplied fields never pass."""
@@ -157,6 +159,7 @@ class _Handler(socketserver.BaseRequestHandler):
                 return
             room_id = unquote(path.rsplit("/", 1)[-1])
             conn = _Connection(self.request, rfile, self)
+            conn.ip = self.client_address[0] if self.client_address else "unknown"
             with relay.lock:
                 room = relay.rooms.get(room_id)
             fragments = bytearray()
@@ -304,16 +307,24 @@ class _Handler(socketserver.BaseRequestHandler):
             return
 
         if message_type == "join.request":
-            # Same join-attempt limits as the reference relay (WS-I27).
+            # Same join-attempt limits as the reference relay (WS-I27):
+            # per-connection, per-IP (reconnect-proof), coarse room cap.
             now_ms = int(time.time() * 1000)
             room.join_attempts = [ts for ts in room.join_attempts if now_ms - ts < 60_000]
+            ip_key = conn.ip or "unknown"
+            ip_attempts = [ts for ts in room.join_by_ip.get(ip_key, [])
+                           if now_ms - ts < 60_000]
             conn.join_count += 1
-            if len(room.join_attempts) >= 60 or conn.join_count > 5:
+            if len(ip_attempts) >= 10 or len(room.join_attempts) >= 600 or conn.join_count > 5:
                 room.join_attempts.append(now_ms)
+                ip_attempts.append(now_ms)
+                room.join_by_ip[ip_key] = ip_attempts
                 conn.reply_error(room_id, "too many join attempts")
                 conn.close()
                 return
             room.join_attempts.append(now_ms)
+            ip_attempts.append(now_ms)
+            room.join_by_ip[ip_key] = ip_attempts
             if conn.participant_id is not None or conn.role is not None:
                 conn.reply_error(room_id, "already requested or joined")
                 return
@@ -322,8 +333,7 @@ class _Handler(socketserver.BaseRequestHandler):
                 conn.reply_error(room_id, "display name must be 1-40 characters")
                 return
             fingerprint = str(payload.get("publicKeyFingerprint", ""))
-            if (not fingerprint or len(fingerprint) > 128
-                    or any(char.isspace() or not char.isprintable() for char in fingerprint)):
+            if not re.fullmatch(r"[0-9a-f]{64}", fingerprint, re.IGNORECASE):
                 conn.reply_error(room_id, "valid key fingerprint required")
                 return
             secret = payload.get("inviteSecret", "")
@@ -346,6 +356,7 @@ class _Handler(socketserver.BaseRequestHandler):
             room.host.send_message(room.stamped("join.request", room_id, participant_id, {
                 "displayName": display_name,
                 "publicKeyFingerprint": fingerprint,
+                "inviteDigest": digest,
             }))
             return
 
@@ -354,10 +365,22 @@ class _Handler(socketserver.BaseRequestHandler):
                 conn.reply_error(room_id, "host only")
                 return
             target_id = payload.get("participantId", "")
-            target = room.pending.pop(target_id, None)
+            target = room.pending.get(target_id)
             if target is None:
                 conn.reply_error(room_id, "unknown pending participant")
                 return
+            if payload.get("decision") == "approved":
+                expires = room.invites.get(target.invite_digest or "")
+                if expires is None or expires < int(time.time() * 1000):
+                    room.pending.pop(target_id, None)
+                    target.send_message(room.stamped(
+                        "join.decided", room_id, "host", {"decision": "rejected"}))
+                    conn.reply_error(room_id, "invitation revoked or expired")
+                    target.participant_id = None
+                    target.invite_digest = None
+                    target.close()
+                    return
+            target = room.pending.pop(target_id, None)
             if payload.get("decision") != "approved":
                 target.send_message(room.stamped(
                     "join.decided", room_id, "host", {"decision": "rejected"}))
@@ -372,20 +395,23 @@ class _Handler(socketserver.BaseRequestHandler):
                 "decision": "approved", "role": role, "participantId": target_id}))
             return
 
-        # Everything below needs a bound participant or the host.
-        if conn.role is None:
-            conn.reply_error(room_id, "not joined")
-            return
-
-        if conn.role != "host":
-            # Revocation is re-checked on every message (WSC-004).
+        # Revocation is re-checked on every message from a bound guest
+        # (WSC-004) — pending guests included, before the role gate below.
+        if conn.participant_id is not None and conn.role != "host":
             expires = room.invites.get(conn.invite_digest or "")
             if expires is None or expires < int(time.time() * 1000):
                 conn.reply_error(room_id, "invitation revoked or expired")
                 room.pending.pop(conn.participant_id, None)
                 room.participants.pop(conn.participant_id, None)
+                conn.participant_id = None
+                conn.invite_digest = None
                 conn.close()
                 return
+
+        # Everything below needs a bound participant or the host.
+        if conn.role is None:
+            conn.reply_error(room_id, "not joined")
+            return
 
         if message_type in HOST_ONLY:
             if conn.role != "host":
@@ -395,6 +421,8 @@ class _Handler(socketserver.BaseRequestHandler):
                 target = room.participants.pop(payload.get("participantId", ""), None)
                 if target is not None:
                     target.role = None
+                    target.participant_id = None
+                    target.invite_digest = None
                     target.close()
                 return
             if message_type == "role.set":

@@ -609,6 +609,14 @@
       if (formPending || !enhancedPage(result.doc)) {
         return;
       }
+      /* Re-check focus at swap time, not just fetch time: the host may
+         have tabbed into a panel control while the poll was in flight. */
+      const panelNow = document.querySelector("[data-collab-panel]");
+      const activeNow = document.activeElement;
+      if (!panelNow || (activeNow && panelNow.contains(activeNow) &&
+          /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(activeNow.tagName))) {
+        return;
+      }
       const current = document.querySelector("main#main");
       const fresh = result.doc.querySelector("main#main");
       if (!current || !fresh || current.innerHTML === fresh.innerHTML) {

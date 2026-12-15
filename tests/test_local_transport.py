@@ -63,6 +63,7 @@ class LocalClient:
     def sign_in(self):
         status, headers, _ = self.form("session", {"code": self.code})
         self.assertEqual(status, 303)
+        self.pairing_location = headers.get("Location", "")
         cookie = headers["Set-Cookie"]
         self.assertIn(f"Path={self.server.scope}; HttpOnly; SameSite=Strict", cookie)
         self.cookie = cookie.split(";", 1)[0]
@@ -235,7 +236,12 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
         self.assertIn(b"pushState", body)
 
     def test_collaboration_panel_escapes_and_decides(self):
-        self.sign_in()
+        # A share-launched session lands on the panel after pairing.
+        self.server.landing_path = "collaboration"
+        _, landing = self.sign_in()
+        self.assertTrue(self.pairing_location.endswith("/collaboration"),
+                        self.pairing_location)
+        self.assertIn("Collaboration", landing)
         fake = FakeCollaboration()
         self.server.collaboration = fake
 

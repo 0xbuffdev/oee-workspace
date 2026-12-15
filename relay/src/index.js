@@ -44,7 +44,8 @@ export class Room {
     this.participants = new Map(); // participantId -> WebSocket
     this.meta = new Map();        // WebSocket -> { id, role }
     this.rate = new Map();        // WebSocket -> { chatTokens, chatAt, presenceAt }
-    this.joinAttempts = [];       // timestamps (ms) of join.request attempts
+    this.joinAttempts = [];       // timestamps (ms) of join.request attempts (room cap)
+    this.joinByIp = new Map();    // client IP -> join.request timestamps (per-IP cap)
   }
 
   async fetch(request) {
@@ -58,7 +59,10 @@ export class Room {
     const client = pair[0];
     const server = pair[1];
     server.accept();
-    this.meta.set(server, { id: null, role: null, roomId, inviteDigest: null });
+    const clientIp = request.headers.get("CF-Connecting-IP")
+      || (request.headers.get("X-Forwarded-For") || "").split(",")[0].trim()
+      || "unknown";
+    this.meta.set(server, { id: null, role: null, roomId, inviteDigest: null, ip: clientIp });
     this.rate.set(server, { chatTokens: 5, chatAt: Date.now(), presenceAt: 0, joinCount: 0 });
     server.addEventListener("message", (event) => {
       this.handle(server, roomId, event.data).catch(() => {
@@ -173,20 +177,29 @@ export class Room {
     }
 
     if (type === "join.request") {
-      // Rate limit join attempts (WS-I27): at most 5 per connection and
-      // 60 per room per minute. Guessing invite secrets is blunt-force
-      // work against 128 bits; this keeps it slow and noisy instead.
+      // Rate limit join attempts (WS-I27): at most 5 per connection,
+      // 10 per client IP per minute (reconnecting does not reset this),
+      // with a coarse 600/minute room cap behind them. Guessing invite
+      // secrets is blunt-force work against 128 bits; this keeps it slow.
       const now = Date.now();
       this.joinAttempts = this.joinAttempts.filter((ts) => now - ts < 60_000);
+      const ipKey = meta.ip || "unknown";
+      const ipAttempts = (this.joinByIp.get(ipKey) || [])
+        .filter((ts) => now - ts < 60_000);
       const rate = this.rate.get(ws);
       if (rate) rate.joinCount = (rate.joinCount || 0) + 1;
-      if (this.joinAttempts.length >= 60 || (rate && rate.joinCount > 5)) {
+      if (ipAttempts.length >= 10 || this.joinAttempts.length >= 600
+          || (rate && rate.joinCount > 5)) {
         this.joinAttempts.push(now);
+        ipAttempts.push(now);
+        this.joinByIp.set(ipKey, ipAttempts);
         this.error(ws, roomId, "too many join attempts");
         try { ws.close(); } catch { /* already gone */ }
         return;
       }
       this.joinAttempts.push(now);
+      ipAttempts.push(now);
+      this.joinByIp.set(ipKey, ipAttempts);
       if (meta.id || meta.role) {
         this.error(ws, roomId, "already requested or joined");
         return;
@@ -197,7 +210,7 @@ export class Room {
         return;
       }
       const fingerprint = String(payload.publicKeyFingerprint ?? "");
-      if (!fingerprint || fingerprint.length > 128 || /[\s\x00-\x1f\x7f]/.test(fingerprint)) {
+      if (!/^[0-9a-f]{64}$/i.test(fingerprint)) {
         this.error(ws, roomId, "valid key fingerprint required");
         return;
       }
@@ -222,25 +235,31 @@ export class Room {
       this.send(this.host, this.stamp(roomId, participantId, "join.request", {
         displayName,
         publicKeyFingerprint: fingerprint,
+        // Digest only (never the secret): lets the host drop this pending
+        // row the moment that invitation is revoked (WSC-004).
+        inviteDigest: digest,
       }));
       return;
     }
 
-    if (!meta.role) {
-      this.error(ws, roomId, "not joined");
-      return;
-    }
-
-    if (meta.role !== "host") {
-      // Revocation is re-checked on every message (WSC-004), not only at join.
+    if (meta.id && meta.role !== "host") {
+      // Revocation is re-checked on every message (WSC-004) — including
+      // pending guests, who have no role yet but are bound to an invite.
       const expires = this.invites.get(meta.inviteDigest ?? "");
       if (expires === undefined || expires < Date.now()) {
         this.error(ws, roomId, "invitation revoked or expired");
         this.pending.delete(meta.id);
         this.participants.delete(meta.id);
+        meta.id = null;
+        meta.inviteDigest = null;
         try { ws.close(); } catch { /* already gone */ }
         return;
       }
+    }
+
+    if (!meta.role) {
+      this.error(ws, roomId, "not joined");
+      return;
     }
 
     if (HOST_ONLY.has(type)) {
@@ -306,8 +325,24 @@ export class Room {
         this.error(ws, roomId, "unknown pending participant");
         return;
       }
-      this.pending.delete(targetId);
       const targetMeta = this.meta.get(target);
+      if (payload.decision === "approved") {
+        // Approval re-checks the invitation (WSC-004): revoked or expired
+        // while pending means the guest is rejected, never admitted.
+        const expires = targetMeta ? this.invites.get(targetMeta.inviteDigest ?? "") : undefined;
+        if (expires === undefined || expires < Date.now()) {
+          this.pending.delete(targetId);
+          this.send(target, this.stamp(roomId, "host", "join.decided", { decision: "rejected" }));
+          this.error(ws, roomId, "invitation revoked or expired");
+          if (targetMeta) {
+            targetMeta.id = null;
+            targetMeta.inviteDigest = null;
+          }
+          try { target.close(); } catch { /* already gone */ }
+          return;
+        }
+      }
+      this.pending.delete(targetId);
       if (payload.decision !== "approved") {
         this.send(target, this.stamp(roomId, "host", "join.decided", { decision: "rejected" }));
         try { target.close(); } catch { /* already gone */ }
@@ -326,6 +361,14 @@ export class Room {
       const target = this.participants.get(targetId);
       if (target) {
         this.participants.delete(targetId);
+        // Unbind before closing so nothing further from this connection
+        // can be authorized, even if close delivery lags (WSC-006).
+        const targetMeta = this.meta.get(target);
+        if (targetMeta) {
+          targetMeta.id = null;
+          targetMeta.role = null;
+          targetMeta.inviteDigest = null;
+        }
         try { target.close(); } catch { /* already gone */ }
       }
       return;
@@ -379,6 +422,7 @@ export class Room {
     this.credentialDigest = null;
     this.seq = 0;
     this.joinAttempts = [];
+    this.joinByIp.clear();
     this.invites.clear();
     this.pending.clear();
     this.participants.clear();
@@ -480,6 +524,7 @@ function guestJoinPage(connectOrigin) {
   var submit = document.getElementById("join-submit");
   var status = document.getElementById("status");
   var fingerprint = "";
+  var sessionKeyPair = null;
   var socket = null;
   var participantId = "";
   var role = "";
@@ -517,9 +562,12 @@ function guestJoinPage(connectOrigin) {
       return;
     }
     try {
-      var keyPair = await crypto.subtle.generateKey(
+      // Retained in page memory for this browser session only (never
+      // persisted): the same fingerprint can be recognized on a later
+      // request from this tab, and phase 2 signing uses this key pair.
+      sessionKeyPair = await crypto.subtle.generateKey(
         { name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
-      var spki = await crypto.subtle.exportKey("spki", keyPair.publicKey);
+      var spki = await crypto.subtle.exportKey("spki", sessionKeyPair.publicKey);
       var digest = await crypto.subtle.digest("SHA-256", spki);
       fingerprint = Array.from(new Uint8Array(digest))
         .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
@@ -570,7 +618,6 @@ function guestJoinPage(connectOrigin) {
           phase = "approved";
           inviteSecret = "";
           showJoined();
-          send("presence", { displayName: displayName, following: true });
         } else {
           phase = "closed";
           setStatus("The host rejected this request.");

@@ -7,6 +7,7 @@ which is exactly the surface the browser panel depends on.
 import argparse
 import io
 import sys
+import threading
 import time
 import unittest
 from collections import deque
@@ -17,7 +18,8 @@ from unittest.mock import patch
 from oee_workspace import cli
 from oee_workspace.browser import Browser
 from oee_workspace.collab import (
-    CollabError, CollaborationManager, invite_url, make_message, sha256_digest,
+    CollabError, CollaborationManager, _FairLock, invite_url, make_message,
+    sha256_digest,
 )
 from oee_workspace.evidence import EvidenceIssue
 
@@ -33,6 +35,7 @@ class FakeSession:
         self.closed = False
         self.ended = False
         self.fail_decide = False
+        self.hang_decide = False
 
     def register_invite(self, secret, *, expires_in_hours=24):
         self.invite_secrets.append(secret)
@@ -44,6 +47,8 @@ class FakeSession:
         self.sent.append((message_type, payload))
 
     def decide_join(self, participant_id, approved, *, role="viewer"):
+        if self.hang_decide:
+            time.sleep(1.0)
         if approved:
             self.send("join.decided", {
                 "participantId": participant_id, "decision": "approved", "role": role})
@@ -96,13 +101,50 @@ def wait_status(manager, status, timeout=5):
     raise AssertionError(f"manager status is {manager.status!r}, expected {status!r}")
 
 
-def join_message(participant_id="p-1234abcd", name="Ada", fingerprint="fp-1"):
-    return make_message("join.request", "room-test-1", participant_id, {
-        "displayName": name, "publicKeyFingerprint": fingerprint})
+FP = "cd" * 32
+
+
+def join_message(participant_id="p-1234abcd", name="Ada", fingerprint=FP,
+                 invite_digest=""):
+    payload = {"displayName": name, "publicKeyFingerprint": fingerprint}
+    if invite_digest:
+        payload["inviteDigest"] = invite_digest
+    return make_message("join.request", "room-test-1", participant_id, payload)
+
+
+class FairLockTests(unittest.TestCase):
+    def test_queued_sender_runs_before_readers_next_poll(self):
+        # Regression: the reader thread used to barge ahead of a queued
+        # sender on every poll cycle, starving panel sends past 2s.
+        lock = _FairLock()
+        order = []
+
+        def reader():
+            for index in range(20):
+                with lock:
+                    order.append(("reader", index))
+                    time.sleep(0.02)  # holds the lock like a blocking recv
+
+        def sender():
+            time.sleep(0.03)
+            with lock:
+                order.append(("sender", -1))
+
+        threads = [threading.Thread(target=reader),
+                   threading.Thread(target=sender)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(5)
+        sender_at = [i for i, row in enumerate(order) if row[0] == "sender"][0]
+        self.assertLess(sender_at, 20)
+        with lock:  # re-entrant for the owning thread (pong/close paths)
+            with lock:
+                pass
 
 
 class ManagerLifecycleTests(unittest.TestCase):
-    def test_start_pending_approve_presence_role_remove_end(self):
+    def test_start_pending_approve_role_remove_end(self):
         invites = []
         manager, sessions = make_manager(
             on_invite=lambda url, room, relay: invites.append((url, room, relay)))
@@ -117,7 +159,9 @@ class ManagerLifecycleTests(unittest.TestCase):
         self.assertEqual(invites[0][1], "room-test-1")
         self.assertIn(session.invite_secrets[0], invites[0][0])
 
-        session.incoming.append(join_message(name="<script>x</script>"))
+        session.incoming.append(join_message(
+            name="<script>x</script>",
+            invite_digest=sha256_digest(session.invite_secrets[0])))
         deadline = time.time() + 5
         while not manager.snapshot()["pending"] and time.time() < deadline:
             time.sleep(0.02)
@@ -133,20 +177,19 @@ class ManagerLifecycleTests(unittest.TestCase):
         self.assertEqual(snapshot["pending"], [])
         self.assertEqual(snapshot["participants"][0]["role"], "viewer")
 
+        # Presence/chat state is WS-I28 scope: the WS-I27 manager ignores
+        # those payloads entirely (no bodies, counts or following state).
         session.incoming.append(make_message(
             "presence", "room-test-1", "p-1234abcd",
             {"displayName": "Ada", "role": "host", "following": False}))
         session.incoming.append(make_message(
             "chat.post", "room-test-1", "p-1234abcd", {"text": "secret body"}))
-        deadline = time.time() + 5
-        while time.time() < deadline:
-            row = manager.snapshot()["participants"][0]
-            if row["following"] is False and row.get("chatCount") == 1:
-                break
-            time.sleep(0.02)
+        time.sleep(0.3)
         row = manager.snapshot()["participants"][0]
-        self.assertEqual(row["displayName"], "Ada")
-        self.assertEqual(row["role"], "viewer")  # presence cannot claim host
+        self.assertEqual(row["displayName"], "<script>x</script>")
+        self.assertEqual(row["role"], "viewer")
+        self.assertNotIn("following", row)
+        self.assertNotIn("chatCount", row)
         self.assertNotIn("secret body", repr(manager.snapshot()))
 
         manager.set_role("p-1234abcd", "collaborator")
@@ -182,6 +225,33 @@ class ManagerLifecycleTests(unittest.TestCase):
         manager.reject("p-1234abcd")
         self.assertEqual(manager.snapshot()["pending"], [])
 
+    def test_bounded_send_times_out_and_restores_pending(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager._send_timeout = 0.05
+        manager.start()
+        wait_status(manager, "ready")
+        session = sessions[0]
+        session.incoming.append(join_message())
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+        session.hang_decide = True
+        started = time.monotonic()
+        with self.assertRaises(CollabError):
+            manager.approve("p-1234abcd", "viewer")
+        self.assertLess(time.monotonic() - started, 0.9)
+        self.assertEqual(len(manager.snapshot()["pending"]), 1)
+
+    def test_expired_invites_purged_from_snapshot(self):
+        manager, sessions = make_manager()
+        self.addCleanup(manager.shutdown)
+        manager.start()
+        wait_status(manager, "ready")
+        digest = sha256_digest(sessions[0].invite_secrets[0])
+        manager._invites[digest]["expiresAt"] = 1
+        self.assertEqual(manager.snapshot()["invites"], [])
+
     def test_add_and_revoke_invite(self):
         manager, sessions = make_manager()
         self.addCleanup(manager.shutdown)
@@ -193,7 +263,14 @@ class ManagerLifecycleTests(unittest.TestCase):
         self.assertEqual(url, invite_url(manager.snapshot()["relayUrl"],
                                          "room-test-1", session.invite_secrets[-1]))
         self.assertIn(digest, {row["digest"] for row in manager.snapshot()["invites"]})
+        # A pending row bound to this invite is dropped by the revoke.
+        session.incoming.append(join_message(invite_digest=digest))
+        deadline = time.time() + 5
+        while not manager.snapshot()["pending"] and time.time() < deadline:
+            time.sleep(0.02)
+        self.assertEqual(len(manager.snapshot()["pending"]), 1)
         manager.revoke_invite(digest)
+        self.assertEqual(manager.snapshot()["pending"], [])
         self.assertNotIn(digest,
                          {row["digest"] for row in manager.snapshot()["invites"]})
         self.assertIn(("invite.revoke", {"digest": digest}), session.sent)
@@ -240,7 +317,7 @@ class ShareCommandTests(unittest.TestCase):
             collaboration["on_invite"](
                 "http://127.0.0.1:8787/join/room#i=secret", "room", "ws://127.0.0.1:8787")
             collaboration["on_event"]("join.request", {
-                "displayName": "\x1b[31mAda\x1b[0m", "publicKeyFingerprint": "fp-1"})
+                "displayName": "\x1b[31mAda\x1b[0m", "publicKeyFingerprint": FP})
 
         out = io.StringIO()
         with patch("oee_workspace.launcher.serve_workspace", fake_serve), \

@@ -17,8 +17,8 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from .collab import (
-    CollabError, MAX_INVITE_HOURS, MAX_PARTICIPANTS, MIN_INVITE_HOURS,
-    MIN_PARTICIPANTS, resolve_relay_url,
+    GUEST_ROLES, GUEST_ROLE_ORDER, CollabError, MAX_INVITE_HOURS,
+    MAX_PARTICIPANTS, MIN_INVITE_HOURS, MIN_PARTICIPANTS, resolve_relay_url,
 )
 
 from . import operations
@@ -801,10 +801,13 @@ class Browser:
                 'Starting opens one outbound connection; nothing is published yet.</p>'
                 + self.post_form(
                     "collab-start",
-                    field("participants", "Participant limit (2–50)", value=str(default_participants),
+                    field("participants",
+                          f"Participant limit ({MIN_PARTICIPANTS}–{MAX_PARTICIPANTS})",
+                          value=str(default_participants),
                           required=True, label_class="block text-xs font-semibold",
                           control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
-                    + field("expiry_hours", "First invitation expiry in hours (1–168)",
+                    + field("expiry_hours",
+                            f"First invitation expiry in hours ({MIN_INVITE_HOURS}–{MAX_INVITE_HOURS})",
                             value=str(default_expiry), required=True,
                             label_class="block text-xs font-semibold",
                             control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
@@ -863,7 +866,9 @@ class Browser:
             + invite_rows
             + self.post_form(
                 "collab-invite",
-                field("expiry_hours", "New invitation expiry in hours (1–168)", value="24",
+                field("expiry_hours",
+                      f"New invitation expiry in hours ({MIN_INVITE_HOURS}–{MAX_INVITE_HOURS})",
+                      value="24",
                       required=True, label_class="block text-xs font-semibold",
                       control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
                 + '<div><button type="submit" class="oee-btn oee-btn-secondary">Create invitation</button></div>',
@@ -877,13 +882,13 @@ class Browser:
             return (f'<code class="oee-code-inline break-all text-[11px]">{esc(value)}</code>')
 
         def role_select(row, label):
-            current = row.get("role") if row.get("role") in ("viewer", "collaborator") else "viewer"
+            current = row.get("role") if row.get("role") in GUEST_ROLES else "viewer"
+            options = "".join(
+                f'<option value="{esc(role)}"{" selected" if current == role else ""}>'
+                f'{esc(role.capitalize())}</option>' for role in GUEST_ROLE_ORDER)
             return ('<label class="block text-xs font-semibold">Role'
                     f'<select name="role" aria-label="Role for {esc(label)}" '
-                    'class="mt-1 w-full px-2.5 py-1.5 text-xs">'
-                    f'<option value="viewer"{" selected" if current == "viewer" else ""}>Viewer</option>'
-                    f'<option value="collaborator"{" selected" if current == "collaborator" else ""}>Collaborator</option>'
-                    '</select></label>')
+                    f'class="mt-1 w-full px-2.5 py-1.5 text-xs">{options}</select></label>')
 
         pending_rows = ""
         for row in pending:
@@ -926,13 +931,11 @@ class Browser:
             '<span class="oee-muted">this device</span></div></li>')
         for row in participants:
             label = labels.get(row["participantId"], row.get("displayName") or "Guest")
-            following = "Following the host" if row.get("following") is not False else "Not following"
             people_rows += (
                 '<li class="p-3 rounded-md border space-y-2 oee-subtle">'
                 '<div class="flex flex-wrap items-center gap-2">'
                 f'<span class="text-sm font-semibold">{esc(label)}</span>'
-                f'<span class="oee-chip capitalize">{esc(str(row.get("role") or "viewer"))}</span>'
-                f'<span class="text-[11px] oee-muted">{esc(following)}</span></div>'
+                f'<span class="oee-chip capitalize">{esc(str(row.get("role") or "viewer"))}</span></div>'
                 f'<div class="text-[11px]">Key fingerprint: {fingerprint(row)}</div>'
                 + self.form_button(
                     "collab-role", role_select(row, label),
@@ -2750,7 +2753,7 @@ class Browser:
                 manager = self._collab_manager()
                 if action == "collab-approve":
                     role = form["role"]
-                    if role not in ("viewer", "collaborator"):
+                    if role not in GUEST_ROLES:
                         invalid("Choose Viewer or Collaborator.", "WSB001")
                     manager.approve(form["participant"], role)
                     notice = "Guest approved."
@@ -2759,7 +2762,7 @@ class Browser:
                     notice = "Guest rejected."
                 elif action == "collab-role":
                     role = form["role"]
-                    if role not in ("viewer", "collaborator"):
+                    if role not in GUEST_ROLES:
                         invalid("Choose Viewer or Collaborator.", "WSB001")
                     manager.set_role(form["participant"], role)
                     notice = "Participant role updated."
