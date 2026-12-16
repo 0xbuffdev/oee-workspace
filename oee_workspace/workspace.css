@@ -1049,10 +1049,10 @@
 :root {
   color-scheme: light dark;
   --radius-md: 0.375rem;
-  --background: light-dark(#fcfaf7, #191714);
+  --background: light-dark(#f6f0e6, #161310);
   --surface: light-dark(#ffffff, #24211d);
-  --surface-subtle: light-dark(#f5efe7, #2b2722);
-  --surface-hover: light-dark(#efe7dc, #332e28);
+  --surface-subtle: light-dark(#efe6d8, #2b2722);
+  --surface-hover: light-dark(#eaddc9, #332e28);
   --text: light-dark(#27201b, #f6f0e9);
   --muted: light-dark(#62564b, #c7b8a8);
   --line: light-dark(#94826e, #88796b);
@@ -1078,7 +1078,7 @@
   --control-radius: var(--radius-md);
   color: var(--text);
   background: var(--background);
-  font: 0.9375rem/1.55 var(--font-interface);
+  font: 1rem/1.6 var(--font-interface);
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -1169,11 +1169,12 @@
    outline on every panel is decoration, not structure. */
 .oee-panel {
   background: var(--surface);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--line-soft);
+  border-radius: 0.625rem;
 }
 .oee-panel-subtle {
   background: var(--surface-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 0.625rem;
 }
 .oee-btn {
   display: inline-flex;
@@ -1251,7 +1252,7 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.12rem 0.45rem;
-  border-radius: var(--radius-md);
+  border-radius: 999px;
   background: var(--surface-subtle);
   color: var(--muted);
   font-size: 0.74rem;
@@ -1541,7 +1542,8 @@
    any border utility on them would only redraw the same edge. */
 .oee-subtle { background: var(--surface-subtle); border-width: 0; }
 
-.oee-tab[aria-selected="true"] {
+.oee-tab[aria-selected="true"],
+.oee-tab[aria-current="page"] {
   background: var(--button);
   color: var(--button-text);
 }
@@ -1587,21 +1589,23 @@
 .oee-count { background: var(--surface-subtle); }
 .oee-nav[aria-current] .oee-count { background: var(--surface); }
 
-/* Reserve the last control slot. The expanded menu occupies its own row. */
-@media (width < 48rem) {
-  .oee-topbar { padding-inline-end: calc(12.5 * var(--spacing)); }
-  .oee-menu summary {
-    position: absolute;
-    inset-block-start: calc(2 * var(--spacing));
-    inset-inline-end: calc(3 * var(--spacing));
-  }
-  .oee-menu[open] summary svg:first-child,
-  .oee-menu:not([open]) summary svg:last-child { display: none; }
+/* Mobile menu panel: native popover under the sticky header, toggled by
+   the in-flow topbar button. Display applies only while open so the UA
+   [popover] hiding rule keeps the closed state intact. */
+.oee-menu-pop {
+  position: fixed;
+  inset-block-start: 3.5rem;
+  inset-inline-end: 0.75rem;
+  inset-inline-start: auto;
+  margin: 0;
+  width: min(20rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  border-radius: 0.625rem;
+  padding: 0.75rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.12);
 }
-@media (40rem <= width < 48rem) {
-  .oee-topbar { padding-inline-end: calc(14.5 * var(--spacing)); }
-  .oee-menu summary { inset-inline-end: calc(5 * var(--spacing)); }
-}
+.oee-menu-pop:popover-open { display: grid; gap: 0.375rem; }
 
 .oee-scrim, .oee-drawer::backdrop { background: rgba(18, 15, 12, 0.48); }
 .oee-drawer {
@@ -1627,36 +1631,91 @@
 .oee-progress::-webkit-progress-value { background: var(--accent); border-radius: var(--radius-md); }
 .oee-progress::-moz-progress-bar { background: var(--accent); border-radius: var(--radius-md); }
 
-/* Post-port finetune (WCAG 2.2): steps logo, prose link cue, transient
-   status dismissal. Kept after the generated rules like the other
-   server equivalents above. */
+/* Post-port finetune (WCAG 2.2): steps logo, prose link cue, action
+   toasts. Kept after the generated rules like the other server
+   equivalents above. */
 .oee-logo-front { fill: var(--text); }
 .oee-logo-top { fill: var(--accent); }
 /* Links inside running text keep a non-color cue (WCAG 1.4.1); button-
    styled links (.oee-btn) outrank this element selector and keep none. */
 main p a { text-decoration-line: underline; }
-/* Transient POST status only (layout .oee-status): hold ~3s, fade and
-   collapse. Errors (.oee-alert) and informational notices never dismiss.
-   Motion-specific: reduced-motion users keep the notice in place. */
+/* Action feedback toasts (layout #oee-toasts): fixed top-right, below the
+   sticky header. Success/info confirmations auto-hide after 3s (CSS
+   animation for no-JS, workspace.js timer with hover/focus pause sweeps
+   the node). Errors stay inline (.oee-alert) on the recovery page. */
+.oee-toasts {
+  position: fixed;
+  top: 4rem;
+  inset-inline-end: 1rem;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.oee-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-soft);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.625rem;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.12);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.oee-toast-success { border-inline-start-color: var(--success-text); }
+.oee-toast-icon { color: var(--success-text); flex: none; margin-top: 0.1rem; }
+.oee-toast-text { flex: 1; }
+.oee-toast-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.2rem -0.25rem 0 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.oee-toast-close:hover { background: var(--surface-subtle); color: var(--text); }
+.oee-toast-leaving { opacity: 0; transform: translateY(-4px); }
 @media (prefers-reduced-motion: no-preference) {
-  .oee-status {
-    overflow: hidden;
-    animation: oee-status-dismiss 3.6s ease-in forwards;
-  }
-  .oee-status:hover { animation-play-state: paused; }
-}
-@keyframes oee-status-dismiss {
-  0%, 82% { opacity: 1; max-height: 12rem; }
-  100% {
-    opacity: 0;
-    max-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-inline-start-width: 0;
-    visibility: hidden;
+  .oee-toast { animation: oee-toast-dismiss 3s ease-in forwards; }
+  .oee-toast:hover, .oee-toast:focus-within, .oee-toast-paused {
+    animation-play-state: paused;
   }
 }
+@keyframes oee-toast-dismiss {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Reading measure + sidebar/list layout helpers (server-rendered views). */
+.oee-prose { max-width: 68ch; }
+.oee-with-sidebar { min-width: 0; }
+@media (min-width: 48rem) {
+  .oee-with-sidebar { display: flex; gap: 1.25rem; align-items: flex-start; }
+}
+.oee-sidebar { display: none; }
+@media (min-width: 48rem) { .oee-sidebar { display: block; width: 15rem; } }
+@media (min-width: 64rem) { .oee-sidebar { width: 16rem; } }
+@media (min-width: 80rem) { .oee-sidebar { width: 18rem; } }
+/* Room for the focus outline inside the sidebar scroll area (WCAG 2.4.11). */
+.oee-sidebar-scroll { padding-inline-start: 0.25rem; padding-inline-end: 0.5rem; }
+.oee-note-list { max-height: 13rem; }
+@media (min-width: 64rem) { .oee-note-list { max-height: 26rem; } }
+@media (width < 64rem) { .oee-note-main { order: -1; } }
+@media (width < 40rem) { .oee-footer-path { display: none; } }
 
 /* Global loading veil for slower progressive requests. The script shows
    it after a short delay so fast local responses never flash it. It carries
@@ -1678,7 +1737,7 @@ main p a { text-decoration-line: underline; }
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.22);
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.12);
   font-size: 0.875rem;
   font-weight: 600;
 }

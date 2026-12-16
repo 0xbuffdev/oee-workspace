@@ -683,7 +683,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("notes/study note.md", self.get("course/SEF1")[2])
         recorded = self.follow(self.submit("activity", revision=self.revision(linked)))
         self.assertIn("Study activity recorded.", recorded)
-        self.assertIn('class="oee-notice oee-status mb-4 text-sm"', recorded)
+        self.assertIn('class="oee-toast oee-toast-success"', recorded)
         self.assertIn('data-theme="dark"', self.follow(self.submit("theme", theme="dark")))
 
         self.close_server()
@@ -779,7 +779,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         _, _, style = self.get("workspace.css")
         # The design's own index.css, compiled with Tailwind v4: its tokens
         # and primitives are present verbatim; no platform tokens remain.
-        self.assertIn("--background: light-dark(#fcfaf7, #191714)", style)
+        self.assertIn("--background: light-dark(#f6f0e6, #161310)", style)
         self.assertIn("--surface: light-dark(#ffffff, #24211d)", style)
         self.assertIn("--radius-md: 0.375rem", style)
         self.assertIn("--font-interface: system-ui, -apple-system", style)
@@ -788,7 +788,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(":focus-visible", style)
         self.assertNotIn("--brand-orange", style)
         self.assertIn(".oee-nav[aria-current]", style)
-        self.assertIn(".oee-menu[open]", style)
+        self.assertIn(".oee-menu-pop", style)
         self.assertIn(".oee-drawer::backdrop", style)
         self.assertIn(".oee-progress", style)
         # WCAG 2.2 finetune: sticky-header scroll offset, essential input
@@ -796,7 +796,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("scroll-padding-top: 4rem", style)
         self.assertIn("--line: light-dark(#94826e, #88796b)", style)
         self.assertIn("border: 1px solid var(--line)", style)
-        self.assertIn("@keyframes oee-status-dismiss", style)
+        self.assertIn("@keyframes oee-toast-dismiss", style)
         self.assertIn(".oee-loading", style)
         self.assertIn("@keyframes oee-loading-spin", style)
         # Navigation feedback: immediate progress bar, busy marks, swap
@@ -815,7 +815,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
 
         _, _, home = self.get("")
         self.assertIn('aria-current="page"', home)
-        self.assertIn('<details class="md:hidden oee-menu">', home)
+        self.assertIn('popovertarget="oee-mobile-menu"', home)
         self.assertIn(f'href="{self.server.scope}search"', home)
         self.assertIn(f'href="{self.server.scope}favicon.ico"', home)
         self.assertIn("oee-logo-top", home)
@@ -867,7 +867,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
 
         _, _, course = self.get("course/SEF1")
         self.assertIn("Course outline", course)
-        self.assertIn("topics with recorded activity", course)
+        self.assertIn("topics recorded\"", course)
         self.assertIn('<progress class="oee-progress', course)
         self.assertIn('popovertarget="course-outline"', course)
         self.assertIn('id="course-outline" popover', course)
@@ -908,7 +908,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(f'<code class="oee-code-inline">{source["releaseId"]}</code>', home)
         self.assertIn("Manifest SHA-256", home)
         self.assertIn(
-            f'<code class="oee-code-inline break-all text-[11px]">{source["manifestSha256"]}</code>', home)
+            f'<code class="oee-code-inline break-all text-xs">{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
         self.assertEqual(status, 200)
         resource_notice = "No public resource map"
@@ -948,7 +948,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("attributable credible source items", page)
         # Source excerpts render formatted (like note Preview), not raw.
         self.assertIn("Open canonical source (online)", page)
-        self.assertIn('<div class="oee-md text-sm leading-relaxed">', page)
+        self.assertIn('<div class="oee-md oee-prose text-sm leading-relaxed">', page)
         self.assertNotIn("oee-source-pre", page)
         self.assertEqual(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS3")[0], 422)
         self.assertFalse((self.root / "evidence").exists())
