@@ -208,7 +208,7 @@
   }
 
   function swapDocument(sourceDoc) {
-    ["header", "main#main", "footer"].forEach(function (selector) {
+    ["header", "main#main", "footer", "#oee-toasts"].forEach(function (selector) {
       const current = document.querySelector(selector);
       const fresh = sourceDoc.querySelector(selector);
       if (!current || !fresh || current.outerHTML === fresh.outerHTML) {
@@ -220,6 +220,7 @@
       }
       current.replaceWith(node);
     });
+    initToasts();
     document.title = sourceDoc.title;
     const theme = sourceDoc.documentElement.getAttribute("data-theme");
     if (theme) {
@@ -244,6 +245,46 @@
       }
       target.focus({ preventScroll: true });
     }
+  }
+
+  function dismissToast(toast) {
+    if (!toast || toast.classList.contains("oee-toast-leaving")) {
+      return;
+    }
+    toast.classList.add("oee-toast-leaving");
+    window.setTimeout(function () { toast.remove(); }, 260);
+  }
+
+  function armToast(toast) {
+    if (!toast || toast.dataset.armed) {
+      return;
+    }
+    toast.dataset.armed = "1";
+    const arm = function (delay) {
+      window.clearTimeout(toast._oeeTimer);
+      toast._oeeTimer = window.setTimeout(function () { dismissToast(toast); }, delay);
+    };
+    toast.addEventListener("mouseenter", function () {
+      window.clearTimeout(toast._oeeTimer);
+      toast.classList.add("oee-toast-paused");
+    });
+    toast.addEventListener("mouseleave", function () {
+      toast.classList.remove("oee-toast-paused");
+      arm(1500);
+    });
+    toast.addEventListener("focusin", function () {
+      window.clearTimeout(toast._oeeTimer);
+      toast.classList.add("oee-toast-paused");
+    });
+    toast.addEventListener("focusout", function () {
+      toast.classList.remove("oee-toast-paused");
+      arm(1500);
+    });
+    arm(3000);
+  }
+
+  function initToasts() {
+    document.querySelectorAll(".oee-toast").forEach(armToast);
   }
 
   function announce(text) {
@@ -560,6 +601,15 @@
     event.preventDefault();
     navigate(url, { push: true }, link);
   });
+
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest ? event.target.closest("[data-dismiss]") : null;
+    if (button) {
+      dismissToast(button.closest(".oee-toast"));
+    }
+  });
+
+  initToasts();
 
   document.addEventListener("submit", function (event) {
     const form = event.target;
