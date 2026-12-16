@@ -663,7 +663,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
 
         active = self.follow(self.submit("select", course="SEF1", module="1",
                                         lesson="1", revision=self.revision(topic)))
-        self.assertIn("Current topic saved.", active)
+        self.assertIn("Your current topic is now this lesson.", active)
         note = self.follow(self.submit("new-note", filename="study note.md",
                                        text="\n</textarea><em>learner</em>"))
         self.assertIn("&lt;/textarea&gt;&lt;em&gt;learner&lt;/em&gt;", note)
@@ -859,7 +859,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn('No notes have a name matching "zzzznope".', unmatched_notes)
         self.assertEqual(self.get("notes/filter/a/b")[0], 404)
         creating = self.get("notes/new")[2]
-        self.assertIn("Max 4096 UTF-8 bytes", creating)
+        self.assertIn("At most 4096 bytes", creating)
         self.assertNotIn("0 / 4096", creating)
         preview = self.get("notes/alpha.md/preview")[2]
         self.assertNotIn("Save note", preview)
@@ -1023,7 +1023,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         status, _, history = self.get("evidence")
         self.assertEqual(status, 200)
         self.assertIn(second_id, history)
-        self.assertIn("The original source is unavailable in this session.", history)
+        self.assertIn("The original material is not available in this session.", history)
         self.assertNotIn(f'value="{second_id}"', history)
         self.assertEqual(json.loads(archived.read_text())["course"]["releaseId"], "2026.10.1")
 
