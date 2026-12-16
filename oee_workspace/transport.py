@@ -346,7 +346,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             elif self.server.bootstrap_code is not None and monotonic() < self.server.pairing_deadline:
                 self.respond(HTTPStatus.OK, browser.layout("Open your Workspace",
                     '<h1 class="text-xl sm:text-2xl font-bold m-0">Open your Workspace</h1>'
-                    '<p>Enter the one-time code shown in the Workspace terminal.</p>'
+                    '<p>Type the one-time code from the terminal window where you started Workspace. It can be used once and expires after a few minutes.</p>'
                     '<form method="post" action="session" class="space-y-3">'
                     '<label class="block text-xs font-semibold">One-time code'
                     '<input name="code" type="password" autocomplete="one-time-code" '
@@ -356,7 +356,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             else:
                 self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
                     '<h1 class="text-xl sm:text-2xl font-bold m-0">Session unavailable</h1>'
-                    "<p>Return to the Workspace terminal and restart the launcher to pair again.</p>",
+                    "<p>Go back to the window where you started Workspace, close it, and start it again to get a new code.</p>",
                     scope=scope))
             return
         view = browser.Browser(self.server)
@@ -409,7 +409,7 @@ class LocalRequest(BaseHTTPRequestHandler):
                 self.respond(HTTPStatus.FORBIDDEN, browser.layout("Session unavailable",
                     '<h1 class="text-xl sm:text-2xl font-bold m-0">Session unavailable</h1>'
                     "<p>That code was invalid, already used, or expired. "
-                    "Return to the Workspace terminal and restart the launcher to pair again.</p>",
+                    "Go back to the window where you started Workspace, close it, and start it again to get a new code.</p>",
                     scope=scope))
                 return
             cookie = f"{COOKIE}={token}; Path={scope}; HttpOnly; SameSite=Strict"
@@ -438,10 +438,9 @@ class LocalRequest(BaseHTTPRequestHandler):
                 '<section class="oee-panel p-6 max-w-xl mx-auto my-8 space-y-3">'
                 '<h1 class="text-xl font-bold m-0">Workspace stopped</h1>'
                 '<p class="text-sm m-0 oee-muted">'
-                f'Your local folder <code class="oee-code-inline">{browser.esc(self.server.root)}</code> is saved. '
-                'In the local launcher, return to your terminal and run '
-                '<code class="oee-code-inline">oee-workspace</code> to resume or open another folder.</p>'
-                '<p class="text-sm m-0 oee-muted">You can close this tab.</p></section>')
+                f'Your files in <code class="oee-code-inline">{browser.esc(self.server.root)}</code> are saved. '
+                'You can close this tab. To start again or open another folder, go back to the terminal '
+                'where you started Workspace and run <code class="oee-code-inline">oee-workspace</code>.</p></section>')
             self.respond(HTTPStatus.OK, browser.layout("Workspace stopped", stopped_body, scope=scope),
                          cookie=cookie)
             return
@@ -450,7 +449,7 @@ class LocalRequest(BaseHTTPRequestHandler):
             self.server.verify_root()
             if action == "note":
                 operations.create_note(self.server.root, browser.note_path(form["filename"]))
-                self.respond(HTTPStatus.OK, view.page("Note created", "<p>Local Markdown note created.</p>"))
+                self.respond(HTTPStatus.OK, view.page("Note created", "<p>Your note was created in the notes/ folder.</p>"))
                 return
             target, self.server.notice = view.post(action, form, selected)
             if action == "theme":

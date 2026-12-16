@@ -27,18 +27,18 @@ NOTE_BYTES = 4096
 THEMES = {"system": "System", "light": "Light", "dark": "Dark"}
 THEME_ORDER = ("system", "light", "dark")
 DECISIONS = {"met": "Reported met", "not-met": "Reported not met",
-             "insufficient": "Reported insufficient", None: "Unevaluated"}
+             "insufficient": "Reported insufficient", None: "Not evaluated yet"}
 # Validated evidence records by (root, lock digest, evidence fingerprint);
 # see Browser._records_cache_key. One browser session serves one folder.
 _RECORDS_CACHE: dict = {}
 # Program summaries from the design prototype's PROGRAMS seed data; the signed
 # navigation document carries no summary text for its programs.
 PROGRAM_SUMMARIES = {
-    "SEF": "Core computing systems, discrete structures, programming discipline, and data structures.",
-    "APP": "Reliable web, client, API, and persistent application design under real operational constraints.",
-    "SYS": "Operating systems, concurrency, networking, storage internals, and fault-tolerant infrastructure.",
-    "AI": "Statistical learning, evaluation methodology, model deployment, and safety boundaries.",
-    "SEC": "Threat modeling, cryptography practice, memory and web security, and verification.",
+    "SEF": "Computer systems, math for computing, writing careful code, and working with data.",
+    "APP": "Designing web and client apps that stay reliable when people use them for real.",
+    "SYS": "Operating systems, doing several things at once, networks, how data is stored, and systems that keep going when parts fail.",
+    "AI": "Learning from data, checking how well a model works, putting models to use, and staying within safe limits.",
+    "SEC": "Thinking through attacks, protecting data with codes, program and web safety, and checking that defenses work.",
 }
 EXPORT_PRIVACY_NOTICE = operations.EXPORT_PRIVACY_NOTICE
 FORMS = {
@@ -71,7 +71,7 @@ def esc(value) -> str:
 
 
 def decision_label(decision) -> str:
-    return DECISIONS.get(decision, "Unevaluated")
+    return DECISIONS.get(decision, "Not evaluated yet")
 
 
 def icon(name, size=15, cls="") -> str:
@@ -361,15 +361,15 @@ def note_path(filename: str, suffix: str = ".md") -> Path:
     if (len(filename) > 120 or relative.suffix != suffix
             or re.search(r"%[a-fA-F0-9]{2}", filename)):
         if suffix == ".md":
-            invalid("Provide a relative Markdown path under notes.", "WSC004")
-        invalid(f"Provide one {suffix} filename without a folder.", "WSC004")
+            invalid("Give the path of a Markdown file inside the notes/ folder.", "WSC004")
+        invalid(f"Give one {suffix} file name, with no folders.", "WSC004")
     if suffix == ".md":
         try:
             return note_relative(Path("notes") / relative)
         except PublicationError:
-            invalid("Provide a relative Markdown path under notes.", "WSC004")
+            invalid("Give the path of a Markdown file inside the notes/ folder.", "WSC004")
     if len(relative.parts) != 1:
-        invalid("Provide one export filename without a folder.", "WSC004")
+        invalid("Give one export file name, with no folders.", "WSC004")
     return Path("exports") / relative
 
 
@@ -378,13 +378,13 @@ def read_note(root: Path, relative: Path) -> tuple[bytes, str]:
     with filename.open("rb") as stream:
         raw = stream.read(NOTE_BYTES + 1)
     if len(raw) > NOTE_BYTES:
-        invalid("This note exceeds the browser editor limit. Edit it in your local text editor.", "WSB001")
+        invalid("This note is too large to open here. Edit it in a text editor on your computer.", "WSB001")
     if b"\x00" in raw:
-        invalid("This is not a plain-text note. Open it in a local editor.", "WSB001")
+        invalid("This file does not look like plain text, so it cannot open here. Open it in an editor on your computer.", "WSB001")
     try:
         return raw, raw.decode("utf-8")
     except UnicodeError:
-        invalid("This note uses a different text encoding. Edit it in your local text editor.", "WSB001")
+        invalid("This note is saved in a format this page cannot read. Edit it in a text editor on your computer.", "WSB001")
 
 
 def layout(title, body, *, scope="", theme="system", nav="", notice="", footer="") -> str:
@@ -607,10 +607,10 @@ class Browser:
             f'<nav aria-label="Workspace" class="hidden md:flex items-center gap-0.5 ml-2">{links}</nav>'
             '<div class="ml-auto flex items-center gap-1.5">'
             f'{current}'
-            f'<a href="{scope}search" aria-label="Quick jump to course, topic, note, or attempt" '
+            f'<a href="{scope}search" aria-label="Search for a course, topic, note, or attempt" '
             'class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs cursor-pointer '
             'transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-muted">'
-            f'{icon("search", 13)}<span class="hidden sm:inline">Jump</span></a>'
+            f'{icon("search", 13)}<span class="hidden sm:inline">Search</span></a>'
             f'<form method="post" action="{scope}theme">{csrf}{hidden("theme", next_theme)}'
             '<button type="submit" class="inline-flex items-center gap-1.5 h-8 px-2 rounded-md border text-xs '
             'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-text" '
@@ -634,8 +634,8 @@ class Browser:
             '<div class="inline-flex items-center gap-2 min-w-0">'
             f'{icon("folder", 13)}<code class="font-mono truncate oee-footer-path">{esc(self.root)}</code><span>·</span>'
             f'<span class="font-mono">release {esc(self.server.release)}</span></div>'
-            '<p class="m-0">Local offline workspace · Records study activity and reported evaluations; does not '
-            'grade work or issue certificates.</p>'
+            '<p class="m-0">Works offline on this computer. It records what you studied and the evaluations '
+            'you report. It does not grade your work or give certificates.</p>'
             '</div></footer>'
         )
         return layout(title, body, scope=scope, theme=self.server.theme, nav=nav,
@@ -657,7 +657,7 @@ class Browser:
                                               locator["lesson"], **self.options)
         except EvidenceIssue as exc:
             return {"resources": [], "notice":
-                    f"Optional resources unavailable. Continue with the canonical topic source. ({exc.code})"}
+                    f"We could not load the extra resources. Use the original lesson text instead. ({exc.code})"}
 
     def home(self) -> tuple[str, str]:
         view = self.study().resume(include_resource_notice=False)
@@ -677,14 +677,14 @@ class Browser:
                     f'<span class="oee-muted">{esc(label)}</span></a>')
 
         stats = ('<div class="flex flex-wrap items-center gap-2">'
-                 + stat("catalog", "book", len(activity), "topics recorded")
+                 + stat("catalog", "book", len(activity), "topics studied")
                  + stat("notes", "notes", len(note_names), "notes")
-                 + stat("evidence", "evidence", len(valid_records), "valid attempts")
+                 + stat("evidence", "evidence", len(valid_records), "saved attempts")
                  + '</div>')
         # The header row stays a flex sibling in the prototype (space-y-5 parent).
         header = ('<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">'
                   '<div><p class="text-xs font-semibold m-0 oee-accent">'
-                  'Local Study Session</p>'
+                  'Your offline study space</p>'
                   '<h1 class="text-2xl font-bold m-0 mt-0.5">Your Workspace</h1></div>' + stats + '</div>')
 
         if selection is not None and view.get("topic"):
@@ -692,8 +692,8 @@ class Browser:
             lesson = topic["lesson"]
             route = topic_route(selection["course"], selection["module"], selection["lesson"])
             recorded = selection in activity
-            chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 12) + 'Activity recorded</span>'
-                    if recorded else '<span class="oee-chip">Activity unrecorded</span>')
+            chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 12) + 'Marked as studied</span>'
+                    if recorded else '<span class="oee-chip">Not marked yet</span>')
             notice = self.topic_resource_view(selection, state["source"])["notice"]
             notice_html = (f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p>'
                            if notice else "")
@@ -709,7 +709,7 @@ class Browser:
                 f'Module {selection["module"]} · {esc(topic["module"])}</p>'
                 f'<h3 class="text-lg font-bold m-0 mt-0.5">{esc(lesson["title"])}</h3>'
                 f'<p class="text-sm m-0 mt-1.5 line-clamp-2 oee-muted">'
-                f'{esc(lesson.get("objective") or "See the canonical topic source.")}</p>'
+                f'{esc(lesson.get("objective") or "Open the lesson to read the goal of this topic.")}</p>'
                 f'{notice_html}</div>'
                 '<div class="flex flex-wrap items-center gap-2 pt-1">'
                 f'<a class="oee-btn" href="{scope}{esc(route)}"><span>Resume {esc(lesson["title"])}</span>'
@@ -726,10 +726,10 @@ class Browser:
             first_route = topic_route("SEF1", 1, 1)
             resume = ('<section class="oee-panel p-4 space-y-3">'
                       '<h2 class="text-base font-bold m-0">Where to start</h2>'
-                      '<p class="text-sm m-0 oee-muted">No active topic is selected yet. '
-                      'Start with the first SEF1 lesson and choose '
-                      '<strong>Set as current topic</strong> there, or open any starting '
-                      'course below.</p>'
+                      '<p class="text-sm m-0 oee-muted">You have not picked a topic yet. '
+                      'Open the first SEF1 lesson and choose '
+                      '<strong>Set as current topic</strong> there. Or pick any course below to begin.'
+                      ''
                       f'<div><a class="oee-btn" href="{scope}{esc(first_route)}">'
                       f'<span>Start SEF1 1.1</span>{icon("arrow-right", 14)}</a></div></section>')
             assessment = ""
@@ -756,9 +756,9 @@ class Browser:
             '<section class="oee-panel overflow-hidden" aria-labelledby="programs-heading">'
             '<div class="px-4 py-2.5 border-b flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between oee-subtle">'
             '<div><h2 id="programs-heading" class="text-sm font-bold m-0">Programs &amp; starting courses</h2>'
-            '<p class="text-xs m-0 oee-muted">Open the first published course in any of the '
-            'five OEE programs.</p></div>'
-            f'<a class="oee-btn oee-btn-ghost whitespace-nowrap text-xs text-center" href="{scope}catalog">All curriculum{icon("chevron-right", 13)}</a>'
+            '<p class="text-xs m-0 oee-muted">Start with the first course in each program. '
+            'Open it to see all of its topics.</p></div>'
+            f'<a class="oee-btn oee-btn-ghost whitespace-nowrap text-xs text-center" href="{scope}catalog">Browse all courses{icon("chevron-right", 13)}</a>'
             '</div>'
             f'<div class="divide-y oee-line">{program_rows}</div></section>'
         )
@@ -808,37 +808,29 @@ class Browser:
                 f'{esc(str(row.get("attemptId") or "")[:8])}…</div></div>'
                 f'<span class="{chip_class}">{esc(chip_label)}</span></a>')
         attempts_body = (f'<div class="p-2 space-y-1">{attempt_rows}</div>' if attempt_rows else
-                         '<div class="p-3 text-xs oee-muted">No evidence records yet. '
-                         f'<a href="{scope}evidence" class="oee-accent">Review assessments</a></div>')
+                         '<div class="p-3 text-xs oee-muted">No attempts saved yet. '
+                         f'<a href="{scope}evidence" class="oee-accent">Look at the assessments</a></div>')
         attempts_panel = ('<section class="oee-panel overflow-hidden">'
-                          + panel_header("recent-attempts-heading", "Evidence records", "evidence")
+                          + panel_header("recent-attempts-heading", "Recent attempts", "evidence")
                           + attempts_body + '</section>')
 
-        theme_form = self.form_button(
-            "theme",
-            choices("theme", "Color theme", THEMES, self.server.theme,
-                    label_class="block font-semibold",
-                    control_class="mt-1 w-full px-2.5 py-1.5 text-xs"),
-            "Apply theme", "oee-btn oee-btn-secondary w-full",
-            form_attrs=' class="space-y-2 pt-2 border-t oee-line"')
         settings = (
             '<details class="oee-panel p-3.5" open>'
             '<summary class="text-sm font-semibold cursor-pointer select-none">Workspace settings</summary>'
             '<div class="mt-3 space-y-3 text-xs">'
             '<dl class="m-0 space-y-2">'
-            '<div><dt class="font-semibold oee-muted">Folder</dt>'
+            '<div><dt class="font-semibold oee-muted">Study folder</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline break-all">{esc(self.root)}</code></dd></div>'
-            '<div><dt class="font-semibold oee-muted">Curriculum release</dt>'
+            '<div><dt class="font-semibold oee-muted">Course version</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline">{esc(self.server.release)}</code></dd></div>'
-            '<div><dt class="font-semibold oee-muted">Manifest SHA-256</dt>'
+            '<div><dt class="font-semibold oee-muted">Course files check (SHA-256)</dt>'
             f'<dd class="m-0 mt-0.5"><code class="oee-code-inline break-all text-xs">'
             f'{esc(self.server.selection["source"]["manifestSha256"])}</code></dd></div>'
             '</dl>'
-            f'{theme_form}'
             '<div class="pt-2 border-t space-y-2 oee-line">'
-            '<p class="m-0 oee-muted">Return to the launcher to open or create another folder.</p>'
+            '<p class="m-0 oee-muted">Want a different folder? Stop this session, then start Workspace again and choose another folder.</p>'
             '<div class="flex items-center gap-2">'
-            + self.form_button("stop", "", "Stop Workspace", "oee-btn oee-btn-danger w-full",
+            + self.form_button("stop", "", "Stop this session", "oee-btn oee-btn-danger w-full",
                                form_attrs=' class="flex-1"')
             # Prototype also shows a Reset button here; it only resets demo seed
             # state and has no server equivalent, so it is omitted for now.
@@ -888,25 +880,25 @@ class Browser:
         try:
             evidence = operations.evidence_status(self.root, code, **self.options)
         except (EvidenceIssue, OSError):
-            return panel("Assessment status is unavailable.", "Open evidence records", "evidence")
+            return panel("We could not check your assessment progress right now.", "Open your attempts", "evidence")
         active = next((row for row in evidence["courses"] if (
             row["course"], row["releaseId"], row["manifestSha256"]
         ) == (code, source["releaseId"], source["manifestSha256"])), None)
         if active is None:
-            return panel("Assessment status is unavailable.", "Open evidence records", "evidence")
+            return panel("We could not check your assessment progress right now.", "Open your attempts", "evidence")
         if not active["assessments"]:
-            return panel("No required assessments for this course.")
+            return panel("This course has no required assessments.")
         outstanding = {ident for outcome in active["outcomes"]
                        for ident in outcome["outstandingAssessmentIds"]}
         for row in active["assessments"]:
             ident = row["assessmentId"]
             if not row["attempts"]:
-                return panel("No valid attempt recorded for this release.",
+                return panel("You have not saved an attempt for this course version yet.",
                              f"Read {ident} requirements", "assessment/" + ident)
             if ident in outstanding:
-                return panel("Some required outcomes still have no reported evaluation.",
+                return panel("Some required outcomes still need a reported evaluation.",
                              f"Review {ident} attempts", "assessment/" + ident)
-        return panel("The required outcome decisions have been recorded.",
+        return panel("You have reported a decision for every required outcome.",
                      "Review course assessments", "course/" + code)
 
     def catalog(self, program_key=None, *, filter_term=None) -> tuple[str, str] | None:
@@ -967,7 +959,7 @@ class Browser:
                                 if selection and selection.get("course") == course["code"] else "")
                 prereq_html = ""
                 if course.get("prerequisites"):
-                    prereq_html = ('<span>·</span><span>Prereq: '
+                    prereq_html = ('<span>·</span><span>Take first: '
                                    + esc(", ".join(str(item) for item in course["prerequisites"])) + '</span>')
                 rows += (
                     f'<li class="oee-line">'
@@ -995,7 +987,7 @@ class Browser:
                 f'<ol class="list-none m-0 p-0 divide-y oee-line">{rows}</ol></section>')
         if not sections:
             if filter_term:
-                empty_text = f'No courses match &ldquo;{esc(filter_term)}&rdquo;.'
+                empty_text = f'No courses match "{esc(filter_term)}".'
             elif program_key:
                 empty_text = "No courses in this program."
             else:
@@ -1007,9 +999,9 @@ class Browser:
             f'<form method="post" action="{self.server.scope}catalog-filter"><div class="relative w-full md:w-72">'
             + icon("search", 14, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
-            + '<input type="search" name="q" maxlength="120" required placeholder="Filter courses by code or title…" '
+            + '<input type="search" name="q" maxlength="120" required placeholder="Find a course by code or title…" '
               f'value="{esc(filter_term or "")}" '
-              'aria-label="Filter courses by code or title" class="w-full pl-8 pr-3 py-1.5 text-sm">'
+              'aria-label="Find a course by code or title" class="w-full pl-8 pr-3 py-1.5 text-sm">'
             + '</div></form>')
         body = ('<div class="space-y-4">'
                 '<div class="flex flex-col md:flex-row md:items-end justify-between gap-3"><div>'
@@ -1069,7 +1061,7 @@ class Browser:
                 is_done = (code, key[0], key[1]) in activity
                 marker = ' aria-current="page"' if is_route else ""
                 dot = ('<span title="Current workspace topic" class="w-1.5 h-1.5 rounded-md oee-dot"></span>' if is_selected else "")
-                done = (f'<span title="Study activity recorded" class="oee-success-text">'
+                done = (f'<span title="Marked as studied" class="oee-success-text">'
                         f'{icon("check", 12)}</span>' if is_done else "")
                 lessons_html += (
                     f'<li><a href="{scope}{esc(topic_route(code, *key))}"{marker} '
@@ -1103,7 +1095,7 @@ class Browser:
                     f'justify-between gap-2 px-2 py-1.5 rounded-md text-xs cursor-pointer border '
                     f'transition-colors oee-outline-row">'
                     f'<span class="inline-flex items-center gap-1.5 font-mono">{icon("evidence", 13)}{esc(ident)}</span>'
-                    f'<span class="font-mono text-xs tabular-nums oee-muted">{attempts_by_assessment.get(ident, 0)} att.</span></a>')
+                    f'<span class="font-mono text-xs tabular-nums oee-muted">{attempts_by_assessment.get(ident, 0)} attempts</span></a>')
             assessments_html = (
                 '<div class="pt-2 border-t space-y-1 oee-line">'
                 '<div class="px-2 text-xs font-semibold oee-muted">Assessments</div>' + items + '</div>')
@@ -1114,7 +1106,7 @@ class Browser:
                            if (code, module["number"], lesson["ordinal"]) in activity)
             steps_html += (f'<progress class="oee-progress flex-1 h-1.5 rounded-md overflow-hidden" '
                            f'value="{mod_done}" max="{mod_total}" '
-                           f'aria-label="Module {module["number"]}: {mod_done} of {mod_total} topics recorded"></progress>')
+                           f'aria-label="Module {module["number"]}: {mod_done} of {mod_total} topics marked as studied"></progress>')
         steps_html += "</div>"
         content = (
             f'<nav aria-label="{esc(code)} outline" class="space-y-3">'
@@ -1134,12 +1126,12 @@ class Browser:
             '<div class="md:hidden mb-3">'
             '<button type="button" popovertarget="course-outline" class="oee-btn oee-btn-secondary w-full justify-between">'
             '<span class="inline-flex items-center gap-2">' + icon("sidebar", 14)
-            + f'<span>{esc(code)} Outline ({recorded}/{total} topics)</span></span>'
+            + f'<span>{esc(code)} Topics ({recorded}/{total})</span></span>'
             + icon("chevron-right", 14) + '</button>'
             f'<div id="course-outline" popover role="dialog" aria-label="{esc(code)} course outline" '
             'class="oee-drawer w-72 max-w-[85vw] h-full overflow-y-auto p-3 border-r">'
             '<div class="flex items-center justify-between mb-2">'
-            '<span class="text-xs font-semibold oee-muted">Course Outline</span>'
+            '<span class="text-xs font-semibold oee-muted">All topics</span>'
             '<button type="button" popovertarget="course-outline" popovertargetaction="hide" '
             'aria-label="Close course outline" class="oee-btn-ghost w-7 h-7 inline-flex items-center '
             'justify-center rounded-md border-0 cursor-pointer">' + icon("x", 15) + '</button>'
@@ -1194,14 +1186,14 @@ class Browser:
             f'<span class="oee-chip capitalize">{esc(course.get("type", ""))}</span>'
             f'<span class="oee-chip capitalize">{esc(course.get("status", ""))}</span></div>'
             f'<h1 class="text-xl sm:text-2xl font-bold m-0">{esc(course["title"])}</h1></div>'
-            + self.source_link(state["source"], course["location"], "Canonical course source")
+            + self.source_link(state["source"], course["location"], "Original course on GitHub (online)")
             + '</div>'
             '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pt-2 border-t oee-line oee-muted">'
             f'<span>Duration: <strong class="oee-text">{esc(course.get("duration", ""))}</strong></span>'
             f'<span>Workload: <strong class="oee-text">{esc(course.get("workload", ""))}</strong></span>'
-            f'<span class="font-mono tabular-nums">Activity: <strong class="oee-text">'
+            f'<span class="font-mono tabular-nums">Studied: <strong class="oee-text">'
             f'{recorded_count}/{len(sequence)}</strong> topics</span>'
-            f'<span class="font-mono tabular-nums">Linked files: '
+            f'<span class="font-mono tabular-nums">Files linked: '
             f'<strong class="oee-text">{len(course_work)}</strong></span>'
             '</div></section>')
         modules_html = ""
@@ -1214,11 +1206,11 @@ class Browser:
                 is_current = same_topic(selection, loc)
                 work_html = ""
                 if work_counts.get(key):
-                    work_html = (f'<span class="oee-chip font-mono tabular-nums" title="Linked local files">'
+                    work_html = (f'<span class="oee-chip font-mono tabular-nums" title="Files you linked to this topic">'
                                  f'{icon("link", 11)}{work_counts[key]}</span>')
                 current_html = '<span class="oee-chip oee-chip-accent">Current</span>' if is_current else ""
-                state_chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 11) + 'Recorded</span>'
-                              if is_done else '<span class="oee-chip">Not recorded</span>')
+                state_chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 11) + 'Studied</span>'
+                              if is_done else '<span class="oee-chip">Not studied yet</span>')
                 lessons_html += (
                     f'<li class="oee-line">'
                     f'<a href="{scope}{esc(topic_route(code, *key))}" class="w-full px-3.5 py-2 flex items-center '
@@ -1249,7 +1241,7 @@ class Browser:
                 continue
             decision = latest.get(ident)
             chip_class = "oee-chip oee-chip-success" if decision == "met" else "oee-chip"
-            chip_label = decision_label(decision) if attempt_counts.get(ident) else "No attempt"
+            chip_label = decision_label(decision) if attempt_counts.get(ident) else "No attempt yet"
             assessment_buttons += (
                 f'<a href="{scope}assessment/{esc(ident)}" class="block w-full p-2.5 rounded-md border text-left '
                 f'cursor-pointer transition-colors hover:bg-[var(--surface-subtle)] oee-surface oee-text">'
@@ -1270,8 +1262,8 @@ class Browser:
                 '<li class="flex items-center justify-between gap-2 text-xs py-1 border-t oee-line">'
                 f'<a href="{scope}course/{esc(prerequisite)}" class="font-mono font-semibold bg-transparent '
                 f'border-0 p-0 cursor-pointer hover:underline oee-accent">{esc(prerequisite)}</a>'
-                + (f'<span class="oee-chip oee-chip-success">Activity recorded</span>' if has_activity else
-                   '<span class="oee-chip">No activity recorded</span>') + '</li>')
+                + (f'<span class="oee-chip oee-chip-success">Studied</span>' if has_activity else
+                   '<span class="oee-chip">Not studied yet</span>') + '</li>')
         prereq_panel = (
             '<section class="oee-panel p-3.5 space-y-2">'
             '<h2 class="text-xs font-bold m-0 oee-muted">Prerequisites</h2>'
@@ -1279,7 +1271,7 @@ class Browser:
         if course.get("prerequisites"):
             prereq_panel += (f'<ul class="list-none m-0 p-0 space-y-1">{prereq_items}</ul>'
                              '<p class="text-xs m-0 oee-muted">'
-                             'Recorded study activity is a preparation advisory.</p>')
+                             'This list is guidance only. You can study topics in any order.</p>')
         prereq_panel += '</section>'
         if course_work:
             work_items = ""
@@ -1301,14 +1293,14 @@ class Browser:
                     f'<code class="block font-mono text-xs mt-0.5 break-all">{esc(path)}</code></li>')
             linked_panel = ('<section class="oee-panel p-3.5 space-y-2">'
                             '<h2 class="text-xs font-bold m-0 oee-muted">'
-                            'Linked course work</h2>'
+                            'Files linked to this course</h2>'
                             f'<ul class="list-none m-0 p-0 space-y-1.5">{work_items}</ul></section>')
         else:
             linked_panel = ('<section class="oee-panel p-3.5 space-y-2">'
                             '<h2 class="text-xs font-bold m-0 oee-muted">'
-                            'Linked course work</h2>'
+                            'Files linked to this course</h2>'
                             '<p class="text-xs m-0 oee-muted">'
-                            'No local work linked to this course yet.</p></section>')
+                            'You have not linked any files to this course yet.</p></section>')
         body = ('<div class="oee-with-sidebar items-start">'
                 + self.course_sidebar(code, course, state)
                 + '<div class="flex-1 min-w-0 space-y-4">' + breadcrumb + header
@@ -1325,10 +1317,11 @@ class Browser:
         return (
             '<section class="oee-panel p-3.5 space-y-2">'
             '<h2 class="text-xs font-bold m-0 oee-muted">'
-            'Course workspace files</h2>'
-            '<p class="text-xs m-0 oee-muted">Preview the resources note, reading plan, '
-            'lab or exercise logs, and project brief. Nothing is written until you confirm, '
-            'and existing files are never replaced.</p>'
+            'Starter files for this course</h2>'
+            '<p class="text-xs m-0 oee-muted">Create starter files for this course, such as a resources note, '
+            'a reading plan, and a project brief. You choose whether to add a lab log and exercise notes. '
+            'Nothing is created until you check the list and confirm, and files that already exist are '
+            'never overwritten.</p>'
             + self.post_form(
                 "course-plan",
                 choices("labs", "Lab log", {"": "No", "1": "Include"},
@@ -1337,7 +1330,7 @@ class Browser:
                 + choices("exercises", "Exercise notes", {"": "No", "1": "Include"},
                           label_class="block text-xs font-semibold",
                           control_class="mt-1 w-full px-2 py-1.5 text-xs")
-                + '<button type="submit" class="oee-btn w-full">Preview files</button>',
+                + '<button type="submit" class="oee-btn w-full">Preview the starter files</button>',
                 form_attrs=' class="space-y-2"', course=code)
             + '</section>')
 
@@ -1350,8 +1343,8 @@ class Browser:
         rows = "".join(
             '<li class="flex items-center justify-between gap-2 text-xs py-1.5 border-t oee-line">'
             f'<code class="font-mono text-xs break-all">{esc(rel.as_posix())}</code>'
-            + ('<span class="oee-chip shrink-0">Keep existing</span>' if preserved else
-               '<span class="oee-chip oee-chip-success shrink-0">Create</span>')
+            + ('<span class="oee-chip shrink-0">Already exists</span>' if preserved else
+               '<span class="oee-chip oee-chip-success shrink-0">Will create</span>')
             + '</li>'
             for rel, _content, preserved in plan["entries"])
         remaining = sum(1 for _rel, _content, preserved in plan["entries"] if not preserved)
@@ -1365,15 +1358,15 @@ class Browser:
                 course=code, token=pending["token"])
         else:
             confirm = ('<p class="text-xs m-0 oee-muted">'
-                       'Every planned file already exists. Nothing will be created or replaced.</p>')
+                       'All of these files already exist, so there is nothing to create.</p>')
         breadcrumb = self.breadcrumbs(("catalog", "Curriculum"), (f"course/{code}", code, True),
                                      (None, "Workspace files", True))
-        body = (breadcrumb
+        body = (f'<div class="mb-3">{breadcrumb}</div>'
                 + '<section class="oee-panel p-4 space-y-3 max-w-3xl">'
-                + '<div><h1 class="text-xl font-bold m-0">Course workspace files</h1>'
+                + '<div><h1 class="text-xl font-bold m-0">Starter files for this course</h1>'
                 + f'<p class="text-xs m-0 mt-1 oee-muted">Preview for '
                   f'<span class="font-mono">{esc(source)}</span>. '
-                  'Existing learner files are kept as they are.</p></div>'
+                  'Files you already have will not be changed.</p></div>'
                 + notice
                 + f'<ul class="list-none m-0 p-0">{rows}</ul>'
                 + '<div class="flex flex-wrap items-center gap-2">' + confirm
@@ -1382,7 +1375,7 @@ class Browser:
                     '<button type="submit" class="oee-btn oee-btn-secondary">Cancel</button>',
                     course=code)
                 + '</div></section>')
-        return f"{code} · Workspace files", body
+        return f"{code} · Starter files", body
 
     def topic(self, code: str, module_number: int, lesson_number: int) -> tuple[str, str]:
         view = self.study().outline(code, (module_number, lesson_number))
@@ -1401,7 +1394,7 @@ class Browser:
         def top_button(pair, glyph, label):
             cls = "oee-btn oee-btn-secondary text-xs px-2 py-1 min-h-[1.85rem]"
             if pair is None:
-                title = "First topic in course" if glyph == "arrow-left" else "Last topic in course"
+                title = "First topic in this course" if glyph == "arrow-left" else "Last topic in this course"
                 inner = (f'{icon("arrow-left", 13)}<span class="hidden sm:inline">Prev</span>'
                          if glyph == "arrow-left" else
                          f'<span class="hidden sm:inline">Next</span>{icon("arrow-right", 13)}')
@@ -1424,8 +1417,8 @@ class Browser:
                    + top_button(previous, "arrow-left", "Prev")
                    + top_button(following, "arrow-right", "Next")
                    + '</div></div>')
-        recorded_chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 11) + 'Activity recorded</span>'
-                         if is_recorded else '<span class="oee-chip">Not recorded</span>')
+        recorded_chip = ('<span class="oee-chip oee-chip-success">' + icon("check", 11) + 'Marked as studied</span>'
+                         if is_recorded else '<span class="oee-chip">Not marked yet</span>')
         current_chip = '<span class="oee-chip oee-chip-accent">Current topic</span>' if is_current else ""
         header = (
             '<section class="oee-panel p-4 space-y-3">'
@@ -1436,18 +1429,18 @@ class Browser:
             f'<h1 class="text-xl sm:text-2xl font-bold m-0">{esc(lesson["title"])}</h1>'
             f'<p class="text-xs m-0 mt-0.5 oee-muted">{esc(course["title"])} · '
             f'Module {module["number"]} · {esc(module["title"])}</p></div>'
-            + self.source_link(state["source"], lesson["location"], "Canonical topic source")
+            + self.source_link(state["source"], lesson["location"], "Original lesson on GitHub (online)")
             + '</div>'
             '<div class="p-3 rounded-md border oee-subtle">'
             '<h2 class="text-xs font-bold m-0 mb-1 oee-muted">Objective</h2>'
             f'<p class="text-sm m-0 whitespace-pre-wrap leading-relaxed oee-prose">'
-            f'{esc(lesson.get("objective") or "See the canonical topic source.")}</p></div></section>')
+            f'{esc(lesson.get("objective") or "Open the lesson to read the goal of this topic.")}</p></div></section>')
 
         if not is_current:
             study_action = (
                 '<div class="p-3 rounded-md border flex flex-wrap items-center justify-between gap-3 oee-subtle">'
-                '<p class="text-xs m-0 oee-muted">Set this lesson as your current '
-                'workspace topic to record study activity or link local files.</p>'
+                '<p class="text-xs m-0 oee-muted">Make this lesson your current topic. Then you can mark it as studied '
+                'and link your files to it.</p>'
                 + self.form_button("select", "", "Set as current topic", "oee-btn", "",
                                    course=code, module=module_number, lesson=lesson_number,
                                    revision=revision)
@@ -1455,12 +1448,12 @@ class Browser:
         else:
             if is_recorded:
                 record_html = ('<div class="inline-flex items-center gap-1.5 text-xs font-semibold oee-success-text">' + icon("check", 14)
-                               + '<span>Study activity recorded</span></div>')
-                record_text = "Study activity is recorded for this topic in your local state."
+                               + '<span>Marked as studied</span></div>')
+                record_text = "You marked this topic as studied."
             else:
                 record_html = self.form_button(
-                    "activity", "", "Record study activity", "oee-btn w-full", "", revision=revision)
-                record_text = "Record that you studied this topic."
+                    "activity", "", "Mark as studied", "oee-btn w-full", "", revision=revision)
+                record_text = "Use this when you finish studying this topic."
             quick_picks = ""
             if note_names:
                 pick_forms = []
@@ -1471,24 +1464,24 @@ class Browser:
                         "hover:bg-[var(--surface-hover)] oee-surface oee-text",
                         revision=revision, artifact=f"notes/{name}"))
                 quick_picks = ('<div class="flex flex-wrap items-center gap-1">'
-                               '<span class="text-xs oee-muted">Quick pick:</span>'
+                               '<span class="text-xs oee-muted">Or pick a note:</span>'
                                + "".join(pick_forms) + '</div>')
             # Quick-pick forms are siblings of the link form (nested forms are
             # invalid); each submits its own artifact directly.
             link_form = (
                 f'<form method="post" action="{scope}link">'
                 + hidden("csrf", self.server.csrf) + hidden("revision", revision)
-                + '<label class="block text-xs font-semibold">Link existing local file path'
+                + '<label class="block text-xs font-semibold">Link a file you already have'
                   '<span class="flex items-center gap-1.5 mt-1">'
                   '<input type="text" name="artifact" required placeholder="notes/study-note.md" '
                   'class="flex-1 px-2.5 py-1.5 text-xs font-mono">'
-                  f'<button type="submit" class="oee-btn shrink-0">{icon("link", 13)}<span>Link work</span></button>'
+                  f'<button type="submit" class="oee-btn shrink-0">{icon("link", 13)}<span>Link file</span></button>'
                   '</span></label></form>'
                 + quick_picks)
             study_action = (
                 '<div class="grid grid-cols-1 md:grid-cols-12 gap-3">'
                 '<div class="md:col-span-5 p-3 rounded-md border flex flex-col justify-between gap-2.5 oee-subtle">'
-                '<div><div class="text-xs font-semibold">Study activity</div>'
+                '<div><div class="text-xs font-semibold">Have you studied this topic?</div>'
                 f'<p class="text-xs m-0 mt-1 oee-muted">{record_text}</p></div>'
                 f'{record_html}</div>'
                 f'<div class="md:col-span-7 p-3 rounded-md border space-y-2 oee-subtle">{link_form}</div>'
@@ -1508,17 +1501,17 @@ class Browser:
             linked_html = f'<ul class="list-none m-0 p-0 flex flex-wrap gap-1.5">{items}</ul>'
         else:
             linked_html = ('<p class="text-xs m-0 oee-muted">'
-                           'No local work linked to this topic yet.</p>')
+                           'No files are linked to this topic yet.</p>')
         study_panel = (
             '<section class="oee-panel p-4 space-y-3" aria-labelledby="study-work-heading">'
             '<div class="flex flex-wrap items-center justify-between gap-2">'
-            '<h2 id="study-work-heading" class="text-sm font-bold m-0 oee-muted">Study and local work</h2>'
+            '<h2 id="study-work-heading" class="text-sm font-bold m-0 oee-muted">Your progress and files</h2>'
             f'<a href="{scope}notes" class="oee-btn oee-btn-ghost text-xs min-h-[1.75rem] px-2">'
             f'{icon("notes", 13)}<span>Open study notes</span></a></div>'
             f'{study_action}'
             '<div class="pt-1">'
             f'<div class="text-xs font-semibold mb-1.5 oee-muted">'
-            f'Linked local files ({len(linked_work)})</div>{linked_html}</div></section>')
+            f'Files linked to this topic ({len(linked_work)})</div>{linked_html}</div></section>')
 
         resources_panel = self.resources(locator, state["source"])
 
@@ -1528,7 +1521,7 @@ class Browser:
                 f'<a href="{scope}{esc(topic_route(code, number, other["ordinal"]))}" class="oee-panel p-3 flex '
                 f'items-center gap-2.5 text-left cursor-pointer hover:bg-[var(--surface-subtle)] transition-colors oee-text">{icon("arrow-left", 15, "shrink-0 oee-muted")}'
                 '<div class="min-w-0">'
-                f'<div class="text-xs oee-muted">Previous · {number}.{other["ordinal"]}</div>'
+                f'<div class="text-xs oee-muted">Previous topic · {number}.{other["ordinal"]}</div>'
                 f'<div class="text-xs font-semibold line-clamp-2">{esc(other["title"])}</div></div></a>')
         else:
             prev_html = "<div></div>"
@@ -1540,7 +1533,7 @@ class Browser:
                 f'items-center gap-2.5 text-left cursor-pointer hover:bg-[var(--surface-subtle)] '
                 f'transition-colors oee-text">'
                 '<div class="flex-1 min-w-0">'
-                f'<div class="text-xs oee-muted">Next in outline · {number}.{other["ordinal"]}</div>'
+                f'<div class="text-xs oee-muted">Next topic · {number}.{other["ordinal"]}</div>'
                 f'<div class="text-xs font-semibold line-clamp-2">{esc(other["title"])}</div></div>'
                 f'{icon("arrow-right", 15, "shrink-0 oee-accent")}</a>')
         bottom_bar = (f'<nav aria-label="Lesson sequence" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">'
@@ -1567,8 +1560,8 @@ class Browser:
         if not view["resources"]:
             # Real signed data carries its own notice (e.g. no public resource
             # map); it is shown in the prototype empty-state slot.
-            notice = view.get("notice") or ("No external study resources are mapped for this topic. "
-                                            "Continue with the canonical topic source.")
+            notice = view.get("notice") or ("No extra study resources are listed for this topic yet. "
+                                            "Work through the original lesson text instead.")
             return (head + f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p></section>')
         cards = []
         free = []
@@ -1595,10 +1588,10 @@ class Browser:
                                  '<span class="oee-chip">Review needed</span>')
             companion = ""
             if access.get("freeMaterialsUrl"):
-                companion = external(access["freeMaterialsUrl"], "Open free companion materials",
+                companion = external(access["freeMaterialsUrl"], "Open the free extra materials",
                                      cls="oee-btn oee-btn-secondary text-xs min-h-[1.85rem] px-2.5",
                                      icon_size=11, online=True)
-            resource_button = source_link if source_link else '<span class="text-xs">No official URL listed.</span>'
+            resource_button = source_link if source_link else '<span class="text-xs">No web link is listed for this one.</span>'
             cards.append(
                 '<article class="p-3 rounded-md border flex flex-col justify-between gap-2 oee-subtle">'
                 '<div class="space-y-1.5">'
@@ -1623,9 +1616,9 @@ class Browser:
         return (head
                 + '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + "".join(cards) + '</div>'
                 + alternative
-                + '<p class="text-xs m-0 oee-muted">Resource links require internet '
-                  'access. If a resource is unavailable, continue with the canonical topic source or an '
-                  'available reviewed reference.</p></section>')
+                + '<p class="text-xs m-0 oee-muted">These links open on the web, so you need an internet '
+                  'connection. If a link does not work, use the original lesson text or another resource '
+                  'you can open.</p></section>')
 
     def _note_content(self, name):
         """(raw, text) for a note, or (None, error message) when not editable here."""
@@ -1709,9 +1702,9 @@ class Browser:
             '<div class="p-2.5 border-b oee-line"><div class="relative">'
             + icon("search", 13, "absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none oee-muted")
             + hidden("csrf", self.server.csrf)
-            + '<input type="search" name="q" maxlength="120" required placeholder="Filter notes…" '
+            + '<input type="search" name="q" maxlength="120" required placeholder="Find a note by name…" '
               f'value="{esc(filter_term or "")}" '
-              'aria-label="Filter notes" class="w-full pl-8 pr-2.5 py-1 text-xs">'
+              'aria-label="Find a note by name" class="w-full pl-8 pr-2.5 py-1 text-xs">'
             + '</div></div></form>')
         left_pane = ""
         if names:
@@ -1727,15 +1720,15 @@ class Browser:
                 + self.post_form(
                     "new-note",
                     '<div class="flex items-center justify-between gap-2">'
-                    '<h2 class="text-base font-bold m-0">New Markdown note</h2>'
+                    '<h2 class="text-base font-bold m-0">New note</h2>'
                     f'<a href="{scope}notes" class="oee-btn oee-btn-secondary text-xs min-h-[1.85rem]">Cancel</a></div>'
-                    + field("filename", "Markdown path under notes/", required=True,
+                    + field("filename", "File name, inside the notes/ folder", required=True,
                             placeholder="study-note.md or SEF/SEF1/resources.md", label_class="block text-xs font-semibold",
                             control_class="mt-1 w-full px-2.5 py-1.5 text-sm font-mono")
                     + '<label class="block text-xs font-semibold">'
-                      '<span class="flex items-center justify-between"><span>Markdown text</span>'
+                      '<span class="flex items-center justify-between"><span>Note text</span>'
                       f'<span class="font-mono tabular-nums text-xs oee-muted">'
-                      f'Max {NOTE_BYTES} UTF-8 bytes</span></span>'
+                      f'At most {NOTE_BYTES} bytes</span></span>'
                       '<textarea name="text" rows="12" placeholder="# Topic summary&#10;&#10;Write down what you '
                       'understood or one question to verify…" class="mt-1 w-full p-2.5 text-xs leading-relaxed">\n</textarea></label>'
                     + '<div class="flex items-center justify-end gap-2">'
@@ -1770,12 +1763,12 @@ class Browser:
                 + icon("notes", 15, cls="oee-accent")
                 + f'<h2 class="font-mono text-sm font-bold m-0 truncate">{esc(selected)}</h2></div>'
                 + '<div class="text-xs font-mono mt-0.5 flex flex-wrap items-center gap-x-2 oee-muted">'
-                + f'<span>rev {esc(sha256(raw).hexdigest()[:10])}</span><span>·</span>'
+                + f'<span>version {esc(sha256(raw).hexdigest()[:10])}</span><span>·</span>'
                 + f'<span class="tabular-nums">{nbytes} / {NOTE_BYTES} B</span></div></div>'
                 + '<div class="flex flex-wrap items-center gap-1.5">'
                 + '<div class="inline-flex rounded-md border p-0.5 oee-subtle">'
                 + f'<a href="{scope}notes/{quoted}" class="px-2 py-0.5 rounded-md text-xs font-medium border-0 '
-                  f'cursor-pointer oee-mode"{edit_current}>Markdown</a>'
+                  f'cursor-pointer oee-mode"{edit_current}>Edit</a>'
                 + f'<a href="{scope}notes/{quoted}/preview" class="px-2 py-0.5 rounded-md text-xs font-medium '
                   f'border-0 cursor-pointer oee-mode"{preview_current}>Preview</a>'
                 + '</div>' + link_html + '</div></div>')
@@ -1788,9 +1781,9 @@ class Browser:
                                f'{esc(content)}</textarea>')
             editor_html += (
                 '<div class="flex flex-wrap items-center justify-between gap-2">'
-                  '<p class="text-xs m-0 oee-muted">Saved locally in '
-                  f'<code class="oee-code-inline">notes/{esc(selected)}</code>. Use a local text editor '
-                  'for larger notes.</p>'
+                  '<p class="text-xs m-0 oee-muted">Saved on this computer in '
+                  f'<code class="oee-code-inline">notes/{esc(selected)}</code>. Big notes are easier to edit '
+                  'in a text editor on your computer.</p>'
                 + ('' if preview else
                    '<button type="submit" class="oee-btn">Save note</button>') + '</div>')
             editor_form = editor_html if preview else self.post_form(
@@ -1800,8 +1793,8 @@ class Browser:
                           + toolbar + editor_form + '</section>')
         elif filter_term and not displayed:
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3 oee-note-main">'
-                          f'<p class="text-sm m-0 oee-muted">No notes match '
-                          f'&ldquo;{esc(filter_term)}&rdquo;.</p></section>')
+                          f'<p class="text-sm m-0 oee-muted">No notes have a name matching '
+                          f'"{esc(filter_term)}".</p></section>')
         elif displayed:
             right_pane = ('<section class="lg:col-span-8 oee-panel p-4 space-y-3 oee-note-main">'
                           f'<p role="alert" class="oee-alert text-xs m-0">{esc(selected_error or "This note cannot be opened here.")}</p>'
@@ -1817,19 +1810,19 @@ class Browser:
         if exists(self.root / NOTE_RECOVERY):
             recovery = (
                 '<details class="oee-panel p-3.5 text-xs">'
-                '<summary class="font-semibold cursor-pointer">Recover a note after an interrupted or conflicting save</summary>'
+                '<summary class="font-semibold cursor-pointer">Recover a note after a save problem</summary>'
                 '<p class="mt-2 mb-0 leading-relaxed oee-muted">'
-                'Stop Workspace sessions for this folder. In your file manager open '
-                f'<code class="oee-code-inline">{esc(self.root / NOTE_RECOVERY)}</code> and show hidden files '
-                'if needed. Open the folder for the note and compare '
+                'Close all Workspace sessions for this folder. Open your file manager and go to '
+                f'<code class="oee-code-inline">{esc(self.root / NOTE_RECOVERY)}</code>. Show hidden files '
+                'if you cannot see it. Open the subfolder for your note and compare '
                 '<code class="oee-code-inline">draft.md</code> with '
-                '<code class="oee-code-inline">previous.md</code> or the current note. Copy the version you '
-                'want into the notes folder with a new Markdown filename, or merge it with the current note. '
-                'Keep the saved copies until you finish recovering the text.</p></details>')
+                '<code class="oee-code-inline">previous.md</code> and with the current note. Copy the version '
+                'you want back into the notes folder under a new name, or merge parts of both into the '
+                'current note. Keep the saved copies until your note looks right again.</p></details>')
         body = ('<div class="space-y-4">'
                 '<div class="flex flex-wrap items-end justify-between gap-3"><div>'
                 '<p class="text-xs font-semibold m-0 oee-accent">'
-                'Local Markdown Folder · notes/</p>'
+                'Your notes · notes/ folder</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Study notes</h1></div>'
                 f'<a href="{scope}notes/new" class="oee-btn">{icon("plus", 14)}<span>New note</span></a></div>'
                 '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">'
@@ -1867,7 +1860,7 @@ class Browser:
         notice_html = ""
         if manual and view.get("interpretationNotice"):
             notice_html = ('<div class="oee-notice text-xs space-y-1">'
-                           '<div class="font-bold">Manual review required</div>'
+                           '<div class="font-bold">Manual review needed</div>'
                            f'<p class="m-0">{esc(view["interpretationNotice"])}</p></div>')
         requirements_rows = view["documents"] if manual else view["reviewedRequirements"]
         requirements_label = (lambda row: row.get("path", "")) if manual else \
@@ -1876,7 +1869,7 @@ class Browser:
         if requirements_rows:
             excerpts = "".join(self.source_excerpt(row, requirements_label(row), index == 0)
                                for index, row in enumerate(requirements_rows))
-            heading = "Source documents" if manual else "Reviewed source requirements"
+            heading = "Source documents" if manual else "Assessment requirements"
             excerpt_groups += ('<div class="space-y-2">'
                                f'<h2 class="text-xs font-bold m-0 oee-muted">{heading}</h2>' + excerpts + '</div>')
         if view["optionalPractice"]:
@@ -1899,7 +1892,7 @@ class Browser:
             '<div class="px-3.5 py-2 border-b flex items-center justify-between oee-subtle">'
             '<h2 class="text-xs font-bold m-0 oee-muted">'
             f'Attempts ({len(attempts)})</h2>'
-            + self.form_button("start-attempt", "", "+ New",
+            + self.form_button("start-attempt", "", "New attempt",
                                "text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer",
                                ' class="oee-accent"', course=code, assessment=ident)
             + '</div>'
@@ -1908,9 +1901,9 @@ class Browser:
                 + '<div class="flex-1 min-w-0 space-y-4">' + breadcrumb + header + notice_html
                 + '<div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">'
                 + '<div class="xl:col-span-8 space-y-3">'
-                + text_section("work", view["work"])
-                + text_section("criteria", view["criteria"])
-                + text_section("evidence", view["evidence"])
+                + text_section("work to hand in", view["work"])
+                + text_section("how it will be checked", view["criteria"])
+                + text_section("what to hand in as evidence", view["evidence"])
                 + excerpt_groups
                 + '</div><div class="xl:col-span-4 space-y-3">' + attempts_panel + '</div>'
                 + '</div></div></div>')
@@ -1919,7 +1912,7 @@ class Browser:
     def assessment_attempt_rows(self, records) -> str:
         if not records:
             return ('<p class="text-xs m-0 p-1 oee-muted">'
-                    'No matching attempts recorded yet.</p>')
+                    'No attempts saved for this assessment yet.</p>')
         rows = ""
         for row in records:
             if row["outcome"] == "valid":
@@ -1934,7 +1927,7 @@ class Browser:
                     f'<span class="{chip_class}">{esc(decision_label(decision))}</span></div>'
                     '<div class="text-xs font-mono mt-1 flex items-center justify-between oee-muted">'
                     f'<span>{esc(month_day(row.get("recordedAt")))}</span>'
-                    f'<span>{row.get("artifactCount") or 0} files · {row.get("observationCount") or 0} obs.</span>'
+                    f'<span>{row.get("artifactCount") or 0} files · {row.get("observationCount") or 0} observations</span>'
                     '</div></a>')
             else:
                 report = "".join(
@@ -1947,7 +1940,7 @@ class Browser:
         return rows
 
     def source_excerpt(self, row, label, open_first=False) -> str:
-        link = external(row["sourceUrl"], "Open canonical source (online)",
+        link = external(row["sourceUrl"], "Open the original source on GitHub (online)",
                         cls="inline-flex items-center gap-1 text-xs font-medium",
                         icon_size=11, online=False)
         open_attr = " open" if open_first else ""
@@ -1981,9 +1974,9 @@ class Browser:
         blocks = ""
         for item in courses:
             covered = sum(1 for row in item["assessments"] if row["decisionRecorded"])
-            status = ("all required decisions recorded"
+            status = ("every required decision is recorded"
                       if item["allRequiredAssessmentDecisionsRecorded"]
-                      else "required decisions outstanding")
+                      else "some required decisions are still missing")
             assessment_rows = "".join(
                 '<li class="flex items-center justify-between gap-2 py-0.5">'
                 f'<span class="font-mono">{esc(row["assessmentId"])}</span>'
@@ -1998,15 +1991,15 @@ class Browser:
                 '<details class="py-1.5 border-t oee-line">'
                 f'<summary class="text-xs font-semibold cursor-pointer">{esc(item["course"])} '
                 f'@ {esc(item["releaseId"])} · {covered}/{len(item["assessments"])} '
-                f'assessments with reported decisions · {esc(status)}</summary>'
+                f'assessments with a reported decision · {esc(status)}</summary>'
                 f'<ul class="list-none m-0 py-1 text-xs space-y-0.5">{assessment_rows}</ul>'
                 + (f'<ul class="m-0 pl-4 text-xs oee-muted">{outstanding}</ul>'
                    if outstanding else "")
                 + '</details>')
         return ('<section class="oee-panel p-4 space-y-1">'
-                '<h2 class="text-sm font-bold m-0">Required decision coverage</h2>'
-                '<p class="text-xs m-0 oee-muted">Preparation and reported reviews only. '
-                'This is not mastery, a grade, or course completion.</p>'
+                '<h2 class="text-sm font-bold m-0">Required decisions recorded</h2>'
+                '<p class="text-xs m-0 mb-2 oee-muted">This only counts what you recorded. '
+                'It is not a grade, and it does not mean you finished the course.</p>'
                 + blocks + '</section>')
 
     def evidence(self, filter_mode="all") -> tuple[str, str] | None:
@@ -2035,9 +2028,9 @@ class Browser:
             "met": [row for row in eligible if decision(row) == "met"],
         }[filter_mode]
         # Tab order from EvidenceView.tsx.
-        tabs_spec = (("all", "All records"), ("valid", "Valid"), ("unevaluated", "Unevaluated"),
-                     ("met", "Reported met"), ("issues", "Issues"))
-        tabs = ['<nav aria-label="Filter evidence records" class="flex flex-wrap gap-1.5">']
+        tabs_spec = (("all", "All attempts"), ("valid", "Valid"), ("unevaluated", "Not evaluated yet"),
+                     ("met", "Reported as met"), ("issues", "Issues"))
+        tabs = ['<nav aria-label="Filter your attempts" class="flex flex-wrap gap-1.5">']
         for mode, label in tabs_spec:
             active = filter_mode == mode
             href = "evidence" if mode == "all" else f"evidence/{mode}"
@@ -2083,9 +2076,9 @@ class Browser:
             else:
                 release_html = ""
                 if row.get("releaseId") and row["releaseId"] != self.server.release:
-                    release_html = (f'<p class="text-xs m-0">Recorded for release '
+                    release_html = (f'<p class="text-xs m-0">Saved for course version '
                                     f'<code class="oee-code-inline">{esc(row["releaseId"])}</code>. '
-                                    f'The original source is unavailable in this session.</p>')
+                                    f'The original material is not available in this session.</p>')
                 findings_html = "".join(
                     f'<p class="text-xs m-0"><code class="oee-code-inline">{esc(item["code"])}</code> '
                     f'{esc(item["message"])}</p>' for item in row.get("findings") or [])
@@ -2093,14 +2086,14 @@ class Browser:
                     '<div class="px-4 py-3 space-y-1.5 oee-line oee-error-bg">'
                     '<div class="flex flex-wrap items-center justify-between gap-2">'
                     f'<span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold break-all oee-error-border">{icon("alert", 14)}{esc(row["record"] or "")}</span>'
-                    '<span class="oee-chip oee-chip-error">Invalid record</span></div>'
+                    '<span class="oee-chip oee-chip-error">Has a problem</span></div>'
                     f'{release_html}{findings_html}</div>')
         listing = (
             '<section class="lg:col-span-8 oee-panel overflow-hidden">'
             '<div class="px-4 py-2 border-b flex items-center justify-between text-xs font-semibold oee-subtle oee-muted">'
             f'<span>Attempt records ({len(filtered)})</span><span>Release {esc(self.server.release)}</span></div>'
             + (f'<div class="divide-y oee-line">{rows}</div>' if rows else
-               '<p class="p-4 text-xs m-0 oee-muted">No matching attempts recorded.</p>')
+               '<p class="p-4 text-xs m-0 oee-muted">No attempts match this filter.</p>')
             + '</section>')
         export_panel = ""
         if eligible:
@@ -2110,14 +2103,14 @@ class Browser:
                 '<aside class="lg:col-span-4 space-y-3"><section class="oee-panel p-4 space-y-3">'
                 '<div><h2 class="text-sm font-bold m-0">Export selected attempts</h2>'
                 '<p class="text-xs m-0 mt-1 leading-relaxed oee-muted">'
-                f'Tick attempts in the list to include them. Creates a new local JSON file '
-                f'in <code class="oee-code-inline">exports/</code> with the selected records. '
+                f'Tick an attempt in the list to include it here. This writes a new JSON file '
+                f'in <code class="oee-code-inline">exports/</code> with the selected attempts. '
                 f'{esc(EXPORT_PRIVACY_NOTICE)}</p></div>'
-                + field("filename", "Export filename", required=True, value="evidence.json",
+                + field("filename", "Name of the export file", required=True, value="evidence.json",
                         placeholder="evidence.json", label_class="block text-xs font-semibold",
                         control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
                 + f'<button type="submit" class="oee-btn w-full">{icon("download", 14)}'
-                  f'<span>Write local JSON export</span></button>'
+                  f'<span>Create the export file</span></button>'
                 + '</section></aside>')
         else:
             export_panel = '<aside class="lg:col-span-4 space-y-3"></aside>'
@@ -2130,10 +2123,10 @@ class Browser:
                     + hidden("csrf", self.server.csrf) + grid + '</form>')
         body = ('<div class="space-y-4"><div>'
                 '<p class="text-xs font-semibold m-0 oee-accent">'
-                'Local Evidence Records · evidence/</p>'
+                'Your saved attempts · evidence/ folder</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Evidence</h1></div>'
-                '<p class="oee-notice text-xs m-0">Attempt records show evidence preparation and reported '
-                'evaluations. Course completion is undetermined. Reviewer identity is unverified.</p>'
+                '<p class="oee-notice text-xs m-0 mb-4">These are your saved attempts and the evaluations you reported. '
+                'Workspace does not decide whether you passed, and it cannot verify who the reviewer is.</p>'
                 + coverage + "".join(tabs) + grid + '</div>')
         return "Evidence", body
 
@@ -2162,7 +2155,7 @@ class Browser:
                     items += f'<li><span class="oee-chip font-mono">{icon("link", 11)}{esc(path)}</span></li>'
             artifacts_html = f'<ul class="list-none m-0 p-0 flex flex-wrap gap-1.5">{items}</ul>'
         else:
-            artifacts_html = '<p class="text-xs m-0 oee-muted">No files attached.</p>'
+            artifacts_html = '<p class="text-xs m-0 oee-muted">No files attached yet.</p>'
         if view["observations"]:
             observations_html = (
                 '<ul class="list-none m-0 p-0 space-y-1.5">' + "".join(
@@ -2172,7 +2165,7 @@ class Browser:
                     for item in view["observations"]) + '</ul>')
         else:
             observations_html = ('<p class="text-xs m-0 oee-muted">'
-                                 'No observations recorded yet.</p>')
+                                 'No observations yet. You can add one below to record what you checked.</p>')
         quick_picks = ""
         if note_names:
             pick_forms = []
@@ -2183,24 +2176,24 @@ class Browser:
                     attempt=ident, revision=view["revision"], artifact=f"notes/{name}",
                     kind="self-note", observation=""))
             quick_picks = ('<div class="flex flex-wrap items-center gap-1">'
-                           '<span class="text-xs oee-muted">Quick pick:</span>'
+                           '<span class="text-xs oee-muted">Or pick a note:</span>'
                            + "".join(pick_forms) + '</div>')
         evidence_form = self.form_button(
             "add-evidence",
-            '<div class="text-xs font-bold">Add evidence</div>'
+            '<div class="text-xs font-bold">Attach a file or add an observation</div>'
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">'
-            + field("artifact", "Existing local file path", placeholder="projects/my-work.md",
+            + field("artifact", "Path of a file on this computer", placeholder="projects/my-work.md",
                     label_class="block text-xs font-semibold",
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs font-mono")
-            + choices("kind", "Observation type", {"self-note": "Self note", "automated-check": "Automated check"},
+            + choices("kind", "Observation type", {"self-note": "My own note", "automated-check": "Automatic check"},
                       label_class="block text-xs font-semibold",
                       control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
             + '</div>'
-            + field("observation", "Observation", multiline=True, rows=3,
-                    placeholder="Record what was verified, reproduced, or observed…",
+            + field("observation", "What you checked or saw", multiline=True, rows=3,
+                    placeholder="Write what you checked, repeated, or saw…",
                     label_class="block text-xs font-semibold",
                     control_class="mt-1 w-full p-2 text-xs"),
-            icon("plus", 13) + "<span>Add evidence</span>", "oee-btn", "",
+            icon("plus", 13) + "<span>Add this</span>", "oee-btn", "",
             form_attrs=' class="space-y-2.5"', **context)
         # The prototype's bordered box becomes a wrapper div: the quick-pick
         # mini-forms are siblings of the add-evidence form (no nested forms),
@@ -2214,9 +2207,9 @@ class Browser:
         scope_form = self.form_button(
             "scope-attempt",
             '<fieldset class="p-2.5 rounded-md border m-0 flex flex-wrap gap-3 oee-subtle">'
-            '<legend class="text-xs font-semibold px-1">Outcome IDs addressed</legend>'
+            '<legend class="text-xs font-semibold px-1">Tick the outcomes this attempt covers</legend>'
             + checkboxes + '</fieldset>',
-            "Update outcome scope", "oee-btn oee-btn-secondary", form_attrs=' class="space-y-2.5"', **context)
+            "Update the outcomes", "oee-btn oee-btn-secondary mt-3", form_attrs=' class="space-y-2.5"', **context)
         decision = evaluation["decision"] if evaluation else None
         chip_class = "oee-chip"
         if decision == "met":
@@ -2231,19 +2224,19 @@ class Browser:
                         f'<dt class="oee-muted">{esc(label)}</dt>'
                         f'<dd class="m-0 {cls}">{esc(value)}</dd></div>')
             evaluation_rows = (
-                row_dt("Evaluator kind", evaluation["evaluatorKind"], cls="font-semibold capitalize")
-                + row_dt("Reviewer label", evaluation["reviewerLabel"], cls="font-semibold text-right")
-                + row_dt("Recorded review date", evaluation["reviewedAt"], cls="font-mono text-xs"))
+                row_dt("Who checked it", evaluation["evaluatorKind"], cls="font-semibold capitalize")
+                + row_dt("Reviewer name", evaluation["reviewerLabel"], cls="font-semibold text-right")
+                + row_dt("Date recorded", evaluation["reviewedAt"], cls="font-mono text-xs"))
             evaluation_rows += ('<div class="pt-1 border-t oee-line">'
-                                '<dt class="font-semibold mb-0.5">Criteria summary</dt>'
+                                '<dt class="font-semibold mb-0.5">How it was checked</dt>'
                                 f'<dd class="m-0">{esc(evaluation["criteriaSummary"])}</dd></div>')
             if evaluation.get("limitations"):
-                evaluation_rows += ('<div><dt class="font-semibold mb-0.5">Limitations</dt>'
+                evaluation_rows += ('<div><dt class="font-semibold mb-0.5">What this check did not cover</dt>'
                                     f'<dd class="m-0">{esc(evaluation["limitations"])}</dd></div>')
             reported = (
                 '<div class="p-3 rounded-md border space-y-2 text-xs oee-subtle">'
                 f'<dl class="m-0 space-y-1.5">{evaluation_rows}</dl>'
-                + self.form_button("clear-evaluation", "", "Clear reported evaluation",
+                + self.form_button("clear-evaluation", "", "Remove this evaluation",
                                    "oee-btn oee-btn-danger w-full mt-2", "", **context)
                 + '</div>')
         editor = self.form_button(
@@ -2252,18 +2245,18 @@ class Browser:
                 key: label for key, label in DECISIONS.items() if key is not None}},
                 label_class="block text-xs font-semibold",
                 control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
-            + choices("evaluator", "Evaluator kind",
-                      {"": "Choose evaluator kind", "self": "Self", "human": "Human reviewer"},
+            + choices("evaluator", "Who checked it",
+                      {"": "Choose who checked it", "self": "Myself", "human": "Human reviewer"},
                       label_class="block text-xs font-semibold",
                       control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
-            + field("reviewer", "Reviewer label", required=True, placeholder="Local learner (self-declared)",
+            + field("reviewer", "Reviewer name", required=True, placeholder="Your name, as the reviewer",
                     label_class="block text-xs font-semibold",
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
-            + field("criteria", "Criteria summary", required=True,
-                    placeholder="Which criteria were checked and how",
+            + field("criteria", "How it was checked", required=True,
+                    placeholder="Say which criteria you checked and how",
                     label_class="block text-xs font-semibold",
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
-            + field("limits", "Limitations", placeholder="Remaining caveats or unverified aspects",
+            + field("limits", "What this check did not cover", placeholder="Anything still unchecked or uncertain",
                     label_class="block text-xs font-semibold",
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs"),
             "Save reported evaluation", "oee-btn w-full", "",
@@ -2278,7 +2271,7 @@ class Browser:
               '<div class="space-y-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5">'
             + f'<span class="oee-chip oee-chip-accent font-mono">{esc(view["assessmentId"])}</span>'
             + f'<span class="{chip_class}">{header_chip_icon}{esc(decision_label(decision))}</span>'
-            + f'<span class="oee-chip font-mono">release {esc(view["source"]["releaseId"])}</span></div>'
+            + f'<span class="oee-chip font-mono">course version {esc(view["source"]["releaseId"])}</span></div>'
             + f'<h1 class="text-xl sm:text-2xl font-bold m-0">Attempt for {esc(view["assessmentId"])}</h1>'
             + f'<p class="text-xs font-mono m-0 break-all oee-muted">'
               f'{esc(ident)} · recorded {esc(view["recordedAt"])}</p></div>'
@@ -2287,13 +2280,13 @@ class Browser:
             + '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">'
             + '<div class="lg:col-span-7 space-y-4">'
             + '<section class="oee-panel p-4 space-y-2.5">'
-              '<h2 class="text-xs font-bold m-0 oee-muted">Outcome scope</h2>'
+              '<h2 class="text-xs font-bold m-0 oee-muted">Outcomes this attempt covers</h2>'
             + scope_form + '</section>'
             + '<section class="oee-panel p-4 space-y-3">'
               '<h2 class="text-xs font-bold m-0 oee-muted">'
-              'Evidence preparation</h2>'
+              'Evidence for this attempt</h2>'
             + '<div class="space-y-1.5"><div class="text-xs font-semibold">'
-              f'Attached local files ({len(artifact_values)})</div>{artifacts_html}</div>'
+              f'Files you attached ({len(artifact_values)})</div>{artifacts_html}</div>'
             + '<div class="space-y-1.5"><div class="text-xs font-semibold">'
               f'Observations ({len(view["observations"])})</div>{observations_html}</div>'
             + evidence_form
@@ -2303,8 +2296,8 @@ class Browser:
               '<h2 class="text-xs font-bold m-0 oee-muted">'
               'Reported evaluation</h2>'
             + f'<span class="{chip_class}">{header_chip_icon}{esc(decision_label(decision))}</span></div>'
-            + '<p class="oee-notice text-xs m-0">Reviewer identity is unverified. '
-              'Course completion is undetermined.</p>'
+            + '<p class="oee-notice text-xs m-0 mb-3">Workspace cannot verify who reviewed this. '
+              'It also cannot say whether you finished the course.</p>'
             + reported
             + '<details class="rounded-md border p-3 oee-line"'
             + ("" if evaluation else " open") + '>'
@@ -2414,7 +2407,7 @@ class Browser:
                 if not isinstance(row, dict):
                     continue
                 valid = row.get("outcome") == "valid" and row.get("attemptId")
-                meta = decision_label((row.get("review") or {}).get("decision")) if valid else "Validation issue"
+                meta = decision_label((row.get("review") or {}).get("decision")) if valid else "Has a problem"
                 path = f'attempt/{row["attemptId"]}' if valid else "evidence"
                 if offer("Attempts", f'{row.get("assessmentId", "Attempt")} · {str(row.get("attemptId") or "")[:8]}',
                          meta, path,
@@ -2434,17 +2427,17 @@ class Browser:
                 f'<span class="oee-chip shrink-0">{esc(group)}</span></a>')
         if not rows:
             rows = ('<p class="text-xs px-3 py-4 m-0 oee-muted">'
-                    'No matching courses, topics, notes, or evidence records.</p>')
+                    'Nothing matches that search.</p>')
         body = (
             '<div class="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-3 oee-scrim">'
-            '<div role="dialog" aria-modal="true" aria-label="Quick jump navigation" '
+            '<div role="dialog" aria-modal="true" aria-label="Search" '
             'class="oee-panel w-full max-w-lg overflow-hidden shadow-lg">'
             '<form method="post" action="' + scope + 'search" class="flex items-center gap-2 px-3 py-2 border-b oee-line">'
             + icon("search", 15, cls="oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="text" name="q" maxlength="120" required autocomplete="off" autofocus '
-              f'value="{esc(term)}" placeholder="Jump to course, lesson, note, assessment, or attempt…" '
-              'aria-label="Quick jump" class="w-full border-0 bg-transparent text-sm py-1 focus:outline-none oee-jump-input">'
+              f'value="{esc(term)}" placeholder="Search courses, lessons, notes, assessments, or attempts…" '
+              'aria-label="Search" class="w-full border-0 bg-transparent text-sm py-1 focus:outline-none oee-jump-input">'
             + f'<a href="{scope}" aria-label="Close quick jump" class="oee-btn-ghost w-6 h-6 inline-flex '
               f'items-center justify-center rounded-md border-0 cursor-pointer">{icon("x", 14)}</a>'
             + '</form>'
@@ -2452,7 +2445,7 @@ class Browser:
             '<div class="px-3 py-1.5 border-t flex items-center justify-between text-xs oee-subtle oee-muted">'
             '<span>Tab to move · Enter to open</span></div>'
             '</div></div>')
-        return "Quick jump", body
+        return "Search", body
 
     def get(self, route) -> tuple[str, str] | None:
         def done(result, section):
@@ -2515,14 +2508,14 @@ class Browser:
             term = form["q"].strip()
             base = "catalog" if action == "catalog-filter" else "notes"
             if not term:
-                return base, "Enter something to filter by."
+                return base, "Type something to filter by."
             if len(term) > 120:
                 invalid("Keep the filter within 120 characters.", "WSB001")
             return base + "/filter/" + quote(term, safe=""), ""
         if action == "search":
             term = form["q"].strip()
             if not term:
-                return "catalog", "Enter something to search for."
+                return "catalog", "Type something to search for."
             if len(term) > 120:
                 invalid("Keep the search within 120 characters.", "WSB001")
             return "search/" + quote(term, safe=""), ""
@@ -2530,13 +2523,13 @@ class Browser:
             if form["theme"] not in THEMES:
                 invalid("Choose system, light or dark theme.", "WSB001")
             self.server.theme = form["theme"]
-            return "", "Color theme updated."
+            return "", "Theme updated."
         if action == "course-plan":
             code = form["course"]
             if not COURSE.fullmatch(code):
-                invalid("Choose a course from the curriculum.", "WSB001")
+                invalid("Pick a course from the curriculum list.", "WSB001")
             if form["labs"] not in ("", "1") or form["exercises"] not in ("", "1"):
-                invalid("Choose whether to include lab and exercise files.", "WSB001")
+                invalid("Choose whether to include the lab log and exercise notes.", "WSB001")
             plan = operations.plan_course(
                 self.root, code, labs=form["labs"] == "1",
                 exercises=form["exercises"] == "1", **self.options)
@@ -2546,52 +2539,52 @@ class Browser:
             code = form["course"]
             plan = self.server.take_course_plan(code, form["token"])
             if plan is None:
-                invalid("preview the course files again before creating them", "WSB001")
+                invalid("Show the file preview again, then create the files.", "WSB001")
             created = operations.publish_course_plan(plan)
             return f"course/{code}", (
-                f"Created {len(created)} new course file(s); existing learner work preserved.")
+                f"Created {len(created)} new file(s). Your existing files were not changed.")
         if action == "course-cancel":
             code = form["course"]
             if not COURSE.fullmatch(code):
-                invalid("Choose a course from the curriculum.", "WSB001")
+                invalid("Pick a course from the curriculum list.", "WSB001")
             self.server.pending_course = None
-            return f"course/{code}", "Course file preview cancelled; nothing changed."
+            return f"course/{code}", "Preview closed. No files were created."
         if action in ("select", "activity", "link"):
             study = self.study()
             if action == "select":
                 route = f'topic/{form["course"]}/{form["module"]}/{form["lesson"]}'
                 if not (match := TOPIC.fullmatch(route)):
-                    invalid("Choose a topic from the curriculum outline.", "WSB001")
+                    invalid("Pick a topic from the course outline.", "WSB001")
                 study.select(match["course"], int(match["module"]), int(match["lesson"]), expected=form["revision"])
-                return route, "Current topic saved."
+                return route, "Your current topic is now this lesson."
             view = study.resume(include_resource_notice=False)
             current = view["state"]["selection"]
             if current is None:
-                invalid("Set a current topic before recording study or linking work.", "WSB001")
+                invalid("Pick a current topic first. Then you can mark topics as studied and link files.", "WSB001")
             route = topic_route(current["course"], current["module"], current["lesson"])
             if action == "activity":
                 study.mark_activity(expected=form["revision"])
-                return route, "Study activity recorded."
+                return route, "Marked as studied."
             study.link_work(relative_artifact(form["artifact"]), expected=form["revision"])
-            return route, "Local work linked."
+            return route, "File linked to this topic."
         if action in ("new-note", "edit-note"):
             filename = form["filename"]
             relative = note_path(filename)
             text = form["text"].replace("\r\n", "\n").replace("\r", "\n")
             data = text.encode("utf-8")
             if len(data) > NOTE_BYTES or "\x00" in text:
-                invalid("Use plain Markdown text up to 4096 UTF-8 bytes.", "WSB001")
+                invalid(f"Notes can be at most {NOTE_BYTES} bytes of plain Markdown text.", "WSB001")
             if action == "new-note":
                 operations.create_note(self.root, relative, text=text)
             else:
                 raw, previous = read_note(self.root, relative)
                 if sha256(raw).hexdigest() != form["revision"]:
-                    raise PublicationConflict("This note changed; reopen it before saving.")
+                    raise PublicationConflict("This note changed while you were editing. Reopen it before you save again.")
                 if text != previous.replace("\r\n", "\n").replace("\r", "\n"):
                     if "\r\n" in previous and "\n" not in previous.replace("\r\n", ""):
                         data = text.replace("\n", "\r\n").encode("utf-8")
                     if len(data) > NOTE_BYTES:
-                        invalid("Use plain Markdown text up to 4096 UTF-8 bytes.", "WSB001")
+                        invalid(f"Notes can be at most {NOTE_BYTES} bytes of plain Markdown text.", "WSB001")
                     save_note_at_revision(self.root, relative, raw, data)
             return "notes/" + quote(filename, safe=""), "Note saved."
         if action == "start-attempt":
@@ -2604,7 +2597,7 @@ class Browser:
             selected = list(dict.fromkeys(selected))
             result = operations.export_attempts(self.root, selected, note_path(form["filename"], ".json"),
                                                 **self.options)
-            return "evidence", f'Exported {result["count"]} attempt record(s) to {result["path"].as_posix()}.'
+            return "evidence", f'Exported {result["count"]} attempt(s) to {result["path"].as_posix()}.'
         update = {}
         ident = form["attempt"]
         if action == "add-evidence":
@@ -2625,23 +2618,23 @@ class Browser:
         status = HTTPStatus.BAD_REQUEST
         if isinstance(issue, NoteSaveConflict):
             status = HTTPStatus.CONFLICT
-            message = f"{issue} Saved copies are in {issue.recovery.as_posix()}. See recovery steps in Notes."
+            message = f"{issue} Copies of your text were saved in {issue.recovery.as_posix()}. See the recovery steps in Notes."
         elif isinstance(issue, PublicationConflict) or getattr(issue, "kind", "") == "conflict":
             status = HTTPStatus.CONFLICT
-            message = "A local file changed or already exists. Reopen it before trying again."
+            message = "A file changed, or it already exists. Reopen it, then try again."
         elif isinstance(issue, EvidenceIssue):
             status = HTTPStatus.UNPROCESSABLE_ENTITY
             message = f"{issue} ({issue.code})"
         elif isinstance(issue, PublicationError):
-            message = "The selected file or directory could not be used safely. Check the path and try again."
+            message = "That file or folder cannot be used. Check the path, then try again."
         else:
             status = HTTPStatus.INTERNAL_SERVER_ERROR
-            message = "The local operation could not finish. Check that the folder is accessible and try again."
-        body = ('<h1 class="text-xl sm:text-2xl font-bold m-0">Workspace action unavailable</h1>'
+            message = "Workspace could not finish that. Check that your study folder is still there, then try again."
+        body = ('<h1 class="text-xl sm:text-2xl font-bold m-0">Something went wrong</h1>'
                 f'<div role="alert" class="oee-alert text-sm"><p class="m-0">{esc(message)}</p></div>')
         if draft is not None:
-            body += ('<p class="text-sm m-0 oee-muted">Copy your draft before reopening the note.</p>'
-                     + field("draft", "Unsaved Markdown text", value=draft, multiline=True,
+            body += ('<p class="text-sm m-0 oee-muted">Copy this text before you reopen the note.</p>'
+                     + field("draft", "Your unsaved text", value=draft, multiline=True,
                              label_class="block text-xs font-semibold",
                              control_class="w-full p-3 text-xs leading-relaxed"))
-        return status, self.page("Workspace action unavailable", body)
+        return status, self.page("Something went wrong", body)
