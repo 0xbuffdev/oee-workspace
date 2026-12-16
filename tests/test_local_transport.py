@@ -656,7 +656,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Computer History Museum", topic)
         self.assertIn("Computing developments in historical and societal context",
                       self.get("topic/SEF1/8/5")[2])
-        self.assertIn("Next in outline", topic)
+        self.assertIn("Next topic", topic)
         self.assertIn("no public resource map", self.get("topic/SEF4/1/1")[2].lower())
         self.assertEqual(self.request("GET", self.server.scope + "notes")[0], 403)
         self.assertEqual(self.get("select")[0], 405)
@@ -842,7 +842,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Demystifying the Computer System", filtered_catalog)
         self.assertNotIn(f'{self.server.scope}course/APP1"', filtered_catalog)
         empty_catalog = self.follow(self.submit("catalog-filter", q="zzzznope"))
-        self.assertIn("No courses match &ldquo;zzzznope&rdquo;.", empty_catalog)
+        self.assertIn('No courses match "zzzznope".', empty_catalog)
         self.assertEqual(self.get("catalog/filter/a/b")[0], 404)
 
         empty_notes = self.get("notes")[2]
@@ -856,7 +856,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("beta.md", filtered_notes)
         status, _, unmatched_notes = self.get("notes/filter/zzzznope")
         self.assertEqual(status, 200)
-        self.assertIn("No notes match &ldquo;zzzznope&rdquo;.", unmatched_notes)
+        self.assertIn('No notes have a name matching "zzzznope".', unmatched_notes)
         self.assertEqual(self.get("notes/filter/a/b")[0], 404)
         creating = self.get("notes/new")[2]
         self.assertIn("Max 4096 UTF-8 bytes", creating)
@@ -875,7 +875,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Module 1 · Bits and Representation", course)
         _, _, topic = self.get("topic/SEF1/1/1")
         self.assertIn("First topic in course", topic)
-        self.assertIn("Next in outline", topic)
+        self.assertIn("Next topic", topic)
         self.assertIn("From Bits to Computers", topic)
 
         palette = self.get("search")[2]
@@ -943,7 +943,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
     def test_december_investigation_replaces_as3(self):
         status, _, page = self.get("assessment/SEF1-AS4")
         self.assertEqual(status, 200)
-        self.assertIn("Manual review required", page)
+        self.assertIn("Manual review needed", page)
         self.assertIn("SEF1-O8", page)
         self.assertIn("attributable credible source items", page)
         # Source excerpts render formatted (like note Preview), not raw.
@@ -958,11 +958,11 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
     def test_assessment_attempts_and_explicit_json_export(self):
         status, _, manual = self.get("assessment/SEF4-AS1")
         self.assertEqual(status, 200)
-        self.assertIn("Manual review required", manual)
+        self.assertIn("Manual review needed", manual)
         self.assertIn("Review the full original course and linked briefs", manual)
         status, _, requirements = self.get("assessment/SEF1-AS1")
         self.assertEqual(status, 200)
-        self.assertIn("Manual review required", requirements)
+        self.assertIn("Manual review needed", requirements)
         self.assertIn("conversion table", requirements)
 
         action = {"course": "SEF1", "assessment": "SEF1-AS1"}
