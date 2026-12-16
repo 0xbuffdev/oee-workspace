@@ -867,7 +867,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
 
         _, _, course = self.get("course/SEF1")
         self.assertIn("Course outline", course)
-        self.assertIn("topics with recorded activity", course)
+        self.assertIn("topics recorded\"", course)
         self.assertIn('<progress class="oee-progress', course)
         self.assertIn('popovertarget="course-outline"', course)
         self.assertIn('id="course-outline" popover', course)
@@ -908,7 +908,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn(f'<code class="oee-code-inline">{source["releaseId"]}</code>', home)
         self.assertIn("Manifest SHA-256", home)
         self.assertIn(
-            f'<code class="oee-code-inline break-all text-[11px]">{source["manifestSha256"]}</code>', home)
+            f'<code class="oee-code-inline break-all text-xs">{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
         self.assertEqual(status, 200)
         resource_notice = "No public resource map"
@@ -948,7 +948,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("attributable credible source items", page)
         # Source excerpts render formatted (like note Preview), not raw.
         self.assertIn("Open canonical source (online)", page)
-        self.assertIn('<div class="oee-md text-sm leading-relaxed">', page)
+        self.assertIn('<div class="oee-md oee-prose text-sm leading-relaxed">', page)
         self.assertNotIn("oee-source-pre", page)
         self.assertEqual(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS3")[0], 422)
         self.assertFalse((self.root / "evidence").exists())
