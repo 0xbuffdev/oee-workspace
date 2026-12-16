@@ -26,7 +26,16 @@ class NoteSaveConflict(PublicationConflict):
         self.recovery = recovery
 
 
-NOTE_RECOVERY = Path("notes") / ".oee-note-saves"
+NOTE_ROOT = Path("notes")
+NOTE_RECOVERY = NOTE_ROOT / ".oee-note-saves"
+
+
+def note_relative(relative: Path) -> Path:
+    """Validate one relative Markdown note path under notes/."""
+    if (relative.suffix != ".md" or not relative.is_relative_to(NOTE_ROOT)
+            or relative == NOTE_ROOT):
+        raise PublicationError("provide a relative Markdown path in notes")
+    return relative
 
 def exists(path: Path) -> bool:
     return os.path.lexists(path)
@@ -254,10 +263,9 @@ def replace_file_at_revision(root: Path, rel: Path, previous: bytes, data: bytes
 
 def save_note_at_revision(root: Path, rel: Path, previous: bytes, data: bytes) -> None:
     """Save a browser draft and retain the inode displaced by an external editor race."""
-    if rel.parent != Path("notes") or rel.suffix != ".md":
-        raise PublicationError("provide one relative Markdown filename in notes")
+    note_relative(rel)
     inspect_destination(root, rel)
-    versions = NOTE_RECOVERY / rel.name
+    versions = NOTE_RECOVERY / rel.parent.relative_to(NOTE_ROOT) / rel.name
     safe_parents(root, versions / "draft.md")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     folder = Path(tempfile.mkdtemp(prefix=f"{stamp}-", dir=root / versions))

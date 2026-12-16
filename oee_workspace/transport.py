@@ -105,6 +105,7 @@ class LocalServer(HTTPServer):
         self.selection = selection
         self.theme = "system"
         self.notice = ""
+        self.pending_course = None
         self.root = selection["root"]
         self.release = selection["source"]["releaseId"]
         metadata = self.root.stat()
@@ -134,6 +135,19 @@ class LocalServer(HTTPServer):
         self.session = secrets.token_urlsafe(32)
         self.csrf = secrets.token_urlsafe(32)
         return self.session
+
+    def stage_course_plan(self, plan: dict) -> None:
+        """Keep the exact previewed plan server-side; the page carries only a token."""
+        self.pending_course = {"token": secrets.token_urlsafe(32), "plan": plan}
+
+    def take_course_plan(self, code: str, token: str) -> dict | None:
+        """Return and clear the staged plan only when the course and token match."""
+        pending = self.pending_course
+        if (not pending or pending["plan"]["code"] != code
+                or not secret_matches(token, pending["token"])):
+            return None
+        self.pending_course = None
+        return pending["plan"]
 
     def stop(self) -> None:
         self.stopping = True

@@ -47,6 +47,8 @@ oee-workspace course add SEF1 --dest . --labs --exercises
 
 The preview lists proposed changes. The second command writes `notes/SEF/SEF1/resources.md` and the optional lab and exercise logs. Omit `--labs` or `--exercises` if you don't need them. For a project course like SEF10, Workspace also creates a project brief. It preserves files you already have. If everything exists, there's nothing left to create.
 
+The course page in the browser does the same thing: open the course, choose options under **Course workspace files**, preview, then create.
+
 ## Browse and resume a topic
 
 ```sh

@@ -62,4 +62,4 @@ Status looks for `evidence/PROGRAM/COURSE/ASSESSMENT/UUID.json` with a lowercase
 
 An attempt can be unevaluated or carry a reported decision of `met`, `not-met` or `insufficient`. Each report applies only to its listed outcomes. Check who supplied the decision, its scope and any limitations. Workspace cannot verify a reviewer's identity.
 
-Decision coverage means every required assessment and outcome pair has a reported decision. Some decisions may conflict or describe work that still needs revision. Workspace tracks study activity separately and doesn't award grades or certificates.
+Decision coverage means every required assessment and outcome pair has a reported decision. Some decisions may conflict or describe work that still needs revision. Workspace tracks study activity separately and doesn't award grades or certificates. The Evidence page in the browser shows the same per-course coverage, read-only, under **Required decision coverage**.
