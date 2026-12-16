@@ -1361,7 +1361,7 @@ class Browser:
                        'All of these files already exist, so there is nothing to create.</p>')
         breadcrumb = self.breadcrumbs(("catalog", "Curriculum"), (f"course/{code}", code, True),
                                      (None, "Workspace files", True))
-        body = (breadcrumb
+        body = (f'<div class="mb-3">{breadcrumb}</div>'
                 + '<section class="oee-panel p-4 space-y-3 max-w-3xl">'
                 + '<div><h1 class="text-xl font-bold m-0">Starter files for this course</h1>'
                 + f'<p class="text-xs m-0 mt-1 oee-muted">Preview for '
@@ -1998,7 +1998,7 @@ class Browser:
                 + '</details>')
         return ('<section class="oee-panel p-4 space-y-1">'
                 '<h2 class="text-sm font-bold m-0">Required decisions recorded</h2>'
-                '<p class="text-xs m-0 oee-muted">This only counts what you recorded. '
+                '<p class="text-xs m-0 mb-2 oee-muted">This only counts what you recorded. '
                 'It is not a grade, and it does not mean you finished the course.</p>'
                 + blocks + '</section>')
 
@@ -2125,7 +2125,7 @@ class Browser:
                 '<p class="text-xs font-semibold m-0 oee-accent">'
                 'Your saved attempts · evidence/ folder</p>'
                 '<h1 class="text-2xl font-bold m-0 mt-0.5">Evidence</h1></div>'
-                '<p class="oee-notice text-xs m-0">These are your saved attempts and the evaluations you reported. '
+                '<p class="oee-notice text-xs m-0 mb-4">These are your saved attempts and the evaluations you reported. '
                 'Workspace does not decide whether you passed, and it cannot verify who the reviewer is.</p>'
                 + coverage + "".join(tabs) + grid + '</div>')
         return "Evidence", body
@@ -2209,7 +2209,7 @@ class Browser:
             '<fieldset class="p-2.5 rounded-md border m-0 flex flex-wrap gap-3 oee-subtle">'
             '<legend class="text-xs font-semibold px-1">Tick the outcomes this attempt covers</legend>'
             + checkboxes + '</fieldset>',
-            "Update the outcomes", "oee-btn oee-btn-secondary", form_attrs=' class="space-y-2.5"', **context)
+            "Update the outcomes", "oee-btn oee-btn-secondary mt-3", form_attrs=' class="space-y-2.5"', **context)
         decision = evaluation["decision"] if evaluation else None
         chip_class = "oee-chip"
         if decision == "met":
@@ -2296,7 +2296,7 @@ class Browser:
               '<h2 class="text-xs font-bold m-0 oee-muted">'
               'Reported evaluation</h2>'
             + f'<span class="{chip_class}">{header_chip_icon}{esc(decision_label(decision))}</span></div>'
-            + '<p class="oee-notice text-xs m-0">Workspace cannot verify who reviewed this. '
+            + '<p class="oee-notice text-xs m-0 mb-3">Workspace cannot verify who reviewed this. '
               'It also cannot say whether you finished the course.</p>'
             + reported
             + '<details class="rounded-md border p-3 oee-line"'

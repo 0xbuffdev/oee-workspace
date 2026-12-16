@@ -874,7 +874,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn('popovertargetaction="hide"', course)
         self.assertIn("Module 1 · Bits and Representation", course)
         _, _, topic = self.get("topic/SEF1/1/1")
-        self.assertIn("First topic in course", topic)
+        self.assertIn("First topic in this course", topic)
         self.assertIn("Next topic", topic)
         self.assertIn("From Bits to Computers", topic)
 
