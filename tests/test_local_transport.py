@@ -190,7 +190,7 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
             status, _, screen = self.submit("edit-note", filename=target.name,
                                             revision=self.revision(note), text="browser draft")
         self.assertEqual(status, 409)
-        self.assertIn("Saved copies are in", screen)
+        self.assertIn("Copies of your text were saved in", screen)
         self.assertEqual(target.read_bytes(), b"external save")
         recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
         self.assertEqual((recovery / "previous.md").read_bytes(), b"external save")
@@ -212,7 +212,7 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
             status, _, screen = self.submit("edit-note", filename=target.name,
                                             revision=self.revision(note), text="browser draft")
         self.assertEqual(status, 409)
-        self.assertIn("Saved copies are in", screen)
+        self.assertIn("Copies of your text were saved in", screen)
         self.assertEqual(target.read_bytes(), b"external save")
         recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
         self.assertEqual((recovery / "previous.md").read_bytes(), b"original")
@@ -233,7 +233,7 @@ class LocalTransportTests(LocalClient, unittest.TestCase):
             status, _, screen = self.submit("edit-note", filename=target.name,
                                             revision=self.revision(note), text="browser draft")
         self.assertEqual(status, 409)
-        self.assertIn("Saved copies are in", screen)
+        self.assertIn("Copies of your text were saved in", screen)
         self.assertEqual(target.read_bytes(), b"external save")
         recovery, = (self.root / NOTE_RECOVERY / target.name).iterdir()
         self.assertEqual((recovery / "previous.md").read_bytes(), b"original")
@@ -268,7 +268,7 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
         self.close_server()
         self.start_server()
         self.sign_in()
-        self.assertIn("Recover a note after an interrupted or conflicting save", self.get("notes")[2])
+        self.assertIn("Recover a note after a save problem", self.get("notes")[2])
 
         recovery, = (self.root / NOTE_RECOVERY / "before.md").iterdir()
         self.assertEqual((recovery / "draft.md").read_bytes(), b"interrupted draft")
@@ -422,11 +422,11 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
         with patch("oee_workspace.browser.operations.evidence_status",
                    return_value=projection):
             html = browser.Browser(self.server).evidence()[1]
-        self.assertIn("Required decision coverage", html)
-        self.assertIn("1/2 assessments with reported decisions", html)
-        self.assertIn("required decisions outstanding", html)
+        self.assertIn("Required decisions recorded", html)
+        self.assertIn("1/2 assessments with a reported decision", html)
+        self.assertIn("some required decisions are still missing", html)
         self.assertIn("SEF1-O1: SEF1-AS2", html)
-        self.assertIn("not mastery", html)
+        self.assertIn("It is not a grade", html)
 
     def test_refuses_linked_note_directory(self):
         outside = self.root.parent / "outside"
@@ -483,14 +483,14 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
         self.assertEqual(status, 403)
         self.assertIn("Session unavailable", screen)
         self.assertIn("invalid, already used, or expired", screen)
-        self.assertIn("restart the launcher", screen)
+        self.assertIn("start it again", screen)
         self.assertNotIn("The local request was refused", screen)
         # A wrong attempt does not consume the one-time code.
         self.sign_in()
         status, _, screen = self.form("session", {"code": self.code})
         self.assertEqual(status, 403)
         self.assertIn("Session unavailable", screen)
-        self.assertIn("restart the launcher", screen)
+        self.assertIn("start it again", screen)
 
     def test_pairing_expires_and_listener_rejects_port_collisions(self):
         self.server.pairing_deadline = monotonic() - 1
@@ -679,10 +679,10 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual((self.root / "notes" / "study note.md").read_text(), "# Captured locally")
         linked = self.follow(self.submit("link", artifact="notes/study note.md",
                                          revision=self.revision(active)))
-        self.assertIn("Local work linked.", linked)
+        self.assertIn("File linked to this topic.", linked)
         self.assertIn("notes/study note.md", self.get("course/SEF1")[2])
         recorded = self.follow(self.submit("activity", revision=self.revision(linked)))
-        self.assertIn("Study activity recorded.", recorded)
+        self.assertIn("Marked as studied.", recorded)
         self.assertIn('class="oee-toast oee-toast-success"', recorded)
         self.assertIn('data-theme="dark"', self.follow(self.submit("theme", theme="dark")))
 
@@ -692,7 +692,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Resume From Bits to Computers", home)
         self.assertIn('data-theme="system"', home)
         _, _, resumed = self.get("topic/SEF1/1/1")
-        self.assertIn("Study activity recorded</span>", resumed)
+        self.assertIn("Marked as studied</span>", resumed)
         self.assertIn("notes/study note.md", resumed)
 
         workspace_lock = self.root / "oee-curriculum.lock.json"
@@ -749,9 +749,9 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
                            "Referer": self.server.origin + self.server.scope + "notes"})
         self.assertEqual(status, 200)
         self.assertEqual(headers["X-OEE-Target"], self.server.scope + "notes")
-        self.assertIn("Color theme updated.", page)
+        self.assertIn("Theme updated.", page)
         self.assertIn('data-theme="dark"', page)
-        self.assertNotIn("Color theme updated.", self.get("notes")[2])
+        self.assertNotIn("Theme updated.", self.get("notes")[2])
 
     def test_browser_views_use_only_the_allowed_local_stylesheet(self):
         # The browser silently drops style attributes under the session policy.
@@ -821,15 +821,15 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("oee-logo-top", home)
         self.assertNotIn("oee-brand", home)
         self.assertNotIn("<kbd", home)
-        self.assertIn("Local Study Session", home)
+        self.assertIn("Your offline study space", home)
         # First run (no selection): one click into SEF1 1.1, no course hunt.
         self.assertIn("Where to start", home)
         self.assertIn("<span>Start SEF1 1.1</span>", home)
         self.assertIn(f'href="{self.server.scope}topic/SEF1/1/1"', home)
-        self.assertIn("topics recorded", home)
+        self.assertIn("topics studied", home)
         self.assertIn("Programs &amp; starting courses", home)
         self.assertIn("Study notes", home)
-        self.assertIn("Evidence records", home)
+        self.assertIn("Recent attempts", home)
 
         status, _, filtered = self.get("catalog/sef")
         self.assertEqual(status, 200)
@@ -867,7 +867,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
 
         _, _, course = self.get("course/SEF1")
         self.assertIn("Course outline", course)
-        self.assertIn("topics recorded\"", course)
+        self.assertIn("topics marked as studied\"", course)
         self.assertIn('<progress class="oee-progress', course)
         self.assertIn('popovertarget="course-outline"', course)
         self.assertIn('id="course-outline" popover', course)
@@ -879,13 +879,13 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("From Bits to Computers", topic)
 
         palette = self.get("search")[2]
-        self.assertIn('aria-label="Quick jump navigation"', palette)
+        self.assertIn('aria-label="Search"', palette)
         self.assertIn(f'action="{self.server.scope}search"', palette)
         found = self.follow(self.submit("search", q="From Bits"))
         self.assertIn("From Bits to Computers", found)
         self.assertIn(">Topics<", found)
         empty = self.follow(self.submit("search", q="zzzznope"))
-        self.assertIn("No matching courses, topics, notes, or evidence records.", empty)
+        self.assertIn("Nothing matches that search.", empty)
         self.assertIn("Tab to move · Enter to open", palette)
         self.assertNotIn("Up/Down to select", palette)
         self.assertNotIn("Esc to close", palette)
@@ -897,16 +897,16 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         # One checkbox set only (the rows); no duplicate panel inputs or count.
         self.assertEqual(evidence_page.count(f'value="{attempt_id}"'), 1)
         self.assertNotIn("Selected attempts (", evidence_page)
-        self.assertIn("Tick attempts in the list to include them.", evidence_page)
+        self.assertIn("Tick an attempt in the list to include it here.", evidence_page)
         self.assertNotIn(f'{self.server.scope}attempt/{attempt_id}', self.get("evidence/met")[2])
         self.assertEqual(self.get("evidence/bogus")[0], 404)
 
     def test_home_uses_selected_topic_resources_assessment_work_and_release_identity(self):
         source = self.selection["source"]
         _, _, home = self.get("")
-        self.assertIn("Curriculum release", home)
+        self.assertIn("Course version", home)
         self.assertIn(f'<code class="oee-code-inline">{source["releaseId"]}</code>', home)
-        self.assertIn("Manifest SHA-256", home)
+        self.assertIn("Course files check (SHA-256)", home)
         self.assertIn(
             f'<code class="oee-code-inline break-all text-xs">{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
@@ -919,14 +919,14 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Resume Addresses and Values", home)
         self.assertIn(resource_notice, home)
         self.assertIn("Read SEF1-AS1 requirements", home)
-        self.assertIn("No valid attempt recorded for this release", home)
-        self.assertIn("Activity unrecorded", home)
+        self.assertIn("You have not saved an attempt for this course version yet", home)
+        self.assertIn("Not marked yet", home)
 
         self.follow(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1"))
         home = self.get("")[2]
         self.assertIn("Review SEF1-AS1 attempts", home)
-        self.assertIn("Some required outcomes still have no reported evaluation", home)
-        self.assertIn("Activity unrecorded", home)
+        self.assertIn("Some required outcomes still need a reported evaluation", home)
+        self.assertIn("Not marked yet", home)
 
     def test_launcher_leaves_november_folder_unchanged(self):
         previous = self.root.parent / "November"
@@ -947,7 +947,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("SEF1-O8", page)
         self.assertIn("attributable credible source items", page)
         # Source excerpts render formatted (like note Preview), not raw.
-        self.assertIn("Open canonical source (online)", page)
+        self.assertIn("Open the original source on GitHub (online)", page)
         self.assertIn('<div class="oee-md oee-prose text-sm leading-relaxed">', page)
         self.assertNotIn("oee-source-pre", page)
         self.assertEqual(self.submit("start-attempt", course="SEF1", assessment="SEF1-AS3")[0], 422)
@@ -972,7 +972,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         second = self.submit("start-attempt", **action)
         second_id = second[1]["Location"].rsplit("/", 1)[1]
         self.assertNotEqual(first_id, second_id)
-        self.assertIn("Unevaluated", attempt)
+        self.assertIn("Not evaluated yet", attempt)
         outcomes = re.findall(r'name="outcome" value="([^"]+)" checked', attempt)
         self.assertGreater(len(outcomes), 1)
         attempt = self.follow(self.submit("scope-attempt", attempt=first_id,
@@ -985,7 +985,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
                                           observation="Only the sample case was tried."))
         self.assertIn("notes/work.md", updated)
         self.assertIn("Only the sample case was tried.", updated)
-        self.assertIn("Unevaluated", updated)
+        self.assertIn("Not evaluated yet", updated)
         decision = {"decision": "insufficient", "evaluator": "self", "reviewer": "Learner",
                     "criteria": "One case tried.", "limits": "Other cases outstanding."}
         self.assertEqual(self.submit("evaluate", attempt=first_id, revision=revision, **decision)[0], 409)
@@ -993,7 +993,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
                                          revision=self.revision(updated), **decision))
         self.assertIn("Reported insufficient", report)
         self.assertIn("Other cases outstanding.", report)
-        self.assertIn("Unevaluated", self.get("attempt/" + second_id)[2])
+        self.assertIn("Not evaluated yet", self.get("attempt/" + second_id)[2])
 
         status, _, export = self.get("evidence")
         self.assertEqual(status, 200)
@@ -1003,7 +1003,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         # browser deduplicates defensively). Direct callers of
         # operations.export_attempts still reject duplicate IDs.
         deduped = self.follow(self.submit("export", attempt=[first_id, first_id], filename="bad.json"))
-        self.assertIn("Exported 1 attempt record(s) to exports/bad.json.", deduped)
+        self.assertIn("Exported 1 attempt(s) to exports/bad.json.", deduped)
         self.assertEqual(len(json.loads((self.root / "exports" / "bad.json").read_text())["records"]), 1)
         self.follow(self.submit("export", attempt=[first_id], filename="selected.json"))
         output = self.root / "exports" / "selected.json"
