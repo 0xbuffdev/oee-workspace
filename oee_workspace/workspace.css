@@ -1909,3 +1909,8 @@ body.oee-busy input[type="submit"] { cursor: progress; }
   }
   *::-webkit-scrollbar-corner { background: transparent; }
 }
+/* Printed pages keep the content and drop the site chrome. */
+@media print {
+  header, footer { display: none !important; }
+  body { background: #fff !important; }
+}

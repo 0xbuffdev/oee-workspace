@@ -504,6 +504,66 @@ def evidence_status(root: Path, course: str | None = None, *,
     return EvidenceService(learner_root(root), lock, store).status(course)
 
 
+def progress_summary(root: Path, *, lock: Path | None = None,
+                     store: Path | None = None) -> dict:
+    """Summarize learner-owned study activity and reported decisions.
+
+    A reading aid for the learner, built from study state and valid evidence
+    records only. It never grades work or determines completion.
+    """
+    # Imported here because study.py imports this module at load time.
+    from .study import StudyWorkspace
+
+    root = learner_root(root)
+    study = StudyWorkspace(root, lock, store)
+    state = study.resume(include_resource_notice=False)["state"]
+    courses = study.courses()
+    marked: dict[str, int] = {}
+    for entry in state.get("activity") or []:
+        if isinstance(entry, dict) and isinstance(entry.get("course"), str):
+            marked[entry["course"]] = marked.get(entry["course"], 0) + 1
+    evidence_by_course: dict[str, tuple[int, int]] = {}
+    for row in EvidenceService(root, lock, store).status().get("courses", []):
+        attempts = sum(item["attempts"] for item in row["assessments"])
+        decisions = sum(1 for item in row["assessments"] if item["decisionRecorded"])
+        evidence_by_course[row["course"]] = (attempts, decisions)
+    selection = state.get("selection") if isinstance(state.get("selection"), dict) else None
+    codes = set(marked) | set(evidence_by_course)
+    if selection and isinstance(selection.get("course"), str):
+        codes.add(selection["course"])
+    rows = []
+    for code in sorted(codes):
+        outline = courses.get(code) if isinstance(courses, dict) else None
+        if not isinstance(outline, dict):
+            outline = {}
+        total = sum(len(module.get("lessons", []))
+                    for module in outline.get("modules", [])
+                    if isinstance(module, dict))
+        attempts, decisions = evidence_by_course.get(code, (0, 0))
+        rows.append({"course": code, "title": outline.get("title") or code,
+                     "topicsTotal": total, "topicsMarked": marked.get(code, 0),
+                     "attempts": attempts, "decisionsRecorded": decisions})
+    current = None
+    if selection and isinstance(courses, dict):
+        outline = courses.get(selection.get("course")) or {}
+        for module in outline.get("modules", []) if isinstance(outline, dict) else []:
+            if not isinstance(module, dict) or module.get("number") != selection.get("module"):
+                continue
+            for lesson in module.get("lessons", []):
+                if isinstance(lesson, dict) and lesson.get("ordinal") == selection.get("lesson"):
+                    current = {"course": selection["course"],
+                               "module": selection["module"], "lesson": selection["lesson"],
+                               "title": lesson.get("title") or ""}
+    return {
+        "releaseId": (state.get("source") or {}).get("releaseId"),
+        "currentTopic": current,
+        "courses": rows,
+        "totalTopicsMarked": sum(row["topicsMarked"] for row in rows),
+        "totalAttempts": sum(row["attempts"] for row in rows),
+        "totalDecisionsRecorded": sum(row["decisionsRecorded"] for row in rows),
+    }
+
+
 def find_attempt(attempt: str, candidates: Sequence[Path]) -> Path:
     """Resolve an exact UUID only among canonical evidence records."""
     require_uuid(attempt)

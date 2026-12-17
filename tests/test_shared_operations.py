@@ -170,6 +170,34 @@ class SharedOperationsTests(unittest.TestCase):
         self.assertIsNone(view["assistanceDeclaration"])
         self.assertNotIn("assistanceDeclaration", json.loads(filename.read_bytes()))
 
+    def test_progress_summary_counts_activity_and_attempts(self):
+        from oee_workspace.study import StudyWorkspace
+
+        course = {
+            "code": "SEF1", "courseSha256": "a" * 64, "title": "Foundations",
+            "prerequisites": [], "prerequisiteText": "None",
+            "modules": [{"number": 1, "title": "Module", "lessons": [
+                {"ordinal": 1, "title": "First"}, {"ordinal": 2, "title": "Second"},
+            ]}],
+        }
+        document = {"source": {"releaseId": "2026.11.1", "manifestSha256": "b" * 64},
+                    "programs": [{"code": "SEF", "courses": [course]}]}
+        with patch.object(StudyWorkspace, "_navigation",
+                          return_value=(document, {"SEF1": course})):
+            study = StudyWorkspace(self.root, self.lock)
+            revision = study.select("SEF1", 1, 1, expected="new")
+            study.mark_activity(expected=revision)
+            ops.create_attempt(self.root, "SEF1", "SEF1-AS1", lock=self.lock)
+            summary = ops.progress_summary(self.root, lock=self.lock)
+        self.assertEqual(summary["currentTopic"],
+                         {"course": "SEF1", "module": 1, "lesson": 1, "title": "First"})
+        self.assertEqual(summary["courses"], [{
+            "course": "SEF1", "title": "Foundations", "topicsTotal": 2,
+            "topicsMarked": 1, "attempts": 1, "decisionsRecorded": 0}])
+        self.assertEqual(summary["totalTopicsMarked"], 1)
+        self.assertEqual(summary["totalAttempts"], 1)
+        self.assertEqual(summary["totalDecisionsRecorded"], 0)
+
     def test_attempt_evaluation_declares_scope_and_remains_explicit(self):
         export = valid_export()
         second = {**export["outcomes"][0], "id": "SEF1-O2"}

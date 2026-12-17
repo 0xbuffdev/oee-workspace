@@ -11,6 +11,7 @@ import tempfile
 from threading import Event, Thread
 from time import monotonic
 import unittest
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.parse import quote, urlencode
 
@@ -521,6 +522,22 @@ with patch("oee_workspace.local.os.rename", side_effect=interrupt):
                     received = b""
                 self.assertEqual(received, b"")
         self.assertEqual(self.request("GET", "/")[0], 303)
+
+
+class NoteTextSearchTests(unittest.TestCase):
+    """Bounded note reads behind content search; missing files read as empty."""
+
+    def test_note_text_reads_and_missing_note_is_empty(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "notes").mkdir()
+            (root / "notes" / "a.md").write_text("The quokka stores numbers.",
+                                                 encoding="utf-8")
+            server = SimpleNamespace(root=root, selection={"lock": None, "store": None},
+                                     scope="/w/test/")
+            view = browser.Browser(server)
+            self.assertEqual(view._note_text("a.md"), "The quokka stores numbers.")
+            self.assertEqual(view._note_text("missing.md"), "")
 
 
 class MarkdownPreviewTests(unittest.TestCase):
@@ -1058,6 +1075,27 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("Not declared yet", cleared)
         stored = json.loads(next(self.root.rglob(attempt_id + ".json")).read_text())
         self.assertNotIn("assistanceDeclaration", stored)
+
+    def test_progress_summary_and_note_text_search(self):
+        # A word that appears only inside a note finds the note (PR: content search).
+        self.follow(self.submit("new-note", filename="searchable.md",
+                                text="The quokka stores numbers in binary."))
+        status, _, page = self.get("search/quokka")
+        self.assertEqual(status, 200)
+        self.assertIn("searchable.md", page)
+
+        # Fresh folder: the summary says nothing is recorded yet and states its limits.
+        status, _, page = self.get("progress")
+        self.assertEqual(status, 200)
+        self.assertIn("Progress summary", page)
+        self.assertIn("No topics marked and no attempts saved yet.", page)
+        self.assertIn("does not grade your work", page)
+
+        # Workspace settings explain updates and link the summary.
+        status, _, page = self.get("")
+        self.assertEqual(status, 200)
+        self.assertIn("does not check for updates on its own", page)
+        self.assertIn("Progress summary", page)
 
 
 @unittest.skipUnless(os.environ.get("OEE_BROWSER_TEST_RUNTIME"), "requires the installed official runtime")
