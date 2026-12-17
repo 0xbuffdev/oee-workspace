@@ -502,6 +502,21 @@ class Browser:
         self._note_names_cache = names
         return names
 
+    def _note_text(self, name) -> str:
+        """Bounded note text for search, or empty when the file cannot be read."""
+        if "_note_text_cache" not in self.__dict__:
+            self._note_text_cache = {}
+        if name not in self._note_text_cache:
+            text = ""
+            try:
+                resolved, _relative = safe_file(self.root, note_path(name))
+                raw = resolved.read_bytes()[:32768]
+                text = raw.decode("utf-8")
+            except (EvidenceIssue, OSError, PublicationError, UnicodeDecodeError):
+                text = ""
+            self._note_text_cache[name] = text
+        return self._note_text_cache[name]
+
     def _records_cache_key(self):
         """Fingerprint of every evidence record file plus the curriculum lock.
 
@@ -835,6 +850,13 @@ class Browser:
             f'{esc(self.server.selection["source"]["manifestSha256"])}</code></dd></div>'
             '</dl>'
             '<div class="pt-2 border-t space-y-2 oee-line">'
+            f'<p class="m-0"><a href="{scope}progress" class="oee-accent hover:underline">Progress summary</a> '
+            '<span class="oee-muted">sums up your marked topics and attempts. You can print it from your browser.</span></p>'
+            '<p class="m-0 oee-muted">Workspace does not check for updates on its own. To update, '
+            'download a new installer from the '
+            '<a href="https://github.com/0xbuffdev/oee-workspace/releases" class="oee-accent hover:underline">release page</a> '
+            'and follow the '
+            '<a href="https://github.com/0xbuffdev/oee-workspace/blob/main/docs/VERIFIED-SETUP.md#update-workspace" class="oee-accent hover:underline">update steps</a>.</p>'
             '<p class="m-0 oee-muted">Want a different folder? Stop this session, then start Workspace again and choose another folder.</p>'
             '<div class="flex items-center gap-2">'
             + self.form_button("stop", "", "Stop this session", "oee-btn oee-btn-danger w-full",
@@ -2357,6 +2379,56 @@ class Browser:
             + editor + '</details></section>' + declaration_panel + '</div></div></div>')
         return f'Attempt for {view["assessmentId"]}', body
 
+    def progress_view(self) -> tuple[str, str]:
+        """One-page summary of marked topics and reported decisions, for reading or printing."""
+        scope = self.server.scope
+        try:
+            summary = operations.progress_summary(self.root, **self.options)
+        except (EvidenceIssue, OSError, PublicationError):
+            body = ('<div class="space-y-4"><h1 class="text-2xl font-bold m-0">Progress summary</h1>'
+                    '<div class="oee-panel p-4 text-sm oee-muted">The progress summary is not '
+                    'available for this study folder yet. Open a course first, then come back.</div></div>')
+            return "Progress summary", body
+        current = summary["currentTopic"]
+        if current:
+            where = (f'<a href="{scope}{esc(topic_route(current["course"], current["module"], current["lesson"]))}">'
+                     f'{esc(current["course"])} {current["module"]}.{current["lesson"]} · '
+                     f'{esc(current["title"])}</a>')
+        else:
+            where = "No current topic saved yet."
+        rows = ""
+        for row in summary["courses"]:
+            rows += ('<tr>'
+                     f'<td class="px-3 py-2"><a href="{scope}course/{esc(row["course"])}" '
+                     f'class="oee-accent hover:underline">{esc(row["course"])}</a> · {esc(row["title"])}</td>'
+                     f'<td class="px-3 py-2">{row["topicsMarked"]} of {row["topicsTotal"]}</td>'
+                     f'<td class="px-3 py-2">{row["attempts"]}</td>'
+                     f'<td class="px-3 py-2">{row["decisionsRecorded"]}</td></tr>')
+        if not rows:
+            rows = ('<tr><td class="px-3 py-2 oee-muted" colspan="4">No topics marked and no '
+                    'attempts saved yet.</td></tr>')
+        body = (
+            '<div class="space-y-4">'
+            '<div><p class="text-xs font-semibold m-0 oee-accent">'
+            f'Curriculum · Release {esc(summary["releaseId"] or "unknown")}</p>'
+            '<h1 class="text-2xl font-bold m-0 mt-0.5">Progress summary</h1></div>'
+            '<section class="oee-panel p-4 space-y-2 text-sm">'
+            f'<p class="m-0"><span class="font-semibold">Current topic:</span> {where}</p>'
+            f'<p class="m-0">Topics marked as studied: <span class="font-semibold">'
+            f'{summary["totalTopicsMarked"]}</span>. Attempts saved: '
+            f'<span class="font-semibold">{summary["totalAttempts"]}</span>. Assessments with a '
+            f'reported decision: <span class="font-semibold">{summary["totalDecisionsRecorded"]}</span>.</p>'
+            '<p class="text-xs m-0 oee-muted">This page sums up your own records. It does not '
+            'grade your work or certify that you completed a course.</p></section>'
+            '<section class="oee-panel overflow-hidden"><div class="overflow-x-auto">'
+            '<table class="w-full text-sm"><thead><tr class="text-left oee-muted border-b oee-line">'
+            '<th scope="col" class="px-3 py-2 font-semibold">Course</th>'
+            '<th scope="col" class="px-3 py-2 font-semibold">Topics marked</th>'
+            '<th scope="col" class="px-3 py-2 font-semibold">Attempts</th>'
+            '<th scope="col" class="px-3 py-2 font-semibold">Reported decisions</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></section></div>')
+        return "Progress summary", body
+
     def quick_jump(self, encoded_term=None) -> tuple[str, str] | None:
         """Quick-jump palette port: server-side list in the prototype overlay.
 
@@ -2417,7 +2489,8 @@ class Browser:
                     locator = f'{code} {module["number"]}.{lesson["ordinal"]}'
                     if offer("Topics", f'{locator} · {lesson["title"]}', module.get("title", ""),
                              topic_route(code, module["number"], lesson["ordinal"]),
-                             f'{locator} {lesson["title"]} {module.get("title", "")}'.casefold()):
+                             f'{locator} {lesson["title"]} {module.get("title", "")} '
+                             f'{lesson.get("objective") or ""}'.casefold()):
                         done = True
                         break
             if done:
@@ -2451,7 +2524,7 @@ class Browser:
         if not done:
             for name in self._note_names():
                 if offer("Notes", name, f'notes/{name}', f'notes/{quote(name, safe="")}',
-                         f'{name} note markdown'.casefold()):
+                         f'{name} note markdown {self._note_text(name)}'.casefold()):
                     break
         if len(items) < cap:
             for row in self._records_safe():
@@ -2487,7 +2560,7 @@ class Browser:
             + icon("search", 15, cls="oee-muted")
             + hidden("csrf", self.server.csrf)
             + '<input type="text" name="q" maxlength="120" required autocomplete="off" autofocus '
-              f'value="{esc(term)}" placeholder="Search courses, lessons, notes, assessments, or attempts…" '
+              f'value="{esc(term)}" placeholder="Search courses, topics, and words in your notes…" '
               'aria-label="Search" class="w-full border-0 bg-transparent text-sm py-1 focus:outline-none oee-jump-input">'
             + f'<a href="{scope}" aria-label="Close quick jump" class="oee-btn-ghost w-6 h-6 inline-flex '
               f'items-center justify-center rounded-md border-0 cursor-pointer">{icon("x", 14)}</a>'
@@ -2521,6 +2594,8 @@ class Browser:
         if route.startswith("notes/filter/"):
             term = decode_path_term(route[len("notes/filter/"):])
             return done(self.notes_view(filter_term=term), "notes") if term is not None else None
+        if route == "progress":
+            return done(self.progress_view(), "")
         if route == "evidence":
             return done(self.evidence(), "evidence")
         if route.startswith("evidence/"):

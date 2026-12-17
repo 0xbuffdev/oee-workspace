@@ -106,6 +106,7 @@ Course outcomes say what you will learn to do. Each assessment explains how to s
 | Record an explanation | Use **Notes** or open the [notes guide](notes/README.md). |
 | Organize practice | See [exercises](exercises/README.md), [labs](labs/README.md), and [projects](projects/README.md). |
 | Document an assessment | Open the assessment in the course outline. Follow the [evidence guide](evidence/README.md) to record and export selected attempts. |
+| Summarize my progress | Open **Home**, then **Workspace settings**, and choose **Progress summary**. It lists your marked topics, attempts, and reported decisions by course. You can print it from your browser. |
 
 ## Commands
 
