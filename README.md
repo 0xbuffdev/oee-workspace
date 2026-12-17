@@ -23,7 +23,7 @@ Workspace records your study activity and any review you report. It does not gra
 
 ## Status
 
-Workspace is in practice sessions now, and public releases do not include the installer yet. If you are joining a [practice session](docs/NOVICE-PROTOCOL.md), ask the person running it for a verified copy of `oee-workspace-setup.pyz`. You can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) today, and [check the release status](docs/WORKSPACE-READINESS.md) for what still needs to happen before publication. Contributors can [build the installer from source](scripts/README.md#build-the-installer).
+Public releases now include the installer. Download `oee-workspace-setup.pyz` from the [v0.2.0 release](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.2.0) and follow [Install once](#install-once). If you are joining a [practice session](docs/NOVICE-PROTOCOL.md), the person running it may also give you a verified copy. You can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) today, and [check the release status](docs/WORKSPACE-READINESS.md) for checks that are still in progress. Contributors can [build the installer from source](scripts/README.md#build-the-installer).
 
 ## Install once
 

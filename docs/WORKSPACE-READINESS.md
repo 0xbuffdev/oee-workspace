@@ -1,10 +1,10 @@
 # Is Workspace ready to use?
 
-The [signed curriculum](OEE-RELEASE-TRUST.md) is available. The [public Workspace releases](https://github.com/0xbuffdev/oee-workspace/releases) don't include `oee-workspace-setup.pyz` yet. The curriculum archive and the source ZIP can't install Workspace.
+The [signed curriculum](OEE-RELEASE-TRUST.md) is available, and public Workspace releases include `oee-workspace-setup.pyz` from [v0.2.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.2.0). The curriculum archive and the source ZIP can't install Workspace.
 
-If you're joining a [practice session](NOVICE-PROTOCOL.md), ask the person running it for a verified copy of the installer. Follow [Install once](../README.md#install-once) and create a new study folder. The [setup guide](VERIFIED-SETUP.md) lists [supported computers](VERIFIED-SETUP.md#supported-computers) and explains [offline installation](VERIFIED-SETUP.md#offline-acquisition-and-installation).
+Download the installer from the release page. If you're joining a [practice session](NOVICE-PROTOCOL.md), the person running it may also give you a verified copy. Follow [Install once](../README.md#install-once) and create a new study folder. The [setup guide](VERIFIED-SETUP.md) lists [supported computers](VERIFIED-SETUP.md#supported-computers) and explains [offline installation](VERIFIED-SETUP.md#offline-acquisition-and-installation).
 
-If you don't have the installer, you can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and keep your own notes. Contributors can [build a copy for testing](../scripts/README.md#build-the-installer).
+If you don't want to install Workspace yet, you can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and keep your own notes. Contributors can [build a copy for testing](../scripts/README.md#build-the-installer).
 
 ## What we've checked
 
@@ -20,8 +20,10 @@ The [proposed reading plan](../resources/editorial/SEF1-2026.12.1-REVIEW.md) sug
 
 Workspace records your attempts. Saving an attempt doesn't award a grade or certify that you've completed the course.
 
-## Before we publish the installer
+## Still being checked
+
+v0.2.0 is published by the release steward's decision. These checks are still in progress, and fixes will land in later releases:
 
 We'll check that beginners can complete the [practice tasks](NOVICE-PROTOCOL.md) on each supported system, including returning to their work offline and exporting only what they choose. We'll report where people needed help, fix problems that prevent them from continuing safely and repeat the affected tasks with new participants.
 
-We'll also test the exact build we intend to publish, check keyboard and screen reader access, and document any remaining limitations. The release steward decides when to publish. Contributors can follow the [release checks](../CONTRIBUTING.md#releases).
+We'll also complete the independent keyboard and screen reader review and document any remaining limitations. Contributors can follow the [release checks](../CONTRIBUTING.md#releases).
