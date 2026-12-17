@@ -28,6 +28,9 @@ THEMES = {"system": "System", "light": "Light", "dark": "Dark"}
 THEME_ORDER = ("system", "light", "dark")
 DECISIONS = {"met": "Reported met", "not-met": "Reported not met",
              "insufficient": "Reported insufficient", None: "Not evaluated yet"}
+ASSISTANCE_CLASS_LABELS = {"none": "No help used", "ai-assistant": "AI assistant",
+                           "human-collaborator": "Help from another person",
+                           "other-tool": "Another tool"}
 # Validated evidence records by (root, lock digest, evidence fingerprint);
 # see Browser._records_cache_key. One browser session serves one folder.
 _RECORDS_CACHE: dict = {}
@@ -52,6 +55,8 @@ FORMS = {
     "scope-attempt": ("attempt revision", "outcome"),
     "evaluate": ("attempt revision decision evaluator reviewer criteria limits", None),
     "clear-evaluation": ("attempt revision", None),
+    "declare-assistance": ("attempt revision assistance_class assistance_summary", None),
+    "clear-assistance-declaration": ("attempt revision", None),
     "export": ("filename", "attempt"),
     "theme": ("theme", None),
     "search": ("q", None),
@@ -140,9 +145,11 @@ def hidden(name, value) -> str:
 
 
 def field(name, label, *, value="", required=False, placeholder="", multiline=False,
-          label_class="", control_class="", rows=8) -> str:
+          label_class="", control_class="", rows=8, maxlength=None) -> str:
     """Labelled control with prototype classes; defaults keep the plain form."""
     flags = " required" if required else ""
+    if maxlength is not None:
+        flags += f' maxlength="{maxlength}"'
     label_attr = f' class="{esc(label_class)}"' if label_class else ""
     control_attr = f' class="{esc(control_class)}"' if control_class else ""
     if multiline:
@@ -2261,6 +2268,50 @@ class Browser:
                     control_class="mt-1 w-full px-2.5 py-1.5 text-xs"),
             "Save reported evaluation", "oee-btn w-full", "",
             form_attrs=' class="mt-3 space-y-2.5"', **context)
+        declaration = view["assistanceDeclaration"]
+        if declaration is not None:
+            declaration_note = (
+                '<p class="text-xs m-0"><span class="font-semibold">You reported:</span> '
+                f'{esc(ASSISTANCE_CLASS_LABELS[declaration["assistanceClass"]])}</p>')
+            if declaration["summary"]:
+                declaration_note += f'<p class="text-xs m-0">{esc(declaration["summary"])}</p>'
+            declaration_status = (
+                '<div class="p-3 rounded-md border space-y-2 text-xs oee-subtle">'
+                + declaration_note
+                + self.form_button("clear-assistance-declaration", "", "Remove declaration",
+                                   "oee-btn oee-btn-danger w-full mt-2", "", **context)
+                + '</div>')
+        else:
+            declaration_status = (
+                '<p class="text-xs m-0 oee-muted">Not declared yet. If you used help from a '
+                'person or a tool for this attempt, you can say so here. Leaving it blank '
+                'means not declared. It does not mean no help was used.</p>')
+        declaration_form = self.form_button(
+            "declare-assistance",
+            choices("assistance_class", "Help used for this work",
+                    {"": "Choose one", **ASSISTANCE_CLASS_LABELS},
+                    selected=declaration["assistanceClass"] if declaration else None,
+                    label_class="block text-xs font-semibold",
+                    control_class="mt-1 w-full px-2.5 py-1.5 text-xs")
+            + field("assistance_summary", "Anything you want to add (optional)",
+                    value=declaration["summary"] if declaration else "",
+                    placeholder="You may name a tool. At most 280 characters.",
+                    maxlength=280,
+                    label_class="block text-xs font-semibold",
+                    control_class="mt-1 w-full px-2.5 py-1.5 text-xs"),
+            "Save declaration", "oee-btn w-full", "",
+            form_attrs=' class="mt-3 space-y-2.5"', **context)
+        declaration_panel = (
+            '<section class="oee-panel p-4 space-y-3">'
+            '<h2 class="text-xs font-bold m-0 oee-muted">Help you used</h2>'
+            '<p class="oee-notice text-xs m-0">This is your own report. Workspace cannot '
+            'check it, and it does not change the evaluation above.</p>'
+            + declaration_status
+            + '<details class="rounded-md border p-3 oee-line"'
+            + ("" if declaration else " open") + '>'
+              '<summary class="text-xs font-bold cursor-pointer">'
+            + ("Change declaration" if declaration else "Say what help you used")
+            + '</summary>' + declaration_form + '</details></section>')
         breadcrumb = self.breadcrumbs(
             ("evidence", "Evidence"),
             ("assessment/" + view["assessmentId"], view["assessmentId"], True),
@@ -2303,7 +2354,7 @@ class Browser:
             + ("" if evaluation else " open") + '>'
               f'<summary class="text-xs font-bold cursor-pointer">'
               f'{"Update reported evaluation" if evaluation else "Report an evaluation"}</summary>'
-            + editor + '</details></section></div></div></div>')
+            + editor + '</details></section>' + declaration_panel + '</div></div></div>')
         return f'Attempt for {view["assessmentId"]}', body
 
     def quick_jump(self, encoded_term=None) -> tuple[str, str] | None:
@@ -2610,6 +2661,12 @@ class Browser:
                 form["decision"], form["evaluator"], form["reviewer"], form["criteria"], form["limits"])}
         elif action == "clear-evaluation":
             update = {"clear_evaluation": True}
+        elif action == "declare-assistance":
+            update = {"assistance_declaration": {
+                "assistanceClass": form["assistance_class"],
+                "summary": form["assistance_summary"]}}
+        elif action == "clear-assistance-declaration":
+            update = {"clear_assistance_declaration": True}
         operations.update_attempt(self.root, self.attempt_path(ident), expected_revision=form["revision"],
                                   **self.options, **update)
         return "attempt/" + ident, "Attempt updated."

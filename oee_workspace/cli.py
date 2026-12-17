@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from . import operations as ops
-from .evidence import EvidenceIssue, incomplete, invalid
+from .evidence import ASSISTANCE_DECLARATION_CLASSES, EvidenceIssue, incomplete, invalid
 from .local import PublicationError
 from .study import StudyWorkspace
 
@@ -80,9 +80,25 @@ def resources_check(args) -> None:
     print("  This does not certify educational adequacy.")
 
 
+def declared_assistance(args) -> tuple[dict | None, bool]:
+    """Build the optional declaration from update/init flags (one owner of the rules)."""
+    clear = getattr(args, "clear_assistance_declaration", False)
+    if clear and (args.assistance_class is not None or args.assistance_summary is not None):
+        invalid("choose either an assistance class or clearing the assistance declaration",
+                "WSC011")
+    if args.assistance_summary is not None and args.assistance_class is None:
+        invalid("an assistance summary requires an assistance class", "WSC011")
+    if args.assistance_class is None:
+        return None, clear
+    return {"assistanceClass": args.assistance_class,
+            "summary": args.assistance_summary or ""}, False
+
+
 def evidence_init(args) -> None:
+    declaration, _ = declared_assistance(args)
     result = ops.create_attempt(args.dest, args.course, args.assessment,
                                 outcome_ids=args.outcome,
+                                assistance_declaration=declaration,
                                 lock=args.lock, store=args.store)
     print(f"Created a new unreviewed evidence attempt: {result['path'].as_posix()}")
     print(f"Source: {result['course']} @ {result['releaseId']}; assessment: {result['assessmentId']}")
@@ -99,6 +115,9 @@ def evidence_check(args) -> None:
     print(f"  Review: {report['review']['status']} "
           "(learner-reported; reviewer identity unverified)")
     print(f"  Reported decision: {report['review']['decision'] or 'unevaluated'}")
+    declaration = report["assistanceDeclaration"]
+    print(f"  Assistance declaration: "
+          f"{declaration['assistanceClass'] if declaration['declared'] else 'not declared'}")
     print("  Referenced outcomes: " + ", ".join(report["outcomeIds"]))
     if report["review"]["decision"] is not None:
         print("  Reported limitations: " + json.dumps(report["review"]["limitations"]))
@@ -145,6 +164,12 @@ def print_attempt(view: dict) -> None:
     if view["assistance"] is not None:
         assistance = view["assistance"]
         output.append(f"Assistance ({assistance['declaredMode']}): {assistance['summary']}")
+    declaration = view["assistanceDeclaration"]
+    if declaration is not None:
+        output.append(f"Assistance declaration ({declaration['assistanceClass']}): "
+                      f"{declaration['summary']}")
+    else:
+        output.append("Assistance declaration: not declared")
     if view["evaluation"] is not None:
         evaluation = view["evaluation"]
         output.extend([
@@ -174,10 +199,14 @@ def evidence_update(args) -> None:
         [("self-note", value) for value in args.note]
         + [("automated-check", value) for value in args.check_summary]
     )
+    declaration, clear_declaration = declared_assistance(args)
     print_attempt(ops.update_attempt(
         args.dest, args.path, expected_revision=args.revision, artifact_paths=args.artifact,
         observations=observations, outcome_ids=args.outcome, evaluation=report,
-        clear_evaluation=args.clear_evaluation, lock=args.lock, store=args.store,
+        clear_evaluation=args.clear_evaluation,
+        assistance_declaration=declaration,
+        clear_assistance_declaration=clear_declaration,
+        lock=args.lock, store=args.store,
     ))
 
 
@@ -387,6 +416,9 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
     init.add_argument("--course", required=True)
     init.add_argument("--assessment", required=True)
     init.add_argument("--outcome", action="append", help="outcome addressed by this attempt; repeat to select more")
+    init.add_argument("--assistance-class", choices=ASSISTANCE_DECLARATION_CLASSES,
+                      help="optional: declare the help used for this work")
+    init.add_argument("--assistance-summary", help="short note to go with the assistance declaration (at most 280 characters)")
     dest_option(init)
     init.set_defaults(run=evidence_init)
     ev_check = ev_cmds.add_parser("check", help="validate one local pinned attempt")
@@ -417,6 +449,11 @@ def parser(runtime: Path | None = None) -> argparse.ArgumentParser:
     decision = update.add_mutually_exclusive_group()
     decision.add_argument("--decision", choices=("met", "not-met", "insufficient"))
     decision.add_argument("--clear-evaluation", action="store_true")
+    update.add_argument("--assistance-class", choices=ASSISTANCE_DECLARATION_CLASSES,
+                        help="declare the help used for this work")
+    update.add_argument("--assistance-summary", help="short note to go with the assistance declaration (at most 280 characters)")
+    update.add_argument("--clear-assistance-declaration", action="store_true",
+                        help="remove the assistance declaration from this attempt")
     update.add_argument("--evaluator-kind", choices=("self", "human"))
     update.add_argument("--reviewer", help="label supplied for the reported evaluator")
     update.add_argument("--criteria-summary")

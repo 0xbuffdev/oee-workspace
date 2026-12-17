@@ -57,6 +57,9 @@
     "assistance": {
       "$ref": "#/$defs/assistance"
     },
+    "assistanceDeclaration": {
+      "$ref": "#/$defs/assistanceDeclaration"
+    },
     "evaluation": {
       "oneOf": [
         {
@@ -215,6 +218,29 @@
         "summary": {
           "type": "string",
           "maxLength": 2000
+        }
+      }
+    },
+    "assistanceDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assistanceClass",
+        "summary"
+      ],
+      "properties": {
+        "assistanceClass": {
+          "enum": [
+            "none",
+            "ai-assistant",
+            "human-collaborator",
+            "other-tool"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 280,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]*$"
         }
       }
     },

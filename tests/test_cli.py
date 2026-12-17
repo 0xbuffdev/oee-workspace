@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -214,6 +215,56 @@ class ReleaseCliTests(unittest.TestCase):
         code, _, _ = self.run_cli("export", *self.selection(), "--dest", str(self.root),
                                   "--attempt", attempt["attemptId"], "--output", output)
         self.assertEqual(code, 1)
+
+    def run_cli_buffered(self, *args):
+        # print_attempt writes bytes through sys.stdout.buffer, which a
+        # plain StringIO capture does not provide.
+        raw = io.BytesIO()
+        text = io.TextIOWrapper(raw, encoding="utf-8")
+        err = io.StringIO()
+        with redirect_stdout(text), redirect_stderr(err):
+            code = cli.main([*args])
+        text.flush()
+        text.detach()
+        return code, raw.getvalue().decode("utf-8"), err.getvalue()
+
+    def test_evidence_assistance_declaration_cli(self):
+        args = ("evidence", "init", *self.selection(), "--dest", str(self.root),
+                "--course", "SEF1", "--assessment", "SEF1-AS1",
+                "--assistance-class", "other-tool",
+                "--assistance-summary", "Used a spreadsheet for the trace.")
+        code, out, err = self.run_cli(*args)
+        self.assertEqual(code, 0, err)
+        attempts = sorted((self.root / "evidence/SEF/SEF1/SEF1-AS1").glob("*.json"))
+        attempt_path = attempts[0]
+        attempt = json.loads(attempt_path.read_text())
+        self.assertEqual(attempt["assistanceDeclaration"],
+                         {"assistanceClass": "other-tool",
+                          "summary": "Used a spreadsheet for the trace."})
+        code, out, err = self.run_cli("evidence", "check", *self.selection(),
+                                      "--dest", str(self.root), "--path", str(attempt_path))
+        self.assertEqual(code, 0, err)
+        self.assertIn("Assistance declaration: other-tool", out)
+        code, out, err = self.run_cli_buffered("evidence", "show", *self.selection(),
+                                               "--dest", str(self.root), "--path", str(attempt_path))
+        self.assertEqual(code, 0, err)
+        self.assertIn("Assistance declaration (other-tool): Used a spreadsheet", out)
+
+        # A summary without a class is rejected; clearing removes the object.
+        revision = sha256(attempt_path.read_bytes()).hexdigest()
+        code, out, err = self.run_cli_buffered("evidence", "update", *self.selection(),
+                                               "--dest", str(self.root), "--path", str(attempt_path),
+                                               "--revision", revision,
+                                               "--assistance-summary", "orphan note")
+        self.assertEqual(code, 1)
+        self.assertIn("assistance summary requires", err)
+        code, out, err = self.run_cli_buffered("evidence", "update", *self.selection(),
+                                      "--dest", str(self.root), "--path", str(attempt_path),
+                                      "--revision", revision,
+                                      "--clear-assistance-declaration")
+        self.assertEqual(code, 0, err)
+        self.assertIn("Assistance declaration: not declared", out)
+        self.assertNotIn("assistanceDeclaration", json.loads(attempt_path.read_text()))
 
     def test_status_preserves_mixed_evaluators_conflicts_and_disjoint_outcomes(self):
         export = valid_export()

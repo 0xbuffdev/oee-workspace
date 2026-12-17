@@ -114,6 +114,35 @@ class EvidenceSchemaTests(unittest.TestCase):
         record["assistance"] = {"declaredMode": "automatic-completion", "summary": ""}
         self.assertInvalid(record)
 
+    def test_assistance_declaration_guards(self):
+        # Each listed class (and a 280-character summary) is valid in both
+        # the Python validator and the JSON Schema (WSD-001 to WSD-003).
+        for klass in ("none", "ai-assistant", "human-collaborator", "other-tool"):
+            record = valid_attempt()
+            record["assistanceDeclaration"] = {"assistanceClass": klass,
+                                               "summary": "x" * 280}
+            with self.subTest(assistanceClass=klass):
+                self.assertEqual(record_shape(record), record)
+                if self.validator is not None:
+                    self.assertTrue(self.validator.is_valid(record))
+        for declaration in (
+            {"assistanceClass": "delegated", "summary": ""},
+            {"assistanceClass": "ai-assistant", "summary": "x" * 281},
+            {"assistanceClass": "ai-assistant", "summary": "bad\x07text"},
+            {"assistanceClass": "ai-assistant", "summary": "", "extra": 1},
+            {"assistanceClass": "ai-assistant"},
+            {"summary": ""},
+        ):
+            record = valid_attempt()
+            record["assistanceDeclaration"] = declaration
+            with self.subTest(declaration=declaration):
+                self.assertInvalid(record)
+                if self.validator is not None:
+                    self.assertFalse(self.validator.is_valid(record))
+        # Records without the object stay valid and unchanged (WSD-001).
+        record = valid_attempt()
+        self.assertNotIn("assistanceDeclaration", record_shape(record))
+
     def test_reviewer_status_not_granted_by_structural_validation(self):
         record = valid_attempt()
         record["evaluation"] = {

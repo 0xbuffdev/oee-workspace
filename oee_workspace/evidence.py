@@ -29,6 +29,8 @@ HASH = re.compile(r"[a-f0-9]{64}\Z")
 UTC = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z\Z")
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 MAX_RECORD_BYTES = 2_000_000
+ASSISTANCE_DECLARATION_CLASSES = ("none", "ai-assistant", "human-collaborator", "other-tool")
+ASSISTANCE_DECLARATION_SUMMARY_MAX = 280
 
 
 class EvidenceIssue(Exception):
@@ -109,7 +111,7 @@ def record_shape(record: dict) -> dict:
     required = {"schemaVersion", "attemptId", "recordedAt", "course",
                 "assessmentId", "outcomeIds", "artifacts", "observations",
                 "evaluation"}
-    record_obj(record, required | {"assistance"}, required, "record")
+    record_obj(record, required | {"assistance", "assistanceDeclaration"}, required, "record")
     if type(record["schemaVersion"]) is not int or record["schemaVersion"] != 2:
         invalid("only evidence schemaVersion 2 is supported", "WSE002")
     uuid4(record["attemptId"])
@@ -188,6 +190,19 @@ def record_shape(record: dict) -> dict:
             invalid("invalid assistance declaredMode")
         if type(assistance["summary"]) is not str or len(assistance["summary"]) > 2000:
             invalid("assistance summary must be at most 2000 characters")
+    if "assistanceDeclaration" in record:
+        declaration = record_obj(record["assistanceDeclaration"],
+                                 {"assistanceClass", "summary"},
+                                 {"assistanceClass", "summary"}, "assistanceDeclaration")
+        if declaration["assistanceClass"] not in ASSISTANCE_DECLARATION_CLASSES:
+            invalid("assistanceClass must be one of: "
+                    + ", ".join(ASSISTANCE_DECLARATION_CLASSES))
+        summary = declaration["summary"]
+        if type(summary) is not str or len(summary) > ASSISTANCE_DECLARATION_SUMMARY_MAX:
+            invalid("assistance declaration summary must be at most "
+                    f"{ASSISTANCE_DECLARATION_SUMMARY_MAX} characters")
+        if any(ord(char) < 32 or ord(char) == 127 for char in summary):
+            invalid("assistance declaration summary must not contain control characters")
 
     evaluation = record["evaluation"]
     if evaluation is not None:
@@ -350,6 +365,15 @@ def resolve_lock(root: Path, override: Path | None = None) -> Path:
     return override
 
 
+def assistance_declaration_state(record: dict) -> dict:
+    """Learner-declared assistance context. Absence means not declared, never none."""
+    declaration = record.get("assistanceDeclaration")
+    if declaration is None:
+        return {"declared": False, "assistanceClass": None, "summary": None}
+    return {"declared": True, "assistanceClass": declaration["assistanceClass"],
+            "summary": declaration["summary"]}
+
+
 def review_state(record: dict) -> dict:
     evaluation = record["evaluation"]
     if evaluation is None:
@@ -428,7 +452,7 @@ class EvidenceService:
                   "course": None, "releaseId": None, "manifestSha256": None, "assessmentId": None,
                   "review": None, "findings": [], "sourceValidated": False,
                   "outcomeIds": [], "artifactCount": None, "observationCount": None,
-                  "recordedAt": None}
+                  "assistanceDeclaration": None, "recordedAt": None}
         # Preserve a diagnostic locator even when a canonical record is malformed.
         requested = Path(path)
         try:
@@ -448,6 +472,7 @@ class EvidenceService:
                            "review": review_state(record),
                            "outcomeIds": list(record["outcomeIds"]),
                            "artifactCount": len(record["artifacts"]),
+                           "assistanceDeclaration": assistance_declaration_state(record),
                            "observationCount": len(record["observations"])})
             self.validate_source(record, rel, check_duplicates=check_duplicates)
             result["sourceValidated"] = True
