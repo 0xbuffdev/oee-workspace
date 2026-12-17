@@ -9,7 +9,7 @@ OEE Workspace is a local study app for [Open Engineering Education](https://gith
 
 The [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) has 76 courses across five programs. Setup checks the curriculum files before it installs them. After setup you can study offline. Links to websites in the lessons still need an internet connection.
 
-<img width="1899" height="978" alt="Workspace home page with the course list, a resume panel, and study folder settings" src="https://github.com/user-attachments/assets/2cbc4983-ec9c-4fc6-ae9f-c5092eed2f00" />
+<img width="1918" height="975" alt="Workspace home page with the course list, a resume panel, and study folder settings" src="https://github.com/user-attachments/assets/9abdb897-2743-4361-8675-3e7c1d13564e" />
 
 ## What you can do
 
