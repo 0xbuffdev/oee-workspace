@@ -5,100 +5,105 @@
 
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/christophersesugh)
 
-Study [Open Engineering Education](https://github.com/0xbuffdev/open-engineering-education) in your browser. Workspace saves your place, notes and practice attempts in a folder on your computer. It's free to use. You don't need an account, Git or a paid textbook.
+OEE Workspace is a local study app for [Open Engineering Education](https://github.com/0xbuffdev/open-engineering-education). You read the signed curriculum in your browser. Workspace saves your place, your notes, and your practice attempts in a folder on your own computer, so you can stop and pick up where you left off. It is free to use, and you do not need an account, Git, or a paid textbook.
 
-The [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) includes 76 courses across five programs. After setup, you can study offline. Links to websites still need an internet connection.
+The [signed curriculum](https://github.com/0xbuffdev/open-engineering-education/releases/tag/curriculum-2026.12.1) has 76 courses across five programs. Setup checks the curriculum files before it installs them. After setup you can study offline. Links to websites in the lessons still need an internet connection.
 
-## Get started
+<img width="1899" height="978" alt="Workspace home page with the course list, a resume panel, and study folder settings" src="https://github.com/user-attachments/assets/2cbc4983-ec9c-4fc6-ae9f-c5092eed2f00" />
 
-Already installed? Type `oee-workspace` in a terminal and press Enter. Workspace reopens your last study folder or [asks you to choose one](#open-workspace-in-your-browser). If your terminal can't find the command, [check your PATH](docs/VERIFIED-SETUP.md#use-a-temporary-path).
+## What you can do
 
-### Install once
+- Read courses in program order, with lesson objectives, prerequisites, and assessment requirements from the signed release.
+- Save your place with **Set as current topic**, then mark a topic as studied when you finish it.
+- Write notes in Markdown and link them to a course or a topic. Your files stay in your study folder.
+- Record practice attempts for assessments, and export only the records you select as JSON.
+- Stop the session and restart later. Workspace reopens your last topic.
 
-Use the single file `oee-workspace-setup.pyz`. If you're joining a [practice session](docs/NOVICE-PROTOCOL.md), ask the person running it for a verified copy.
+Workspace records your study activity and any review you report. It does not grade your work or issue a certificate.
 
-The [public releases](https://github.com/0xbuffdev/oee-workspace/releases) don't include the installer yet. You can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) or [check the release status](docs/WORKSPACE-READINESS.md). Contributors can [build the installer from source](scripts/README.md#build-the-installer).
+## Status
 
-1. [Check that you have Python 3.11](docs/VERIFIED-SETUP.md#what-you-need) with `pip` and `venv`. You can keep other versions of Python installed.
-2. Save the installer in **Downloads**. Leave it as a single file. [Open a terminal in that folder](docs/VERIFIED-SETUP.md#open-a-terminal-in-downloads) and [check the file](docs/VERIFIED-SETUP.md#check-the-installer).
-3. Connect to the internet. Copy the command for your system into the terminal and press Enter. If your study computer is offline, use the [offline instructions](docs/VERIFIED-SETUP.md#offline-acquisition-and-installation) instead.
+Workspace is in practice sessions now, and public releases do not include the installer yet. If you are joining a [practice session](docs/NOVICE-PROTOCOL.md), ask the person running it for a verified copy of `oee-workspace-setup.pyz`. You can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) today, and [check the release status](docs/WORKSPACE-READINESS.md) for what still needs to happen before publication. Contributors can [build the installer from source](scripts/README.md#build-the-installer).
 
-#### Windows PowerShell
+## Install once
+
+You need Python 3.11 with `pip` and `venv`. Other Python versions can stay installed. [Check what you need](docs/VERIFIED-SETUP.md#what-you-need), including the [supported computers](docs/VERIFIED-SETUP.md#supported-computers).
+
+1. Save `oee-workspace-setup.pyz` in Downloads and leave it as one file.
+2. [Open a terminal in that folder](docs/VERIFIED-SETUP.md#open-a-terminal-in-downloads) and [check the installer file](docs/VERIFIED-SETUP.md#check-the-installer).
+3. Connect to the internet and run the command for your system. On an offline study computer, follow the [offline instructions](docs/VERIFIED-SETUP.md#offline-acquisition-and-installation) instead.
+
+### Windows PowerShell
 
 ```powershell
 py -3.11 -I oee-workspace-setup.pyz
 ```
 
-#### Linux or macOS
+### Linux or macOS
 
 ```sh
 python3.11 -I oee-workspace-setup.pyz
 ```
 
-Setup downloads and checks the curriculum. When you see **Workspace is ready**, press Enter at each question to accept the defaults.
+Setup downloads the curriculum and checks its signature. When you see **Workspace is ready**, press Enter at each prompt to accept the defaults. During setup you can add the `oee-workspace` command to your user PATH, add a shortcut to that command in your Start menu or applications menu and on your Desktop where a Desktop folder exists, and open Workspace right away. On macOS the shortcut is an `OEE Workspace.app` in your Applications folder.
 
-- **Add oee-workspace to your user PATH** lets you start Workspace from any folder.
-- **Add OEE Workspace to your Start/applications menu and Desktop** creates a shortcut to the `oee-workspace` command: the Start menu on Windows, the applications menu on Linux, and an `OEE Workspace.app` in your Applications folder on macOS. Windows and Linux also get a Desktop copy when a Desktop folder exists.
-- **Open Workspace now** takes you straight to the study folder prompt.
+Keep Python 3.11 installed after setup. You can move or delete the downloaded installer. If you said no to opening Workspace during setup, [start it from the terminal](#stop-and-come-back-later) instead.
 
-Keep Python 3.11 installed. You can move or delete the downloaded installer. If you answered no to **Open Workspace now**, [start Workspace from the terminal](#stop-and-come-back-later).
+Already installed? Run `oee-workspace` in any terminal to reopen your last study folder or [choose a folder](#open-workspace-in-your-browser). If the terminal cannot find the command, [check your PATH](docs/VERIFIED-SETUP.md#use-a-temporary-path).
 
-### Open Workspace in your browser
+## Open Workspace in your browser
 
-1. At **Choose a study folder**, type `1` and press Enter to create a folder. Choose `2` if you want to open a folder you created with Workspace earlier.
-2. At **Folder path (without quotes)**, press Enter to use the default `~/OEE Study` folder, or enter a new name such as `~/my-study` or the path to your existing study folder. The `~` stands for your home folder.
-3. Leave the terminal open. It runs Workspace on your computer. If your browser doesn't open, copy the full **Workspace URL** from the terminal into the browser's address bar.
+1. At **Choose a study folder**, type `1` and press Enter to create a folder. Type `2` to open a folder you created earlier.
+2. At **Folder path (without quotes)**, press Enter for the default `~/OEE Study` folder, or type a new name such as `~/my-study` or the path to an existing study folder. The `~` stands for your home folder.
+3. Leave the terminal open. It runs Workspace on your computer. If the browser does not open, copy the full **Workspace URL** from the terminal into your browser address bar.
 4. Copy the **One-time Workspace code** into the browser and choose **Open Workspace**. The code expires after five minutes. [Get a new code](docs/VERIFIED-SETUP.md#if-the-browser-wont-open-or-the-code-expires) if you need one.
 
 ### Try your first lesson
 
 1. On **Home**, choose **Start SEF1 1.1** under **Where to start**.
-2. Read the objective and choose **Set as current topic** to save your place. If you see “No public resource map” under the optional readings, continue with the [course text](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md).
-3. Open **Notes** and choose **New note**. Enter `first.md` as the filename. In the text box, write a question such as “How can a computer store a number?” Choose **Create note**.
-4. Choose **Link to SEF1 1.1**. Look for `notes/first.md` under **Linked local files** on the lesson page.
-5. When you've studied the topic, choose **Record study activity**. Linking a note and recording activity are separate steps.
+2. Read the objective and choose **Set as current topic** to save your place. SEF1 has no active reading plan yet, so the lesson page says "No public resource map exists for this course." Use the [course text](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for now. The [optional reading plan](resources/README.md) appears here after independent review.
+3. Open **Notes** and choose **New note**. Enter `first.md` as the filename and write a question in the text box, for example "How can a computer store a number?" Choose **Create note**.
+4. Choose **Link to SEF1 1.1**. You will find `notes/first.md` under "Files linked to this topic" on the lesson page.
+5. When you finish the topic, choose **Mark as studied**. Linking a note and marking a topic as studied are two separate steps.
 
-<img width="1899" height="978" alt="workspace" src="https://github.com/user-attachments/assets/2cbc4983-ec9c-4fc6-ae9f-c5092eed2f00" />
+## Stop and come back later
 
-### Stop and come back later
+Save your edits, then choose **Home**, open **Workspace settings**, and choose **Stop this session**. Closing the browser tab on its own can leave Workspace running in the terminal.
 
-Save any edits, then choose **Home → Workspace settings → Stop Workspace**. Closing the browser tab alone can leave Workspace running.
+After you install Workspace for the first time, open a new terminal on Linux or macOS before you start it again. On Windows, sign out and back in to refresh your PATH, or [use the command in your current terminal](docs/VERIFIED-SETUP.md#use-a-temporary-path).
 
-After installing for the first time, open a new terminal on Linux or macOS. On Windows, sign out and back in to refresh your user Path, or [use the command in your current terminal](docs/VERIFIED-SETUP.md#use-a-temporary-path).
-
-To start another session, run this command from any folder.
+To start again from any folder, run:
 
 ```sh
 oee-workspace
 ```
 
-Workspace reopens your last study folder. Enter the new code in the browser. On **Home**, choose **Resume From Bits to Computers** to return to the lesson you saved. If you declined **Open Workspace now** during setup, the command takes you to the folder prompt first.
+Workspace reopens your last study folder and prints a new one-time code. Enter the code, then choose your saved lesson under **Resume study** on **Home**. If you declined to open Workspace during setup, the command takes you to the folder prompt first.
 
-### Choose a course
+## Choose a course
 
-Browse [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum) and pick a course that fits your current experience.
+Browse [curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum) and pick a course that fits your experience.
 
-- **Starting out?** Begin with [SEF1: Demystifying the Computer System](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and follow the [Foundations study order](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/README.md).
-- **Already an engineer?** Choose a course from [Application Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/APP), [Systems Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SYS), [AI Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/AI), or [Security Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEC). Check the course's prerequisites before starting.
+If you are starting out, begin with [SEF1: Demystifying the Computer System](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) and follow the [Foundations study order](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/README.md).
 
-The course outcomes describe what you'll learn to do. Each assessment explains how to show that you can do it. In SEF1, the final assessment asks you to connect a historical change to your own machine diagram or trace. You can study the course and record your work while the [optional reading plan](resources/README.md) awaits independent review.
+If you already work as an engineer, choose a course from [Application Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/APP), [Systems Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SYS), [AI Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/AI), or [Security Engineering](https://github.com/0xbuffdev/open-engineering-education/tree/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEC). Read the course prerequisites before you start.
+
+Course outcomes say what you will learn to do. Each assessment explains how to show that you can do it. The final SEF1 assessment asks you to connect a historical change to a diagram or trace of your own machine.
 
 ## Find your work
 
-Open **Home → Workspace settings** to see the full path to your study folder. Keep `oee-curriculum.lock.json` with your work. It tells Workspace which curriculum version you used. [Back up the entire folder](docs/VERIFIED-SETUP.md#back-up-and-recover-your-work) so you can restore everything together.
+**Home**, then **Workspace settings**, shows your study folder path, your course version, and the course files check (SHA-256). Keep `oee-curriculum.lock.json` in your study folder. It records which curriculum version you used. [Back up the whole folder](docs/VERIFIED-SETUP.md#back-up-and-recover-your-work) so you can restore your work together.
 
-| I want to… | Where to start |
+| I want to... | Where to start |
 | --- | --- |
-| Find my last topic | Choose **Home**. For a longer journal, copy the [progress log](progress.md). |
+| Find my last topic | Choose **Home**. For a longer record, see the [progress log](progress.md). |
 | Record an explanation | Use **Notes** or open the [notes guide](notes/README.md). |
-| Organize practice | See [exercises](exercises/README.md), [labs](labs/README.md) and [projects](projects/README.md). |
+| Organize practice | See [exercises](exercises/README.md), [labs](labs/README.md), and [projects](projects/README.md). |
 | Document an assessment | Open the assessment in the course outline. Follow the [evidence guide](evidence/README.md) to record and export selected attempts. |
 
-Workspace records what you did and any review you report. It cannot grade your work or issue a certificate.
+## Commands
 
-## Use the terminal
-
-For everyday study, `oee-workspace` is enough. Use these commands if you want to change folders or manage the installation.
+Day to day, `oee-workspace` is enough. Use the other commands to change folders or manage the installation.
 
 | Command | Result |
 | --- | --- |
@@ -109,17 +114,23 @@ For everyday study, `oee-workspace` is enough. Use these commands if you want to
 | `oee-workspace update` | Install a [verified replacement](docs/VERIFIED-SETUP.md#update-workspace) you choose |
 | `oee-workspace uninstall` | Remove the application after confirmation and keep your study folders |
 | `oee-workspace doctor` | Check the installed curriculum offline |
-| `oee-workspace --version` | Show the source build, Toolkit and curriculum versions |
+| `oee-workspace --version` | Show the source build, Toolkit, and curriculum versions |
 | `oee-workspace --help` | List the commands |
 
-See the [command guide](docs/CLI-SETUP.md) for course folders, notes and assessment records.
+See the [command guide](docs/CLI-SETUP.md) for course folders, notes, and assessment records.
 
-## Need help?
+## Help
 
-See the [setup guide](docs/VERIFIED-SETUP.md) or [look up a common problem](docs/VERIFIED-SETUP.md#if-you-get-stuck). For a bug, [open an issue](https://github.com/0xbuffdev/oee-workspace/issues) with your operating system, Workspace version and a short example. Leave out your local address, one-time code, private files and assessment records. [Report security concerns privately](SECURITY.md).
+For setup trouble, see the [setup guide](docs/VERIFIED-SETUP.md) or [look up a common problem](docs/VERIFIED-SETUP.md#if-you-get-stuck).
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) to help improve Workspace. Send changes to lessons and assessment requirements to the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
+Found a bug? [Open an issue](https://github.com/0xbuffdev/oee-workspace/issues) with your operating system, your Workspace version, and a short example. Leave out your local address, one-time code, private files, and assessment records. [Report security concerns privately](SECURITY.md).
+
+Want to improve Workspace? Read [CONTRIBUTING.md](CONTRIBUTING.md). Send changes to lessons and assessment requirements to the [OEE curriculum repository](https://github.com/0xbuffdev/open-engineering-education).
 
 ## Support OEE
 
-[GitHub Sponsors](https://github.com/sponsors/christophersesugh) helps fund maintenance of Workspace, its resources and the curriculum. Sponsorship is optional.
+[GitHub Sponsors](https://github.com/sponsors/christophersesugh) funds maintenance of Workspace, its resources, and the curriculum. Sponsoring is optional.
+
+## License
+
+Workspace documentation is under [CC BY 4.0](LICENSE). Scripts and templates are under [MIT](LICENSE-MIT).
