@@ -1027,6 +1027,38 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn(f'value="{second_id}"', history)
         self.assertEqual(json.loads(archived.read_text())["course"]["releaseId"], "2026.10.1")
 
+    def test_attempt_assistance_declaration(self):
+        first = self.submit("start-attempt", course="SEF1", assessment="SEF1-AS1")
+        attempt_id = first[1]["Location"].rsplit("/", 1)[1]
+        page = self.follow(first)
+        # Absence reads as not declared, with the distinction stated (WSD-004).
+        self.assertIn("Help you used", page)
+        self.assertIn("Not declared yet", page)
+        self.assertIn("does not mean no help was used", page.lower())
+
+        # Oversize summary is rejected with the limit named (WSD-003).
+        status, _, _ = self.submit("declare-assistance", attempt=attempt_id,
+                                   revision=self.revision(page), assistance_class="ai-assistant",
+                                   assistance_summary="x" * 281)
+        self.assertEqual(status, 422)
+
+        declared = self.follow(self.submit(
+            "declare-assistance", attempt=attempt_id, revision=self.revision(page),
+            assistance_class="ai-assistant",
+            assistance_summary="Used a chat assistant to explain the trace."))
+        self.assertIn("You reported:", declared)
+        self.assertIn("AI assistant", declared)
+        self.assertIn("Used a chat assistant to explain the trace.", declared)
+        # The declaration does not change the reported evaluation state (WSD-005).
+        self.assertIn("Not evaluated yet", declared)
+
+        cleared = self.follow(self.submit(
+            "clear-assistance-declaration", attempt=attempt_id,
+            revision=self.revision(declared)))
+        self.assertIn("Not declared yet", cleared)
+        stored = json.loads(next(self.root.rglob(attempt_id + ".json")).read_text())
+        self.assertNotIn("assistanceDeclaration", stored)
+
 
 @unittest.skipUnless(os.environ.get("OEE_BROWSER_TEST_RUNTIME"), "requires the installed official runtime")
 class InstalledCommandTests(unittest.TestCase):

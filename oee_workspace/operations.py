@@ -333,6 +333,7 @@ def utc_now() -> str:
 
 def create_attempt(root: Path, course: str, assessment_id: str, *,
                    outcome_ids: Sequence[str] | None = None,
+                   assistance_declaration: dict | None = None,
                    lock: Path | None = None, store: Path | None = None) -> dict:
     """Create a new source-bound unevaluated attempt; never edit a prior one."""
     root = learner_root(root)
@@ -364,6 +365,8 @@ def create_attempt(root: Path, course: str, assessment_id: str, *,
         "outcomeIds": list(assessment["outcomeIds"] if outcome_ids is None else outcome_ids),
         "artifacts": [], "observations": [], "evaluation": None,
     }
+    if assistance_declaration is not None:
+        payload["assistanceDeclaration"] = dict(assistance_declaration)
     record_shape(payload)
     relative = (Path("evidence") / program / code / assessment_id /
                 f"{ident}.json")
@@ -404,7 +407,9 @@ def attempt_view(record: dict, relative: Path, raw: bytes, assessment: dict) -> 
         "source": record["course"], "assessmentId": record["assessmentId"],
         "outcomeIds": record["outcomeIds"], "assessmentOutcomeIds": assessment["outcomeIds"],
         "artifacts": record["artifacts"], "observations": record["observations"],
-        "assistance": record.get("assistance"), "evaluation": record["evaluation"],
+        "assistance": record.get("assistance"),
+        "assistanceDeclaration": record.get("assistanceDeclaration"),
+        "evaluation": record["evaluation"],
         "review": review_state(record),
         "evaluationState": f"reported-{decision}" if decision else "unevaluated",
     }
@@ -425,14 +430,20 @@ def update_attempt(root: Path, path: Path, *, expected_revision: str,
                    observations: Sequence[tuple[str, str]] = (),
                    outcome_ids: Sequence[str] | None = None,
                    evaluation: ReportedEvaluation | None = None,
-                   clear_evaluation: bool = False, lock: Path | None = None,
-                   store: Path | None = None) -> dict:
+                   clear_evaluation: bool = False,
+                   assistance_declaration: dict | None = None,
+                   clear_assistance_declaration: bool = False,
+                   lock: Path | None = None, store: Path | None = None) -> dict:
     """Apply an explicit edit to a single verified learner-owned attempt."""
     if type(expected_revision) is not str or not HASH.fullmatch(expected_revision):
         invalid("provide the revision shown when opening the attempt", "WSC011")
     if evaluation is not None and clear_evaluation:
         invalid("choose either a reported evaluation or clearing the evaluation", "WSC011")
-    if not (artifact_paths or observations or outcome_ids is not None or evaluation or clear_evaluation):
+    if assistance_declaration is not None and clear_assistance_declaration:
+        invalid("choose either an assistance declaration or clearing the declaration", "WSC011")
+    if not (artifact_paths or observations or outcome_ids is not None or evaluation
+            or clear_evaluation or assistance_declaration is not None
+            or clear_assistance_declaration):
         invalid("provide at least one attempt edit", "WSC011")
 
     service = EvidenceService(learner_root(root), lock, store)
@@ -447,6 +458,10 @@ def update_attempt(root: Path, path: Path, *, expected_revision: str,
         record["evaluation"] = evaluation.record()
     elif clear_evaluation:
         record["evaluation"] = None
+    if assistance_declaration is not None:
+        record["assistanceDeclaration"] = dict(assistance_declaration)
+    elif clear_assistance_declaration:
+        record.pop("assistanceDeclaration", None)
 
     record["observations"].extend({"kind": kind, "summary": summary}
                                   for kind, summary in observations)

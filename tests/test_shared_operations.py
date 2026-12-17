@@ -114,6 +114,62 @@ class SharedOperationsTests(unittest.TestCase):
         for key in ("attemptId", "recordedAt", "course", "assessmentId", "assistance"):
             self.assertEqual(after[key], original[key])
 
+    def test_assistance_declaration_round_trips_and_exports_selectively(self):
+        # Absence is not declared, never "none" (WSD-004).
+        relative = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        filename = self.root / relative
+        view = ops.read_attempt(self.root, relative)
+        self.assertIsNone(view["assistanceDeclaration"])
+        report = ops.check_attempt(self.root, relative)
+        self.assertEqual(report["assistanceDeclaration"],
+                         {"declared": False, "assistanceClass": None, "summary": None})
+
+        # Declaring connects no authority effect: review projection is unchanged (WSD-005).
+        view = ops.update_attempt(
+            self.root, relative, expected_revision=view["revision"],
+            assistance_declaration={"assistanceClass": "ai-assistant",
+                                    "summary": "Used a chat assistant for the trace."})
+        self.assertEqual(view["assistanceDeclaration"],
+                         {"assistanceClass": "ai-assistant",
+                          "summary": "Used a chat assistant for the trace."})
+        self.assertEqual(view["evaluationState"], "unevaluated")
+        self.assertEqual(view["review"], report["review"])
+        report = ops.check_attempt(self.root, relative)
+        self.assertTrue(report["assistanceDeclaration"]["declared"])
+
+        # Oversize text and class+clear together are rejected without a write (WSD-002/3).
+        before = filename.read_bytes()
+        with self.assertRaisesRegex(ev.EvidenceIssue, "280"):
+            ops.update_attempt(self.root, relative, expected_revision=view["revision"],
+                               assistance_declaration={"assistanceClass": "none",
+                                                       "summary": "x" * 281})
+        with self.assertRaisesRegex(ev.EvidenceIssue, "clearing"):
+            ops.update_attempt(self.root, relative, expected_revision=view["revision"],
+                               assistance_declaration={"assistanceClass": "none", "summary": ""},
+                               clear_assistance_declaration=True)
+        self.assertEqual(filename.read_bytes(), before)
+
+        # Export travels only with the selected record (WSD-006).
+        other = ops.create_attempt(
+            self.root, "SEF1", "SEF1-AS1",
+            assistance_declaration={"assistanceClass": "none", "summary": ""})["path"]
+        plain = ops.create_attempt(self.root, "SEF1", "SEF1-AS1")["path"]
+        for ident, expect_declaration in ((relative.stem, True), (plain.stem, False)):
+            output = Path(f"exports/{ident[:8]}.json")
+            ops.export_attempts(self.root, [ident], output)
+            package = json.loads((self.root / output).read_text(encoding="utf-8"))
+            stored = package["records"][0]["attempt"]
+            self.assertEqual("assistanceDeclaration" in stored, expect_declaration)
+        declared_view = ops.read_attempt(self.root, other)
+        self.assertEqual(declared_view["assistanceDeclaration"],
+                         {"assistanceClass": "none", "summary": ""})
+
+        # Clearing removes the object; the record stays valid (WSD-001).
+        view = ops.update_attempt(self.root, relative, expected_revision=view["revision"],
+                                  clear_assistance_declaration=True)
+        self.assertIsNone(view["assistanceDeclaration"])
+        self.assertNotIn("assistanceDeclaration", json.loads(filename.read_bytes()))
+
     def test_attempt_evaluation_declares_scope_and_remains_explicit(self):
         export = valid_export()
         second = {**export["outcomes"][0], "id": "SEF1-O2"}

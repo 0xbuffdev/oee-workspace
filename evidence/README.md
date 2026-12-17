@@ -19,6 +19,16 @@ An attempt is a record of one try at an assessment. You can save your work befor
 
 The JSON file contains your selected records, including your observations and references to local files. Workspace uploads nothing. Share supporting files separately if a reviewer needs them.
 
+## Say if you used help for an attempt
+
+You can say whether you used help from another person or from a tool, including an AI assistant, to do the work in an attempt. This is optional. On the attempt page, use **Help you used**. Choose **No help used**, **AI assistant**, **Help from another person**, or **Another tool**, and add a short note if you want to. You may name a tool. You do not have to name a provider, model, or version. The note can be at most 280 characters.
+
+In a terminal, add `--assistance-class` and `--assistance-summary` to `evidence init` or `evidence update`. Use `--clear-assistance-declaration` with `evidence update` to remove what you saved.
+
+Workspace shows your declaration as your own report. It cannot check whether the help was used, and the declaration does not change the evaluation on the attempt. If you do not declare anything, the attempt reads **Not declared yet**. That does not mean no help was used. Only a declaration of **No help used** says that.
+
+The declaration stays in your study folder. It travels in an export only when you select that attempt.
+
 ## Read the assessment requirements
 
 The [OEE Evidence Rules](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/spec/evidence-rules.md) and the signed course define the requirements. The **Manual review required** notice means you need to read the full course, its shared rules and any linked briefs. For this release, Toolkit 0.3.0 provides the source documents without highlighting which lines apply.
