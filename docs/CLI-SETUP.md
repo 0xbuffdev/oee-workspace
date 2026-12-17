@@ -95,4 +95,6 @@ oee-workspace evidence update --path ATTEMPT_PATH --dest . --revision REVISION -
 
 Each attempt has its own revision. Use the one from `evidence show` here. Attach only work that supports your attempt and replace the sample observation with what you saw. Repeat `--outcome` to select the outcomes you addressed. Use `oee-workspace evidence update --help` for evaluation fields.
 
+To say what help you used for the work, add `--assistance-class` to `evidence init` or `evidence update`. The class is `none`, `ai-assistant`, `human-collaborator`, or `other-tool`. `--assistance-summary` adds a short note of at most 280 characters. `--clear-assistance-declaration` removes a saved declaration. See [Say if you used help](../evidence/README.md#say-if-you-used-help-for-an-attempt).
+
 See the [evidence guide](../evidence/README.md) to check an attempt, read its status or export it for review.
