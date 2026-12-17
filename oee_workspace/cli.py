@@ -272,7 +272,7 @@ def open_workspace(args) -> None:
 
     def announce(url, code):
         print(f"Workspace URL: {url}", flush=True)
-        print("Use Stop Workspace or Ctrl+C to close this session.", flush=True)
+        print("Use Stop this session or Ctrl+C to close this session.", flush=True)
         print(f"One-time Workspace code: {code}", file=sys.stderr, flush=True)
 
     def on_ready(root):

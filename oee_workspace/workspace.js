@@ -221,6 +221,7 @@
       current.replaceWith(node);
     });
     initToasts();
+    initMobileMenu();
     document.title = sourceDoc.title;
     const theme = sourceDoc.documentElement.getAttribute("data-theme");
     if (theme) {
@@ -285,6 +286,21 @@
 
   function initToasts() {
     document.querySelectorAll(".oee-toast").forEach(armToast);
+  }
+
+  function initMobileMenu() {
+    const menu = document.getElementById("oee-mobile-menu");
+    const button = document.querySelector('button[popovertarget="oee-mobile-menu"]');
+    if (!menu || !button || menu.dataset.oeeArmed) {
+      return;
+    }
+    menu.dataset.oeeArmed = "1";
+    const sync = function () {
+      button.setAttribute("aria-expanded",
+        menu.matches(":popover-open") ? "true" : "false");
+    };
+    menu.addEventListener("toggle", sync);
+    sync();
   }
 
   function announce(text) {
@@ -610,6 +626,7 @@
   });
 
   initToasts();
+  initMobileMenu();
 
   document.addEventListener("submit", function (event) {
     const form = event.target;

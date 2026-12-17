@@ -618,7 +618,7 @@ class Browser:
             f'{theme_icon}<span class="hidden sm:inline font-medium">{esc(theme_label)}</span></button></form>'
             '<button type="button" popovertarget="oee-mobile-menu" '
             'class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md border cursor-pointer oee-surface oee-text" '
-            'aria-label="Navigation menu">'
+            'aria-label="Navigation menu" aria-expanded="false" aria-controls="oee-mobile-menu">'
             f'{icon("menu", 16)}</button>'
             '</div></div>'
             '<div id="oee-mobile-menu" popover class="oee-menu-pop oee-surface">'
