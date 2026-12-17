@@ -20,7 +20,7 @@ For Software Engineering Foundations, use the [beginner resource standard](edito
 
 A reviewer should confirm the cited edition and section against a publisher or the material itself, map recommendations to the released course's actual lessons and outcomes, and record gaps and access limits. Preserve free alternatives where possible. Mark recommendations as reviewed only after that work is complete.
 
-Missing or stale maps cannot be silently attached. The course generator still creates study folders when no approved map exists.
+If no approved map exists, Workspace leaves the course without a reading plan. The course generator still creates study folders.
 
 From the application folder, use the [development checks](../CONTRIBUTING.md#run-checks-locally) to validate the catalogue and generated guides. With Workspace installed, check the current SEF1 draft against the signed course.
 

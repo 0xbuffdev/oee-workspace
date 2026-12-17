@@ -23,7 +23,11 @@ Workspace records your study activity and any review you report. It does not gra
 
 ## Status
 
-Workspace is in practice sessions now, and public releases do not include the installer yet. If you are joining a [practice session](docs/NOVICE-PROTOCOL.md), ask the person running it for a verified copy of `oee-workspace-setup.pyz`. You can [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) today, and [check the release status](docs/WORKSPACE-READINESS.md) for what still needs to happen before publication. Contributors can [build the installer from source](scripts/README.md#build-the-installer).
+The v0.2.0 release includes the installer. Download `oee-workspace-setup.pyz` from the [release page](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.2.0) and follow [Install once](#install-once).
+
+If you are joining a [practice session](docs/NOVICE-PROTOCOL.md), the person running it may also give you a verified copy. You can also [read the first course online](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) without installing anything. The [release status](docs/WORKSPACE-READINESS.md) page lists the checks that are still in progress, including beginner trials and an independent accessibility review.
+
+Contributors can [build the installer from source](scripts/README.md#build-the-installer).
 
 ## Install once
 
@@ -45,7 +49,9 @@ py -3.11 -I oee-workspace-setup.pyz
 python3.11 -I oee-workspace-setup.pyz
 ```
 
-Setup downloads the curriculum and checks its signature. When you see **Workspace is ready**, press Enter at each prompt to accept the defaults. During setup you can add the `oee-workspace` command to your user PATH, add a shortcut to that command in your Start menu or applications menu and on your Desktop where a Desktop folder exists, and open Workspace right away. On macOS the shortcut is an `OEE Workspace.app` in your Applications folder.
+Setup downloads the curriculum and checks its signature. When you see **Workspace is ready**, press Enter at each prompt to accept the defaults.
+
+Setup also asks whether you want three things. You can add the `oee-workspace` command to your user PATH, so your terminal can find it from any folder. You can add a shortcut. On Windows it goes in the Start menu. On Linux it goes in the applications menu. On macOS it is an `OEE Workspace.app` in your Applications folder. Where a Desktop folder exists, you also get a Desktop shortcut. And you can open Workspace as soon as setup finishes.
 
 Keep Python 3.11 installed after setup. You can move or delete the downloaded installer. If you said no to opening Workspace during setup, [start it from the terminal](#stop-and-come-back-later) instead.
 

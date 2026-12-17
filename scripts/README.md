@@ -1,6 +1,6 @@
 # Workspace maintenance tools
 
-For study, [install Workspace](../README.md#get-started) and run `oee-workspace`. These scripts support installation, source verification, editorial review and testing. Run them from the application directory.
+For study, [install Workspace](../README.md#install-once) and run `oee-workspace`. These scripts support installation, source verification, editorial review and testing. Run them from the application directory.
 
 ## Scripts at a glance
 
@@ -32,7 +32,9 @@ python3.11 -m zipfile -l ../oee-workspace-setup.pyz
 
 The build reads tracked application files, the two locks, dependency requirements, templates, catalogue and notices. It normalizes line endings and ZIP metadata. It excludes learner folders, drafts, tests, keys and runtime binaries. Review the contents and compare the printed SHA-256 with a separate build from the same revision. An internal manifest detects damaged members. Authenticate the entire archive separately before running it.
 
-Follow [verified setup](../docs/VERIFIED-SETUP.md) in a clean test account. Set `OEE_INSTALLER_ASSETS` to the absolute path of a verified `assets` folder to include full offline lifecycle tests. The official workflow compares installer digests across runner systems. It publishes only test reports. A release requires separate approval.
+Follow [verified setup](../docs/VERIFIED-SETUP.md) in a clean test account. Set `OEE_INSTALLER_ASSETS` to the absolute path of a verified `assets` folder to include full offline lifecycle tests. The official workflow compares installer digests across runner systems. It publishes only test reports.
+
+It does not publish the installer. The steward publishes releases separately. The first published installer is on the [v0.2.0 release page](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.2.0).
 
 ## Validate repository contracts
 

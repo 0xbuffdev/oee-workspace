@@ -1,6 +1,6 @@
 # Install and run Workspace
 
-For your first session, follow [Get started](../README.md#get-started). If your study computer has no internet connection, you can [prepare the files on another computer](#offline-acquisition-and-installation). If Workspace is already installed, [open a session](#open-a-local-session) or [troubleshoot a problem](#if-you-get-stuck).
+For your first session, follow [Install once](../README.md#install-once). If your study computer has no internet connection, you can [prepare the files on another computer](#offline-acquisition-and-installation). If Workspace is already installed, [open a session](#open-a-local-session) or [troubleshoot a problem](#if-you-get-stuck).
 
 ## What you need
 
@@ -38,7 +38,9 @@ Look for `oee-workspace-setup.pyz` in the list before continuing. The GitHub sou
 
 Before running the installer, check that you have the file you expected. A SHA-256 checksum is a string of 64 letters and numbers calculated from the file.
 
-For a [practice session](NOVICE-PROTOCOL.md), ask the person running it for the checksum or have them verify your copy with you. For a published installer, use a release record you can verify independently. Someone who replaces a download could also change a checksum posted alongside it.
+For a [practice session](NOVICE-PROTOCOL.md), ask the person running it for the checksum or have them verify your copy with you.
+
+For the published installer, use the checksum in the release notes. The notes for [v0.2.0](https://github.com/0xbuffdev/oee-workspace/releases/tag/v0.2.0) list SHA-256 `07b198057b0fbccdccb00f59a171b7e977b9c1fa04366a726be1e4ba919ca0ef`. Someone who replaces a download could also change a checksum posted next to it, so compare your result with the release record, not with a file that arrived with the download.
 
 Run the command for your system in the folder that contains the installer.
 
@@ -141,7 +143,9 @@ Use `create` once. It verifies the source and writes a new folder with its curri
 
 Keep the terminal open. It shows a **Workspace URL** beginning with `http://127.0.0.1` and a **One-time Workspace code**. That address opens a page on your own computer. Enter the code in the browser within five minutes and choose **Open Workspace**. Keep the address and code private.
 
-Use **Home → Workspace settings** to check the folder, curriculum release and manifest digest, change the theme or select **Stop Workspace**. Ctrl+C in the terminal also stops the server. Closing a browser tab can leave the server running.
+Open **Home**, then **Workspace settings**, to check your study folder, curriculum release, and course files check (SHA-256). Choose **Stop this session** there to close Workspace. Ctrl+C in the terminal also stops it. Closing a browser tab can leave the server running in the terminal.
+
+To change the color theme, use the theme button at the top of the page. It cycles through System, Light, and Dark.
 
 The next `oee-workspace` launch reopens the last folder. If you moved it, use `oee-workspace open PATH`. Replace `PATH` with the new location. To clear the remembered location, stop Workspace and remove only `last-workspace.json` from the [runtime folder](#where-the-files-go).
 
@@ -152,7 +156,7 @@ The next `oee-workspace` launch reopens the last folder. If you moved it, use `o
 | The terminal can't find `py` or `python3.11` | [Check Python 3.11](#what-you-need) and open a new terminal. |
 | Python can't open `oee-workspace-setup.pyz` | [Check the folder and filename](#open-a-terminal-in-downloads). Your browser may have renamed a second download. |
 | `Already installed` | Start with `oee-workspace`. Use [repair](#repair-the-installation) if the installation is broken or [update](#update-workspace) for a new installer. |
-| `oee-workspace` is unknown or gives “command not found” | [Set PATH in this terminal](#use-a-temporary-path), then try again. |
+| `oee-workspace` is unknown or gives "command not found" | [Set PATH in this terminal](#use-a-temporary-path), then try again. |
 | The study folder already exists | Use `oee-workspace open "~/my-study"` if that's your Workspace folder. Otherwise choose a new folder name. |
 | The folder has no curriculum lock | Look for the study folder containing `oee-curriculum.lock.json`. Keep the original lock with your work. |
 
@@ -164,7 +168,7 @@ If you see **Session unavailable**, save any unsaved text elsewhere. Press Ctrl+
 
 ## Back up and recover your work
 
-Stop Workspace and copy your entire study folder, including hidden files, to a private location. Check a restored copy with `oee-workspace open PATH --no-browser`. Replace `PATH` with the location of the restored folder. This checks the folder and curriculum without starting a session or changing the remembered path. It doesn't inspect every note or attempt.
+Stop the session and copy your entire study folder, including hidden files, to a private location. Check a restored copy with `oee-workspace open PATH --no-browser`. Replace `PATH` with the location of the restored folder. This checks the folder and curriculum without starting a session or changing the remembered path. It doesn't inspect every note or attempt.
 
 ### Recover a note after an interrupted save
 
@@ -179,7 +183,9 @@ If Workspace shows unsaved text, copy it somewhere safe before reopening the not
 
 Each launch starts a server on `127.0.0.1` with its own port and credentials. The server accepts one request at a time and limits each connection to one request. It checks the Host on every routed request and the Origin on every POST.
 
-The browser sends the one-time code in the body of a POST. After pairing, the server sets an HttpOnly, SameSite cookie for this session's path. Each write needs that cookie and a separate form token. Responses disable caching and cross-origin referrers. The content policy allows local forms, the Workspace stylesheet, and the same-origin Workspace script with its page fetches to this server. That script only swaps server-rendered pages in place and shows a delayed loading indicator for slower requests; with JavaScript disabled, links and forms still work as full page loads.
+The browser sends the one-time code in the body of a POST. After pairing, the server sets an HttpOnly, SameSite cookie for this session's path. Each write needs that cookie and a separate form token. Responses disable caching and cross-origin referrers.
+
+The content policy allows local forms, the Workspace stylesheet, and the same-origin Workspace script. That script fetches pages only from this server, swaps the server-rendered pages in place, and shows a delayed loading indicator for slower requests. With JavaScript disabled, links and forms still work as full page loads.
 
 The browser edits one Markdown file at a time under `notes/`. Workspace refuses to replace a file when creating a new one. Before saving changes to a note, topic or attempt, it checks the version you saw. Stop each session separately.
 

@@ -21,7 +21,7 @@ The JSON file contains your selected records, including your observations and re
 
 ## Say if you used help for an attempt
 
-You can say whether you used help from another person or from a tool, including an AI assistant, to do the work in an attempt. This is optional. On the attempt page, use **Help you used**. Choose **No help used**, **AI assistant**, **Help from another person**, or **Another tool**, and add a short note if you want to. You may name a tool. You do not have to name a provider, model, or version. The note can be at most 280 characters.
+You can record whether another person or a tool helped you do the work in an attempt. An AI assistant counts as a tool here. This is optional. On the attempt page, use **Help you used**. Choose **No help used**, **AI assistant**, **Help from another person**, or **Another tool**, and add a short note if you want to. You may name a tool. You do not have to name a provider, model, or version. The note can be at most 280 characters.
 
 In a terminal, add `--assistance-class` and `--assistance-summary` to `evidence init` or `evidence update`. Use `--clear-assistance-declaration` with `evidence update` to remove what you saved.
 

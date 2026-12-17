@@ -25,8 +25,8 @@ The eight module titles stayed the same. The course grew from 41 to 42 lessons. 
 | Location | What changed | Decision |
 | --- | --- | --- |
 | Module 1 | Lesson 1.2 now separates signal conventions from electrical limits. Its exact lesson text changed. | Recheck R92's signal and voltage sections. R95's historical examples alone cannot cover O8. Lesson 1.6 still needs the course text. |
-| Modules 2–4 | Lesson locations and references to AS1 and AS2 still match. | Keep the earlier limits on Hack circuit examples and simulator access. Check each reference against SEF1 in 2026.12.1 before reusing it. |
-| Modules 5–8 | AS4 replaces AS3 for O5 through O7. Lesson 8.5 adds historical and societal analysis for O8. | The 19 references to AS3 cannot establish AS4 coverage. Use the course for invalid instructions in 6.6 and the historical comparison in 8.5. |
+| Modules 2 to 4 | Lesson locations and references to AS1 and AS2 still match. | Keep the earlier limits on Hack circuit examples and simulator access. Check each reference against SEF1 in 2026.12.1 before reusing it. |
+| Modules 5 to 8 | AS4 replaces AS3 for O5 through O7. Lesson 8.5 adds historical and societal analysis for O8. | The 19 references to AS3 cannot establish AS4 coverage. Use the course for invalid instructions in 6.6 and the historical comparison in 8.5. |
 
 Read the full [SEF1 course for 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md). Toolkit 0.3.0 supplies no reviewed ranges for this version. Leave the map inactive until [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) records independent review of the exact references, access conditions and coverage gaps. See the [current proposal](../resources/editorial/SEF1-2026.12.1-REVIEW.md) for the lesson decisions. The [review for 2026.11.1](../resources/editorial/SEF1-ACTIVATION-REVIEW.md) records the earlier limits. This comparison did not retest external sites or accessibility.
 
