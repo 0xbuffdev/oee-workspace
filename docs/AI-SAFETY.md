@@ -8,7 +8,7 @@ You can study offline after [setup](VERIFIED-SETUP.md). Workspace doesn't need a
 
 ## Who can open a session
 
-Workspace starts a local web server at `127.0.0.1`. Enter the one-time code only at the address in your terminal. Keep both private. When you're done, choose **Stop Workspace** or press Ctrl+C in the terminal. Closing the tab can leave the session running.
+Workspace starts a local web server at `127.0.0.1`. Enter the one-time code only at the address in your terminal. Keep both private. When you're done, choose **Stop this session** in **Workspace settings**, or press Ctrl+C in the terminal. Closing the tab can leave the session running.
 
 Use a browser and computer account you trust. Other programs with access to your account may read your files directly. See [how the browser session works](VERIFIED-SETUP.md#local-http-boundary). You can also [study from the terminal](CLI-SETUP.md) without running the server.
 

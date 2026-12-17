@@ -7,7 +7,7 @@ A note can be a single question. A file ending in `.md` is a Markdown file. You 
 3. Use **Link to SEF1 1.1** if you're on the first lesson. The button shows the topic you've selected. You can also return to the topic, enter `notes/first.md` under **Link existing local file path** and choose **Link work**.
 4. To change the note, open it in **Notes**, edit the text and choose **Save note** before switching to **Preview** or leaving the page.
 
-Workspace lists the note under **Linked local files** on the topic page. To record that you've studied the topic, choose **Record study activity** separately.
+Workspace lists the note under **Files linked to this topic** on the lesson page. To record that you've studied the topic, choose **Mark as studied** separately. Linking a note and marking a topic as studied are two separate steps.
 
 The browser editor opens `.md` files anywhere under `notes/`, including the course folders below. Use a text editor for very large notes. If a save fails, [keep your draft and recover the note](../docs/VERIFIED-SETUP.md#recover-a-note-after-an-interrupted-save).
 

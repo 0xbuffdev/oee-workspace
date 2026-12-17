@@ -18,7 +18,7 @@ The [Toolkit lock](oee-toolkit.lock.json) selects the software. The [curriculum 
 ## Before opening a PR
 
 1. Check existing issues and pull requests. Describe the problem and the smallest example that shows it.
-2. For a change to setup, commands or documentation, follow the [learner instructions](README.md#get-started) from a clean source copy. Try the examples from outside the application.
+2. For a change to setup, commands or documentation, follow the [learner instructions](README.md#install-once) from a clean source copy. Try the examples from outside the application.
 3. For changes to a template or file operation, preview and create a course. Repeat the operation after editing a generated file and check that the edit survives.
 4. For a resource change, check each proposed section, its edition, access conditions and lesson against the signed course. Include the [beginner review record](resources/editorial/SEF-BEGINNER-REVIEW.md#review-record) for Foundations.
 5. Describe the checks you ran, any steps you skipped and remaining risks. Remove credentials, learner records, restricted material and unrelated generated files.
@@ -71,8 +71,12 @@ Test the exact merged commit in a clean account on each supported system. Record
 6. Compare installer digests across systems and inspect the packaged command, stylesheet, licenses and notices. Run `python -I -m pip list --format=json` and `python -I -m pip check` with the runtime interpreter. Compare dependencies with the [locked requirements](oee-release-requirements.txt).
 7. Try offline repair, an altered update, a verified replacement and removal. Compare study files and unrelated PATH entries before and after each step.
 
-Record exact workflow links, failures, skips and coverage limits. An independent reviewer should document whether beginners completed the core tasks without help on each supported system, whether fresh sessions confirmed each blocker was fixed, and which accessibility limits remain. Require independent approval of the [first reading](https://github.com/0xbuffdev/oee-workspace/issues/18) against the current course. Hold publication if any of these checks is missing or a blocker remains.
+Record exact workflow links, failures, skips and coverage limits. An independent reviewer should document whether beginners completed the core tasks without help on each supported system, whether fresh sessions confirmed each blocker was fixed, and which accessibility limits remain.
 
-Review the source lock, signing key, licenses and public instructions. After merge, check the exact `main` commit for quality, contracts and both release workflows. The [official](.github/workflows/official-release-smoke.yml) and [disposable](.github/workflows/release-readiness.yml) checks must pass on Ubuntu, macOS and Windows. Record the results with the pull request, Actions runs and [GitHub release](https://github.com/0xbuffdev/oee-workspace/releases). Publish only after approval. Keep each published tag on its original commit.
+Independent approval of the [first reading](https://github.com/0xbuffdev/oee-workspace/issues/18) against the current course is still required before Workspace shows a reading plan for that course.
+
+The steward can publish with a check still open. If a check is open, record that in [Workspace readiness](docs/WORKSPACE-READINESS.md) and in the release notes before you publish. v0.2.0 was published this way, with the beginner observations and the independent accessibility review still in progress. Fixes for those checks land in later releases.
+
+Review the source lock, signing key, licenses and public instructions. After merge, check the exact `main` commit for quality, contracts and both release workflows. The [official](.github/workflows/official-release-smoke.yml) and [disposable](.github/workflows/release-readiness.yml) checks must pass on Ubuntu, macOS and Windows. Record the results with the pull request, Actions runs and [GitHub release](https://github.com/0xbuffdev/oee-workspace/releases). Keep each published tag on its original commit.
 
 Workspace, the specification, the Toolkit and the curriculum have separate releases.

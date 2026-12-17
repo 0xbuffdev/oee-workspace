@@ -10,8 +10,6 @@ If you don't want to install Workspace yet, you can [read the first course onlin
 
 Automated tests cover installation, offline use, repair, updates and removal on Windows, macOS and Linux. They also compare the installer file, course list, navigation, assessment text and exported course data across those systems. See the [test results](https://github.com/0xbuffdev/oee-workspace/actions/workflows/official-release-smoke.yml) for the exact versions and systems tested.
 
-We still need to observe beginners installing Workspace, finding a lesson and recovering a note on each supported system. We also need an independent accessibility review.
-
 ## What you'll find in the first course
 
 SEF1 has 42 lessons. You can read the lesson objectives, take notes and save practice attempts offline. Websites linked from a lesson need an internet connection.
@@ -22,8 +20,10 @@ Workspace records your attempts. Saving an attempt doesn't award a grade or cert
 
 ## Still being checked
 
-v0.2.0 is published by the release steward's decision. These checks are still in progress, and fixes will land in later releases:
+v0.2.0 is published by the release steward's decision. Two checks are still in progress. Fixes will land in later releases.
 
-We'll check that beginners can complete the [practice tasks](NOVICE-PROTOCOL.md) on each supported system, including returning to their work offline and exporting only what they choose. We'll report where people needed help, fix problems that prevent them from continuing safely and repeat the affected tasks with new participants.
+First, we still need to watch beginners install Workspace, find a lesson, and recover a note on each supported system, including returning to their work offline and exporting only what they choose. We will report where people needed help, fix the problems that stopped them continuing safely, and repeat those tasks with new participants.
 
-We'll also complete the independent keyboard and screen reader review and document any remaining limitations. Contributors can follow the [release checks](../CONTRIBUTING.md#releases).
+Second, an independent reviewer still needs to check keyboard and screen reader access and record any remaining limits.
+
+Contributors can follow the [release checks](../CONTRIBUTING.md#releases).

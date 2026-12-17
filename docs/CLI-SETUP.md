@@ -25,7 +25,7 @@ If your terminal can't find the command, [set PATH for this session](VERIFIED-SE
 
 ## Manage your installation
 
-Use these commands after installing from the [single-file installer](VERIFIED-SETUP.md). Choose **Stop Workspace** in each open session first. The `setup` command repairs an existing installation. To start on a new computer, run the installer there.
+Use these commands after installing from the [single-file installer](VERIFIED-SETUP.md). Choose **Stop this session** in each open session first. The `setup` command repairs an existing installation. To start on a new computer, run the installer there.
 
 | Command | Result |
 | --- | --- |
@@ -38,7 +38,7 @@ Use these commands after installing from the [single-file installer](VERIFIED-SE
 
 The rest of the examples use your study folder. If you followed the README, open a terminal and run `cd ~/my-study`. Otherwise use the folder shown in **Home → Workspace settings**.
 
-The dot in `--dest .` means “use this folder.” If your terminal is elsewhere, replace the dot with the path to your study folder. Workspace checks that the folder uses the installed curriculum.
+The dot in `--dest .` means "use this folder." If your terminal is elsewhere, replace the dot with the path to your study folder. Workspace checks that the folder uses the installed curriculum.
 
 ```sh
 oee-workspace course add SEF1 --dest . --preview
