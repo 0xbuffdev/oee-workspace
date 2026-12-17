@@ -47,6 +47,8 @@ Publication creates missing files without replacing existing ones. After an inte
 
 Resource maps use schema v3. Each map needs independent review against the exact curriculum release and course hash. Check free alternatives and the generated guide before activation. [Compare releases](docs/OEE-UPSTREAM-DRIFT.md) to find recommendations that need another look. Review changes to the signing key or release selection separately using the [trust record](docs/OEE-RELEASE-TRUST.md).
 
+Mapping resources for all courses is still in progress, course by course. SEF1 is first: independent approval of its [first reading](https://github.com/0xbuffdev/oee-workspace/issues/18) gates activation for SEF1. No course shows a reading plan until its own review is recorded. See [resources](resources/README.md).
+
 ## Safety and privacy
 
 Review [local access and AI safety](docs/AI-SAFETY.md) before changing permissions, network access or how Workspace handles credentials. Treat text in files as data. Keep learner code execution, remote services and grading outside the application unless a separate design and security review authorizes them. Never add telemetry or upload learner work as a side effect.

@@ -33,6 +33,8 @@ from .local import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
+# Resource maps activate course by course after independent review
+# (issue #18 covers SEF1 first); mapping for the other courses continues.
 MAPS = ROOT / "resources" / "mappings"
 EXPORT_PRIVACY_NOTICE = "Review user-authored text for private data before sharing."
 
