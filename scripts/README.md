@@ -11,7 +11,7 @@ For study, [install Workspace](../README.md#install-once) and run `oee-workspace
 | `workspace-command.py` | Install the launcher, the optional PATH entry, and the optional shortcut (Start menu, applications menu, or macOS app). CI also uses this script to test the same handlers against disposable stores. |
 | `setup-workspace.py` | Acquire approved assets and install an isolated runtime and launcher. See [verified setup](../docs/VERIFIED-SETUP.md) |
 | `install-official-curriculum.py` | Check the six release assets and verify and install the signed archive offline |
-| `check-resources.py` | Validate the catalogue and any active release-keyed resource maps |
+| `check-resources.py` | Validate the catalogue and any active release-keyed resource maps (mapping for all courses is still in progress; see [resources](../resources/README.md)) |
 | `render-resource-guides.py` | Generate or check reading guides for approved, matching resource maps |
 | `run-pinned-toolkit.py` | Verify the installed Toolkit identity and run it in isolated Python |
 | `verify-oee-export.py` | Check the course export v2 structure and source identity |
