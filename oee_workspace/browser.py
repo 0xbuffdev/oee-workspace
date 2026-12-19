@@ -126,7 +126,7 @@ _ICON_INNER = {
 }
 
 
-def external(url, label, *, cls="", icon_size=0, online=True) -> str:
+def external(url, label, *, cls="", icon_size=0, online=True, aria_label=None) -> str:
     """External (online) anchor following the prototype's link attributes."""
     try:
         parsed = urlsplit(url)
@@ -138,8 +138,21 @@ def external(url, label, *, cls="", icon_size=0, online=True) -> str:
     cls_attr = f' class="{esc(cls)}"' if cls else ""
     online_html = '<span class="text-xs oee-muted">(online)</span>' if online else ""
     icon_html = icon("external", icon_size) if icon_size else ""
-    return (f'<a href="{esc(url)}"{cls_attr} target="_blank" '
+    aria_attr = f' aria-label="{esc(aria_label)}"' if aria_label else ""
+    return (f'<a href="{esc(url)}"{cls_attr}{aria_attr} target="_blank" '
             f'rel="noreferrer noopener external">{esc(label)}{online_html}{icon_html}</a>')
+
+
+COVERAGE_WORDING = {
+    "mapped": "every lesson has a reading",
+    "partial": "some lessons use the course text only",
+    "unmapped": "no readings yet",
+}
+
+
+def coverage_wording(coverage) -> str:
+    """Plain words for a map coverage value; never show the raw term."""
+    return COVERAGE_WORDING.get(coverage, "see each lesson below")
 
 
 def hidden(name, value) -> str:
@@ -1444,9 +1457,9 @@ class Browser:
             for row in rows:
                 sources.setdefault(row["mapping"]["resource"], row)
             count = f"{len(rows)} reading" + ("" if len(rows) == 1 else "s")
-            parts.append(f'<a href="{self.server.scope}{base}/{n}" class="block oee-subtle p-3 rounded-md">'
+            parts.append(f'<a href="{self.server.scope}{base}/{n}" class="block oee-subtle p-3 rounded-md transition-colors hover:bg-[var(--surface-hover)]">'
                          f'<span class="text-sm font-semibold">Module {n} · {esc(modules[n]["title"])}</span>'
-                         f'<span class="block text-xs oee-muted">{count} · {esc(section["coverage"])}</span></a>')
+                         f'<span class="block text-xs oee-muted">{count} · {esc(coverage_wording(section["coverage"]))}</span></a>')
         parts.append('</section><section class="oee-panel p-4 space-y-3">'
                      f'<h2 class="text-sm font-bold m-0">Sources in this course ({len(sources)})</h2>')
         for row in sources.values():
@@ -1734,7 +1747,7 @@ class Browser:
         if view.get("coverage"):
             gap = f'<p class="mt-2">{esc(view["gap"])}</p>' if view.get("gap") else ""
             parts.append('<details class="text-xs oee-muted"><summary class="cursor-pointer">'
-                         f'Readings for the whole module · {esc(view["coverage"])}</summary>{gap}</details>')
+                         f'Readings for the whole module · {esc(coverage_wording(view["coverage"]))}</summary>{gap}</details>')
         return "".join(parts) + "</section>"
 
     @staticmethod
@@ -1746,8 +1759,9 @@ class Browser:
         button = "oee-btn text-xs min-h-[1.85rem] px-2.5"
         if not first:
             button += " oee-btn-secondary"
-        link = external(access.get("url", ""), "Open reading online" if first else "Open resource",
-                        cls=button, icon_size=11, online=not first)
+        link = external(access.get("url", ""), "Open reading" if first else "Open resource",
+                        cls=button, icon_size=11,
+                        aria_label=f"{'Open reading' if first else 'Open resource'}: {item['title']}")
         companion = external(access.get("freeMaterialsUrl", ""), "Open free materials",
                              cls="oee-btn oee-btn-secondary text-xs", icon_size=11)
         info = " · ".join(filter(None, (
@@ -1765,7 +1779,7 @@ class Browser:
             f'<span class="text-xs oee-muted">{esc(row["access"])}{scope}</span></div>'
             f'<h3 class="text-sm font-bold m-0 leading-snug">{esc(item["title"])}</h3>'
             f'<p class="text-xs m-0 oee-muted">{esc(info)}</p>'
-            f'<p class="text-sm m-0 leading-relaxed">{esc(row["instruction"])}</p>{notes}'
+            f'<p class="text-sm m-0 leading-relaxed oee-prose">{esc(row["instruction"])}</p>{notes}'
             f'<div class="flex flex-wrap items-center gap-2">{buttons}</div>'
             '</article>'
         )
