@@ -1,0 +1,15 @@
+{
+  "id": "R274",
+  "kind": "course-material",
+  "title": "Think Python · Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://allendowney.github.io/ThinkPython/chap03.html",
+    "notes": "Read the free third edition in your browser. You can follow the call on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 3.5 follows two parameters and a name that only exists inside a function.",
+    "checkedOn": "2026-12-19"
+  }
+}

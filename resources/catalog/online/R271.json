@@ -1,0 +1,15 @@
+{
+  "id": "R271",
+  "kind": "documentation",
+  "title": "Python 3.11 · Using the Python Interpreter",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/interpreter.html",
+    "notes": "Use a terminal with Python already installed. If the command is missing, check the Python setup instructions before changing your system."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 2.1 distinguishes a Windows launcher from the interpreter and shows a sample banner.",
+    "checkedOn": "2026-12-19"
+  }
+}

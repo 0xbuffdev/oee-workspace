@@ -1,0 +1,15 @@
+{
+  "id": "R276",
+  "kind": "course-material",
+  "title": "Think Python · Functions and Interfaces",
+  "access": {
+    "mode": "free",
+    "url": "https://allendowney.github.io/ThinkPython/chap04.html",
+    "notes": "Read section 4.5 as text. No drawing package or notebook is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The polygon and arc examples move repeated steps into a common helper.",
+    "checkedOn": "2026-12-19"
+  }
+}

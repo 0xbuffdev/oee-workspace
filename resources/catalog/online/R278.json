@@ -1,0 +1,15 @@
+{
+  "id": "R278",
+  "kind": "course-material",
+  "title": "Think Python · Dictionaries",
+  "access": {
+    "mode": "free",
+    "url": "https://allendowney.github.io/ThinkPython/chap10.html",
+    "notes": "Read section 10.4 in the free third edition. Use a short word of your own."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The counter example accumulates repeated letters under one key.",
+    "checkedOn": "2026-12-19"
+  }
+}

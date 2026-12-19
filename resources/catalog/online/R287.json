@@ -1,0 +1,15 @@
+{
+  "id": "R287",
+  "kind": "documentation",
+  "title": "Mypy · Type hints cheat sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html",
+    "notes": "Use the Python 3.11 examples as text. You do not need to install mypy."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first two function examples distinguish input and output types. The collection examples name the element type.",
+    "checkedOn": "2026-12-19"
+  }
+}

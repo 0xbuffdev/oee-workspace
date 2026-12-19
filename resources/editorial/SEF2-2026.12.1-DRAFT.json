@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Python Execution and a Reproducible Workspace",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.2, 1.3. A cross-platform first run still needs a worked path from an empty folder to the right interpreter.",
+      "gap": "The first command assumes Python 3.11 is installed. Check the interpreter name and path if your system uses a different launcher.",
       "resources": [
         {
           "resource": "R127",
@@ -41,15 +41,15 @@
           ]
         },
         {
-          "resource": "R129",
+          "resource": "R270",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "CPython implementation detail"
+              "How Python works, hello example"
             ]
           },
-          "purpose": "Reference. Read only the version warning. Explain why an instruction listing from one Python release can differ on another.",
+          "purpose": "Start here. Python is the language. CPython is one program that runs it. Find the greeting in the source, then in the listing below it. Which operation loads the words? Look for LOAD_CONST. Stop there. CPython reads these steps. The processor runs the interpreter.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -63,7 +63,7 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R271",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -71,7 +71,7 @@
               "2.1 Invoking the Interpreter"
             ]
           },
-          "purpose": "Reference. Find the command for your platform and compare the banner with your local version. Skip installation changes.",
+          "purpose": "Start here. Open PowerShell on Windows or Terminal on macOS or Linux. Try py -3.11 on Windows or python3.11 elsewhere. At the >>> prompt enter import sys, then print(sys.implementation.name, sys.executable) on a new line. Compare the path with the launch command. Record the version in the banner. Enter exit() to leave.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -274,18 +274,18 @@
       "number": 3,
       "title": "Decisions, Repetition and Termination",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.1, 3.5. Compare two loop strategies including one that never makes progress.",
+      "gap": "The loop examples use nonnegative counts. Check what happens with an invalid limit before choosing a loop.",
       "resources": [
         {
-          "resource": "R128",
+          "resource": "R272",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.7 More on Conditions"
+              "Truth Value Testing"
             ]
           },
-          "purpose": "Reference. Compare a single comparison with a chain. Stop before comparing different sequence types.",
+          "purpose": "Start here. An empty string selects the false branch. Does the text \"0\" do the same? Look for empty strings in the list. \"0\" has one character, so it selects the true branch. Compare it with the number 0 and stop.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -365,15 +365,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R273",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.4 break and continue, loop else clauses"
+              "While Loops and For Loops"
             ]
           },
-          "purpose": "Reference. Compare a loop that exhausts its input with one that exits early. Check the final output in each case.",
+          "purpose": "Start here. The counter starts at 0 and stops before 3. Mark one sound for 0, 1 and 2. Compare those marks with the range example. What if the limit is 0? Neither loop should print anything. Stop before the next function.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -392,7 +392,7 @@
       "number": 4,
       "title": "Functions, Scope, Modules and Source Inspection",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.3, 4.4, 4.8, 4.9. Trace two closures with different captured state and a shared mutable object.",
+      "gap": "A function that captures a number is only the first case. Compare two calls that share a mutable object. Bytecode varies by interpreter and version.",
       "resources": [
         {
           "resource": "B8",
@@ -439,15 +439,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R274",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.2.1 Scopes and Namespaces Example"
+              "3.5 Variables and parameters are local"
             ]
           },
-          "purpose": "Reference. Trace the local assignment first. Compare it with the enclosing name before following the global example.",
+          "purpose": "Start here. Inside cat_twice, the name cat holds the two parts joined together. After the call, look for cat outside the function. Predict what happens if the caller prints it. Check the error in the book and stop.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -461,7 +461,7 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R275",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -469,7 +469,7 @@
               "4.8.6 Lambda Expressions"
             ]
           },
-          "purpose": "Reference. Trace the returned function in make_incrementor. Change the captured number and predict the next result.",
+          "purpose": "Start here. In make_incrementor, read lambda as a short way to make a function. Calling make_incrementor with 42 produces a function that remembers 42. Predict f(1), then check the printed result. What would another function made with 5 return for 1? Check that you get 6.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -554,10 +554,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Example using dis.dis"
+              "Example using dis.dis on myfunc"
             ]
           },
-          "purpose": "Reference. Match a variable read in the sample to its instruction. Compare names on your version without memorizing offsets.",
+          "purpose": "Start here. The sample returns the length of a list. For two items, expect 2. Find where the listing reads alist and where it returns the answer. Check LOAD_FAST and RETURN_VALUE in the 3.11 example. Stop there. Record your version before comparing names.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -571,15 +571,15 @@
           ]
         },
         {
-          "resource": "B8",
+          "resource": "R276",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3 Functions"
+              "4.5 Refactoring"
             ]
           },
-          "purpose": "Reference. Choose one repeated calculation. Compare values before and after extracting the call.",
+          "purpose": "Start here. A square needs four equal steps and four quarter turns. Find the loop that moves into polyline. Follow the new call from polygon with four sides. Do you still count four steps of the same length? Stop before the next section.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -598,7 +598,7 @@
       "number": 5,
       "title": "Text, Collections and Iterable Data",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.5, 5.7. Compare two record layouts against the same lookup and iteration needs.",
+      "gap": "The counter assumes valid input. Decide how to handle empty records and malformed names before comparing layouts.",
       "resources": [
         {
           "resource": "R128",
@@ -689,15 +689,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R277",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.8 Iterators"
+              "9.8 Iterators, the string abc"
             ]
           },
-          "purpose": "Reference. Follow iter and next until the first exhausted iterator. Identify the signal that ends iteration.",
+          "purpose": "Start here. The iterator remembers your place. The first call to next gives a. Cover the output and predict the next three calls. Check for b, c and then StopIteration. That last signal tells a for loop to finish. Stop before the class definition.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -733,15 +733,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R278",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.5 Dictionaries"
+              "10.4 A collection of counters"
             ]
           },
-          "purpose": "Reference. Compare a keyed lookup with a position in a list. Decide what should happen if a key repeats.",
+          "purpose": "Start here. A dictionary keeps a running count under each key. For \"aba\", the count for a goes from 1 to 2. Predict the count for b and check it by hand. Should \"A\" count with \"a\"? Try changing both to lowercase before counting. Stop at the first complete counter.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -760,7 +760,7 @@
       "number": 6,
       "title": "Aliasing, Mutation and Function Side Effects",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.2, 6.6. Check an ownership promise with nested mutation across calls.",
+      "gap": "A deep copy helps with these lists. Check the caller’s original data and unrelated rows after each call, including the second.",
       "resources": [
         {
           "resource": "R128",
@@ -785,15 +785,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R279",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.1 list.copy"
+              "Shallow Copy, example 4"
             ]
           },
-          "purpose": "Reference. Copy a list containing a second list. Predict which object stays shared and check by appending to the inner list.",
+          "purpose": "Start here. Draw two outer lists pointing to the same middle row. Change the middle value in that row to AA through the original. Will the copy show AA too? Check the two printed lists. Stop before Deep Copy.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -873,15 +873,15 @@
           ]
         },
         {
-          "resource": "R203",
+          "resource": "R279",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Shallow and deep copies"
+              "Deep Copy, example 6"
             ]
           },
-          "purpose": "Reference. Keep an independent copy before the call. Compare a nested value afterwards and check whether a shallow snapshot would miss the change.",
+          "purpose": "Start here. Before a call, draw a fresh copy of the rows with the original numbers. The first value of the second row changes to BB. Which list should still show 2? Compare the deep copy with example 4. Repeat the call and check the original against your drawing again.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -900,7 +900,7 @@
       "number": 7,
       "title": "Validation, Exceptions, Debugging and Tests",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.4. Find a diagnosis where a wrong hypothesis is ruled out by a small test.",
+      "gap": "The input loop checks conversion. Choose a separate test for an out-of-range integer and explain how to distinguish a bad file from a bad argument.",
       "resources": [
         {
           "resource": "R128",
@@ -969,15 +969,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R280",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "8.4 Raising Exceptions"
+              "8.3 Handling Exceptions, first input loop"
             ]
           },
-          "purpose": "Reference. Name one invalid argument. Trace where an exception stops normal execution and which caller observes it.",
+          "purpose": "Start here. A quantity must be a whole number above zero. The text \"two\" fails conversion. Would \"-2\" reach the same error handler? Trace the first loop. It accepts the integer, so the caller still needs a range check. Stop after that loop.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1040,7 +1040,7 @@
       "number": 8,
       "title": "Local Files, Structured Records and Safe Updates",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.2, 8.6, 8.7. Follow a failed write while preserving the old destination.",
+      "gap": "File replacement depends on the operating system and filesystem. Test the failed write and the failed replacement separately in a spare directory.",
       "resources": [
         {
           "resource": "R128",
@@ -1065,15 +1065,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R281",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.2 Text mode and encoding"
+              "The String Type, strict and replace"
             ]
           },
-          "purpose": "Reference. Compare text and binary modes. Locate the explicit UTF-8 argument and the newline discussion.",
+          "purpose": "Start here. The byte 0x80 cannot start a UTF-8 character. Predict what strict decoding will do before you read the traceback. Compare the next result with the original bytes. Look for the replacement character in place of that byte. Stop before the other error handlers.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1153,15 +1153,15 @@
           ]
         },
         {
-          "resource": "R133",
+          "resource": "R282",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "os.replace"
+              "How it works, temporary file and move"
             ]
           },
-          "purpose": "Reference. Read the failure conditions before trying anything. Identify why two different filesystems complicate replacement.",
+          "purpose": "Start here. A report contains A. Write B to a temporary file beside it and close that file. What should a reader see before os.replace succeeds? A stays visible until replacement. Check why the folder matters. Stop before the API details. A successful rename alone cannot guarantee survival after power loss.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1183,7 +1183,7 @@
               "Raising exceptions with mocks"
             ]
           },
-          "purpose": "Reference. Read how a call can deliberately fail. Check the actual file contents separately after a failed update.",
+          "purpose": "Start here. A mock stands in for a real call. In the first example, side_effect makes the call fail. Imagine the final replacement raises OSError before it runs. Predict the old bytes, then read the destination separately to check them. Stop after the first traceback.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1202,7 +1202,7 @@
       "number": 9,
       "title": "Persistent Command-Line Application",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6, 9.7. Trace one related record across separate invocations and invalid updates.",
+      "gap": "The artist table permits a missing artist. Check the stricter rule for a required reference. Test a failed save in memory and on disk, then start a fresh process.",
       "resources": [
         {
           "resource": "R134",
@@ -1235,7 +1235,7 @@
               "1 Introduction, artist and track tables"
             ]
           },
-          "purpose": "Reference. Match a track to its artist by number. Ignore SQL syntax and explain what the reference means.",
+          "purpose": "Start here. Read the two small tables as lists. Track 11 points to artist 1. Follow that number to the artist name. Which other track points there? Check row 12. If the name changes, the number still connects both tracks. Skip the SQL commands.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1254,10 +1254,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "1 Introduction, rejected changes"
+              "1 Introduction, first failed insert and delete"
             ]
           },
-          "purpose": "Reference. Trace a track whose artist is missing. Predict why that change fails before reading the error.",
+          "purpose": "Start here. The first artist list contains 1 and 2. Can track 14 point to artist 3 yet? Check the first failed insert, then find where artist 3 appears. Predict why deleting artist 2 fails while track 13 still refers to it. Stop at that error.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1271,15 +1271,15 @@
           ]
         },
         {
-          "resource": "R134",
+          "resource": "R283",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Introducing Positional arguments"
+              "Idiomatic Usage, echo and main"
             ]
           },
-          "purpose": "Reference. Point to the boundary between argument parsing and the work done with the value. Keep storage out of the parser.",
+          "purpose": "Start here. The main function reads words from the command line and passes a phrase to echo. Find which function uses sys.argv. Could you call echo with \"hello\" directly? Follow the print statement to check. Stop after the example.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1293,15 +1293,15 @@
           ]
         },
         {
-          "resource": "R256",
+          "resource": "R279",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.2 I/O Error Testing"
+              "Deep Copy, example 6"
             ]
           },
-          "purpose": "Reference. Compare a failed save with an untouched earlier state. Check the in-memory object separately from the file.",
+          "purpose": "Start here. A saved row holds 2. Try an edit on a separate deep copy. If the save fails, discard that copy. Which row still holds 2? Check the two outputs, then compare example 4. Before accepting an edit, check for a duplicate ID and verify the saved bytes separately.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1315,15 +1315,15 @@
           ]
         },
         {
-          "resource": "R161",
+          "resource": "R284",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "subprocess.run"
+              "7.2.2 Saving structured data with json"
             ]
           },
-          "purpose": "Reference. Distinguish a new process from a second function call. Identify which state survives only if it was saved.",
+          "purpose": "Start here. One run writes [3] to a spare file, then exits. On a fresh run an empty list starts as []. Which step recovers 3? Trace dump and load. Check that loading returns [3]. If you append 4 without saving, predict what the next run reads. It still reads [3].",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1337,15 +1337,15 @@
           ]
         },
         {
-          "resource": "R161",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "CompletedProcess and returncode"
+              "Introducing Positional arguments, square with type=int"
             ]
           },
-          "purpose": "Reference. Observe a harmless failing command. Compare its exit status with the text written to the error stream.",
+          "purpose": "Start here. Compare the two runs with 4 and four. Predict which one prints 16. Check the error for the other run. In a subprocess test, check a nonzero exit status and the error stream separately. For a command that saves data, compare the file bytes too. Stop before optional arguments.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1364,7 +1364,7 @@
       "number": 10,
       "title": "Classes, Instances and Coherent Domain Invariants",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 10.5, 10.6, 10.7, 10.8. Show how a rejected transition leaves an object and its collaborators unchanged.",
+      "gap": "Check that a rejected update leaves the second instance untouched. Validate the saved fields before rebuilding an object.",
       "resources": [
         {
           "resource": "R257",
@@ -1455,15 +1455,15 @@
           ]
         },
         {
-          "resource": "R257",
+          "resource": "R285",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Post-init processing"
+              "Classes, the house setter"
             ]
           },
-          "purpose": "Reference. Trace when the example initializes derived state. Check the separate question of rejecting a later change without partial mutation.",
+          "purpose": "Start here. A setter checks a change before storing it. Find @house.setter. Try changing a valid house to a blank name. Which line runs first, the error or the assignment? Follow the branch. The old value survives. Stop before the next class version.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1477,15 +1477,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R286",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.6 Private Variables"
+              "16.4 Creating a Rectangle"
             ]
           },
-          "purpose": "Reference. Read the convention for internal names. Distinguish the intended interface from actual access control and consider a second collaborating object.",
+          "purpose": "Start here. A rectangle keeps a point as its corner. Find where the constructor saves that point. Which object holds the x coordinate? Trace the corner back to Point and stop before drawing. Sketch how a collection could hold a task in the same way.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1504,10 +1504,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Customizing JSON object encoding"
+              "Decoding JSON, the as_complex example"
             ]
           },
-          "purpose": "Reference. Identify the fields chosen for conversion. Validate them separately when reconstructing an object.",
+          "purpose": "Start here. A pair of numbers can travel as named fields. Find the real and imag fields in the example. Cover the output and predict which value goes in each position. Check for 1 and 2. Stop before the decimal example. If the imaginary field is missing, reject the record before conversion.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1521,15 +1521,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R257",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Unit Testing, Test via Public APIs"
+              "Mutable default values, the final class D example"
             ]
           },
-          "purpose": "Reference. Compare the same caller-visible result across two designs. Read only the prose around the examples.",
+          "purpose": "Start here. Each new instance needs its own list. Find default_factory=list. Draw two empty lists, then append a value to just the first. Predict the second list and check the identity test at the end. Compare with creating a fresh list inside a handwritten constructor.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1548,7 +1548,7 @@
       "number": 11,
       "title": "Type Annotations, Runtime Trust and an Integrated Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 11.2, 11.3, 11.4, 11.5, 11.7. Work through tagged success and failure values with runtime validation.",
+      "gap": "The type examples describe expected values. Check the actual data too, including an unknown tag and a valid tag paired with the wrong fields.",
       "resources": [
         {
           "resource": "R135",
@@ -1573,15 +1573,15 @@
           ]
         },
         {
-          "resource": "R135",
+          "resource": "R287",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Type aliases"
+              "Functions, stringify and plus"
             ]
           },
-          "purpose": "Reference. Expand the vector alias in the example. Identify the element type separately from the container.",
+          "purpose": "Start here. Read the type after the arrow as the result. In stringify, 3 goes in as an integer and comes out as text. What comes out of plus(3, 4)? Check the second arrow. Now use list[int] to label a list of those sums. Stop after the two functions.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1600,10 +1600,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Generics, first function"
+              "Generics, the first function using TypeVar"
             ]
           },
-          "purpose": "Reference. Follow the same type variable from a sequence to its first element. Consider why an empty sequence still needs a check.",
+          "purpose": "Start here. T stands for the element type in one call. For [4, 7], first returns the integer 4. What comes back for [\"red\", \"blue\"]? Trace the same index and check that \"red\" is text. Stop before Annotating tuples.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1617,15 +1617,15 @@
           ]
         },
         {
-          "resource": "R135",
+          "resource": "R288",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "typing.Optional"
+              "Optional types and the None type, strlen"
             ]
           },
-          "purpose": "Reference. Compare an omitted argument with an explicit None. Stop after the example with a default.",
+          "purpose": "Start here. For \"hi\", the example returns 2. What happens for empty text? Trace the first return and compare it with a numeric result of zero. A caller can test for None before doing arithmetic. Stop at the example marked invalid.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1644,10 +1644,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Tagged unions"
+              "Tagged unions, NewJobEvent and CancelJobEvent"
             ]
           },
-          "purpose": "Reference. Read the first two event definitions. Match each tag to its payload and skip the Python 3.12 syntax.",
+          "purpose": "Start here. A tag tells you which fields belong together. Find the tag for cancelling a job. Does its record need a job ID or a file path? Check the second definition. Try pairing that tag with only the path. Which required field is missing? Stop before the newer syntax.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1683,15 +1683,15 @@
           ]
         },
         {
-          "resource": "R135",
+          "resource": "R289",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Opening note on runtime enforcement"
+              "Type narrowing expressions, first isinstance example"
             ]
           },
-          "purpose": "Reference. Identify one malformed value an annotation alone cannot reject. Keep validation at the input boundary.",
+          "purpose": "Start here. A note saying “integer” cannot turn text into a number. Predict which branch accepts 7 and which accepts \"7\". Check the first two tests and stop. Now try True and the text \"true\". Only the first passes isinstance(value, bool).",
           "verification": "review-needed",
           "lesson": {
             "number": 7,

@@ -1,0 +1,15 @@
+{
+  "id": "R272",
+  "kind": "documentation",
+  "title": "Python 3.11 · Built-in Types",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/stdtypes.html",
+    "notes": "Begin with Truth Value Testing. Skip the methods below the examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening list includes zero and empty sequences. The following section distinguishes Boolean operations from comparisons.",
+    "checkedOn": "2026-12-19"
+  }
+}

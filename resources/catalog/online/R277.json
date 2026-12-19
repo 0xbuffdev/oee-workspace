@@ -1,0 +1,15 @@
+{
+  "id": "R277",
+  "kind": "documentation",
+  "title": "Python 3.11 · Classes",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/classes.html",
+    "notes": "Jump to 9.8. You can follow the string example without writing a class."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The iterator advances one character at a time and signals exhaustion after the last one.",
+    "checkedOn": "2026-12-19"
+  }
+}

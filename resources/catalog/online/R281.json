@@ -1,0 +1,15 @@
+{
+  "id": "R281",
+  "kind": "documentation",
+  "title": "Python 3.11 · Unicode HOWTO",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/howto/unicode.html",
+    "notes": "Find the first UnicodeDecodeError under The String Type. Use the printed results."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The same malformed byte gives an error in strict mode and a replacement character in another mode.",
+    "checkedOn": "2026-12-19"
+  }
+}

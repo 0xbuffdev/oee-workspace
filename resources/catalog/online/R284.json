@@ -1,0 +1,15 @@
+{
+  "id": "R284",
+  "kind": "documentation",
+  "title": "Python 3.11 · Input and Output",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/inputoutput.html",
+    "notes": "Read section 7.2.2. Work with a spare file or trace the values on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The JSON example distinguishes writing to a file from rebuilding a value when reading it back.",
+    "checkedOn": "2026-12-19"
+  }
+}

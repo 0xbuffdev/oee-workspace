@@ -1,0 +1,15 @@
+{
+  "id": "R283",
+  "kind": "documentation",
+  "title": "Python 3.11 · The top-level code environment",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/__main__.html",
+    "notes": "Read the first Idiomatic Usage example. Leave the packaging sections for later."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The entry point reads arguments, then delegates work to a separately callable function.",
+    "checkedOn": "2026-12-19"
+  }
+}

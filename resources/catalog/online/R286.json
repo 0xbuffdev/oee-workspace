@@ -1,0 +1,15 @@
+{
+  "id": "R286",
+  "kind": "course-material",
+  "title": "Think Python · Classes and Objects",
+  "access": {
+    "mode": "free",
+    "url": "https://allendowney.github.io/ThinkPython/chap16.html",
+    "notes": "Follow the point and rectangle in section 16.4 on paper. Skip the graphics setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A rectangle holds a point as one attribute. The example separates the two responsibilities.",
+    "checkedOn": "2026-12-19"
+  }
+}
