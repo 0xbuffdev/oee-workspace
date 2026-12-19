@@ -47,6 +47,8 @@ Publication creates missing files without replacing existing ones. After an inte
 
 Resource maps use schema v3. Each map needs independent review against the exact curriculum release and course hash. Check free alternatives and the generated guide before activation. [Compare releases](docs/OEE-UPSTREAM-DRIFT.md) to find recommendations that need another look. Review changes to the signing key or release selection separately using the [trust record](docs/OEE-RELEASE-TRUST.md).
 
+To check the browser preview, open a course and choose **Preview draft readings**. Compare a module with its lessons and follow each source link. Return to the lesson and check that the draft stays out of the study plan. The installer includes only the eleven public SEF proposals for the pinned release. Review reports stay in the repository.
+
 The [SEF review index](resources/editorial/SEF-2026.12.1.md) lists all eleven drafts. Start with SEF1. Record independent decisions by course in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before activating any readings. See [resources](resources/README.md).
 
 ## Safety and privacy
