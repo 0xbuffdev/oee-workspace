@@ -53,6 +53,21 @@ class ReadingGuidanceTests(unittest.TestCase):
         with patch.object(browser.Browser, "topic_resource_view", return_value=view):
             return page.resources({}, {})
 
+    def test_reading_panel_uses_plain_coverage_and_named_links(self):
+        page = self.panel()
+        # Coverage is explained in plain words, never shown as the raw map term.
+        self.assertIn("some lessons use the course text only", page)
+        self.assertNotIn("· partial", page)
+        # The first reading keeps its online cue and names its resource.
+        self.assertIn(">Open reading<span", page)
+        self.assertIn("(online)</span>", page)
+        self.assertIn('aria-label="Open reading: A &lt;small&gt; example"', page)
+        # Long instructions follow the same width cap as notes prose.
+        self.assertIn("oee-prose", page)
+        self.assertEqual(browser.coverage_wording("mapped"), "every lesson has a reading")
+        self.assertEqual(browser.coverage_wording("unmapped"), "no readings yet")
+        self.assertEqual(browser.coverage_wording("unknown"), "see each lesson below")
+
     def test_approved_plan_links_course_module_and_lesson(self):
         self.add_reference()
         identity = self.mapping["curriculum"]

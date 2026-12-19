@@ -1231,6 +1231,8 @@
 .oee-btn-danger:hover {
   filter: brightness(0.96);
 }
+/* Link suffixes inside buttons take the button text color, not muted. */
+.oee-btn .oee-muted { color: inherit; }
 /* Tinted fill plus a single start-edge signal; a full outline would
    duplicate the same information. */
 .oee-notice {
