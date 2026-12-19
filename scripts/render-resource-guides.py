@@ -65,7 +65,7 @@ def readings(module, catalog, lesson=None):
         rows.append({
             "item": item, "mapping": entry, "path": path, "lesson": number,
             "locator": describe_part(entry["part"]), "access": ACCESS[item["access"]["mode"]],
-            "cue": cue or "Reference", "instruction": instruction,
+            "cue": cue, "instruction": instruction,
             "checked": CHECKED if entry["verification"] == "verified" else "Review pending",
         })
     # Module-wide references follow the readings chosen for the individual topic.

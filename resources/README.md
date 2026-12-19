@@ -24,6 +24,8 @@ For SEF1, *Nand to Tetris* teaches a 16-bit Hack computer while the OEE referenc
 
 For Software Engineering Foundations, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
 
+Every entry needs a [reading cue](editorial/SEF-BEGINNER-REVIEW.md#choose-the-shortest-useful-route) and an instruction, even in a draft. For example, write `Reference. Look up the two input columns in the truth table.` Workspace rejects an entry that leaves the reader to guess how to use it. Choose the cue when you review the passage.
+
 A reviewer should confirm the cited edition and section against a publisher or the material itself, map recommendations to the released course's actual lessons and outcomes, and record gaps and access limits. Preserve free alternatives where possible. Mark recommendations as reviewed only after that work is complete.
 
 If no approved map exists, Workspace leaves the course without a reading plan. The course generator still creates study folders.
