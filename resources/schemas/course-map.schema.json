@@ -9,6 +9,12 @@
     "curriculum",
     "modules"
   ],
+  "$defs": {
+    "readingPurpose": {
+      "type": "string",
+      "pattern": "^(Start here|See it work|Try it yourself|Go deeper|Reference)\\. (\\S[\\s\\S]*)$"
+    }
+  },
   "properties": {
     "schemaVersion": {
       "const": 3
@@ -196,8 +202,7 @@
                   ]
                 },
                 "purpose": {
-                  "type": "string",
-                  "minLength": 1
+                  "$ref": "#/$defs/readingPurpose"
                 },
                 "verification": {
                   "enum": [

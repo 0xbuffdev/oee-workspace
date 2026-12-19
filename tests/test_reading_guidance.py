@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from oee_workspace import browser, operations
+from oee_workspace.evidence import EvidenceIssue
 from test_resource_map_v3 import validator
 from test_toolkit_consumer import valid_map
 
@@ -58,6 +59,29 @@ class ReadingGuidanceTests(unittest.TestCase):
         entry["verification"] = "verified"
         self.catalog["R2"][0]["verification"]["status"] = "review-needed"
         self.assertTrue(self.errors())
+
+    def test_missing_cues_are_rejected_before_review_and_rendering(self):
+        for status in ("draft", "reviewed"):
+            self.mapping["status"] = status
+            for purpose in (None, "Background", "Read this. Compare the results.",
+                            "Reference.", "Reference.  ", "Reference.Read the last line."):
+                with self.subTest(status=status, purpose=purpose):
+                    self.first["purpose"] = purpose
+                    self.assertTrue(any("reading cue" in error for error in self.errors()))
+                    with self.assertRaisesRegex(EvidenceIssue, "reading cue"):
+                        self.panel()
+                    with self.assertRaisesRegex(ValueError, "reading cue"):
+                        self.guide.render(self.mapping, self.catalog, {"originCommit": "a" * 40})
+
+    def test_explicit_cue_survives_both_views(self):
+        extra = self.add_reference()
+        for cue in ("See it work", "Try it yourself", "Go deeper", "Reference"):
+            with self.subTest(cue=cue):
+                extra["purpose"] = f"{cue}. Check the last line."
+                self.assertFalse(self.errors())
+                self.assertIn(f">{cue}</span>", self.panel())
+                guide = self.guide.render(self.mapping, self.catalog, {"originCommit": "a" * 40})
+                self.assertIn(f"**{cue}.** Check the last line.", guide)
 
     def test_first_topic_needs_a_specific_free_start(self):
         for access in ({"mode": "free"}, {"mode": "free", "url": "https://user@host/"},

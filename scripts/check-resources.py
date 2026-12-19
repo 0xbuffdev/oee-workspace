@@ -129,18 +129,20 @@ def known_fields(value, expected, loc, check):
         check.error(loc, f"unknown field {key!r}")
 
 
-READING_CUES = ("Start here", "See it work", "Try it yourself", "Go deeper", "Reference")
+@functools.lru_cache(maxsize=1)
+def reading_pattern():
+    """Use the shipped map schema for both validation and presentation."""
+    schema = ROOT / "resources" / "schemas" / "course-map.schema.json"
+    rule = json.loads(schema.read_text(encoding="utf-8"))["$defs"]["readingPurpose"]
+    return re.compile(rule["pattern"])
 
 
 def reading_instruction(entry):
-    """Read the editorial cue from v3 prose without changing the resource role."""
     purpose = entry.get("purpose")
-    if not text(purpose):
-        return "", ""
-    cue, _, action = purpose.strip().partition(".")
-    if cue in READING_CUES:
-        return cue, action.strip()
-    return "", purpose.strip()
+    match = reading_pattern().fullmatch(purpose) if isinstance(purpose, str) else None
+    if not match:
+        raise ValueError("begin purpose with a reading cue, a period, a space and an instruction")
+    return match[1], match[2].strip()
 
 
 def free_link(access):
@@ -232,8 +234,8 @@ def validate_map_shape(mapping, catalog, check, loc):
             record = catalog.get(rid) if isinstance(rid, str) else None
             if record is None:
                 check.error(el, f"unknown catalogue resource {rid!r}")
-            if item.get("role") not in RESOURCE_ROLES or not text(item.get("purpose")):
-                check.error(el, "invalid role or missing purpose")
+            if item.get("role") not in RESOURCE_ROLES:
+                check.error(el, "invalid resource role")
             state = item.get("verification")
             if state not in REVIEW_STATES:
                 check.error(el, "invalid mapping verification")
@@ -269,13 +271,15 @@ def validate_map_shape(mapping, catalog, check, loc):
             access = access if isinstance(access, dict) else {}
             if state == "verified" and free_link(access):
                 free_verified = True
-            cue, action = reading_instruction(item)
+            try:
+                cue, _ = reading_instruction(item)
+            except ValueError as exc:
+                check.error(el, str(exc))
+                continue
             number = lesson.get("number") if isinstance(lesson, dict) else None
-            if reviewed and program == "SEF" and (not cue or not action):
-                check.error(el, "use a reading cue followed by a study instruction")
             if cue == "Start here":
-                if type(number) is not int or not action:
-                    check.error(el, "a start needs a lesson and an instruction")
+                if type(number) is not int:
+                    check.error(el, "a start needs a lesson")
                 elif number in lesson_numbers:
                     check.error(el, "put one start before any other reading for this lesson")
                 else:

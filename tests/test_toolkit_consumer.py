@@ -75,7 +75,7 @@ def valid_map():
             "resources": [{
                 "resource": "R1", "role": "optional",
                 "part": {"type": "topics", "titles": ["Observations"]},
-                "purpose": "Background", "verification": "review-needed",
+                "purpose": "Reference. Compare the observations.", "verification": "review-needed",
                 "outcomeIds": ["SEF1-O1"], "assessmentIds": ["SEF1-AS1"],
                 "lesson": {"number": 1, "title": "Observe a case"},
             }],
