@@ -1,0 +1,15 @@
+{
+  "id": "R145",
+  "kind": "course-material",
+  "title": "LinuxCommand.org, Learning the Shell",
+  "access": {
+    "mode": "free",
+    "url": "https://linuxcommand.org/lc3_learning_the_shell.php",
+    "notes": "Read the numbered lesson in Contents. Skip the opening disk report and use only owned practice files."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

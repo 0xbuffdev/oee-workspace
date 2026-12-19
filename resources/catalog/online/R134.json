@@ -1,0 +1,15 @@
+{
+  "id": "R134",
+  "kind": "documentation",
+  "title": "Python 3.11, Argparse Tutorial",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/howto/argparse.html",
+    "notes": "Read help output before trying the example locally."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

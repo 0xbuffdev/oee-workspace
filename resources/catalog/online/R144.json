@@ -1,0 +1,15 @@
+{
+  "id": "R144",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide, Grammars and Parsing",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/formal-languages/grammars-and-parsing/",
+    "notes": "Use the written derivation. Check tree navigation separately."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

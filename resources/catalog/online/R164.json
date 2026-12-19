@@ -1,0 +1,15 @@
+{
+  "id": "R164",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 2.2",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+    "notes": "Use a table of values alongside the graph. Check the mathematical notation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

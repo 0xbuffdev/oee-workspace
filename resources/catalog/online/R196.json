@@ -1,0 +1,15 @@
+{
+  "id": "R196",
+  "kind": "documentation",
+  "title": "Reproducible Builds, Definitions",
+  "access": {
+    "mode": "free",
+    "url": "https://reproducible-builds.org/docs/definition/",
+    "notes": "Use the definition to compare claims. Byte identity is a distinct question from replaying a task."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

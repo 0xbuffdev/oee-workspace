@@ -1,0 +1,15 @@
+{
+  "id": "R127",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide, Programming Languages",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/programming-languages/whats-the-big-picture/",
+    "notes": "Read the greeting as text. The online interpreter is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

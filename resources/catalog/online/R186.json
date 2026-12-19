@@ -1,0 +1,15 @@
+{
+  "id": "R186",
+  "kind": "course-material",
+  "title": "Open Data Structures, Hashing with Chaining",
+  "access": {
+    "mode": "free",
+    "url": "https://opendatastructures.org/ods-python/5_1_ChainedHashTable_Hashin.html",
+    "notes": "Read the bucket example in pseudocode. C storage and lifetime rules still apply."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4, SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

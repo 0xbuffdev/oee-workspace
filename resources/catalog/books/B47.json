@@ -1,0 +1,19 @@
+{
+  "id": "B47",
+  "kind": "book",
+  "title": "Discrete Mathematics, An Open Introduction",
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/dmoi.html",
+    "notes": "Use the linked third edition for the numbered sections. Equations and graph diagrams need a reading-order check."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

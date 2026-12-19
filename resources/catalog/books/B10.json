@@ -1,0 +1,20 @@
+{
+  "id": "B10",
+  "kind": "book",
+  "title": "Pro Git",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ],
+  "edition": "2",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/book/en/v2",
+    "notes": "Use the free English edition and a disposable local repository. No hosting account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

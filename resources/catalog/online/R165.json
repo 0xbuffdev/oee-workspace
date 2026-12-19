@@ -1,0 +1,15 @@
+{
+  "id": "R165",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 3.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+    "notes": "Use the written difference quotient alongside the tangent diagram."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

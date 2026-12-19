@@ -1,0 +1,15 @@
+{
+  "id": "R156",
+  "kind": "documentation",
+  "title": "GitHub Actions, Secure use reference",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "notes": "Read the examples as a workflow review. No credentials, runner or hosted build needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

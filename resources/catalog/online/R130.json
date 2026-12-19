@@ -1,0 +1,15 @@
+{
+  "id": "R130",
+  "kind": "documentation",
+  "title": "Python 3.11, unittest",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/unittest.html",
+    "notes": "The examples use the standard library. Try them in a disposable directory."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

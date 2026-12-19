@@ -1,0 +1,15 @@
+{
+  "id": "R194",
+  "kind": "documentation",
+  "title": "W3C, Understanding Use of Color",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+    "notes": "Use the examples to examine information conveyed by color alone."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

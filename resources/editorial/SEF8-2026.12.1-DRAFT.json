@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "e1b325ceae3e7a65aec471cd01129c90c24a502467f89b89c997f9f56eb38039",
+    "specification": "v0.2.0",
+    "course": "SEF8",
+    "path": "curriculum/SEF/SEF8.md"
+  },
+  "notes": "Optional readings for independent review in #18. See SEF8-2026.12.1-REVIEW.md for access checks and gaps.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Functions, Domains and Limits for Numerical Reasoning",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 1.5, 1.7. Justify a limit using algebra as well as a table.",
+      "resources": [
+        {
+          "resource": "R162",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Representation Error"
+            ]
+          },
+          "purpose": "Start here. Compare three additions of 0.1 with 0.3. Predict the exact decimal result first. Stop after seeing why the equality test fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**What a numerical claim means** — Connect familiar SEF11 functions and arithmetic to real engineering uses such as rates, uncertainty and finite-precision calculations; distinguish an exact mathematical model from a Python result before assuming they agree."
+          },
+          "outcomeIds": [
+            "SEF8-O3"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R163",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Domain and Range"
+            ]
+          },
+          "purpose": "Start here. Find a denominator that becomes zero. Mark that input as excluded before comparing your domain with the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Domains and excluded inputs** — Evaluate polynomial and rational functions on declared domains, identify zero denominators, and give a counterexample when a function or composition is used outside its valid inputs."
+          },
+          "outcomeIds": [
+            "SEF8-O19"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R163",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Composition of Functions"
+            ]
+          },
+          "purpose": "Start here. Trace the inner result into the outer function. Check whether the intermediate value is allowed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Algebraic equations and function composition** — Factor and solve simple equations with independent substitution checks; trace both stages of a composed function and reject an undefined intermediate value."
+          },
+          "outcomeIds": [
+            "SEF8-O19"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R142",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3.1 Exponentials and Logarithms"
+            ]
+          },
+          "purpose": "Start here. Trace repeated halving for a power of two. Check the result by raising two to the step count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Exponential growth and logarithms** — Apply exponent laws and inverse logarithm relationships with correct positive-argument restrictions, and distinguish a mathematical inverse from blindly reversing floating-point code."
+          },
+          "outcomeIds": [
+            "SEF8-O19"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R164",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Numerical approach to a limit"
+            ]
+          },
+          "purpose": "Start here. Compare inputs just below and just above the target. Keep the function value at the target separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Limits, continuity and algebraic justification** — Establish elementary polynomial/rational limits using a stated domain and algebra rather than just tables; distinguish the limit at a point from the value assigned at that point."
+          },
+          "outcomeIds": [
+            "SEF8-O19"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R162",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exact representations"
+            ]
+          },
+          "purpose": "Reference. Inspect as_integer_ratio for one decimal input. Compare the stored fraction with the intended one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent exact and approximate checks** — Use `fractions.Fraction` and selected `math` functions to compare hand-derived values with finite calculations, documenting invalid inputs and why rounded agreement does not prove a limiting claim."
+          },
+          "outcomeIds": [
+            "SEF8-O3"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Linear Algebra, Systems and Transformations",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 2.7, 2.10. Check an accessible matrix trace and independent residual calculation.",
+      "resources": [
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Vectors"
+            ]
+          },
+          "purpose": "Start here. Read a two-coordinate vector and add components on paper. Check the resulting endpoint against the drawing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Finite vectors and geometric meaning** — Represent a vector as an ordered list of coordinates in a declared space, perform componentwise addition and reject mismatched dimensions."
+          },
+          "outcomeIds": [
+            "SEF8-O6"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.1 Dot Products and Orthogonality"
+            ]
+          },
+          "purpose": "Start here. Compute the first dot product one coordinate at a time. Check the zero case against the geometric explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Norms, distances and dot products** — Derive the Euclidean norm and dot product with independent numeric examples, distinguishing zero dot product/orthogonality from zero-length vectors."
+          },
+          "outcomeIds": [
+            "SEF8-O6"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Matrix Multiplication"
+            ]
+          },
+          "purpose": "Start here. Check inner dimensions first. Compute just the first output entry and compare with the worked product.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Matrices and valid multiplication** — State shape rules, calculate matrix-vector and rectangular matrix products, and detect ragged arrays or incompatible shapes before computing."
+          },
+          "outcomeIds": [
+            "SEF8-O6"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Matrix Transformations"
+            ]
+          },
+          "purpose": "Start here. Follow one input vector through the matrix. Label the input and output dimensions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Linear transformations and composition** — Interpret a matrix as a transformation of finite vectors, compare two transformations and show why reversing multiplication order can change the outcome."
+          },
+          "outcomeIds": [
+            "SEF8-O6"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.2 Row Reduction"
+            ]
+          },
+          "purpose": "Start here. Trace the first row operation. Substitute the proposed solution back into the original equations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Elimination and unique solutions** — Work through a small nonsingular linear system using reversible row operations and independently verify the proposed solution in the original equations."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5 Linear Independence"
+            ]
+          },
+          "purpose": "Start here. Compare a vector with a scalar multiple. Find a nonzero combination giving zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Span, independence and basis** — Identify linearly dependent columns and construct a small basis by explicit linear-combination reasoning, not by counting coordinates alone."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.9 The Rank Theorem"
+            ]
+          },
+          "purpose": "Reference. Match pivot and free columns to the two terms in the dimension count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rank and nonzero null vectors** — Find rank deficiency and a witness for the homogeneous null space, distinguishing a singular coefficient matrix from a necessarily inconsistent system."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 Solution Sets"
+            ]
+          },
+          "purpose": "Start here. Compare a contradiction row with a free variable in a consistent system. Explain why their solution counts differ.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Inconsistent versus underdetermined systems** — Compare two systems with the same singular coefficient matrix but different right-hand sides; identify no solution versus infinitely many and reject a false unique-solution claim."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.1 Eigenvalues and Eigenvectors"
+            ]
+          },
+          "purpose": "Start here. Follow one nonzero vector through the matrix. Check whether a single multiplier reproduces the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Simple eigenpairs and substitution** — Verify an eigenvector and eigenvalue for a small diagonal matrix by direct multiplication; identify why a zero vector is not an eigenvector."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Probability, Random Variables and Descriptive Statistics",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 3.4, 3.5, 3.8. Work a small conditional probability problem with base rates and exact counts.",
+      "resources": [
+        {
+          "resource": "R167",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sample space and events"
+            ]
+          },
+          "purpose": "Start here. List the possible outcomes of one trial. Mark the outcomes that belong to the first event.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A finite probabilistic model** — Define events and an explicit sample space, calculate normalized probabilities with nonnegative weights, and separate an assumed model from observed frequencies."
+          },
+          "outcomeIds": [
+            "SEF8-O8"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "R167",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conditional probability"
+            ]
+          },
+          "purpose": "Start here. Restrict the sample space to the given event first. Check whether its probability is positive before dividing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Conditional probability and impossible conditions** — Compute conditional event probabilities from a finite table, check the denominator and report conditioning on a zero-probability event as undefined rather than zero."
+          },
+          "outcomeIds": [
+            "SEF8-O8"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "R192",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Independent events"
+            ]
+          },
+          "purpose": "Start here. Compare the probability before and after conditioning. Check why disjoint outcomes can still be dependent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independence and dependent evidence** — Test the independence identity using actual values and show why assuming independence without support changes a computed posterior."
+          },
+          "outcomeIds": [
+            "SEF8-O8"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "R193",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Expected value"
+            ]
+          },
+          "purpose": "Start here. Multiply each outcome by its probability. Add the products and compare with the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Expectation, variance and spread** — Derive a mean and population variance from a finite distribution; distinguish variability in outcomes from uncertainty about an estimated parameter."
+          },
+          "outcomeIds": [
+            "SEF8-O9"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5 Exploring numerical data"
+            ]
+          },
+          "purpose": "Start here. Compare the mean with the median after moving one extreme value. Check which summary shifts more.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Descriptive data versus sampling estimators** — Compute the mean, population variance and sample variance of a small actual list using the correct denominator, checking against `statistics` and handling empty/one-element cases."
+          },
+          "outcomeIds": [
+            "SEF8-O9"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Sampling Uncertainty and Responsible Statistical Inference",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 4.2, 4.3, 4.4, 4.7. Check a boundary case where an approximate interval performs poorly.",
+      "resources": [
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Study design"
+            ]
+          },
+          "purpose": "Start here. Name the intended population and the people actually observed in one study. Identify who might be missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Population, sample, estimand and selection** — Distinguish what a population parameter means from a sample estimate, identify selection bias and explain why a large biased sample does not automatically solve the problem."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12 Confidence intervals with bootstrapping"
+            ]
+          },
+          "purpose": "Reference. Compare a resample with its original sample. Identify which statistic changes across repetitions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Sampling variation and standard errors** — Derive the plug-in standard error of a Bernoulli sample proportion from its stated independent-trials model, separating standard deviation of observations from uncertainty in the estimator."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "16 Inference for a single proportion"
+            ]
+          },
+          "purpose": "Reference. Locate assumptions for a normal approximation. Check the course interval rule separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**An explicitly approximate 95% proportion interval** — Compute the elementary normal/Wald interval using a supplied approximate critical value of 1.96; state its assumptions and distinguish it from a guaranteed or exact interval."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11 Hypothesis testing with randomization"
+            ]
+          },
+          "purpose": "Start here. Write down what the null model keeps fixed. Locate results at least as extreme as the observation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hypothesis tests and p-value meaning** — Under a precisely specified null model, interpret a p-value as tail probability for a statistic at least as extreme, not as the probability that the null is true."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Study design, observational studies and experiments"
+            ]
+          },
+          "purpose": "Start here. Check whether assignment was random. Name one competing explanation for the difference.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Dependence, confounding and causal limits** — Compare an observational association with a justified causal statement, identify a selection or confounding mechanism and explain what randomization can and cannot establish in a bounded experiment."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Analytic Calculus and Continuous Accumulation",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 5.2, 5.4, 5.5, 5.7, 5.8. Add a worked partial derivative, gradient and continuous density example.",
+      "resources": [
+        {
+          "resource": "R165",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tangent lines and rates of change"
+            ]
+          },
+          "purpose": "Start here. Compare slopes over two shrinking intervals. Trace how the limiting rate differs from an average.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Derivative as a limiting rate** — Connect the earlier secant slopes to a difference quotient and elementary limit; explain why finite observations support but do not prove the tangent slope."
+          },
+          "outcomeIds": [
+            "SEF8-O11"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R191",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Chain Rule"
+            ]
+          },
+          "purpose": "Start here. Circle the inner expression in the first composite function. Track where its derivative appears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Chain rule and composed functions** — Derive the derivative of a meaningful composition, distinguish inner and outer changes, and locate an error in a plausible but incorrect chain-rule step."
+          },
+          "outcomeIds": [
+            "SEF8-O11"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R166",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Approximating Areas"
+            ]
+          },
+          "purpose": "Start here. Multiply one rectangle’s width by its height. Compare the left and right estimates for the same partition.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Riemann sums and signed accumulation** — Form and interpret finite rectangles, compare signed and unsigned contributions and explain why a definite integral represents the limit of sums under appropriate assumptions."
+          },
+          "outcomeIds": [
+            "SEF8-O20"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R190",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Definite Integral"
+            ]
+          },
+          "purpose": "Reference. Compare signed contributions above and below the axis. Check antiderivatives separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Antiderivatives and a definite integral** — Verify an elementary antiderivative by differentiation and use the fundamental theorem to evaluate a simple bounded integral independently."
+          },
+          "outcomeIds": [
+            "SEF8-O20"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Floating-Point Reliability, Numerical Gradients and Optimization",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9. Trace convergence and a failed stopping condition without a package dependency.",
+      "resources": [
+        {
+          "resource": "R162",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening example with 0.1"
+            ]
+          },
+          "purpose": "Start here. Read the fraction comparison and trace the rounding in repeated addition. Stop before the longer derivation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Binary floating-point is approximate** — Explain why many decimal fractions cannot be represented exactly in a finite binary format; compare `Fraction` with `float` and reject invalid or nonfinite numerical inputs."
+          },
+          "outcomeIds": [
+            "SEF8-O15"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R162",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Comparing rounded values and math.isclose"
+            ]
+          },
+          "purpose": "Start here. Compare rounding the inputs with comparing within a tolerance. State why the scale matters.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Rounding, cancellation and safe comparisons** — Diagnose subtractive cancellation, failed exact-equality expectations and scale-sensitive tolerances, stating when relative and absolute thresholds are justified."
+          },
+          "outcomeIds": [
+            "SEF8-O15"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R168",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Forward difference"
+            ]
+          },
+          "purpose": "Reference. Mark the two sample points in the first quotient. Use pencil and paper and skip the package imports.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Forward finite differences** — Derive a difference quotient for a known analytic derivative, specify `h > 0` and compare approximation error over meaningful positive steps."
+          },
+          "outcomeIds": [
+            "SEF8-O12"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R168",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.1 Order of accuracy"
+            ]
+          },
+          "purpose": "Reference. Compare the orders for forward and centered estimates. Predict the effect of halving the spacing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Central differences and truncation behavior** — Derive the symmetric formula and compare the leading truncation behavior with forward differences for sufficiently smooth functions, without claiming that the smallest representable step is always best."
+          },
+          "outcomeIds": [
+            "SEF8-O12"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R168",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Roundoff and truncation"
+            ]
+          },
+          "purpose": "Reference. Locate where reducing the step stops improving accuracy. Compare numerator cancellation with truncation error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Rounding-versus-step-size trade-off** — Observe decreasing truncation error followed by cancellation/roundoff deterioration where applicable, recording actual numeric ranges and invalid-step behavior without inventing a universal optimal step."
+          },
+          "outcomeIds": [
+            "SEF8-O12"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Integrated Numerical Work and Independent Defense",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 7.1, 7.2, 7.3, 7.4, 7.5, 7.6. Compare exact and approximate checks in a reproducible experiment.",
+      "resources": [
+        {
+          "resource": "R162",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exact rational arithmetic"
+            ]
+          },
+          "purpose": "Reference. Use a small rational example to check the approximate value independently. Explain which error the comparison measures.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Independent exact and approximate oracles** — Link function/domain, matrix/system, probability, calculus and descent claims to hand calculations or separately derived references, labeling every numerical tolerance."
+          },
+          "outcomeIds": [
+            "SEF8-O3"
+          ],
+          "assessmentIds": [
+            "SEF8-AS10"
+          ]
+        }
+      ]
+    }
+  ]
+}

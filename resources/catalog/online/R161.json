@@ -1,0 +1,15 @@
+{
+  "id": "R161",
+  "kind": "documentation",
+  "title": "Python 3.11, subprocess",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/subprocess.html",
+    "notes": "Use a local program you control and an argument list. Skip shell invocation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R187",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide, Algorithms",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/algorithms/whats-the-big-picture/",
+    "notes": "Use the opening problem to discuss what a method must do. Skip interactive activities."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

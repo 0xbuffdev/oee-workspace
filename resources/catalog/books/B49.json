@@ -1,0 +1,19 @@
+{
+  "id": "B49",
+  "kind": "book",
+  "title": "Interactive Linear Algebra",
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ],
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/",
+    "notes": "Use the free text and worked matrices. The interactive graphics are optional for these comparisons."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

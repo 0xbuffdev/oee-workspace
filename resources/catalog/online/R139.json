@@ -1,0 +1,15 @@
+{
+  "id": "R139",
+  "kind": "course-material",
+  "title": "OpenStax, Prealgebra 2e, 6.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent",
+    "notes": "Use the numerical equivalents alongside the hundred grid."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R181",
+  "kind": "article",
+  "title": "Choose a License, No License",
+  "access": {
+    "mode": "free",
+    "url": "https://choosealicense.com/no-permission/",
+    "notes": "An introductory source for recognizing uncertainty. Obtain an authorized decision for real rights questions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

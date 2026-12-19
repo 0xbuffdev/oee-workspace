@@ -1,0 +1,15 @@
+{
+  "id": "R193",
+  "kind": "course-material",
+  "title": "OpenStax, Introductory Statistics 2e, 4.2",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation",
+    "notes": "Read the probability table one row at a time."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

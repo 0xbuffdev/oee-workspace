@@ -1,0 +1,19 @@
+{
+  "id": "B8",
+  "kind": "book",
+  "title": "Think Python",
+  "authors": [
+    "Allen B. Downey"
+  ],
+  "edition": "3",
+  "access": {
+    "mode": "free",
+    "url": "https://allendowney.github.io/ThinkPython/",
+    "notes": "Read the examples on the web. Skip Colab and use a local Python 3 prompt."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

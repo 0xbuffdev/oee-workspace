@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "1d78c4576ede29b8df66438761e7fdac7bb26fbdd64f958e4203710327527336",
+    "specification": "v0.2.0",
+    "course": "SEF11",
+    "path": "curriculum/SEF/SEF11.md"
+  },
+  "notes": "Optional readings for independent review in #18. See SEF11-2026.12.1-REVIEW.md for access checks and gaps.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Number Sense and Mathematical Readiness",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 1.7, 1.8. Add signed values, powers and estimation checks without assuming algebra.",
+      "resources": [
+        {
+          "resource": "R136",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Identify the Place Value of a Digit, Example 1.3"
+            ]
+          },
+          "purpose": "Start here. Choose a digit and name its column before reading its value. Check the worked solution and try the next item.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Numbers and place value** — Use number lines, whole numbers, signs, absolute value and order correctly."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R137",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Add Whole Numbers"
+            ]
+          },
+          "purpose": "Start here. Read the first sum and count the combined groups. Check against the worked answer before trying a larger one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Arithmetic and estimation** — Compute with grouping, precedence, multiplication, division, rounding and reasonableness checks."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R138",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Visualize Fractions"
+            ]
+          },
+          "purpose": "Start here. Count equal pieces in one whole, then count the shaded pieces. Compare your fraction with the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fractions and decimals** — Normalize and operate on rational quantities, including zero denominators and exact versus approximate forms."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R139",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understand Percent"
+            ]
+          },
+          "purpose": "Start here. Write the first percentage as parts out of a hundred. Check the equivalent fraction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Percentages and proportions** — Convert percentages and fractions, compute ratios, rates and changes with meaningful denominators."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R189",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Systems of Measurement"
+            ]
+          },
+          "purpose": "Start here. Carry the units through the first conversion. Check that the original unit cancels.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Units and scaling** — Carry and check units through dimensional conversions, proportions and comparison of quantities."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Algebra, Functions and Discrete Models",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 2.2, 2.4, 2.5, 2.6. Work through both sides of an inequality and an excluded input.",
+      "resources": [
+        {
+          "resource": "R140",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use the Language of Algebra"
+            ]
+          },
+          "purpose": "Start here. Match one operation word to its symbol. Read the resulting expression aloud before looking at the solution.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Symbols and expressions** — Translate written conditions into variables, equations and simple formulas."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R141",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Identifying functions"
+            ]
+          },
+          "purpose": "Start here. Trace one input through a table. Check whether it ever receives two different outputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functions and domains** — Distinguish input, output, domain, codomain and range; evaluate function tables."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Logic and Quantified Reasoning",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 3.5, 3.6, 3.7. Connect a quantified claim with a concrete programming contract.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.2 Mathematical Statements"
+            ]
+          },
+          "purpose": "Start here. Compare the first claims. Decide which have a truth value before checking the explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Statements and truth values** — Distinguish propositions from open predicates and informal assertions."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.2 Atomic and Molecular Statements"
+            ]
+          },
+          "purpose": "Start here. Split a compound claim into two smaller ones. Check what changes when one part is false.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Boolean connectives** — Construct complete truth tables for AND, OR, NOT, implication and equivalence."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Logical Equivalence"
+            ]
+          },
+          "purpose": "Start here. Compare the last columns of the first pair of truth tables. Look for a row where they differ.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Logical equivalence** — Verify De Morgan laws, implication rewrites, converse and contrapositive."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.2 Predicates and Quantifiers"
+            ]
+          },
+          "purpose": "Start here. Choose a domain and test a predicate on two values. Contrast a claim about every value with one about some value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Quantifiers** — Interpret universal and existential claims over an explicit domain."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.2 Predicates and Quantifiers"
+            ]
+          },
+          "purpose": "Reference. Try to refute a claim about all members with one exception. Check how the quantifier changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negating quantified statements** — Swap quantifiers and negate predicates correctly. Supply counterexamples."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Sets, Functions and Relations",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 4.3, 4.4, 4.5, 4.6, 4.7. Show the difference between a relation, a function and an equivalence class.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.3 Sets"
+            ]
+          },
+          "purpose": "Start here. List the vowels in a short word. Remove duplicates and compare with the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Finite sets** — Define membership, subsets, union, intersection, difference and complement relative to a declared universe; test set equalities or refute them with a particular element."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.4 Describing Functions"
+            ]
+          },
+          "purpose": "Start here. Follow one input through the square plus three rule. Name the input set and the target set.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Finite mappings and their properties** — Distinguish domain, codomain, and actual image/range; inspect a complete finite function table for output uniqueness, repeated images, and missing codomain values to establish or refute injectivity, surjectivity and bijectivity."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Proof, Induction and Elementary Number Theory",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 5.5, 5.7, 5.8. Check the move from an example to a proof for all inputs.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Proofs"
+            ]
+          },
+          "purpose": "Start here. Identify assumptions and conclusion in the first proof. Point to the step that goes beyond checking examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**What a proof establishes** — State hypotheses and conclusion, and distinguish an example from a universal argument."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Direct Proof"
+            ]
+          },
+          "purpose": "Start here. Rewrite the first assumption using its definition. Check the next line before continuing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Direct proofs** — Establish implications using definitions and algebraic transformations."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Proof by Contradiction"
+            ]
+          },
+          "purpose": "Start here. Write the negated conclusion first. Trace the pair of statements that cannot both hold.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Counterexamples and contradiction** — Refute a universal false claim and prove a suitable statement by contradiction."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5 Induction"
+            ]
+          },
+          "purpose": "Start here. Trace the postage example from 43 to 44 cents. Check why a starting case is still needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Mathematical induction** — Supply a base case, induction hypothesis and justified induction step."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5 Strong Induction"
+            ]
+          },
+          "purpose": "Reference. Mark the smaller cases available at the inductive step. Compare with using only the preceding case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Strong induction and recursive definitions** — Reason about recursive construction and termination on finite inputs."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.2 Divisibility"
+            ]
+          },
+          "purpose": "Start here. Write one multiple as a product and identify the integer witness. Stop before congruences.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Divisibility and greatest common divisors** — Use divisibility definitions and the Euclidean algorithm on small integers."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.2 Remainder Classes"
+            ]
+          },
+          "purpose": "Reference. Group small integers by the same remainder. Check one pair by subtraction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Modular arithmetic** — Compare congruence classes and connect fixed-width wraparound to explicit moduli."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Combinatorics and Counting",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 6.4, 6.5, 6.6, 6.7. Test repetition, restrictions and a pigeonhole argument against small enumerations.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.1 Additive and Multiplicative Principles"
+            ]
+          },
+          "purpose": "Start here. Compare ordering one food with ordering a pair. Check when choices can overlap before adding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Sum and product principles** — Count disjoint alternatives by addition and successive choices by multiplication when the number of options is fixed for each stage; split into cases when later options depend on an earlier choice, rather than incorrectly assuming probabilistic independence."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3 Combinations and Permutations"
+            ]
+          },
+          "purpose": "Start here. Write the orders of three different letters. Match the number of choices left at each position.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Factorials and arrangements** — Count permutations with clearly stated constraints."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3 Combinations and Permutations"
+            ]
+          },
+          "purpose": "Start here. Count the same pair in both orders. Check which count removes the duplicate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Combinations** — Count unordered selections and distinguish them from ordered pairs."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.6 Advanced Counting Using PIE"
+            ]
+          },
+          "purpose": "Reference. Draw the overlap of two sets and explain the subtraction before the three-set case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Inclusion-exclusion** — Derive counts for two overlapping finite sets."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Asymptotic Growth and Recurrences",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.4, 7.5, 7.6, 7.7. Separate expected cost from the aggregate cost of growing a buffer.",
+      "resources": [
+        {
+          "resource": "R142",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3.1 Exponentials and Logarithms"
+            ]
+          },
+          "purpose": "Start here. Count the halvings from eight items to one. Compare with the binary search discussion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Function growth** — Compare constants, logarithms, polynomials and exponentials with declared input domains."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R142",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3.3 Asymptotic Notation"
+            ]
+          },
+          "purpose": "Reference. Locate the constant and starting threshold in the upper bound. Look for the distinction between a bound and exact equality.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Big-O, Omega and Theta** — Explain asymptotic bounds and justify or refute proposed bounds analytically."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 Solving Recurrence Relations"
+            ]
+          },
+          "purpose": "Reference. Write out three terms from the initial condition and recurrence before reading the solution.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Recursive cost equations** — Translate a shrinking problem into an elementary recurrence with a base case."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 Solving Recurrence Relations"
+            ]
+          },
+          "purpose": "Reference. Substitute the proposed formula into the recurrence. Check the initial condition separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Recurrence solutions** — Reason with substitution, expansion or a recursion tree on simple examples."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Finite Graphs, State Transitions and Formal Languages",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10. Find a text transition table and a worked limit on what a finite recognizer can remember.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.1 Definitions"
+            ]
+          },
+          "purpose": "Start here. Convert the first small graph into a list of vertices and pairs. Redraw it and compare connections.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Graphs and representations** — Define vertices, edges, directedness, loops and finite adjacency structures."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.1 Definitions, degree"
+            ]
+          },
+          "purpose": "Start here. Count the ends touching each vertex. Compare the total with twice the edge count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Degree and counting** — Prove the handshaking identity for finite undirected graphs under declared assumptions."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R143",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Trainsylvania"
+            ]
+          },
+          "purpose": "Reference. Follow one train label from the airport. Note the station after each step before using the planner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Finite-state models** — Trace states, allowed transitions, initial state, reachable states and terminal/fault states."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R143",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Trainsylvania Planner"
+            ]
+          },
+          "purpose": "Reference. Compare two train sequences by final station. Check which arrives at the target without guessing from length.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Deterministic finite recognition** — Construct a DFA for a simple regular language with a start state, accepting states and a total transition table. Trace complete inputs, including the empty string, justify decisions from state meanings and correct an incomplete transition or wrong accepting state."
+          },
+          "outcomeIds": [
+            "SEF11-O11"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R144",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First grammar example"
+            ]
+          },
+          "purpose": "Reference. Follow one replacement at a time. Compare the final symbols with the leaves of the tree.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Grammar derivations and parse trees** — Interpret terminals, nonterminals, a start symbol and productions in a supplied context-free grammar. Derive a string, draw or describe its parse tree, check the ordered leaves and diagnose an invalid production or tree."
+          },
+          "outcomeIds": [
+            "SEF11-O11"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Integrated Discrete Reasoning Investigation",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 9.1, 9.2, 9.3, 9.4, 9.5. Find an unrelated investigation joining a proof with independent numerical checks.",
+      "resources": [
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Proof by (counter) Example"
+            ]
+          },
+          "purpose": "Reference. Use the example to check the scope of a claim in your own draft. Keep your investigation independent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Correctness argument** — Select suitable proof forms and identify assumptions, invariants and counterexamples."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS6"
+          ]
+        }
+      ]
+    }
+  ]
+}

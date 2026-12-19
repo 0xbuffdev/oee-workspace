@@ -1,0 +1,15 @@
+{
+  "id": "R155",
+  "kind": "documentation",
+  "title": "Git reference, git revert",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/docs/git-revert",
+    "notes": "Read the examples first. Never experiment on shared history."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

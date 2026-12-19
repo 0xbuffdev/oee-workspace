@@ -1,0 +1,18 @@
+{
+  "id": "B53",
+  "kind": "book",
+  "title": "Beej’s Guide to Network Programming",
+  "authors": [
+    "Brian Hall"
+  ],
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgnet/html/split/",
+    "notes": "Read diagrams and code as text. Keep all experiments on loopback with the course limits."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF7. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

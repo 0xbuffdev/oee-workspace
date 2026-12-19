@@ -1,0 +1,20 @@
+{
+  "id": "B50",
+  "kind": "book",
+  "title": "Introduction to Modern Statistics",
+  "authors": [
+    "Mine Çetinkaya-Rundel",
+    "Johanna Hardin"
+  ],
+  "edition": "2",
+  "access": {
+    "mode": "free",
+    "url": "https://openintro-ims.netlify.app/",
+    "notes": "Use the free web text. No statistical software is needed for the selected comparisons."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

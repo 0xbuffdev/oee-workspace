@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "5edeb4677420c8eeda67b9966dbb0ac433b9a2e6fbcf609cd418b13c2e624eef",
+    "specification": "v0.2.0",
+    "course": "SEF9",
+    "path": "curriculum/SEF/SEF9.md"
+  },
+  "notes": "Optional readings for independent review in #18. See SEF9-2026.12.1-REVIEW.md for access checks and gaps.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Stakeholder Needs, Acceptance and Independent Evidence",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 1.5, 1.6, 1.8, 1.9, 1.10. Test a missed stakeholder need and a failed export independently.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How to write a user story"
+            ]
+          },
+          "purpose": "Start here. Find the person, their task and why it matters in the first example. Stop before planning software.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Professional delivery begins with a real need** — Use the SEF5 tested CLI as the starting point, distinguish the user's desired CSV export from a prescribed interface, and identify where the resulting evidence will be examined by another engineer."
+          },
+          "outcomeIds": [
+            "SEF9-O1"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What to include"
+            ]
+          },
+          "purpose": "Start here. Identify who benefits from the example. Add a second person who might struggle with the same task.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Users, stakeholders and underserved cases** — Identify at least two user contexts and affected people, including users who cannot rely on a visual review tool or whose records might be exposed by an export."
+          },
+          "outcomeIds": [
+            "SEF9-O1"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The right format for user stories"
+            ]
+          },
+          "purpose": "Start here. Compare the example with a one-sentence need in your own words. Check whether the goal survives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Outcome-oriented user stories** — Write statements of user, capability and value without silently choosing a particular UI or implementation, and mark uncertain assumptions for actual stakeholder clarification."
+          },
+          "outcomeIds": [
+            "SEF9-O1"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Focus on the goal"
+            ]
+          },
+          "purpose": "Start here. Remove a proposed tool from the story. Check whether you can still tell what success means.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Separate outcomes from implementation constraints** — Translate the request into a documented permitted scope and distinguish genuine user-visible behavior from an internal task, Git action or preferred library."
+          },
+          "outcomeIds": [
+            "SEF9-O1"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deny by Default"
+            ]
+          },
+          "purpose": "Reference. Use one invented actor and action. State the expected outcome when permission is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Threats into testable security requirements** — Prioritize plausible abuse and failure cases, derive independently expected allowed and denied behavior and protection goals, and record proportionate controls, residual risk, accountable owner and stop conditions."
+          },
+          "outcomeIds": [
+            "SEF9-O21"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Turn one condition into an observable result. Check the example before writing your own cases.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Acceptance for correct CSV and empty state** — Specify observable output bytes, headers, quoting, embedded commas/quotes/newlines and empty-dataset behavior with independently derived expected results."
+          },
+          "outcomeIds": [
+            "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Reference. Choose a vague result and specify how someone else could tell it happened.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**An ambiguous requirement challenged and revised** — Have another reader question a genuine unknown, write the clarification and connect the updated acceptance criterion to a negative test without inventing stakeholder approval."
+          },
+          "outcomeIds": [
+            "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Traceable Work, Dependencies and Decision History",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 2.1, 2.3, 2.4, 2.5, 2.8, 2.9, 2.10, 2.12, 2.13, 2.14, 2.15, 2.16, 2.17. Trace a decision through changing scope, ownership and delivery estimates.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Epics"
+            ]
+          },
+          "purpose": "Start here. Compare a large need with its smaller stories. Identify a piece that has an observable result on its own.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Decompose one bounded change** — Split the feature into linked implementation, test, documentation and review work only where dependencies or observable handoffs genuinely require separate tasks."
+          },
+          "outcomeIds": [
+            "SEF9-O3"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Planning with your user stories"
+            ]
+          },
+          "purpose": "Reference. Pick a deliverable that depends on another. Explain the order without relying on a hosted board.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Dependencies and a justified milestone** — Record an actual blocker, order the prerequisite tasks and explain a milestone boundary without multiplying epics or tickets to satisfy a template."
+          },
+          "outcomeIds": [
+            "SEF9-O3"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status"
+            ]
+          },
+          "purpose": "Reference. Follow a superseded decision to its replacement. Preserve the reason the old choice once made sense.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Scope change without rewriting history** — Record a new stakeholder constraint, update impacted issues and acceptance links, and preserve the earlier scope and rationale in version history."
+          },
+          "outcomeIds": [
+            "SEF9-O4"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution, Context and Decision"
+            ]
+          },
+          "purpose": "Start here. Find the forces behind a choice and the sentence recording it. Stop before adopting a template.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Decision records worth keeping** — Choose a material serializer or error-handling decision and document context, affected user behavior, realistic alternatives and the drivers that distinguish them."
+          },
+          "outcomeIds": [
+            "SEF9-O5"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Start here. Name one cost of the choice as well as one benefit. State an observation that could challenge the decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Consequences and observable decision checks** — Link a choice to actual fixtures, the failure it avoids, measurable trade-offs and unresolved constraints, rather than treating an ADR as a generic design essay."
+          },
+          "outcomeIds": [
+            "SEF9-O5"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status and supersession"
+            ]
+          },
+          "purpose": "Start here. Compare the old and new status. Check whether someone can reconstruct the sequence of changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Supersession and contradictory evidence** — Preserve an earlier accepted record while explicitly superseding it with new evidence; maintain reviewable old/new statuses and links instead of retroactive silent edits."
+          },
+          "outcomeIds": [
+            "SEF9-O5"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and Consequences"
+            ]
+          },
+          "purpose": "Reference. Hide the decision sentence and see which options the remaining evidence supports.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**Independent rationale reconstruction** — Ask a reader to reconstruct a decision and challenge a missing counterexample, record the actual response and make a bounded revision tied to an issue and test."
+          },
+          "outcomeIds": [
+            "SEF9-O5"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Professional Responsibility, Foreseeable Harm and Escalation",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9. Check escalation under pressure using a specific professional duty.",
+      "resources": [
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Harm to society"
+            ]
+          },
+          "purpose": "Start here. Pick one group affected by a design choice. Identify one harm even if the system works as designed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Ethical duty exists without AI** — Apply responsibility, honesty, competence, confidentiality and fair treatment to handwritten code as well as assistant-suggested changes; distinguish personal judgment from claimed organizational authorization."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Harm to society"
+            ]
+          },
+          "purpose": "Start here. Trace a choice to a person outside the immediate user group. Check which consequence the team could prevent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Affected people and concrete harm** — Map a CSV loss/overwrite failure, raw-log disclosure and unusable error reporting to users, severity and plausible consequences instead of asserting abstract policy compliance."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 There is one web"
+            ]
+          },
+          "purpose": "Reference. Identify one barrier a default design could create. Review conflicts of interest separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Inclusive impacts and conflicts of interest** — Identify whose needs are absent, accessibility barriers and a conflict that could bias a reviewer; communicate disagreement respectfully with evidence."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Copyright, Licensing and Evidence of Permission",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6, 4.7, 4.8. Show a dependency with incomplete provenance and an accountable hold decision.",
+      "resources": [
+        {
+          "resource": "R181",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "No License, opening explanation"
+            ]
+          },
+          "purpose": "Start here. Compare viewing a public repository with permission to redistribute its contents. Stop at the options for users.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Copyright is not redistribution permission** — Distinguish author/owner, publication, copyright and an actual license grant, and explain why an online snippet or assistant output is not automatically permitted for copying."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R182",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annex D, introductory examples"
+            ]
+          },
+          "purpose": "Start here. Compare the AND and OR examples. Identify which describes a choice before consulting the actual licenses.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**SPDX expressions and their actual scope** — Interpret a real SPDX identifier and simple AND/OR/WITH expression, distinguishing a label from retrieved permission and a project license from file-level exceptions."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R181",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "For users"
+            ]
+          },
+          "purpose": "Reference. List the missing permission and who could supply it. Keep distribution on hold while evidence is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Obligations and incomplete rights** — Identify relevant notice, attribution, modified-source or redistribution conditions only when evidence supports them, marking legal interpretation and missing texts as unresolved."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R181",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "For users"
+            ]
+          },
+          "purpose": "Reference. Compare requesting permission with replacing the dependency. Keep a record of the choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Quarantine, replace or seek authority** — Reject an uncertain dependency or fragment, select a documented original/appropriately licensed alternative or request authorized review rather than fabricating permission."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Privacy, Confidentiality and Controlled Data Lifecycles",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10. Follow an invented record from collection through retention and disposal.",
+      "resources": [
+        {
+          "resource": "R183",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Data Minimization"
+            ]
+          },
+          "purpose": "Start here. Pick one field in a fictional export. State the user purpose and check whether the task survives without it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Data map and purpose before export** — Trace task fields, CSV output, temporary files, logs, review artifacts and potential external assistant contexts, recognizing quasi-identifiers as well as explicit names."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R183",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Data Minimization"
+            ]
+          },
+          "purpose": "Start here. Compare the smallest sufficient record with the full input. Identify an unnecessary disclosure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Minimization and permitted disclosure** — Select only needed fields and distinguish authorization to read local task data from authorization to publish it in a ticket, screenshot or assistant prompt."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introduction"
+            ]
+          },
+          "purpose": "Start here. Separate knowing who a user is from deciding what they may do. Check input validity as a third question.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Identity, permission and validated input** — Distinguish an asserted identity from a trusted in-process actor context, input shape from authority, and actor/action/resource policy from user-supplied owner or role fields. Derive a deny-by-default policy table."
+          },
+          "outcomeIds": [
+            "SEF9-O22"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deny by Default and Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Reference. Describe one allowed and one denied action for a fictional user. Check which decision the program must enforce.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Authoritative authorization and negative evidence** — Implement the policy before protected output or mutation in a bounded local export fixture; compare independently predicted allowed and denied outcomes, including missing actors, wrong ownership/action and invalid operations, and verify protected state and disclosure boundaries."
+          },
+          "outcomeIds": [
+            "SEF9-O22"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Accessible Engineering Communication and Evidence-Based Review",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 6.4, 6.5, 6.7, 6.8, 6.9, 6.11, 6.12, 6.13. Check a task with a real access constraint and record the limits of simulation.",
+      "resources": [
+        {
+          "resource": "R160",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep content clear and concise"
+            ]
+          },
+          "purpose": "Start here. Read the plain-language example. Replace one term your intended reader may not know.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Real audiences and document purposes** — Distinguish a user release note, maintainer review, stakeholder risk update and incident/escalation message, with the decisions and evidence each reader needs."
+          },
+          "outcomeIds": [
+            "SEF9-O20"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R160",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use headings to convey meaning and structure"
+            ]
+          },
+          "purpose": "Start here. Skim only the headings in the example. Check whether they reveal a usable reading order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Navigable text as the reference format** — Write semantic Markdown headings, meaningful links, ordered commands, file locations and text explanations, making a hosted issue board or screenshot strictly optional."
+          },
+          "outcomeIds": [
+            "SEF9-O20"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R194",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent and Examples"
+            ]
+          },
+          "purpose": "Start here. Cover the color cues. Check which label or symbol still communicates the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessibility beyond visual status colors** — Communicate severity, failure, progress and correction in words; provide a text equivalent to any diagram and acknowledge that text-first work is not automatically formally WCAG-compliant."
+          },
+          "outcomeIds": [
+            "SEF9-O20"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Help and Errors"
+            ]
+          },
+          "purpose": "Reference. Compare one failure message with the help text. Check that a reader can find a recovery step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Usable CLI help and public failure messages** — Check argument help, stable error/status explanation, reproducible commands and output format descriptions against unfamiliar keyboard/assistive-technology reader needs."
+          },
+          "outcomeIds": [
+            "SEF9-O20"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R195",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Involving users in evaluation"
+            ]
+          },
+          "purpose": "Reference. Choose one task and define an observable barrier. Keep simulated checks separate from actual user experience.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Task-based evaluation under access constraints** — Select a representative task and observable completion/recovery conditions; compare current behavior and one feasible alternative under an explicit device, language, connectivity or other access constraint; distinguish a synthetic walkthrough, actual observed interaction, automated behavior checks and representative user evidence."
+          },
+          "outcomeIds": [
+            "SEF9-O29"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functionality and Tests"
+            ]
+          },
+          "purpose": "Start here. Trace a changed behavior to a test. Check whether the assertion would reject the old defect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Review standard and focused patch** — Apply a published correctness, safety, testability, maintainability and scope checklist to an actual small CSV diff instead of relying on an impression of code quality."
+          },
+          "outcomeIds": [
+            "SEF9-O6"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
+          "resource": "R182",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annex D, grammar"
+            ]
+          },
+          "purpose": "Reference. Identify the specification version and one precise rule. Distinguish a valid expression from evidence of permission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Versioned specifications and source authority** — Identify the issuing body, publication category/status, applicable edition or revision, section and relevant updates or errata. Distinguish normative requirements, recommendations, permissions, informative descriptions and implementation documentation using the source's own conventions; explain why implementation documentation or observed behavior cannot override a binding requirement without a permitted exception."
+          },
+          "outcomeIds": [
+            "SEF9-O28"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
+          "resource": "R158",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Courtesy and Explain Why"
+            ]
+          },
+          "purpose": "Start here. Replace a personal judgment with the observed result. Explain how the author can reproduce it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Actionable comments without personal criticism** — Write evidence-linked observations, severity, reproduction and a feasible requested correction; reject vague approval or style opinions as proof of correctness."
+          },
+          "outcomeIds": [
+            "SEF9-O7"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
+          "resource": "R158",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Accepting Explanations"
+            ]
+          },
+          "purpose": "Reference. Read the reviewer’s perspective and write a response that points to evidence. Stop before posting anything.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Author response and bounded correction** — Answer or justify each substantive review finding, edit the smallest warranted behavior, retain a regression and link changed files to the reviewed issue."
+          },
+          "outcomeIds": [
+            "SEF9-O7"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Bounded AI Assistance, Provenance and Instruction Authority",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.5, 7.6, 7.7, 7.8, 7.9, 7.11, 7.12. Demonstrate the boundary between task authority and untrusted text without live tools.",
+      "resources": [
+        {
+          "resource": "R184",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Key terms"
+            ]
+          },
+          "purpose": "Start here. Distinguish the model from the editor context in one inline suggestion. Skip product setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Mechanisms and task boundaries** — Compare handwritten rules, classical goal/constraint search, a documented prefit predictor and a generative system. Distinguish programmed rules, fitted parameters, training versus inference, prediction versus generation and output variability; classical AI and learned inference can be deterministic, and generation can also be learned. Justify mechanism claims from documentation, not human-like outputs."
+          },
+          "outcomeIds": [
+            "SEF9-O8"
+          ],
+          "assessmentIds": [
+            "SEF9-AS15"
+          ]
+        },
+        {
+          "resource": "R184",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7 Limitations"
+            ]
+          },
+          "purpose": "Reference. Identify a risk of plausible but incorrect output. Set an independent expectation before accepting any generated result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Generated output, limits and justified use** — Inspect the authentic assistant proposal already used for the feature; check a claim against independently known facts or tests. Distinguish generation, tool execution and verification, compare rule, learned aid, generation or no AI for the task, and justify human review, access limits, failure impact and a stop or fallback decision."
+          },
+          "outcomeIds": [
+            "SEF9-O27"
+          ],
+          "assessmentIds": [
+            "SEF9-AS15"
+          ]
+        },
+        {
+          "resource": "R184",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Key features and 7 Limitations"
+            ]
+          },
+          "purpose": "Start here. Compare a suggested completion with an executed test. Identify which claim still needs evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**What a coding assistant can and cannot establish** — Explain context-conditioned probabilistic proposals, model or tool/version uncertainty and the difference between generated code, executed tools, verified tests and human authorization."
+          },
+          "outcomeIds": [
+            "SEF9-O8"
+          ],
+          "assessmentIds": [
+            "SEF9-AS15"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Independent Verification and Repair of Assistant-Proposed Code",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8. Verify an unfamiliar proposal, actual failures and independent repair.",
+      "resources": [
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Reference. Write the expected behavior before considering a proposed change. Ask whether the test can fail for the original defect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Tests before trusting a proposed diff** — Derive predeclared independent expected CSV quoting/newline, exit-status, destination error and prior-file preservation results from requirements before inspecting the candidate implementation."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        },
+        {
+          "resource": "R131",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dialects and Formatting Parameters"
+            ]
+          },
+          "purpose": "Reference. Look up how quoting handles a delimiter inside a field. Choose your own independent cases.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSV serialization and record boundaries** — Show why manual field concatenation fails commas, quotes and embedded newlines, then verify a proper csv-based correction against an independent reader or byte oracle."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Every Line"
+            ]
+          },
+          "purpose": "Reference. Compare the stated scope with every affected file. Flag an unrelated edit for review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Check provenance and diff scope** — Inspect actual changed paths for fabricated APIs, disabled checks, a new dependency, data exposure and unsupported licensing claims, then justify every kept line."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Reference. Check the same regression before and after a proposed correction. Preserve both observations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Regression and negative evidence after repair** — Run the same failing-before test cases plus a reviewer-selected unfamiliar valid or malformed fixture and record expected/actual bytes and status from the real program."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "One Feature Delivery, Independent Review and Professional Defense",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 9.1, 9.2, 9.3, 9.4, 9.5, 9.7, 9.8. Reproduce a bounded feature with a distinct reviewer and a candid release decision.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Reference. Trace one stated result to a check in your own work. Keep the full evidence chain independent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Evidence trace from need to behavior** — Link each required acceptance criterion and problem scenario to an issue, reviewed decision, actual source revision, independent test and observed passing or failing state."
+          },
+          "outcomeIds": [
+            "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS12"
+          ]
+        }
+      ]
+    }
+  ]
+}

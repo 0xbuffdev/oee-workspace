@@ -1,0 +1,15 @@
+{
+  "id": "R131",
+  "kind": "documentation",
+  "title": "Python 3.11, csv",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/csv.html",
+    "notes": "Use invented records. No spreadsheet or upload is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

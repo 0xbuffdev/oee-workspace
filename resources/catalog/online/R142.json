@@ -1,0 +1,15 @@
+{
+  "id": "R142",
+  "kind": "course-material",
+  "title": "Open Data Structures, Mathematical Background",
+  "access": {
+    "mode": "free",
+    "url": "https://opendatastructures.org/ods-python/1_3_Mathematical_Background.html",
+    "notes": "This edition uses pseudocode. Check whether the equation images are readable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11, SEF4, SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

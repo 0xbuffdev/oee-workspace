@@ -1,0 +1,15 @@
+{
+  "id": "R183",
+  "kind": "article",
+  "title": "W3C, Privacy Principles",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/TR/privacy-principles/",
+    "notes": "Use with fictional data. Web design principles alone cannot determine legal obligations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

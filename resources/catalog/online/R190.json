@@ -1,0 +1,15 @@
+{
+  "id": "R190",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 5.2",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+    "notes": "Pair the formula with signed areas. Check access to graphs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

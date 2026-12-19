@@ -1,0 +1,15 @@
+{
+  "id": "R162",
+  "kind": "documentation",
+  "title": "Python 3.11, Floating Point Arithmetic",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/floatingpoint.html",
+    "notes": "Replay the expressions locally. Exact decimal and binary values can differ."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

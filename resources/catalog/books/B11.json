@@ -1,0 +1,21 @@
+{
+  "id": "B11",
+  "kind": "book",
+  "title": "Software Engineering at Google",
+  "authors": [
+    "Titus Winters",
+    "Tom Manshreck",
+    "Hyrum Wright"
+  ],
+  "edition": "1",
+  "access": {
+    "mode": "free",
+    "url": "https://abseil.io/resources/swe-book/html/toc.html",
+    "notes": "Select a named section in the free HTML edition. Some examples use Java and large-team infrastructure."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

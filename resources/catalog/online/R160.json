@@ -1,0 +1,15 @@
+{
+  "id": "R160",
+  "kind": "article",
+  "title": "W3C WAI, Writing for Web Accessibility",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tips/writing/",
+    "notes": "Compare the before and after examples. Test the actual output format separately."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF7, SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

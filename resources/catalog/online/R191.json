@@ -1,0 +1,15 @@
+{
+  "id": "R191",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 3.6",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+    "notes": "Use the worked substitutions and check symbol order."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}
