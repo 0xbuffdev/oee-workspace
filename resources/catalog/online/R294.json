@@ -1,0 +1,15 @@
+{
+  "id": "R294",
+  "kind": "course-material",
+  "title": "Stony Brook · Relations",
+  "access": {
+    "mode": "free",
+    "url": "https://www3.cs.stonybrook.edu/~pramod.ganapathi/doc/discrete-mathematics/relations.html",
+    "notes": "Use the written list of groups below the first partition heading. The diagram is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The five-element example gives three disjoint classes and lists a representative for each.",
+    "checkedOn": "2026-12-19"
+  }
+}

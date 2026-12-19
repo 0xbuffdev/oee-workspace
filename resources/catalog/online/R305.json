@@ -1,0 +1,15 @@
+{
+  "id": "R305",
+  "kind": "course-material",
+  "title": "Runestone · Topological Sorting",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/TopologicalSorting.html",
+    "notes": "Read the pancake recipe and the paragraph below Figure 27. Skip the graph algorithm."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The prose gives two possible first steps and explains how to order the work.",
+    "checkedOn": "2026-12-19"
+  }
+}

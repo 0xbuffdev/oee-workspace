@@ -1,0 +1,15 @@
+{
+  "id": "R301",
+  "kind": "course-material",
+  "title": "University of Tennessee · Big-O",
+  "access": {
+    "mode": "free",
+    "url": "https://web.eecs.utk.edu/~jplank/plank/classes/cs202/Notes/BigO/index.html",
+    "notes": "Find the example with 3n + 5 operations under Big Omega and Big Theta. Skip the code and graphs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The worked paragraph supplies a multiplier and starting point for a linear upper bound.",
+    "checkedOn": "2026-12-19"
+  }
+}

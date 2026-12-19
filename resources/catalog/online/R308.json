@@ -1,0 +1,15 @@
+{
+  "id": "R308",
+  "kind": "course-material",
+  "title": "Cornell · Pumping lemma",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.cornell.edu/courses/cs2800/2017sp/lectures/lec24-pumping.html",
+    "notes": "Jump to A non-recognizable set. Read only as far as the first repeated state."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The proof counts positions while reading the initial zeros. The reading prompt applies that count to unmatched opening brackets.",
+    "checkedOn": "2026-12-19"
+  }
+}

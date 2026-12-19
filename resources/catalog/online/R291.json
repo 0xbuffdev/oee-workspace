@@ -1,0 +1,19 @@
+{
+  "id": "R291",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Propositional Logic",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_propositional.html",
+    "notes": "Read the text beside each formula. Use the named example to skip the earlier tables."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Example 3.1.7 tests an invalid deduction. Example 3.1.8 moves a negation through two quantifiers.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "R297",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Introduction to Number Theory",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_addtops-numbth.html",
+    "notes": "Start at Remainder Classes. You only need division with a remainder for this example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Example 5.2.2 groups integers by their remainders after division by five.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}

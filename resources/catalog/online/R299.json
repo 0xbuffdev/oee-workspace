@@ -1,0 +1,19 @@
+{
+  "id": "R299",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Additive and Multiplicative Principles",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html",
+    "notes": "Under inclusion and exclusion, skip the opening survey. Use the two-set example and the explanation beside the circles."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first two-set calculation describes the overlap in words and explains why adding the sizes counts it twice.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}

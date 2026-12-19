@@ -1,0 +1,15 @@
+{
+  "id": "R307",
+  "kind": "course-material",
+  "title": "Cornell · Finite automata",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.cornell.edu/courses/cs2800/2017sp/lectures/lec22-dfa.html",
+    "notes": "Use the three-column table below the diagram. Read each row as current state, input and next state."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The four states have eight transitions in the text table. The two lines after it identify the start and accepting states.",
+    "checkedOn": "2026-12-19"
+  }
+}

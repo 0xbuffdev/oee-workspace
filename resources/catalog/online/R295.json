@@ -1,0 +1,15 @@
+{
+  "id": "R295",
+  "kind": "course-material",
+  "title": "MIT · Specifications",
+  "access": {
+    "mode": "free",
+    "url": "https://web.mit.edu/6.031/www/sp21/classes/06-specifications/",
+    "notes": "Use the prose before the first reading exercise. You can skip the Java code and the embedded exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The two searches agree when the requested value occurs exactly once. Repeated values expose an ambiguity.",
+    "checkedOn": "2026-12-19"
+  }
+}

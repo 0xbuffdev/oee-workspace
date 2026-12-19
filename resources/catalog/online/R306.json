@@ -1,0 +1,15 @@
+{
+  "id": "R306",
+  "kind": "course-material",
+  "title": "MIT OpenCourseWare · State machines",
+  "access": {
+    "mode": "free",
+    "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec04.pdf",
+    "notes": "PDF, pages 1 and 2. Read the definitions beside the sliding puzzle. The lesson prompt includes a text exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Lecture 4 defines reachability and gives the two checks in the invariant principle on page 2.",
+    "checkedOn": "2026-12-19"
+  }
+}
