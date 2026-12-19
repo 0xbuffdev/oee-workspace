@@ -1,0 +1,15 @@
+{
+  "id": "R268",
+  "kind": "course-material",
+  "title": "All About Circuits · Multiplexers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/multiplexers/",
+    "notes": "Use the first diagram and definition. Skip the circuit construction."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening explanation shows how a selector chooses a single input. It does not cover bus contention.",
+    "checkedOn": "2026-12-19"
+  }
+}

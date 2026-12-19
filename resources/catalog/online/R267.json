@@ -1,0 +1,15 @@
+{
+  "id": "R267",
+  "kind": "course-material",
+  "title": "All About Circuits · Multiple-input Gates",
+  "access": {
+    "mode": "free",
+    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/multiple-input-gates/",
+    "notes": "Search for the gate name and read its two-input table. You can skip the transistor diagrams."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separate sections show AND, NAND, OR and exclusive OR. Table and diagram accessibility still need review.",
+    "checkedOn": "2026-12-19"
+  }
+}

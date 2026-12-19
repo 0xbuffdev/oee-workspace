@@ -39,7 +39,7 @@ class DecemberResources(unittest.TestCase):
                 links.setdefault(key, []).append(entry)
                 self.assertEqual(entry["verification"], "review-needed")
                 self.assertEqual(catalog[entry["resource"]]["access"]["mode"], "free")
-        self.assertEqual([r["resource"] for r in links[1, 1]], ["R101", "R95", "R97"])
+        self.assertEqual([r["resource"] for r in links[1, 1]], ["R101", "R269", "R97"])
         self.assertEqual(links[1, 2][0]["resource"], "R101")
         self.assertEqual([r["resource"] for r in links[1, 6]], ["R102", "R98"])
         self.assertEqual({r["resource"] for r in links[8, 5]}, {"R99", "R100"})
@@ -47,6 +47,20 @@ class DecemberResources(unittest.TestCase):
             self.assertEqual(entry["outcomeIds"], ["SEF1-O8"])
             self.assertEqual(entry["assessmentIds"], ["SEF1-AS4"])
         self.assertIn("6.6", self.mapping["modules"][5]["gap"])
+
+    def test_first_steps_reach_the_assigned_pages(self):
+        catalog = self.reader.validate_catalog(self.reader.Check())
+        readings = {(m["number"], e["lesson"]["number"]): e
+                    for m in self.mapping["modules"] for e in m["resources"]
+                    if e["purpose"].startswith("Start here.")}
+        for key, page in {
+            (1, 3): "getting-started/", (1, 4): "numbers/", (1, 5): "text/",
+            (2, 1): "multiple-input-gates/", (2, 3): "multiple-input-gates/",
+            (3, 3): "multiplexers/", (6, 1): "program-instructions/",
+        }.items():
+            record = catalog[readings[key]["resource"]]
+            self.assertTrue(record["access"]["url"].endswith(page), key)
+        self.assertIn("Complete a truth table", readings[2, 4]["part"]["titles"][0])
 
     def test_review_counts_lessons_once_and_separates_supplements(self):
         review = REVIEW.read_text(encoding="utf-8")

@@ -1,0 +1,15 @@
+{
+  "id": "R266",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide · Program Instructions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/program-instructions/",
+    "notes": "Read the comments beside the first three instructions. This example uses a different machine from SEF1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first listing loads two values and adds them. Its instruction encodings do not apply to the course machine.",
+    "checkedOn": "2026-12-19"
+  }
+}

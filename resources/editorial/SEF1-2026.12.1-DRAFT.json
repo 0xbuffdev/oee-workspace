@@ -41,7 +41,7 @@
           ]
         },
         {
-          "resource": "R95",
+          "resource": "R269",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -49,7 +49,7 @@
               "1949: EDSAC completed"
             ]
           },
-          "purpose": "Reference. Find EDSAC under 1949. Look for what the machine could store. Stop at the next entry.",
+          "purpose": "Reference. Find “EDSAC completed”. What could this machine store? Stop before the next entry.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -129,7 +129,7 @@
           ]
         },
         {
-          "resource": "R91",
+          "resource": "R263",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -151,7 +151,7 @@
           ]
         },
         {
-          "resource": "R91",
+          "resource": "R264",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -173,7 +173,7 @@
           ]
         },
         {
-          "resource": "R91",
+          "resource": "R265",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -247,7 +247,7 @@
       "gap": "2.2 and 2.4 need checks of table reading and intermediate signals without diagrams. For 2.5 verify simulator setup and a way to check expectations independently.",
       "resources": [
         {
-          "resource": "R92",
+          "resource": "R267",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -292,7 +292,7 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R267",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -319,10 +319,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Worked Example 2 — Complete a truth table"
+              "Worked example 3, Complete a truth table"
             ]
           },
-          "purpose": "Start here. Read ¬B as “flip B” and ∧ as AND. Pick one row. Predict the flipped value, then the final output. Compare both with the completed row and stop there.",
+          "purpose": "Start here. The bar over B means flip B. The dot means AND. With A at 1 and B at 0, flipping B gives 1, so the output is 1. Predict the result when both inputs are 1. Check the last row and stop.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -432,7 +432,7 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R268",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -506,7 +506,7 @@
           ]
         },
         {
-          "resource": "R92",
+          "resource": "R267",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -788,7 +788,7 @@
       "gap": "Use the shared machine for 6.2–6.4 and 6.6. The 6.5 trace uses different memory and PC rules. Check a separate two-byte trace including HALT.",
       "resources": [
         {
-          "resource": "R91",
+          "resource": "R266",
           "role": "reference",
           "part": {
             "type": "topics",

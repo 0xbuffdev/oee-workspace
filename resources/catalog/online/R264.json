@@ -1,0 +1,15 @@
+{
+  "id": "R264",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide · Numbers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/numbers/",
+    "notes": "Read sections 5.3.1 and 5.3.2. Use the place values in the text if the controls are unavailable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The decimal and binary examples show how each position contributes to a total.",
+    "checkedOn": "2026-12-19"
+  }
+}
