@@ -669,12 +669,12 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertIn("SEF1-AS1", self.get("course/SEF1")[2])
         status, _, topic = self.get("topic/SEF1/1/1")
         self.assertEqual(status, 200)
-        self.assertIn("No public resource map", topic)
+        self.assertIn("This course has no reading plan yet", topic)
         self.assertNotIn("Computer History Museum", topic)
         self.assertIn("Computing developments in historical and societal context",
                       self.get("topic/SEF1/8/5")[2])
         self.assertIn("Next topic", topic)
-        self.assertIn("no public resource map", self.get("topic/SEF4/1/1")[2].lower())
+        self.assertIn("this course has no reading plan yet", self.get("topic/SEF4/1/1")[2].lower())
         self.assertEqual(self.request("GET", self.server.scope + "notes")[0], 403)
         self.assertEqual(self.get("select")[0], 405)
 
@@ -928,7 +928,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             f'<code class="oee-code-inline break-all text-xs">{source["manifestSha256"]}</code>', home)
         status, _, topic = self.get("topic/SEF1/1/6")
         self.assertEqual(status, 200)
-        resource_notice = "No public resource map"
+        resource_notice = "This course has no reading plan yet"
         self.assertIn(resource_notice, topic)
         self.follow(self.submit("select", course="SEF1", module="1",
                                 lesson="6", revision=self.revision(topic)))

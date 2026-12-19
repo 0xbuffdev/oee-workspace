@@ -66,7 +66,7 @@ class ReleaseCliTests(unittest.TestCase):
         with patch("oee_workspace.operations.MAPS", maps):
             code, out, err = self.run_cli(*args)
         self.assertEqual(code, 0, err)
-        self.assertIn("Reviewed map belongs to another immutable release", out)
+        self.assertIn("The reading plan is for a different course version", out)
         notes = self.root / "notes/SEF/SEF1"
         self.assertFalse((notes / "reading-plan.md").exists())
         resources = notes / "resources.md"

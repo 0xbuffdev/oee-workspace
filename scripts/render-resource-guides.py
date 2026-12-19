@@ -7,6 +7,7 @@ Toolkit v2 export through the existing Workspace resource checker.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -47,6 +48,30 @@ def describe_part(part):
     raise ValueError("Unknown locator type: " + str(kind))
 
 
+ACCESS = {"free": "Free", "mixed": "Partly free", "paid": "Paid"}
+SUPPLEMENT = "These readings give extra detail. Start with the course text for this topic."
+CHECKED = "Reviewers checked the sources and sections. Reading alone earns no credit."
+
+
+def readings(module, catalog, lesson=None):
+    """Keep the same lesson order, labels and instructions in both views."""
+    rows = []
+    for entry in module["resources"]:
+        number = entry.get("lesson", {}).get("number")
+        if lesson is not None and number not in (None, lesson):
+            continue
+        item, path = catalog[entry["resource"]]
+        cue, instruction = load_checker().reading_instruction(entry)
+        rows.append({
+            "item": item, "mapping": entry, "path": path, "lesson": number,
+            "locator": describe_part(entry["part"]), "access": ACCESS[item["access"]["mode"]],
+            "cue": cue or "Reference", "instruction": instruction,
+            "checked": CHECKED if entry["verification"] == "verified" else "Review pending",
+        })
+    # Module-wide references follow the readings chosen for the individual topic.
+    return sorted(rows, key=lambda row: (row["lesson"] is None, row["lesson"] or 0))
+
+
 def access_label(item):
     access = item["access"]
     links = []
@@ -56,7 +81,7 @@ def access_label(item):
         links.append("[Free companion materials](" + access["freeMaterialsUrl"] + ")")
     if not links:
         links.append("No public source link recorded")
-    return access["mode"].capitalize() + " — " + " · ".join(links)
+    return ACCESS[access["mode"]] + " · " + " · ".join(links)
 
 
 def render(mapping, catalog, source):
@@ -66,10 +91,10 @@ def render(mapping, catalog, source):
     lines = [
         "# " + course + " — Resource study guide",
         "",
-        "> " + mapping["status"].capitalize() + " resource guidance · [Canonical OEE course](" + url + ")",
+        "[Open the course](" + url + "). It lists the work you need to submit. "
+        "The readings below are optional. You can study without buying a book.",
         "",
-        "This is a non-normative study aid. OEE defines the required outcomes, assessments, and labs. "
-        "No book purchase is required. Check verification labels before following chapter references.",
+        CHECKED if mapping["status"] == "reviewed" else "Draft for review only.",
         "",
         "**Curriculum release:** " + canon["releaseId"],
         "",
@@ -78,42 +103,40 @@ def render(mapping, catalog, source):
         "**Map status:** " + mapping["status"].capitalize(),
     ]
     for module in mapping["modules"]:
-        lines.extend(["", "## Module " + str(module["number"]) + " — " + module["title"], "",
-                      "**Coverage:** " + module["coverage"].capitalize()])
-        if module.get("gap"):
-            lines.extend(["", "**Outstanding:** " + module["gap"]])
-        for entry in module["resources"]:
-            rid = entry["resource"]
-            item, record_path = catalog[rid]
+        lines.extend(["", f"## Module {module['number']} — {module['title']}", "",
+                      "**Module coverage:** " + module["coverage"].capitalize()])
+        previous = object()
+        for row in readings(module, catalog):
+            entry, item = row["mapping"], row["item"]
+            number = row["lesson"]
+            if number != previous:
+                heading = (f"{module['number']}.{number} {entry['lesson']['title']}"
+                           if number is not None else "For the whole module")
+                lines.extend(["", "### " + heading])
+                if number is not None and row["cue"] != "Start here":
+                    lines.extend(["", SUPPLEMENT])
+                previous = number
+            edition = " (edition " + str(item["edition"]) + ")" if item.get("edition") else ""
             lines.extend([
                 "",
-                "- **" + rid + " — " + item["title"] + "** — " + describe_part(entry["part"]) + ".",
-                "  - Role: " + entry["role"].capitalize() + " · Mapping verification: " + entry["verification"].replace("-", " ").capitalize(),
-                "  - Study purpose: " + entry["purpose"],
+                f"- **{row['cue']}.** {row['instruction']}",
+                f"  - {item['title']}{edition}. {row['locator']}",
+                "  - " + access_label(item),
+                "  - [Catalogue record](" + CATALOG_URL + row["path"] + ")",
             ])
-            lesson = entry.get("lesson")
-            if lesson:
-                lines.append("  - OEE lesson: " + str(lesson["number"]) + " — " + lesson["title"])
-            lines.extend(["  - Access: " + access_label(item),
-                          "  - [Catalogue record](" + CATALOG_URL + record_path + ")"])
+            if item["access"].get("notes"):
+                lines.append("  - " + item["access"]["notes"])
+        if module.get("gap"):
+            lines.extend(["", "**Notes on this module:** " + module["gap"]])
     lines.extend([
-        "",
-        "## How to use this guide",
-        "",
-        "Read the canonical OEE module and lesson requirements first. Use these references as "
-        "supporting explanations and practice, not substitutes for OEE labs or assessment evidence.",
-        "",
-        "A **Partial** module still needs editorial research. A **Review needed** reference may "
-        "have unconfirmed section titles or edition-specific numbering. Do not assume that a "
-        "paid book is essential or that an optional project satisfies a required OEE lab.",
-        "",
-        "When using this guide in a personal workspace, record your actual reading, editions and "
-        "substitutions in the resources.md log. This guide is a versioned snapshot, not a progress log.",
-        "",
+        "", "## Keeping notes", "",
+        "Use `resources.md` to record which edition you used or what you read instead. "
+        "Keep your work for each assessment with the evidence the course asks for.", "",
     ])
     return "\n".join(lines)
 
 
+@functools.lru_cache(maxsize=1)
 def load_checker():
     spec = importlib.util.spec_from_file_location(
         "oee_workspace_guide_resource_checker", ROOT / "scripts" / "check-resources.py")

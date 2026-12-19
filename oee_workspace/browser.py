@@ -1576,78 +1576,63 @@ class Browser:
 
     def resources(self, locator, source) -> str:
         view = self.topic_resource_view(locator, source)
-        coverage = view.get("coverage")
-        chip = (f'<span class="oee-chip capitalize">Module coverage · {esc(str(coverage))}</span>'
-                if coverage else "")
-        gap_html = ""
-        if view.get("gap"):
-            gap_html = f'<p class="oee-notice text-xs m-0 leading-relaxed">{esc(view["gap"])}</p>'
-        head = ('<section class="oee-panel p-4 space-y-3" aria-labelledby="resources-heading">'
-                '<div class="flex flex-wrap items-center justify-between gap-2">'
-                '<h2 id="resources-heading" class="text-sm font-bold m-0 oee-muted">Optional study resources</h2>' + chip + '</div>'
-                + gap_html)
-        if not view["resources"]:
-            # Real signed data carries its own notice (e.g. no public resource
-            # map); it is shown in the prototype empty-state slot.
-            notice = view.get("notice") or ("No extra study resources are listed for this topic yet. "
-                                            "Work through the original lesson text instead.")
-            return (head + f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p></section>')
-        cards = []
-        free = []
-        for entry in view["resources"]:
-            item, mapping = entry["item"], entry["mapping"]
-            access = item["access"]
-            url = access.get("url", "")
-            source_link = external(url, "Open resource",
-                                   cls="oee-btn oee-btn-secondary text-xs min-h-[1.85rem] px-2.5",
-                                   icon_size=11, online=True) if url else ""
-            # external() puts the icon after "(online)"; the prototype has it last too.
-            if access["mode"] == "free" and url:
-                plain = external(url, item["title"], online=False)
-                if plain:
-                    free.append((plain, item["title"]))
-            edition_parts = [f'Edition {item["edition"]}' if "edition" in item and item["edition"] else "",
-                             str(item.get("year")) if item.get("year") else ""]
-            edition = " · ".join(part for part in edition_parts if part)
-            access_chip = ('<span class="oee-chip oee-chip-success">Free</span>'
-                           if access["mode"] == "free" else '<span class="oee-chip">Paid</span>')
-            verification = mapping.get("verification", "")
-            verification_chip = ('<span class="oee-chip oee-chip-accent">Verified</span>'
-                                 if verification == "verified" else
-                                 '<span class="oee-chip">Review needed</span>')
-            companion = ""
-            if access.get("freeMaterialsUrl"):
-                companion = external(access["freeMaterialsUrl"], "Open the free extra materials",
-                                     cls="oee-btn oee-btn-secondary text-xs min-h-[1.85rem] px-2.5",
-                                     icon_size=11, online=True)
-            resource_button = source_link if source_link else '<span class="text-xs">No web link is listed for this one.</span>'
-            cards.append(
-                '<article class="p-3 rounded-md border flex flex-col justify-between gap-2 oee-subtle">'
-                '<div class="space-y-1.5">'
-                '<div class="flex flex-wrap items-center gap-1.5">'
-                f'<span class="oee-chip font-mono">{esc(item.get("id", ""))}</span>{access_chip}{verification_chip}</div>'
-                f'<h3 class="text-sm font-bold m-0 leading-snug">{esc(item["title"])}</h3>'
-                + (f'<p class="text-xs m-0 oee-muted">{esc(edition)}</p>' if edition else "")
-                + f'<p class="text-xs font-medium m-0">{esc(entry["locator"])}</p>'
-                + f'<p class="text-xs m-0 oee-muted">{esc(mapping.get("purpose", ""))}</p>'
-                + (f'<p class="text-xs italic m-0 oee-muted">{esc(access["notes"])}</p>'
-                   if access.get("notes") else "")
-                + '</div>'
-                f'<div class="pt-1 flex flex-wrap items-center gap-2">{resource_button}{companion}</div>'
-                '</article>')
-        alternative = ""
-        has_paid = any(row["item"]["access"]["mode"] != "free" for row in view["resources"])
-        if has_paid and free:
-            links = ", ".join(plain for plain, _title in free)
-            alternative = ('<div class="p-2.5 rounded-md border text-xs oee-subtle">'
-                           '<span class="font-semibold">Free resources listed for this topic: </span>'
-                           + links + '</div>')
-        return (head
-                + '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + "".join(cards) + '</div>'
-                + alternative
-                + '<p class="text-xs m-0 oee-muted">These links open on the web, so you need an internet '
-                  'connection. If a link does not work, use the original lesson text or another resource '
-                  'you can open.</p></section>')
+        rows = view["resources"]
+        parts = [
+            '<section class="oee-panel p-4 flex flex-col gap-3" aria-labelledby="resources-heading">',
+            '<h2 id="resources-heading" class="text-sm font-bold m-0">Optional study resources</h2>',
+        ]
+        if not rows or rows[0]["cue"] != "Start here":
+            notice = view.get("notice") or "You can continue with the course text."
+            parts.append(f'<p class="text-xs m-0 oee-muted">{esc(notice)}</p>')
+        else:
+            parts.append(self.reading_card(rows[0]))
+            rows = rows[1:]
+        if rows:
+            parts.append('<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">')
+            parts.extend(self.reading_card(row) for row in rows)
+            parts.append('</div>')
+        if view["resources"]:
+            checked = view["resources"][0]["checked"]
+            parts.append(f'<p class="text-xs m-0 oee-muted">{esc(checked)} '
+                         'Links open online. You can study without buying anything.</p>')
+        if view.get("coverage"):
+            gap = f'<p class="mt-2">{esc(view["gap"])}</p>' if view.get("gap") else ""
+            parts.append('<details class="text-xs oee-muted"><summary class="cursor-pointer">'
+                         f'Readings for the whole module · {esc(view["coverage"])}</summary>{gap}</details>')
+        return "".join(parts) + "</section>"
+
+    @staticmethod
+    def reading_card(row):
+        item = row["item"]
+        access = item["access"]
+        first = row["cue"] == "Start here"
+        style = "oee-chip oee-chip-accent" if first else "oee-chip"
+        button = "oee-btn text-xs min-h-[1.85rem] px-2.5"
+        if not first:
+            button += " oee-btn-secondary"
+        link = external(access.get("url", ""), "Open reading online" if first else "Open resource",
+                        cls=button, icon_size=11, online=not first)
+        companion = external(access.get("freeMaterialsUrl", ""), "Open free materials",
+                             cls="oee-btn oee-btn-secondary text-xs", icon_size=11)
+        info = " · ".join(filter(None, (
+            f'Edition {item["edition"]}' if item.get("edition") else "",
+            str(item.get("year") or ""), row["locator"],
+        )))
+        scope = " · Whole module" if row["lesson"] is None else ""
+        notes = (f'<p class="text-xs m-0 oee-muted">{esc(access["notes"])}</p>'
+                 if access.get("notes") else "")
+        buttons = companion + link or '<span class="text-xs">No web link is listed.</span>'
+        return (
+            '<article class="p-3 rounded-md border flex flex-col gap-2 oee-subtle min-w-0 break-words">'
+            '<div class="flex flex-wrap items-center gap-1.5">'
+            f'<span class="{style}">{esc(row["cue"])}</span>'
+            f'<span class="text-xs oee-muted">{esc(row["access"])}{scope}</span></div>'
+            f'<h3 class="text-sm font-bold m-0 leading-snug">{esc(item["title"])}</h3>'
+            f'<p class="text-xs m-0 oee-muted">{esc(info)}</p>'
+            f'<p class="text-sm m-0 leading-relaxed">{esc(row["instruction"])}</p>{notes}'
+            f'<div class="flex flex-wrap items-center gap-2">{buttons}</div>'
+            '</article>'
+        )
 
     def _note_content(self, name):
         """(raw, text) for a note, or (None, error message) when not editable here."""

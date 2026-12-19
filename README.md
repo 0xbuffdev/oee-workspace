@@ -67,7 +67,7 @@ Already installed? Run `oee-workspace` in any terminal to reopen your last study
 ### Try your first lesson
 
 1. On **Home**, choose **Start SEF1 1.1** under **Where to start**.
-2. Read the objective and choose **Set as current topic** to save your place. SEF1 has no active reading plan yet, so the lesson page says "No public resource map exists for this course." Use the [course text](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for now. The [optional reading plan](resources/README.md) appears here after independent review.
+2. Read the objective and choose **Set as current topic** to save your place. SEF1 has no reading plan yet. You can still save your work. Open the [course text](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for now. The [optional reading plan](resources/README.md) appears here after independent review.
 3. Open **Notes** and choose **New note**. Enter `first.md` as the filename and write a question in the text box, for example "How can a computer store a number?" Choose **Create note**.
 4. Choose **Link to SEF1 1.1**. You will find `notes/first.md` under "Files linked to this topic" on the lesson page.
 5. When you finish the topic, choose **Mark as studied**. Linking a note and marking a topic as studied are two separate steps.
