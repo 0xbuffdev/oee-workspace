@@ -53,8 +53,12 @@ def text(value):
 def url(value):
     if not text(value):
         return False
-    parsed = urlparse(value)
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    try:
+        parsed = urlparse(value)
+        return (parsed.scheme in ("http", "https") and bool(parsed.hostname)
+                and parsed.username is None and not re.search(r"[\s\\\x00-\x1f\x7f]", value))
+    except ValueError:
+        return False
 
 
 def load_json(path: Path, check: Check):
@@ -123,6 +127,25 @@ def valid_part(part):
 def known_fields(value, expected, loc, check):
     for key in sorted(set(value) - set(expected)):
         check.error(loc, f"unknown field {key!r}")
+
+
+READING_CUES = ("Start here", "See it work", "Try it yourself", "Go deeper", "Reference")
+
+
+def reading_instruction(entry):
+    """Read the editorial cue from v3 prose without changing the resource role."""
+    purpose = entry.get("purpose")
+    if not text(purpose):
+        return "", ""
+    cue, _, action = purpose.strip().partition(".")
+    if cue in READING_CUES:
+        return cue, action.strip()
+    return "", purpose.strip()
+
+
+def free_link(access):
+    field = {"free": "url", "mixed": "freeMaterialsUrl"}.get(access.get("mode"))
+    return bool(field and url(access.get(field)))
 
 
 def validate_map_shape(mapping, catalog, check, loc):
@@ -195,6 +218,9 @@ def validate_map_shape(mapping, catalog, check, loc):
             check.error(ml, "unmapped module cannot claim resources")
         seen = set()
         free_verified = False
+        reviewed = mapping.get("status") == "reviewed"
+        starts = set()
+        lesson_numbers = set()
         for ordinal, item in enumerate(entries, start=1):
             el = f"{ml}: entry {ordinal}"
             if not isinstance(item, dict):
@@ -213,6 +239,8 @@ def validate_map_shape(mapping, catalog, check, loc):
                 check.error(el, "invalid mapping verification")
             if state == "verified" and record and record.get("verification", {}).get("status") != "verified":
                 check.error(el, "catalogue cannot support verified mapping claim")
+            if reviewed and state != "verified":
+                check.error(el, "reviewed maps require verified recommendations")
             part = item.get("part")
             if not valid_part(part):
                 check.error(el, "invalid chapter/project/section locator")
@@ -237,8 +265,30 @@ def validate_map_shape(mapping, catalog, check, loc):
             if key in seen:
                 check.error(el, "duplicate resource/part/lesson reference")
             seen.add(key)
-            if record and state == "verified" and record.get("access", {}).get("mode") in ("free", "mixed"):
+            access = record.get("access") if isinstance(record, dict) else None
+            access = access if isinstance(access, dict) else {}
+            if state == "verified" and free_link(access):
                 free_verified = True
+            cue, action = reading_instruction(item)
+            number = lesson.get("number") if isinstance(lesson, dict) else None
+            if reviewed and program == "SEF" and (not cue or not action):
+                check.error(el, "use a reading cue followed by a study instruction")
+            if cue == "Start here":
+                if type(number) is not int or not action:
+                    check.error(el, "a start needs a lesson and an instruction")
+                elif number in lesson_numbers:
+                    check.error(el, "put one start before any other reading for this lesson")
+                else:
+                    starts.add(number)
+                if access.get("mode") != "free" or not free_link(access):
+                    check.error(el, "link directly to the free source for a start")
+            if type(number) is int:
+                lesson_numbers.add(number)
+        if reviewed and program == "SEF":
+            if index == 1 and 1 not in starts:
+                check.error(ml, "the first SEF lesson needs a free start")
+            if coverage == "mapped" and lesson_numbers - starts:
+                check.error(ml, "record lessons with only supplementary readings as partial")
         if coverage == "mapped" and not free_verified:
             check.error(ml, "mapped coverage requires verified free/companion anchor")
         if coverage == "partial" and text(module.get("gap")):

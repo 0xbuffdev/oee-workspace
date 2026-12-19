@@ -33,17 +33,19 @@ One section can do several jobs. Skip redundant links. If the signed course alre
 1. Open the exact edition, heading, project or timestamp from a signed-out session. Follow the path through the example and any necessary practice. Note cost, account prompts, downloads, device and software requirements. A free preview can end before the example.
 2. Check keyboard use, reading order and screen-reader access to essential information. Look for captions or transcripts and text equivalents for diagrams and interactions. Try the route without streaming media. Identify what needs a connection and what remains usable offline. Record which checks you actually ran.
 3. If a step needs payment, registration, inaccessible controls or a large download, try a free, accessible, low-bandwidth alternative that teaches the same idea. A publisher homepage or free exercise sheet alone cannot replace the explanation. If the alternative works, make it the first route. Keep paid material optional. Record access uncertainty or a missing alternative as a gap.
-4. Check the author's or publisher's terms, attribution and permission for the intended use. Link to legitimate copies. Do not reproduce restricted material. Disclose any commercial relationship.
+4. Check the author's or publisher's terms, attribution and permission for the intended use. Link to legitimate copies. Do not reproduce restricted material. Link directly to the author, publisher, institution or project. Leave out affiliate links and sales prompts. Disclose any commercial relationship in the review.
 
 ## Write the recommendation
 
-Use the existing [v3 map](../schemas/course-map.schema.json). Put the first recommendation before extra material for that lesson. Use the exact lesson locator and `part`. Begin `purpose` with the relevant cue, then give a short action, stopping point and any important limitation. Put timestamps and essential access warnings in `purpose` when the locator alone is insufficient. Keep `role` as `reference`, `practice` or `optional`. Use these cues in prose only.
+Use the existing [v3 map](../schemas/course-map.schema.json). Put the first recommendation before extra material for that lesson. Use the exact lesson locator and `part`. Begin `purpose` with the relevant cue, then give a short action, stopping point and any important limitation. Put timestamps and essential access warnings in `purpose` when the locator alone is insufficient. Keep `role` as `reference`, `practice` or `optional`. Write the cue exactly as it appears in the table, followed by a period and the instruction. The browser and Markdown guide use that opening phrase to label the reading. Keep the existing roles.
+
+Give each lesson at most one **Start here** entry. It must point to a free source for that lesson. If a publisher offers a free chapter of a paid book, check the chapter directly and catalogue the freely accessible text on its own before using it as a start. A link to a sample or shop page cannot stand in for that check.
 
 Here is a sample purpose for a two-state card demonstration. Verify the actual activity before using it.
 
 > Start here. Look at the first pair of cards. Notice the two possible positions of each card. Stop before the number puzzles.
 
-During activation review, compare the Markdown and browser views in a disposable installation. Open a fresh study folder with `oee-workspace`. Check that both views show `purpose`. Keep the draft out of personal study folders. A module-wide recommendation can appear on every lesson, so make sure it never obscures the first step or appears on an unrelated topic.
+During activation review, compare the Markdown and browser views in a disposable installation. Open a fresh study folder with `oee-workspace`. Check the cue, instruction, section, access and order in both views. Keep the draft out of personal study folders. A module-wide recommendation can appear on every lesson, so make sure it never obscures the first step or appears on an unrelated topic.
 
 ## Review record
 
@@ -70,7 +72,7 @@ Copy this table into the course's editorial review. Repeat the lesson rows as ne
 
 Reconcile the review with the exported lesson list. Count each lesson once under free start, course alone or gap. Count a lesson with only supplementary material as a gap unless the course itself suffices. List remaining limitations even where the first step works. A link count cannot establish coverage.
 
-A reviewer can approve a partial map with explicit later gaps. For SEF1 the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
+A reviewer can approve a partial map with explicit later gaps. Verify each catalogue record and its lesson reference before publishing. Remove unchecked recommendations from the candidate and record what is missing. Keep the working draft available for review. For every SEF course the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
 
 ### Calibrate the review
 

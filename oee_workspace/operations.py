@@ -88,7 +88,7 @@ def reviewed_resource_map(code: str, checked: dict, lock: Path,
     if path.is_symlink():
         invalid("symlinked resource mapping cannot be published", "WSC005")
     if not path.exists():
-        return None, "No public resource map exists for this course."
+        return None, "This course has no reading plan yet. You can still study and save your work."
     if not path.is_file():
         invalid("resource map is not a file", "WSC005")
     try:
@@ -105,12 +105,12 @@ def reviewed_resource_map(code: str, checked: dict, lock: Path,
     if data.get("status") not in ("draft", "reviewed"):
         invalid("unsupported resource map review status", "WSC005")
     if data["status"] == "draft":
-        return None, "The selected resource map is not reviewed; no reading plan was generated."
+        return None, "The reading plan is not reviewed yet. You can still use the course text."
     ident = checked["source"]
     if (canon.get("releaseId") != ident["releaseId"] or
             canon.get("manifestSha256") != ident["manifestSha256"] or
             canon.get("courseSha256") != ident["courseSha256"]):
-        return None, "Reviewed map belongs to another immutable release; no reading plan was generated."
+        return None, "The reading plan is for a different course version. Use the course text for this version."
 
     _check_resources(
         ["--lock", str(lock), "--course", code] +
@@ -157,22 +157,19 @@ def topic_resources(code: str, identity: dict, module: int, lesson: int, *,
         return view
     section = next((row for row in mapping["modules"] if row["number"] == module), None)
     if section is None:
-        return {**view, "notice": "There is no reviewed guidance for this module."}
+        return {**view, "notice": "This module has no suggested reading yet. You can continue with the course text."}
     renderer = guide_renderer()
     try:
-        catalog = renderer.load_catalog()
-        for entry in section["resources"]:
-            if "lesson" in entry and entry["lesson"]["number"] != lesson:
-                continue
-            item, _ = catalog[entry["resource"]]
-            view["resources"].append({
-                "item": item, "locator": renderer.describe_part(entry["part"]),
-                "mapping": entry,
-            })
+        view["resources"] = renderer.readings(section, renderer.load_catalog(), lesson)
     except (KeyError, ValueError, UnicodeError, OSError) as exc:
         invalid("canonical resource catalogue could not be read: " + str(exc)[:350], "WSC005")
-    notice = ("Reviewed optional resources are available for this topic." if view["resources"]
-              else "No reviewed resource is linked to this topic. Continue with the canonical topic source.")
+    rows = view["resources"]
+    if not rows:
+        notice = "Use the course text for this topic. You need no extra reading to continue."
+    elif rows[0]["cue"] != "Start here":
+        notice = renderer.SUPPLEMENT
+    else:
+        notice = "You can start with the free reading on the topic page."
     return {**view, "notice": notice, "coverage": section["coverage"], "gap": section.get("gap")}
 
 

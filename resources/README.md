@@ -4,6 +4,12 @@ The Workspace catalogue collects books, free online explanations and tools you c
 
 Browse the [books](catalog/books/) and [online resources](catalog/online/) directly. Check a resource's access conditions, edition and relevance to the lesson you are studying.
 
+## How to use a reading plan
+
+Open a topic and look for **Start here**. The instruction tells you which section to read, what to try and where to stop. If you see only references, read the course text first. Open **Readings for the whole module** for notes that may also apply to other topics.
+
+A **Partly free** source may offer one chapter or a companion site. Check the access note before you follow the link. You can skip any paid material. When a reviewer checks a section, that tells you where to find the example. Your course explains what work counts toward an assessment.
+
 ## Reading plans and review status
 
 The [SEF review index](editorial/SEF-2026.12.1.md) lists draft readings, course passages and gaps for all eleven courses. Start with the [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md). Each course needs independent review in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before a separate activation change. No reading plan is active for this release. You can still study and record evidence without one.
