@@ -109,3 +109,58 @@ class SEFReadingProposals(unittest.TestCase):
                             assessment = checked["assessments"][aid]
                             self.assertTrue(assessment["required"])
                             self.assertLessEqual(outcomes, set(assessment["outcomeIds"]))
+
+    def test_gap_questions_point_to_earlier_free_readings(self):
+        starts = {}
+        catalog = self.reader.validate_catalog(self.reader.Check())
+        for code, path in self.draft_paths():
+            for module in json.loads(path.read_bytes())["modules"]:
+                for row in module["resources"]:
+                    if row["purpose"].startswith("Start here."):
+                        key = (code, module["number"], row["lesson"]["number"])
+                        starts[key] = row
+        for code, lesson, prior, note in self.gap_questions():
+            with self.subTest(course=code, lesson=lesson):
+                if prior[0] == code:
+                    self.assertLess(prior[1:], lesson)
+                reading = starts[prior]
+                access = catalog[reading["resource"]]["access"]
+                self.assertEqual(access["mode"], "free")
+                self.assertIn(access["url"], note)
+                self.assertIn(reading["part"]["titles"][0], note)
+                self.assertIn("? Then check ", note)
+
+    def draft_paths(self):
+        yield "SEF1", EDITORIAL / f"SEF1-{RELEASE}-DRAFT.json"
+        for code, (path, _, _) in self.proposals.items():
+            yield code, path
+
+    def gap_questions(self):
+        for code, (_, _, review) in self.proposals.items():
+            for key, _, state, _, note in decisions(review):
+                if state != "Gap":
+                    continue
+                self.assertTrue(note.startswith("Revisit "), (code, key))
+                _, earlier, location, _ = note.split(" ", 3)
+                number, topic = map(int, location.split("."))
+                yield code, tuple(map(int, key.split("."))), (earlier, number, topic), note
+
+    @unittest.skipUnless(os.getenv("OEE_TEST_SIGNED_RELEASE") == "1", "signed release required")
+    def test_cross_course_readings_follow_real_prerequisites(self):
+        runtime = os.getenv("OEE_BROWSER_TEST_RUNTIME")
+        store = Path(runtime) / "store" if runtime else None
+        parents = {}
+        for code, _ in self.draft_paths():
+            export = self.reader.read_pinned_export(LOCK, store, code)
+            parents[code] = export["course"]["prerequisites"]
+        for code, lesson, prior, _ in self.gap_questions():
+            if prior[0] == code:
+                continue
+            reachable = set()
+            pending = list(parents[code])
+            while pending:
+                parent = pending.pop()
+                if parent not in reachable:
+                    reachable.add(parent)
+                    pending.extend(parents[parent])
+            self.assertIn(prior[0], reachable, (code, lesson))
