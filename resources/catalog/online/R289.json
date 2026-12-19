@@ -1,0 +1,15 @@
+{
+  "id": "R289",
+  "kind": "documentation",
+  "title": "Mypy · Type narrowing",
+  "access": {
+    "mode": "free",
+    "url": "https://mypy.readthedocs.io/en/stable/type_narrowing.html",
+    "notes": "Use the first isinstance branch. Skip the later examples that need newer Python versions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The test runs on the actual value and narrows what a type checker can assume within the branch.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R273",
+  "kind": "course-material",
+  "title": "CS50P · Loops",
+  "access": {
+    "mode": "free",
+    "url": "https://cs50.harvard.edu/python/notes/2/",
+    "notes": "Use the text under While Loops and For Loops. No video or course account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The same repeated sound is written first with a counter and then with a finite range.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R279",
+  "kind": "article",
+  "title": "Programiz · Python Shallow Copy and Deep Copy",
+  "access": {
+    "mode": "free",
+    "url": "https://www.programiz.com/python-programming/shallow-deep-copy",
+    "notes": "Read the code and printed lists. Skip the online editor and any course offers."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Examples 4 and 6 compare a nested edit after a shallow copy and a deep copy.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -685,6 +685,34 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Computer Science Field Guide", self.get("topic/SEF1/1/1")[2])
         self.assertEqual(snapshot(), before)
 
+    def test_sef2_preview_matches_lesson_starts_and_course_only_topics(self):
+        status, _, index = self.get("reading-review/SEF2")
+        self.assertEqual(status, 200)
+        self.assertIn('reading-review/SEF2/6"', index)
+        status, _, module = self.get("reading-review/SEF2/6")
+        self.assertEqual(status, 200)
+        self.assertIn("Shallow Copy, example 4", module)
+        self.assertIn("Deep Copy, example 6", module)
+        for number, lesson, section, other in (
+            (6, 2, "Shallow Copy, example 4", "Deep Copy, example 6"),
+            (6, 6, "Deep Copy, example 6", "Shallow Copy, example 4"),
+            (11, 3, "TypeVar", "Tagged unions"),
+        ):
+            with self.subTest(module=number, lesson=lesson):
+                status, _, body = self.get(f"reading-review/SEF2/{number}/{lesson}")
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn("Start here", body)
+                self.assertIn(section, body)
+                self.assertNotIn(other, body)
+                self.assertIn(f'topic/SEF2/{number}/{lesson}"', body)
+        for key in ("9/8", "11/8"):
+            status, _, body = self.get("reading-review/SEF2/" + key)
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", body)
+            self.assertNotIn("Open reading:", body)
+        self.assertEqual(self.get("readings/SEF2")[0], 404)
+
     def test_unmapped_topic_note_conflict_and_resume_after_restart(self):
         status, headers, style = self.get("workspace.css")
         self.assertEqual(status, 200)

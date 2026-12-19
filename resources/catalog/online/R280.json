@@ -1,0 +1,15 @@
+{
+  "id": "R280",
+  "kind": "documentation",
+  "title": "Python 3.11 · Errors and Exceptions",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/errors.html",
+    "notes": "Read the short input loop. You can predict the outcome without entering data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 8.3 catches invalid integer input and retries. A separate check is needed for a value outside the allowed range.",
+    "checkedOn": "2026-12-19"
+  }
+}

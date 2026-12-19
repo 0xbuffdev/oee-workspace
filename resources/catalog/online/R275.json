@@ -1,0 +1,15 @@
+{
+  "id": "R275",
+  "kind": "documentation",
+  "title": "Python 3.11 · More Control Flow Tools",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/controlflow.html",
+    "notes": "Use the numbered section. You can trace the returned function on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 4.8.6 returns a function that adds a captured value to its argument.",
+    "checkedOn": "2026-12-19"
+  }
+}

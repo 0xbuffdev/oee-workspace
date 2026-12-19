@@ -1,0 +1,15 @@
+{
+  "id": "R270",
+  "kind": "article",
+  "title": "An introduction to Python bytecode",
+  "access": {
+    "mode": "free",
+    "url": "https://opensource.com/article/18/4/introduction-python-bytecode",
+    "notes": "Use the older listing only to follow the greeting. Your own Python version may show different instructions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The greeting appears first as source and then as operations for CPython. The article predates Python 3.11.",
+    "checkedOn": "2026-12-19"
+  }
+}

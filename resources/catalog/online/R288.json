@@ -1,0 +1,15 @@
+{
+  "id": "R288",
+  "kind": "documentation",
+  "title": "Mypy · Kinds of types",
+  "access": {
+    "mode": "free",
+    "url": "https://mypy.readthedocs.io/en/stable/kinds_of_types.html",
+    "notes": "Find Optional types and the None type. Read the examples as Python 3.11."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The two length functions illustrate a return path that can produce None.",
+    "checkedOn": "2026-12-19"
+  }
+}

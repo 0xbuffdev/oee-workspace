@@ -1,0 +1,15 @@
+{
+  "id": "R285",
+  "kind": "course-material",
+  "title": "CS50P · Object-Oriented Programming",
+  "access": {
+    "mode": "free",
+    "url": "https://cs50.harvard.edu/python/notes/8/",
+    "notes": "Use the lecture notes. Find @house.setter and skip the video."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The property setter checks a proposed value before storing it and rejects an invalid change.",
+    "checkedOn": "2026-12-19"
+  }
+}
