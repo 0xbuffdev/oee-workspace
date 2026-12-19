@@ -1,0 +1,15 @@
+{
+  "id": "R265",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide · Text",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/text/",
+    "notes": "Use the ASCII table in 5.4.1. The Unicode section comes later."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The character table pairs letters and seven-bit patterns.",
+    "checkedOn": "2026-12-19"
+  }
+}

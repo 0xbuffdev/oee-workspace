@@ -1,0 +1,15 @@
+{
+  "id": "R263",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide · Getting started",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/getting-started/",
+    "notes": "Count the patterns in the text below Dot Combinations. You can skip the interactive."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The explanation doubles the number of possible patterns for each extra dot.",
+    "checkedOn": "2026-12-19"
+  }
+}
