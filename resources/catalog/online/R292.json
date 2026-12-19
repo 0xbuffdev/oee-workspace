@@ -1,0 +1,15 @@
+{
+  "id": "R292",
+  "kind": "course-material",
+  "title": "Memorial University · Preconditions and Postconditions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.engr.mun.ca/~theo/Courses/ds/notes/pages/unit0/pre-and-post.htm",
+    "notes": "Read the lines beginning with two slashes as statements about the numbers. Skip the programming notation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The root example sets an input range and gives inequalities that the returned integer must satisfy.",
+    "checkedOn": "2026-12-19"
+  }
+}

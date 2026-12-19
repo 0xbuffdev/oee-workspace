@@ -1,0 +1,15 @@
+{
+  "id": "R290",
+  "kind": "documentation",
+  "title": "Python 3.11 · An Informal Introduction to Python",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/introduction.html",
+    "notes": "Go to Text and find the word Python in the indexing example. No interpreter is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 3.1.2 contrasts valid positions with an index beyond the end of a word.",
+    "checkedOn": "2026-12-19"
+  }
+}

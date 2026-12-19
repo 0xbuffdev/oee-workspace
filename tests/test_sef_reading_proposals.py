@@ -110,6 +110,19 @@ class SEFReadingProposals(unittest.TestCase):
                             self.assertTrue(assessment["required"])
                             self.assertLessEqual(outcomes, set(assessment["outcomeIds"]))
 
+    def test_sef11_first_reading_and_investigation_scope(self):
+        _, draft, review = self.proposals["SEF11"]
+        rows = list(decisions(review))
+        self.assertEqual(len(rows), 65)
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind != "Start"},
+                         {"9.1", "9.5"})
+        first = draft["modules"][0]["resources"][0]
+        self.assertEqual(first["lesson"]["number"], 1)
+        self.assertEqual(first["role"], "practice")
+        self.assertIn("ungraded", first["purpose"])
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

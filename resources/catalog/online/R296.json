@@ -1,0 +1,19 @@
+{
+  "id": "R296",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Induction",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_seq-induction.html",
+    "notes": "Use the chocolate bar example under Strong Induction. You can draw the cuts on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example splits a bar into two smaller pieces. Each piece can have a different size.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}

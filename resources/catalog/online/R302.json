@@ -1,0 +1,15 @@
+{
+  "id": "R302",
+  "kind": "course-material",
+  "title": "OpenDSA · Recurrence Relations",
+  "access": {
+    "mode": "free",
+    "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/vt/cs3114/fall-2022/OpenDSA_Modules/html/RecurrenceIntro.html",
+    "notes": "Read the two equations about factorial. The embedded activity below them may fail to load. Skip it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text distinguishes the value of a factorial from the number of multiplications used to compute it.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R298",
+  "kind": "course-material",
+  "title": "Emory · Induction in Other Contexts",
+  "access": {
+    "mode": "free",
+    "url": "https://math.oxford.emory.edu/site/math125/probSetInductionInOtherContexts/",
+    "notes": "Find the question about horses. Try a group of two before reading the explanation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Exercise 8 identifies the first step where the two smaller groups have no member in common.",
+    "checkedOn": "2026-12-19"
+  }
+}

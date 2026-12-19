@@ -1,0 +1,15 @@
+{
+  "id": "R293",
+  "kind": "course-material",
+  "title": "Stony Brook · Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://www3.cs.stonybrook.edu/~pramod.ganapathi/doc/discrete-mathematics/functions.html",
+    "notes": "Read the two rules in words. The first example includes the calculation beneath the formula."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The composition example adds one and squares a number in two different orders.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -713,6 +713,25 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef11_preview_separates_diagnostic_practice_and_assessment(self):
+        for lesson, expected, absent in (
+            ("1/1", "Self Check, whole numbers", "Identify the Place Value of a Digit"),
+            ("1/2", "Identify the Place Value of a Digit", "Self Check, whole numbers"),
+            ("8/8", "transition table and final states", "Parse tree for abaabb"),
+            ("8/10", "first repeated state", "transition table and final states"),
+            ("9/1", "Use the course text for this lesson", "Open reading:"),
+            ("9/4", "Combinatoric iterators, product", "Use the course text for this lesson"),
+            ("9/5", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF11/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+                self.assertIn(f'topic/SEF11/{lesson}"', body)
+        self.assertEqual(self.get("readings/SEF11")[0], 404)
+
     def test_unmapped_topic_note_conflict_and_resume_after_restart(self):
         status, headers, style = self.get("workspace.css")
         self.assertEqual(status, 200)

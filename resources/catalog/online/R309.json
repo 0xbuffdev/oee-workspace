@@ -1,0 +1,19 @@
+{
+  "id": "R309",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Proofs",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_logic-proofs.html",
+    "notes": "Find the subsection on counterexamples. You can try the lesson question with pencil and paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening paragraphs distinguish a witness for an existence claim from a test of a universal claim.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}

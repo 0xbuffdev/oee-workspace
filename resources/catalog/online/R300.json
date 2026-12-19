@@ -1,0 +1,15 @@
+{
+  "id": "R300",
+  "kind": "course-material",
+  "title": "University of Toronto · Big-O, Omega, and Theta",
+  "access": {
+    "mode": "free",
+    "url": "https://www.teach.cs.toronto.edu/~csc110y/fall/notes/09-runtime/03-asymptotic-notation.html",
+    "notes": "Read the prose around the inequalities. Stop before the special cases."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Section 9.3 compares upper and lower bounds and combines them into a growth rate.",
+    "checkedOn": "2026-12-19"
+  }
+}

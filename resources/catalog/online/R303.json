@@ -1,0 +1,19 @@
+{
+  "id": "R303",
+  "kind": "course-material",
+  "title": "Discrete Mathematics, An Open Introduction · Solving Recurrence Relations",
+  "access": {
+    "mode": "free",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_recurrence.html",
+    "notes": "Jump to example 2.4.4. Write one line per step before looking at the next equation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The worked expansion starts at four and adds each successive index.",
+    "checkedOn": "2026-12-19"
+  },
+  "authors": [
+    "Oscar Levin"
+  ],
+  "edition": "3"
+}
