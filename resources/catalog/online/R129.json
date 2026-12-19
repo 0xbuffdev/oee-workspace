@@ -1,0 +1,15 @@
+{
+  "id": "R129",
+  "kind": "documentation",
+  "title": "Python 3.11, dis",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/dis.html",
+    "notes": "CPython bytecode varies by release. Compare meanings rather than offsets."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

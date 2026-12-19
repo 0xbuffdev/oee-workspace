@@ -1,0 +1,15 @@
+{
+  "id": "R188",
+  "kind": "documentation",
+  "title": "Linux manual, intro(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/intro.2.html",
+    "notes": "Read the wrapper explanation without tracing privileged activity."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF7, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

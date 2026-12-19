@@ -1,0 +1,111 @@
+"""Reconcile editorial proposals without attaching them to study folders."""
+from collections import Counter
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import unittest
+
+from oee_workspace.evidence import load_reader
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "oee-curriculum.lock.json"
+EDITORIAL = ROOT / "resources" / "editorial"
+RELEASE = "2026.12.1"
+
+
+def decisions(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ") and line[2:3].isdigit():
+            yield [field.strip() for field in line.strip("|").split("|")]
+
+
+class SEFReadingProposals(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reader = load_reader()
+        cls.proposals = {}
+        for number in range(2, 12):
+            code = f"SEF{number}"
+            path = EDITORIAL / f"{code}-{RELEASE}-DRAFT.json"
+            review = path.with_name(f"{code}-{RELEASE}-REVIEW.md")
+            cls.proposals[code] = (path, json.loads(path.read_bytes()), review)
+
+    def test_review_matches_draft_and_free_sources(self):
+        check = self.reader.Check()
+        catalogue = self.reader.validate_catalog(check)
+        index = (EDITORIAL / f"SEF-{RELEASE}.md").read_text(encoding="utf-8")
+        for code, (path, draft, review) in self.proposals.items():
+            with self.subTest(course=code):
+                self.assertTrue(self.reader.validate_map_shape(
+                    draft, catalogue, check, path.name), check.errors)
+                self.assertEqual(draft["status"], "draft")
+                self.assertEqual(draft["curriculum"]["course"], code)
+                self.assertEqual(draft["curriculum"]["releaseId"], RELEASE)
+                record = review.read_text(encoding="utf-8")
+                self.assertIn(sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest(), record)
+                for key in ("courseSha256", "manifestSha256"):
+                    self.assertIn(draft["curriculum"][key], record)
+                rows = list(decisions(review))
+                by_lesson = {key: (title, state, rid, note) for key, title, state, rid, note in rows}
+                self.assertEqual(len(rows), len(by_lesson))
+                counts = Counter()
+                for module in draft["modules"]:
+                    links = {entry["lesson"]["number"]: entry for entry in module["resources"]}
+                    self.assertEqual(len(links), len(module["resources"]))
+                    for key, (title, state, rid, note) in by_lesson.items():
+                        number, lesson = map(int, key.split("."))
+                        if number != module["number"]:
+                            continue
+                        self.assertIn(state, ("Start", "Course", "Gap"))
+                        counts[state] += 1
+                        if state == "Gap":
+                            self.assertRegex(module["gap"], rf"(?<![\d.]){number}\.{lesson}(?!\d)")
+                        entry = links.pop(lesson, None)
+                        if entry is None:
+                            self.assertEqual(state, "Course")
+                            self.assertEqual(rid, "—")
+                            self.assertTrue(note)
+                            continue
+                        self.assertNotEqual(state, "Course")
+                        counts["links"] += 1
+                        counts["supplements"] += int(state == "Gap")
+                        self.assertEqual(entry["resource"], rid)
+                        self.assertEqual(title, entry["lesson"]["title"].split("**")[1])
+                        self.assertEqual(entry["verification"], "review-needed")
+                        self.assertEqual(entry["purpose"].startswith("Start here."), state == "Start")
+                        access = catalogue[rid]["access"]
+                        self.assertEqual(access["mode"], "free")
+                        self.assertIn(access["url"], note)
+                        self.assertIn(entry["part"]["titles"][0], note)
+                        self.assertIn(entry["purpose"].split(". ", 1)[1], note)
+                    self.assertFalse(links)
+                self.assertEqual(sum(counts[k] for k in ("Start", "Course", "Gap")), len(rows))
+                line = next(line for line in index.splitlines() if line.startswith(f"| [{code}]"))
+                self.assertIn(review.name, line)
+                self.assertIn(path.name, line)
+                self.assertEqual([int(x) for x in line.strip("|").split("|")[2:]],
+                                 [len(rows)] + [counts[k] for k in
+                                  ("Start", "Course", "Gap", "supplements", "links")])
+        self.assertFalse(check.errors)
+
+    @unittest.skipUnless(os.getenv("OEE_TEST_SIGNED_RELEASE") == "1", "signed release required")
+    def test_all_lesson_decisions_and_assessment_links_against_release(self):
+        runtime = os.getenv("OEE_BROWSER_TEST_RUNTIME")
+        store = Path(runtime) / "store" if runtime else None
+        for code, (_, draft, review) in self.proposals.items():
+            with self.subTest(course=code):
+                checked = self.reader.check_pinned_map(draft, LOCK, store)
+                expected = [(f"{n}.{lesson['ordinal']}", lesson["title"].split("**")[1])
+                            for n, module in checked["modules"].items()
+                            for lesson in module["lessons"]]
+                self.assertEqual([(row[0], row[1]) for row in decisions(review)], expected)
+                for module in draft["modules"]:
+                    current = checked["modules"][module["number"]]
+                    for entry in module["resources"]:
+                        outcomes = set(entry["outcomeIds"])
+                        self.assertLessEqual(outcomes, set(current["outcomeIds"]))
+                        for aid in entry["assessmentIds"]:
+                            assessment = checked["assessments"][aid]
+                            self.assertTrue(assessment["required"])
+                            self.assertLessEqual(outcomes, set(assessment["outcomeIds"]))

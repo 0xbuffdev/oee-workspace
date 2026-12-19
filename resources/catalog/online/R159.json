@@ -1,0 +1,15 @@
+{
+  "id": "R159",
+  "kind": "documentation",
+  "title": "Python 3.11, Logging HOWTO",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/howto/logging.html",
+    "notes": "Use synthetic messages and omit secrets and personal information."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

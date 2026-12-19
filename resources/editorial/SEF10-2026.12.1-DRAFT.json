@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "0c7982207ccd68469de872af4047e054000a8556fa9f5abc0d18d58c589ffa50",
+    "specification": "v0.2.0",
+    "course": "SEF10",
+    "path": "curriculum/SEF/SEF10.md"
+  },
+  "notes": "Optional readings for independent review in #18. See SEF10-2026.12.1-REVIEW.md for access checks and gaps.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Verified Entry, User Problem and Safe Scope",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 1.5, 1.6. Check an independently derived acceptance example for an unrelated utility.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Focus on the goal"
+            ]
+          },
+          "purpose": "Start here. Name the person and their task before choosing a tool. Compare two possible scopes and keep one observable benefit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Select and bound one useful problem** — Choose a genuinely useful and feasible developer-utility problem, identify intended users and a substantive core algorithm/operation, then reject unrelated stretch features, copied tutorials and artificial predecessor demonstrations."
+          },
+          "outcomeIds": [
+            "SEF10-O1"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Help and Output"
+            ]
+          },
+          "purpose": "Start here. Compare an example invocation with its promised output. Identify where a caller learns the failure status.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Define observable CLI contracts** — Specify actual commands, argument/input validation, text or binary output, exit codes and persistence effects for an unfamiliar reader."
+          },
+          "outcomeIds": [
+            "SEF10-O1"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Reference. State the expected result before implementation. Check how a reader could distinguish success from a no-op.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Construct independent acceptance oracles** — Derive expected results for normal, empty, boundary, malformed and operational-failure cases from the requirements. Keep the expectations independent of the first implementation."
+          },
+          "outcomeIds": [
+            "SEF10-O1"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Harm to society"
+            ]
+          },
+          "purpose": "Reference. Identify who would bear the cost of losing a file. Decide who can authorize the risk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Identify real professional risk** — Map data loss, private reporting, missing code rights or inaccessible evidence to plausible harm, an accountable authority and a proportionate safe fallback."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Algorithmic Architecture, Contracts and Proof Obligations",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 2.1, 2.2, 2.3, 2.5, 2.6. Justify resource use and termination for a different design.",
+      "resources": [
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design"
+            ]
+          },
+          "purpose": "Reference. Draw the responsibilities in your proposal. Locate one boundary a reviewer could challenge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Decompose actual responsibilities** — Separate parsing, validation, meaningful computation and reporting into justified components, resisting file-count and design-pattern quotas."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.5 Why Study Data Structures and Abstract Data Types?"
+            ]
+          },
+          "purpose": "Reference. List the operations your utility needs before choosing a representation. Check how the interface hides storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Choose a substantial data representation** — Compare a real data structure with a plausible simpler alternative using the required input size, memory model and supported operations."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.4 Three Laws of Recursion"
+            ]
+          },
+          "purpose": "Reference. For a recursive design, name the smaller input and the base case. Keep the proof specific to your own method.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Establish correctness and termination** — Propose a relevant invariant, loop variant or counterexample and derive what must remain true for an actual capstone algorithm, not just a passing test."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 What Is Algorithm Analysis?"
+            ]
+          },
+          "purpose": "Start here. Compare the counting methods in the sum example. Choose the unit of work for your own design independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Qualify algorithmic costs** — Explain worst-case and, where legitimate, amortized or expected time/space under explicit assumptions, keeping asymptotic claims distinct from machine timing."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Arguments and flags"
+            ]
+          },
+          "purpose": "Reference. Compare an option and a positional input. Document where an invalid combination is rejected.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Specify public interfaces and resources** — Describe valid and invalid inputs, error outputs, dependency direction, file effects and resource ownership for the actual components."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "B11",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unit Testing, Test via Public APIs"
+            ]
+          },
+          "purpose": "Reference. Identify one result a caller can verify without inspecting the implementation. Plan your own independent example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Plan independent tests and a viable vertical slice** — Derive normal/failure oracles from promised behavior, trace one input across command parsing, validated state and the selected algorithm, and map high-risk interfaces to concrete tests and privacy/licensing checks."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Start here. Check whether the decision records a disadvantage of your chosen approach. State a condition for reconsidering it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Make and review a decision** — Record alternatives, consequences and a testable decision driver, then resolve a genuine challenged assumption instead of retroactively fabricating agreement."
+          },
+          "outcomeIds": [
+            "SEF10-O2"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Versioned CLI Construction and Failure-Driven Verification",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 3.2, 3.4, 3.5, 3.8. Follow a failed operation through recovery without supplying a project solution.",
+      "resources": [
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When is a build reproducible?"
+            ]
+          },
+          "purpose": "Start here. List the inputs a second person needs. Distinguish a successful rerun from identical build artifacts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reproducible project environment** — Set up the same learner-owned repository with known runtime/tool versions, local test commands and no undeclared hosted or private dependencies."
+          },
+          "outcomeIds": [
+            "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Reference. Check that a failing test identifies an unmet requirement before making any edit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**An actual red requirement test** — Run an independently specified acceptance test before implementation and retain real expected/observed outputs and source revision, not a reconstructed red/green story."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Errors"
+            ]
+          },
+          "purpose": "Reference. Inspect one recovery hint. Decide what the caller should see when an argument is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Normal and malformed input boundaries** — Extend the same feature with empty, large/boundary, malformed and invalid-resource cases checked against the published behavior."
+          },
+          "outcomeIds": [
+            "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5 Creating a Rollback Journal File"
+            ]
+          },
+          "purpose": "Reference. Identify the old state protected during a change. Compare with your own persistence model without adopting SQLite.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State integrity on partial failure** — Reproduce a failure in parsing, output writing or resource access and verify previous valid files and unrelated sentinel data remain safe."
+          },
+          "outcomeIds": [
+            "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Works for me. So what goes wrong?"
+            ]
+          },
+          "purpose": "Start here. Capture the input and the exact difference between expected and observed behavior. Separate this from the theory of the cause.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A causal bug correction** — Capture a reproducible defect, compare plausible hypotheses, repair the fault and preserve a regression that fails on the old version."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "B10",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.3 Viewing the Commit History"
+            ]
+          },
+          "purpose": "Start here. Find one behavior change in a short history. Match the revision to the check that motivated it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Traceable source evolution** — Keep focused commits, changed behavior, issue/decision references and genuine review observations without treating a board status as test evidence."
+          },
+          "outcomeIds": [
+            "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "B11",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Overview, The Limits of Automated Testing"
+            ]
+          },
+          "purpose": "Reference. State one failure a green run can miss. Preserve the release decision as a separate judgment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A failure-sensitive local quality gate** — Run real unit/integration/CLI checks and reject a deliberately failing required stage with nonzero status, describing hosted CI as optional unless it actually executed."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Controlled Quantitative Decision and Reproducible Candidate",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7. Compare two alternatives under equal conditions including an unfavorable result.",
+      "resources": [
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timer, setup and statement"
+            ]
+          },
+          "purpose": "Reference. Separate setup from repeated work. Use this only for small Python timings and choose a metric appropriate to your project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Design a genuinely comparable measurement** — Choose a meaningful runtime or memory property, units, declared input scale, stable fixtures, comparable versions, run repetitions and significant cache/environment confounders before observing results."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timer.repeat"
+            ]
+          },
+          "purpose": "Reference. Record every repetition with identical inputs. Keep setup and environment details beside the baseline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Collect a genuine baseline** — Execute the declared measurement on a known initial revision and preserve raw observations, outliers and actual conditions."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timer.repeat"
+            ]
+          },
+          "purpose": "Reference. Keep inputs and repeat counts equivalent for two small Python operations. Use a different tool for whole-program measurements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Compare a bounded alternative** — Measure a justified implementation revision with an equivalent workload, avoiding an accidental speedup that silently changes required behavior."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timer.repeat, interference note"
+            ]
+          },
+          "purpose": "Reference. Identify what else could change elapsed time. Avoid generalizing a microbenchmark to a whole application.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Interpret variation and report qualified conclusions** — Apply suitable SEF8 variability reasoning to measured values and unknown confounders; link the actual source revisions, raw observations, units and scope of any conclusion to a decision a later independent reviewer can inspect."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Reference. Record an unfavorable result beside the improvement. Decide which trade-off the initial goal permits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Accept, reject or defer the change** — Explain whether the observed evidence justifies the revision, rollback or further study without demanding an improvement for the sake of assessment."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Reference. Recheck the public behavior after an optimization. Inspect failure cases as well as normal output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Verify correctness after any optimization** — Recheck normal and failure contracts and a substantial invariant across the candidate versions so that lower latency cannot disguise incorrect data or unsafe state."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Explanations, build environment"
+            ]
+          },
+          "purpose": "Reference. List tool versions and inputs for a second build. Keep evidence of a clean replay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Package one clean-start candidate** — Document supported runtime, dependencies, install/run/test/quality commands and real local release artifacts, then verify they work from a clean checkout."
+          },
+          "outcomeIds": [
+            "SEF10-O6"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Independent Reproduction, Professional Risk and Release Review",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 5.2, 5.3, 5.4, 5.5, 5.6, 5.8. Check an independent replay, review and remediation record.",
+      "resources": [
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When is a build reproducible?"
+            ]
+          },
+          "purpose": "Reference. Compare another person’s environment with the documented one. Record any manual repair needed for a replay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Separate clean-start replay** — Run the documented setup in an isolated checkout, distinguishing a self-conducted fresh replay from another person's genuine independent reproduction."
+          },
+          "outcomeIds": [
+            "SEF10-O6"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "R158",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Explain Why"
+            ]
+          },
+          "purpose": "Reference. Connect one reviewer concern to an observed failure and the revision that addressed it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Material reviewer findings** — Capture actual source-located faults and feedback when available, repair critical defects and retain regression evidence; do not invent external approval or present screenshots as sole evidence."
+          },
+          "outcomeIds": [
+            "SEF10-O7"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Harm to society"
+            ]
+          },
+          "purpose": "Reference. Check an affected group outside the user list before deciding whether to hold release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Harm and accountable release authority** — Assess real destructive-path, data-loss, misleading success or vulnerability risks and document an evidence-backed hold or conditional release with an authorized owner."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        },
+        {
+          "resource": "R183",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Data Minimization"
+            ]
+          },
+          "purpose": "Reference. Inspect a synthetic record and remove one unnecessary field. Check retention and disposal separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Synthetic privacy and retention proof** — Trace input, output, logs and temporary records through their permitted readers and deletion policy, and execute a redacted failure/cleanup fixture without personal data."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        },
+        {
+          "resource": "R181",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "No License"
+            ]
+          },
+          "purpose": "Reference. Identify one component whose redistribution rights need evidence. Keep an unresolved decision visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Rights, provenance and notice audit** — Record the actual source, copyright/license permission and notice evidence for dependencies and copied material; hold or replace unverified distribution rights."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        },
+        {
+          "resource": "R160",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Provide clear instructions"
+            ]
+          },
+          "purpose": "Start here. Test the first command in the guide using only the stated prerequisites. Note the first missing step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Accessible interfaces and explanations** — Produce navigable Markdown, meaningful CLI help and deterministic error/status text with text alternatives to optional diagrams and no color-only meaning."
+          },
+          "outcomeIds": [
+            "SEF10-O6"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "R194",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Reference. Check a success or failure indicator without color. Record the actual result and remaining barriers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Verify a representative task under a constraint** — Apply earlier task/barrier reasoning to the utility, reusing actual error and recovery evidence, documenting a feasible mitigation and its limitations."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Graduation Transfer, Unassisted Challenge and Technical Defense",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 6.3, 6.4, 6.5. Separate evidence of prior completion from evidence of transfer. Leave the challenge to the evaluator.",
+      "resources": [
+        {
+          "resource": "R188",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Library wrappers"
+            ]
+          },
+          "purpose": "Reference. Separate a public function call from a kernel event when explaining an actual project boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Explain machine and operating-system boundaries** — Defend a concrete SEF1/SEF3 representation/invocation model and a relevant SEF6 C-lifetime or SEF7 POSIX-resource failure at a conceptual level without implementing artificial C/OS features."
+          },
+          "outcomeIds": [
+            "SEF10-O8"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 What Is Algorithm Analysis?"
+            ]
+          },
+          "purpose": "Reference. Contrast a count with elapsed time. Prepare your own correctness argument before the defense.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Prove rather than merely time an algorithm** — Connect one actual SEF4 invariant/cost claim to SEF11 proof/termination/counterexample reasoning and distinguish it from finite test runs."
+          },
+          "outcomeIds": [
+            "SEF10-O8"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Reference. Identify a risk your evidence cannot rule out. State who can decide whether to accept it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Defend uncertainty and professional judgment** — Explain a relevant SEF8 measured quantity with justified variability, and SEF9 ethical, privacy, rights, accessibility and AI/no-AI accountability in the final release choice."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

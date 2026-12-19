@@ -1,0 +1,18 @@
+{
+  "id": "B51",
+  "kind": "book",
+  "title": "Beej’s Guide to C Programming",
+  "authors": [
+    "Brian Hall"
+  ],
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/",
+    "notes": "Use the numbered web sections with the course C11 settings. Later C features and unsafe examples are outside this route."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

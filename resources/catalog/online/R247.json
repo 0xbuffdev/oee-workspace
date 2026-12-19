@@ -1,0 +1,15 @@
+{
+  "id": "R247",
+  "kind": "documentation",
+  "title": "RFC 4632, CIDR",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc4632.html",
+    "notes": "Use a worked prefix example on paper. No network activity is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF7. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

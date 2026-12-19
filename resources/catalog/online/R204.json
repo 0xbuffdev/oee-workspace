@@ -1,0 +1,15 @@
+{
+  "id": "R204",
+  "kind": "documentation",
+  "title": "Linux manual, dup(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/dup.2.html",
+    "notes": "Trace descriptors and offsets on paper. Linux-specific calls are separate from POSIX."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF7. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

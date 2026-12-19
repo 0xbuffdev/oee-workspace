@@ -1,0 +1,15 @@
+{
+  "id": "R244",
+  "kind": "documentation",
+  "title": "Google SRE, Postmortem Culture",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "notes": "Use the written example as a comparison with invented data only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

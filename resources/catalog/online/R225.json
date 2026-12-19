@@ -1,0 +1,15 @@
+{
+  "id": "R225",
+  "kind": "documentation",
+  "title": "Python 3.11, Programming FAQ",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/faq/programming.html",
+    "notes": "Read the loop example locally. No third-party debugger is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

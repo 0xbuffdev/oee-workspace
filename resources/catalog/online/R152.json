@@ -1,0 +1,15 @@
+{
+  "id": "R152",
+  "kind": "documentation",
+  "title": "Python 3.11, bisect",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/bisect.html",
+    "notes": "Use as a contract comparison. Keep the independent implementation separate."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

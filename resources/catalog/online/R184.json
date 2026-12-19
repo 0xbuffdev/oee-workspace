@@ -1,0 +1,15 @@
+{
+  "id": "R184",
+  "kind": "documentation",
+  "title": "GitHub Copilot inline suggestions, Application card",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features/responsible-use-of-github-copilot-code-completion",
+    "notes": "A product-specific limitations example. Read the page without installing an assistant."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

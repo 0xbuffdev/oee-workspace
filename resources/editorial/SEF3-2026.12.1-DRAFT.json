@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "71bace65139ed9eda723f60a293a6624aaecbad6e1f78d09621df5fa4193743a",
+    "specification": "v0.2.0",
+    "course": "SEF3",
+    "path": "curriculum/SEF/SEF3.md"
+  },
+  "notes": "Optional readings for independent review in #18. See SEF3-2026.12.1-REVIEW.md for access checks and gaps.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Shell Execution and Command Identity",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 1.5. Separate command lookup, interpreter choice and standards support.",
+      "resources": [
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1 What is the Shell?"
+            ]
+          },
+          "purpose": "Start here. Find the prompt and identify which program reads the command. Stop at the first ordinary command. Skip privileged examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**What the shell executes** — Connect SEF2's terminal introduction to shell parsing, built-ins and externally launched processes; distinguish shell syntax from the programs it invokes."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R224",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First pwd example"
+            ]
+          },
+          "purpose": "Start here. Find the current directory before a command runs. Compare a relative path from two starting directories.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Reproducible command context** — Record Bash, Linux and selected utility versions, a working directory and command status without exposing private environment variables."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Navigation"
+            ]
+          },
+          "purpose": "Start here. Predict the current directory after a relative move. Check it with pwd and compare with an absolute path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Absolute and relative paths** — Predict resolution from a particular working directory and reproduce a wrong-directory failure in a deliberately owned fixture."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 Working with Commands"
+            ]
+          },
+          "purpose": "Start here. Read the type example. Compare a shell builtin and a command found through PATH.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Command lookup and help** — Distinguish reserved words, functions, built-ins, aliases and executables using appropriate `type`, `command -v`, `help` and local manuals; explain why aliases depend on invocation context."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R213",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "PROLOG and DESCRIPTION"
+            ]
+          },
+          "purpose": "Reference. Identify which behavior the manual specifies and which implementation you actually have.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Three independent compatibility contracts** — Identify POSIX shell syntax, the actual Bash interpreter and available external utilities as separate claims requiring evidence."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Filesystem Objects, Links and Access",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 2.4, 2.6. Check awkward names and permissions with owned files only.",
+      "resources": [
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Looking Around"
+            ]
+          },
+          "purpose": "Start here. Read one long listing and point out the name and file type. Stop before inspecting system directories.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Tree, names and objects** — Inspect a disposable filesystem tree and distinguish a pathname/directory entry from the object it names, with ordinary and dot-prefixed names."
+          },
+          "outcomeIds": [
+            "SEF3-O1"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5 Manipulating Files"
+            ]
+          },
+          "purpose": "Start here. Read the copy example and draw the two paths afterwards. Avoid removal commands and work only in a new practice directory.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded file manipulation** — Create, copy, rename, move and remove individually chosen fixtures. Compare the predicted inventory with the actual files, and confirm that an unrelated sentinel is unchanged."
+          },
+          "outcomeIds": [
+            "SEF3-O1"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R252",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SC2035, problematic and correct code"
+            ]
+          },
+          "purpose": "Start here. On paper use a name beginning with a dash. Compare the expanded name with a relative path beginning with dot slash.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Unusual operands** — Inspect filenames containing spaces, literal wildcards, newlines and a leading dash without treating line-formatted terminal output as proof of exact filename identity."
+          },
+          "outcomeIds": [
+            "SEF3-O1"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R201",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, hard and symbolic links"
+            ]
+          },
+          "purpose": "Reference. Compare a link to an object with a link that stores a path. Predict what renaming the original changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Hard links and symbolic links** — Compare identity, link counts, link-target path resolution, dangling links and what removing an original name does to each."
+          },
+          "outcomeIds": [
+            "SEF3-O1"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9 Permissions"
+            ]
+          },
+          "purpose": "Start here. Separate owner, group and other in one listing. Read each triplet before considering any change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Users, groups and effective permissions** — Predict read/write/search failures using the effective unprivileged identity, mode bits and parent-directory search requirements; distinguish a permission denied on a directory from a file's own mode."
+          },
+          "outcomeIds": [
+            "SEF3-O4"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9 Permissions, chmod"
+            ]
+          },
+          "purpose": "Reference. Decode one symbolic change on paper. Leave actual permissions untouched.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mode changes and umask** — Observe the actual creation masks and mode changes on owned fixtures only, restore the state afterward and acknowledge ACL/mount-policy effects where relevant."
+          },
+          "outcomeIds": [
+            "SEF3-O4"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Expansion, Quoting and Arguments",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 3.6. Make an empty argument visible in a trace without relying on echo.",
+      "resources": [
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Expansion"
+            ]
+          },
+          "purpose": "Start here. Compare a literal word with a wildcard after the shell expands it. Count arguments on paper before echo joins them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arguments as actual values** — Display each argument and its boundary using a harmless numbered-argument helper; distinguish the original command text from the resulting argv."
+          },
+          "outcomeIds": [
+            "SEF3-O2"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Parameter Expansion"
+            ]
+          },
+          "purpose": "Start here. Follow the first dollar-prefixed name to its value. Check what survives inside double quotes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Variables, empty and unset parameters** — Compare quoted/unquoted expansion, word splitting and an unset variable with an explicitly empty one; diagnose arguments unexpectedly disappearing."
+          },
+          "outcomeIds": [
+            "SEF3-O2"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Quoting"
+            ]
+          },
+          "purpose": "Start here. Compare one phrase with and without double quotes. Predict how many arguments each produces.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Quotes and positional parameters** — Trace single and double quoting, escaping, `\"$@\"` and `\"$*\"` for spaces, empty elements and newlines without conflating their argument counts."
+          },
+          "outcomeIds": [
+            "SEF3-O2"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Pathname Expansion"
+            ]
+          },
+          "purpose": "Start here. Predict which names a star matches in the sample listing. Check what happens to names starting with a dot.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Globbing and other expansions** — Predict pathname matching (hidden and unmatched names) separately from Bash brace, tilde and arithmetic expansion; record the actual shell options that affect matching."
+          },
+          "outcomeIds": [
+            "SEF3-O2"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Command Substitution"
+            ]
+          },
+          "purpose": "Start here. Trace the inner command first. Mark where its output enters the outer command.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Command substitution** — Trace captured stdout and removed trailing newlines, distinguish a Bash subshell effect and explain why command substitution is not a safe arbitrary-filename transport."
+          },
+          "outcomeIds": [
+            "SEF3-O2"
+          ],
+          "assessmentIds": [
+            "SEF3-AS1"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8 Quoting"
+            ]
+          },
+          "purpose": "Reference. Try one word and then two words joined by a space. Compare how quoting changes the argument list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Expansion defect and regression** — Seed unquoted expansion in a read-only script, predict its failing argv, correct it without `eval`, and verify with an unfamiliar filename."
+          },
+          "outcomeIds": [
+            "SEF3-O8"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Streams, Pipelines and Error Semantics",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6. Show a failing producer with a successful last stage and unchanged destination.",
+      "resources": [
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7 Standard Output and Standard Input"
+            ]
+          },
+          "purpose": "Start here. Compare the destination of a listing with the source read by sort. Check error output separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Three standard streams** — Demonstrate stdin, stdout and stderr using local synthetic input and a helper that deliberately emits different output and error messages."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "REDIRECTION, duplicating file descriptors"
+            ]
+          },
+          "purpose": "Reference. Follow the two redirections left to right. Draw the destination captured by each descriptor at that moment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Redirection is ordered** — Predict and verify the different destinations produced by `2>&1 >out` versus `>out 2>&1`, and distinguish file creation from a successful pipeline."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R149",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "wc and sort pipeline"
+            ]
+          },
+          "purpose": "Start here. Follow a count from the first stage into sort. Compare the printed result with the intermediate file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline dataflow** — Trace filters and stream connections across stages, identifying which process consumes and produces each observed record."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pipelines, pipefail"
+            ]
+          },
+          "purpose": "Reference. Find which command supplies the status when an earlier stage fails. Compare both pipefail settings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Detect hidden upstream failure** — Compare Bash default pipeline status to `pipefail` after a middle-stage failure; distinguish POSIX.1-2024's standardized option from an older shell's actual support."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SHELL BUILTIN COMMANDS, set -e"
+            ]
+          },
+          "purpose": "Reference. Read the conditional exceptions. Identify one failure that still allows the next command to run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Why `set -e` is not a complete contract** — Reproduce failures in a condition, AND/OR list and subshell, documenting when the shell continues and why deliberate status checks remain necessary."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pipelines, exit status"
+            ]
+          },
+          "purpose": "Reference. Trace a failed first stage followed by a successful consumer. Decide when output is still only a candidate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Do not publish a partial report** — Independently derive expected output from a small input fixture, inject a failing stage, and verify that a plausible-but-incomplete result is not treated as success."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Owned Processes, Jobs and Signals",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 5.1, 5.2, 5.3, 5.5. Demonstrate a bounded wait and cleanup for one owned child.",
+      "resources": [
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "10 Job Control"
+            ]
+          },
+          "purpose": "Reference. Distinguish a process ID from a job number in the listing. Stop before sending signals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Process state and identity** — Identify a specific child started by the learner, distinguishing process identity, PID, shell job number, foreground/background status and program name."
+          },
+          "outcomeIds": [
+            "SEF3-O4"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SHELL BUILTIN COMMANDS, wait"
+            ]
+          },
+          "purpose": "Reference. Look up how a child status returns to its parent. Limit the trace to a single owned child.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Start, observe and wait** — Launch a bounded helper, inspect it and collect its actual exit or wait status; explain why visible output does not prove successful completion."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R254",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ARGUMENTS"
+            ]
+          },
+          "purpose": "Reference. Compare one positive identifier with process-group forms on paper. Do not send a signal. Verify ownership separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Signal a verified child** — Send a catchable signal only to the explicitly identified owned process; distinguish normal exit from signal termination and avoid unsafe broad PID/name selection."
+          },
+          "outcomeIds": [
+            "SEF3-O4"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R254",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OPTIONS, timeout and recycled PIDs"
+            ]
+          },
+          "purpose": "Start here. Read how a delayed second signal could reach a different process. Stop before the command examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Ownership and reuse hazards** — Explain why PIDs may be reused and why a recorded number alone is not a secure ownership capability against hostile concurrency; record the narrow nonadversarial exercise boundary."
+          },
+          "outcomeIds": [
+            "SEF3-O4"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SHELL BUILTIN COMMANDS, wait"
+            ]
+          },
+          "purpose": "Reference. Read the return rules for a single owned child. Consider what changes if the wait itself is interrupted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Process cleanup and limits** — Reap or wait for owned children, restore disposable state and explain when abrupt termination or a signal prevents a cleanup path."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Inherited Environments and Startup",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 6.1, 6.2, 6.3, 6.4, 6.6, 6.7, 6.8. Compare startup, locale and restricted environments without editing user configuration.",
+      "resources": [
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ENVIRONMENT"
+            ]
+          },
+          "purpose": "Reference. Compare a shell-local name with an exported name. Predict which appears in a new child.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Export and inherited state** — Compare shell-local, exported and one-command environment assignments using a child; identify which values stay confined to the parent."
+          },
+          "outcomeIds": [
+            "SEF3-O14"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "COMMAND EXECUTION ENVIRONMENT"
+            ]
+          },
+          "purpose": "Reference. Mark the boundary around a subshell. Check which changes can outlive it in the parent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Functions, sourced code and subshells** — Trace variable and directory changes through a shell function, `( ... )`, `$(...)` and an external process without falsely attributing child changes to the parent."
+          },
+          "outcomeIds": [
+            "SEF3-O14"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "COMMAND EXECUTION"
+            ]
+          },
+          "purpose": "Reference. Trace how a bare name reaches a PATH search. Compare with an explicit relative path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**PATH and command lookup** — Reproduce an unavailable-command failure under a deliberately restricted PATH, then repair it with a documented executable path or actual dependency."
+          },
+          "outcomeIds": [
+            "SEF3-O11"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "INVOCATION"
+            ]
+          },
+          "purpose": "Reference. Compare login and noninteractive startup files on paper. Leave your own configuration unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Bash startup modes** — Explain login versus non-login, interactive versus noninteractive invocation and `BASH_ENV` using trusted disposable startup files, not real user profiles."
+          },
+          "outcomeIds": [
+            "SEF3-O11"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "INVOCATION, noninteractive shells"
+            ]
+          },
+          "purpose": "Reference. Identify the startup source for a noninteractive invocation. Avoid changing any configuration files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Simulated scheduled execution** — Model a scheduler's missing PATH, locale and working directory using bounded `env -i` and explicit command paths without creating a real cron job."
+          },
+          "outcomeIds": [
+            "SEF3-O11"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shell Variables, LC_ALL and LC_COLLATE"
+            ]
+          },
+          "purpose": "Reference. Locate the rule affecting sort order and predict which setting overrides it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Locale and observable output** — Compare a supported locale with `LC_ALL=C` for sorting or regex classification, recording encoding assumptions instead of assuming all hosts share a locale."
+          },
+          "outcomeIds": [
+            "SEF3-O14"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Reference. Write the smallest sequence another person could repeat. Include only the relevant environment values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A causal environment investigation** — Predict, reproduce and correct an unfamiliar lookup, startup or inherited-variable defect while reporting only selected non-sensitive environment evidence."
+          },
+          "outcomeIds": [
+            "SEF3-O11"
+          ],
+          "assessmentIds": [
+            "SEF3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Searching, Text Processing and Reports",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.6. Check record boundaries and sort order under two locales.",
+      "resources": [
+        {
+          "resource": "R148",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "find examples"
+            ]
+          },
+          "purpose": "Start here. Identify the starting directory and the name filter. Predict the first matches before reading the output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Choose files from a bounded tree** — Inspect `find` predicates, input roots and symlink policy, distinguishing traversal from an unsafe newline-delimited filename list."
+          },
+          "outcomeIds": [
+            "SEF3-O6"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R149",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "wc output and headings"
+            ]
+          },
+          "purpose": "Reference. Identify a field whose interpretation depends on the command options. Define the record and rejection rules independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Specify a record and error contract** — Define a small local log format, accepted severities, malformed-record handling and an independently calculated count-by-category oracle."
+          },
+          "outcomeIds": [
+            "SEF3-O6"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R148",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "grep and regular expressions"
+            ]
+          },
+          "purpose": "Reference. Compare a literal word with an anchored pattern. Check your installed grep dialect separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Regular expressions with an edition** — Distinguish basic/extended expressions and local tool behavior, test anchored matches and interpret no-match versus tool-error exit codes."
+          },
+          "outcomeIds": [
+            "SEF3-O6"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R148",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "grep examples"
+            ]
+          },
+          "purpose": "Start here. Read the sample lines first and mark the ones containing the search term. Compare with the displayed matches.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Filter and transform records** — Combine documented `grep`, `cut` and `sed` (or equivalents) with explicit delimiters, handling empty and malformed lines."
+          },
+          "outcomeIds": [
+            "SEF3-O6"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R149",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sort -n"
+            ]
+          },
+          "purpose": "Start here. Compare numeric order with text order for 2 and 10. Locate the smallest displayed count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Order and count deterministically** — Use `sort`, `uniq` and `wc` under a stated locale; verify output independently and diagnose duplicate or missing groups."
+          },
+          "outcomeIds": [
+            "SEF3-O6"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        },
+        {
+          "resource": "R145",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 Working with Commands, help and man"
+            ]
+          },
+          "purpose": "Reference. Identify the installed command and read its help. Stop before extracting anything or changing the installation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Archive/help boundaries** — Inspect optional local archive, compression and networking diagnostics from help pages or loopback state; do not install tools or assume extracting an untrusted archive is safe."
+          },
+          "outcomeIds": [
+            "SEF3-O3"
+          ],
+          "assessmentIds": [
+            "SEF3-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Bash Script Contracts and Debugging",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.7. Show a minimal failing case and a regression with empty arguments.",
+      "resources": [
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Help"
+            ]
+          },
+          "purpose": "Reference. Sketch a help line for a fictitious script. Check whether a reader can find one invocation and its inputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Write a public CLI contract** — Define accepted arguments, mode, input/output format, success and nonzero error statuses for one reusable read-only Bash helper."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R146",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 Shell Functions"
+            ]
+          },
+          "purpose": "Start here. Find the definition and its call. Trace control back to the next command in the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Functions and control flow** — Decompose parsing, validation, transformation and reporting; select `if`, `case`, `while`, `until` or `for` based on real control requirements."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R146",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12 Positional Parameters"
+            ]
+          },
+          "purpose": "Reference. Follow the first argument through a quoted expansion. Check a value containing a space.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Dynamic arguments and Bash arrays** — Use positional parameters and arrays to preserve real argument boundaries, distinguishing Bash constructs from portable `sh` syntax."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R146",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "10 Keyboard Input and Arithmetic"
+            ]
+          },
+          "purpose": "Reference. Trace one input line into a variable. Identify the first point where a rejected value must stop the script.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Input validation and standard input** — Use `read -r` for a declared line-oriented data format; distinguish a record delimiter from arbitrary filename bytes and reject invalid input deliberately."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EXIT STATUS"
+            ]
+          },
+          "purpose": "Start here. Compare a command that cannot be found with one that cannot execute. Read the documented statuses before checking the script.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Meaningful command failure** — Keep important subprocess errors and nonzero statuses visible instead of hiding them with a successful echo, broad catch or assumption that `set -e` solves every case."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Start here. Reduce a reported failure to commands with a known starting directory. Record a separate expected and actual result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Minimal reproductions and corrective reasoning** — Reproduce a quoting bug, a missing argument and a swallowed external failure in an owned script; state the hypothesis and the precise bounded change."
+          },
+          "outcomeIds": [
+            "SEF3-O8"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Reference. Turn the reproduction into fixed inputs and an expected exit result. Check a separate successful invocation too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent regression cases** — Run normal, empty, odd-name, malformed and injected-error examples with expected values derived separately from the implementation."
+          },
+          "outcomeIds": [
+            "SEF3-O8"
+          ],
+          "assessmentIds": [
+            "SEF3-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Safe Path Batches, Temporary State and Cleanup",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6. Verify a staged write with links, interruptions and repeated cleanup.",
+      "resources": [
+        {
+          "resource": "R150",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "UNUSUAL FILENAMES"
+            ]
+          },
+          "purpose": "Reference. Compare a filename containing a newline with two names in a printed list. Read only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Arbitrary filenames** — Show why `for f in $(find ...)` breaks on spaces, newlines and wildcards; represent names with precise argument boundaries, not human-oriented lines."
+          },
+          "outcomeIds": [
+            "SEF3-O9"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        },
+        {
+          "resource": "R150",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "-print0"
+            ]
+          },
+          "purpose": "Reference. Locate the output separator and explain why the receiver must read the same separator.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**NUL-delimited enumeration** — Use a locally verified `find -print0` with Bash `read -r -d ''` or a supported equivalent; distinguish the POSIX.1-2024 `find`/`xargs` options from Bash-only `read -d` and earlier implementations."
+          },
+          "outcomeIds": [
+            "SEF3-O9"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        },
+        {
+          "resource": "R201",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Handling of symbolic links"
+            ]
+          },
+          "purpose": "Reference. Identify which operation acts on the link itself. Check the course race policy separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Symlink and concurrency policy** — Reject or explicitly handle symlinks, leading-dash operands and unsafe output destinations; explain why check-then-use logic does not protect against an adversarial directory swap."
+          },
+          "outcomeIds": [
+            "SEF3-O9"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        },
+        {
+          "resource": "R253",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION and EXDEV"
+            ]
+          },
+          "purpose": "Reference. Compare replacing a name on one filesystem with a cross-device failure. Account for permissions and cleanup separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Owned staging and safe publication** — Create uniquely named staging under a verified fixture root and require successful validation and processing before replacing a report; do not delete an old valid output on a new failure."
+          },
+          "outcomeIds": [
+            "SEF3-O9"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        },
+        {
+          "resource": "R146",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "15 Errors and Signals and Traps, Part 2"
+            ]
+          },
+          "purpose": "Reference. Trace the cleanup handler on paper. Check whether a second invocation could remove someone else’s file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Traps, signals and repetition** — Limit traps to the recorded staging location, preserve original failure status, repeat a run and explain the cleanup limits of `SIGKILL`, crashes and power loss."
+          },
+          "outcomeIds": [
+            "SEF3-O9"
+          ],
+          "assessmentIds": [
+            "SEF3-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "POSIX, Bash and Utility Compatibility",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 10.1, 10.3, 10.4, 10.5, 10.6, 10.7. Compare actual shell versions and installed utilities against a named standard.",
+      "resources": [
+        {
+          "resource": "R200",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "POSIX.1 editions"
+            ]
+          },
+          "purpose": "Reference. Identify the year of the applicable specification and separate that from a local tool version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Standard editions versus installations** — Compare POSIX.1-2024 requirements, older target editions, the observed `sh` and Bash implementations and external utilities instead of treating one environment as every target."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R213",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SYNOPSIS and OPERANDS"
+            ]
+          },
+          "purpose": "Start here. Read how a command file and its arguments reach the shell. Compare the invocation with the documented 2017 syntax.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Implement a POSIX-sh helper** — Use documented quoting, `case`, `test`, `printf`, standard loops and explicit error status in a bounded read-only script with independently checkable results."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "INVOCATION, invoked as sh"
+            ]
+          },
+          "purpose": "Reference. Compare Bash invoked as sh with normal Bash. Verify an actual target shell separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Interpreter selection** — Compare direct shebang invocation, `sh script` and `bash script`; identify the real `sh` implementation and avoid claiming independent-shell verification when it is Bash."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Arrays"
+            ]
+          },
+          "purpose": "Reference. Locate indexed arrays and mark where a Bash-only example would need a portable alternative.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Bash-only counterpart** — Exercise arrays or `[[ ... ]]` under Bash and the installed `sh`, reporting actual behavior rather than assuming every Bash-backed `sh` must reject the feature."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pipelines"
+            ]
+          },
+          "purpose": "Reference. Identify the default status and the pipefail exception. Check the specific shell and standard edition separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Pipeline edition and failure control** — Recognize that `pipefail` is **POSIX.1-2024**, not POSIX.1-2017; inspect actual interpreter support and explain `set -e`, substitution and pipeline failure exceptions."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R213",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ENVIRONMENT VARIABLES"
+            ]
+          },
+          "purpose": "Reference. Find the locale names and their precedence. Compare with the installed utility documentation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Utility provenance and locale** — Compare `find`, `xargs`, `grep`, `sed`, `sort` and `date` options with the declared target edition; identify Issue 8 `-print0`/`-0`, GNU-only options and locale-sensitive behavior."
+          },
+          "outcomeIds": [
+            "SEF3-O14"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        },
+        {
+          "resource": "R252",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SC2035, exceptions"
+            ]
+          },
+          "purpose": "Reference. Compare prefixed paths with the option terminator. Verify support for the exact utility before relying on it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Operand and path portability** — Check leading-dash names, utility-specific `--`, symlink policies and the limits of pathname quoting; distinguish compatibility from hostile-filesystem security."
+          },
+          "outcomeIds": [
+            "SEF3-O13"
+          ],
+          "assessmentIds": [
+            "SEF3-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Integrated Offline Shell Toolkit and Defense",
+      "coverage": "partial",
+      "gap": "Still need a first explanation for 11.1, 11.2, 11.5. Reproduce a two-script failure from clean state.",
+      "resources": [
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Arguments and flags"
+            ]
+          },
+          "purpose": "Reference. Read one interface convention and test whether it clarifies the boundary between your two scripts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Define the two-script toolkit** — State log syntax, report contract, input/output fixture boundaries and independently derived counts; reuse the preceding read-only reporting function."
+          },
+          "outcomeIds": [
+            "SEF3-O7"
+          ],
+          "assessmentIds": [
+            "SEF3-AS6"
+          ]
+        },
+        {
+          "resource": "R147",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pipelines, pipefail"
+            ]
+          },
+          "purpose": "Reference. Trace which status reaches the caller after one upstream failure. Check publication of the finished result separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Coordinate stages and publish safely** — Join parser and staged-report coordinator with explicit argument, output and status contracts, refusing partial publication after any required failed stage."
+          },
+          "outcomeIds": [
+            "SEF3-O10"
+          ],
+          "assessmentIds": [
+            "SEF3-AS6"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Works for me. So what goes wrong?"
+            ]
+          },
+          "purpose": "Reference. Distinguish a command transcript from a guess about the cause. Keep the repair independent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Find and repair an unfamiliar defect** — Distinguish a quoting, data, permissions, shell-status, startup or utility-option cause with an isolated reproduction and independently checkable fix."
+          },
+          "outcomeIds": [
+            "SEF3-O8"
+          ],
+          "assessmentIds": [
+            "SEF3-AS6"
+          ]
+        }
+      ]
+    }
+  ]
+}

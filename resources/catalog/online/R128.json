@@ -1,0 +1,19 @@
+{
+  "id": "R128",
+  "kind": "documentation",
+  "title": "The Python Tutorial",
+  "authors": [
+    "Python Software Foundation"
+  ],
+  "edition": "3.11",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/",
+    "notes": "Use after a first program. Follow the numbered section in the 3.11 contents."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF8, SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

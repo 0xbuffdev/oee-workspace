@@ -1,0 +1,15 @@
+{
+  "id": "R185",
+  "kind": "documentation",
+  "title": "Python 3.11, timeit",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/timeit.html",
+    "notes": "Only time small local operations. Separate setup cost from measured work."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4, SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

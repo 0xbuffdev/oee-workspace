@@ -1,0 +1,15 @@
+{
+  "id": "R157",
+  "kind": "article",
+  "title": "Google Engineering Practices, What to look for in a code review",
+  "access": {
+    "mode": "free",
+    "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+    "notes": "Apply the selected question to a small local diff."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

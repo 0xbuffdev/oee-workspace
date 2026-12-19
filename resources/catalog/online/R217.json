@@ -1,0 +1,15 @@
+{
+  "id": "R217",
+  "kind": "documentation",
+  "title": "OpenStax, Introductory Statistics 2e, 4.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-1-probability-distribution-function-pdf-for-a-discrete-random-variable",
+    "notes": "Check the sample values and probabilities on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

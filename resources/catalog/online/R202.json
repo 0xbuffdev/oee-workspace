@@ -1,0 +1,15 @@
+{
+  "id": "R202",
+  "kind": "documentation",
+  "title": "WG14 N1570, C11 committee draft",
+  "access": {
+    "mode": "free",
+    "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+    "notes": "Large PDF and precise clause lookup only. This is a public committee draft. Use a local limits header for platform values."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

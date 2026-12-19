@@ -1,0 +1,15 @@
+{
+  "id": "R248",
+  "kind": "documentation",
+  "title": "Boaz Barak, Universality and uncomputability",
+  "access": {
+    "mode": "free",
+    "url": "https://introtcs.org/public/lec_08_uncomputability.html",
+    "notes": "Read the introductory statement of the problem. The full proof assumes Turing machines and encodings."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "B52",
+  "kind": "book",
+  "title": "Beej’s Guide to Interprocess Communication",
+  "authors": [
+    "Brian Hall"
+  ],
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgipc/html/split/",
+    "notes": "Trace a single parent and child on paper. Skip global IPC and unbounded process examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF7. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

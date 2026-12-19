@@ -1,0 +1,15 @@
+{
+  "id": "R203",
+  "kind": "documentation",
+  "title": "Python 3.11, copy",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/copy.html",
+    "notes": "Draw nested objects on paper before running a small local copy example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

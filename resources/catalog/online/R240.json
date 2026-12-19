@@ -1,0 +1,15 @@
+{
+  "id": "R240",
+  "kind": "documentation",
+  "title": "Semantic Versioning 2.0.0",
+  "access": {
+    "mode": "free",
+    "url": "https://semver.org/spec/v2.0.0.html",
+    "notes": "Use the version examples for comparison. The actual project decides its compatibility contract."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

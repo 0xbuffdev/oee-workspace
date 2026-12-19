@@ -1,0 +1,15 @@
+{
+  "id": "R197",
+  "kind": "documentation",
+  "title": "GNU C Library, Range of an Integer Type",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gnu.org/software/libc/manual/html_node/Range-of-Type.html",
+    "notes": "Use the macro names with the local limits header. Platform values differ."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

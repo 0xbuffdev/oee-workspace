@@ -1,0 +1,15 @@
+{
+  "id": "R132",
+  "kind": "documentation",
+  "title": "Python 3.11, json",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/json.html",
+    "notes": "Use small local strings. A successful decode alone says nothing about the data model."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

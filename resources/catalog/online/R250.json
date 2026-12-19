@@ -1,0 +1,15 @@
+{
+  "id": "R250",
+  "kind": "documentation",
+  "title": "Harvard CS 61, Assembly, 2022",
+  "access": {
+    "mode": "free",
+    "url": "https://cs61.seas.harvard.edu/site/2022/Asm/",
+    "notes": "The example uses x86-64. Check the calling convention before transferring a register name."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

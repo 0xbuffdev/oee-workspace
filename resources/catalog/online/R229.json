@@ -1,0 +1,15 @@
+{
+  "id": "R229",
+  "kind": "documentation",
+  "title": "Python 3.11, itertools",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/itertools.html",
+    "notes": "Use only tiny finite inputs to keep enumeration manageable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11, SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

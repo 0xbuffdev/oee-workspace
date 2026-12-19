@@ -1,0 +1,15 @@
+{
+  "id": "R154",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide, Complexity and Tractability",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/complexity-and-tractability/whats-the-big-picture/",
+    "notes": "Read the travel example without the interactive. A map may need a text equivalent."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

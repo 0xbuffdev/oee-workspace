@@ -1,0 +1,15 @@
+{
+  "id": "R143",
+  "kind": "course-material",
+  "title": "Computer Science Field Guide, Finite state automata",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/formal-languages/finite-state-automata/",
+    "notes": "The train map is interactive. A text transition table still needs checking."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R224",
+  "kind": "documentation",
+  "title": "Software Carpentry, Navigating Files and Directories",
+  "access": {
+    "mode": "free",
+    "url": "https://swcarpentry.github.io/shell-novice/02-filedir.html",
+    "notes": "Use the sample directory tree as text. Commands assume a Unix-like shell."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R262",
+  "kind": "documentation",
+  "title": "University of Rochester, Finite Automata",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.rochester.edu/u/nelson/courses/csc_173/fa/fa.html",
+    "notes": "Use the written language examples. The formal proof requires more background than a first trace."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

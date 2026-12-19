@@ -1,0 +1,15 @@
+{
+  "id": "R219",
+  "kind": "documentation",
+  "title": "Python 3.11, random",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/random.html",
+    "notes": "Use a local generator for simulations with artificial data. Record the interpreter version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

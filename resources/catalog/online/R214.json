@@ -1,0 +1,15 @@
+{
+  "id": "R214",
+  "kind": "documentation",
+  "title": "OpenStax, Calculus Volume 1, 3.3",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules",
+    "notes": "Use the worked power rule and compare the formula with a simple limit."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

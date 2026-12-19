@@ -1,0 +1,15 @@
+{
+  "id": "R150",
+  "kind": "documentation",
+  "title": "GNU find manual, find(1)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man1/find.1.html",
+    "notes": "GNU options vary by platform. Study the printed examples without running deletion commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

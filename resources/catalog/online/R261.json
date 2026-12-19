@@ -1,0 +1,15 @@
+{
+  "id": "R261",
+  "kind": "documentation",
+  "title": "Guichard, Combinatorics and Graph Theory, The Pigeonhole Principle",
+  "access": {
+    "mode": "free",
+    "url": "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_%28Guichard%29/01%3A_Fundamentals/1.07%3A_The_Pigeonhole_Principle",
+    "notes": "Read the first box example. Stop before modular arithmetic and check equation access."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

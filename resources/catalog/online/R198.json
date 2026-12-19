@@ -1,0 +1,15 @@
+{
+  "id": "R198",
+  "kind": "documentation",
+  "title": "OWASP, Authorization Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "notes": "Compare access rules on paper with synthetic actors. No external system is involved."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

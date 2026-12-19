@@ -1,0 +1,15 @@
+{
+  "id": "R226",
+  "kind": "documentation",
+  "title": "mypy, Literal types and Enums",
+  "access": {
+    "mode": "free",
+    "url": "https://mypy.readthedocs.io/en/stable/literal_types.html",
+    "notes": "Read the tag example without installing mypy. Use compatible syntax for Python 3.11."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R178",
+  "kind": "article",
+  "title": "GOV.UK Service Manual, Writing user stories",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories",
+    "notes": "Use the written examples with a synthetic user. No planning service is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

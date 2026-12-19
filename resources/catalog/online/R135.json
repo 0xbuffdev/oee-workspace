@@ -1,0 +1,15 @@
+{
+  "id": "R135",
+  "kind": "documentation",
+  "title": "Python 3.11, typing",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/typing.html",
+    "notes": "Use the 3.11 examples without installing a type checker."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

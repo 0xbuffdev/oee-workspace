@@ -1,0 +1,15 @@
+{
+  "id": "R233",
+  "kind": "documentation",
+  "title": "OpenStax, Prealgebra 2e, 11.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/11-1-use-the-rectangular-coordinate-system",
+    "notes": "Use the coordinate pairs alongside the graph."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

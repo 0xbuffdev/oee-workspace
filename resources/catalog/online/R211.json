@@ -1,0 +1,15 @@
+{
+  "id": "R211",
+  "kind": "documentation",
+  "title": "Linux manual, printf(3)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man3/printf.3.html",
+    "notes": "Read the snprintf return contract. Limit comparisons to portable C11 behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

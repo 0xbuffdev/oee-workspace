@@ -1,0 +1,15 @@
+{
+  "id": "R163",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 1.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/1-1-review-of-functions",
+    "notes": "Read the domain restrictions in text before working with graphs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

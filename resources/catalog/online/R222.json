@@ -1,0 +1,15 @@
+{
+  "id": "R222",
+  "kind": "documentation",
+  "title": "pytest, Flaky tests",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+    "notes": "Read the causes section. No pytest or plugin installation is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

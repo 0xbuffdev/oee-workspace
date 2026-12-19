@@ -1,0 +1,15 @@
+{
+  "id": "R136",
+  "kind": "course-material",
+  "title": "OpenStax, Prealgebra 2e, 1.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/1-1-introduction-to-whole-numbers",
+    "notes": "Use the written place values if the blocks are hard to distinguish."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

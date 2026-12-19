@@ -1,0 +1,15 @@
+{
+  "id": "R260",
+  "kind": "documentation",
+  "title": "OpenStax, Prealgebra 2e, 5.7",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/5-7-simplify-and-use-square-roots",
+    "notes": "Use the first square and its side length. Check the text description alongside the picture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R148",
+  "kind": "course-material",
+  "title": "Software Carpentry, Finding Things",
+  "access": {
+    "mode": "free",
+    "url": "https://swcarpentry.github.io/shell-novice/07-find.html",
+    "notes": "Inspect the sample output on the page. A local replay uses the workshop files."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

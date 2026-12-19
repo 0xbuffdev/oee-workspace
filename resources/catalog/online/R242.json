@@ -1,0 +1,15 @@
+{
+  "id": "R242",
+  "kind": "documentation",
+  "title": "OWASP, Threat Modeling",
+  "access": {
+    "mode": "free",
+    "url": "https://owasp.org/www-community/Threat_Modeling",
+    "notes": "Use the four written questions with a fictional software project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

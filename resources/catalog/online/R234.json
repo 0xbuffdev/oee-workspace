@@ -1,0 +1,15 @@
+{
+  "id": "R234",
+  "kind": "documentation",
+  "title": "OpenStax, College Algebra 2e, 3.4",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/college-algebra-2e/pages/3-4-composition-of-functions",
+    "notes": "Trace the two function evaluations on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

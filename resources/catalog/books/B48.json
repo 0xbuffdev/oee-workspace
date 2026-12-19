@@ -1,0 +1,20 @@
+{
+  "id": "B48",
+  "kind": "book",
+  "title": "Problem Solving with Algorithms and Data Structures using Python",
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/index.html",
+    "notes": "Read the numbered section and trace on paper. Skip donation, sign-in and embedded execution prompts."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11, SEF4, SEF6, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

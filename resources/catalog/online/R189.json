@@ -1,0 +1,15 @@
+{
+  "id": "R189",
+  "kind": "course-material",
+  "title": "OpenStax, Prealgebra 2e, 7.5",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/7-5-systems-of-measurement",
+    "notes": "Work through the written conversion using units on each line."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

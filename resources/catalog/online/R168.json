@@ -1,0 +1,15 @@
+{
+  "id": "R168",
+  "kind": "course-material",
+  "title": "Fundamentals of Numerical Computation, Convergence of finite differences",
+  "access": {
+    "mode": "free",
+    "url": "https://fncbook.com/fd-converge/",
+    "notes": "Read the formulas and error trends. Skip language-specific package setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

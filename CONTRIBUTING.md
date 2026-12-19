@@ -47,7 +47,7 @@ Publication creates missing files without replacing existing ones. After an inte
 
 Resource maps use schema v3. Each map needs independent review against the exact curriculum release and course hash. Check free alternatives and the generated guide before activation. [Compare releases](docs/OEE-UPSTREAM-DRIFT.md) to find recommendations that need another look. Review changes to the signing key or release selection separately using the [trust record](docs/OEE-RELEASE-TRUST.md).
 
-Mapping resources for all courses is still in progress, course by course. SEF1 is first: independent approval of its [first reading](https://github.com/0xbuffdev/oee-workspace/issues/18) gates activation for SEF1. No course shows a reading plan until its own review is recorded. See [resources](resources/README.md).
+The [SEF review index](resources/editorial/SEF-2026.12.1.md) lists all eleven drafts. Start with SEF1. Record independent decisions by course in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before activating any readings. See [resources](resources/README.md).
 
 ## Safety and privacy
 

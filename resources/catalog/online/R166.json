@@ -1,0 +1,15 @@
+{
+  "id": "R166",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 5.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas",
+    "notes": "Read interval widths and heights in order. Check access to the diagrams."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

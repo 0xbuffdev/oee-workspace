@@ -1,0 +1,15 @@
+{
+  "id": "R170",
+  "kind": "documentation",
+  "title": "Clang, AddressSanitizer",
+  "access": {
+    "mode": "free",
+    "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+    "notes": "Read the diagnostic as text. No sanitizer install or unsafe execution required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

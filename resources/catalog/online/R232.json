@@ -1,0 +1,15 @@
+{
+  "id": "R232",
+  "kind": "documentation",
+  "title": "OpenStax, Prealgebra 2e, 8.1",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/8-1-solve-equations-using-the-subtraction-and-addition-properties-of-equality",
+    "notes": "Use the first balanced equation with the same operation on both sides."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

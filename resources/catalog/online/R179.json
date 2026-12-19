@@ -1,0 +1,15 @@
+{
+  "id": "R179",
+  "kind": "article",
+  "title": "Michael Nygard, Documenting Architecture Decisions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+    "notes": "Use the original 2011 article. A short local note is enough."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

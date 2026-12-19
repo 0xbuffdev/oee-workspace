@@ -1,0 +1,15 @@
+{
+  "id": "R256",
+  "kind": "documentation",
+  "title": "SQLite, How SQLite Is Tested",
+  "access": {
+    "mode": "free",
+    "url": "https://www.sqlite.org/testing.html",
+    "notes": "Use the written fault scenarios as a comparison. No test harness or database install needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF4, SEF6, SEF7. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}
