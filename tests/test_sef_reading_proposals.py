@@ -60,10 +60,10 @@ class SEFReadingProposals(unittest.TestCase):
                         self.assertIn(state, ("Start", "Course", "Gap"))
                         counts[state] += 1
                         if state == "Gap":
-                            self.assertIn(key, module["gap"])
+                            self.assertRegex(module["gap"], rf"(?<![\d.]){number}\.{lesson}(?!\d)")
                         entry = links.pop(lesson, None)
                         if entry is None:
-                            self.assertNotEqual(state, "Start")
+                            self.assertEqual(state, "Course")
                             self.assertEqual(rid, "—")
                             self.assertTrue(note)
                             continue

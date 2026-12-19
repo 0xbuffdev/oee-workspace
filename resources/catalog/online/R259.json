@@ -1,0 +1,15 @@
+{
+  "id": "R259",
+  "kind": "documentation",
+  "title": "Applied Combinatorics, Partial Orders and Total Orders",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/appcomb/s_background_order.html",
+    "notes": "Use small ordered pairs on paper. Check mathematical notation and skip optional platform features."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

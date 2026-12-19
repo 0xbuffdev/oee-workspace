@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Number Sense and Mathematical Readiness",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.7, 1.8. Add signed values, powers and estimation checks without assuming algebra.",
+      "gap": "Still need a first explanation for 1.8. Add signed values, powers and estimation checks without assuming algebra.",
       "resources": [
         {
           "resource": "R136",
@@ -127,6 +127,50 @@
           "assessmentIds": [
             "SEF11-AS1"
           ]
+        },
+        {
+          "resource": "R260",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simplify and Use Square Roots"
+            ]
+          },
+          "purpose": "Start here. Compare a square’s side length with its area. Square the proposed root to check the original number.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Powers and roots** — Evaluate integer exponents, roots, powers of ten and scientific notation."
+          },
+          "outcomeIds": [
+            "SEF11-O1"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R237",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fraction, first constructor examples"
+            ]
+          },
+          "purpose": "Reference. Compare an exact fraction with the value built from a float. Check the intended answer on paper first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Independent numerical checks** — Predict by hand and then verify small examples in Python, distinguishing a round-off artifact from a conceptual mistake."
+          },
+          "outcomeIds": [
+            "SEF11-O9"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
         }
       ]
     },
@@ -134,7 +178,7 @@
       "number": 2,
       "title": "Algebra, Functions and Discrete Models",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.2, 2.4, 2.5, 2.6. Work through both sides of an inequality and an excluded input.",
+      "gap": "Still need a first explanation for 2.6. Work through both sides of an inequality and an excluded input.",
       "resources": [
         {
           "resource": "R140",
@@ -159,6 +203,28 @@
           ]
         },
         {
+          "resource": "R232",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Addition and subtraction properties of equality"
+            ]
+          },
+          "purpose": "Start here. Apply the same change to both sides of the first equation. Substitute the answer back into the original.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Equations and inequalities** — Solve elementary linear cases, verify by substitution and preserve inequality direction correctly."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
           "resource": "R141",
           "role": "reference",
           "part": {
@@ -172,6 +238,72 @@
           "lesson": {
             "number": 3,
             "title": "**Functions and domains** — Distinguish input, output, domain, codomain and range; evaluate function tables."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R233",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rectangular coordinate system"
+            ]
+          },
+          "purpose": "Start here. Trace the first pair horizontally and then vertically. Compare the point with the plotted example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Coordinates and graphs** — Interpret discrete and simple linear graphs, slopes, intercepts and rate relationships."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R234",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Evaluating composite functions"
+            ]
+          },
+          "purpose": "Start here. Record the inner output before the outer evaluation. Check whether both inputs are allowed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Function composition** — Compute and compare composed functions, including undefined intermediate values."
+          },
+          "outcomeIds": [
+            "SEF11-O2"
+          ],
+          "assessmentIds": [
+            "SEF11-AS1"
+          ]
+        },
+        {
+          "resource": "R141",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functions in a table"
+            ]
+          },
+          "purpose": "Reference. Label input and output units for one row. Compare the stated rule with an input outside the displayed rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Computing models** — Model sizes, indexes, bounds and runtime quantities with algebraic expressions."
           },
           "outcomeIds": [
             "SEF11-O2"
@@ -297,6 +429,50 @@
           "assessmentIds": [
             "SEF11-AS2"
           ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Propositional Logic"
+            ]
+          },
+          "purpose": "Reference. Look for a case where both premises hold but the proposed conclusion fails. Compare with the implication table.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Arguments and inference** — Separate valid logical steps from a true conclusion reached by invalid reasoning."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "0.2 Predicates and Quantifiers"
+            ]
+          },
+          "purpose": "Reference. Read a claim about every input as a condition on a function. Identify the domain before seeking an exception.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Computing contracts** — Express small input preconditions, postconditions and invariant candidates as precise propositions."
+          },
+          "outcomeIds": [
+            "SEF11-O3"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
         }
       ]
     },
@@ -304,7 +480,7 @@
       "number": 4,
       "title": "Sets, Functions and Relations",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.3, 4.4, 4.5, 4.6, 4.7. Show the difference between a relation, a function and an equivalence class.",
+      "gap": "Still need a first explanation for 4.3, 4.5, 4.7. Show the difference between a relation, a function and an equivalence class.",
       "resources": [
         {
           "resource": "B47",
@@ -342,6 +518,116 @@
           "lesson": {
             "number": 2,
             "title": "**Finite mappings and their properties** — Distinguish domain, codomain, and actual image/range; inspect a complete finite function table for output uniqueness, repeated images, and missing codomain values to establish or refute injectivity, surjectivity and bijectivity."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "R234",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Evaluating composite functions"
+            ]
+          },
+          "purpose": "Reference. Apply the functions in both orders. Check when returning to the original input is possible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Composition and inverse conditions** — Compose two finite mappings only when their input/output sets are compatible, calculate a result for each declared input, and explain with a collision or uncovered element why a non-bijection cannot have a two-sided inverse."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "R259",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Binary relations and their properties"
+            ]
+          },
+          "purpose": "Start here. List the ordered pairs for a two-element set. Remove a diagonal pair and check which property fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Relations and counterexamples** — Classify small finite relations for reflexivity, symmetry, antisymmetry and transitivity, supplying a witnessing pair or triple where a property fails."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.2 Remainder Classes"
+            ]
+          },
+          "purpose": "Reference. Compare integers with the same remainder. Ask which property makes the classes disjoint.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Equivalence classes** — Produce partitions from valid equivalence relations and detect an invalid proposed partition using the properties actually required."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "R259",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Partial orders and total orders"
+            ]
+          },
+          "purpose": "Start here. Check the example for comparable pairs. Find out what extra condition makes the order total.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Order relations** — Distinguish partial and total orders; identify incomparable pairs and explain why a prerequisite relation is not automatically a total order."
+          },
+          "outcomeIds": [
+            "SEF11-O4"
+          ],
+          "assessmentIds": [
+            "SEF11-AS2"
+          ]
+        },
+        {
+          "resource": "R199",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1 Introduction, artist and track tables"
+            ]
+          },
+          "purpose": "Reference. Draw a relation between the two sets of identifiers. Check which pairs refer to a missing item without using SQL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Computing data contracts** — Relate sets, mappings, relations and ordering to stated programming constraints; independently verify small finite tables while distinguishing exhaustive verification of a finite fixture from proof of an unrestricted theorem."
           },
           "outcomeIds": [
             "SEF11-O4"
@@ -511,6 +797,28 @@
           "assessmentIds": [
             "SEF11-AS4"
           ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Proof by Cases"
+            ]
+          },
+          "purpose": "Reference. Check that the cases cover every possible input. Try to construct one omitted case before accepting the proof.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Proof review** — Identify invalid steps, unsupported assumptions, circular reasoning and missing boundary cases."
+          },
+          "outcomeIds": [
+            "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS4"
+          ]
         }
       ]
     },
@@ -518,7 +826,7 @@
       "number": 6,
       "title": "Combinatorics and Counting",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.4, 6.5, 6.6, 6.7. Test repetition, restrictions and a pigeonhole argument against small enumerations.",
+      "gap": "Still need a first explanation for 6.5. Test repetition, restrictions and a pigeonhole argument against small enumerations.",
       "resources": [
         {
           "resource": "B47",
@@ -592,6 +900,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "1.5 Stars and Bars"
+            ]
+          },
+          "purpose": "Start here. Compare two distributions where a box may be empty. Count the separators and check the total.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Repetition and restrictions** — Account for repeated choices and forbidden configurations."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "1.6 Advanced Counting Using PIE"
             ]
           },
@@ -607,6 +937,50 @@
           "assessmentIds": [
             "SEF11-AS3"
           ]
+        },
+        {
+          "resource": "R261",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Pigeonhole Principle, first statement"
+            ]
+          },
+          "purpose": "Start here. Put four marks into three boxes. Identify what must repeat and compare with the first general statement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pigeonhole proofs** — Use the earlier proof methods to establish the capacity contradiction behind the pigeonhole principle; state the number of objects and containers and handle the boundary where no repetition is forced."
+          },
+          "outcomeIds": [
+            "SEF11-O5"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
+        },
+        {
+          "resource": "R229",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Combinatoric iterators, combinations"
+            ]
+          },
+          "purpose": "Start here. List pairs from three names by hand. Compare the output with combinations and check for duplicates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Exact checking** — Verify a small count with `itertools` enumeration, without treating enumeration as a universal proof."
+          },
+          "outcomeIds": [
+            "SEF11-O9"
+          ],
+          "assessmentIds": [
+            "SEF11-AS3"
+          ]
         }
       ]
     },
@@ -614,7 +988,7 @@
       "number": 7,
       "title": "Asymptotic Growth and Recurrences",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.2, 7.3, 7.4, 7.5, 7.6, 7.7. Separate expected cost from the aggregate cost of growing a buffer.",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.4, 7.5, 7.6. Separate expected cost from the aggregate cost of growing a buffer.",
       "resources": [
         {
           "resource": "R142",
@@ -652,6 +1026,28 @@
           "lesson": {
             "number": 2,
             "title": "**Big-O, Omega and Theta** — Explain asymptotic bounds and justify or refute proposed bounds analytically."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R142",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3.3 Asymptotic Notation"
+            ]
+          },
+          "purpose": "Reference. Substitute the proposed threshold into the inequality. Explain why the bound continues beyond it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Proof with inequalities** — Supply constants and thresholds for simple asymptotic claims."
           },
           "outcomeIds": [
             "SEF11-O7"
@@ -703,6 +1099,50 @@
           "assessmentIds": [
             "SEF11-AS7"
           ]
+        },
+        {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.2 Growing and Shrinking"
+            ]
+          },
+          "purpose": "Reference. Distinguish a bound over a whole sequence from an expectation over randomly selected inputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Worst-case, expected and amortized claims** — State what input constraints and probability assumptions (if any) each cost statement requires; distinguish worst-case cost of one operation, expected cost under a specified distribution, and a deterministic average bound over an entire sequence. A timing graph is not a mathematical proof."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.2 Growing and Shrinking"
+            ]
+          },
+          "purpose": "Start here. Record the old capacity at each doubling. Sum the copied entries and compare with the final capacity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Aggregate analysis of a growing buffer** — For a conceptual capacity-one array that doubles when full, count unit insertions and element copies across `n` appends, justify a geometric-sum bound on total work, and distinguish one expensive resize from constant amortized work per append without assuming random inputs. This prepares the correctness and cost analysis of [SEF4](SEF4.md), not a new coding requirement."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
         }
       ]
     },
@@ -710,7 +1150,7 @@
       "number": 8,
       "title": "Finite Graphs, State Transitions and Formal Languages",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10. Find a text transition table and a worked limit on what a finite recognizer can remember.",
+      "gap": "Still need a first explanation for 8.4, 8.5, 8.6, 8.8, 8.9, 8.10. Find a text transition table and a worked limit on what a finite recognizer can remember.",
       "resources": [
         {
           "resource": "B47",
@@ -757,6 +1197,50 @@
           ]
         },
         {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.1 Definitions, paths"
+            ]
+          },
+          "purpose": "Start here. Trace a path between two vertices. Mark which edges you used and which vertices remain unreachable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Paths and connectivity** — Distinguish walks, paths, cycles, connected components and reachability."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.17 Topological Sorting"
+            ]
+          },
+          "purpose": "Reference. Read only the dependency example. Check which endpoint has to come first on each directed edge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Directed dependency graphs** — Reason about directions, prerequisites and cycles without requiring a full topological-sort implementation."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
           "resource": "R143",
           "role": "reference",
           "part": {
@@ -773,6 +1257,50 @@
           },
           "outcomeIds": [
             "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R143",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Trainsylvania Planner"
+            ]
+          },
+          "purpose": "Reference. Trace which stations remain reachable after each symbol. Prove a property for all reachable states separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Inductive invariants and reachability** — State the initial-state claim, prove that every allowed transition preserves it and identify a violating transition or counterexample when it does not hold; distinguish this argument for all reachable states from merely observing several successful traces."
+          },
+          "outcomeIds": [
+            "SEF11-O8"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
+        },
+        {
+          "resource": "R235",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening language examples"
+            ]
+          },
+          "purpose": "Start here. Identify which symbols are available, then separate the possible strings from the ones the rule accepts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Alphabets, strings and languages** — Define an alphabet, a string including the empty string, and a language as a set of strings. Interpret mathematical regular expressions using union, concatenation and repetition; distinguish them from programming-library extensions."
+          },
+          "outcomeIds": [
+            "SEF11-O11"
           ],
           "assessmentIds": [
             "SEF11-AS7"
@@ -821,6 +1349,28 @@
           "assessmentIds": [
             "SEF11-AS7"
           ]
+        },
+        {
+          "resource": "R262",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Balanced parentheses and the pumping lemma"
+            ]
+          },
+          "purpose": "Reference. Compare a fixed nesting limit with arbitrarily deep nesting. Stop before the formal proof and identify what the machine must remember.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Limits of finite-state recognition** — Compare a regular pattern with unrestricted balanced nesting. Follow a supplied indistinguishable-prefix argument explaining why finitely many states cannot track arbitrarily many unmatched opening symbols; distinguish unrestricted from bounded nesting."
+          },
+          "outcomeIds": [
+            "SEF11-O11"
+          ],
+          "assessmentIds": [
+            "SEF11-AS7"
+          ]
         }
       ]
     },
@@ -828,7 +1378,7 @@
       "number": 9,
       "title": "Integrated Discrete Reasoning Investigation",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.1, 9.2, 9.3, 9.4, 9.5. Find an unrelated investigation joining a proof with independent numerical checks.",
+      "gap": "Still need a first explanation for 9.2, 9.3, 9.4. Find an unrelated investigation joining a proof with independent numerical checks.",
       "resources": [
         {
           "resource": "B47",
@@ -847,6 +1397,50 @@
           },
           "outcomeIds": [
             "SEF11-O6"
+          ],
+          "assessmentIds": [
+            "SEF11-AS6"
+          ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 Solving Recurrence Relations"
+            ]
+          },
+          "purpose": "Reference. Expand two steps to check the counting model. Keep the quantitative argument specific to your investigation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Quantitative reasoning** — Count relevant cases, analyze a small recurrence and justify asymptotic claims."
+          },
+          "outcomeIds": [
+            "SEF11-O7"
+          ],
+          "assessmentIds": [
+            "SEF11-AS6"
+          ]
+        },
+        {
+          "resource": "R229",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Combinatoric iterators"
+            ]
+          },
+          "purpose": "Reference. Predict a tiny case by hand, then enumerate it independently. State why this cannot prove the general claim.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent checks** — Construct a hand oracle and optional exhaustive small-case verifier, then expose limits."
+          },
+          "outcomeIds": [
+            "SEF11-O9"
           ],
           "assessmentIds": [
             "SEF11-AS6"

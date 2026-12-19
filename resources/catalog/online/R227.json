@@ -1,0 +1,15 @@
+{
+  "id": "R227",
+  "kind": "documentation",
+  "title": "Python, PEP 387",
+  "access": {
+    "mode": "free",
+    "url": "https://peps.python.org/pep-0387/",
+    "notes": "A living example of a compatibility policy. Its timelines apply to Python."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF5, SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

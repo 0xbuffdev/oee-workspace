@@ -1,0 +1,15 @@
+{
+  "id": "R253",
+  "kind": "documentation",
+  "title": "Linux manual, rename(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/rename.2.html",
+    "notes": "Compare the documented failure conditions. One successful rename cannot establish crash durability."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

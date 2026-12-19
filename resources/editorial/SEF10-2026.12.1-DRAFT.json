@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Verified Entry, User Problem and Safe Scope",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.3, 1.5, 1.6, 1.7. Check an independently derived acceptance example for an unrelated utility.",
+      "gap": "Still need a first explanation for 1.5, 1.6. Check an independently derived acceptance example for an unrelated utility.",
       "resources": [
         {
           "resource": "R178",
@@ -54,6 +54,28 @@
           "lesson": {
             "number": 4,
             "title": "**Define observable CLI contracts** — Specify actual commands, argument/input validation, text or binary output, exit codes and persistence effects for an unfamiliar reader."
+          },
+          "outcomeIds": [
+            "SEF10-O1"
+          ],
+          "assessmentIds": [
+            "SEF10-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Reference. State the expected result before implementation. Check how a reader could distinguish success from a no-op.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Construct independent acceptance oracles** — Derive expected results for normal, empty, boundary, malformed and operational-failure cases from the requirements. Keep the expectations independent of the first implementation."
           },
           "outcomeIds": [
             "SEF10-O1"
@@ -252,7 +274,7 @@
       "number": 3,
       "title": "Versioned CLI Construction and Failure-Driven Verification",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.2, 3.3, 3.4, 3.5, 3.6, 3.8. Follow a failed operation through recovery without supplying a project solution.",
+      "gap": "Still need a first explanation for 3.2, 3.4, 3.5, 3.8. Follow a failed operation through recovery without supplying a project solution.",
       "resources": [
         {
           "resource": "R196",
@@ -315,6 +337,50 @@
           },
           "outcomeIds": [
             "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5 Creating a Rollback Journal File"
+            ]
+          },
+          "purpose": "Reference. Identify the old state protected during a change. Compare with your own persistence model without adopting SQLite.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State integrity on partial failure** — Reproduce a failure in parsing, output writing or resource access and verify previous valid files and unrelated sentinel data remain safe."
+          },
+          "outcomeIds": [
+            "SEF10-O3"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Works for me. So what goes wrong?"
+            ]
+          },
+          "purpose": "Start here. Capture the input and the exact difference between expected and observed behavior. Separate this from the theory of the cause.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A causal bug correction** — Capture a reproducible defect, compare plausible hypotheses, repair the fault and preserve a regression that fails on the old version."
+          },
+          "outcomeIds": [
+            "SEF10-O4"
           ],
           "assessmentIds": [
             "SEF10-AS2"
@@ -422,6 +488,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "Timer.repeat"
+            ]
+          },
+          "purpose": "Reference. Keep inputs and repeat counts equivalent for two small Python operations. Use a different tool for whole-program measurements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Compare a bounded alternative** — Measure a justified implementation revision with an equivalent workload, avoiding an accidental speedup that silently changes required behavior."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "Timer.repeat, interference note"
             ]
           },
@@ -430,6 +518,28 @@
           "lesson": {
             "number": 4,
             "title": "**Interpret variation and report qualified conclusions** — Apply suitable SEF8 variability reasoning to measured values and unknown confounders; link the actual source revisions, raw observations, units and scope of any conclusion to a decision a later independent reviewer can inspect."
+          },
+          "outcomeIds": [
+            "SEF10-O5"
+          ],
+          "assessmentIds": [
+            "SEF10-AS2"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Reference. Record an unfavorable result beside the improvement. Decide which trade-off the initial goal permits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Accept, reject or defer the change** — Explain whether the observed evidence justifies the revision, rollback or further study without demanding an improvement for the sake of assessment."
           },
           "outcomeIds": [
             "SEF10-O5"
@@ -488,7 +598,7 @@
       "number": 5,
       "title": "Independent Reproduction, Professional Risk and Release Review",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.8, 5.9, 5.10. Check an independent replay, review and remediation record.",
+      "gap": "Still need a first explanation for 5.2, 5.3, 5.4, 5.5, 5.6, 5.8. Check an independent replay, review and remediation record.",
       "resources": [
         {
           "resource": "R196",
@@ -650,8 +760,30 @@
       "number": 6,
       "title": "Graduation Transfer, Unassisted Challenge and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.7. Separate evidence of prior completion from evidence of transfer. Leave the challenge to the evaluator.",
+      "gap": "Still need a first explanation for 6.3, 6.4, 6.5. Separate evidence of prior completion from evidence of transfer. Leave the challenge to the evaluator.",
       "resources": [
+        {
+          "resource": "R188",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Library wrappers"
+            ]
+          },
+          "purpose": "Reference. Separate a public function call from a kernel event when explaining an actual project boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Explain machine and operating-system boundaries** — Defend a concrete SEF1/SEF3 representation/invocation model and a relevant SEF6 C-lifetime or SEF7 POSIX-resource failure at a conceptual level without implementing artificial C/OS features."
+          },
+          "outcomeIds": [
+            "SEF10-O8"
+          ],
+          "assessmentIds": [
+            "SEF10-AS3"
+          ]
+        },
         {
           "resource": "B48",
           "role": "reference",
@@ -672,6 +804,28 @@
           ],
           "assessmentIds": [
             "SEF10-AS3"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Reference. Identify a risk your evidence cannot rule out. State who can decide whether to accept it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Defend uncertainty and professional judgment** — Explain a relevant SEF8 measured quantity with justified variability, and SEF9 ethical, privacy, rights, accessibility and AI/no-AI accountability in the final release choice."
+          },
+          "outcomeIds": [
+            "SEF10-O10"
+          ],
+          "assessmentIds": [
+            "SEF10-AS5"
           ]
         }
       ]

@@ -1,0 +1,15 @@
+{
+  "id": "R254",
+  "kind": "documentation",
+  "title": "Linux manual, kill(1)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man1/kill.1.html",
+    "notes": "Read the PID reuse warning without sending signals. Shell builtins and external utilities differ."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

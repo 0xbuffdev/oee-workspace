@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Python Execution and a Reproducible Workspace",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.2, 1.3, 1.4. A cross-platform first run still needs a worked path from an empty folder to the right interpreter.",
+      "gap": "Still need a first explanation for 1.2, 1.3. A cross-platform first run still needs a worked path from an empty folder to the right interpreter.",
       "resources": [
         {
           "resource": "R127",
@@ -76,6 +76,28 @@
           "lesson": {
             "number": 3,
             "title": "**A known local interpreter** — Install or select a freely available supported Python 3.11+ interpreter, record implementation and version, and check which executable the shell actually invokes on Windows, macOS, or Linux; distinguish a launcher alias from the interpreter it starts."
+          },
+          "outcomeIds": [
+            "SEF2-O2"
+          ],
+          "assessmentIds": [
+            "SEF2-AS1"
+          ]
+        },
+        {
+          "resource": "R224",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First pwd example"
+            ]
+          },
+          "purpose": "Start here. Read the sample path one directory at a time. Identify the current folder before forming a relative script path. On Windows use the displayed tree as a paper example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Files, working directories, and commands** — Create an owned project directory and a source file. Predict how the current working directory, an explicit script path and the selected interpreter affect a command's result. Reproduce a clean-start run without assuming a particular editor or shell."
           },
           "outcomeIds": [
             "SEF2-O2"
@@ -341,6 +363,28 @@
           "assessmentIds": [
             "SEF2-AS2"
           ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.4 break and continue, loop else clauses"
+            ]
+          },
+          "purpose": "Reference. Compare a loop that exhausts its input with one that exits early. Check the final output in each case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Choosing and testing a repetition strategy** — Compare a condition-driven loop with a finite traversal for a real small task; verify the zero-iteration, first-item, last-item and invalid-input cases and explain which implementation makes termination clearer."
+          },
+          "outcomeIds": [
+            "SEF2-O4"
+          ],
+          "assessmentIds": [
+            "SEF2-AS2"
+          ]
         }
       ]
     },
@@ -348,7 +392,7 @@
       "number": 4,
       "title": "Functions, Scope, Modules and Source Inspection",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.3, 4.4, 4.5, 4.8, 4.9. Trace two closures with different captured state and a shared mutable object.",
+      "gap": "Still need a first explanation for 4.3, 4.4, 4.8, 4.9. Trace two closures with different captured state and a shared mutable object.",
       "resources": [
         {
           "resource": "B8",
@@ -444,6 +488,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "5.1.3 List Comprehensions"
+            ]
+          },
+          "purpose": "Start here. Compare the append loop with its comprehension. Check where each stores its result and whether the input changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Programming styles and declarative rules** — Compare a direct loop with a side-effect-free transformation under the same input/output contract; distinguish imperative execution steps, functional composition and a supplied declarative rule without treating every function as pure or requiring another language."
+          },
+          "outcomeIds": [
+            "SEF2-O13"
+          ],
+          "assessmentIds": [
+            "SEF2-AS7"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "4.8.1 Default Argument Values"
             ]
           },
@@ -502,6 +568,28 @@
           ],
           "assessmentIds": [
             "SEF2-AS1"
+          ]
+        },
+        {
+          "resource": "B8",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Functions"
+            ]
+          },
+          "purpose": "Reference. Choose one repeated calculation. Compare values before and after extracting the call.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Behavior-preserving decomposition** — Refactor a short script into functions and modules; use independent expected outputs, normal cases and one deliberate error to show behavior was preserved rather than merely changing organization."
+          },
+          "outcomeIds": [
+            "SEF2-O4"
+          ],
+          "assessmentIds": [
+            "SEF2-AS2"
           ]
         }
       ]
@@ -643,6 +731,28 @@
           "assessmentIds": [
             "SEF2-AS2"
           ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5 Dictionaries"
+            ]
+          },
+          "purpose": "Reference. Compare a keyed lookup with a position in a list. Decide what should happen if a key repeats.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Choose a data representation from a contract** — Compare list, dictionary, set and tuple designs for a record-summary task; trace ordered output, case-normalized duplicate names, zero/empty records and predictable rejection of malformed inputs."
+          },
+          "outcomeIds": [
+            "SEF2-O5"
+          ],
+          "assessmentIds": [
+            "SEF2-AS2"
+          ]
         }
       ]
     },
@@ -650,7 +760,7 @@
       "number": 6,
       "title": "Aliasing, Mutation and Function Side Effects",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.2, 6.5, 6.6. Check an ownership promise with nested mutation across calls.",
+      "gap": "Still need a first explanation for 6.2, 6.6. Check an ownership promise with nested mutation across calls.",
       "resources": [
         {
           "resource": "R128",
@@ -739,6 +849,50 @@
           "assessmentIds": [
             "SEF2-AS7"
           ]
+        },
+        {
+          "resource": "R225",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why do lambdas defined in a loop return the same result?"
+            ]
+          },
+          "purpose": "Start here. Predict which loop value each function will read after the loop ends. Compare with the version using a default argument.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Captured bindings and shared state** — Compare independent returned callables with a shared mutable captured object or late-bound loop variable; trace `nonlocal` rebinding separately from mutation and repair a faulty capture."
+          },
+          "outcomeIds": [
+            "SEF2-O13"
+          ],
+          "assessmentIds": [
+            "SEF2-AS7"
+          ]
+        },
+        {
+          "resource": "R203",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shallow and deep copies"
+            ]
+          },
+          "purpose": "Reference. Keep an independent copy before the call. Compare a nested value afterwards and check whether a shallow snapshot would miss the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Make a non-mutation promise testable** — Compare independently derived before/after reference graphs with observed state; build tests that detect changes to caller-owned data, unrelated nested records and repeated-call behavior."
+          },
+          "outcomeIds": [
+            "SEF2-O6"
+          ],
+          "assessmentIds": [
+            "SEF2-AS7"
+          ]
         }
       ]
     },
@@ -746,7 +900,7 @@
       "number": 7,
       "title": "Validation, Exceptions, Debugging and Tests",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.4, 7.5. Find a diagnosis where a wrong hypothesis is ruled out by a small test.",
+      "gap": "Still need a first explanation for 7.4. Find a diagnosis where a wrong hypothesis is ruled out by a small test.",
       "resources": [
         {
           "resource": "R128",
@@ -815,6 +969,50 @@
           ]
         },
         {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.4 Raising Exceptions"
+            ]
+          },
+          "purpose": "Reference. Name one invalid argument. Trace where an exception stops normal execution and which caller observes it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Contracts and input validation** — Specify the valid shape and domain of input before processing it; distinguish caller errors, corrupted persisted state and programmer defects, and explain when to raise versus return a result."
+          },
+          "outcomeIds": [
+            "SEF2-O4"
+          ],
+          "assessmentIds": [
+            "SEF2-AS2"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I think the tachyon modulation must be wrongly polarised"
+            ]
+          },
+          "purpose": "Start here. Separate the exact symptom from the proposed cause. Write down one observation that would contradict the explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**A falsifiable debugging investigation** — Record an observation, propose a causal hypothesis, choose a discriminating experiment, repair the actual cause and show a test that failed before the correction."
+          },
+          "outcomeIds": [
+            "SEF2-O8"
+          ],
+          "assessmentIds": [
+            "SEF2-AS7"
+          ]
+        },
+        {
           "resource": "R130",
           "role": "reference",
           "part": {
@@ -842,7 +1040,7 @@
       "number": 8,
       "title": "Local Files, Structured Records and Safe Updates",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.2, 8.5, 8.6, 8.7. Follow a failed write while preserving the old destination.",
+      "gap": "Still need a first explanation for 8.2, 8.6, 8.7. Follow a failed write while preserving the old destination.",
       "resources": [
         {
           "resource": "R128",
@@ -933,6 +1131,28 @@
           ]
         },
         {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2 Reading and Writing Files, modes"
+            ]
+          },
+          "purpose": "Start here. Read what opening in write mode does to existing contents. Mark the first step at which a failed validation could already be too late.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Validate before modifying a destination** — Parse and validate the entire source before changing any existing valid output; define meaningful error categories and verify that invalid records never trigger an incidental partial overwrite."
+          },
+          "outcomeIds": [
+            "SEF2-O9"
+          ],
+          "assessmentIds": [
+            "SEF2-AS4"
+          ]
+        },
+        {
           "resource": "R133",
           "role": "reference",
           "part": {
@@ -953,6 +1173,28 @@
           "assessmentIds": [
             "SEF2-AS4"
           ]
+        },
+        {
+          "resource": "R223",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Raising exceptions with mocks"
+            ]
+          },
+          "purpose": "Reference. Read how a call can deliberately fail. Check the actual file contents separately after a failed update.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault injection and independent byte evidence** — Simulate malformed CSV/JSON, invalid encoding, missing input and failed write/replace; compare the destination's exact prior and resulting bytes, clean temporary artifacts when feasible and report limitations honestly."
+          },
+          "outcomeIds": [
+            "SEF2-O9"
+          ],
+          "assessmentIds": [
+            "SEF2-AS4"
+          ]
         }
       ]
     },
@@ -960,7 +1202,7 @@
       "number": 9,
       "title": "Persistent Command-Line Application",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8. Trace one related record across separate invocations and invalid updates.",
+      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6, 9.7. Trace one related record across separate invocations and invalid updates.",
       "resources": [
         {
           "resource": "R134",
@@ -1027,6 +1269,94 @@
           "assessmentIds": [
             "SEF2-AS9"
           ]
+        },
+        {
+          "resource": "R134",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introducing Positional arguments"
+            ]
+          },
+          "purpose": "Reference. Point to the boundary between argument parsing and the work done with the value. Keep storage out of the parser.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Separate CLI, domain and persistence responsibilities** — Parse arguments with a documented standard-library approach; keep core state operations independently callable and testable without requiring a command-line subprocess for each small rule."
+          },
+          "outcomeIds": [
+            "SEF2-O4"
+          ],
+          "assessmentIds": [
+            "SEF2-AS9"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing"
+            ]
+          },
+          "purpose": "Reference. Compare a failed save with an untouched earlier state. Check the in-memory object separately from the file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Protect stored and in-memory state** — Validate task records and commands, prevent accidental shared-state mutation and duplicate identifiers, and reuse the same controlled temporary-file replacement principles developed for structured records."
+          },
+          "outcomeIds": [
+            "SEF2-O9"
+          ],
+          "assessmentIds": [
+            "SEF2-AS9"
+          ]
+        },
+        {
+          "resource": "R161",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "subprocess.run"
+            ]
+          },
+          "purpose": "Reference. Distinguish a new process from a second function call. Identify which state survives only if it was saved.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Trace a lifecycle across processes** — Run multiple independent invocations against one disposable task file; predict the persisted JSON after add/update/list/delete and distinguish fresh interpreter memory from cross-process persistence."
+          },
+          "outcomeIds": [
+            "SEF2-O10"
+          ],
+          "assessmentIds": [
+            "SEF2-AS9"
+          ]
+        },
+        {
+          "resource": "R161",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CompletedProcess and returncode"
+            ]
+          },
+          "purpose": "Reference. Observe a harmless failing command. Compare its exit status with the text written to the error stream.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Test errors as seriously as success** — Use `unittest` and subprocess execution with independent expected outputs and storage bytes for unknown commands, missing IDs, malformed stored JSON and a simulated failed write."
+          },
+          "outcomeIds": [
+            "SEF2-O8"
+          ],
+          "assessmentIds": [
+            "SEF2-AS9"
+          ]
         }
       ]
     },
@@ -1034,8 +1364,30 @@
       "number": 10,
       "title": "Classes, Instances and Coherent Domain Invariants",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 10.1, 10.5, 10.6, 10.7, 10.8. Show how a rejected transition leaves an object and its collaborators unchanged.",
+      "gap": "Still need a first explanation for 10.5, 10.6, 10.7, 10.8. Show how a rejected transition leaves an object and its collaborators unchanged.",
       "resources": [
+        {
+          "resource": "R257",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "InventoryItem example"
+            ]
+          },
+          "purpose": "Start here. Find the fields and the method that uses them. Ask which rule gives the object a responsibility beyond grouping values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Choose a class only for a real responsibility** — Compare functions plus dictionaries with a domain object whose operations must preserve state invariants; explain why adding a class to every value would not improve the task manager."
+          },
+          "outcomeIds": [
+            "SEF2-O11"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
         {
           "resource": "R128",
           "role": "reference",
@@ -1101,6 +1453,94 @@
           "assessmentIds": [
             "SEF2-AS8"
           ]
+        },
+        {
+          "resource": "R257",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Post-init processing"
+            ]
+          },
+          "purpose": "Reference. Trace when the example initializes derived state. Check the separate question of rejecting a later change without partial mutation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Transitions and rejected invalid states** — Encode the domain rule that task IDs/titles are nonempty and completion is Boolean; exercise valid updates, rejected construction and a state transition that must leave other instances untouched."
+          },
+          "outcomeIds": [
+            "SEF2-O11"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.6 Private Variables"
+            ]
+          },
+          "purpose": "Reference. Read the convention for internal names. Distinguish the intended interface from actual access control and consider a second collaborating object.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Encapsulation and composition as boundaries** — Publish a small usable interface, distinguish underscore conventions from security enforcement, and compose a `TaskCollection` instead of inventing a subclass hierarchy for unrelated tasks."
+          },
+          "outcomeIds": [
+            "SEF2-O11"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "R132",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Customizing JSON object encoding"
+            ]
+          },
+          "purpose": "Reference. Identify the fields chosen for conversion. Validate them separately when reconstructing an object.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Serialize objects deliberately** — Convert domain objects to validated JSON-compatible records and back, keeping object aliasing and file representation separate; test a round trip against a real earlier CLI fixture."
+          },
+          "outcomeIds": [
+            "SEF2-O11"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "B11",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unit Testing, Test via Public APIs"
+            ]
+          },
+          "purpose": "Reference. Compare the same caller-visible result across two designs. Read only the prose around the examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Proportionate alternatives and independent tests** — Compare a hand-written constructor to a standard-library dataclass and its mutable-default restrictions; verify independent instances, aliased references, invalid transitions and the original CLI behavior before deciding whether the refactor helped."
+          },
+          "outcomeIds": [
+            "SEF2-O11"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
         }
       ]
     },
@@ -1108,7 +1548,7 @@
       "number": 11,
       "title": "Type Annotations, Runtime Trust and an Integrated Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8. Work through tagged success and failure values with runtime validation.",
+      "gap": "Still need a first explanation for 11.2, 11.3, 11.4, 11.5, 11.7. Work through tagged success and failure values with runtime validation.",
       "resources": [
         {
           "resource": "R135",
@@ -1190,6 +1630,72 @@
           "lesson": {
             "number": 4,
             "title": "**Optional results and explicit absent states** — Model a task lookup returning `Task | None` and explain how callers handle both branches, why an empty task is not the same as absence and why an exception is a different result path."
+          },
+          "outcomeIds": [
+            "SEF2-O12"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "R226",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tagged unions"
+            ]
+          },
+          "purpose": "Reference. Read the first two event definitions. Match each tag to its payload and skip the Python 3.12 syntax.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tagged result alternatives** — Model mutually exclusive success and failure with explicit discriminators and variant-specific payloads; distinguish a union of complete variants from unrelated optional fields, and reject an unknown tag or mismatched payload at a runtime boundary."
+          },
+          "outcomeIds": [
+            "SEF2-O14"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.8.8 Function Annotations"
+            ]
+          },
+          "purpose": "Start here. Find the stored annotations in the example. Compare the metadata with the operation the body actually performs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Annotation inspection and static limitations** — Inspect runtime annotation information and describe what an optional checker can and cannot infer; do not rely on third-party checking, `Any`, a cast or an assertion to validate untrusted data."
+          },
+          "outcomeIds": [
+            "SEF2-O12"
+          ],
+          "assessmentIds": [
+            "SEF2-AS8"
+          ]
+        },
+        {
+          "resource": "R135",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening note on runtime enforcement"
+            ]
+          },
+          "purpose": "Reference. Identify one malformed value an annotation alone cannot reject. Keep validation at the input boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Typed boundaries still need runtime checks** — Validate CLI arguments, decoded JSON, domain invariants and object transitions at their actual trust boundaries; demonstrate a test where annotations alone would accept a bad value."
           },
           "outcomeIds": [
             "SEF2-O12"

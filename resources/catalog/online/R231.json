@@ -1,0 +1,15 @@
+{
+  "id": "R231",
+  "kind": "documentation",
+  "title": "Open Data Structures, ArrayStack",
+  "access": {
+    "mode": "free",
+    "url": "https://opendatastructures.org/ods-python/2_1_ArrayStack_Fast_Stack_O.html",
+    "notes": "Read the pseudocode with a small capacity table. Check access to equation images."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF11, SEF4, SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

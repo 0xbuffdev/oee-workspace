@@ -1,0 +1,15 @@
+{
+  "id": "R246",
+  "kind": "documentation",
+  "title": "Python 3.11, secrets",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/secrets.html",
+    "notes": "Read the documented distinction between simulation and security-sensitive randomness."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Reading plans and review status
 
-The [SEF review index](editorial/SEF-2026.12.1.md) lists draft readings, course passages and gaps for all eleven courses. Start with the [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md). Each course needs independent review in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before a separate activation change. No reading plan is active for this release. You can still study and submit evidence without one.
+The [SEF review index](editorial/SEF-2026.12.1.md) lists draft readings, course passages and gaps for all eleven courses. Start with the [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md). Each course needs independent review in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before a separate activation change. No reading plan is active for this release. You can still study and record evidence without one.
 
 Use the [SEF1 course in curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#sef1-release-comparison) explains the gaps. Use `notes/SEF/SEF1/resources.md` for your own reading notes after you [create the course folder](../docs/CLI-SETUP.md#create-course-folders).
 

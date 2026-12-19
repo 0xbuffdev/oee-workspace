@@ -16,7 +16,7 @@
       "number": 1,
       "title": "From Mathematical Claims to Verified Algorithms",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.2, 1.6, 1.7, 1.8, 1.9. Check a loop invariant and its termination argument on empty input.",
+      "gap": "Still need a first explanation for 1.6, 1.8, 1.9. Check a loop invariant and its termination argument on empty input.",
       "resources": [
         {
           "resource": "R187",
@@ -32,6 +32,28 @@
           "lesson": {
             "number": 1,
             "title": "**Course orientation and algorithmic responsibility** — Connect the history and practical uses of searching, sorting and data organization to executable procedures; explain why a plausible output or faster benchmark cannot establish correctness, and identify where SEF11 proof and SEF2 Python skills enter the course."
+          },
+          "outcomeIds": [
+            "SEF4-O7"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.5 Abstract Data Types"
+            ]
+          },
+          "purpose": "Start here. List what a caller needs to know about an operation. Separate that promise from its implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Contracts, domains and representations** — Translate an unfamiliar problem into explicit input domains, preconditions, postconditions and representation assumptions; distinguish a mathematical sequence from a mutable Python collection and reject hidden sortedness requirements."
           },
           "outcomeIds": [
             "SEF4-O7"
@@ -129,6 +151,28 @@
           ]
         },
         {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.2 Growing and Shrinking"
+            ]
+          },
+          "purpose": "Start here. Contrast the step that triggers a resize with the work across a sequence. Identify the quantity being averaged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Worst, expected and amortized reasoning** — State the quantifiers and assumptions for worst-case inputs, a genuine input/pivot distribution and a whole-operation-sequence amortized bound; separate these claims from measured averages."
+          },
+          "outcomeIds": [
+            "SEF4-O7"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
+        },
+        {
           "resource": "B48",
           "role": "reference",
           "part": {
@@ -149,6 +193,28 @@
           "assessmentIds": [
             "SEF4-AS3"
           ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Proof by (counter) Example"
+            ]
+          },
+          "purpose": "Reference. Look for one counterexample to a universal claim. Distinguish a successful test from a proof.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Evidence and falsification** — Distinguish proof of a general claim, exhaustive verification of a finite domain, randomized tests and repeatable benchmarks; diagnose one failed claim on an unfamiliar input and defend the minimal correction."
+          },
+          "outcomeIds": [
+            "SEF4-O12"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
         }
       ]
     },
@@ -156,7 +222,7 @@
       "number": 2,
       "title": "Linear Containers, Linked Lists, Hashing and Growth",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.6, 2.7, 2.9, 2.10. Derive a resize bound from a concrete sequence of capacities.",
+      "gap": "Still need a first explanation for 2.6, 2.9, 2.10. Derive a resize bound from a concrete sequence of capacities.",
       "resources": [
         {
           "resource": "B48",
@@ -291,6 +357,28 @@
           ]
         },
         {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.2 Growing and Shrinking"
+            ]
+          },
+          "purpose": "Start here. Write the old sizes at each doubling. Add the copies and compare with the final number of insertions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Geometric capacity and aggregate analysis** — Build a simple resizing model and derive the number of copied elements across a sequence, transferring SEF11's amortized proof to an implemented container rather than assuming a timing chart proves it."
+          },
+          "outcomeIds": [
+            "SEF4-O2"
+          ],
+          "assessmentIds": [
+            "SEF4-AS1"
+          ]
+        },
+        {
           "resource": "B48",
           "role": "reference",
           "part": {
@@ -329,6 +417,28 @@
           },
           "outcomeIds": [
             "SEF4-O2"
+          ],
+          "assessmentIds": [
+            "SEF4-AS1"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Stack Abstract Data Type"
+            ]
+          },
+          "purpose": "Reference. Write an expected sequence using only the abstract operations. Compare the implementation with that sequence after each change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Model-based regression and trade-offs** — Test deterministic mixed operations against independent list/deque outcomes, correct a seeded error and defend when a stack, FIFO, linked list or hash-backed structure fits the workload."
+          },
+          "outcomeIds": [
+            "SEF4-O12"
           ],
           "assessmentIds": [
             "SEF4-AS1"
@@ -458,6 +568,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "6.14 Search Tree Implementation"
+            ]
+          },
+          "purpose": "Reference. Trace one unsuccessful search and check the duplicate-key policy against your own contract.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Missing keys, duplicates and mutation** — Check behavior after repeated inserts and missing lookups; diagnose a broken child link or duplicate-policy violation using an independent set or sorted-key oracle."
+          },
+          "outcomeIds": [
+            "SEF4-O3"
+          ],
+          "assessmentIds": [
+            "SEF4-AS2"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "6.15 Search Tree Analysis"
             ]
           },
@@ -473,6 +605,28 @@
           "assessmentIds": [
             "SEF4-AS2"
           ]
+        },
+        {
+          "resource": "B47",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5 Strong Induction"
+            ]
+          },
+          "purpose": "Reference. Identify a smaller subtree to which the hypothesis applies. Check the boundary case separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Recursive proof and reproducible tests** — Give a base/step correctness argument for one traversal or BST operation, verify it with empty/singleton/skewed fixtures and repair one observed failure."
+          },
+          "outcomeIds": [
+            "SEF4-O7"
+          ],
+          "assessmentIds": [
+            "SEF4-AS2"
+          ]
         }
       ]
     },
@@ -480,7 +634,7 @@
       "number": 4,
       "title": "Lower-Bound Search, Sorting and Qualified Costs",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.3, 4.6, 4.7, 4.8, 4.9, 4.10. Check stability, repeated keys and temporary space independently.",
+      "gap": "Still need a first explanation for 4.3, 4.6, 4.8, 4.9, 4.10. Check stability, repeated keys and temporary space independently.",
       "resources": [
         {
           "resource": "B48",
@@ -609,6 +763,72 @@
           },
           "outcomeIds": [
             "SEF4-O6"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
+        },
+        {
+          "resource": "R228",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sort Stability and Complex Sorts"
+            ]
+          },
+          "purpose": "Start here. Give two equal keys distinct labels. Compare their order before and after sorting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Stability, identity and permutation** — Use labeled equal-key records to verify actual stability, compare element multisets and demonstrate why correct key order alone is not full sorting correctness."
+          },
+          "outcomeIds": [
+            "SEF4-O6"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.11 The Merge Sort"
+            ]
+          },
+          "purpose": "Reference. Mark the two slices created in one recursive call. Separate recursion depth from temporary storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Auxiliary space and recursion depth** — Account for merge buffers, in-place partition choices, call frames and the possible recursion-depth hazards of a naive Python quicksort."
+          },
+          "outcomeIds": [
+            "SEF4-O7"
+          ],
+          "assessmentIds": [
+            "SEF4-AS3"
+          ]
+        },
+        {
+          "resource": "R228",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sorting Basics"
+            ]
+          },
+          "purpose": "Reference. Use a small hand-labelled sequence for the expected order. Compare with the built-in sorted result only after your prediction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Independent oracles and adversarial cases** — Compare lower-bound with linear scan and sorting with standard-library references across empty, singleton, ordered, reversed, duplicate and seeded random fixtures; repair a deliberate off-by-one defect."
+          },
+          "outcomeIds": [
+            "SEF4-O12"
           ],
           "assessmentIds": [
             "SEF4-AS3"
@@ -775,6 +995,28 @@
           "assessmentIds": [
             "SEF4-AS4"
           ]
+        },
+        {
+          "resource": "R153",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic Examples"
+            ]
+          },
+          "purpose": "Reference. Write down the minimum after each addition. Compare the extraction sequence with a hand-sorted list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent extraction tests** — Compare a seeded sequence with a separately sorted reference, assert the heap invariant after every mutation and repair one faulty sift or stale-entry case."
+          },
+          "outcomeIds": [
+            "SEF4-O12"
+          ],
+          "assessmentIds": [
+            "SEF4-AS4"
+          ]
         }
       ]
     },
@@ -782,7 +1024,7 @@
       "number": 6,
       "title": "Graph Traversal, Shortest Paths and Dependencies",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.5, 6.8, 6.9, 6.11. Show a disconnected component and a counterexample with a negative edge.",
+      "gap": "Still need a first explanation for 6.8, 6.9, 6.11. Show a disconnected component and a counterexample with a negative edge.",
       "resources": [
         {
           "resource": "B48",
@@ -878,6 +1120,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "7.15 General Depth-First Search"
+            ]
+          },
+          "purpose": "Start here. Follow the outer loop when the first search leaves a vertex unvisited. Check how another tree begins.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Disconnected and unreachable vertices** — Distinguish a single-source traversal from scanning every component; validate results against an independent finite reachability oracle."
+          },
+          "outcomeIds": [
+            "SEF4-O4"
+          ],
+          "assessmentIds": [
+            "SEF4-AS5"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "7.19 Shortest Path Problems"
             ]
           },
@@ -922,6 +1186,50 @@
           "part": {
             "type": "topics",
             "titles": [
+              "7.20 Dijkstra’s Algorithm"
+            ]
+          },
+          "purpose": "Reference. Locate the edge-weight assumption. Do not extend the claim to negative weights.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Negative-edge and tie limitations** — Reject unsupported negative weights before claiming Dijkstra's guarantee; handle zero weights, equal distances and parallel edges while distinguishing correctness of cost from a unique path preference."
+          },
+          "outcomeIds": [
+            "SEF4-O9"
+          ],
+          "assessmentIds": [
+            "SEF4-AS5"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.20 Dijkstra’s Algorithm"
+            ]
+          },
+          "purpose": "Reference. Trace predecessor links backwards after one relaxation. Add the weights separately to check the total.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Independent distance and path reconstruction** — Check distances with a small Bellman–Ford or equivalent reference; verify predecessor chains, actual summed weights and unreachable-vertex behavior."
+          },
+          "outcomeIds": [
+            "SEF4-O9"
+          ],
+          "assessmentIds": [
+            "SEF4-AS5"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "7.17 Topological Sorting"
             ]
           },
@@ -937,6 +1245,28 @@
           "assessmentIds": [
             "SEF4-AS5"
           ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.10 Breadth-First Search Analysis"
+            ]
+          },
+          "purpose": "Reference. Count discovered vertices and scanned edges separately. Name the graph representation assumed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Graph proof and complexity defense** — Show termination, reachability coverage, nonnegative shortest-path assumptions and graph representation/heap-dependent running costs on normal and failing fixtures."
+          },
+          "outcomeIds": [
+            "SEF4-O7"
+          ],
+          "assessmentIds": [
+            "SEF4-AS5"
+          ]
         }
       ]
     },
@@ -944,7 +1274,7 @@
       "number": 7,
       "title": "Algorithm Design, Computability and Tractability",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.12, 7.13. Use a separate example for decidability, encodings and reductions.",
+      "gap": "Still need a first explanation for 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.12, 7.13. Use a separate example for decidability, encodings and reductions.",
       "resources": [
         {
           "resource": "B48",
@@ -991,6 +1321,28 @@
           ]
         },
         {
+          "resource": "R229",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Combinatoric iterators, product"
+            ]
+          },
+          "purpose": "Start here. Trace the choices for two positions with two possible values each. Compare with the four ordered pairs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Bounded exhaustive or backtracking oracle** — Explore small targets or candidate sequences with explicit pruning/termination and use the resulting independent minimum as a reference, not a scalability claim."
+          },
+          "outcomeIds": [
+            "SEF4-O11"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
           "resource": "B48",
           "role": "reference",
           "part": {
@@ -1007,6 +1359,138 @@
           },
           "outcomeIds": [
             "SEF4-O11"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.12 Dynamic Programming"
+            ]
+          },
+          "purpose": "Reference. Trace which previous choice is retained for a total. Check the unreachable case independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Reconstruction, unreachable and invalid targets** — Test target zero, no usable coins, zero/negative denomination rejection and targets not representable when 1 is absent; avoid silently inventing an optimal solution."
+          },
+          "outcomeIds": [
+            "SEF4-O11"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.12 Dynamic Programming"
+            ]
+          },
+          "purpose": "Reference. Mark the smaller totals used by a candidate. Identify the assumption needed for an optimal subsolution.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Correctness from subproblem optimality** — Explain why the recurrence considers every possible final coin and how induction on target size establishes correctness under the declared unbounded-use model."
+          },
+          "outcomeIds": [
+            "SEF4-O11"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.12 Dynamic Programming"
+            ]
+          },
+          "purpose": "Reference. Compare the number of table entries with the number of digits in the target amount. Establish the formal input-size bound separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Pseudo-polynomial complexity** — Derive `O(target × denominations)` time and `O(target)` space for a one-dimensional table, noting that numeric target magnitude may be exponential in its binary input length."
+          },
+          "outcomeIds": [
+            "SEF4-O15"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4 An Anagram Detection Example"
+            ]
+          },
+          "purpose": "Reference. Compare two strategies on the same small input. Check the cost of the representation each uses.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Independent strategy comparison and correction** — Challenge greedy and DP with unfamiliar bounded coin systems, locate a faulty transition or mistaken optimality claim, and defend which approach suits each stated constraint."
+          },
+          "outcomeIds": [
+            "SEF4-O11"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "R248",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening description of computable functions"
+            ]
+          },
+          "purpose": "Reference. Contrast returning a Boolean answer with a computation that never returns. Check the course definition of totality.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Decision problems and total deciders** — Express a decision problem as a yes/no language of encoded instances. Distinguish a procedure that halts with the correct answer on every valid input from a partial procedure, relating this distinction to SEF11 finite recognizers."
+          },
+          "outcomeIds": [
+            "SEF4-O15"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "R248",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The halting problem, introductory overview"
+            ]
+          },
+          "purpose": "Start here. Read the question about an arbitrary program and input. Contrast no algorithm for every case with one slow run. Stop before machine encodings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Limits of computability** — Follow a supplied halting-problem contradiction: a hypothetical total correct decider would allow a procedure to contradict its predicted behavior on its own encoding. Explain why this rules out a general decider, not all termination analyses."
+          },
+          "outcomeIds": [
+            "SEF4-O15"
           ],
           "assessmentIds": [
             "SEF4-AS8"
@@ -1033,6 +1517,50 @@
           "assessmentIds": [
             "SEF4-AS8"
           ]
+        },
+        {
+          "resource": "R230",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "P versus NP discussion"
+            ]
+          },
+          "purpose": "Reference. Locate the unresolved question. Define the certificate and checking cost independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**P, NP and certificates** — Define P by deterministic polynomial-time decision and NP by polynomial-length certificates verifiable in polynomial time for yes-instances. Inspect an unfamiliar bounded certificate and explain why P is contained in NP and why P versus NP remains open."
+          },
+          "outcomeIds": [
+            "SEF4-O15"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
+        },
+        {
+          "resource": "R230",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NP-complete problems"
+            ]
+          },
+          "purpose": "Reference. Read the conversion analogy. Supply a precise direction and polynomial bound separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**Polynomial-time reductions and NP-completeness** — Trace a supplied mapping from finite directed-graph reachability to shortest-path decision with unit-weight edges and threshold vertex count minus one. Explain both directions of answer preservation including a zero-length path, and the implication of an efficient target solver for the source. Distinguish NP-hardness from NP membership and NP-completeness without a general hardness proof."
+          },
+          "outcomeIds": [
+            "SEF4-O15"
+          ],
+          "assessmentIds": [
+            "SEF4-AS8"
+          ]
         }
       ]
     },
@@ -1040,7 +1568,7 @@
       "number": 8,
       "title": "Integrated Algorithm Toolkit and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.1, 8.2, 8.3, 8.4, 8.5, 8.6. Trace a failure that crosses two component boundaries.",
+      "gap": "Still need a first explanation for 8.3, 8.4, 8.5. Trace a failure that crosses two component boundaries.",
       "resources": [
         {
           "resource": "B48",
@@ -1059,6 +1587,50 @@
           },
           "outcomeIds": [
             "SEF4-O10"
+          ],
+          "assessmentIds": [
+            "SEF4-AS7"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Reference. Compare a single failure with a failure during recovery. Keep the toolkit’s own independent examples separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cross-module failure isolation** — Inject an incorrect dependency or stale priority record, explain which invariant was violated and retain a regression that catches the integration error without hiding it behind a successful final report."
+          },
+          "outcomeIds": [
+            "SEF4-O12"
+          ],
+          "assessmentIds": [
+            "SEF4-AS7"
+          ]
+        },
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Explanations"
+            ]
+          },
+          "purpose": "Reference. Check which inputs and versions a second person needs. Separately justify resource bounds for the actual algorithm.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Resource and reproducibility claims** — Compare two actual choices with independent reference outcomes and previously collected timings; document interpreter, workload, graph size, call-stack limitations and the assumptions that bound complexity."
+          },
+          "outcomeIds": [
+            "SEF4-O14"
           ],
           "assessmentIds": [
             "SEF4-AS7"

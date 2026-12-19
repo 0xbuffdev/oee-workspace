@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Stakeholder Needs, Acceptance and Independent Evidence",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.5, 1.6, 1.8, 1.9, 1.10. Test a missed stakeholder need and a failed export independently.",
+      "gap": "Still need a first explanation for 1.6, 1.8, 1.10. Test a missed stakeholder need and a failed export independently.",
       "resources": [
         {
           "resource": "R178",
@@ -107,6 +107,28 @@
           ]
         },
         {
+          "resource": "R242",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Four Question Framework"
+            ]
+          },
+          "purpose": "Start here. Start with what the application does. Mark one actor and the data they pass across a boundary before considering possible harm.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Assets, actors and trust boundaries** — Model the synthetic feature's assets, actors, authority changes and data flows; distinguish confidentiality, integrity and availability, and identify threats, vulnerabilities and harmful consequences without equating a diagram with a security guarantee."
+          },
+          "outcomeIds": [
+            "SEF9-O21"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
           "resource": "R198",
           "role": "reference",
           "part": {
@@ -151,6 +173,50 @@
           ]
         },
         {
+          "resource": "R241",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5 Creating a Rollback Journal File"
+            ]
+          },
+          "purpose": "Reference. Identify which old values are retained before a change. A database journal has different guarantees from an ordinary CSV write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Failure acceptance and noncorruption** — Specify invalid destination, malformed input, write failure and preservation of existing valid output, including exit/status expectations that can be falsified."
+          },
+          "outcomeIds": [
+            "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R243",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Commitment, Definition of Done"
+            ]
+          },
+          "purpose": "Start here. Compare shared quality requirements with the acceptance criteria for one story. Name a check that applies to every change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Definition of done versus feature acceptance** — Distinguish confirmed behavior from review, documentation and quality-gate process obligations. A completed checklist or issue status is not a substitute for passing criteria."
+          },
+          "outcomeIds": [
+            "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
           "resource": "R178",
           "role": "reference",
           "part": {
@@ -178,8 +244,30 @@
       "number": 2,
       "title": "Traceable Work, Dependencies and Decision History",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.1, 2.3, 2.4, 2.5, 2.8, 2.9, 2.10, 2.12, 2.13, 2.14, 2.15, 2.16, 2.17. Trace a decision through changing scope, ownership and delivery estimates.",
+      "gap": "Still need a first explanation for 2.3, 2.4, 2.5, 2.8, 2.9, 2.12, 2.13, 2.14, 2.15, 2.16, 2.17. Trace a decision through changing scope, ownership and delivery estimates.",
       "resources": [
+        {
+          "resource": "R255",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CONTRIBUTING file"
+            ]
+          },
+          "purpose": "Start here. Find where a repository records its contribution rules. Translate one rule into a local work item without creating a hosted issue.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Repository and contribution contract** — Create a readable local Markdown/JSON issue board and README for the learner-owned CLI, assigning stable IDs that are independently traceable to source and test revisions."
+          },
+          "outcomeIds": [
+            "SEF9-O3"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
         {
           "resource": "R178",
           "role": "reference",
@@ -197,6 +285,28 @@
           },
           "outcomeIds": [
             "SEF9-O3"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R243",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Product Owner and Developers"
+            ]
+          },
+          "purpose": "Reference. Compare accountability for ordering work with responsibility for completing it. Keep the project’s actual roles visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Meaningful states and accountable owners** — Distinguish not-started, blocked, in-review and verified states, assign responsible owners honestly and prevent a board move from impersonating independently accepted behavior."
+          },
+          "outcomeIds": [
+            "SEF9-O4"
           ],
           "assessmentIds": [
             "SEF9-AS13"
@@ -291,6 +401,72 @@
           ]
         },
         {
+          "resource": "R245",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module introduction"
+            ]
+          },
+          "purpose": "Reference. Identify which property a shared-key message check provides. Read the course comparison before choosing other protections.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Choose cryptographic protections by property** — Compare encryption, authenticated encryption, unkeyed hashes, keyed MACs, digital signatures and salted password verifiers for specific protection and trust needs; select vetted APIs and reject unsupported guarantees or custom primitives."
+          },
+          "outcomeIds": [
+            "SEF9-O23"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
+          "resource": "R245",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "hmac.digest and compare_digest"
+            ]
+          },
+          "purpose": "Reference. Identify where the shared key and message enter the documented interface. Restrict the example to synthetic data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Integrity and authentication with synthetic bytes** — Use standard-library SHA-256 and HMAC-SHA-256 with a test-only key, an independent expected result and safe comparison; check changed data and wrong-key cases and explain why replacing a file and its unkeyed digest defeats unauthenticated integrity claims."
+          },
+          "outcomeIds": [
+            "SEF9-O23"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
+          "resource": "R246",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module introduction and Generating tokens"
+            ]
+          },
+          "purpose": "Start here. Contrast security-sensitive randomness with reproducible simulation. Stop before generating any actual credentials.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Keys, randomness and lifecycle decisions** — Distinguish secret keys, public verification keys and per-key nonce requirements; document secure generation, access and storage, trusted distribution, rotation, revocation and retirement, separating deterministic test fixtures from production secrets."
+          },
+          "outcomeIds": [
+            "SEF9-O23"
+          ],
+          "assessmentIds": [
+            "SEF9-AS11"
+          ]
+        },
+        {
           "resource": "R179",
           "role": "reference",
           "part": {
@@ -333,6 +509,116 @@
           "assessmentIds": [
             "SEF9-AS11"
           ]
+        },
+        {
+          "resource": "R227",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Making Incompatible Changes"
+            ]
+          },
+          "purpose": "Reference. Trace a public change from notice to removal. Identify what a dependent user needs at each transition.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**Software lifecycle and responsible transitions** — Plan development, verification, delivery/hold, support ownership, versioned updates, rollback versus data restoration and retirement using decision criteria and evidence; distinguish modeled actions from executed actions."
+          },
+          "outcomeIds": [
+            "SEF9-O24"
+          ],
+          "assessmentIds": [
+            "SEF9-AS12"
+          ]
+        },
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Explanations, build environment"
+            ]
+          },
+          "purpose": "Reference. Separate options needed to build the artifact from settings supplied when launching it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 14,
+            "title": "**Build/run settings and environment decisions** — Identify build-time versus runtime configuration, including no build stage where appropriate; document defaults, precedence, supported dependencies, non-sensitive environment differences and configuration versus secrets. Predict a bounded configuration change, rejection and restoration before execution."
+          },
+          "outcomeIds": [
+            "SEF9-O24"
+          ],
+          "assessmentIds": [
+            "SEF9-AS12"
+          ]
+        },
+        {
+          "resource": "R243",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspection and Adaptation"
+            ]
+          },
+          "purpose": "Reference. Locate the feedback point in this process. Compare it with a second process under the same delivery constraint.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 15,
+            "title": "**Compare delivery processes under constraints** — Compare staged verification and incremental feedback on the same feature; select an approach based on dependencies, uncertainty, risk and reviewer availability rather than prescribed ceremonies."
+          },
+          "outcomeIds": [
+            "SEF9-O25"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R243",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sprint Planning, Topic Two"
+            ]
+          },
+          "purpose": "Reference. Compare a forecast with past performance. Keep the first estimate when revising it against actual effort.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 16,
+            "title": "**Estimate and revise actual effort** — Estimate meaningful tasks in ranges before work, state assumptions, distinguish active effort from waiting and rework, then preserve observations and revise the remaining or next bounded task forecast."
+          },
+          "outcomeIds": [
+            "SEF9-O25"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
+        },
+        {
+          "resource": "R243",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scrum Team"
+            ]
+          },
+          "purpose": "Reference. Identify who orders work in this model. Compare with who may authorize release in the actual project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 17,
+            "title": "**Organizational responsibility and decision authority** — Compare small-team and independent-study responsibilities for request, implementation, review and support; distinguish accountable handoff and actual approval authority, with an explicit escalation or stop condition when authority is absent."
+          },
+          "outcomeIds": [
+            "SEF9-O25"
+          ],
+          "assessmentIds": [
+            "SEF9-AS13"
+          ]
         }
       ]
     },
@@ -340,7 +626,7 @@
       "number": 3,
       "title": "Professional Responsibility, Foreseeable Harm and Escalation",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9. Check escalation under pressure using a specific professional duty.",
+      "gap": "Still need a first explanation for 3.4, 3.5, 3.7, 3.8, 3.9. Check escalation under pressure using a specific professional duty.",
       "resources": [
         {
           "resource": "R180",
@@ -387,6 +673,72 @@
           ]
         },
         {
+          "resource": "R244",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid Blame and Keep It Constructive"
+            ]
+          },
+          "purpose": "Start here. Separate an observed event from a personal judgment. Identify the missing evidence before proposing an action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Evidence, uncertainty and competing pressures** — Separate observed failing tests and verified facts from uncertain requirements, organizational constraints and the interests of people who bear the consequences."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R185",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timer.repeat"
+            ]
+          },
+          "purpose": "Reference. Identify what the timer measures and in which units. Elapsed time alone cannot establish energy, emissions or price.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resource indicators, cost and environmental limits** — Compare equivalent useful workloads and verified correctness, observe a local resource indicator with units and boundary, model a cost or resource consequence with explicit assumptions, and explain why time, bytes and counts alone cannot establish electrical energy or emissions."
+          },
+          "outcomeIds": [
+            "SEF9-O26"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R180",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Harm to society"
+            ]
+          },
+          "purpose": "Reference. Compare two plausible harms and choose one feasible safeguard. Check who can authorize it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Proportionate risk and alternatives** — Evaluate a release hold, limited mitigation, safe rollback or reduced scope, explicitly stating what remains untested and why risk cannot be erased by a green status badge."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
           "resource": "R180",
           "role": "reference",
           "part": {
@@ -407,6 +759,50 @@
           "assessmentIds": [
             "SEF9-AS17"
           ]
+        },
+        {
+          "resource": "R244",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Reference. Identify one observed impact that triggers a review. Keep a hypothetical risk separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Incident recognition versus hypothetical risk** — Distinguish an observed disclosure from a possible threat, document immediate non-invasive containment options and route actual response through the organization's authorized process."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Collaborate and Share Knowledge"
+            ]
+          },
+          "purpose": "Reference. Find a follow-up with a named responsibility. Separate internal records from what can be shared.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Traceable professional decision and follow-up** — Record an owner, next check, open uncertainty and defensible decision that can be revisited independently, without creating fictitious approval or a second application."
+          },
+          "outcomeIds": [
+            "SEF9-O17"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
         }
       ]
     },
@@ -414,7 +810,7 @@
       "number": 4,
       "title": "Copyright, Licensing and Evidence of Permission",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6, 4.7, 4.8. Show a dependency with incomplete provenance and an accountable hold decision.",
+      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6, 4.7. Show a dependency with incomplete provenance and an accountable hold decision.",
       "resources": [
         {
           "resource": "R181",
@@ -430,6 +826,28 @@
           "lesson": {
             "number": 1,
             "title": "**Copyright is not redistribution permission** — Distinguish author/owner, publication, copyright and an actual license grant, and explain why an online snippet or assistant output is not automatically permitted for copying."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R182",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annex D, introductory examples"
+            ]
+          },
+          "purpose": "Reference. List the separately licensed parts of the combined program. Check the original notices for each part.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A source and dependency inventory** — Record file or package origin, source revision, retrieved license evidence, intended use and distribution destination for a proposed imported CSV helper."
           },
           "outcomeIds": [
             "SEF9-O18"
@@ -483,6 +901,50 @@
           ]
         },
         {
+          "resource": "R182",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annex D, compound license expressions"
+            ]
+          },
+          "purpose": "Reference. Separate a choice from combined obligations. Escalate questions about compatibility to an authorized reviewer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Use boundary and potential conflict** — Distinguish private experiment, copied code, linked dependency and redistributed artifact, and identify an apparent incompatibility without claiming lawyer-certified clearance."
+          },
+          "outcomeIds": [
+            "SEF9-O18"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R181",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "For users"
+            ]
+          },
+          "purpose": "Reference. List what evidence remains missing when a snippet has no license record. Avoid attributing unknown material to an author.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unverified source and assistant provenance** — Assess code from an unattributed snippet, a recorded assistant proposal or a real repository, documenting what actual creator, model, license and permission facts are known."
+          },
+          "outcomeIds": [
+            "SEF9-O11"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
           "resource": "R181",
           "role": "reference",
           "part": {
@@ -510,7 +972,7 @@
       "number": 5,
       "title": "Privacy, Confidentiality and Controlled Data Lifecycles",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10. Follow an invented record from collection through retention and disposal.",
+      "gap": "Still need a first explanation for 5.4, 5.7, 5.8, 5.9, 5.10. Follow an invented record from collection through retention and disposal.",
       "resources": [
         {
           "resource": "R183",
@@ -599,6 +1061,94 @@
           "assessmentIds": [
             "SEF9-AS16"
           ]
+        },
+        {
+          "resource": "R239",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TemporaryDirectory"
+            ]
+          },
+          "purpose": "Reference. Trace the lifetime of a disposable folder used with a context manager. Consider unexpected termination separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Failure-safe output and temporary state** — Specify invalid destination, partial write, old-file preservation and cleanup policies; verify a failed CSV export cannot publish incomplete records or corrupt existing valid output."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R239",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TemporaryDirectory, cleanup"
+            ]
+          },
+          "purpose": "Reference. Trace normal cleanup against explicit cleanup. Distinguish deleting a temporary directory from controlling every retained copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Retention, access and disposal decisions** — Document intended recipients, storage duration, temporary output ownership and deletion/cleanup criteria, without claiming deletion guarantees the runtime cannot establish."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Reference. Compare evidence of an actual incident with a warning. Use the applicable reporting procedure for any real case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Potential incident and accountable hold** — Respond to a request to paste protected records into a public review channel, keep the unsafe action blocked and identify the actual authorized disclosure/escalation path."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R183",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Data Minimization"
+            ]
+          },
+          "purpose": "Reference. Identify a field the recipient does not need. Check the released output and retained copies independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Independent privacy failure check** — Run a controlled negative fixture that checks redacted logging, preserved prior output and lack of unintended extra exported fields, recording exact results and remaining limits."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
         }
       ]
     },
@@ -606,7 +1156,7 @@
       "number": 6,
       "title": "Accessible Engineering Communication and Evidence-Based Review",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.4, 6.5, 6.7, 6.8, 6.9, 6.11, 6.12, 6.13. Check a task with a real access constraint and record the limits of simulation.",
+      "gap": "Still need a first explanation for 6.4, 6.5, 6.7, 6.8, 6.11, 6.13. Check a task with a real access constraint and record the limits of simulation.",
       "resources": [
         {
           "resource": "R160",
@@ -763,6 +1313,50 @@
           ]
         },
         {
+          "resource": "R182",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annex D, expression rules"
+            ]
+          },
+          "purpose": "Reference. Identify the exact clause a parser check exercises. State what passing that check cannot establish about permission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Applicable requirements and bounded verification evidence** — Apply the stated project profile to a synthetic CSV example; identify one permitted alternative or non-applicable clause, derive expected behavior before executing the fixture, and distinguish an observed test result from a universal compliance claim. No prerequisite on parallel systems courses or formal certification."
+          },
+          "outcomeIds": [
+            "SEF9-O28"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Start here. Follow the written reproduction from a known initial state. Identify a missing prerequisite before blaming the patch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Reproduce a substantive defect independently** — Use a hand-derived quoting/newline or preservation fixture to collect source location, before-fix exit status and expected/observed bytes."
+          },
+          "outcomeIds": [
+            "SEF9-O6"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
+        },
+        {
           "resource": "R158",
           "role": "reference",
           "part": {
@@ -805,6 +1399,28 @@
           "assessmentIds": [
             "SEF9-AS16"
           ]
+        },
+        {
+          "resource": "R158",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Label comment severity"
+            ]
+          },
+          "purpose": "Reference. Distinguish a blocking observation from a suggestion in a handoff. Attach evidence to the former.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**Candid release and stakeholder handoff** — Communicate what changed, what remains blocked, privacy/licensing/compatibility implications and next steps in accessible text; revise an ambiguity based on a genuine reader challenge."
+          },
+          "outcomeIds": [
+            "SEF9-O7"
+          ],
+          "assessmentIds": [
+            "SEF9-AS16"
+          ]
         }
       ]
     },
@@ -812,7 +1428,7 @@
       "number": 7,
       "title": "Bounded AI Assistance, Provenance and Instruction Authority",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.2, 7.3, 7.5, 7.6, 7.7, 7.8, 7.9, 7.11, 7.12. Demonstrate the boundary between task authority and untrusted text without live tools.",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.8, 7.9. Demonstrate the boundary between task authority and untrusted text without live tools.",
       "resources": [
         {
           "resource": "R184",
@@ -831,6 +1447,28 @@
           },
           "outcomeIds": [
             "SEF9-O8"
+          ],
+          "assessmentIds": [
+            "SEF9-AS15"
+          ]
+        },
+        {
+          "resource": "R184",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Key terms, training data"
+            ]
+          },
+          "purpose": "Reference. Distinguish an output learned from examples from an independently written expectation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Examples, generalization and independent expectations** — Inspect supplied predictor fitting provenance, input assumptions and separate evaluation cases; compare independently specified expected labels with actual rule and predictor behavior in normal and changed cases. Explain a concrete disagreement, representation and data dependence, and why a few cases cannot establish generalization, fairness or calibration. No statistical derivation or model training is required."
+          },
+          "outcomeIds": [
+            "SEF9-O27"
           ],
           "assessmentIds": [
             "SEF9-AS15"
@@ -879,6 +1517,50 @@
           "assessmentIds": [
             "SEF9-AS15"
           ]
+        },
+        {
+          "resource": "R198",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Least Privileges"
+            ]
+          },
+          "purpose": "Reference. Compare the access a stated task needs with the permissions it was offered. Use an invented role on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Least privilege and unapproved change detection** — Inspect a candidate diff for added dependency, disabled test, overly broad path edit and network or credential access, explaining how an offline file/permission inventory exposes it."
+          },
+          "outcomeIds": [
+            "SEF9-O13"
+          ],
+          "assessmentIds": [
+            "SEF9-AS6"
+          ]
+        },
+        {
+          "resource": "R184",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7 Limitations"
+            ]
+          },
+          "purpose": "Reference. Identify an uncertainty that a plausible output cannot settle. Check permission and confidentiality independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Unknown copyright and confidentiality in context** — Review what data and snippets an assistant would receive, exclude sensitive local content, and record unknown redistribution/provenance rights before adopting an output."
+          },
+          "outcomeIds": [
+            "SEF9-O11"
+          ],
+          "assessmentIds": [
+            "SEF9-AS15"
+          ]
         }
       ]
     },
@@ -886,7 +1568,7 @@
       "number": 8,
       "title": "Independent Verification and Repair of Assistant-Proposed Code",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8. Verify an unfamiliar proposal, actual failures and independent repair.",
+      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.5, 8.6, 8.7. Verify an unfamiliar proposal, actual failures and independent repair.",
       "resources": [
         {
           "resource": "R157",
@@ -924,6 +1606,50 @@
           "lesson": {
             "number": 3,
             "title": "**CSV serialization and record boundaries** — Show why manual field concatenation fails commas, quotes and embedded newlines, then verify a proper csv-based correction against an independent reader or byte oracle."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        },
+        {
+          "resource": "R223",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Raising exceptions with mocks"
+            ]
+          },
+          "purpose": "Reference. Trace how the caller observes an I/O exception. A simulated failure alone cannot verify the real output file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**I/O failure must propagate** — Reproduce a swallowed write/open error and require a non-successful exit/status and useful redacted diagnostics, not a printed success message."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS5"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5 Creating a Rollback Journal File"
+            ]
+          },
+          "purpose": "Reference. Compare the previous state with the pending change. Avoid assuming a simple file has database guarantees.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Noncorruption of existing output** — Demonstrate why invalid source or destination must not overwrite an earlier valid CSV file; identify whether validation/temporary output/atomic replacement is actually supported by the chosen contract."
           },
           "outcomeIds": [
             "SEF9-O10"
@@ -982,7 +1708,7 @@
       "number": 9,
       "title": "One Feature Delivery, Independent Review and Professional Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.1, 9.2, 9.3, 9.4, 9.5, 9.7, 9.8. Reproduce a bounded feature with a distinct reviewer and a candid release decision.",
+      "gap": "Still need a first explanation for 9.2, 9.4, 9.5. Reproduce a bounded feature with a distinct reviewer and a candid release decision.",
       "resources": [
         {
           "resource": "R178",
@@ -1001,6 +1727,50 @@
           },
           "outcomeIds": [
             "SEF9-O2"
+          ],
+          "assessmentIds": [
+            "SEF9-AS12"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Reference. Compare what failed before the correction with what passes afterwards. Preserve the reviewer’s original concern.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Failure-driven implementation and review** — Repair intentionally seeded quoting, error-reporting and overwrite defects with real before/after tests, maintain a focused diff and address genuine reviewer objections without hiding unaddressed risks; preserve actual effort observations against the initial plan and revise the forecast."
+          },
+          "outcomeIds": [
+            "SEF9-O10"
+          ],
+          "assessmentIds": [
+            "SEF9-AS12"
+          ]
+        },
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When is a build reproducible?"
+            ]
+          },
+          "purpose": "Reference. Compare another person’s starting inputs and environment with the recorded ones. Verify actual behavior independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Clean independent reproduction** — Provide a plain-text/Markdown README, Python/stdlib commands, fixtures and expected output for a genuinely independent reviewer to reproduce normal and negative cases; run the predicted local setting and invalid-setting scenarios, verify preservation and restoration, and link the observed results to the lifecycle plan."
+          },
+          "outcomeIds": [
+            "SEF9-O16"
           ],
           "assessmentIds": [
             "SEF9-AS12"

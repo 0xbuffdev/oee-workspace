@@ -1,0 +1,15 @@
+{
+  "id": "R221",
+  "kind": "documentation",
+  "title": "Google Machine Learning Crash Course, Hyperparameters",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+    "notes": "Use the learning rate discussion. Check text equivalents for the plotted examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

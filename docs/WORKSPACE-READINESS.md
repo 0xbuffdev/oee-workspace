@@ -14,7 +14,7 @@ Automated tests cover installation, offline use, repair, updates and removal on 
 
 SEF1 has 42 lessons. You can read the lesson objectives, take notes and save practice attempts offline. Websites linked from a lesson need an internet connection.
 
-The [proposed reading plan](../resources/editorial/SEF1-2026.12.1-REVIEW.md) suggests a free starting point for 37 lessons. The other five use the course text alone. The plan won't appear in Workspace until an independent reviewer checks the readings against the lessons in SEF1. Mapping resources for the other courses is still in progress, and no course shows a reading plan until its own review is recorded. If you see no reading for a topic, start with its objective and the course text.
+The [proposed reading plan](../resources/editorial/SEF1-2026.12.1-REVIEW.md) suggests a free starting point for 37 lessons. The other five use the course text alone. The plan won't appear in Workspace until an independent reviewer checks the readings against the lessons in SEF1. The [SEF review index](../resources/editorial/SEF-2026.12.1.md) lists the other ten drafts and their gaps. Each course needs a separate review before activation. If you see no reading for a topic, start with its objective and the course text.
 
 Workspace records your attempts. Saving an attempt doesn't award a grade or certify that you've completed the course.
 

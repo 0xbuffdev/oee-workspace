@@ -16,7 +16,7 @@
       "number": 1,
       "title": "C11 Execution, Representations and Checked Values",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.4, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13. Check numeric input and overflow without running undefined operations.",
+      "gap": "Still need a first explanation for 1.4, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.13. Check numeric input and overflow without running undefined operations.",
       "resources": [
         {
           "resource": "B51",
@@ -259,6 +259,50 @@
           "assessmentIds": [
             "SEF6-AS1"
           ]
+        },
+        {
+          "resource": "R210",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION and CAVEATS"
+            ]
+          },
+          "purpose": "Start here. Follow the first conversion through the end pointer. Check no digits, range failure and leftover text separately. Use base ten.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**Checked numeric input** — Interpret a decimal string using `strtol` with base 10 and an explicit whitespace and range policy. Clear `errno` before conversion; distinguish no digits, trailing invalid characters, `ERANGE` and values outside the destination type's range using the end-pointer and `errno`. Pass only `EOF` or a value representable as `unsigned char` to `ctype.h` classification functions. Compare valid and invalid inputs against the declared policy before accepting a converted value."
+          },
+          "outcomeIds": [
+            "SEF6-O2"
+          ],
+          "assessmentIds": [
+            "SEF6-AS1"
+          ]
+        },
+        {
+          "resource": "R210",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EXAMPLES"
+            ]
+          },
+          "purpose": "Reference. Compare an out-of-range decimal with a value followed by extra characters. Check arithmetic failures separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**A checked arithmetic and parsing regression** — Compare hand-derived limits, signed/unsigned values and valid/invalid decimal strings against the actual implementation; repair a defined failure and document why no result from running UB is required."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS5"
+          ]
         }
       ]
     },
@@ -266,7 +310,7 @@
       "number": 2,
       "title": "Translation Units, Build Reproduction and Fault Diagnosis",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.2, 2.3, 2.7, 2.9, 2.10, 2.11. Distinguish a compiler diagnostic from evidence about a native call.",
+      "gap": "Still need a first explanation for 2.2, 2.7, 2.10, 2.11. Distinguish a compiler diagnostic from evidence about a native call.",
       "resources": [
         {
           "resource": "B51",
@@ -307,6 +351,28 @@
           },
           "outcomeIds": [
             "SEF6-O3"
+          ],
+          "assessmentIds": [
+            "SEF6-AS8"
+          ]
+        },
+        {
+          "resource": "R250",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Registers, function arguments and return value"
+            ]
+          },
+          "purpose": "Start here. Find the first integer argument and return register in the table. Trace a single call and label the target architecture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native calls and return state** — Trace nested calls, arguments, live local state and return destinations under a supplied target or teaching convention. Distinguish registers, memory and optimized-away values from C source lifetimes; reject a trace that returns to the wrong destination."
+          },
+          "outcomeIds": [
+            "SEF6-O17"
           ],
           "assessmentIds": [
             "SEF6-AS8"
@@ -423,6 +489,28 @@
           ]
         },
         {
+          "resource": "R251",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "step and next"
+            ]
+          },
+          "purpose": "Start here. Compare where the debugger stops at a function call under each command. Use a defined example with a wrong result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Defined-behavior debugging** — Diagnose a wrong result or failed assertion using recorded hypotheses, a reproducible input and optional breakpoint/stack inspection; avoid intentionally executing an invalid pointer access just to obtain a crash."
+          },
+          "outcomeIds": [
+            "SEF6-O9"
+          ],
+          "assessmentIds": [
+            "SEF6-AS5"
+          ]
+        },
+        {
           "resource": "R170",
           "role": "reference",
           "part": {
@@ -443,6 +531,28 @@
           "assessmentIds": [
             "SEF6-AS5"
           ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Reference. Write the exact build and run context. Keep the diagnostic and an independent expected result beside the correction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**A durable diagnostic regression** — Isolate one error in a minimal source revision, implement a bounded fix, rerun source/compiled tests and state what the evidence cannot establish about all possible inputs."
+          },
+          "outcomeIds": [
+            "SEF6-O9"
+          ],
+          "assessmentIds": [
+            "SEF6-AS5"
+          ]
         }
       ]
     },
@@ -450,7 +560,7 @@
       "number": 3,
       "title": "Pointers, Arrays, Strings and C Semantic Boundaries",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.13, 3.14, 3.15. Work through locality, aliasing and object bounds on a paper trace.",
+      "gap": "Still need a first explanation for 3.5, 3.8, 3.9, 3.10, 3.11, 3.13, 3.14, 3.15. Work through locality, aliasing and object bounds on a paper trace.",
       "resources": [
         {
           "resource": "B51",
@@ -557,6 +667,50 @@
           },
           "outcomeIds": [
             "SEF6-O4"
+          ],
+          "assessmentIds": [
+            "SEF6-AS8"
+          ]
+        },
+        {
+          "resource": "R249",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introduction, desk analogy"
+            ]
+          },
+          "purpose": "Start here. Match the desk and nearby storage to levels of the memory hierarchy. Stop where the analogy no longer predicts a real access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Memory hierarchy and representation** — Distinguish registers, caches, main memory and persistent storage by role, access cost and persistence; connect the simplified SEF1 memory model to real machine boundaries without claiming a universal layout."
+          },
+          "outcomeIds": [
+            "SEF6-O18"
+          ],
+          "assessmentIds": [
+            "SEF6-AS8"
+          ]
+        },
+        {
+          "resource": "R249",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Locality of reference"
+            ]
+          },
+          "purpose": "Start here. Trace two iterations of the sum loop. Identify the value used again and the neighboring array elements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Spatial and temporal locality** — Compare adjacent, spaced and repeated valid array accesses under a declared element and cache-line size; explain why source order, optimization, cache policy and prefetching limit actual cache-event or timing predictions."
+          },
+          "outcomeIds": [
+            "SEF6-O18"
           ],
           "assessmentIds": [
             "SEF6-AS8"
@@ -693,6 +847,50 @@
           "assessmentIds": [
             "SEF6-AS8"
           ]
+        },
+        {
+          "resource": "R211",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE, snprintf"
+            ]
+          },
+          "purpose": "Reference. Compare the return count with the available space, including the terminator. Read the negative-result rule first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 14,
+            "title": "**Bounded string formatting** — Use `snprintf` with a declared destination size; distinguish a negative return (encoding error), a result that fits and a result indicating truncation by comparing the nonnegative return to the supplied size. Trace the zero-size case and reject a truncated result when the caller requires a complete string."
+          },
+          "outcomeIds": [
+            "SEF6-O4"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4 Out of Bounds!"
+            ]
+          },
+          "purpose": "Reference. Label the valid range on paper before tracing an unfamiliar index. Stop at the first invalid operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 15,
+            "title": "**A trace with unfamiliar boundary values** — Predict scalar, array and caller-visible values, four-element pointer relations and empty/invalid string policy, then compare real defined observations and a safe failure/repair regression."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
         }
       ]
     },
@@ -700,7 +898,7 @@
       "number": 4,
       "title": "Object Lifetimes, Allocation and Public Ownership Contracts",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.3, 4.4, 4.5, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13. Show cleanup after partial initialization and injected allocation failure.",
+      "gap": "Still need a first explanation for 4.2, 4.3, 4.5, 4.7, 4.8, 4.10, 4.11, 4.12, 4.13. Show cleanup after partial initialization and injected allocation failure.",
       "resources": [
         {
           "resource": "B51",
@@ -760,6 +958,28 @@
           "lesson": {
             "number": 3,
             "title": "**A heap-backed buffer's invariants** — Define pointer, size and capacity coherently, with explicit empty/zero-capacity and repeated-destruction policies and no unexplained uninitialized outputs."
+          },
+          "outcomeIds": [
+            "SEF6-O5"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "R212",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "calloc and allocation size overflow"
+            ]
+          },
+          "purpose": "Start here. Compare the separate count and element size with a precomputed product. Identify when an earlier multiplication could already have overflowed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Allocation sizes before arithmetic** — Check `size_t` addition/multiplication/doubling against declared limits before evaluating byte counts; reject a requested capacity that cannot be represented."
           },
           "outcomeIds": [
             "SEF6-O5"
@@ -851,6 +1071,116 @@
           },
           "outcomeIds": [
             "SEF6-O12"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Out-Of-Memory Testing"
+            ]
+          },
+          "purpose": "Start here. Trace what changes when the selected failing allocation moves one call later. Check the state left after each failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Deterministic allocator fault injection** — Inject failure on a chosen positive-size `malloc`/`realloc` request using a documented local interface, not an attempt to exhaust memory or hide the production allocation path."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.2 Error Checking"
+            ]
+          },
+          "purpose": "Reference. Follow a second allocation failing after a successful first one. List what still needs release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Cleanup under partial initialization** — Track acquired memory/streams and release exactly once along a defined failure path; verify destroy/reinitialize preconditions without double-free."
+          },
+          "outcomeIds": [
+            "SEF6-O5"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.5 Changing Allocated Size"
+            ]
+          },
+          "purpose": "Reference. Locate the point where borrowed element addresses can become invalid. Retain logical indexes separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Borrowed element and mutation invalidation** — Compare internal address borrowing with copying an element, and state exactly when append, remove or reallocation invalidates a client's view."
+          },
+          "outcomeIds": [
+            "SEF6-O12"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Out-Of-Memory Testing"
+            ]
+          },
+          "purpose": "Reference. Compare the ordinary result with the state after one failed allocation. Design the independent buffer model separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**Independent buffer state-model regression** — Derive empty, singleton, growth and failed-growth output/invariant expectations independently; compare with real C results and repair a seeded owner or cleanup defect."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS3"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.1 Names and Objects"
+            ]
+          },
+          "purpose": "Reference. Compare two names for the same Python list with two C pointers. Identify who is responsible for release in C.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**C versus Python object lifetime** — Compare the manually controlled C release/alias contracts with Python-managed references and possible logical alias bugs; do not claim either language automatically proves full application correctness."
+          },
+          "outcomeIds": [
+            "SEF6-O5"
           ],
           "assessmentIds": [
             "SEF6-AS3"
@@ -961,11 +1291,77 @@
               "9.3.1 Reading a Line at a Time"
             ]
           },
+          "purpose": "Reference. Identify the byte that ends one line. Write down the separate limits for the input record and the receiving buffer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**A declared line-record schema** — State integer ID, bounded name, delimiter, maximum line length, encoding assumptions and whether a final record may omit a newline."
+          },
+          "outcomeIds": [
+            "SEF6-O7"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.3.1 Reading a Line at a Time"
+            ]
+          },
           "purpose": "Reference. Count characters in a nearly full buffer. Check whether a line ending fits before accepting a whole record.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
             "title": "**Truncated `fgets` fragments** — Recognize when a line exceeds the input buffer; reject or explicitly drain an overlong record instead of accepting the first fragment as a complete message."
+          },
+          "outcomeIds": [
+            "SEF6-O7"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "R210",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CAVEATS and EXAMPLES"
+            ]
+          },
+          "purpose": "Reference. Follow the end pointer past a valid decimal prefix. Check whether the remaining character is an accepted delimiter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Numeric and character field validation** — Use `strtol`, `errno`, end-pointer, width/range and full-consumption checks, with correct `ctype.h` preconditions and a deterministic whitespace/duplicate-ID policy."
+          },
+          "outcomeIds": [
+            "SEF6-O7"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "R210",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EXAMPLES, end pointer"
+            ]
+          },
+          "purpose": "Reference. Trace an empty numeric field and a valid prefix followed by extra text. Check duplicate handling against the record contract.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Invalid, empty and duplicate records** — Distinguish EOF, an empty valid file, malformed fields, duplicate keys, disallowed embedded NUL and failed reads, returning observable statuses without merging bad data."
           },
           "outcomeIds": [
             "SEF6-O7"
@@ -991,6 +1387,28 @@
           },
           "outcomeIds": [
             "SEF6-O7"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing"
+            ]
+          },
+          "purpose": "Reference. Compare expected bytes with the result after a failed write. Derive expected bytes independently of the reader.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Independent text fixtures and round-trip limits** — Hand-derive normal, truncated, delimiter, final-line, duplicate and I/O-fault examples; verify that encoder/decoder mutual agreement alone cannot establish a correct external schema."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
           ],
           "assessmentIds": [
             "SEF6-AS4"
@@ -1049,6 +1467,28 @@
           ]
         },
         {
+          "resource": "B53",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6 Son of Data Encapsulation"
+            ]
+          },
+          "purpose": "Reference. Mark the first point where a length is available and the later point where all data is present. Apply the course’s own framing limits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe incremental framing checks** — Verify header presence, advertised length and truncation with subtraction only under established bounds; avoid forming an overflowing `offset + length` expression."
+          },
+          "outcomeIds": [
+            "SEF6-O11"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
           "resource": "B51",
           "role": "reference",
           "part": {
@@ -1065,6 +1505,50 @@
           },
           "outcomeIds": [
             "SEF6-O11"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Reference. Identify which object owns a partial result if the next operation fails. Specify the cleanup sequence independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cleanly owned result and fault rollback** — Declare who allocates decoded records, keep output fully initialized on rejection, and inject a positive-size allocation failure without leaking partial objects."
+          },
+          "outcomeIds": [
+            "SEF6-O12"
+          ],
+          "assessmentIds": [
+            "SEF6-AS4"
+          ]
+        },
+        {
+          "resource": "B53",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6 Son of Data Encapsulation"
+            ]
+          },
+          "purpose": "Reference. Split an example header at a byte boundary. Work out the expected result without calling your parser.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent valid and adversarial frame tests** — Hand-construct empty, exact-boundary, truncated, oversized, trailing-byte and malformed header examples and compare expected statuses/bytes independently of any matching encoder."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
           ],
           "assessmentIds": [
             "SEF6-AS4"
@@ -1098,8 +1582,74 @@
       "number": 7,
       "title": "Owned Dynamic Arrays and Failure-Atomic Operations",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7. Demonstrate a failed resize with independent evidence of preserved state.",
+      "gap": "Still need a first explanation for 7.4, 7.5, 7.6, 7.7. Demonstrate a failed resize with independent evidence of preserved state.",
       "resources": [
+        {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.1 The Basics"
+            ]
+          },
+          "purpose": "Start here. Compare the buffer capacity with the logical element count. Label what an empty vector owns.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reuse the assessed buffer as a vector** — Extend the same AS3 buffer to the AS6 integer dynamic-array API rather than independently implementing another growing array to satisfy a lesson count."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.1 The Basics"
+            ]
+          },
+          "purpose": "Start here. Compare the number of live elements with the allocated array length. Draw the empty state before any updates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Invariants and explicit empty state** — Enforce `0 <= size <= capacity`, initialized output/status policies and an understood pointer state after construction and disposal."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "R231",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1.1 The Basics, add and remove"
+            ]
+          },
+          "purpose": "Start here. Follow a middle insertion and mark which elements shift. Check the index limit separately for removal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Append, read, remove and index limits** — Implement only defined in-range operations, reject invalid indices before access, and explain the array-shift consequences of removal."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
         {
           "resource": "B51",
           "role": "reference",
@@ -1139,6 +1689,28 @@
           },
           "outcomeIds": [
             "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Out-Of-Memory Testing"
+            ]
+          },
+          "purpose": "Reference. Select a growth step and predict the vector contents after a simulated allocation failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent state-model and fault testing** — Compare seeded insert/read/remove/growth transitions to a separately derived reference, with empty/one/failure cases and invariant assertions after every operation."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
           ],
           "assessmentIds": [
             "SEF6-AS6"
@@ -1217,6 +1789,116 @@
           "assessmentIds": [
             "SEF6-AS6"
           ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.21.2 UnorderedList, remove"
+            ]
+          },
+          "purpose": "Reference. Draw the predecessor and successor before unlinking. Add explicit release duties for C.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Removal without leaks or stale uses** — Rewire predecessors, update head/tail/count and release exactly the removed node, documenting borrowed-pointer invalidation and empty-list errors."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.2 Error Checking"
+            ]
+          },
+          "purpose": "Reference. Identify which list links must still have their old values if allocation fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Allocation failure before structural commitment** — Inject a failed new-node allocation and prove that previously reachable links, count and payloads remain unchanged."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.1 malloc and free"
+            ]
+          },
+          "purpose": "Reference. Draw the next link before ending a node’s lifetime. Identify the reference needed to reach the rest of the list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Destruction and partial cleanup** — Traverse and free each owned node exactly once, recording when repeated disposal or reinitialization is allowed by the API."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.21.2 UnorderedList Class"
+            ]
+          },
+          "purpose": "Reference. Write the logical sequence separately from the node drawing. Compare both after removing the first item.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent sequence and reachability oracle** — Model insert/remove operations with an unrelated simple sequence, compare state after duplicate, empty and singleton transitions and detect one faulty link update."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.23.1 Analysis of Linked Lists"
+            ]
+          },
+          "purpose": "Reference. Compare reaching a middle element with removing a known head. Check the alternative array costs separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Vector versus list workload trade-offs** — Contrast indexed access, ordered traversal and insertion costs based on actual representation and lifetime/borrow contracts rather than assuming lists are always faster."
+          },
+          "outcomeIds": [
+            "SEF6-O13"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
         }
       ]
     },
@@ -1224,8 +1906,30 @@
       "number": 9,
       "title": "Hash Maps, Key Ownership and Collision-Safe Updates",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9. Check duplicate insertion and failed rehash with owned keys.",
+      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9. Check duplicate insertion and failed rehash with owned keys.",
       "resources": [
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3 Map Abstract Data Type"
+            ]
+          },
+          "purpose": "Start here. Identify the key, associated value and behavior for a repeated key. Add the ownership rule separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Public key and value contract** — Define key encoding, equality, ownership or copying policy, missing lookup, duplicate update/reject and deletion results before choosing buckets."
+          },
+          "outcomeIds": [
+            "SEF6-O14"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
         {
           "resource": "R186",
           "role": "reference",
@@ -1313,6 +2017,94 @@
           "assessmentIds": [
             "SEF6-AS6"
           ]
+        },
+        {
+          "resource": "R186",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ChainedHashTable, bucket selection"
+            ]
+          },
+          "purpose": "Reference. Trace why a key can change buckets after growth. Check arithmetic and rollback independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Overflow-safe growth and rehash** — Check allocation size before evaluation, publish resized bucket state only after verified success and preserve all preexisting entries on injected failure."
+          },
+          "outcomeIds": [
+            "SEF6-O14"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.2 Error Checking"
+            ]
+          },
+          "purpose": "Reference. On a failed allocation, identify which key and value remain owned by the caller. Check the declared contract.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Lifecycle and failure postconditions** — Guarantee each key/value allocation has one release path, retain the old map on failed insert/resize, and make empty/duplicate/deletion results distinguishable."
+          },
+          "outcomeIds": [
+            "SEF6-O12"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B48",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.2 Collision Resolution"
+            ]
+          },
+          "purpose": "Reference. Choose two distinct keys with a shared initial slot. Predict their independent values before looking at storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Independent map oracle and adversarial fixtures** — Use a separately modeled key/value set to compare collisions, reinsertion, deletion, duplicate order, forced allocator faults and one corrected bug."
+          },
+          "outcomeIds": [
+            "SEF6-O15"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
+        },
+        {
+          "resource": "B51",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "12.2 Error Checking"
+            ]
+          },
+          "purpose": "Reference. Compare who owns each object after a failure in two containers. Check how the public error contract communicates that result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Cross-container contract consistency** — Compare the map's status/borrow rules with vector and list without claiming their representations or failure semantics must be identical."
+          },
+          "outcomeIds": [
+            "SEF6-O12"
+          ],
+          "assessmentIds": [
+            "SEF6-AS6"
+          ]
         }
       ]
     },
@@ -1320,7 +2112,7 @@
       "number": 10,
       "title": "Integrated C11 Library, Reproduction and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8. Verify an unfamiliar client across translation units and error paths.",
+      "gap": "Still need a first explanation for 10.2, 10.5, 10.6. Verify an unfamiliar client across translation units and error paths.",
       "resources": [
         {
           "resource": "R169",
@@ -1361,6 +2153,28 @@
           },
           "outcomeIds": [
             "SEF6-O9"
+          ],
+          "assessmentIds": [
+            "SEF6-AS7"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.1 Names and Objects"
+            ]
+          },
+          "purpose": "Reference. Compare aliases across the two languages. Explain the release obligation in the C version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**C/Python lifetime and design comparison** — Explain C object lifetime, borrow invalidation and manual cleanup versus Python reference-managed objects, without falsely equating memory management with all application correctness."
+          },
+          "outcomeIds": [
+            "SEF6-O16"
           ],
           "assessmentIds": [
             "SEF6-AS7"

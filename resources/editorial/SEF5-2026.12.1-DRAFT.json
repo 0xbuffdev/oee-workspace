@@ -200,7 +200,7 @@
       "number": 2,
       "title": "Independent Tests, Causal Debugging and Determinism",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.2, 2.3, 2.4, 2.5, 2.7, 2.8, 2.9, 2.10, 2.11. Reproduce a flaky test and isolate time or state as the cause.",
+      "gap": "Still need a first explanation for 2.2, 2.3, 2.7, 2.9, 2.10, 2.11. Reproduce a flaky test and isolate time or state as the cause.",
       "resources": [
         {
           "resource": "R130",
@@ -252,6 +252,72 @@
           "part": {
             "type": "topics",
             "titles": [
+              "Distinguishing test iterations using subtests"
+            ]
+          },
+          "purpose": "Reference. Compare a passing and a failing input in the loop. State what each case represents before grouping them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Useful input partitions** — Select accepted, empty, missing, malformed, duplicate-ID and storage-failure cases based on behavior and failure contracts, not a per-method test-count quota."
+          },
+          "outcomeIds": [
+            "SEF5-O3"
+          ],
+          "assessmentIds": [
+            "SEF5-AS8"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Start here. Reconstruct the starting state from the report. Find the first step another person could not reproduce.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reproduce a pre-fix defect** — Introduce a bounded malformed-record or duplicate-ID bug and preserve an exact failing input, expected/actual output, exit status and persisted state."
+          },
+          "outcomeIds": [
+            "SEF5-O4"
+          ],
+          "assessmentIds": [
+            "SEF5-AS8"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I think the tachyon modulation must be wrongly polarised"
+            ]
+          },
+          "purpose": "Start here. Separate a reported symptom from a diagnosis. Write one prediction that could prove the diagnosis wrong.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hypotheses and causal repair** — Distinguish two possible causes through a discriminating experiment, repair the actual issue and retain a regression that would fail on the original revision."
+          },
+          "outcomeIds": [
+            "SEF5-O4"
+          ],
+          "assessmentIds": [
+            "SEF5-AS8"
+          ]
+        },
+        {
+          "resource": "R130",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "Organizing test code, setUp and tearDown"
             ]
           },
@@ -260,6 +326,72 @@
           "lesson": {
             "number": 6,
             "title": "**Isolated mutable fixtures** — Use fresh temporary directories and independently constructed state so a prior run's files or global values cannot make a broken test pass."
+          },
+          "outcomeIds": [
+            "SEF5-O7"
+          ],
+          "assessmentIds": [
+            "SEF5-AS4"
+          ]
+        },
+        {
+          "resource": "R219",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Notes on Reproducibility"
+            ]
+          },
+          "purpose": "Reference. Repeat a short local sequence from the same seed and version. Compare it with one after an extra draw.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Clock, randomness and iteration order** — Inject a controlled clock, seed any generated data and specify deterministic ordering only where the public behavior promises it."
+          },
+          "outcomeIds": [
+            "SEF5-O7"
+          ],
+          "assessmentIds": [
+            "SEF5-AS4"
+          ]
+        },
+        {
+          "resource": "R222",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Potential root causes, System state"
+            ]
+          },
+          "purpose": "Start here. Read how test order can expose a hidden dependency. Compare running a case alone and after another case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Diagnose a flaky test, not just repeat it** — Reproduce two distinct clock/order instabilities under controlled conditions; distinguish a misleading test assertion from a genuine application defect."
+          },
+          "outcomeIds": [
+            "SEF5-O7"
+          ],
+          "assessmentIds": [
+            "SEF5-AS4"
+          ]
+        },
+        {
+          "resource": "R222",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CI tools that rerun on failure"
+            ]
+          },
+          "purpose": "Reference. Identify what a passing retry leaves unexplained. Preserve the earlier failing result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Repeated-run limitations** — Perform the already-required repeated-suite exercise, record real results and explain why 20 passing runs cannot prove the absence of every intermittent failure."
           },
           "outcomeIds": [
             "SEF5-O7"
@@ -318,8 +450,30 @@
       "number": 3,
       "title": "Responsibilities, Contracts and Behavior-Preserving Refactoring",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.13. Follow a compatibility change through a real replaceable dependency.",
+      "gap": "Still need a first explanation for 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.10, 3.11, 3.13. Follow a compatibility change through a real replaceable dependency.",
       "resources": [
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Help"
+            ]
+          },
+          "purpose": "Reference. List one public input and its observable result before opening the implementation. Trace responsibility back to a module.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Map the existing CLI before changing it** — Inspect real parser, domain and persistence calls/imports, then describe each component's responsibility in an accessible text dependency table."
+          },
+          "outcomeIds": [
+            "SEF5-O5"
+          ],
+          "assessmentIds": [
+            "SEF5-AS3"
+          ]
+        },
         {
           "resource": "R157",
           "role": "reference",
@@ -351,11 +505,77 @@
               "Unit Testing, Test via Public APIs"
             ]
           },
+          "purpose": "Reference. Compare what the two tests know about internal calls. Identify the assumption that makes one brittle.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Information hiding and dependency direction** — Detect domain logic unnecessarily coupled to argument parsing or JSON representation; distinguish one useful interface from a circular or needlessly abstract dependency."
+          },
+          "outcomeIds": [
+            "SEF5-O13"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complexity"
+            ]
+          },
+          "purpose": "Reference. Identify a responsibility that a plain function can handle. Check whether adding another object makes the caller’s job clearer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Functions, objects and proportionate composition** — Compare a direct function-oriented design with a narrow composed-object alternative without adding inheritance or patterns merely for style."
+          },
+          "outcomeIds": [
+            "SEF5-O13"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "B11",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unit Testing, Test via Public APIs"
+            ]
+          },
           "purpose": "Reference. Compare the transaction examples in prose. Identify a promise callers can check without reading the implementation.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Explicit API and trust-boundary contracts** — Specify valid/invalid inputs, preconditions, invariants, return values, exceptions, error messages, side effects and mutation ownership, distinguishing runtime checks from mere type annotations."
+          },
+          "outcomeIds": [
+            "SEF5-O14"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "R227",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic policy for backwards compatibility"
+            ]
+          },
+          "purpose": "Reference. Compare a documented public behavior with an internal detail. Check the project’s storage format separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Storage and CLI compatibility** — Trace data from the command through validation and persistent JSON, stating the error/exit/file format guarantees and when an intentional breaking change needs a version or migration decision."
           },
           "outcomeIds": [
             "SEF5-O14"
@@ -384,6 +604,72 @@
           ],
           "assessmentIds": [
             "SEF5-AS3"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Reference. Trace one changed call into its surrounding code before deciding which other callers might be affected.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Investigate an unfamiliar local dependency** — Read permitted documentation, inspect actual call sites, trace the public contract and dependency boundary, predict change impact and run independent characterization tests before editing."
+          },
+          "outcomeIds": [
+            "SEF5-O5"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "R227",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Making incompatible changes"
+            ]
+          },
+          "purpose": "Start here. Trace one warning through the proposed change process. Separate the example timeline from the policy you must actually follow.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Deprecation and compatible migration** — Distinguish a documented deprecated interface from removal, compare a supported replacement and justified temporary retention, make a focused migration and verify valid/invalid and side-effect behavior against the version contract without relying on warning suppression."
+          },
+          "outcomeIds": [
+            "SEF5-O14"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "R223",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mock Patching Methods"
+            ]
+          },
+          "purpose": "Reference. Find the dependency being replaced. Distinguish a test substitution from a stable production interface.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**A real replaceable dependency seam** — Exercise a small in-memory test double or fake adapter for isolated domain behavior but verify the production file adapter with a real subprocess and a malformed-state fixture; explain how a fake-only pass can conceal broken wiring."
+          },
+          "outcomeIds": [
+            "SEF5-O13"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
           ]
         },
         {
@@ -429,6 +715,28 @@
           "assessmentIds": [
             "SEF5-AS3"
           ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Reference. Record one cost of the alternative you prefer. Identify evidence that could reverse the choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 13,
+            "title": "**Defend the design trade-off** — Compare the chosen boundary with the viable simpler design, citing actual behavior, side-effect and compatibility evidence rather than a generic “clean code” claim."
+          },
+          "outcomeIds": [
+            "SEF5-O13"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
         }
       ]
     },
@@ -436,8 +744,52 @@
       "number": 4,
       "title": "Reproducible Quality Gates and CI Trust Boundaries",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7. Demonstrate a local check that rejects a bad revision without hosted CI.",
+      "gap": "Still need a first explanation for 4.2, 4.3, 4.4, 4.5, 4.6, 4.7. Demonstrate a local check that rejects a bad revision without hosted CI.",
       "resources": [
+        {
+          "resource": "B11",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Overview, The Limits of Automated Testing"
+            ]
+          },
+          "purpose": "Start here. Identify a property automated tests cannot settle. Narrow the claim to a behavior a particular check can observe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Define a bounded quality claim** — Select specific required tests and a deterministic syntax, format or static check, stating which failure classes they can observe and what remains unproven."
+          },
+          "outcomeIds": [
+            "SEF5-O12"
+          ],
+          "assessmentIds": [
+            "SEF5-AS5"
+          ]
+        },
+        {
+          "resource": "R130",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Discovery"
+            ]
+          },
+          "purpose": "Reference. Read the first discovery command and identify the test directory and pattern. Include other local gates separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**One local quality entry point** — Implement a versioned `quality` command whose final status reflects every required stage, not a trailing successful echo or a skipped failure."
+          },
+          "outcomeIds": [
+            "SEF5-O8"
+          ],
+          "assessmentIds": [
+            "SEF5-AS5"
+          ]
+        },
         {
           "resource": "R196",
           "role": "reference",
@@ -452,6 +804,28 @@
           "lesson": {
             "number": 3,
             "title": "**Clean checkout and dependency control** — Reproduce supported Python/tool versions and setup from a fresh local copy using standard-library tools or documented pinned optional dependencies."
+          },
+          "outcomeIds": [
+            "SEF5-O8"
+          ],
+          "assessmentIds": [
+            "SEF5-AS5"
+          ]
+        },
+        {
+          "resource": "B10",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.3 Viewing the Commit History"
+            ]
+          },
+          "purpose": "Reference. Locate the two revisions in a local history. Keep the failing observation distinct from its repair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Separate failing revisions** — Inject a test assertion failure and a source/static-check violation independently; verify both yield red local results before documenting the corrected green gate."
           },
           "outcomeIds": [
             "SEF5-O8"
@@ -503,6 +877,28 @@
           "assessmentIds": [
             "SEF5-AS5"
           ]
+        },
+        {
+          "resource": "R196",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Explanations"
+            ]
+          },
+          "purpose": "Reference. List the environment details another reader needs before replaying your check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Repeatable handoff evidence** — Record the exact commands, environment, checks, status and remaining platform limits so another reviewer can independently reproduce the quality-gate claim."
+          },
+          "outcomeIds": [
+            "SEF5-O8"
+          ],
+          "assessmentIds": [
+            "SEF5-AS5"
+          ]
         }
       ]
     },
@@ -510,8 +906,30 @@
       "number": 5,
       "title": "Quality, Accessible Review and Maintainer Handoff",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.1, 5.3, 5.5, 5.7, 5.8. Compare an observed quality issue with a stylistic preference.",
+      "gap": "Still need a first explanation for 5.3, 5.5, 5.8. Compare an observed quality issue with a stylistic preference.",
       "resources": [
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design, Functionality and Complexity"
+            ]
+          },
+          "purpose": "Start here. Compare two questions a reviewer might ask about the same patch. Find a design concern that a passing test cannot answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Quality is multidimensional** — Relate correctness, maintainability, reliability, error clarity, portability, security and accessible documentation to this actual CLI without reducing quality to a score."
+          },
+          "outcomeIds": [
+            "SEF5-O15"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
         {
           "resource": "R157",
           "role": "reference",
@@ -529,6 +947,28 @@
           },
           "outcomeIds": [
             "SEF5-O10"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and Consequences"
+            ]
+          },
+          "purpose": "Reference. Name the constraint driving an alternative and the cost of choosing it. Compare with the same constraint for the other option.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Compare credible design alternatives** — Evaluate a simple direct implementation and a narrow abstraction against real change cost, failure risk and maintainability instead of maximizing indirection."
+          },
+          "outcomeIds": [
+            "SEF5-O15"
           ],
           "assessmentIds": [
             "SEF5-AS9"
@@ -599,6 +1039,28 @@
           "assessmentIds": [
             "SEF5-AS9"
           ]
+        },
+        {
+          "resource": "R240",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Semantic Versioning Specification, rules 6 to 8"
+            ]
+          },
+          "purpose": "Reference. Compare a compatible addition with a breaking change. Check the actual rollback path separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Compatibility, rollback and honest limitations** — Explain the effects of an interface/error/storage change on users and downstream code, a credible reversible plan and the limits of metrics, automated tests and reviewers."
+          },
+          "outcomeIds": [
+            "SEF5-O15"
+          ],
+          "assessmentIds": [
+            "SEF5-AS9"
+          ]
         }
       ]
     },
@@ -606,7 +1068,7 @@
       "number": 6,
       "title": "Integrated CLI Delivery and Independent Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7. Show a clean handoff with distinct author and reviewer evidence.",
+      "gap": "Still need a first explanation for 6.2, 6.3, 6.4, 6.5. Show a clean handoff with distinct author and reviewer evidence.",
       "resources": [
         {
           "resource": "R161",
@@ -625,6 +1087,50 @@
           },
           "outcomeIds": [
             "SEF5-O3"
+          ],
+          "assessmentIds": [
+            "SEF5-AS6"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design and Tests"
+            ]
+          },
+          "purpose": "Reference. Pair one changed responsibility with one observable regression check. Review remaining dependencies separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Close design and regression gaps** — Recheck actual component responsibility, runtime validation, adapter boundaries, test isolation and a meaningful seeded defect rejected by both appropriate tests."
+          },
+          "outcomeIds": [
+            "SEF5-O5"
+          ],
+          "assessmentIds": [
+            "SEF5-AS6"
+          ]
+        },
+        {
+          "resource": "R130",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Discovery"
+            ]
+          },
+          "purpose": "Reference. Compare a clean run with the test set expected from the manifest. Check the remaining quality gates independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reproduce real quality gates** — Execute the clean-checkout local gate, retain both intentionally red and corrected green evidence and label unexecuted hosted CI as a reviewed configuration only."
+          },
+          "outcomeIds": [
+            "SEF5-O8"
           ],
           "assessmentIds": [
             "SEF5-AS6"

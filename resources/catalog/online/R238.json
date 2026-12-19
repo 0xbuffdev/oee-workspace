@@ -1,0 +1,15 @@
+{
+  "id": "R238",
+  "kind": "documentation",
+  "title": "ProbabilityCourse, Bayes’ Rule",
+  "access": {
+    "mode": "free",
+    "url": "https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php",
+    "notes": "Review conditional probability first. The marble example refers back to Example 1.24."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

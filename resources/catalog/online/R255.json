@@ -1,0 +1,15 @@
+{
+  "id": "R255",
+  "kind": "documentation",
+  "title": "GitHub Docs, Repository contribution guidelines",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+    "notes": "Read about locating project rules. No repository change or GitHub account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

@@ -16,7 +16,7 @@
       "number": 1,
       "title": "POSIX Resource Model, Descriptors and Reliable Byte I/O",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.2, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12. Show descriptor reuse and shared offsets in a bounded example.",
+      "gap": "Still need a first explanation for 1.2, 1.6, 1.8, 1.9, 1.11. Show descriptor reuse and shared offsets in a bounded example.",
       "resources": [
         {
           "resource": "R188",
@@ -151,6 +151,28 @@
           ]
         },
         {
+          "resource": "R204",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, dup and dup2"
+            ]
+          },
+          "purpose": "Start here. Draw two descriptors pointing to one open description. Trace an offset change through either name.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**dup, dup2 and shared offsets** — Predict a known file's offsets after duplication and bounded redirection, and validate observed bytes and offsets independently without touching real user files."
+          },
+          "outcomeIds": [
+            "SEF7-O2"
+          ],
+          "assessmentIds": [
+            "SEF7-AS1"
+          ]
+        },
+        {
           "resource": "R171",
           "role": "reference",
           "part": {
@@ -193,6 +215,50 @@
           "assessmentIds": [
             "SEF7-AS1"
           ]
+        },
+        {
+          "resource": "R205",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NOTES, dealing with error returns"
+            ]
+          },
+          "purpose": "Start here. Compare a failed close with a failed open. Identify why retrying can affect a reused descriptor on Linux. Check the local platform separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**close, EINTR and descriptor reuse** — Explain the documented Linux/POSIX.1-2024 distinction for close interrupted by a signal and why blindly retrying a descriptor number can close an unrelated reused handle."
+          },
+          "outcomeIds": [
+            "SEF7-O2"
+          ],
+          "assessmentIds": [
+            "SEF7-AS1"
+          ]
+        },
+        {
+          "resource": "R172",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE and ERRORS"
+            ]
+          },
+          "purpose": "Reference. Construct a small table for a short success, end of input and a failure. Track resource cleanup in a separate column.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Owned failure and oracle cases** — Test clean, empty, short, interrupted, failed-open and invalid-target paths with independent expected bytes, flags, errors and a preserved sentinel."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS1"
+          ]
         }
       ]
     },
@@ -200,7 +266,7 @@
       "number": 2,
       "title": "Fork, Exec, Signals and Owned Child Lifecycles",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.3, 2.4, 2.5, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12. Separate launch failure from ordinary child exit and bound the wait.",
+      "gap": "Still need a first explanation for 2.3, 2.4, 2.5, 2.7, 2.8, 2.9, 2.10, 2.12. Separate launch failure from ordinary child exit and bound the wait.",
       "resources": [
         {
           "resource": "B52",
@@ -263,6 +329,50 @@
           },
           "outcomeIds": [
             "SEF7-O15"
+          ],
+          "assessmentIds": [
+            "SEF7-AS8"
+          ]
+        },
+        {
+          "resource": "R206",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE"
+            ]
+          },
+          "purpose": "Reference. Label the child, parent and failure returns on paper before adding an exec step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Bounded fork and exec setup** — Launch only fixed local child fixtures from a single-threaded process, handle fork failure and avoid executing untrusted shell input."
+          },
+          "outcomeIds": [
+            "SEF7-O3"
+          ],
+          "assessmentIds": [
+            "SEF7-AS8"
+          ]
+        },
+        {
+          "resource": "R173",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "WIFEXITED and WEXITSTATUS"
+            ]
+          },
+          "purpose": "Reference. Identify what a numeric exit value establishes and what remains unknown about the launch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Exec failure versus normal exit 127** — Use a close-on-exec error pipe to distinguish exec failure from a genuine program deliberately exiting with code 127."
+          },
+          "outcomeIds": [
+            "SEF7-O3"
           ],
           "assessmentIds": [
             "SEF7-AS8"
@@ -335,6 +445,28 @@
           ]
         },
         {
+          "resource": "R206",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE"
+            ]
+          },
+          "purpose": "Reference. Find the value the parent receives on success. Check child ownership and lifetime separately before any interaction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Verified owned-child signalling** — Target only a child this test started, and explain why a stored PID alone is not a general capability against concurrent PID reuse."
+          },
+          "outcomeIds": [
+            "SEF7-O4"
+          ],
+          "assessmentIds": [
+            "SEF7-AS8"
+          ]
+        },
+        {
           "resource": "R173",
           "role": "reference",
           "part": {
@@ -355,6 +487,50 @@
           "assessmentIds": [
             "SEF7-AS8"
           ]
+        },
+        {
+          "resource": "R206",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, multithreaded processes"
+            ]
+          },
+          "purpose": "Start here. Read the restriction on the child between fork and exec. Identify why the usual helper functions may be unavailable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Multithreaded-fork caveat and bounded environment** — Describe why arbitrary library calls in the child of a multithreaded parent are risky, without making multithreaded process supervision a new SEF prerequisite."
+          },
+          "outcomeIds": [
+            "SEF7-O3"
+          ],
+          "assessmentIds": [
+            "SEF7-AS8"
+          ]
+        },
+        {
+          "resource": "R173",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE"
+            ]
+          },
+          "purpose": "Reference. Separate no state change from an observed termination and an error. Predict which child still needs attention.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**Independent lifecycle fault matrix** — Compare intended output and child status for success, missing exec target, exit 127, controlled signal termination and timeout, then repair one lifecycle error."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS8"
+          ]
         }
       ]
     },
@@ -362,7 +538,7 @@
       "number": 3,
       "title": "Filesystem Identity, Permissions and Race-Aware Directory Traversal",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10. Check disappearing entries in a disposable tree without trusting prior lookup.",
+      "gap": "Still need a first explanation for 3.4, 3.6, 3.7, 3.8, 3.9, 3.10. Check disappearing entries in a disposable tree without trusting prior lookup.",
       "resources": [
         {
           "resource": "R174",
@@ -409,6 +585,28 @@
           ]
         },
         {
+          "resource": "R171",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rationale for openat"
+            ]
+          },
+          "purpose": "Start here. Trace the example of a directory changing between two lookups. Mark the step where the earlier observation expires.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Replace-after-check counterexample** — Change a fixture name after metadata inspection and show why the previously checked pathname cannot authenticate a later open, while fstat identifies an already-opened object."
+          },
+          "outcomeIds": [
+            "SEF7-O5"
+          ],
+          "assessmentIds": [
+            "SEF7-AS3"
+          ]
+        },
+        {
           "resource": "B4",
           "role": "reference",
           "part": {
@@ -422,6 +620,28 @@
           "lesson": {
             "number": 4,
             "title": "**Owned DIR streams and readdir errors** — Acquire opendir/closedir handles and set errno before readdir to distinguish end-of-directory from errors without assuming stable enumeration order."
+          },
+          "outcomeIds": [
+            "SEF7-O6"
+          ],
+          "assessmentIds": [
+            "SEF7-AS3"
+          ]
+        },
+        {
+          "resource": "R207",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION and NOTES"
+            ]
+          },
+          "purpose": "Start here. Find the unknown file type case and the warning about ordering. Compare a sorted list with the returned sequence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Deterministic listing and entry types** — Use a declared stable sorting policy for names; do not trust optional dirent.d_type hints as universally populated metadata."
           },
           "outcomeIds": [
             "SEF7-O6"
@@ -473,6 +693,72 @@
           "assessmentIds": [
             "SEF7-AS3"
           ]
+        },
+        {
+          "resource": "R174",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ERRORS"
+            ]
+          },
+          "purpose": "Reference. Contrast a missing component with a search permission failure. Keep the diagnostic tied to the specific operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Disappearing entries and denied access** — Handle deletion/rename between readdir and inspection; report missing, empty or unsupported permission-denial cases honestly."
+          },
+          "outcomeIds": [
+            "SEF7-O6"
+          ],
+          "assessmentIds": [
+            "SEF7-AS3"
+          ]
+        },
+        {
+          "resource": "R171",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rationale for openat"
+            ]
+          },
+          "purpose": "Reference. Trace the directory handle across a rename. Identify which later name lookup remains vulnerable to change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Bounded tree walk and TOCTOU limits** — Limit entries/depth, avoid symlink cycles and explain why string-prefix tests or check-then-open logic are not a hostile concurrent-filesystem security proof against time-of-check/time-of-use (TOCTOU) replacement."
+          },
+          "outcomeIds": [
+            "SEF7-O6"
+          ],
+          "assessmentIds": [
+            "SEF7-AS3"
+          ]
+        },
+        {
+          "resource": "R174",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, stat and lstat"
+            ]
+          },
+          "purpose": "Reference. Write down the expected identities for a link and its target before observing either. Check cleanup separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Independent metadata and cleanup evidence** — Compare a hand-built manifest with exact type/size/link observations and verify all directory handles close while unrelated sentinel bytes stay unchanged."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS3"
+          ]
         }
       ]
     },
@@ -480,7 +766,7 @@
       "number": 4,
       "title": "Pipe Inheritance, EOF and Bounded Coordination",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.4, 4.5, 4.6, 4.7, 4.8, 4.11, 4.12. Trace leaked writers and limited progress without leaving processes running.",
+      "gap": "Still need a first explanation for 4.4, 4.5, 4.6, 4.7, 4.8, 4.11. Trace leaked writers and limited progress without leaving processes running.",
       "resources": [
         {
           "resource": "R176",
@@ -615,6 +901,50 @@
           ]
         },
         {
+          "resource": "R176",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I/O on pipes and FIFOs"
+            ]
+          },
+          "purpose": "Reference. Draw a forgotten writer in the parent. Cross it out and predict the first point EOF can be observed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Injected writer-leak failure** — Retain one extra pipe write descriptor in a fault fixture, observe a bounded missing-EOF failure and correct the exact closure invariant."
+          },
+          "outcomeIds": [
+            "SEF7-O7"
+          ],
+          "assessmentIds": [
+            "SEF7-AS9"
+          ]
+        },
+        {
+          "resource": "R176",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I/O on pipes and FIFOs"
+            ]
+          },
+          "purpose": "Reference. Compare the last writer closing with one writer remaining. Bound a test before attempting any blocking operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Independent IPC acceptance matrix** — Verify normal bytes, empty production, early consumer close, unavailable child and cleanup against separately predicted output, error and status results."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS9"
+          ]
+        },
+        {
           "resource": "B4",
           "role": "reference",
           "part": {
@@ -679,6 +1009,28 @@
           "assessmentIds": [
             "SEF7-AS9"
           ]
+        },
+        {
+          "resource": "B4",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter 32 Concurrency Bugs, Deadlock Bugs"
+            ]
+          },
+          "purpose": "Start here. Draw the two resources held in opposite orders. Identify the circular wait before reading the prevention techniques.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 12,
+            "title": "**Deadlock, starvation and bounded progress** — Trace a two-lock wait-for cycle and a separate starvation schedule, justify consistent acquisition order and identify assumptions; distinguish mutual exclusion from nonblocking readiness and finite observation from a general progress guarantee."
+          },
+          "outcomeIds": [
+            "SEF7-O16"
+          ],
+          "assessmentIds": [
+            "SEF7-AS9"
+          ]
         }
       ]
     },
@@ -686,7 +1038,7 @@
       "number": 5,
       "title": "Layered Network Foundations, Loopback Transport and Explicit Framing",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.3, 5.5, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12. Test fragmented messages and explain routing on paper.",
+      "gap": "Still need a first explanation for 5.5, 5.7, 5.8, 5.10, 5.11. Test fragmented messages and explain routing on paper.",
       "resources": [
         {
           "resource": "B53",
@@ -724,6 +1076,28 @@
           "lesson": {
             "number": 2,
             "title": "**IPv4, IPv6 and prefix membership** — Work bounded prefix cases, distinguish loopback and ordinary interface addresses, and separate IP addresses from transport ports."
+          },
+          "outcomeIds": [
+            "SEF7-O17"
+          ],
+          "assessmentIds": [
+            "SEF7-AS10"
+          ]
+        },
+        {
+          "resource": "R247",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 5, longest match"
+            ]
+          },
+          "purpose": "Start here. Compare two matching prefixes of different lengths on paper. Identify the more specific route.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Forwarding and longest-prefix selection** — Use a supplied simplified route table to derive on-link, gateway, more-specific, default and no-route decisions; distinguish route selection from actual reachability without changing host routes."
           },
           "outcomeIds": [
             "SEF7-O17"
@@ -843,6 +1217,72 @@
           ]
         },
         {
+          "resource": "R209",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE and ERRORS"
+            ]
+          },
+          "purpose": "Start here. Compare zero from an orderly stream shutdown with an interrupted call. Keep the send path separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**EOF, EINTR and broken send failures** — Distinguish clean EOF after a frame from premature header/body EOF, connection failure and EPIPE, documenting a safe SIGPIPE policy."
+          },
+          "outcomeIds": [
+            "SEF7-O8"
+          ],
+          "assessmentIds": [
+            "SEF7-AS10"
+          ]
+        },
+        {
+          "resource": "R177",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, timeout"
+            ]
+          },
+          "purpose": "Reference. Find the timeout unit and the return for an expired wait. Account for subsequent operations separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Bounded blocking waits** — Use supported socket or enclosing-harness deadlines for accept/connect/read/write rather than presuming an idle peer will unblock itself."
+          },
+          "outcomeIds": [
+            "SEF7-O8"
+          ],
+          "assessmentIds": [
+            "SEF7-AS10"
+          ]
+        },
+        {
+          "resource": "B53",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6 Son of Data Encapsulation"
+            ]
+          },
+          "purpose": "Reference. Compare announced and available lengths on paper. Use the published local limits before accepting input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Invalid and hostile-shaped local inputs** — Test over-4096 length, malformed/incomplete header, truncated body, empty payload by policy and refused loopback connection without any external host."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS10"
+          ]
+        },
+        {
           "resource": "B53",
           "role": "reference",
           "part": {
@@ -870,7 +1310,7 @@
       "number": 6,
       "title": "Nonblocking Poll, Frame State and Monotonic Deadlines",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10. Trace one monotonic deadline across repeated readiness events.",
+      "gap": "Still need a first explanation for 6.3, 6.4, 6.6, 6.7, 6.8, 6.9. Trace one monotonic deadline across repeated readiness events.",
       "resources": [
         {
           "resource": "B53",
@@ -961,6 +1401,28 @@
           ]
         },
         {
+          "resource": "R208",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CLOCK_MONOTONIC"
+            ]
+          },
+          "purpose": "Start here. Compare elapsed time with wall time. Mark one fixed end point and subtract the current reading after each wake-up.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**A single CLOCK_MONOTONIC deadline** — Compute remaining time after each fragment and interrupted poll without restarting the original end-to-end deadline."
+          },
+          "outcomeIds": [
+            "SEF7-O9"
+          ],
+          "assessmentIds": [
+            "SEF7-AS6"
+          ]
+        },
+        {
           "resource": "R177",
           "role": "reference",
           "part": {
@@ -1003,6 +1465,50 @@
           "assessmentIds": [
             "SEF7-AS6"
           ]
+        },
+        {
+          "resource": "R177",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, timeout"
+            ]
+          },
+          "purpose": "Reference. Contrast elapsed time with readiness. Sketch a split header arriving before the deadline and a second piece arriving after it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Independent timeout and fragmentation tests** — Exercise a four-part header, multi-part body, valid repeat, oversized frame, early close, idle peer and injected EINTR/would-block against predicted results."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS6"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Show me how to show myself"
+            ]
+          },
+          "purpose": "Reference. Write a timing-independent description of the event order that exposes the fault. Preserve the actual timing separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Repair a state or deadline bug** — Capture a seeded offset/timer regression, correct it and verify both payload bytes and cleanup with a new unfamiliar case."
+          },
+          "outcomeIds": [
+            "SEF7-O9"
+          ],
+          "assessmentIds": [
+            "SEF7-AS6"
+          ]
         }
       ]
     },
@@ -1010,8 +1516,30 @@
       "number": 7,
       "title": "Integrated Unix Utility, Resource Faults and Independent Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9. Compare real and simulated failures in a complete resource ledger.",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8. Compare real and simulated failures in a complete resource ledger.",
       "resources": [
+        {
+          "resource": "R151",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Help"
+            ]
+          },
+          "purpose": "Reference. Check that another reader can identify the required environment and the supported operations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Real command and environment contracts** — Specify accepted inputs, statuses, file/process/network boundaries, compiler/Make setup and what evidence a fresh nonprivileged checkout can reproduce."
+          },
+          "outcomeIds": [
+            "SEF7-O13"
+          ],
+          "assessmentIds": [
+            "SEF7-AS7"
+          ]
+        },
         {
           "resource": "R171",
           "role": "reference",
@@ -1029,6 +1557,94 @@
           },
           "outcomeIds": [
             "SEF7-O11"
+          ],
+          "assessmentIds": [
+            "SEF7-AS7"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Reference. Trace how a second failure can mask the first. Keep independent expectations for each interface.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent cross-interface fault fixtures** — Exercise missing/dangling files, failed exec, signal exit, writer-leak EOF, truncated/oversized frame and finite deadline against known byte/status/identity oracles."
+          },
+          "outcomeIds": [
+            "SEF7-O12"
+          ],
+          "assessmentIds": [
+            "SEF7-AS7"
+          ]
+        },
+        {
+          "resource": "R205",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NOTES, handling close errors"
+            ]
+          },
+          "purpose": "Reference. Record which resource was acquired and which release was attempted. Check unrelated state independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Controlled cleanup and unaffected state** — Verify valid owned-resource cleanup after normal and error paths, reaping test children and preserving an unrelated fixture sentinel, with honest PID/path race limits."
+          },
+          "outcomeIds": [
+            "SEF7-O11"
+          ],
+          "assessmentIds": [
+            "SEF7-AS7"
+          ]
+        },
+        {
+          "resource": "R188",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, library wrappers"
+            ]
+          },
+          "purpose": "Reference. Identify the difference between a library call and evidence of a kernel event in an actual trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Trace provenance and portability** — Label in-process return/errno logs, wrapper-injected failures and actual optional syscall traces separately, recording standards edition, compiler and libc versions."
+          },
+          "outcomeIds": [
+            "SEF7-O14"
+          ],
+          "assessmentIds": [
+            "SEF7-AS7"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Works for me. So what goes wrong?"
+            ]
+          },
+          "purpose": "Reference. Separate a reproducible observation from a suspected cause before locating the source line.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Source-located unfamiliar defect repair** — Reproduce one new error, identify which owner/state/return contract it violates, repair it and retain a failing-before/green-after regression."
+          },
+          "outcomeIds": [
+            "SEF7-O14"
           ],
           "assessmentIds": [
             "SEF7-AS7"

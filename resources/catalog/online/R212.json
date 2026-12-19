@@ -1,0 +1,15 @@
+{
+  "id": "R212",
+  "kind": "documentation",
+  "title": "Linux manual, malloc(3)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man3/malloc.3.html",
+    "notes": "Look up allocation size and overflow. Platform-dependent zero sizes need separate review."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

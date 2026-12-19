@@ -1,0 +1,15 @@
+{
+  "id": "R230",
+  "kind": "documentation",
+  "title": "Computer Science Field Guide, Complexity and Tractability, The whole story",
+  "access": {
+    "mode": "free",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/complexity-and-tractability/the-whole-story/",
+    "notes": "A conceptual comparison. Check the formal reduction argument independently."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

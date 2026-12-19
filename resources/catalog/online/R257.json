@@ -1,0 +1,15 @@
+{
+  "id": "R257",
+  "kind": "documentation",
+  "title": "Python 3.11, dataclasses",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/dataclasses.html",
+    "notes": "Read the short Python example as a comparison. A class is optional and type annotations alone do not validate data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

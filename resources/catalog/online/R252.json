@@ -1,0 +1,15 @@
+{
+  "id": "R252",
+  "kind": "documentation",
+  "title": "ShellCheck SC2035, leading dashes",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2035",
+    "notes": "Read the two forms side by side. No ShellCheck install or file changes are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF3. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

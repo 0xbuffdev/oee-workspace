@@ -1,0 +1,15 @@
+{
+  "id": "R228",
+  "kind": "documentation",
+  "title": "Python 3.11, Sorting HOW TO",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/howto/sorting.html",
+    "notes": "Compare records with equal keys. Use the example for reasoning only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF4. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

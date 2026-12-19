@@ -1,0 +1,15 @@
+{
+  "id": "R241",
+  "kind": "documentation",
+  "title": "SQLite, Atomic Commit",
+  "access": {
+    "mode": "free",
+    "url": "https://www.sqlite.org/atomiccommit.html",
+    "notes": "A worked comparison for a database journal. It makes different assumptions than a single file replacement."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

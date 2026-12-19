@@ -1,0 +1,15 @@
+{
+  "id": "R251",
+  "kind": "documentation",
+  "title": "GDB manual, Continuing and Stepping",
+  "access": {
+    "mode": "free",
+    "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Continuing-and-Stepping.html",
+    "notes": "Read the comparison as text. A live session needs a local debugger and a safe program."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

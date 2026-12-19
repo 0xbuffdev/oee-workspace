@@ -1,0 +1,15 @@
+{
+  "id": "R245",
+  "kind": "documentation",
+  "title": "Python 3.11, hmac",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/hmac.html",
+    "notes": "Use standard library documentation with synthetic data only. It covers message authentication."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

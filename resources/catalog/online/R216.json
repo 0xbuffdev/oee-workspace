@@ -1,0 +1,15 @@
+{
+  "id": "R216",
+  "kind": "documentation",
+  "title": "OpenStax, Calculus Volume 3, 4.6",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+    "notes": "Read the vector formula with a known dot product. Verify diagram alternatives."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

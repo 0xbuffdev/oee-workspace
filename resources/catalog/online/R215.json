@@ -1,0 +1,15 @@
+{
+  "id": "R215",
+  "kind": "documentation",
+  "title": "OpenStax, Calculus Volume 3, 4.3",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives",
+    "notes": "Follow the symbolic example on paper. Skip the interactive plot."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF8. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

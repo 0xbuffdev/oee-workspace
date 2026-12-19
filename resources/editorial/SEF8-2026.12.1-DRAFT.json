@@ -16,7 +16,7 @@
       "number": 1,
       "title": "Functions, Domains and Limits for Numerical Reasoning",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.5, 1.7. Justify a limit using algebra as well as a table.",
+      "gap": "Still need a first explanation for 1.7. Justify a limit using algebra as well as a table.",
       "resources": [
         {
           "resource": "R162",
@@ -98,6 +98,28 @@
           "lesson": {
             "number": 4,
             "title": "**Exponential growth and logarithms** — Apply exponent laws and inverse logarithm relationships with correct positive-argument restrictions, and distinguish a mathematical inverse from blindly reversing floating-point code."
+          },
+          "outcomeIds": [
+            "SEF8-O19"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R165",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tangent lines, secant slopes"
+            ]
+          },
+          "purpose": "Start here. Read two points from the example. Compute the change in height divided by the change in input before taking a limit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Graphs, secants and rates** — Calculate coordinates and finite secant slopes for a simple function. Explain what the observed rate tells us and why a rate measured over an interval is not automatically a derivative at a point."
           },
           "outcomeIds": [
             "SEF8-O19"
@@ -355,6 +377,28 @@
           "assessmentIds": [
             "SEF8-AS3"
           ]
+        },
+        {
+          "resource": "B49",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.1 Systems of Linear Equations"
+            ]
+          },
+          "purpose": "Reference. Substitute the proposed solution in each equation. Compare the exact residual with what rounding could change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Exact versus approximate linear-system checks** — Use small `fractions.Fraction` examples and labeled float approximations to show how rounding or input perturbation can affect a computed answer; state a justified tolerance rather than assuming numerical agreement proves uniqueness."
+          },
+          "outcomeIds": [
+            "SEF8-O7"
+          ],
+          "assessmentIds": [
+            "SEF8-AS3"
+          ]
         }
       ]
     },
@@ -362,7 +406,7 @@
       "number": 3,
       "title": "Probability, Random Variables and Descriptive Statistics",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.4, 3.5, 3.8. Work a small conditional probability problem with base rates and exact counts.",
+      "gap": "Still need a first explanation for 3.8. Work a small conditional probability problem with base rates and exact counts.",
       "resources": [
         {
           "resource": "R167",
@@ -431,6 +475,50 @@
           ]
         },
         {
+          "resource": "R238",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.4.3 Marble and bag example"
+            ]
+          },
+          "purpose": "Start here. Return to Example 1.24 for the bag proportions. Compare the chance of selecting the first bag before and after observing red.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Bayes' rule and base rates** — Derive a posterior from prevalence, sensitivity and false-positive rates using a joint-probability table, then challenge a tempting base-rate fallacy."
+          },
+          "outcomeIds": [
+            "SEF8-O8"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "R217",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Probability distribution function"
+            ]
+          },
+          "purpose": "Start here. List the distinct possible values and check that their probabilities total one. Compare with the first table.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Discrete random variables and distributions** — Construct a probability mass function on finite outcomes, validate support and total mass, and distinguish an outcome from the probability assigned to it."
+          },
+          "outcomeIds": [
+            "SEF8-O9"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
           "resource": "R193",
           "role": "reference",
           "part": {
@@ -469,6 +557,28 @@
           },
           "outcomeIds": [
             "SEF8-O9"
+          ],
+          "assessmentIds": [
+            "SEF8-AS4"
+          ]
+        },
+        {
+          "resource": "R219",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "random.Random and seed"
+            ]
+          },
+          "purpose": "Reference. Separate the two draws in a small simulation. Record the generator state needed to replay it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Reproducible two-stage simulation** — Model a conditional synthetic test using explicit draws, a seed and a recorded contingency table; compare empirical frequencies with analytic probabilities without demanding exact equality across random trials."
+          },
+          "outcomeIds": [
+            "SEF8-O14"
           ],
           "assessmentIds": [
             "SEF8-AS4"
@@ -554,6 +664,28 @@
           "part": {
             "type": "topics",
             "titles": [
+              "16 Inference for a single proportion"
+            ]
+          },
+          "purpose": "Reference. Inspect the success and failure conditions. Test whether a sample with zero successes meets them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Coverage and boundary failures** — Simulate repeated independent samples and count how often a declared interval procedure covers the known probability; investigate extreme proportions or tiny samples where the normal approximation can be misleading."
+          },
+          "outcomeIds": [
+            "SEF8-O10"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
               "11 Hypothesis testing with randomization"
             ]
           },
@@ -591,6 +723,28 @@
           "assessmentIds": [
             "SEF8-AS6"
           ]
+        },
+        {
+          "resource": "B50",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "15 Applications, Foundations"
+            ]
+          },
+          "purpose": "Reference. Find a population, a statistic and the uncertainty reported in the example. Check what the sample cannot establish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**An inspectable inference report** — State the estimand, sampling process, approximation, seed, known bias, observed counts, interval/p-value interpretation and limits in an unfamiliar synthetic case with independent review."
+          },
+          "outcomeIds": [
+            "SEF8-O18"
+          ],
+          "assessmentIds": [
+            "SEF8-AS6"
+          ]
         }
       ]
     },
@@ -598,7 +752,7 @@
       "number": 5,
       "title": "Analytic Calculus and Continuous Accumulation",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.2, 5.4, 5.5, 5.7, 5.8. Add a worked partial derivative, gradient and continuous density example.",
+      "gap": "Still need a first explanation for 5.7. Add a worked partial derivative, gradient and continuous density example.",
       "resources": [
         {
           "resource": "R165",
@@ -623,6 +777,28 @@
           ]
         },
         {
+          "resource": "R214",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Power Rule"
+            ]
+          },
+          "purpose": "Start here. Read the first monomial example. Compare the change in exponent with the new coefficient before applying the rule again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Derivative rules and justified substitutions** — Differentiate elementary polynomials and exponential functions and check answers with explicit analytic identities and valid domains."
+          },
+          "outcomeIds": [
+            "SEF8-O11"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
           "resource": "R191",
           "role": "reference",
           "part": {
@@ -636,6 +812,50 @@
           "lesson": {
             "number": 3,
             "title": "**Chain rule and composed functions** — Derive the derivative of a meaningful composition, distinguish inner and outer changes, and locate an error in a plausible but incorrect chain-rule step."
+          },
+          "outcomeIds": [
+            "SEF8-O11"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R215",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Calculating partial derivatives"
+            ]
+          },
+          "purpose": "Start here. Hold the second input fixed and follow the first derivative. Swap the roles and compare the two expressions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Partial derivatives and gradients** — Hold the other variable constant when differentiating a two-variable function, compute a gradient and interpret its components as local rates in the input directions."
+          },
+          "outcomeIds": [
+            "SEF8-O11"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
+        },
+        {
+          "resource": "R216",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The gradient and directional derivatives"
+            ]
+          },
+          "purpose": "Start here. Compare the gradient with a unit direction using the dot product. Check which direction gives the largest change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Directional change and gradient meaning** — Use a small two-variable example to connect a gradient with a first-order change and a steepest-ascent direction in Euclidean coordinates, not a blanket claim of global optimization."
           },
           "outcomeIds": [
             "SEF8-O11"
@@ -687,6 +907,28 @@
           "assessmentIds": [
             "SEF8-AS9"
           ]
+        },
+        {
+          "resource": "R218",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Continuous probability functions"
+            ]
+          },
+          "purpose": "Start here. Compare a point with a short interval under the density. Identify the area representing probability.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Continuous probability density** — Define a nonnegative density with unit total area, calculate interval probability by integration, and explain why density at a point is not the probability of that exact point."
+          },
+          "outcomeIds": [
+            "SEF8-O20"
+          ],
+          "assessmentIds": [
+            "SEF8-AS9"
+          ]
         }
       ]
     },
@@ -694,7 +936,7 @@
       "number": 6,
       "title": "Floating-Point Reliability, Numerical Gradients and Optimization",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9. Trace convergence and a failed stopping condition without a package dependency.",
+      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.6, 6.9. Trace convergence and a failed stopping condition without a package dependency.",
       "resources": [
         {
           "resource": "R162",
@@ -805,6 +1047,94 @@
           "assessmentIds": [
             "SEF8-AS7"
           ]
+        },
+        {
+          "resource": "R215",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Partial derivatives of a function of two variables"
+            ]
+          },
+          "purpose": "Reference. Change just one coordinate. Compare the symbolic derivative with a numerical estimate and state the step used.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Gradient components and numerical checks** — Approximate partial derivatives by varying one coordinate at a time, compare with a hand-derived analytic gradient, and account for function domains and independently justified tolerances."
+          },
+          "outcomeIds": [
+            "SEF8-O12"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R220",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Gradient descent steps"
+            ]
+          },
+          "purpose": "Start here. Trace one parameter from the old value through the gradient update. Keep the learning rate visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Gradient descent as a state recurrence** — Define the objective, gradient, positive learning rate, update rule and initial state for a bounded one-variable quadratic, deriving the first updates by hand before execution."
+          },
+          "outcomeIds": [
+            "SEF8-O16"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R221",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Learning rate"
+            ]
+          },
+          "purpose": "Start here. Compare the small and large steps in the loss curves. Identify the first overshoot and what the next step does.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Convergence, oscillation and divergence** — Analyze the update multiplier for a simple quadratic, show why a stable rate approaches the minimizer, a boundary rate oscillates and an excessive rate diverges; relate the claim to the actual initial condition."
+          },
+          "outcomeIds": [
+            "SEF8-O16"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
+        },
+        {
+          "resource": "R220",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Model convergence and loss curves"
+            ]
+          },
+          "purpose": "Reference. Identify what a flat curve tells you. Define separate failure and iteration limits before applying any stop rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Stop contracts and honest failure reporting** — Enforce finite iteration budgets, nonfinite/invalid-input rejection and explicit convergence or nonconvergence status; reproduce one defect and defend why a green numeric test does not prove global convergence."
+          },
+          "outcomeIds": [
+            "SEF8-O16"
+          ],
+          "assessmentIds": [
+            "SEF8-AS7"
+          ]
         }
       ]
     },
@@ -812,7 +1142,7 @@
       "number": 7,
       "title": "Integrated Numerical Work and Independent Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.1, 7.2, 7.3, 7.4, 7.5, 7.6. Compare exact and approximate checks in a reproducible experiment.",
+      "gap": "Still need a first explanation for 7.2, 7.3, 7.5. Compare exact and approximate checks in a reproducible experiment.",
       "resources": [
         {
           "resource": "R162",
@@ -831,6 +1161,72 @@
           },
           "outcomeIds": [
             "SEF8-O3"
+          ],
+          "assessmentIds": [
+            "SEF8-AS10"
+          ]
+        },
+        {
+          "resource": "R128",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.3 Handling Exceptions"
+            ]
+          },
+          "purpose": "Reference. Distinguish a rejected input from a numerical result. Check the failure contract for each function in your own work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Invalid-input and failure contracts** — Reproduce singular/ragged matrix, impossible conditioning, empty sample, invalid derivative step, nonfinite value and nonconvergent optimization behavior with meaningful errors."
+          },
+          "outcomeIds": [
+            "SEF8-O17"
+          ],
+          "assessmentIds": [
+            "SEF8-AS10"
+          ]
+        },
+        {
+          "resource": "R219",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Notes on Reproducibility"
+            ]
+          },
+          "purpose": "Start here. Record the seed and version for a short sequence. Check the identical replay before interpreting variation across seeds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Seeded experiments and uncertainty records** — Preserve actual random seeds, sample counts, stated estimands, assumptions, interval/coverage observations and known limitations instead of claiming simulated frequencies equal exact probabilities."
+          },
+          "outcomeIds": [
+            "SEF8-O14"
+          ],
+          "assessmentIds": [
+            "SEF8-AS10"
+          ]
+        },
+        {
+          "resource": "R160",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Write meaningful text alternatives for images"
+            ]
+          },
+          "purpose": "Reference. Describe one plot with its variables, units and a numerical result. Check the description without the picture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Clean-start and accessible mathematical communication** — Document Python version, standard-library commands, input fixtures, proofs, tables and optional diagrams with an equally accessible text explanation and outcome-to-evidence map."
+          },
+          "outcomeIds": [
+            "SEF8-O17"
           ],
           "assessmentIds": [
             "SEF8-AS10"

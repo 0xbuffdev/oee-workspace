@@ -1,0 +1,15 @@
+{
+  "id": "R249",
+  "kind": "documentation",
+  "title": "Harvard CS 61, Storage, 2024",
+  "access": {
+    "mode": "free",
+    "url": "https://cs61.seas.harvard.edu/site/2024/Storage/",
+    "notes": "Use the desk analogy and array example. Performance details depend on the machine."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}

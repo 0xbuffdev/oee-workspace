@@ -1,0 +1,15 @@
+{
+  "id": "R236",
+  "kind": "documentation",
+  "title": "Simon Tatham, How to Report Bugs Effectively",
+  "access": {
+    "mode": "free",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
+    "notes": "Draft a private reproduction using invented data. Do not send a report."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Public web text or index inspected for SEF2, SEF3, SEF5, SEF6, SEF7, SEF9, SEF10. Check each proposed passage, access conditions and reuse terms before approval.",
+    "checkedOn": "2026-12-19"
+  }
+}
