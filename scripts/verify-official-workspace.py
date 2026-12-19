@@ -64,7 +64,7 @@ def verify_study(cli, learner: Path, store: Path) -> str:
             and resumed["state"]["selection"] in resumed["state"]["activity"]
             and resumed["state"]["work"][0]["path"] == note.as_posix(),
             "restart lost the exact topic, activity, or linked note")
-    require("resource map" in resumed["topic"]["resourceNotice"].lower()
+    require("no reading plan yet" in resumed["topic"]["resourceNotice"].lower()
             and resumed["topic"]["lesson"]["ordinal"] == 1,
             "unmapped course could not resume a published lesson")
     state = (learner / "oee-study-state.json").read_bytes()
