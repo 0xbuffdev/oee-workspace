@@ -2,6 +2,8 @@
 import copy
 import html
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from oee_workspace import browser, operations
@@ -50,6 +52,47 @@ class ReadingGuidanceTests(unittest.TestCase):
         page = object.__new__(browser.Browser)
         with patch.object(browser.Browser, "topic_resource_view", return_value=view):
             return page.resources({}, {})
+
+    def test_approved_plan_links_course_module_and_lesson(self):
+        self.add_reference()
+        identity = self.mapping["curriculum"]
+        course = {"courseSha256": identity["courseSha256"], "modules": [
+            {"number": 1, "title": "Observe", "lessons": [
+                {"ordinal": 1, "title": "Compare"}, {"ordinal": 2, "title": "Record"}]}]}
+        page = browser.Browser(SimpleNamespace(root=Path("."), scope="/local/",
+                                              selection={"lock": None, "store": None}))
+        with patch.object(page, "study") as study, \
+                patch.object(operations, "reviewed_resource_map", return_value=(self.mapping, "")), \
+                patch.object(operations, "guide_renderer", return_value=self.guide), \
+                patch.object(self.guide, "load_catalog", return_value=self.catalog):
+            study.return_value.outline.return_value = {"course": course, "state": {"source": identity}}
+            index = page.get("readings/SEF1")[1]
+            self.assertIn("Sources in this course (2)", index)
+            self.assertIn("A &lt;small&gt; example", index)
+            self.assertIn('href="/local/readings/SEF1/1"', index)
+            self.assertNotIn("Preview only", index)
+            module = page.get("readings/SEF1/1")[1]
+            self.assertIn("Predict the result.", module)
+            self.assertIn("Open free materials", module)
+            self.assertIn('href="/local/topic/SEF1/1/1"', module)
+            lesson = page.get("readings/SEF1/1/2")[1]
+            self.assertIn("Use the course text", lesson)
+            self.assertNotIn("Reference book", lesson)
+            self.assertIsNone(page.get("readings/SEF1/1/3"))
+            self.assertIsNone(page.get("readings/SEF1/2"))
+
+    def test_preview_rejects_wrong_status_course_and_content(self):
+        identity = dict(self.mapping["curriculum"])
+        self.assertIsNone(operations.reading_preview_path("../SEF1", "2026.12.1"))
+        self.assertIsNone(operations.reading_preview_path("SEF1", "../../outside"))
+        with patch.object(operations, "reading_preview_path", return_value=Path("draft")), \
+                patch.object(operations, "check_resource_map", return_value={"mapping": self.mapping}):
+            for field in ("status", "course", "courseSha256", "manifestSha256", "releaseId"):
+                with self.subTest(field=field), self.assertRaises(EvidenceIssue):
+                    self.mapping["status"] = "reviewed" if field == "status" else "draft"
+                    self.mapping["curriculum"] = {**identity, field: "incorrect"}
+                    operations.course_readings(Path("."), "SEF1", identity, preview=True,
+                                               lock=None, store=None)
 
     def test_reviewed_partial_plan_cannot_include_unverified_material(self):
         self.assertFalse(self.errors())

@@ -69,6 +69,8 @@ FORMS = {
 COURSE_SEGMENT = "(?P<course>" + COURSE.pattern.removesuffix(r"\Z") + ")"
 ASSESSMENT = re.compile(COURSE_SEGMENT + r"-AS[1-9][0-9]*")
 TOPIC = re.compile(r"topic/" + COURSE_SEGMENT + r"/(?P<module>[1-9][0-9]{0,5})/(?P<lesson>[1-9][0-9]{0,5})")
+READINGS = re.compile(r"(?P<view>readings|reading-review)/" + COURSE_SEGMENT
+                      + r"(?:/(?P<module>[1-9][0-9]{0,5})(?:/(?P<lesson>[1-9][0-9]{0,5}))?)?")
 ATTEMPT = re.compile(r"attempt/([a-f0-9-]{36})")
 
 def esc(value) -> str:
@@ -1225,6 +1227,14 @@ class Browser:
             f'<span class="font-mono tabular-nums">Files linked: '
             f'<strong class="oee-text">{len(course_work)}</strong></span>'
             '</div></section>')
+        identity = {**state["source"], "courseSha256": course["courseSha256"]}
+        try:
+            plan = operations.course_readings(self.root, code, identity, preview=False, **self.options)
+            preview = not plan and operations.reading_preview_path(code, identity["releaseId"]) is not None
+            summary = self.reading_summary(code, plan, preview)
+        except (EvidenceIssue, OSError):
+            plan, preview = {}, False
+            summary = '<p class="oee-notice">Readings could not load. You can still open every lesson.</p>'
         modules_html = ""
         for module in course["modules"]:
             lessons_html = ""
@@ -1251,12 +1261,19 @@ class Browser:
                     f'<span class="text-sm font-medium line-clamp-2">{esc(lesson["title"])}</span></div>'
                     f'<div class="flex items-center gap-1.5 shrink-0">{work_html}{current_html}{state_chip}</div>'
                     '</a></li>')
+            number = module["number"]
+            module_link = ""
+            if plan.get(number, {}).get("rows") or preview:
+                path = "reading-review" if preview else "readings"
+                label = "Preview draft readings" if preview else "View readings"
+                module_link = (f'<div class="px-3.5 py-2 text-xs border-b oee-line">'
+                               + self.href(f"{path}/{code}/{number}", f"{label} for Module {number}") + '</div>')
             modules_html += (
                 '<section class="oee-panel overflow-hidden">'
                 '<div class="px-3.5 py-2 border-b flex items-center justify-between gap-2 oee-subtle">'
                 f'<h3 class="text-sm font-bold m-0">Module {module["number"]} · {esc(module["title"])}</h3>'
                 f'<span class="oee-chip font-mono tabular-nums">{len(module["lessons"])} lessons</span></div>'
-                f'<ol class="list-none m-0 p-0 divide-y oee-line">{lessons_html}</ol></section>')
+                f'{module_link}<ol class="list-none m-0 p-0 divide-y oee-line">{lessons_html}</ol></section>')
         source = operations.read_course(self.root, code, **self.options)
         latest = self._latest_decisions()
         attempt_counts = {}
@@ -1332,7 +1349,7 @@ class Browser:
                             'You have not linked any files to this course yet.</p></section>')
         body = ('<div class="oee-with-sidebar items-start">'
                 + self.course_sidebar(code, course, state)
-                + '<div class="flex-1 min-w-0 space-y-4">' + breadcrumb + header
+                + '<div class="flex-1 min-w-0 space-y-4">' + breadcrumb + header + summary
                 + '<div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">'
                 + '<div class="xl:col-span-8 space-y-3">'
                 + '<h2 class="text-sm font-bold m-0 oee-muted">Course outline</h2>'
@@ -1341,6 +1358,118 @@ class Browser:
                 + self.course_setup_panel(code) + '</div>'
                 + '</div></div></div>')
         return f'{code} · {course["title"]}', body
+
+    def reading_summary(self, code, plan, preview):
+        if plan:
+            rows = [row for section in plan.values() for row in section["rows"]]
+            sources = len({row["mapping"]["resource"] for row in rows})
+            text = f"{sources} sources across {len(plan)} modules. Choose a module to see what to read."
+            action = self.reading_button(f"readings/{code}", "Browse course readings")
+        elif preview:
+            text = "These suggestions are awaiting review. Preview them by module or open a lesson."
+            action = self.reading_button(f"reading-review/{code}", "Preview draft readings")
+        else:
+            text = "This course has no reading plan yet. Open a lesson to see its source text."
+            action = ""
+        return ('<section class="oee-panel p-4 flex flex-wrap items-center justify-between gap-3">'
+                '<div class="min-w-0"><h2 class="text-sm font-bold m-0">Course resources</h2>'
+                f'<p class="text-xs mt-1 oee-muted">{esc(text)}</p></div>{action}</section>')
+
+    def reading_button(self, route, label):
+        return (f'<a class="oee-btn oee-btn-secondary text-xs" '
+                f'href="{self.server.scope}{esc(route)}">{esc(label)}</a>')
+
+    def reading_page(self, match):
+        code, route = match["course"], match["view"]
+        preview = route == "reading-review"
+        number, ordinal = int(match["module"] or 0), int(match["lesson"] or 0)
+        view = self.study().outline(code)
+        course, source = view["course"], view["state"]["source"]
+        modules = {m["number"]: m for m in course["modules"]}
+        if number and number not in modules:
+            return None
+        if ordinal and not any(row["ordinal"] == ordinal for row in modules[number]["lessons"]):
+            return None
+        base = f"{route}/{code}"
+        crumbs = [("catalog", "Curriculum"), (f"course/{code}", code, True),
+                  (base if number else None, "Draft readings" if preview else "Course readings")]
+        if number:
+            crumbs.append((f"{base}/{number}" if ordinal else None, f"Module {number}"))
+        if ordinal:
+            crumbs.append((None, f"{number}.{ordinal}"))
+        title = f"{code} · " + ("Draft readings" if preview else "Course readings")
+        parts = [self.breadcrumbs(*crumbs), f'<h1 class="text-xl font-bold m-0">{esc(title)}</h1>']
+        identity = {**source, "courseSha256": course["courseSha256"]}
+        try:
+            plan = operations.course_readings(self.root, code, identity, preview=preview, **self.options)
+        except (EvidenceIssue, OSError):
+            return title, "".join(parts) + (
+                '<p class="oee-notice">Workspace could not check these readings against this course. '
+                'You can still study the course.</p>' + self.href(f"course/{code}", "Back to course"))
+        if not plan:
+            return None
+        if preview:
+            parts.append('<p class="oee-notice text-sm">Preview only. These readings still need an '
+                         'independent review. Opening this page adds nothing to your study folder.</p>')
+        parts.append('<p class="text-sm oee-muted">All readings are optional. Links open online. '
+                     'You can study without buying a book.</p>')
+        if not number:
+            parts.append(self.reading_index(base, modules, plan))
+        else:
+            section, module = plan[number], modules[number]
+            parts.append(f'<h2 class="text-lg font-bold">Module {number} · {esc(module["title"])}</h2>')
+            if not ordinal:
+                parts.append(self.reading_group("For the whole module",
+                             [r for r in section["rows"] if r["lesson"] is None]))
+            for lesson in module["lessons"]:
+                key = lesson["ordinal"]
+                if ordinal and ordinal != key:
+                    continue
+                rows = [r for r in section["rows"] if r["lesson"] == key or
+                        (ordinal and r["lesson"] is None)]
+                label = f'{number}.{key} {lesson["title"]}'
+                target = topic_route(code, number, key)
+                parts.append(self.reading_group(label, rows, self.reading_button(target, "Open lesson")))
+            if section["gap"]:
+                parts.append('<details class="oee-panel p-3.5 text-sm"><summary class="cursor-pointer">'
+                             f'Notes on this module</summary><p>{esc(section["gap"])}</p></details>')
+        return title, '<div class="space-y-4 min-w-0">' + "".join(parts) + '</div>'
+
+    def reading_index(self, base, modules, plan):
+        parts = ['<section class="oee-panel p-4 space-y-3">'
+                 '<h2 class="text-sm font-bold m-0">Readings by module</h2>']
+        sources = {}
+        for n, section in plan.items():
+            rows = section["rows"]
+            for row in rows:
+                sources.setdefault(row["mapping"]["resource"], row)
+            count = f"{len(rows)} reading" + ("" if len(rows) == 1 else "s")
+            parts.append(f'<a href="{self.server.scope}{base}/{n}" class="block oee-subtle p-3 rounded-md">'
+                         f'<span class="text-sm font-semibold">Module {n} · {esc(modules[n]["title"])}</span>'
+                         f'<span class="block text-xs oee-muted">{count} · {esc(section["coverage"])}</span></a>')
+        parts.append('</section><section class="oee-panel p-4 space-y-3">'
+                     f'<h2 class="text-sm font-bold m-0">Sources in this course ({len(sources)})</h2>')
+        for row in sources.values():
+            item = row["item"]
+            url = item["access"].get("url")
+            name = external(url, item["title"], online=False) if url else ""
+            edition = f' · Edition {esc(item["edition"])}' if item.get("edition") else ""
+            parts.append(f'<div class="text-sm break-words">{name or esc(item["title"])}'
+                         f'<div class="text-xs oee-muted">{esc(row["access"])}{edition}</div></div>')
+        return "".join(parts) + "</section>"
+
+    def reading_group(self, title, rows, action=""):
+        if not rows and not action:
+            return ""
+        parts = ['<section class="oee-panel p-4 space-y-3">'
+                 '<div class="flex items-center justify-between flex-wrap gap-2">'
+                 f'<h2 class="text-sm font-bold m-0">{esc(title)}</h2>{action}</div>']
+        if not rows:
+            parts.append('<p class="text-sm oee-muted">Use the course text for this lesson.</p>')
+        elif rows[0]["cue"] != "Start here" and action:
+            parts.append('<p class="text-sm oee-muted">Read the lesson first. These sources give extra detail.</p>')
+        parts.extend(self.reading_card(row) for row in rows)
+        return "".join(parts) + "</section>"
 
     def course_setup_panel(self, code) -> str:
         return (
@@ -1595,6 +1724,13 @@ class Browser:
             checked = view["resources"][0]["checked"]
             parts.append(f'<p class="text-xs m-0 oee-muted">{esc(checked)} '
                          'Links open online. You can study without buying anything.</p>')
+        if locator.get("course") and source.get("releaseId"):
+            code, number = locator["course"], locator["module"]
+            if view.get("coverage"):
+                parts.append(self.reading_button(f"readings/{code}/{number}", "View module readings"))
+            elif operations.reading_preview_path(code, source["releaseId"]):
+                parts.append(self.reading_button(f'reading-review/{code}/{number}/{locator["lesson"]}',
+                                                 "Preview draft readings for this lesson"))
         if view.get("coverage"):
             gap = f'<p class="mt-2">{esc(view["gap"])}</p>' if view.get("gap") else ""
             parts.append('<details class="text-xs oee-muted"><summary class="cursor-pointer">'
@@ -2599,6 +2735,8 @@ class Browser:
             return None
         if route.startswith("course/") and COURSE.fullmatch(route[7:]):
             return done(self.course(route[7:]), "catalog")
+        if match := READINGS.fullmatch(route):
+            return done(self.reading_page(match), "catalog")
         if match := TOPIC.fullmatch(route):
             return done(self.topic(match["course"], int(match["module"]), int(match["lesson"])), "catalog")
         if route.startswith("assessment/") and (match := ASSESSMENT.fullmatch(route[11:])):

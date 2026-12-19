@@ -4,6 +4,14 @@ The Workspace catalogue collects books, free online explanations and tools you c
 
 Browse the [books](catalog/books/) and [online resources](catalog/online/) directly. Check a resource's access conditions, edition and relevance to the lesson you are studying.
 
+## Find a reading in Workspace
+
+On a Foundations course page, choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+
+For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to predict the number of dots on a card. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
+
+A preview leaves your study folder alone. After a course passes review and its plan goes live, choose **Browse course readings** or **View readings** for a module. The lesson page will show its readings directly.
+
 ## How to use a reading plan
 
 Open a topic and look for **Start here**. The instruction tells you which section to read, what to try and where to stop. If you see only references, read the course text first. Open **Readings for the whole module** for notes that may also apply to other topics.

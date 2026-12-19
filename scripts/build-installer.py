@@ -27,6 +27,11 @@ INCLUDE = re.compile(
 def build(output):
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     files = FIXED | {name for name in tracked if INCLUDE.fullmatch(name)}
+    # Only public proposals for the selected release can enter the review view.
+    # They stay outside the mappings directory and cannot generate study guides.
+    release = json.loads((ROOT / "oee-curriculum.lock.json").read_bytes())["releaseId"]
+    previews = {f"resources/editorial/SEF{n}-{release}-DRAFT.json" for n in range(1, 12)}
+    files.update(previews.intersection(tracked))
     files.add("scripts/installer.py")
     if files.difference(tracked) or "oee_workspace/cli.py" not in files:
         raise ValueError("missing tracked application files")

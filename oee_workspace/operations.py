@@ -173,6 +173,45 @@ def topic_resources(code: str, identity: dict, module: int, lesson: int, *,
     return {**view, "notice": notice, "coverage": section["coverage"], "gap": section.get("gap")}
 
 
+def reading_preview_path(code: str, release: str) -> Path | None:
+    """Look only in application data. A study folder cannot supply a proposal."""
+    if not re.fullmatch(r"SEF(?:[1-9]|1[01])", code) or not re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]+", release):
+        return None
+    path = ROOT / "resources" / "editorial" / f"{code}-{release}-DRAFT.json"
+    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+        return None
+    return path
+
+
+def course_readings(root: Path, code: str, identity: dict, *, preview: bool,
+                    lock: Path, store: Path | None) -> dict:
+    """Project one validated map per request. Never attach a preview to study state."""
+    if preview:
+        path = reading_preview_path(code, identity["releaseId"])
+        if path is None:
+            return {}
+        mapping = check_resource_map(root, path, lock=lock, store=store)["mapping"]
+        if mapping["status"] != "draft":
+            invalid("preview requires a draft", "WSC005")
+    else:
+        mapping, _ = reviewed_resource_map(code, {"source": identity}, lock, store)
+        if mapping is None:
+            return {}
+    canon = mapping["curriculum"]
+    if canon["course"] != code or any(canon[k] != identity[k] for k in (
+            "releaseId", "manifestSha256", "courseSha256")):
+        invalid("readings belong to a different course version", "WSC005")
+    renderer = guide_renderer()
+    try:
+        catalog = renderer.load_catalog()
+        return {module["number"]: {
+            "coverage": module["coverage"], "gap": module.get("gap"),
+            "rows": renderer.readings(module, catalog),
+        } for module in mapping["modules"]}
+    except (KeyError, ValueError, UnicodeError, OSError) as exc:
+        invalid("could not read the resource catalogue: " + str(exc)[:350], "WSC005")
+
+
 def read_course(root: Path, code: str, *, lock: Path | None = None,
                 store: Path | None = None) -> dict:
     """Read verified course data without requiring an optional resource map."""

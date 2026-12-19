@@ -659,6 +659,32 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.addCleanup(self.close_server)
         self.sign_in()
 
+    def test_draft_readings_are_opt_in_and_read_only(self):
+        def snapshot():
+            return {p.relative_to(self.root): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        course = self.get("course/SEF1")[2]
+        self.assertIn("Course resources", course)
+        self.assertIn("Preview draft readings for Module 1", course)
+        self.assertIn('reading-review/SEF1"', course)
+        topic = self.get("topic/SEF1/1/1")[2]
+        self.assertIn('reading-review/SEF1/1/1"', topic)
+        self.assertNotIn("Computer Science Field Guide", topic)
+        for suffix in ("", "/1", "/1/1"):
+            status, _, page = self.get("reading-review/SEF1" + suffix)
+            self.assertEqual(status, 200)
+            self.assertIn("Preview only", page)
+            self.assertIn("Computer Science Field Guide", page)
+            if suffix:
+                self.assertIn("Stop before the number puzzle", page)
+                self.assertIn('topic/SEF1/1/1"', page)
+        for route in ("readings/SEF1", "reading-review/SEF1/99", "reading-review/SEF1/1/99"):
+            self.assertEqual(self.get(route)[0], 404)
+        self.assertNotIn("Computer Science Field Guide", self.get("topic/SEF1/1/1")[2])
+        self.assertEqual(snapshot(), before)
+
     def test_unmapped_topic_note_conflict_and_resume_after_restart(self):
         status, headers, style = self.get("workspace.css")
         self.assertEqual(status, 200)

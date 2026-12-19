@@ -59,9 +59,17 @@ class InstallerTests(unittest.TestCase):
                              "app/oee_workspace/favicon.ico",
                              "app/oee_workspace/cli.py",
                              "app/templates/course-workspace/resources.md"} <= names)
+            previews = {name for name in names if "editorial/" in name}
+            self.assertEqual(previews, {
+                f"app/resources/editorial/SEF{n}-2026.12.1-DRAFT.json" for n in range(1, 12)
+            })
+            for name in previews:
+                proposal = json.loads(archive.read(name))
+                self.assertEqual(proposal["status"], "draft")
+                self.assertEqual(proposal["curriculum"]["releaseId"], "2026.12.1")
             for name in names:
                 self.assertFalse(any(part in name for part in (
-                    "tests/", "editorial/", "__pycache__", ".git/", "notes/", ".pem", ".whl")))
+                    "tests/", "__pycache__", ".git/", "notes/", ".pem", ".whl")))
             # Binary assets round-trip byte-exact (no CRLF folding in build).
             self.assertEqual(archive.read("app/oee_workspace/favicon.ico"),
                              (ROOT / "oee_workspace" / "favicon.ico").read_bytes())
