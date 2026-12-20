@@ -1,0 +1,15 @@
+{
+  "id": "R318",
+  "kind": "course-material",
+  "title": "BashGuide · Input and Output",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashGuide/InputAndOutput",
+    "notes": "Go to The Environment. Use a made-up variable and print only its value. Skip any display of the full environment."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The export example shows how a shell passes a value to its children.",
+    "checkedOn": "2026-12-20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R324",
+  "kind": "documentation",
+  "title": "GNU tar manual, tar(1)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man1/tar.1.html",
+    "notes": "Find the --list form in SYNOPSIS. Read it without opening an archive."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The synopsis distinguishes listing members from extracting them. The command options give the short spelling.",
+    "checkedOn": "2026-12-20"
+  }
+}

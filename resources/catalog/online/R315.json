@@ -1,0 +1,15 @@
+{
+  "id": "R315",
+  "kind": "documentation",
+  "title": "ShellCheck SC2181, checking a command directly",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2181",
+    "notes": "Read the first pair of examples. You can trace the two branches without installing ShellCheck."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The corrected condition tests the command before a later operation can change the status.",
+    "checkedOn": "2026-12-20"
+  }
+}

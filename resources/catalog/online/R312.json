@@ -1,0 +1,15 @@
+{
+  "id": "R312",
+  "kind": "documentation",
+  "title": "ShellCheck SC2086, quoting variables",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2086",
+    "notes": "Compare the first two examples on the page. You can draw the arguments on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The rationale identifies both word splitting and filename expansion in an unquoted argument.",
+    "checkedOn": "2026-12-20"
+  }
+}

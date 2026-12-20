@@ -1,0 +1,15 @@
+{
+  "id": "R325",
+  "kind": "documentation",
+  "title": "ShellCheck SC2068, quoting arrays",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2068",
+    "notes": "Compare the array expansions at the top. The examples use Bash syntax."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Quoting the expansion preserves the boundary between adjacent array elements.",
+    "checkedOn": "2026-12-20"
+  }
+}

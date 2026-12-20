@@ -1,0 +1,15 @@
+{
+  "id": "R317",
+  "kind": "documentation",
+  "title": "Greg’s Wiki · Sending and Trapping Signals",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/SignalTrap",
+    "notes": "Read the TERM, KILL and EXIT rows. Keep the signal exercise on paper. Skip the scripts."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The table explains which events a handler can catch and why cleanup may never run.",
+    "checkedOn": "2026-12-20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R328",
+  "kind": "documentation",
+  "title": "ShellCheck SC2044, loops over find output",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2044",
+    "notes": "Compare the first loop with the Bash loop using -print0. Skip the commands that process the files."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples show the difference between splitting command output and reading one NUL-terminated path at a time.",
+    "checkedOn": "2026-12-20"
+  }
+}

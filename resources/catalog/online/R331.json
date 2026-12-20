@@ -1,0 +1,15 @@
+{
+  "id": "R331",
+  "kind": "documentation",
+  "title": "ShellCheck SC3054, array references",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC3054",
+    "notes": "Read the first pair and the rationale. The comparison works on paper if sh is Bash."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example distinguishes Bash array references from the positional arguments available in POSIX sh.",
+    "checkedOn": "2026-12-20"
+  }
+}

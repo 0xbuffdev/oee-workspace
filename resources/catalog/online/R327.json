@@ -1,0 +1,15 @@
+{
+  "id": "R327",
+  "kind": "documentation",
+  "title": "Bats documentation · Writing tests",
+  "access": {
+    "mode": "free",
+    "url": "https://bats-core.readthedocs.io/en/stable/writing-tests.html",
+    "notes": "Find Test other commands. Read the first missing-file test on paper. You can skip installing Bats."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example checks a particular exit status and message independently.",
+    "checkedOn": "2026-12-20"
+  }
+}

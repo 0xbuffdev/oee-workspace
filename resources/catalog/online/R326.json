@@ -1,0 +1,15 @@
+{
+  "id": "R326",
+  "kind": "documentation",
+  "title": "ShellCheck SC2162, reading backslashes",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2162",
+    "notes": "Compare read with read -r, then look at Trimming whitespace. Use a made-up line of text."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples separate backslash processing from the effect of IFS on leading and trailing spaces.",
+    "checkedOn": "2026-12-20"
+  }
+}
