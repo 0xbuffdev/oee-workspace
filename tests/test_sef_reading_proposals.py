@@ -123,6 +123,15 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef3_first_readings_preserve_course_only_lessons(self):
+        _, draft, review = self.proposals["SEF3"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 63, "Course": 8})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"2.7", "6.5", "9.1", "9.7", "10.8", "11.3", "11.4", "11.6"})
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

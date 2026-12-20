@@ -1,0 +1,15 @@
+{
+  "id": "R329",
+  "kind": "documentation",
+  "title": "GNU Coreutils, mktemp(1)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man1/mktemp.1.html",
+    "notes": "Read DESCRIPTION and the template rule. Use a new private practice directory. Skip the unsafe dry run."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The command creates the file and prints its name. The X characters mark the part that changes.",
+    "checkedOn": "2026-12-20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R314",
+  "kind": "documentation",
+  "title": "BashFAQ 105 · When set -e continues",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashFAQ/105",
+    "notes": "Use the opening paragraph on conditions. Skip the story and later exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening exceptions include a command tested by if. Use the Bash manual for pipeline status with multiple failures.",
+    "checkedOn": "2026-12-20"
+  }
+}

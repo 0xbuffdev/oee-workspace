@@ -713,6 +713,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef3_preview_scopes_shell_examples_to_the_lesson(self):
+        for lesson, expected, absent in (
+            ("4/2", "2&gt;&amp;1 &gt;out", "rightmost nonzero status"),
+            ("4/4", "rightmost nonzero status", "2&gt;&amp;1 &gt;out"),
+            ("9/2", "red fox", "zero byte called NUL"),
+            ("9/3", "zero byte called NUL", "red fox"),
+            ("11/2", "missing line", "Use the course text for this lesson"),
+            ("11/3", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF3/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+        self.assertEqual(self.get("readings/SEF3")[0], 404)
+
     def test_sef11_preview_separates_diagnostic_practice_and_assessment(self):
         for lesson, expected, absent in (
             ("1/1", "Self Check, whole numbers", "Identify the Place Value of a Digit"),

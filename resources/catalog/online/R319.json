@@ -1,0 +1,15 @@
+{
+  "id": "R319",
+  "kind": "course-material",
+  "title": "BashGuide · Compound Commands",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashGuide/CompoundCommands",
+    "notes": "Read Subshells. In the directory example, trace the change on paper and skip the file write."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The parentheses around cd limit its effect. The Functions section shows how to group commands in the current shell.",
+    "checkedOn": "2026-12-20"
+  }
+}

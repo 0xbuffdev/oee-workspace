@@ -1,0 +1,15 @@
+{
+  "id": "R322",
+  "kind": "course-material",
+  "title": "CLI text processing with GNU awk · Field separators",
+  "access": {
+    "mode": "free",
+    "url": "https://learnbyexample.github.io/learn_gnuawk/field-separators.html",
+    "notes": "Read the table.txt example under Default field separation. Draw the columns on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first example numbers the fields of a whitespace-separated row and shows how to select one.",
+    "checkedOn": "2026-12-20"
+  }
+}

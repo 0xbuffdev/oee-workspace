@@ -1,0 +1,15 @@
+{
+  "id": "R313",
+  "kind": "documentation",
+  "title": "BashFAQ 055 · Redirection order",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashFAQ/055",
+    "notes": "Read the two orders at the top. Draw a separate arrow for standard output and standard error."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The file descriptor examples show how duplicating a stream captures its destination at that step.",
+    "checkedOn": "2026-12-20"
+  }
+}

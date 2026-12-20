@@ -1,0 +1,15 @@
+{
+  "id": "R310",
+  "kind": "course-material",
+  "title": "BashGuide · Commands and Arguments",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashGuide/CommandsAndArguments",
+    "notes": "Find Types of commands. Stop after Executables, before the advice on setting up scripts."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The builtins and executables examples separate shell commands from programs found through PATH.",
+    "checkedOn": "2026-12-20"
+  }
+}

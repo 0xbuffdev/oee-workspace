@@ -1,0 +1,15 @@
+{
+  "id": "R323",
+  "kind": "course-material",
+  "title": "CLI text processing with GNU grep and ripgrep · BRE/ERE Regular Expressions",
+  "access": {
+    "mode": "free",
+    "url": "https://learnbyexample.github.io/learn_gnugrep_ripgrep/breere-regular-expressions.html",
+    "notes": "Read the opening distinction and the first Line Anchors examples. You only need grep for this comparison."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter contrasts pattern modes and shows how to match the beginning and end of a line.",
+    "checkedOn": "2026-12-20"
+  }
+}

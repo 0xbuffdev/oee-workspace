@@ -1,0 +1,15 @@
+{
+  "id": "R316",
+  "kind": "course-material",
+  "title": "BashGuide · Job Control",
+  "access": {
+    "mode": "free",
+    "url": "https://mywiki.wooledge.org/BashGuide/JobControl",
+    "notes": "Read Theory and the jobs entry in Practice. Use a fresh interactive Bash session with job control enabled."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish a job in one shell from the processes that belong to it.",
+    "checkedOn": "2026-12-20"
+  }
+}

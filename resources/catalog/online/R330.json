@@ -1,0 +1,15 @@
+{
+  "id": "R330",
+  "kind": "documentation",
+  "title": "ShellCheck SC2148, choosing an interpreter",
+  "access": {
+    "mode": "free",
+    "url": "https://www.shellcheck.net/wiki/SC2148",
+    "notes": "Find the shebang example and its explanation. Use only a short script you wrote yourself."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first line identifies an interpreter for direct execution and tells the checker which language to expect.",
+    "checkedOn": "2026-12-20"
+  }
+}

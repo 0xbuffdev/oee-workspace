@@ -10,13 +10,13 @@
     "course": "SEF3",
     "path": "curriculum/SEF/SEF3.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF3-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF3-2026.12.1-REVIEW.md for practice limits and access checks.",
   "modules": [
     {
       "number": 1,
       "title": "Shell Execution and Command Identity",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.5. Separate command lookup, interpreter choice and standards support.",
+      "gap": "Independent check pending. Separate command lookup, interpreter choice and standards support.",
       "resources": [
         {
           "resource": "R145",
@@ -107,15 +107,15 @@
           ]
         },
         {
-          "resource": "R213",
+          "resource": "R310",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "PROLOG and DESCRIPTION"
+              "Types of commands, Builtins and Executables"
             ]
           },
-          "purpose": "Reference. Identify which behavior the manual specifies and which implementation you actually have.",
+          "purpose": "Start here. Try type cd and type -a sort in Bash. Which one can change the current shell’s directory? Record the shell name and the path of the sort program separately. Would a shell syntax check tell you which sort options work on another machine?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -134,7 +134,7 @@
       "number": 2,
       "title": "Filesystem Objects, Links and Access",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.4, 2.6. Check awkward names and permissions with owned files only.",
+      "gap": "Independent check pending. Check awkward names and permissions with owned files only.",
       "resources": [
         {
           "resource": "R145",
@@ -208,10 +208,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "DESCRIPTION, hard and symbolic links"
+              "DESCRIPTION, hard links and symbolic links"
             ]
           },
-          "purpose": "Reference. Compare a link to an object with a link that stores a path. Predict what renaming the original changes.",
+          "purpose": "Start here. Draw two names, red and blue, for one file. A symbolic link called pink points to the name red. Cross out red. Blue still reaches the file. Why does pink now lead nowhere? Check the term dangling link.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -247,15 +247,15 @@
           ]
         },
         {
-          "resource": "R145",
+          "resource": "R311",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9 Permissions, chmod"
+              "DESCRIPTION, file creation mask"
             ]
           },
-          "purpose": "Reference. Decode one symbolic change on paper. Leave actual permissions untouched.",
+          "purpose": "Start here. A program asks for mode 0666. A mask of 0022 blocks writes by the group and others, leaving 0644. Try the same calculation with 0077. Check which owner permissions survive. Read the default ACL exception before predicting a real file’s mode.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -274,7 +274,7 @@
       "number": 3,
       "title": "Expansion, Quoting and Arguments",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.6. Make an empty argument visible in a trace without relying on echo.",
+      "gap": "Independent check pending. Make an empty argument visible in a trace without relying on echo.",
       "resources": [
         {
           "resource": "R145",
@@ -387,15 +387,15 @@
           ]
         },
         {
-          "resource": "R145",
+          "resource": "R312",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "8 Quoting"
+              "SC2086, first pair and rationale"
             ]
           },
-          "purpose": "Reference. Try one word and then two words joined by a space. Compare how quoting changes the argument list.",
+          "purpose": "Start here. In a fresh Bash session set label='blue sky'. Compare printf '[%s]\\n' $label with printf '[%s]\\n' \"$label\". Count the bracketed values. Which version keeps the space? Check your fix again with 'red kite'.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -414,7 +414,7 @@
       "number": 4,
       "title": "Streams, Pipelines and Error Semantics",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6. Show a failing producer with a successful last stage and unchanged destination.",
+      "gap": "Independent check pending. Show a failing producer with a successful last stage and unchanged destination.",
       "resources": [
         {
           "resource": "R145",
@@ -439,15 +439,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R313",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "REDIRECTION, duplicating file descriptors"
+              "BashFAQ 055, the two orders"
             ]
           },
-          "purpose": "Reference. Follow the two redirections left to right. Draw the destination captured by each descriptor at that moment.",
+          "purpose": "Start here. Draw arrows 1 and 2 pointing to the terminal. In 2>&1 >out, arrow 2 copies the current destination of 1. Only 1 then moves to the file. Reverse the steps for >out 2>&1. Where does an error message go now?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -488,10 +488,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Pipelines, pipefail"
+              "Pipelines, exit status"
             ]
           },
-          "purpose": "Reference. Find which command supplies the status when an earlier stage fails. Compare both pipefail settings.",
+          "purpose": "Start here. On paper, three stages finish with statuses 0, 7 and 0 from left to right. Bash normally reports the last one. With pipefail it reports the rightmost nonzero status. Predict both results if the last stage exits with 3. Check the rule for all zeros too.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -505,15 +505,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R314",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "SHELL BUILTIN COMMANDS, set -e"
+              "BashFAQ 105, exceptions for conditions"
             ]
           },
-          "purpose": "Reference. Read the conditional exceptions. Identify one failure that still allows the next command to run.",
+          "purpose": "Start here. Suppose a script uses set -e. A file test inside if returns 1 because the file is missing. The shell can still take the else branch. Compare this with the same failed test on a line by itself. Which version lets you explain the missing file?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -527,15 +527,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R315",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Pipelines, exit status"
+              "SC2181, checking the producer"
             ]
           },
-          "purpose": "Reference. Trace a failed first stage followed by a successful consumer. Decide when output is still only a candidate.",
+          "purpose": "Start here. A reader promises two rows. It prints one, then exits with 7. A counter prints 1 and exits with 0. Compare the count with your two marks on paper. Which result should keep the old report in place? Find the branch that handles a failed command.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -554,18 +554,18 @@
       "number": 5,
       "title": "Owned Processes, Jobs and Signals",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.1, 5.2, 5.3, 5.5. Demonstrate a bounded wait and cleanup for one owned child.",
+      "gap": "Independent check pending. Demonstrate a bounded wait and cleanup for one owned child.",
       "resources": [
         {
-          "resource": "R145",
+          "resource": "R316",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "10 Job Control"
+              "Practice, jobs and job numbers"
             ]
           },
-          "purpose": "Reference. Distinguish a process ID from a job number in the listing. Stop before sending signals.",
+          "purpose": "Start here. In a fresh interactive Bash window, start a timer with sleep 5 &. Run jobs -l while it runs. Find the bracketed job number and the process ID beside it. Which number belongs to this shell’s job list? Let the timer finish.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -584,10 +584,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "SHELL BUILTIN COMMANDS, wait"
+              "Shell builtins, wait with one child"
             ]
           },
-          "purpose": "Reference. Look up how a child status returns to its parent. Limit the trace to a single owned child.",
+          "purpose": "Start here. In a fresh Bash session start a child with bash -c 'exit 7' &. Save its ID on the next line with child=$! then run wait \"$child\" followed by printf '%s\\n' \"$?\" on its own line. Why does the result say 7 even though the child printed nothing?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -601,15 +601,15 @@
           ]
         },
         {
-          "resource": "R254",
+          "resource": "R317",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "ARGUMENTS"
+              "Traps, TERM and KILL rows"
             ]
           },
-          "purpose": "Reference. Compare one positive identifier with process-group forms on paper. Do not send a signal. Verify ownership separately.",
+          "purpose": "Start here. On paper, your shell starts a timer and records its identity. A second timer has the same name. Why would choosing by name be unsafe? Compare a normal finish with a request to stop. Which signal can the first timer catch? Leave both timers alone.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -650,10 +650,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "SHELL BUILTIN COMMANDS, wait"
+              "Shell builtins, wait with and without an ID"
             ]
           },
-          "purpose": "Reference. Read the return rules for a single owned child. Consider what changes if the wait itself is interrupted.",
+          "purpose": "Start here. Imagine two children. One exits with 4 and the other with 0. Waiting for all children without IDs returns 0 in Bash when the wait completes normally. Which child would you wait for by ID to see the 4? What if the parent stops before it can wait?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -672,18 +672,18 @@
       "number": 6,
       "title": "Inherited Environments and Startup",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.1, 6.2, 6.3, 6.4, 6.6, 6.7, 6.8. Compare startup, locale and restricted environments without editing user configuration.",
+      "gap": "Independent check pending. Compare startup, locale and restricted environments without editing user configuration.",
       "resources": [
         {
-          "resource": "R147",
+          "resource": "R318",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "ENVIRONMENT"
+              "The Environment, export example"
             ]
           },
-          "purpose": "Reference. Compare a shell-local name with an exported name. Predict which appears in a new child.",
+          "purpose": "Start here. In a fresh Bash session set OEE_INK=blue. Run bash -c 'printf \"[%s]\\n\" \"$OEE_INK\"' before and after export OEE_INK. Try the same command with OEE_INK=red in front of it. What colour does the parent still hold?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -697,15 +697,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R319",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "COMMAND EXECUTION ENVIRONMENT"
+              "Subshells, the cd example"
             ]
           },
-          "purpose": "Reference. Mark the boundary around a subshell. Check which changes can outlive it in the parent.",
+          "purpose": "Start here. Set shade=blue in Bash, then run (shade=red). Check with printf '%s\\n' \"$shade\". Now run shade=red without parentheses and check again. Which assignment changed the parent? Use the same reasoning for the guide’s directory change.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -719,15 +719,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R310",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "COMMAND EXECUTION"
+              "Executables, PATH search"
             ]
           },
-          "purpose": "Reference. Trace how a bare name reaches a PATH search. Compare with an explicit relative path.",
+          "purpose": "Start here. In Bash, find sort with type -P sort. If it exists, save its full path. Try (PATH=/dev/null sort --version) with GNU sort in a fresh Bash shell. The search has no directory to use. Repeat with the full path instead of sort. Why can the second command run?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -746,10 +746,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "INVOCATION"
+              "INVOCATION, interactive and noninteractive Bash"
             ]
           },
-          "purpose": "Reference. Compare login and noninteractive startup files on paper. Leave your own configuration unchanged.",
+          "purpose": "Start here. Compare an ordinary interactive non-login Bash prompt with bash -c 'pwd'. Which normally reads .bashrc? Find BASH_ENV and trace what a noninteractive Bash would read if it named a trusted practice file. Leave your startup files alone.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -763,15 +763,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R320",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "INVOCATION, noninteractive shells"
+              "DESCRIPTION, env -i"
             ]
           },
-          "purpose": "Reference. Identify the startup source for a noninteractive invocation. Avoid changing any configuration files.",
+          "purpose": "Start here. Imagine a task that reads ./data from a practice folder. Run env -i LC_ALL=C /bin/pwd if that path exists. Did the folder change? Name the directory the task needs and the full path to its program before trying a second folder.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -785,15 +785,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R321",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Shell Variables, LC_ALL and LC_COLLATE"
+              "DESCRIPTION, locale warning"
             ]
           },
-          "purpose": "Reference. Locate the rule affecting sort order and predict which setting overrides it.",
+          "purpose": "Start here. Put Z and a on separate lines in a small practice file called letters. Try LC_ALL=C sort ./letters. Z comes first in byte order. Repeat with your usual locale. Record both orders even if they match. What can you conclude from just these two letters?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -807,15 +807,15 @@
           ]
         },
         {
-          "resource": "R236",
+          "resource": "R318",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Show me how to show myself"
+              "The Environment, values a child inherits"
             ]
           },
-          "purpose": "Reference. Write the smallest sequence another person could repeat. Include only the relevant environment values.",
+          "purpose": "Start here. A parent has a local OEE_INK=blue but its child prints an empty value. Predict what will change if you export just that variable. Repeat the child check from 6.1, then try green. Which result rules out a hard-coded colour? Keep other variables private.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -834,7 +834,7 @@
       "number": 7,
       "title": "Searching, Text Processing and Reports",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.2, 7.3, 7.6. Check record boundaries and sort order under two locales.",
+      "gap": "Independent check pending. Check record boundaries and sort order under two locales.",
       "resources": [
         {
           "resource": "R148",
@@ -859,15 +859,15 @@
           ]
         },
         {
-          "resource": "R149",
+          "resource": "R322",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "wc output and headings"
+              "Default field separation, table.txt"
             ]
           },
-          "purpose": "Reference. Identify a field whose interpretation depends on the command options. Define the record and rejection rules independently.",
+          "purpose": "Start here. Write three lines on paper, one each for OK 4, WARN 8 and WARN. A valid line needs a label and a number. Mark the two fields in each line. Count one OK and one WARN. What should happen to the short line? Decide before writing the filter.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -881,15 +881,15 @@
           ]
         },
         {
-          "resource": "R148",
+          "resource": "R323",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "grep and regular expressions"
+              "Line Anchors, whole lines"
             ]
           },
-          "purpose": "Reference. Compare a literal word with an anchored pattern. Check your installed grep dialect separately.",
+          "purpose": "Start here. Try the pattern '^OK$' on separate lines containing OK, OKAY and NOT OK. Which line has both boundaries in the right place? Compare grep and grep -E on the same lines. Remove OK and check for status 1, meaning no match. Compare that with a missing input file.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -947,15 +947,15 @@
           ]
         },
         {
-          "resource": "R145",
+          "resource": "R324",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6 Working with Commands, help and man"
+              "SYNOPSIS, tar --list"
             ]
           },
-          "purpose": "Reference. Identify the installed command and read its help. Stop before extracting anything or changing the installation.",
+          "purpose": "Start here. Compare --list with --extract. Which would show names without writing the members to disk? Find the short form for listing under Operation mode. Stop there. You need neither an archive nor a network connection to try this on paper.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -974,7 +974,7 @@
       "number": 8,
       "title": "Bash Script Contracts and Debugging",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.7. Show a minimal failing case and a regression with empty arguments.",
+      "gap": "Independent check pending. Show a minimal failing case and a regression with empty arguments.",
       "resources": [
         {
           "resource": "R151",
@@ -982,10 +982,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Help"
+              "The Basics, exit codes and output"
             ]
           },
-          "purpose": "Reference. Sketch a help line for a fictitious script. Check whether a reader can find one invocation and its inputs.",
+          "purpose": "Start here. Sketch a helper that takes one label and prints its length. For sun, expect 3 on standard output and status 0. With no argument, choose a message for standard error and a nonzero status. How will a caller tell an empty label from a missing one?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1021,15 +1021,15 @@
           ]
         },
         {
-          "resource": "R146",
+          "resource": "R325",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12 Positional Parameters"
+              "SC2068, quoted array elements"
             ]
           },
-          "purpose": "Reference. Follow the first argument through a quoted expansion. Check a value containing a space.",
+          "purpose": "Start here. In Bash set words=('red fox' '' blue). Predict how many lines printf '[%s]\\n' \"${words[@]}\" will print. Find the empty pair of brackets. Try the unquoted form. How did the first value split? What happened to the empty value?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1043,15 +1043,15 @@
           ]
         },
         {
-          "resource": "R146",
+          "resource": "R326",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "10 Keyboard Input and Arithmetic"
+              "SC2162, Trimming whitespace"
             ]
           },
-          "purpose": "Reference. Trace one input line into a variable. Identify the first point where a rejected value must stop the script.",
+          "purpose": "Start here. Write a space, a backslash and the letter t on one line. Compare read with IFS= read -r in the example. Which part preserves the space? Which preserves the backslash? Decide whether the line meets your record rule before counting it.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1109,15 +1109,15 @@
           ]
         },
         {
-          "resource": "R236",
+          "resource": "R327",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Show me how to show myself"
+              "Test other commands, missing file"
             ]
           },
-          "purpose": "Reference. Turn the reproduction into fixed inputs and an expected exit result. Check a separate successful invocation too.",
+          "purpose": "Start here. Read the first test without installing Bats. Cover the assertions. For the length helper in 8.1, predict the output and status for 'a b', then for a missing argument. Check each prediction separately. Which wrong answer could a status-only test miss?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1136,18 +1136,18 @@
       "number": 9,
       "title": "Safe Path Batches, Temporary State and Cleanup",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6. Verify a staged write with links, interruptions and repeated cleanup.",
+      "gap": "Independent check pending. Verify a staged write with links, interruptions and repeated cleanup.",
       "resources": [
         {
-          "resource": "R150",
+          "resource": "R328",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "UNUSUAL FILENAMES"
+              "SC2044, first loop over find output"
             ]
           },
-          "purpose": "Reference. Compare a filename containing a newline with two names in a printed list. Read only.",
+          "purpose": "Start here. Draw one box for a file named red fox and another for a name with a line break in it. Split the printed names at spaces and line breaks as the first loop does. How many pieces have you got? Which original boundaries can you recover?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1161,15 +1161,15 @@
           ]
         },
         {
-          "resource": "R150",
+          "resource": "R328",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "-print0"
+              "SC2044, Bash loop with -print0"
             ]
           },
-          "purpose": "Reference. Locate the output separator and explain why the receiver must read the same separator.",
+          "purpose": "Start here. Mark the end of each name from 9.2 with a zero byte called NUL. A filename can contain a line break but never NUL. Follow one name through find -print0 and IFS= read -r -d '' in Bash. Where does the first read stop? Skip the loop body.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1188,10 +1188,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Handling of symbolic links"
+              "DESCRIPTION, following a symbolic link"
             ]
           },
-          "purpose": "Reference. Identify which operation acts on the link itself. Check the course race policy separately.",
+          "purpose": "Start here. On paper, a report path passes a check. Before the write, someone replaces its parent directory with a symbolic link. Draw where the path leads now. Why can quoting the path still leave the wrong file at risk? Keep practice files in a private directory.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1205,15 +1205,15 @@
           ]
         },
         {
-          "resource": "R253",
+          "resource": "R329",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "DESCRIPTION and EXDEV"
+              "DESCRIPTION, template and file creation"
             ]
           },
-          "purpose": "Reference. Compare replacing a name on one filesystem with a cross-device failure. Account for permissions and cleanup separately.",
+          "purpose": "Start here. In a new private practice folder, try mktemp ./report.XXXXXX twice. Compare the two names. Each belongs to a new empty file. If processing fails midway, which file should readers still see? Leave the old report untouched and record both temporary names for cleanup.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1227,15 +1227,15 @@
           ]
         },
         {
-          "resource": "R146",
+          "resource": "R317",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "15 Errors and Signals and Traps, Part 2"
+              "Traps, EXIT and KILL rows"
             ]
           },
-          "purpose": "Reference. Trace the cleanup handler on paper. Check whether a second invocation could remove someone else’s file.",
+          "purpose": "Start here. A script records one temporary path and then fails with status 6. Trace an EXIT handler that saves 6 before cleaning up that path. Which status should the caller see? Repeat on paper with SIGKILL. What might remain when the next run begins?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1254,7 +1254,7 @@
       "number": 10,
       "title": "POSIX, Bash and Utility Compatibility",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 10.1, 10.3, 10.4, 10.5, 10.6, 10.7. Compare actual shell versions and installed utilities against a named standard.",
+      "gap": "Independent check pending. Compare actual shell versions and installed utilities against a named standard.",
       "resources": [
         {
           "resource": "R200",
@@ -1262,10 +1262,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "POSIX.1 editions"
+              "POSIX.1-2017 and POSIX.1-2024 entries"
             ]
           },
-          "purpose": "Reference. Identify the year of the applicable specification and separate that from a local tool version.",
+          "purpose": "Start here. Put the two editions side by side. Use the SEF3 overview to mark the first one that requires pipefail. Add a third column for your installed sh. Why would a successful test on that machine tell you little about a machine targeting the older edition?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1301,15 +1301,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R330",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "INVOCATION, invoked as sh"
+              "SC2148, the shebang example"
             ]
           },
-          "purpose": "Reference. Compare Bash invoked as sh with normal Bash. Verify an actual target shell separately.",
+          "purpose": "Start here. Picture an executable file named demo with #!/bin/bash on line one. Compare ./demo, sh ./demo and bash ./demo. Underline the interpreter chosen in each case. Which invocation uses line one to choose it? Check whether sh and bash refer to the same program.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1323,15 +1323,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R331",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Arrays"
+              "SC3054, first array reference"
             ]
           },
-          "purpose": "Reference. Locate indexed arrays and mark where a Bash-only example would need a portable alternative.",
+          "purpose": "Start here. In Bash set fruit=(lime pear). On a new line run printf '%s\\n' \"${fruit[1]}\". Counting from zero, which item appears? Try the two lines together in a separate sh script you wrote. Record the result and shell identity, even if both runs print pear.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1350,10 +1350,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Pipelines"
+              "The set builtin, pipefail option"
             ]
           },
-          "purpose": "Reference. Identify the default status and the pipefail exception. Check the specific shell and standard edition separately.",
+          "purpose": "Start here. Run sh -c 'set -o pipefail' in a new Bash session and check the status immediately with printf '%s\\n' \"$?\". An unsupported option can end the child shell. Compare the result with the POSIX.1-2024 rule in the course overview and the three stages in 4.4.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1367,15 +1367,15 @@
           ]
         },
         {
-          "resource": "R213",
+          "resource": "R332",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "ENVIRONMENT VARIABLES"
+              "OPTIONS, -0 and STANDARDS CONFORMANCE"
             ]
           },
-          "purpose": "Reference. Find the locale names and their precedence. Compare with the installed utility documentation.",
+          "purpose": "Start here. Pair find -print0 with xargs -0. Locate both options in the 2024 discussion. Which program writes the separator and which reads it? Check the local help for both. Why does finding the pair tell you nothing about read -d in sh? Skip the removal examples.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1394,10 +1394,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "SC2035, exceptions"
+              "SC2035, the ./ prefix"
             ]
           },
-          "purpose": "Reference. Compare prefixed paths with the option terminator. Verify support for the exact utility before relying on it.",
+          "purpose": "Start here. Suppose a file is named -n. Compare the arguments \"-n\" and \"./-n\" after the shell removes the quotes. Which still looks like an option? Look for the ./ form in the example. Check a tool’s own help before relying on -- to end options.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1416,7 +1416,7 @@
       "number": 11,
       "title": "Integrated Offline Shell Toolkit and Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 11.1, 11.2, 11.5. Reproduce a two-script failure from clean state.",
+      "gap": "Independent check pending. Reproduce a two-script failure from clean state.",
       "resources": [
         {
           "resource": "R151",
@@ -1424,10 +1424,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Arguments and flags"
+              "Simple parts that work together"
             ]
           },
-          "purpose": "Reference. Read one interface convention and test whether it clarifies the boundary between your two scripts.",
+          "purpose": "Start here. Draw two boxes. The first reads a list of colours and writes one count per colour. The second checks the result before saving it. For red, blue, red, write the expected counts by hand. What should cross the boundary if a line has no colour?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1441,15 +1441,15 @@
           ]
         },
         {
-          "resource": "R147",
+          "resource": "R315",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Pipelines, pipefail"
+              "SC2181, success and failure branches"
             ]
           },
-          "purpose": "Reference. Trace which status reaches the caller after one upstream failure. Check publication of the finished result separately.",
+          "purpose": "Start here. The first script prints red 2 and stops with status 5 before printing blue 1. Trace the second script’s decision using the first script’s status. Which report should remain visible? Repeat with status 0 but the same missing line. What else must you check?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1468,10 +1468,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Works for me. So what goes wrong?"
+              "Show me how to show myself"
             ]
           },
-          "purpose": "Reference. Distinguish a command transcript from a guess about the cause. Keep the repair independent.",
+          "purpose": "Start here. A report works for a file called may and fails for may sales. Keep the contents identical and change only the name. Count the arguments that reach the first script. After a fix, try june sales too. What would you test next if both names arrived intact?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
