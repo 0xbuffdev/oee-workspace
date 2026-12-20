@@ -1,0 +1,15 @@
+{
+  "id": "R361",
+  "kind": "course-material",
+  "title": "University of Toronto · Efficiency of Recursive Sorting Algorithms",
+  "access": {
+    "mode": "free",
+    "url": "https://www.teach.cs.toronto.edu/~csc148h/notes/recursive-sorting/recursive_sorting_efficiency.html",
+    "notes": "Find The Perils of Quicksort and the discussion that follows it. Compare the shapes of the splits."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The notes separate the worst split from a claim about random inputs and compare with mergesort.",
+    "checkedOn": "2026-12-20"
+  }
+}

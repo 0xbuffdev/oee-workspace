@@ -1,0 +1,20 @@
+{
+  "id": "R341",
+  "kind": "course-material",
+  "title": "Runestone · Hashing",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/SortSearch/Hashing.html",
+    "notes": "Find Collision Resolution. Read the first example before looking at the map code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The section traces a second key that needs a slot already in use.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

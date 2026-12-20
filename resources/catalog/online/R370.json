@@ -1,0 +1,15 @@
+{
+  "id": "R370",
+  "kind": "documentation",
+  "title": "Python 3.11 · graphlib",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/graphlib.html",
+    "notes": "Read the short sequence for prepare, get_ready and done. No worker processes are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example distinguishes tasks whose prerequisites have finished from those that must still wait.",
+    "checkedOn": "2026-12-20"
+  }
+}

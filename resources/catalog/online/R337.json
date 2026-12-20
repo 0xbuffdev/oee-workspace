@@ -1,0 +1,20 @@
+{
+  "id": "R337",
+  "kind": "course-material",
+  "title": "Runestone · Lists",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/Lists.html",
+    "notes": "Find the table of list operations. Use the text labels if the timing graph is hard to read."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The timings and table compare removing the first item with removing the last one.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

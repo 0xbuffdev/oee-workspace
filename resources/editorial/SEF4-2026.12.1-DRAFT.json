@@ -10,13 +10,13 @@
     "course": "SEF4",
     "path": "curriculum/SEF/SEF4.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF4-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF4-2026.12.1-REVIEW.md for practice limits and access checks.",
   "modules": [
     {
       "number": 1,
       "title": "From Mathematical Claims to Verified Algorithms",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.6, 1.8, 1.9. Check a loop invariant and its termination argument on empty input.",
+      "gap": "Independent check pending. Check a loop invariant and its termination argument on empty input.",
       "resources": [
         {
           "resource": "R187",
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R333",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -49,7 +49,7 @@
               "1.5 Abstract Data Types"
             ]
           },
-          "purpose": "Start here. List what a caller needs to know about an operation. Separate that promise from its implementation.",
+          "purpose": "Start here. Suppose a waiting list promises to serve the earliest arrival first. Jo arrives before Sam. Who goes next? Can you answer without knowing how the list stores names?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -71,7 +71,7 @@
               "High score algorithm"
             ]
           },
-          "purpose": "Start here. Track what the saved score means after the first two items. Explain why that statement survives the third.",
+          "purpose": "Start here. For scores 3, 8 and 5, write the largest value seen after each turn. After 8 there is one score left. Why can 5 leave the saved value unchanged? What should the caller expect if there are no scores?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -85,7 +85,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R334",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -107,7 +107,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R335",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -129,15 +129,15 @@
           ]
         },
         {
-          "resource": "R142",
+          "resource": "R302",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.3.3 Asymptotic Notation"
+              "3.6.1 Factorial, counting multiplications"
             ]
           },
-          "purpose": "Reference. Locate the constant and threshold for an upper bound. Check the recurrence argument separately.",
+          "purpose": "Start here. Trace factorial from 4 down to 1. The answer is 24, but you made three multiplications. If the next input adds one multiplication, how many do you need for n starting at 1? Check that n itself bounds your count for every positive n.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -159,7 +159,7 @@
               "2.1.2 Growing and Shrinking"
             ]
           },
-          "purpose": "Start here. Contrast the step that triggers a resize with the work across a sequence. Identify the quantity being averaged.",
+          "purpose": "Start here. Suppose an array doubles when full. With room for four items, adding the fifth copies four old items. Adding the sixth copies none. Which question changes if you care about a single slow insertion instead of the total work of both?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -173,15 +173,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R359",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.4 An Anagram Detection Example"
+              "Test-Driven Development, overlapping ranges"
             ]
           },
-          "purpose": "Reference. Decide two small cases by hand before reading the first solution. Keep the expected result independent.",
+          "purpose": "Start here. Take two closed intervals, 1 through 4 and 3 through 6. Mark the overlap from 3 to 4 by hand. Try two intervals that just touch. If both your test and your program use the same faulty endpoint rule, how could they agree and still be wrong?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -195,15 +195,15 @@
           ]
         },
         {
-          "resource": "B47",
+          "resource": "R309",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.2 Proof by (counter) Example"
+              "Proof by (counter) Example"
             ]
           },
-          "purpose": "Reference. Look for one counterexample to a universal claim. Distinguish a successful test from a proof.",
+          "purpose": "Start here. A teammate claims the first score is always the largest. The lists [8, 5] and [8, 3] both pass. Try [3, 8]. What does one failure settle? List all four pairs from 3 and 8. Which inputs remain outside that check?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -222,10 +222,10 @@
       "number": 2,
       "title": "Linear Containers, Linked Lists, Hashing and Growth",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.6, 2.9, 2.10. Derive a resize bound from a concrete sequence of capacities.",
+      "gap": "Independent check pending. Derive a resize bound from a concrete sequence of capacities.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R336",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R337",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -255,7 +255,7 @@
               "2.6 Lists"
             ]
           },
-          "purpose": "Start here. Compare an indexed read with an insertion at the front. Count which earlier positions must change.",
+          "purpose": "Start here. Start with [7, 8, 9]. Read the item at index zero, then remove it. Which two items change position? Compare that with removing the last item. Find the pop(0) timing example.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -269,7 +269,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R338",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -277,7 +277,7 @@
               "3.4 Stack Abstract Data Type"
             ]
           },
-          "purpose": "Start here. Trace two pushes and one pop. Compare the returned value with the top of the stack.",
+          "purpose": "Start here. Push red and then blue. Predict the result of peek, then pop, then peek once more. Which call changes the number of items? Compare your three results with the table’s pattern.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -291,7 +291,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R339",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -313,7 +313,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R340",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -335,15 +335,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R340",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.21.2 UnorderedList Class"
+              "3.21.2 The UnorderedList Class, head and links"
             ]
           },
-          "purpose": "Reference. Follow the head reference through one insertion. Identify which update keeps the old nodes reachable.",
+          "purpose": "Start here. Draw two nodes A and B, each holding 7. The head points to A and A points to B. Remove A by moving the head to B. The first value is still 7. What must happen to the size? Which check would catch a head that still points to A?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -379,7 +379,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R341",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -406,10 +406,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Chaining and bucket lengths"
+              "5.1 Chains and the choice of hash function"
             ]
           },
-          "purpose": "Reference. Compare one entry per bucket with every key in one bucket. State the distribution assumption behind the average.",
+          "purpose": "Start here. Use the remainder after division by four to pick a bucket. Compare keys 0, 1, 2, 3 with 0, 4, 8, 12. Count the keys you inspect on a miss for 16. Why do short expected searches need both enough buckets and a rule that spreads keys out?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -423,15 +423,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R130",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.4 Stack Abstract Data Type"
+              "Basic example, assertEqual"
             ]
           },
-          "purpose": "Reference. Write an expected sequence using only the abstract operations. Compare the implementation with that sequence after each change.",
+          "purpose": "Start here. Keep a paper queue beside your program. Add A, add B, remove one, then add C. The first removal should return A and leave B. Check after each step. Which result first exposes a stack hiding behind the queue interface?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -450,10 +450,10 @@
       "number": 3,
       "title": "Recursive Algorithms and Binary Search Trees",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.2, 3.6, 3.8. Trace a duplicate key through an unbalanced tree without losing a subtree.",
+      "gap": "Independent check pending. Trace a duplicate key through an unbalanced tree without losing a subtree.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R342",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -475,15 +475,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R343",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.6 Stack Frames"
+              "4.6 Stack Frames, the list sum"
             ]
           },
-          "purpose": "Reference. Draw a separate box for each pending call. Cross one out as each result returns.",
+          "purpose": "Start here. Sum [4, 2, 1] by stopping at a single item. Write the pending additions of 4 and 2 on separate cards. Count the active calls when you reach 1, then remove a card on each return. Why does a longer list need more frames even if the numbers stay small?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -497,7 +497,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R344",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -519,7 +519,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R345",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -541,15 +541,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R346",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.13 Search Tree Operations"
+              "6.14 The three insertion steps before Listing 3"
             ]
           },
-          "purpose": "Start here. Trace one insertion from the root to a missing child. Stop before implementation code.",
+          "purpose": "Start here. Start with root 8 and left child 3. Insert 6. Compare with 8 first, then with 3. Which empty child link receives 6? Check each turn against the three steps before reading the method.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -563,15 +563,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R346",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.14 Search Tree Implementation"
+              "6.14 Duplicate keys near Listing 3"
             ]
           },
-          "purpose": "Reference. Trace one unsuccessful search and check the duplicate-key policy against your own contract.",
+          "purpose": "Start here. Suppose inserting an existing key should replace its value. Map 8 to red and 3 to blue, then map 8 to gold. You should still have two keys. Check 3, 8 and the missing key 5. Which result would expose a lost subtree? Which check would catch a duplicate node?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -585,7 +585,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R347",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -607,15 +607,15 @@
           ]
         },
         {
-          "resource": "B47",
+          "resource": "R360",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.5 Strong Induction"
+              "3.2 Recursive definitions and induction"
             ]
           },
-          "purpose": "Reference. Identify a smaller subtree to which the hypothesis applies. Check the boundary case separately.",
+          "purpose": "Start here. An empty tree has no nodes. A single root has one. For a root with two smaller trees, assume each traversal visits every node in its own tree once. Why does visiting the root between them count every node once? Try a chain with no right children.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -634,10 +634,10 @@
       "number": 4,
       "title": "Lower-Bound Search, Sorting and Qualified Costs",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.3, 4.6, 4.8, 4.9, 4.10. Check stability, repeated keys and temporary space independently.",
+      "gap": "Independent check pending. Check stability, repeated keys and temporary space independently.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R348",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -667,7 +667,7 @@
               "bisect_left"
             ]
           },
-          "purpose": "Start here. Use a sorted list with two equal values. Mark the first legal insertion point and check both partitions.",
+          "purpose": "Start here. Number [2, 5, 5, 9] from zero. Mark the first place where 5 can go while all earlier values stay smaller. Which values sit on each side? Check the index against bisect_left after making your prediction.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -681,15 +681,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R152",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.4 Binary Search"
+              "bisect_left, the two partitions"
             ]
           },
-          "purpose": "Reference. Trace the discarded half after one comparison. Matching a duplicate can stop this search too early for a lower bound.",
+          "purpose": "Start here. Search [2, 5, 5, 9] for 5 with lo at 0 and hi just past the end at 4. The middle index is 2. Its value is 5, so keep 2 as a possible answer and move hi to 2. Why would returning immediately miss index 1? Track the shrinking width until lo meets hi.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -703,7 +703,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R349",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -725,7 +725,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R350",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -747,15 +747,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R361",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.12 Partition balance"
+              "The Perils of Quicksort"
             ]
           },
-          "purpose": "Reference. Contrast equal partitions with repeatedly losing only one element. Check what assumption an average needs.",
+          "purpose": "Start here. Pick the first item as pivot on [1, 2, 3, 4]. The larger side has three items, then two, then one. Compare with the two equal halves in merge sort. Which assumption about the input makes the reading’s average cost claim meaningful?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -791,15 +791,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R349",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.11 The Merge Sort"
+              "5.11 The Merge Sort, space for slices"
             ]
           },
-          "purpose": "Reference. Mark the two slices created in one recursive call. Separate recursion depth from temporary storage.",
+          "purpose": "Start here. Split eight items into two Python slices of four. Count the eight new list slots while the original still exists. Now draw calls of sizes 8, 7 and 6 for a badly split quicksort. Even if it rearranges items in place, where do the waiting calls live?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -813,15 +813,15 @@
           ]
         },
         {
-          "resource": "R228",
+          "resource": "R130",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Sorting Basics"
+              "Distinguishing test iterations using subtests"
             ]
           },
-          "purpose": "Reference. Use a small hand-labelled sequence for the expected order. Compare with the built-in sorted result only after your prediction.",
+          "purpose": "Start here. Scan [2, 5, 5, 9] from the left for the first value at least 5. The answer is index 1. Repeat for 6 and 10, then try an empty list. Write the expected indices before testing your search. Which case catches an implementation that stops at the second 5?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -840,10 +840,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Timer.repeat"
+              "Basic Examples and timeit.repeat"
             ]
           },
-          "purpose": "Reference. Read the warning about interference. Distinguish a recorded timing from a growth bound.",
+          "purpose": "Start here. Time two sorts on fresh copies of the same list. If the first sort changes its input, what would the second sort see without a copy? Repeat with reversed and already sorted inputs at two sizes. Record each trial. Which claim would still need a proof?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -862,10 +862,10 @@
       "number": 5,
       "title": "Binary Heaps and Deterministic Priority Queues",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.4, 5.6, 5.7. Work a complete bottom-up build and justify the total cost.",
+      "gap": "Independent check pending. Work a complete bottom-up build and justify the total cost.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R351",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -887,7 +887,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R351",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -909,7 +909,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R351",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -931,15 +931,15 @@
           ]
         },
         {
-          "resource": "R153",
+          "resource": "R362",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "heapify"
+              "The cost of buildHeap, below the activity"
             ]
           },
-          "purpose": "Reference. Read the time guarantee. Contrast building once with a sequence of inserts and justify the bound separately.",
+          "purpose": "Start here. Draw seven items in levels of one, two and four. The four leaves cannot move down. Each parent above them can fall one level and the root can fall two. Add those distances. Why would charging all seven nodes the full height overcount the work?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -980,10 +980,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Priority Queue Implementation Notes, removed entries"
+              "Priority Queue Implementation Notes, remove_task and pop_task"
             ]
           },
-          "purpose": "Reference. Trace a cancelled item to extraction. Check which test prevents returning it.",
+          "purpose": "Start here. A job at priority 2 moves to priority 5. A second job waits at 3. Smaller numbers go first. Cross out the old entry for 2 without erasing it. When that entry reaches the front, which job actually runs? Check the test for a removed entry.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1002,10 +1002,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Basic Examples"
+              "heappop and the heap invariant"
             ]
           },
-          "purpose": "Reference. Write down the minimum after each addition. Compare the extraction sequence with a hand-sorted list.",
+          "purpose": "Start here. Insert 4, 1, 3 and 1. Sort a separate copy on paper. Which two values must leave first? After each removal, compare every remaining parent with its children. Why can a heap pass that check and still be missing an item?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1024,10 +1024,10 @@
       "number": 6,
       "title": "Graph Traversal, Shortest Paths and Dependencies",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.8, 6.9, 6.11. Show a disconnected component and a counterexample with a negative edge.",
+      "gap": "Independent check pending. Show a disconnected component and a counterexample with a negative edge.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R352",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1049,15 +1049,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R353",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.4 and 7.5 Adjacency Matrix and List"
+              "7.5 An Adjacency List and the matrix in 7.4"
             ]
           },
-          "purpose": "Start here. Represent the same outgoing edges both ways. Count empty cells and stored neighbors.",
+          "purpose": "Start here. Use vertices A, B and C with just one edge from A to B. A square matrix has nine cells. How many edges would the lists store? Check that C still has a place even though no edge touches it.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1071,7 +1071,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R354",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1093,15 +1093,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R355",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.15 General Depth-First Search"
+              "7.15 Following one branch with dfs_visit"
             ]
           },
-          "purpose": "Start here. Follow one branch until it ends. Mark a return to an already discovered vertex.",
+          "purpose": "Start here. Draw edges from A to B, B to C and C to A. Start at A. Which vertex stops the search from following the cycle again? Mark when each call returns.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1115,15 +1115,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R355",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.15 General Depth-First Search"
+              "7.15 General Depth-First Search, outer loop"
             ]
           },
-          "purpose": "Start here. Follow the outer loop when the first search leaves a vertex unvisited. Check how another tree begins.",
+          "purpose": "Start here. Add a vertex D with no edges to the cycle in 6.4. After the visit from A returns, which vertex is still unseen? Find the outer loop that starts another tree. How many trees do you have now?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1137,7 +1137,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R356",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1159,7 +1159,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R357",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1181,15 +1181,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R363",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.20 Dijkstra’s Algorithm"
+              "2 Key Assumption for Dijkstra’s Algorithm"
             ]
           },
-          "purpose": "Reference. Locate the edge-weight assumption. Do not extend the claim to negative weights.",
+          "purpose": "Start here. From s to t, the route through a costs 2 plus 3. The route through b costs 7 plus negative 3. Which looks better before b leaves the queue? Compare both totals. Why should a search that settles each vertex once reject the negative edge before it starts?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1203,15 +1203,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R364",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.20 Dijkstra’s Algorithm"
+              "Reconstructing the Shortest Path"
             ]
           },
-          "purpose": "Reference. Trace predecessor links backwards after one relaxation. Add the weights separately to check the total.",
+          "purpose": "Start here. A leads to B at cost 2 and directly to C at cost 6. B leads to C at cost 3. Follow the saved links from C back through B to A, then add the costs going forward. Compare with the direct edge. What should you report for an isolated D?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1225,7 +1225,7 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R305",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1247,15 +1247,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R363",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.10 Breadth-First Search Analysis"
+              "The queue loop before section 2"
             ]
           },
-          "purpose": "Reference. Count discovered vertices and scanned edges separately. Name the graph representation assumed.",
+          "purpose": "Start here. Draw arrows from A to B and A to C, with no other edges. Settling A scans two outgoing edges. How many do B and C add? Compare with scanning three cells in each row of a matrix. Where does the cost of choosing the next vertex enter your count?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -1274,18 +1274,18 @@
       "number": 7,
       "title": "Algorithm Design, Computability and Tractability",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.12, 7.13. Use a separate example for decidability, encodings and reductions.",
+      "gap": "Independent check pending. Use a separate example for decidability, encodings and reductions.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R358",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Dynamic Programming"
+              "4.12 The change-making problem"
             ]
           },
-          "purpose": "Start here. Read only the change-making problem. Identify the allowed choices and objective before looking at code.",
+          "purpose": "Start here. Imagine a machine that can return any number of each coin. You pay 10 cents for a 4-cent item. How much change should you get? If both six pennies and a nickel plus a penny give the right amount, which return meets the minimum-coin goal?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1299,15 +1299,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R358",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Coin change"
+              "4.12 The extra 21-cent coin"
             ]
           },
-          "purpose": "Start here. Compare the largest-coin choice with a shorter combination. Identify the denominations that make the shortcut fail.",
+          "purpose": "Start here. In the book’s 63-cent example, start with two quarters. What remains? Compare the number of coins you need with three 21-cent coins. Which assumption about always taking the largest coin failed?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1343,15 +1343,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R358",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Dynamic Programming"
+              "4.12 The table for 11 cents, Figure 15"
             ]
           },
-          "purpose": "Reference. Draw which smaller totals one amount depends on. Stop before copying a recurrence or implementation.",
+          "purpose": "Start here. Try a smaller table with coins worth 1 and 3. Write zero coins under amount 0. Fill amounts 1 through 4 in order. For 4, look back at amounts 3 and 1, then add one coin to each count. Why are both earlier answers ready?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1365,15 +1365,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R365",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Dynamic Programming"
+              "Output, sums that cannot be made"
             ]
           },
-          "purpose": "Reference. Trace which previous choice is retained for a total. Check the unreachable case independently.",
+          "purpose": "Start here. With only 4 and 6, you can make 8 by stepping back from 8 to 4 to 0. Record the coin used at each step. Try 7. Why is reporting zero coins for 7 misleading? Which target really needs zero coins?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1387,15 +1387,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R358",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Dynamic Programming"
+              "4.12 The last coin in the 11-cent example"
             ]
           },
-          "purpose": "Reference. Mark the smaller totals used by a candidate. Identify the assumption needed for an optimal subsolution.",
+          "purpose": "Start here. For coins worth 1 and 3, a way to make 5 ends in either 1 or 3. Cover the last coin. Which amount is left in each case? If you could replace that part with fewer coins, could the original choice have been best?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1409,15 +1409,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R366",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.12 Dynamic Programming"
+              "35.3.6 Strategy Recap, budget and digits"
             ]
           },
-          "purpose": "Reference. Compare the number of table entries with the number of digits in the target amount. Establish the formal input-size bound separately.",
+          "purpose": "Start here. Write 8 as 1000 in binary and 16 as 10000. The input grows by one digit. A table with a row for each positive amount grows from eight rows to sixteen. What happens to the work per row if the coin choices stay fixed?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1431,15 +1431,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R365",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.4 An Anagram Detection Example"
+              "The example with coins 1, 5 and 7"
             ]
           },
-          "purpose": "Reference. Compare two strategies on the same small input. Check the cost of the representation each uses.",
+          "purpose": "Start here. Use the example’s coins with a new target of 10. Taking 7 first leaves 3. Compare the result with two 5s. Could any single coin make 10? Use that check to judge a table that reports four coins as the minimum.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1453,15 +1453,15 @@
           ]
         },
         {
-          "resource": "R248",
+          "resource": "R367",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Opening description of computable functions"
+              "8.2.1 Even length over one letter"
             ]
           },
-          "purpose": "Reference. Contrast returning a Boolean answer with a computation that never returns. Check the course definition of totality.",
+          "purpose": "Start here. Start in the even state. Switch between even and odd for each a. Try the empty string, aa and aaa. At the end, say yes for even and no for odd. What goes wrong if the procedure waits for another letter instead of answering no?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1505,7 +1505,7 @@
               "Travelling salesman problem"
             ]
           },
-          "purpose": "Start here. Compare routes for three cities on paper. Distinguish the number of candidate routes from the size of the input.",
+          "purpose": "Start here. Start at A and visit B and C before returning home. Write the two possible orders. Give each road a cost of 2 in both directions. Now change one cost to 200. Did the number of routes change? How much space do the written costs need?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -1519,15 +1519,15 @@
           ]
         },
         {
-          "resource": "R230",
+          "resource": "R368",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "P versus NP discussion"
+              "P and NP Classes, checking a certificate"
             ]
           },
-          "purpose": "Reference. Locate the unresolved question. Define the certificate and checking cost independently.",
+          "purpose": "Start here. Can you get from A to C in two steps? The only arrows are A to B and B to C. Check the proposed path A, B, C one edge at a time. Then check A, C. Why does a bad proposal fail to settle the original question? Count the labels needed for a valid proposal.",
           "verification": "review-needed",
           "lesson": {
             "number": 12,
@@ -1541,15 +1541,15 @@
           ]
         },
         {
-          "resource": "R230",
+          "resource": "R369",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "NP-complete problems"
+              "Reductions between decision problems, first lemma"
             ]
           },
-          "purpose": "Reference. Read the conversion analogy. Supply a precise direction and polynomial bound separately.",
+          "purpose": "Start here. Ask whether a list contains 5. Subtract 5 from each entry and ask a second program whether the new list contains zero. Try [2, 5] and [2, 6]. Why must the answers agree in both cases? Which program did you reuse? What would this example alone tell you about NP-hardness?",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -1568,18 +1568,18 @@
       "number": 8,
       "title": "Integrated Algorithm Toolkit and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.3, 8.4, 8.5. Trace a failure that crosses two component boundaries.",
+      "gap": "Independent check pending. Trace a failure that crosses two component boundaries.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R370",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.17 Topological Sorting"
+              "TopologicalSorter, get_ready and done"
             ]
           },
-          "purpose": "Reference. Check dependency order first. The choice between two ready tasks still needs your own tie rule.",
+          "purpose": "Start here. A cake needs to cool before you can ice it. You can wash the bowl at any time. Give icing first priority. Which tasks can start now? Mark cooling done and compare the choices again. What if cooling also had to wait for icing?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1593,15 +1593,15 @@
           ]
         },
         {
-          "resource": "R256",
+          "resource": "R370",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.4 Compound failure tests"
+              "TopologicalSorter, add and prepare"
             ]
           },
-          "purpose": "Reference. Compare a single failure with a failure during recovery. Keep the toolkit’s own independent examples separate.",
+          "purpose": "Start here. Check a plan that mistakenly omits the rule that cooling comes before icing. All three tasks may still finish. Compare the first ready list with the one in 8.3. Which extra task exposes the missing dependency before any work begins?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1615,15 +1615,15 @@
           ]
         },
         {
-          "resource": "R196",
+          "resource": "R185",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Explanations"
+              "Timer.repeat, interpreting the results"
             ]
           },
-          "purpose": "Reference. Check which inputs and versions a second person needs. Separately justify resource bounds for the actual algorithm.",
+          "purpose": "Start here. One run times a planner on ten tasks with no dependencies. Another uses ten tasks in a chain. Can you attribute a difference to the planner alone? List the edges, check each result against the same rules, then compare both planners on each input. Record Python’s version and the trial settings.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,

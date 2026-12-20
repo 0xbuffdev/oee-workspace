@@ -1,0 +1,20 @@
+{
+  "id": "R344",
+  "kind": "course-material",
+  "title": "Runestone · Tree Vocabulary and Definitions",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Trees/VocabularyandDefinitions.html",
+    "notes": "Use the entries for paths, roots and leaves. Draw a tree with three nodes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Each definition gives a way to describe a node or its position.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

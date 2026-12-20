@@ -1,0 +1,15 @@
+{
+  "id": "R366",
+  "kind": "course-material",
+  "title": "Northeastern · Dynamic Programming",
+  "access": {
+    "mode": "free",
+    "url": "https://course.ccs.neu.edu/cs2510su20/lecture35.html",
+    "notes": "Go to 35.3.6, Strategy Recap. Read the paragraph about writing a budget in a few digits. Skip the implementation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The budget example distinguishes the magnitude of a number from the length of its representation.",
+    "checkedOn": "2026-12-20"
+  }
+}

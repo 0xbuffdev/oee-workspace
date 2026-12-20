@@ -1,0 +1,20 @@
+{
+  "id": "R357",
+  "kind": "course-material",
+  "title": "Runestone · Dijkstra’s Algorithm",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/DijkstrasAlgorithm.html",
+    "notes": "Follow the first change to a tentative distance. You can keep distances on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The walkthrough shows how a priority queue selects a vertex and updates a neighbour.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

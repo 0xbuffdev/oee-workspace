@@ -1,0 +1,20 @@
+{
+  "id": "R334",
+  "kind": "course-material",
+  "title": "Runestone · The Three Laws of Recursion",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Recursion/TheThreeLawsofRecursion.html",
+    "notes": "Find the numbered list. Use the sum example to check each law."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text connects the smaller problem with a stopping case.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

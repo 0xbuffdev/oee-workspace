@@ -1,0 +1,20 @@
+{
+  "id": "R348",
+  "kind": "course-material",
+  "title": "Runestone · The Sequential Search",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/SortSearch/TheSequentialSearch.html",
+    "notes": "Read the stopping conditions before the code. Tick off each item as you inspect it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The search stops at a match or when no items remain.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

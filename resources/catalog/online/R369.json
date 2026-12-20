@@ -1,0 +1,15 @@
+{
+  "id": "R369",
+  "kind": "course-material",
+  "title": "University of Illinois · Reductions between Decision Problems",
+  "access": {
+    "mode": "free",
+    "url": "https://courses.grainger.illinois.edu/cs374al1/fa2026/lectures/karp-reductions.html",
+    "notes": "Read the definition of a many-one reduction and the first lemma below it. Draw an arrow from A to B."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The definition requires both answers to carry over. The lemma explains which solver can be reused.",
+    "checkedOn": "2026-12-20"
+  }
+}

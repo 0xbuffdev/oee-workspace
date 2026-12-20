@@ -1,0 +1,20 @@
+{
+  "id": "R356",
+  "kind": "course-material",
+  "title": "Runestone · Shortest Path Problems",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/ShortestPathProblems.html",
+    "notes": "Read the opening routing example. Use a short list of edges if the figure is hard to follow."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example compares different ways to measure a route through a network.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

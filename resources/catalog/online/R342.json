@@ -1,0 +1,20 @@
+{
+  "id": "R342",
+  "kind": "course-material",
+  "title": "Runestone · Calculating the Sum of a List of Numbers",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Recursion/CalculatingtheSumofaListofNumbers.html",
+    "notes": "Follow the smaller list in the recursive example. No embedded editor is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The recursive sum stops at a single element and combines values on return.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

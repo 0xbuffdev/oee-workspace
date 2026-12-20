@@ -1,0 +1,20 @@
+{
+  "id": "R339",
+  "kind": "course-material",
+  "title": "Runestone · The Queue Abstract Data Type",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/BasicDS/TheQueueAbstractDataType.html",
+    "notes": "Follow the table in order. Check which end the book calls the front."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The sequence of operations shows how an older item leaves first.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

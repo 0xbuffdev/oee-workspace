@@ -1,0 +1,20 @@
+{
+  "id": "R350",
+  "kind": "course-material",
+  "title": "Runestone · The Quicksort",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/SortSearch/TheQuickSort.html",
+    "notes": "Trace the first partition using the first item as the pivot. Skip the quiz."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The pointer positions and final pivot swap explain how this version splits the list.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

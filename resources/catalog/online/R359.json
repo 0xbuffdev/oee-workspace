@@ -1,0 +1,15 @@
+{
+  "id": "R359",
+  "kind": "course-material",
+  "title": "Software Carpentry · Defensive Programming",
+  "access": {
+    "mode": "free",
+    "url": "https://swcarpentry.github.io/python-novice-inflammation/10-defensive.html",
+    "notes": "Find Test-Driven Development. Read the overlap problem before looking at the example function."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lesson shows how to write an expected result before trusting an implementation.",
+    "checkedOn": "2026-12-20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R363",
+  "kind": "course-material",
+  "title": "University of Washington · Negative Weight Edges",
+  "access": {
+    "mode": "free",
+    "url": "https://courses.cs.washington.edu/courses/cse417/25au/readings/negative_edges.html",
+    "notes": "Read the queue loop and the four-vertex example in section 2. The lesson gives the edge costs in text."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example shows what can go wrong when a cheaper route appears after a vertex has left the queue.",
+    "checkedOn": "2026-12-20"
+  }
+}

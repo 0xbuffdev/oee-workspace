@@ -1,0 +1,20 @@
+{
+  "id": "R347",
+  "kind": "course-material",
+  "title": "Runestone · Search Tree Analysis",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Trees/SearchTreeAnalysis.html",
+    "notes": "Read the height comparison. Count edges along the longest path in each shape."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples connect insertion order with the cost of searching a tree.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

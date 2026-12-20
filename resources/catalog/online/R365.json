@@ -1,0 +1,15 @@
+{
+  "id": "R365",
+  "kind": "course-material",
+  "title": "CSES · Minimizing Coins",
+  "access": {
+    "mode": "free",
+    "url": "https://cses.fi/problemset/task/1634/",
+    "notes": "Read only the problem and output rule. No submission, account or timer is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The statement specifies positive values and a separate result for sums that cannot be made.",
+    "checkedOn": "2026-12-20"
+  }
+}

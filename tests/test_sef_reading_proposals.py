@@ -132,6 +132,18 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef4_starts_link_to_sections_and_preserve_the_course_contract(self):
+        _, draft, review = self.proposals["SEF4"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 71, "Course": 3})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"8.1", "8.2", "8.6"})
+        self.assertNotIn("pythonds3/index.html", review.read_text(encoding="utf-8"))
+        insertion = next(note for key, _, _, _, note in rows if key == "3.5")
+        self.assertIn("/Trees/SearchTreeImplementation.html", insertion)
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

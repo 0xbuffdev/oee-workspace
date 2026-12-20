@@ -1,0 +1,15 @@
+{
+  "id": "R367",
+  "kind": "course-material",
+  "title": "OpenDSA · Decidability and Acceptability",
+  "access": {
+    "mode": "free",
+    "url": "https://opendsax.cs.vt.edu/OpenDSA/Books/FLAnotes/html/TuringDecide.html",
+    "notes": "Read the example with the single letter a in 8.2.1. Say Y for yes and N for no. Skip the machine notation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The even-length example shows how an input ends with a decision for either parity.",
+    "checkedOn": "2026-12-20"
+  }
+}

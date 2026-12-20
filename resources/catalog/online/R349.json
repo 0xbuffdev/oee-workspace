@@ -1,0 +1,20 @@
+{
+  "id": "R349",
+  "kind": "course-material",
+  "title": "Runestone · The Merge Sort",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/SortSearch/TheMergeSort.html",
+    "notes": "Follow the split and merge in the prose. The closing discussion explains the cost of Python slices."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text identifies the extra lists that hold the two halves.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

@@ -713,6 +713,26 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef4_preview_separates_examples_with_shared_readings(self):
+        for lesson, expected, absent in (
+            ("3/5", "Which empty child link", "a lost subtree"),
+            ("3/6", "a lost subtree", "Which empty child link"),
+            ("4/2", "first place where 5 can go", "shrinking width"),
+            ("4/3", "shrinking width", "first place where 5 can go"),
+            ("7/5", "stepping back from 8", "new target of 10"),
+            ("7/8", "new target of 10", "stepping back from 8"),
+            ("8/2", "Use the course text for this lesson", "Open reading:"),
+            ("8/3", "wash the bowl", "Use the course text for this lesson"),
+            ("8/6", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF4/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+        self.assertEqual(self.get("readings/SEF4")[0], 404)
+
     def test_sef3_preview_scopes_shell_examples_to_the_lesson(self):
         for lesson, expected, absent in (
             ("4/2", "2&gt;&amp;1 &gt;out", "rightmost nonzero status"),

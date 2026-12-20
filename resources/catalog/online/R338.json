@@ -1,0 +1,20 @@
+{
+  "id": "R338",
+  "kind": "course-material",
+  "title": "Runestone · The Stack Abstract Data Type",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/BasicDS/TheStackAbstractDataType.html",
+    "notes": "Cover the result column and predict the next item on top."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example shows the stack after each operation and what the caller gets back.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "R335",
+  "kind": "course-material",
+  "title": "Runestone · What Is Algorithm Analysis?",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/WhatIsAlgorithmAnalysis.html",
+    "notes": "Compare the two summation methods before the timing discussion."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The loop and the formula compute the same result with different work.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}
