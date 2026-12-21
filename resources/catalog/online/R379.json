@@ -1,0 +1,15 @@
+{
+  "id": "R379",
+  "kind": "documentation",
+  "title": "Coverage.py · Branch coverage measurement",
+  "access": {
+    "mode": "free",
+    "url": "https://coverage.readthedocs.io/en/latest/branch.html",
+    "notes": "Read the first short Python example and its explanation. No installation or coverage report is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "One path executes every statement while leaving another possible exit from the condition untested.",
+    "checkedOn": "2026-12-22"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R384",
+  "kind": "course-material",
+  "title": "Martin Fowler · Definition of Refactoring",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+    "notes": "Read the two definitions. Identify what a caller could observe before looking at the internal change."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Both definitions keep observable behaviour fixed while the internal design changes.",
+    "checkedOn": "2026-12-22"
+  }
+}

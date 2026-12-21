@@ -1,0 +1,15 @@
+{
+  "id": "R386",
+  "kind": "documentation",
+  "title": "Git Reference · git clone",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/docs/git-clone",
+    "notes": "Read DESCRIPTION and the local path paragraph under --local. Use a new folder and a practice repository that you own."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A local clone starts from committed files. It can expose an undocumented dependency on a file outside the revision.",
+    "checkedOn": "2026-12-22"
+  }
+}

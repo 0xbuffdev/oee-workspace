@@ -1,0 +1,20 @@
+{
+  "id": "R371",
+  "kind": "course-material",
+  "title": "Pro Git · What is Git?",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+    "notes": "Read the snapshot example and The Three States. You can label versions on paper without installing Git."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter distinguishes a saved snapshot from the files currently staged or edited.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "2",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ]
+}
