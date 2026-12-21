@@ -1,0 +1,20 @@
+{
+  "id": "R343",
+  "kind": "course-material",
+  "title": "Runestone · Stack Frames",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Recursion/StackFramesImplementingRecursion.html",
+    "notes": "Find the paragraph that describes a frame for each function call. Use one slip of paper per call."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The guide relates saved local variables to the order in which calls return.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

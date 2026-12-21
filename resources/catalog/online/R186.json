@@ -5,11 +5,11 @@
   "access": {
     "mode": "free",
     "url": "https://opendatastructures.org/ods-python/5_1_ChainedHashTable_Hashin.html",
-    "notes": "Read the bucket example in pseudocode. C storage and lifetime rules still apply."
+    "notes": "Draw one list per bucket. Read the paragraph about how a hash function spreads keys. The equations use images."
   },
   "verification": {
     "status": "review-needed",
-    "basis": "Public web text or index inspected for SEF4, SEF6. Check each proposed passage, access conditions and reuse terms before approval.",
-    "checkedOn": "2026-12-19"
+    "basis": "The bucket example and the discussion of expected chain length separate the load limit from the distribution of keys.",
+    "checkedOn": "2026-12-20"
   }
 }

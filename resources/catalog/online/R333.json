@@ -1,0 +1,20 @@
+{
+  "id": "R333",
+  "kind": "course-material",
+  "title": "Runestone · Abstract Data Types",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Introduction/WhyStudyDataStructuresandAbstractDataTypes.html",
+    "notes": "Read the opening comparison with a function call. Stop at the picture of the abstraction."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The caller can describe an operation without knowing the representation.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

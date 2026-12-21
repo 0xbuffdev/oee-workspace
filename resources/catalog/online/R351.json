@@ -1,0 +1,20 @@
+{
+  "id": "R351",
+  "kind": "course-material",
+  "title": "Runestone · Binary Heap Implementation",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Trees/BinaryHeapImplementation.html",
+    "notes": "Use the zero-based list in the text. Draw the first item above the next two if the diagram is unavailable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The structure, order and insertion sections use the same array layout.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

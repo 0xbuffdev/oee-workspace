@@ -1,0 +1,15 @@
+{
+  "id": "R368",
+  "kind": "course-material",
+  "title": "University of Hawaiʻi · NP-Completeness",
+  "access": {
+    "mode": "free",
+    "url": "https://courses.ics.hawaii.edu/ics311_f26/Notes/Topic-24.html",
+    "notes": "Find P and NP Classes. Read the definition of a certificate and its length limit. Stop before nondeterministic machines."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The notes connect polynomial verification time and certificate size to the input description.",
+    "checkedOn": "2026-12-20"
+  }
+}

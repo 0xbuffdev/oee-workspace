@@ -1,0 +1,20 @@
+{
+  "id": "R358",
+  "kind": "course-material",
+  "title": "Runestone · Dynamic Programming",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Recursion/DynamicProgramming.html",
+    "notes": "Find the named change-making example. Follow the prose on paper. The book’s worked table assumes a one-cent coin."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter compares a greedy choice with smaller subproblems and a table of minimum counts.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

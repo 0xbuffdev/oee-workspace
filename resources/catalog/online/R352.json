@@ -1,0 +1,20 @@
+{
+  "id": "R352",
+  "kind": "course-material",
+  "title": "Runestone · Graph Vocabulary and Definitions",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/VocabularyandDefinitions.html",
+    "notes": "Look for the entries on vertices and edges. Say each directed edge aloud from source to destination."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish a connection from its direction and weight.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

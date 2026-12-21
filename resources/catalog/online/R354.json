@@ -1,0 +1,20 @@
+{
+  "id": "R354",
+  "kind": "course-material",
+  "title": "Runestone · Implementing Breadth-First Search",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/ImplementingBreadthFirstSearch.html",
+    "notes": "Follow the queue in the prose. Label each vertex unseen, waiting or finished instead of relying on colour."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The walkthrough records when each vertex is discovered and how the next layer forms.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "R345",
+  "kind": "course-material",
+  "title": "Runestone · Tree Traversals",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Trees/TreeTraversals.html",
+    "notes": "Read the descriptions of preorder, inorder and postorder before the code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The relative position of the root visit distinguishes the three orders.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

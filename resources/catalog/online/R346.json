@@ -1,0 +1,20 @@
+{
+  "id": "R346",
+  "kind": "course-material",
+  "title": "Runestone · Search Tree Implementation",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Trees/SearchTreeImplementation.html",
+    "notes": "Find the three steps just above Listing 3. The duplicate key warning follows the explanation of those steps."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text traces insertion through child links and points out the duplicate key problem in the example.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

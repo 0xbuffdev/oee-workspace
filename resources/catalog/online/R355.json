@@ -1,0 +1,20 @@
+{
+  "id": "R355",
+  "kind": "course-material",
+  "title": "Runestone · General Depth-First Search",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/Graphs/GeneralDepthFirstSearch.html",
+    "notes": "Start with the description of a forest. Follow the outer search and one call to the visit method."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The outer loop can start a new tree after the first search returns.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

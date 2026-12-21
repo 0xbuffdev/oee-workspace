@@ -1,0 +1,20 @@
+{
+  "id": "R336",
+  "kind": "course-material",
+  "title": "Runestone · What Are Linear Structures?",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/BasicDS/WhatAreLinearStructures.html",
+    "notes": "Read the paragraph about the two ends of a sequence."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The point of entry and removal distinguishes different linear containers.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

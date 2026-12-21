@@ -1,0 +1,20 @@
+{
+  "id": "R340",
+  "kind": "course-material",
+  "title": "Runestone · Implementing an Unordered List",
+  "access": {
+    "mode": "free",
+    "url": "https://runestone.academy/ns/books/published/pythonds3/BasicDS/ImplementinganUnorderedListLinkedLists.html",
+    "notes": "Use the description of a node and its next link. Draw a box for each node."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The node and list sections distinguish the first reference from the links between nodes.",
+    "checkedOn": "2026-12-20"
+  },
+  "authors": [
+    "Brad Miller",
+    "David Ranum"
+  ],
+  "edition": "3"
+}

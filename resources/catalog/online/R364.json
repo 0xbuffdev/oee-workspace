@@ -1,0 +1,15 @@
+{
+  "id": "R364",
+  "kind": "course-material",
+  "title": "Cornell · Shortest Paths",
+  "access": {
+    "mode": "free",
+    "url": "https://courses.cs.cornell.edu/courses/cs2110/2025fa/lectures/lec23/",
+    "notes": "Find Reconstructing the Shortest Path. Read how the last edge leads back to the source. Skip the Java code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first example uses unweighted edges. The same last-edge check works once a weighted search has supplied the correct predecessors.",
+    "checkedOn": "2026-12-20"
+  }
+}

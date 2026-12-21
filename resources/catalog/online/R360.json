@@ -1,0 +1,15 @@
+{
+  "id": "R360",
+  "kind": "course-material",
+  "title": "Yale · Induction Proofs",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.yale.edu/homes/aspnes/pinewiki/InductionProofs.html",
+    "notes": "Read the tree depth example in 3.1 and the opening of 3.2. Keep track of the base case the author uses."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The notes connect recursive definitions with an induction argument for smaller objects.",
+    "checkedOn": "2026-12-20"
+  }
+}
