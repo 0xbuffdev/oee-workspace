@@ -1,0 +1,15 @@
+{
+  "id": "R382",
+  "kind": "course-material",
+  "title": "Michael Feathers · Characterization Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://michaelfeathers.silvrback.com/characterization-testing",
+    "notes": "Find the first plain text example. Compare the input and result on paper. Java is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The author records what an existing function does before deciding which behaviours should change.",
+    "checkedOn": "2026-12-22"
+  }
+}

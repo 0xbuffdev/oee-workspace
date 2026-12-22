@@ -1,0 +1,15 @@
+{
+  "id": "R381",
+  "kind": "course-material",
+  "title": "Architecture Patterns with Python · Dependency Injection",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cosmicpython.com/book/chapter_13_dependency_injection.html",
+    "notes": "Compare the function and class signatures around An Alternative Using Classes. Skip the application setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The same outside service can be supplied to a function or saved on an object.",
+    "checkedOn": "2026-12-22"
+  }
+}

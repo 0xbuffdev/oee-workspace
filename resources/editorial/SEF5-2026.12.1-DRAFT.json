@@ -10,24 +10,24 @@
     "course": "SEF5",
     "path": "curriculum/SEF/SEF5.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF5-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF5-2026.12.1-REVIEW.md for practice limits and access checks.",
   "modules": [
     {
       "number": 1,
       "title": "Git Change Control and Reversible Collaboration",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.7, 1.8. Check Git setup, identity and safe undo without pushing anything.",
+      "gap": "Independent check pending. Check Git setup, identity and safe undo without pushing anything.",
       "resources": [
         {
-          "resource": "B10",
+          "resource": "R371",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.3 What is Git?"
+              "1.3 Snapshots and local history"
             ]
           },
-          "purpose": "Start here. Compare the two history diagrams. Describe what a snapshot saves, then read how Git works locally. Stop before installation.",
+          "purpose": "Start here. A counter starts with five boxes. You commit that version, then edit the starting count to six. Which number belongs to the saved snapshot? Which version would a test run from the edited folder see? Write down how you would tell the two apart.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R371",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -49,7 +49,7 @@
               "1.3 The Three States"
             ]
           },
-          "purpose": "Start here. Track a file from editing to staging to a commit. Name the version the commit will contain.",
+          "purpose": "Start here. The last commit says five. You stage six, then edit the file to say seven. Label the committed, staged and working copies. Which number would a plain git commit record if you staged nothing else?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -63,15 +63,15 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R372",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Staging Modified Files"
+              "2.4 Unstaging a Staged File with git restore"
             ]
           },
-          "purpose": "Start here. Stage a disposable file, edit it again and compare the two versions in status. Keep secrets out of both.",
+          "purpose": "Start here. In a disposable repository with a first commit, suppose you stage report.txt by mistake. A separate edit to notes.txt is still unstaged. Predict what git restore --staged -- report.txt leaves on disk. Check both files and git status. Use invented data only.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -85,7 +85,7 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R373",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -93,7 +93,7 @@
               "2.2 Viewing Your Staged and Unstaged Changes"
             ]
           },
-          "purpose": "Start here. Compare the two diff commands. Predict which one shows the next commit.",
+          "purpose": "Start here. Use the three counts from 1.2. A plain git diff compares six with seven. Which two values will git diff --staged compare? If the next commit should change only the count, which extra lines would you leave out?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -107,15 +107,15 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R374",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.2 Basic Branching and Merging"
+              "3.2 Basic Branching"
             ]
           },
-          "purpose": "Start here. Follow the first branch pointer through one new commit. Check where the original branch stays.",
+          "purpose": "Start here. Draw two branches that start at the same commit. Add one commit on the branch for a new receipt. Which branch still points to the starting version? Follow the first branch diagram to check your answer.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -129,7 +129,7 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R374",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -137,7 +137,7 @@
               "3.2 Basic Merge Conflicts"
             ]
           },
-          "purpose": "Start here. Find both sides of the example conflict. Decide the desired behavior before comparing the edited file.",
+          "purpose": "Start here. Two branches change the same receipt line. One adds the item name. The other fixes the count from five to six. The receipt must show both the name and the corrected count. Write the line you expect before reading the conflict markers.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -156,10 +156,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Description and Examples"
+              "DESCRIPTION, reversing a commit"
             ]
           },
-          "purpose": "Reference. Read what the new commit records. Compare that history with moving the branch pointer.",
+          "purpose": "Start here. A shared commit changes five boxes to fifty by mistake. A later commit fixes a spelling error in the help text. Imagine adding a third commit that reverses only the count change. Which number and spelling should you see now? Why can a teammate still find both earlier commits?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -173,15 +173,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R375",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Functionality"
+              "Good CL Descriptions, Refactoring"
             ]
           },
-          "purpose": "Reference. Use one local diff to ask which behavior changes. Label solo notes as self-review.",
+          "purpose": "Start here. Compare “updated counter” with “Keep the old count when a delivery is invalid”. Which tells a reviewer what to test? Add the changed files, one check you actually ran and a risk you have yet to check. Label your note a local simulation.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -200,7 +200,7 @@
       "number": 2,
       "title": "Independent Tests, Causal Debugging and Determinism",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.2, 2.3, 2.7, 2.9, 2.10, 2.11. Reproduce a flaky test and isolate time or state as the cause.",
+      "gap": "Independent check pending. Reproduce a flaky test and isolate time or state as the cause.",
       "resources": [
         {
           "resource": "R130",
@@ -225,15 +225,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R376",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Testing Overview, Test Size and Scope"
+              "Common Gaps in Unit Tests, Configuration issues"
             ]
           },
-          "purpose": "Reference. Compare the dependencies a small test avoids with those a real process test must include.",
+          "purpose": "Start here. Start with five boxes. A function returns seven after a delivery of two. Now close the command and start a second one to read the count. If it still says five, which check passed? Name one file setting you would inspect before changing the arithmetic.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -247,15 +247,15 @@
           ]
         },
         {
-          "resource": "R130",
+          "resource": "R377",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Distinguishing test iterations using subtests"
+              "Choosing test cases by partitioning, abs example"
             ]
           },
-          "purpose": "Reference. Compare a passing and a failing input in the loop. State what each case represents before grouping them.",
+          "purpose": "Start here. A delivery must be a positive whole number. Sort the inputs 2, 0, -1 and tea into groups by the rule each one exercises. Add an empty value and an omitted argument. Which failures can the command spot before it even reads the stock file?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -335,15 +335,15 @@
           ]
         },
         {
-          "resource": "R219",
+          "resource": "R378",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Notes on Reproducibility"
+              "The next minute example, minuteAfter"
             ]
           },
-          "purpose": "Reference. Repeat a short local sequence from the same seed and version. Compare it with one after an extra draw.",
+          "purpose": "Start here. A receipt should show the start of the next minute. Give the function 09:59:59 instead of waiting for the clock. Predict the hour as well as the minute. Which extra case would you use to check a change of date? Keep the computer clock untouched.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -379,15 +379,15 @@
           ]
         },
         {
-          "resource": "R222",
+          "resource": "R385",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "CI tools that rerun on failure"
+              "Case Study, Flaky Tests Are Expensive"
             ]
           },
-          "purpose": "Reference. Identify what a passing retry leaves unexplained. Preserve the earlier failing result.",
+          "purpose": "Start here. A test reads the first of two filenames and expects blue. Twenty runs happen to list blue before red. Reverse the supplied order once. If the command promises no particular order, what should the test compare? Record which orders you tried.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -406,10 +406,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Tests"
+              "Tests, checking for a real failure"
             ]
           },
-          "purpose": "Reference. Use the reviewer questions on one passing test. Identify an incorrect behavior that would leave it green.",
+          "purpose": "Start here. A command prints seven after a delivery but saves the old count of five. A test checks only the message. Which assertion would catch the mistake on the next run? Check that it fails for the wrong count and passes after the repair.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -423,15 +423,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R379",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Testing Overview, The Limits of Automated Testing"
+              "First conditional, statement and branch coverage"
             ]
           },
-          "purpose": "Reference. Name one risk a passing test suite leaves open and a different way to investigate it.",
+          "purpose": "Start here. A test reaches every line while a delivery is valid. What if the program also writes a receipt after rejecting a delivery? Start with five boxes, try zero and check the file and the receipt. Which risk did the line count miss? Label a paper trace as a manual check.",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -450,18 +450,18 @@
       "number": 3,
       "title": "Responsibilities, Contracts and Behavior-Preserving Refactoring",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.10, 3.11, 3.13. Follow a compatibility change through a real replaceable dependency.",
+      "gap": "Independent check pending. Follow a compatibility change through a real replaceable dependency.",
       "resources": [
         {
-          "resource": "R151",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Help"
+              "Introducing Positional arguments, the echo example"
             ]
           },
-          "purpose": "Reference. List one public input and its observable result before opening the implementation. Trace responsibility back to a module.",
+          "purpose": "Start here. Trace a command such as receive 2. The parser reads the text, a rule decides whether the quantity is allowed and a writer saves the result. Find the corresponding calls in your own program. Which one knows the filename? Which one should reject zero?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -480,10 +480,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Design and Complexity"
+              "Design, interactions between components"
             ]
           },
-          "purpose": "Reference. Find a responsibility that forces two modules to change together. Evaluate a smaller boundary.",
+          "purpose": "Start here. A request to change the word boxes to cartons forces edits in both the receipt and the stock calculation. Follow the label through the calls. What evidence would show that the calculation is doing display work? Count the places that actually need the new wording.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -497,15 +497,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R380",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Unit Testing, Test via Public APIs"
+              "Applying the DIP to Data Access"
             ]
           },
-          "purpose": "Reference. Compare what the two tests know about internal calls. Identify the assumption that makes one brittle.",
+          "purpose": "Start here. A delivery rule needs the old count and the quantity. Compare giving it two numbers with giving it the name of a JSON file. If the file layout changes tomorrow, which version can you still test with just five and two?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -519,15 +519,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R381",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Complexity"
+              "An Alternative Using Classes"
             ]
           },
-          "purpose": "Reference. Identify a responsibility that a plain function can handle. Check whether adding another object makes the caller’s job clearer.",
+          "purpose": "Start here. One command calls a function with a count and a writer. Another creates an object that keeps the writer for several calls. Trace one delivery through each. What work does the object save if the writer never changes? What would it add for a single call?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -541,15 +541,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R135",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Unit Testing, Test via Public APIs"
+              "Opening note on runtime type annotations"
             ]
           },
-          "purpose": "Reference. Compare the transaction examples in prose. Identify a promise callers can check without reading the implementation.",
+          "purpose": "Start here. A function expects a quantity annotated as int. A caller supplies zero. Does zero have the right type? Does it meet the delivery rule? Decide what the function should report and which stored value must stay unchanged before you write the check.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -568,10 +568,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Basic policy for backwards compatibility"
+              "Backwards Compatibility Rules, public behaviour"
             ]
           },
-          "purpose": "Reference. Compare a documented public behavior with an internal detail. Check the project’s storage format separately.",
+          "purpose": "Start here. A script reads a bare number from the command. Another program reads a saved field named count. You want the screen to say “7 boxes”. Which reader might break even if the file stays identical? Write one check for each reader.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -585,15 +585,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R382",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Unit Testing, Strive for Unchanging Tests"
+              "The first plain text test"
             ]
           },
-          "purpose": "Reference. Mark which observed behavior must survive a refactor. Keep suspected defects separate.",
+          "purpose": "Start here. Before moving the receipt code, try one valid delivery and one invalid delivery on separate copies of the same starting file. Save the output, exit status and file contents for each. If a result surprises you, what rule would help you decide whether to preserve it?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -607,15 +607,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R132",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Context"
+              "json.loads and JSONDecodeError"
             ]
           },
-          "purpose": "Reference. Trace one changed call into its surrounding code before deciding which other callers might be affected.",
+          "purpose": "Start here. Find where your reader turns text into a Python value. Compare the text 5 with an opening brace on its own. Which one can the decoder read? If your program expects a record with a count field, which extra check does it need after decoding?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -651,15 +651,15 @@
           ]
         },
         {
-          "resource": "R223",
+          "resource": "R383",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Mock Patching Methods"
+              "Example 13-11, A fake file system"
             ]
           },
-          "purpose": "Reference. Find the dependency being replaced. Distinguish a test substitution from a stable production interface.",
+          "purpose": "Start here. A test writer saves seven in a dictionary. A real writer saves seven in a different folder from the one the reader uses. Which test could pass in both situations? Run a fresh reader against the intended file. What would it see if that file still held five?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -673,15 +673,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R384",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Complexity"
+              "Refactoring as a change to internal structure"
             ]
           },
-          "purpose": "Reference. Find one change unrelated to the stated behavior. Consider whether splitting it would simplify review.",
+          "purpose": "Start here. Move the repeated receipt wording into one function. Predict which files should change. Compare the diff with your prediction and replay the two checks from 3.7. If the exit status changes too, what else did the edit do?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -722,10 +722,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Consequences"
+              "Decision and Consequences"
             ]
           },
-          "purpose": "Reference. Record one cost of the alternative you prefer. Identify evidence that could reverse the choice.",
+          "purpose": "Start here. You pass a writer into the delivery function so tests can record a proposed save. A caller must now supply that writer. Write down one check this makes easier and one cost to the caller. Which result would persuade you to keep the simpler version?",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -744,18 +744,18 @@
       "number": 4,
       "title": "Reproducible Quality Gates and CI Trust Boundaries",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.3, 4.4, 4.5, 4.6, 4.7. Demonstrate a local check that rejects a bad revision without hosted CI.",
+      "gap": "Independent check pending. Demonstrate a local check that rejects a bad revision without hosted CI.",
       "resources": [
         {
-          "resource": "B11",
+          "resource": "R385",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Testing Overview, The Limits of Automated Testing"
+              "The Limits of Automated Testing"
             ]
           },
-          "purpose": "Start here. Identify a property automated tests cannot settle. Narrow the claim to a behavior a particular check can observe.",
+          "purpose": "Start here. A test confirms that an invalid quantity produces an error message. Could a beginner use that message to correct the input? Write one claim the test supports and one question you would still ask a reader.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -769,15 +769,15 @@
           ]
         },
         {
-          "resource": "R130",
+          "resource": "R161",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Test Discovery"
+              "subprocess.run, check and returncode"
             ]
           },
-          "purpose": "Reference. Read the first discovery command and identify the test directory and pattern. Include other local gates separately.",
+          "purpose": "Start here. A test command exits with 1. A syntax check exits with 0. If a script returns only the second result, what will a reviewer conclude? Trace the two results again with the failure reversed. Which pairs of results should let the script report success?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -791,15 +791,15 @@
           ]
         },
         {
-          "resource": "R196",
+          "resource": "R386",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Explanations, build environment"
+              "DESCRIPTION and the local path under --local"
             ]
           },
-          "purpose": "Reference. List one version and one input needed to repeat a build. A repeatable check can still produce different bytes.",
+          "purpose": "Start here. Your tests read sample.json from a practice folder. The file was never committed. Predict what a fresh local clone of your own repository contains. Compare the revision, Python version and files in both folders. Which missing setup step explains the failure?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -813,15 +813,15 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R387",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.3 Viewing the Commit History"
+              "Command-Line Interface, file selection and exit status"
             ]
           },
-          "purpose": "Reference. Locate the two revisions in a local history. Keep the failing observation distinct from its repair.",
+          "purpose": "Start here. A receipt test expects seven but the program returns five. The file is valid Python. Which check should fail? In a separate copy put an unmatched parenthesis in a file outside the tests’ imports. Name that file in the syntax check. Can the tests still pass?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -835,15 +835,15 @@
           ]
         },
         {
-          "resource": "R156",
+          "resource": "R388",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Least privilege for credentials"
+              "Modifying the permissions for the GITHUB_TOKEN"
             ]
           },
-          "purpose": "Reference. Read the token permissions example on paper and mark which permissions a read-only job needs.",
+          "purpose": "Start here. On paper, a job reads the project and runs the same local checks. It never edits a pull request or publishes a release. Which step could justify write access? Compare the job’s permissions with the minimum needed for checkout. Leave the workflow unrun.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -862,10 +862,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Using third-party actions"
+              "Mitigating the risks of untrusted code checkout"
             ]
           },
-          "purpose": "Reference. Identify where code from outside the repository runs. Check which permissions it would inherit.",
+          "purpose": "Start here. A proposed change edits the very script that a privileged review job would run. Who controls the script? Trace which permissions it would inherit. Flag a pull_request_target job that runs that code with secrets or write access. Keep this a paper review.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -879,15 +879,15 @@
           ]
         },
         {
-          "resource": "R196",
+          "resource": "R236",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Explanations"
+              "That’s funny, it did it a moment ago"
             ]
           },
-          "purpose": "Reference. List the environment details another reader needs before replaying your check.",
+          "purpose": "Start here. “Passed here” leaves a reader guessing. Give the revision, operating system, Python version, command and observed exit status for one run. Could another person repeat it from an empty directory? Record any missing setup step and name a platform you did not test.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -906,7 +906,7 @@
       "number": 5,
       "title": "Quality, Accessible Review and Maintainer Handoff",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.3, 5.5, 5.8. Compare an observed quality issue with a stylistic preference.",
+      "gap": "Independent check pending. Compare an observed quality issue with a stylistic preference.",
       "resources": [
         {
           "resource": "R157",
@@ -936,10 +936,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Design"
+              "Context, reading the surrounding code"
             ]
           },
-          "purpose": "Start here. Compare a small patch with its surrounding modules. Identify the interface it changes before reading line details.",
+          "purpose": "Start here. A patch changes the name of the saved count field in the writer. Follow the reader that opens the same file. Which line still expects the old name? Explain the effect on a second run before suggesting a fix.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -953,15 +953,15 @@
           ]
         },
         {
-          "resource": "R179",
+          "resource": "R380",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Context and Consequences"
+              "What Is the Trade-Off?"
             ]
           },
-          "purpose": "Reference. Name the constraint driving an alternative and the cost of choosing it. Compare with the same constraint for the other option.",
+          "purpose": "Start here. A one-file counter could call one save function or put a storage object between the rule and the file. Trace a change of filename through each design. Repeat for a second storage format. Which cost changes enough to affect your choice?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -997,15 +997,15 @@
           ]
         },
         {
-          "resource": "R159",
+          "resource": "R389",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Logging to a file"
+              "Data to exclude"
             ]
           },
-          "purpose": "Reference. Read the sample message. Identify which fields would need removal if they contained sensitive data.",
+          "purpose": "Start here. A draft README copies an entire rejected record into a log example. Replace it with a made-up record number and a useful reason such as “quantity must be positive”. Can a reader reproduce the error from the documented command without seeing anyone’s data?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1046,10 +1046,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Semantic Versioning Specification, rules 6 to 8"
+              "Summary, incompatible changes to a public API"
             ]
           },
-          "purpose": "Reference. Compare a compatible addition with a breaking change. Check the actual rollback path separately.",
+          "purpose": "Start here. A released tool renames its saved count field. An older reader can no longer open new files. Would reinstalling the old program recover those records? On a disposable copy, identify the last readable version and what data you would need to restore.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1068,7 +1068,7 @@
       "number": 6,
       "title": "Integrated CLI Delivery and Independent Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.2, 6.3, 6.4, 6.5. Show a clean handoff with distinct author and reviewer evidence.",
+      "gap": "Independent check pending. Show a clean handoff with distinct author and reviewer evidence.",
       "resources": [
         {
           "resource": "R161",
@@ -1076,10 +1076,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "subprocess.run"
+              "CompletedProcess, returncode, stdout and stderr"
             ]
           },
-          "purpose": "Reference. Compare returncode, stdout and stderr for a harmless local command. Keep shell execution disabled.",
+          "purpose": "Start here. Start with five boxes. A delivery of two should leave seven for the next command. Record what each process prints and how it exits. Repeat with a malformed practice file. Which before and after bytes would show whether the failure damaged the original?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1098,10 +1098,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Design and Tests"
+              "Tests, checking the behaviour that matters"
             ]
           },
-          "purpose": "Reference. Pair one changed responsibility with one observable regression check. Review remaining dependencies separately.",
+          "purpose": "Start here. An invalid delivery leaves the count alone in a unit test, but the command saves zero before reporting an error. Which boundary did the unit test miss? Compare the saved bytes after the command with a separate copy from before the run.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1115,15 +1115,15 @@
           ]
         },
         {
-          "resource": "R130",
+          "resource": "R390",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Test Discovery"
+              "Accessible and actionable feedback"
             ]
           },
-          "purpose": "Reference. Compare a clean run with the test set expected from the manifest. Check the remaining quality gates independently.",
+          "purpose": "Start here. Compare a failing local run with the first passing run after a fix. Can you name the check, revision and command for each? If you only read the hosted workflow file, which result can you report and which run is still unverified?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1137,15 +1137,15 @@
           ]
         },
         {
-          "resource": "R158",
+          "resource": "R391",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Accepting Explanations"
+              "Fix the Code and Think Collaboratively"
             ]
           },
-          "purpose": "Reference. Identify what new evidence would resolve one reviewer concern. Keep the author’s response with the finding.",
+          "purpose": "Start here. A reviewer says a rejected delivery erased a valid record. Reproduce it with invented data and keep a second file beside it. After the fix, check both files and inspect the diff. Which observation would you include in a reply to show that the repair worked?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,

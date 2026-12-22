@@ -1,0 +1,16 @@
+{
+  "id": "R376",
+  "kind": "course-material",
+  "title": "Software Engineering at Google · Larger Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://abseil.io/resources/swe-book/html/ch14.html",
+    "notes": "Find Common Gaps in Unit Tests. Read Unfaithful doubles and Configuration issues. Skip the infrastructure details."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples explain why an isolated test can pass when the parts fail together.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "1"
+}

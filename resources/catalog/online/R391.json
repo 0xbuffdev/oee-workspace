@@ -1,0 +1,15 @@
+{
+  "id": "R391",
+  "kind": "documentation",
+  "title": "Google Engineering Practices · How to Handle Reviewer Comments",
+  "access": {
+    "mode": "free",
+    "url": "https://google.github.io/eng-practices/review/developer/handling-comments.html",
+    "notes": "Read Fix the Code and Think Collaboratively. Write a private practice reply. You do not need to post it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The author can address an unclear change in the code itself and explain how to verify it.",
+    "checkedOn": "2026-12-22"
+  }
+}

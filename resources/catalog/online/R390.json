@@ -1,0 +1,16 @@
+{
+  "id": "R390",
+  "kind": "course-material",
+  "title": "Software Engineering at Google · Continuous Integration",
+  "access": {
+    "mode": "free",
+    "url": "https://abseil.io/resources/swe-book/html/ch23.html",
+    "notes": "Read Accessible and actionable feedback. Compare two short local run records. You can skip the hosted services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The section explains how the history of checks helps a reader locate a failure and verify a fix.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "1"
+}

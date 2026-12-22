@@ -713,6 +713,24 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef5_preview_separates_practice_from_independent_review(self):
+        for lesson, expected, absent in (
+            ("1/1", "edited folder", "stage six"),
+            ("1/2", "stage six", "edited folder"),
+            ("4/2", "A test command exits", "malformed practice file"),
+            ("6/2", "malformed practice file", "A test command exits"),
+            ("5/7", "Use the course text for this lesson", "Open reading:"),
+            ("6/5", "second file beside it", "Use the course text for this lesson"),
+            ("6/6", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF5/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+        self.assertEqual(self.get("readings/SEF5")[0], 404)
+
     def test_sef4_preview_separates_examples_with_shared_readings(self):
         for lesson, expected, absent in (
             ("3/5", "Which empty child link", "a lost subtree"),

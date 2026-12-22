@@ -1,0 +1,20 @@
+{
+  "id": "R372",
+  "kind": "course-material",
+  "title": "Pro Git · Undoing Things",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+    "notes": "Go straight to Unstaging a Staged File with git restore. Keep --staged in the command. Skip the section that discards edits."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example checks status before and after removing one path from the next commit.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "2",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ]
+}

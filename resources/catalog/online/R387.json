@@ -1,0 +1,15 @@
+{
+  "id": "R387",
+  "kind": "documentation",
+  "title": "Python 3.11 · py_compile",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/py_compile.html",
+    "notes": "Find Command-Line Interface. Use only named practice files in a disposable folder. Compiling can create a cache directory."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The command checks the files named on the command line and reports a nonzero status if compilation fails.",
+    "checkedOn": "2026-12-22"
+  }
+}

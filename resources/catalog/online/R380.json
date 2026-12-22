@@ -1,0 +1,15 @@
+{
+  "id": "R380",
+  "kind": "course-material",
+  "title": "Architecture Patterns with Python · Repository Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cosmicpython.com/book/chapter_02_repository.html",
+    "notes": "Read the named paragraphs about storage. Skip the database setup and examples that require extra packages."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter separates business rules from storage details and weighs the extra work of a repository.",
+    "checkedOn": "2026-12-22"
+  }
+}

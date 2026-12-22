@@ -1,0 +1,15 @@
+{
+  "id": "R375",
+  "kind": "documentation",
+  "title": "Google Engineering Practices · Writing Good Change Descriptions",
+  "access": {
+    "mode": "free",
+    "url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html",
+    "notes": "CL means a proposed change. Read the short refactoring example. No review account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example explains why a change was made and what the author expects it to affect.",
+    "checkedOn": "2026-12-22"
+  }
+}

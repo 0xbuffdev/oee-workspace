@@ -1,0 +1,15 @@
+{
+  "id": "R378",
+  "kind": "course-material",
+  "title": "Google Testing Blog · Time is Random",
+  "access": {
+    "mode": "free",
+    "url": "https://testing.googleblog.com/2008/04/tott-time-is-random.html",
+    "notes": "Compare how the two methods get the time. The dates in the final example are enough to follow it without Java."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The second method takes time as an input, so a test can exercise a minute boundary on demand.",
+    "checkedOn": "2026-12-22"
+  }
+}

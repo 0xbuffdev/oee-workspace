@@ -1,0 +1,20 @@
+{
+  "id": "R374",
+  "kind": "course-material",
+  "title": "Pro Git · Basic Branching and Merging",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+    "notes": "Follow the branch names and commit labels in the text. Stop before any step involving a remote service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter explains where two histories diverge and shows both versions of a conflicting line.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "2",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ]
+}

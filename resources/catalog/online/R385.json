@@ -1,0 +1,16 @@
+{
+  "id": "R385",
+  "kind": "course-material",
+  "title": "Software Engineering at Google · Testing Overview",
+  "access": {
+    "mode": "free",
+    "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+    "notes": "Find the named heading in Chapter 11. The examples make sense without access to Google’s tools."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter discusses intermittent failures and the limits of automated checks that still need human judgement.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "1"
+}

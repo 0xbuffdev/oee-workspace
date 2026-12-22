@@ -144,6 +144,19 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef5_starts_preserve_review_and_handoff_requirements(self):
+        _, draft, review = self.proposals["SEF5"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 50, "Course": 4})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"5.7", "6.1", "6.6", "6.7"})
+        notes = {key: note for key, _, _, _, note in rows}
+        self.assertIn("git restore --staged -- report.txt", notes["1.3"])
+        self.assertIn("local simulation", notes["1.8"])
+        self.assertIn("pull_request_target", notes["4.6"])
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

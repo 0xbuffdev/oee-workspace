@@ -1,0 +1,20 @@
+{
+  "id": "R373",
+  "kind": "course-material",
+  "title": "Pro Git · Recording Changes to the Repository",
+  "access": {
+    "mode": "free",
+    "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+    "notes": "Find the staged and unstaged diff examples. Use only invented files in a practice repository."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example compares a file with the index and then compares the index with the last commit.",
+    "checkedOn": "2026-12-22"
+  },
+  "edition": "2",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ]
+}
