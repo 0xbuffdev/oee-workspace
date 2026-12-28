@@ -1,0 +1,19 @@
+{
+  "id": "R418",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · File Input/Output",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/file-inputoutput.html",
+    "notes": "Use the text and binary examples with invented files. Check every stream operation, even where an example is abbreviated."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish lines, counted transfers and implementation-specific layouts.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

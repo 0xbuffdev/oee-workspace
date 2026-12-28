@@ -1,0 +1,15 @@
+{
+  "id": "R449",
+  "kind": "documentation",
+  "title": "GLib · Array",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.gtk.org/glib/struct.Array.html",
+    "notes": "Read the data and len member descriptions only. No library installation is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The data field can move during growth even when logical entries survive.",
+    "checkedOn": "2026-12-28"
+  }
+}

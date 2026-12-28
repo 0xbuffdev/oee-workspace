@@ -1,0 +1,15 @@
+{
+  "id": "R433",
+  "kind": "documentation",
+  "title": "SEI CERT C · MEM30-C · Freed storage",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem30-c/",
+    "notes": "Read the lifetime rule and the corrected list traversal. Never evaluate a stale pointer."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text covers invalidation and saving a successor while the current node is still live.",
+    "checkedOn": "2026-12-28"
+  }
+}

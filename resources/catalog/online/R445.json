@@ -1,0 +1,18 @@
+{
+  "id": "R445",
+  "kind": "course-material",
+  "title": "Beej’s Guide to Network Programming · Data encapsulation",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgnet/html/split/slightly-advanced-techniques.html",
+    "notes": "Read the length diagram in 7.6 on paper. Skip sockets and network setup. The lesson uses its own shorter header."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The packet example separates the declared length from the data actually available.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ]
+}

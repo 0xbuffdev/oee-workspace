@@ -1,0 +1,15 @@
+{
+  "id": "R438",
+  "kind": "documentation",
+  "title": "SEI CERT C · MEM04-C · Zero-length allocations",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/memory-management-mem/mem04-c/",
+    "notes": "Read the positive-size checks. Use the C11 baseline and an explicit empty state."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples explain the ambiguity avoided by handling zero before calling an allocator.",
+    "checkedOn": "2026-12-28"
+  }
+}

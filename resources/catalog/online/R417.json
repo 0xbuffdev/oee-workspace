@@ -1,0 +1,19 @@
+{
+  "id": "R417",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Strings",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/strings.html",
+    "notes": "Count the terminator separately when you draw the character array."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The storage diagram explains why the length excludes the terminating zero.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

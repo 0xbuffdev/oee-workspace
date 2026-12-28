@@ -1,0 +1,15 @@
+{
+  "id": "R439",
+  "kind": "documentation",
+  "title": "comp.lang.c FAQ · Question 11.33",
+  "access": {
+    "mode": "free",
+    "url": "https://c-faq.com/ansi/undef.html",
+    "notes": "Compare the three definitions. Treat examples of invalid operations as text only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The answer distinguishes a documented choice, an unspecified choice and behavior outside the language guarantees.",
+    "checkedOn": "2026-12-28"
+  }
+}

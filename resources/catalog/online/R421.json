@@ -1,0 +1,19 @@
+{
+  "id": "R421",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Numeric conversions",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/types-iii-conversions.html",
+    "notes": "Read the two integer conversion sections. Ignore examples outside C11."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text explains how promotions precede the common type chosen for arithmetic.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

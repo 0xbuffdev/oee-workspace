@@ -10,24 +10,24 @@
     "course": "SEF6",
     "path": "curriculum/SEF/SEF6.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF6-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF6-2026.12.1-REVIEW.md for C11 practice and access limits.",
   "modules": [
     {
       "number": 1,
       "title": "C11 Execution, Representations and Checked Values",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.4, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.13. Check numeric input and overflow without running undefined operations.",
+      "gap": "Independent check pending. Check the target’s integer limits and reject unsafe calculations on paper.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R412",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.1 What to Expect from C"
+              "2.1 What to Expect from C and 2.2 Hello, World!"
             ]
           },
-          "purpose": "Start here. Compare the work a Python runtime does with the choices a C programmer sees. Stop before compiling.",
+          "purpose": "Start here. Predict what printf will display in the first program. Change the greeting to Parts, leaving the newline in place. If Python displays the same line, can you tell how either program stores the text? Check the output before making a claim about memory.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -41,15 +41,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R412",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Hello, World!"
+              "2.2 Hello, World! and 2.4 Building with gcc"
             ]
           },
-          "purpose": "Start here. Match the print call to the output, then find the return from main. Use the course compiler settings for a local run.",
+          "purpose": "Start here. Save the first complete example as hello.c in an empty folder. With GCC, run gcc -std=c11 -Wall -Wextra -Wpedantic -g -O0 hello.c -o hello. On Linux run ./hello and then echo $?. Check the greeting and the separate status 0.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -63,15 +63,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R413",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.1 Variables"
+              "3.1 Variables and 3.2.1 Arithmetic"
             ]
           },
-          "purpose": "Start here. Trace an initialized value through one assignment. Check its type before reading the output.",
+          "purpose": "Start here. Start with an int named count set to 4. Add two and assign the result back to count. Which line changes the stored value to 6? Cross out a version with no initial value before trying to read it.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -85,15 +85,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R426",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.2.4.2.1 CHAR_BIT"
+              "11 Numeric Limits, table and 11.4 Demo Program"
             ]
           },
-          "purpose": "Reference. Look up the number of bits in a C byte. Compare that macro with an eight-bit octet.",
+          "purpose": "Start here. Find CHAR_BIT and CHAR_MIN in the table. A char occupies one C byte. Compare its bit count on your machine with the minimum of 8. Does CHAR_MIN tell you whether plain char can store a negative value?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -107,15 +107,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R413",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.3.1 if and else"
+              "3.3.1 The if and else statement"
             ]
           },
-          "purpose": "Start here. Choose an input on each side of the comparison. Trace which statement runs.",
+          "purpose": "Start here. A bin holds ten parts. The C literal 010 means eight in base eight, while 10 means ten. Trace both through count < 10. Which input permits another part? Check that 0xA takes the same branch as decimal 10.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -129,15 +129,15 @@
           ]
         },
         {
-          "resource": "R197",
+          "resource": "R421",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "INT_MIN, INT_MAX and UINT_MAX"
+              "15.4.1 The Integer Promotions and 15.4.2 The Usual Arithmetic Conversions"
             ]
           },
-          "purpose": "Reference. Find the endpoints for signed and unsigned int. Check conversion rules separately.",
+          "purpose": "Start here. Five divided by two gives 2 with int operands. Now trace −1 compared with 1u on paper. The int converts to unsigned int, so −1 becomes UINT_MAX. Which value is larger after conversion?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -151,15 +151,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R430",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.2.5 paragraph 9"
+              "INT32-C, Addition, first compliant solution"
             ]
           },
-          "purpose": "Reference. Find the rule for an unsigned result outside its range. Keep signed overflow separate.",
+          "purpose": "Start here. A count is two below INT_MAX. Could you add 3? Compare it with INT_MAX − 3 before adding and reject the request. Contrast this with UINT_MAX + 1u, which wraps to zero by the unsigned rule.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -173,15 +173,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R430",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.5.7 Bitwise shift operators"
+              "INT32-C, Division and Left-Shift Operator"
             ]
           },
-          "purpose": "Reference. Read the count restriction and mark the first excluded count for a known width. Do not execute an invalid shift.",
+          "purpose": "Start here. On paper, circle the zero divisor in 8 / 0. Check whether the mathematical result of INT_MIN divided by −1 fits int. A shift by the full width of the promoted left operand also fails its check. Leave all rejected cases unevaluated.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -195,15 +195,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R439",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.4 Out of Bounds!"
+              "Question 11.33, the three definitions"
             ]
           },
-          "purpose": "Reference. Read the warning only. Mark the first invalid subscript on paper and leave invalid code unexecuted.",
+          "purpose": "Start here. Match four cards to the rules. Five divided by two as integers gives 2. Plain char signedness is documented by the implementation. Two independent function arguments can run in either order. Integer division by zero has no required result. Which card is undefined?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -217,15 +217,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R432",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.2.6.1 Representations of types"
+              "EXP39-C, opening list of allowed types"
             ]
           },
-          "purpose": "Reference. Find the definition of an object representation. Separate bytes on this machine from an external format.",
+          "purpose": "Start here. Draw one box per byte of an initialized unsigned int. Label the view const unsigned char *. Reading those boxes can show the local representation. Would another machine have to put the same byte first? Keep padding out of the file format.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -239,15 +239,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R427",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Hello, World!, printf"
+              "23.10.0.2 Conversion Specifiers and 23.10.0.3 Length Modifiers"
             ]
           },
-          "purpose": "Reference. Identify the string and newline in the first call. Check conversion specifiers separately.",
+          "purpose": "Start here. Match sizeof count to %zu. A difference of two positions in one short array has type ptrdiff_t and uses %td. For %p pass (void *)&count. Check each type before printing. Which output may vary between runs?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -266,10 +266,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "DESCRIPTION and CAVEATS"
+              "DESCRIPTION, RETURN VALUE and CAVEATS"
             ]
           },
-          "purpose": "Start here. Follow the first conversion through the end pointer. Check no digits, range failure and leftover text separately. Use base ten.",
+          "purpose": "Start here. Set errno to zero and use strtol with base 10 and an end pointer. For digits only, reject leading space and signs. Compare 12, 12x and x. Only the first consumes the whole field with digits. Check ERANGE and the destination limits before converting.",
           "verification": "review-needed",
           "lesson": {
             "number": 12,
@@ -283,15 +283,15 @@
           ]
         },
         {
-          "resource": "R210",
+          "resource": "R435",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "EXAMPLES"
+              "ERR34-C, Compliant Solution (strtol)"
             ]
           },
-          "purpose": "Reference. Compare an out-of-range decimal with a value followed by extra characters. Check arithmetic failures separately.",
+          "purpose": "Start here. Allow one or two decimal digits in the range 0 to 20. A parser that accepts the prefix of 7x returns 7 by mistake. Require the end pointer to reach the terminator. Predict the results for 0, 20, 21 and an empty string, then keep 7x as a regression.",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -310,10 +310,10 @@
       "number": 2,
       "title": "Translation Units, Build Reproduction and Fault Diagnosis",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.2, 2.7, 2.10, 2.11. Distinguish a compiler diagnostic from evidence about a native call.",
+      "gap": "Independent check pending. Distinguish a compile failure, a link failure and a wrong answer. Check the return destination in the paper trace.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R414",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -321,7 +321,7 @@
               "4.1 Passing by Value"
             ]
           },
-          "purpose": "Start here. Draw a separate parameter box and change its value. Compare the caller’s value on return.",
+          "purpose": "Start here. A caller passes a count of 4. The function adds two to its parameter and returns 6. The caller ignores the return. What remains in count? Try assigning the return next. For an output pointer, say when the caller may read the result.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -335,15 +335,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R422",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "17.3 static and extern"
+              "16.2.2 static in block and file scope"
             ]
           },
-          "purpose": "Reference. Identify which source file can name the example object. Check storage duration separately.",
+          "purpose": "Start here. A function starts a local static counter at zero, increments it and returns the count. Two calls return 1 then 2. What changes if an ordinary local starts at zero on every call? Compare that with a file-scope static name hidden from another file.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -357,15 +357,15 @@
           ]
         },
         {
-          "resource": "R250",
+          "resource": "R440",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Registers, function arguments and return value"
+              "7.5 Functions in Assembly, return address and 7.5.2 trace"
             ]
           },
-          "purpose": "Start here. Find the first integer argument and return register in the table. Trace a single call and label the target architecture.",
+          "purpose": "Start here. Use a paper machine. Main calls A with 4 and will resume at M. A saves 4, calls B to double it and will resume at L. B returns 8 to L. A adds its saved 4 and returns 12 to M. Which step disappears if B returns straight to M?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -379,15 +379,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R423",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "17.1 Includes and Function Prototypes"
+              "17.1 Includes and Function Prototypes and 17.2 Repeated Includes"
             ]
           },
-          "purpose": "Start here. Match one header declaration to its implementation and call site.",
+          "purpose": "Start here. Declare int count(void) in a guarded header. End the declaration with a semicolon. Include it twice in a practice client. Where does the one function body belong? Check that the implementation includes the header too.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -401,7 +401,7 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R423",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -409,7 +409,7 @@
               "17.4 Compiling with Object Files"
             ]
           },
-          "purpose": "Start here. Trace each source file to its object and then the executable. Mark what to rebuild after an edit.",
+          "purpose": "Start here. Draw arrows from count.h to count.o and client.o. Compile each source with -c, then link both objects. Which step needs the function body? Change only the header and mark both objects for rebuilding.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -423,15 +423,15 @@
           ]
         },
         {
-          "resource": "R169",
+          "resource": "R444",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Rule Example"
+              "17.5.3 Creating a Makefile, targets and dependencies"
             ]
           },
-          "purpose": "Start here. Label the target, prerequisites and recipe. Predict which change makes the target stale.",
+          "purpose": "Start here. Replace the example names on paper. The target out/count.o needs count.c and count.h. Predict what make does after a header edit. Check the recipe starts with a tab. List the exact build outputs that clean may remove.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -445,15 +445,15 @@
           ]
         },
         {
-          "resource": "R170",
+          "resource": "R443",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Usage"
+              "Warning Options, -Wall and -Wextra"
             ]
           },
-          "purpose": "Reference. Read the build flags and identify which check needs a running program. Skip the faulty example execution.",
+          "purpose": "Start here. Compile a copy of hello.c with an unused local int spare = 0 and the flags from 1.2. Record the warning your compiler emits. Remove the unused declaration and rebuild. Would a wrong but valid printed count still compile?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -467,15 +467,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R423",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.3 Compilation Details"
+              "17.4 Compiling with Object Files, separate compile and link steps"
             ]
           },
-          "purpose": "Start here. Follow the first translation sequence. Identify where an unresolved external name would matter.",
+          "purpose": "Start here. Use two disposable copies. In one, declare count with conflicting return types. In the other, keep a valid call but omit count.o from the link. Which copy fails before it can produce a client object? Restore the declaration and the missing object separately.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -494,10 +494,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "step and next"
+              "5.2 Continuing and Stepping, step and next"
             ]
           },
-          "purpose": "Start here. Compare where the debugger stops at a function call under each command. Use a defined example with a wrong result.",
+          "purpose": "Start here. A function returns 3 for an order of 4 because it subtracts one. Predict the parameter on entry and the value on return. With debug information, which command can enter the function? Which can stop back in the caller? Trace on paper if GDB is unavailable.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -516,10 +516,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Example report, first error"
+              "Symbolizing the Reports, first heap-use-after-free report"
             ]
           },
-          "purpose": "Reference. Read the printed report only. Separate the access site from the earlier allocation. A silent run cannot prove safety.",
+          "purpose": "Start here. Read the supplied report only. Locate the read, then the earlier release and allocation. Put them in time order. Which object was already gone? The report describes one C++ example. Skip its execution and label it as supplied evidence.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -541,7 +541,7 @@
               "Show me how to show myself"
             ]
           },
-          "purpose": "Reference. Write the exact build and run context. Keep the diagnostic and an independent expected result beside the correction.",
+          "purpose": "Start here. Write a private reproduction of the off-by-one result in 2.9. Include input 4, expected 4, actual 3 and the build command. After the correction, rerun 4 and 0. What other inputs remain unchecked?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -560,18 +560,18 @@
       "number": 3,
       "title": "Pointers, Arrays, Strings and C Semantic Boundaries",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.5, 3.8, 3.9, 3.10, 3.11, 3.13, 3.14, 3.15. Work through locality, aliasing and object bounds on a paper trace.",
+      "gap": "Independent check pending. Read the array boundaries and cache lines without a diagram. Keep invalid accesses on paper.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R415",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.1 to 5.3 Memory, pointer types and dereferencing"
+              "5.2 Pointer Types through 5.5 The NULL Pointer"
             ]
           },
-          "purpose": "Start here. Draw an integer and a separate address referring to it. Check which expression reads the integer.",
+          "purpose": "Start here. Draw a box for int count = 4. The declaration int *p = &count points to that box. Following the arrow gives 4. Change p to NULL on paper. Which box still holds 4? Stop before following a null arrow.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -585,7 +585,7 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R415",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -593,7 +593,7 @@
               "5.4 Passing Pointers as Arguments"
             ]
           },
-          "purpose": "Start here. Follow one update through the copied pointer. Identify the caller’s object that changes.",
+          "purpose": "Start here. Repeat 2.1 with a pointer to count. Writing 6 through the pointer changes the caller’s object. Reassigning just the local pointer to NULL leaves that 6 in place. Trace the two writes to different boxes.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -607,15 +607,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R416",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.2 and 6.6.2 Array size and parameters"
+              "6.2 Getting the Length of an Array and 6.6.2 Passing Arrays"
             ]
           },
-          "purpose": "Start here. Compare sizeof on the array with sizeof on a pointer parameter. Mark where the length must travel separately.",
+          "purpose": "Start here. For int bins[3], divide sizeof bins by sizeof bins[0] at the declaration. The answer is 3. Inside a function declared with an array parameter, sizeof sees a pointer. What length must the caller pass separately?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -629,15 +629,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R437",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.4 Out of Bounds!"
+              "ARR30-C, opening table and past-the-end pointer"
             ]
           },
-          "purpose": "Start here. Mark the last valid element of a three-item array. Stop before any invalid access.",
+          "purpose": "Start here. Draw a three-element array with indices 0, 1 and 2. Mark the boundary a + 3. You can form that pointer and stop there. Circle the last readable element and reject index 3 before access.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -651,7 +651,7 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R419",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -659,7 +659,7 @@
               "11.1.3 Subtracting Pointers"
             ]
           },
-          "purpose": "Reference. Count positions between two pointers into the same array. Keep unrelated objects out of the calculation.",
+          "purpose": "Start here. Mark positions 1 and 4 in an array of five ints. Subtract the earlier pointer from the later one. The result is 3 elements, regardless of their byte size. Why is a pointer into another array unsuitable for this subtraction?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -673,15 +673,15 @@
           ]
         },
         {
-          "resource": "R249",
+          "resource": "R441",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Introduction, desk analogy"
+              "11 Storage and the Memory Hierarchy, opening comparison"
             ]
           },
-          "purpose": "Start here. Match the desk and nearby storage to levels of the memory hierarchy. Stop where the analogy no longer predicts a real access.",
+          "purpose": "Start here. A count starts in a file, enters an array and is added to a running total. Match the file to persistent storage and the array to main memory. Where might a cache keep a copy? Which value might the processor hold in a register?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -695,15 +695,15 @@
           ]
         },
         {
-          "resource": "R249",
+          "resource": "R442",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Locality of reference"
+              "11.3.3 Temporal Locality and 11.3.4 Spatial Locality"
             ]
           },
-          "purpose": "Start here. Trace two iterations of the sum loop. Identify the value used again and the neighboring array elements.",
+          "purpose": "Start here. Assume eight four-byte elements starting on a 16-byte line boundary. Indices 0, 1, 0 touch line 0 three times. Trace 0, 4, 0 instead. Which access reuses a value and which crosses a line? Count lines, not elapsed time.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -717,15 +717,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R433",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.2.4 Storage durations of objects"
+              "MEM30-C, opening lifetime rule"
             ]
           },
-          "purpose": "Reference. Locate the lifetime rule and identify the last point where an automatic object exists.",
+          "purpose": "Start here. Two arrows point into the same allocated array. The owner releases it. Cross out both arrows immediately, even if only one variable is cleared. Can a later allocation make either old pointer usable? Do not print or compare them.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -739,15 +739,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R422",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.7.3 Type qualifiers"
+              "16.1.1.1 const and Pointers"
             ]
           },
-          "purpose": "Reference. Compare access through a const-qualified type with ownership of the underlying object.",
+          "purpose": "Start here. Draw two arrows to a writable count. Through a pointer to const int you can read the count. The owner changes 4 to 6. What do you read now? Compare a const pointer to int. Which declaration fixes the arrow itself?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -761,15 +761,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R432",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.5 paragraphs 6 and 7"
+              "EXP39-C, permitted types and first compliant solution"
             ]
           },
-          "purpose": "Reference. Identify the permitted character-type access. Check alignment separately.",
+          "purpose": "Start here. An unsigned char view can inspect a live int. Does that make a float pointer a valid way to read the same int? Check type and alignment separately. Equal sizes alone settle neither question. Leave the cast on paper.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -779,19 +779,20 @@
             "SEF6-O10"
           ],
           "assessmentIds": [
-            "SEF6-AS1"
+            "SEF6-AS1",
+            "SEF6-AS5"
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R431",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.5 paragraph 2"
+              "EXP30-C, first compliant solution"
             ]
           },
-          "purpose": "Reference. Read the unsequenced side-effect rule. Label the two conflicting uses on paper only.",
+          "purpose": "Start here. On paper, mark the two writes in i++ + i++. The writes have no required sequence. Do not evaluate it. Instead start at 2, save the old value, increment once, save the new value and increment again in separate statements. Check the saved pair, 2 and 3.",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -801,19 +802,20 @@
             "SEF6-O10"
           ],
           "assessmentIds": [
-            "SEF6-AS1"
+            "SEF6-AS1",
+            "SEF6-AS5"
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R417",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.6 String Termination"
+              "7.5 Getting String Length and 7.6 String Termination"
             ]
           },
-          "purpose": "Start here. Count storage for a short word including the final zero. Check what the length function counts.",
+          "purpose": "Start here. Draw the three bytes in char name[] = \"AB\". Mark the final zero. Why does strlen report 2 while sizeof name reports 3? For an empty string, how much storage does the terminator still need?",
           "verification": "review-needed",
           "lesson": {
             "number": 12,
@@ -827,15 +829,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R428",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.7 Copying a String"
+              "26.1 memmove and 26.2 strncpy"
             ]
           },
-          "purpose": "Reference. Count the destination space including the terminator. Check overlapping regions separately.",
+          "purpose": "Start here. Start with ABCD and its terminator. Move the first three letters one place right with memmove. Check for AABC followed by zero. The ranges overlap, so rule out memcpy. Would copying exactly three letters with strncpy also guarantee a terminator?",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -849,15 +851,15 @@
           ]
         },
         {
-          "resource": "R211",
+          "resource": "R427",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "RETURN VALUE, snprintf"
+              "23.10.0.7 snprintf() Details and Return Value"
             ]
           },
-          "purpose": "Reference. Compare the return count with the available space, including the terminator. Read the negative-result rule first.",
+          "purpose": "Start here. Printing ABC into three bytes needs four including the terminator. The return is 3, so a complete name did not fit. Try capacity 4, then size 0 with a null destination. Check for a negative return before comparing with the capacity.",
           "verification": "review-needed",
           "lesson": {
             "number": 14,
@@ -871,15 +873,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R416",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.4 Out of Bounds!"
+              "6.6.3 Changing Arrays in Functions"
             ]
           },
-          "purpose": "Reference. Label the valid range on paper before tracing an unfamiliar index. Stop at the first invalid operation.",
+          "purpose": "Start here. Trace a function that changes the last element of [8, 3, 5, 1] to 9. Check that the caller sees [8, 3, 5, 9]. Now pass length zero. Which guard must run before subtracting one from the length?",
           "verification": "review-needed",
           "lesson": {
             "number": 15,
@@ -898,18 +900,18 @@
       "number": 4,
       "title": "Object Lifetimes, Allocation and Public Ownership Contracts",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.3, 4.5, 4.7, 4.8, 4.10, 4.11, 4.12, 4.13. Show cleanup after partial initialization and injected allocation failure.",
+      "gap": "Independent check pending. Check the owner after a failed resize and every release after partial initialization.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R422",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.1 malloc and free"
+              "16.2.2.1 static in Block Scope"
             ]
           },
-          "purpose": "Start here. Follow one allocated object from successful allocation through release. Separate the pointer variable from the object.",
+          "purpose": "Start here. Draw two calls to the same function. Mark a fresh automatic count for each call and one static counter shared across calls. Add a buffer that survives until its owner frees it. Which lifetimes can you explain without assigning a physical address?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -923,15 +925,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R420",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.1 malloc and free"
+              "12.1 Allocating and Deallocating"
             ]
           },
-          "purpose": "Reference. Mark who must release the successful allocation. State which other names only borrow it.",
+          "purpose": "Start here. Label an unopened box, a ready empty box, a box with two parts and a closed box. Only the owner may release the contents. If a helper reads the second part, does that give it permission to free the buffer? Mark where its loan ends.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -945,15 +947,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R231",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.3 Allocating Space for an Array"
+              "2.1.1 The Basics, array and element count"
             ]
           },
-          "purpose": "Reference. Distinguish an element count from a byte count. Check overflow before any multiplication.",
+          "purpose": "Start here. Draw four slots and fill two with 4 and 6. Size is 2 and capacity is 4. Which slots may a reader use? For this C example, an empty buffer starts with a null pointer and both counts zero. Return to that state on disposal.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -967,15 +969,15 @@
           ]
         },
         {
-          "resource": "R212",
+          "resource": "R434",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "calloc and allocation size overflow"
+              "MEM35-C, Compliant Solution (Integer)"
             ]
           },
-          "purpose": "Start here. Compare the separate count and element size with a precomputed product. Identify when an earlier multiplication could already have overflowed.",
+          "purpose": "Start here. Use a toy limit of 31 bytes and four bytes per element. Divide first. Seven elements fit, eight do not. Before doubling capacity 4, compare 4 with half the safe count, rounded down. At what point should growth stop?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -989,15 +991,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R438",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.22.3 Memory management functions"
+              "MEM04-C, Compliant Solution (malloc)"
             ]
           },
-          "purpose": "Reference. Find the C11 zero-size provision. Compare it with the simpler policy in your own contract.",
+          "purpose": "Start here. A request starts with zero slots. Represent it with a null pointer, size 0 and capacity 0. Count the allocator calls so far. The first append requests one slot. Why can this policy avoid asking what malloc(0) returns?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1011,51 +1013,53 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R420",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.5 Changing Allocated Size"
+              "12.5 Changing Allocated Size with realloc"
             ]
           },
-          "purpose": "Start here. Trace a positive-size resize on paper. Keep the old pointer until you know whether the call succeeded.",
+          "purpose": "Start here. Two slots hold 4 and 6. Ask for four slots and keep the result in a temporary pointer. If it is null, the two old values and capacity 2 still belong to the caller. When may you publish the new pointer and capacity?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
             "title": "**Growth with `realloc` and preserved state** — Hold `realloc` output in a temporary pointer, keep the original valid allocation and elements on positive-size failure, and update the owner atomically only on actual success."
           },
           "outcomeIds": [
-            "SEF6-O5"
+            "SEF6-O5",
+            "SEF6-O12"
           ],
           "assessmentIds": [
             "SEF6-AS3"
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R433",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.5 realloc"
+              "MEM30-C, pointers after deallocation"
             ]
           },
-          "purpose": "Reference. Draw which borrowed addresses must be discarded after success. Never inspect an invalidated pointer.",
+          "purpose": "Start here. A reader holds a pointer to slot 1. A positive-size resize succeeds. Cross out the old allocation and all its arrows. Recover slot 1 from the new owner after checking the index. Why must you skip even an address comparison with the old pointer?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
             "title": "**Old aliases and post-`realloc` invalidation** — Explain why references to the original allocation cannot be used after a successful `realloc` call, even when the allocator returns the same numerical address."
           },
           "outcomeIds": [
-            "SEF6-O5"
+            "SEF6-O5",
+            "SEF6-O12"
           ],
           "assessmentIds": [
             "SEF6-AS3"
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R420",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1063,7 +1067,7 @@
               "12.2 Error Checking"
             ]
           },
-          "purpose": "Reference. Locate the null result check and list which resources still belong to the caller on failure.",
+          "purpose": "Start here. For this practice API a failed read returns a status and writes 0 to a valid output slot. Read index 1 from [4], then index 0 from [0]. Both outputs are zero. Which status tells you a part was present?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1085,7 +1089,7 @@
               "3.1 Out-Of-Memory Testing"
             ]
           },
-          "purpose": "Start here. Trace what changes when the selected failing allocation moves one call later. Check the state left after each failure.",
+          "purpose": "Start here. Draw a wrapper that counts positive-size requests. Let the first succeed and make the second return NULL before it calls the allocator. Predict the count and the surviving owner. Reset the counter and repeat. No large allocation is needed.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1099,15 +1103,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R425",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.2 Error Checking"
+              "31.5 Multi-level Cleanup"
             ]
           },
-          "purpose": "Reference. Follow a second allocation failing after a successful first one. List what still needs release.",
+          "purpose": "Start here. Trace a parts array acquired first and a label acquired second. If the label allocation fails, release only the array. If both succeed, release the label then the array. Count one release per acquired object on each path.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -1121,15 +1125,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R449",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.5 Changing Allocated Size"
+              "Array, members data and len"
             ]
           },
-          "purpose": "Reference. Locate the point where borrowed element addresses can become invalid. Retain logical indexes separately.",
+          "purpose": "Start here. A reader copies the value 6 and also borrows the address of its slot. After successful growth, which can the reader keep? Compare the warning on the data field. Remove the first item and check whether the saved index still means the same thing.",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -1148,10 +1152,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "3.1 Out-Of-Memory Testing"
+              "3.1 Out-Of-Memory Testing, one failed request"
             ]
           },
-          "purpose": "Reference. Compare the ordinary result with the state after one failed allocation. Design the independent buffer model separately.",
+          "purpose": "Start here. Predict three snapshots before touching the implementation. Start empty, append 4 into one slot, then fail the growth needed for 6. The last two snapshots should both contain [4]. What defect would a size of 2 reveal?",
           "verification": "review-needed",
           "lesson": {
             "number": 12,
@@ -1165,15 +1169,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R447",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.1 Names and Objects"
+              "3.1 Objects, values and types, reachability"
             ]
           },
-          "purpose": "Reference. Compare two names for the same Python list with two C pointers. Identify who is responsible for release in C.",
+          "purpose": "Start here. In Python, let a = [4] and b = a. Delete the name a. Why can b still read 4? Compare with a C borrower after the owner releases its array. Do not use the old C pointer or assume an exact collection time in Python.",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -1192,18 +1196,18 @@
       "number": 5,
       "title": "C Structs, Standard I/O and Bounded Text Records",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.2, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10. Trace malformed and truncated input across a checked stream lifetime.",
+      "gap": "Independent check pending. Distinguish a complete last line from a fragment. Check how a late output failure is reported.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R424",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "8.1 Declaring a Struct"
+              "20.3 Self-Referential structs and 20.5 Padding Bytes"
             ]
           },
-          "purpose": "Start here. Draw one record and label its member types. Avoid assuming adjacent members have no padding.",
+          "purpose": "Start here. Draw a node with an integer ID and a pointer to another node. Label the pointer separately from the next node. Which bytes might lie between members? Why would copying the node bytes to disk fail to preserve the link?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1217,15 +1221,15 @@
           ]
         },
         {
-          "resource": "R202",
+          "resource": "R424",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.7.2.1 Structure and union specifiers"
+              "20.8 Bit-Fields and 20.9 Unions"
             ]
           },
-          "purpose": "Reference. Find a layout choice left to the implementation. Avoid relying on a particular bit ordering.",
+          "purpose": "Start here. Draw one shared box for a union that holds either a count or a letter. Track which member was written. Now label two one-bit flags in a separate struct. Could another compiler put the first flag at the opposite end of a storage unit? Skip type punning.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1239,15 +1243,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R427",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.1 The FILE Data Type"
+              "23.7 fopen and 23.5 fclose"
             ]
           },
-          "purpose": "Start here. Follow one stream from opening to closing. Locate where a failed open must be handled.",
+          "purpose": "Start here. Open a practice file for reading. Draw one path for a null result and another for success. Only the second path owes a close. Check the return from fclose and retire the stream even when closing reports failure.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1261,15 +1265,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R427",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.3 End of File"
+              "23.19 fread and 23.24 feof and ferror"
             ]
           },
-          "purpose": "Reference. Separate a read result from the end flag. Look up how an error is distinguished from a clean end.",
+          "purpose": "Start here. Request three one-byte items from a file with two bytes. A return of 2 tells you how many arrived. Inspect ferror and feof after the short read. Which result would keep you from calling this a clean end of input?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1283,7 +1287,7 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R418",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -1291,7 +1295,7 @@
               "9.3.1 Reading a Line at a Time"
             ]
           },
-          "purpose": "Reference. Identify the byte that ends one line. Write down the separate limits for the input record and the receiving buffer.",
+          "purpose": "Start here. Use one decimal digit, a comma and one to three uppercase letters. Allow a missing newline only on the final record. Count five characters before the newline in 4,BIN. Would 4,BINS fit? Leave space for the line ending and the C terminator.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1305,15 +1309,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R436",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.3.1 Reading a Line at a Time"
+              "FIO20-C, Fail on Truncation"
             ]
           },
-          "purpose": "Reference. Count characters in a nearly full buffer. Check whether a line ending fits before accepting a whole record.",
+          "purpose": "Start here. A four-byte buffer passed to fgets holds the first three characters of 4,BIN and a terminator. The fragment 4,B looks legal on its own. Check what remains before accepting it. How would you distinguish an overlong line from a short final line at EOF?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1327,15 +1331,15 @@
           ]
         },
         {
-          "resource": "R210",
+          "resource": "R429",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "CAVEATS and EXAMPLES"
+              "5 Character classification, opening argument rule and 5.5 isdigit"
             ]
           },
-          "purpose": "Reference. Follow the end pointer past a valid decimal prefix. Check whether the remaining character is an accepted delimiter.",
+          "purpose": "Start here. Apply the one-digit rule to 4, 04 and a space followed by 4. Only the first fits. Keep EOF separate and convert a stored char to unsigned char before classification. Repeat the base-10 end and range checks from 1.12.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1349,15 +1353,15 @@
           ]
         },
         {
-          "resource": "R210",
+          "resource": "R418",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "EXAMPLES, end pointer"
+              "9.3 End of File and 9.3.1 Reading a Line at a Time"
             ]
           },
-          "purpose": "Reference. Trace an empty numeric field and a valid prefix followed by extra text. Check duplicate handling against the record contract.",
+          "purpose": "Start here. An empty file contains no records. A blank line contains an invalid record. Reject a second ID 4 even if its name differs. If an input byte is zero, can strlen prove you saw the entire line? Use counted input when zero bytes must be detected.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1371,15 +1375,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R427",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.5 Writing Text Files"
+              "23.17 fputs and 23.5 fclose"
             ]
           },
-          "purpose": "Reference. Trace the write and close calls on paper. Identify where a delayed failure could appear.",
+          "purpose": "Start here. Write the fields of 4,BIN followed by a newline into a private practice file. Check for EOF from fputs and check the close separately. A buffered write can fail late. Which two results must be successful before you publish the file?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1401,7 +1405,7 @@
               "3.2 I/O Error Testing"
             ]
           },
-          "purpose": "Reference. Compare expected bytes with the result after a failed write. Derive expected bytes independently of the reader.",
+          "purpose": "Start here. Write the expected characters for 4,BIN yourself. An encoder and decoder that both use a colon could pass a round trip. Which character will your independent check catch? Predict a separate failure if closing the output reports an error.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -1420,18 +1424,18 @@
       "number": 6,
       "title": "Explicit-Length Binary Framing and Parser Safety",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7. Check a short frame with a partial result that must be discarded.",
+      "gap": "Independent check pending. Trace each byte count before reading a payload. Check that rejected frames leave an empty result.",
       "resources": [
         {
-          "resource": "B51",
+          "resource": "R445",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.6 Binary File I/O"
+              "7.6 Son of Data Encapsulation, length field"
             ]
           },
-          "purpose": "Reference. Separate the size of one element from the number of elements. The course defines the framing rules.",
+          "purpose": "Start here. Use a smaller paper format. One eight-bit octet counts the following zero to three payload octets. No trailing data is allowed. In [2, 65, 66] the count excludes itself. How many units does the complete frame occupy? Check CHAR_BIT before treating each C byte as one octet.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1445,15 +1449,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R437",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "6.6.2 Passing Single Dimensional Arrays"
+              "ARR30-C, Null Pointer Arithmetic, compliant solution"
             ]
           },
-          "purpose": "Reference. Identify where a length is supplied separately. Check the zero-length contract before touching memory.",
+          "purpose": "Start here. For this reader, a null pointer with count zero means no input and a missing header. A null pointer with count 3 is invalid. Return before forming a pointer in either case. What must you know about a non-null buffer before reading its first byte?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1467,15 +1471,15 @@
           ]
         },
         {
-          "resource": "B53",
+          "resource": "R445",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.6 Son of Data Encapsulation"
+              "7.6 Son of Data Encapsulation, incomplete packets"
             ]
           },
-          "purpose": "Reference. Mark the first point where a length is available and the later point where all data is present. Apply the course’s own framing limits.",
+          "purpose": "Start here. The bytes [3, 65, 66] promise three payload units. First check that the header exists. Subtract its one unit from the total of three. Only two remain, so stop as truncated. Why is testing the remainder safer than adding an unchecked length?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1489,15 +1493,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R418",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.6 String Termination"
+              "9.6 Binary File I/O"
             ]
           },
-          "purpose": "Reference. Compare a string ending in zero with a binary payload containing an interior zero.",
+          "purpose": "Start here. For [3, 65, 0, 66] mark the three payload bytes. A string scan of the payload would stop at the zero and report 1. A counted copy keeps all three. Which length should the caller receive?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1516,32 +1520,33 @@
           "part": {
             "type": "topics",
             "titles": [
-              "3.4 Compound failure tests"
+              "3.1 Out-Of-Memory Testing, result on failure"
             ]
           },
-          "purpose": "Reference. Identify which object owns a partial result if the next operation fails. Specify the cleanup sequence independently.",
+          "purpose": "Start here. Start the output at null and zero. Validate [2, 65, 66], then make the first allocation fail. Check that no length or pointer has been published. On a retry, which owner releases the two-byte copy?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Cleanly owned result and fault rollback** — Declare who allocates decoded records, keep output fully initialized on rejection, and inject a positive-size allocation failure without leaking partial objects."
           },
           "outcomeIds": [
-            "SEF6-O12"
+            "SEF6-O12",
+            "SEF6-O15"
           ],
           "assessmentIds": [
             "SEF6-AS4"
           ]
         },
         {
-          "resource": "B53",
+          "resource": "R256",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7.6 Son of Data Encapsulation"
+              "4.3 Boundary Value Tests"
             ]
           },
-          "purpose": "Reference. Split an example header at a byte boundary. Work out the expected result without calling your parser.",
+          "purpose": "Start here. Write expected results before using an encoder. No bytes means a missing header. [0] is complete. [0, 9] has trailing data. [4] exceeds the limit. Give one byte you could append to [3, 65, 66] to reach an exact fit.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1555,15 +1560,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R418",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.6.1 Struct and Number Caveats"
+              "9.6.1 struct and Number Caveats"
             ]
           },
-          "purpose": "Reference. Locate a reason a memory dump could differ across machines. State which byte order the external format uses.",
+          "purpose": "Start here. Imagine a different format using two octets for a length. The pair 1, 0 means 256 with the high octet first and 1 with the low octet first. Write the order down. Why could a same-machine round trip miss a reversed convention?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1582,7 +1587,7 @@
       "number": 7,
       "title": "Owned Dynamic Arrays and Failure-Atomic Operations",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.4, 7.5, 7.6, 7.7. Demonstrate a failed resize with independent evidence of preserved state.",
+      "gap": "Independent check pending. Check that a failed append preserves size, capacity, values and ownership.",
       "resources": [
         {
           "resource": "R231",
@@ -1590,10 +1595,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.1.1 The Basics"
+              "2.1 ArrayStack, opening representation"
             ]
           },
-          "purpose": "Start here. Compare the buffer capacity with the logical element count. Label what an empty vector owns.",
+          "purpose": "Start here. Put the size, capacity and storage pointer from 4.3 beside the book’s element count and backing array. Which field tells you where to append? Keep the same owner and add an operation to it. A second allocation would test a different buffer.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1612,10 +1617,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.1.1 The Basics"
+              "2.1.1 The Basics, logical size"
             ]
           },
-          "purpose": "Start here. Compare the number of live elements with the allocated array length. Draw the empty state before any updates.",
+          "purpose": "Start here. Compare an empty vector with no storage and an empty vector with two reserved slots. Both have size 0. Which can accept 4 without growth? Check size never exceeds capacity, including after disposal.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1634,10 +1639,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.1.1 The Basics, add and remove"
+              "2.1.1 The Basics, remove"
             ]
           },
-          "purpose": "Start here. Follow a middle insertion and mark which elements shift. Check the index limit separately for removal.",
+          "purpose": "Start here. Remove index 1 from [4, 6, 8]. Move 8 left once and reduce size to 2. Predict reads at indices 1 and 2. Why is the latter invalid even when the allocation still has a third slot?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1651,15 +1656,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R212",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.5 realloc"
+              "realloc and RETURN VALUE, positive sizes"
             ]
           },
-          "purpose": "Reference. Separate the decision to grow from the allocation. Check capacity limits independently.",
+          "purpose": "Start here. Capacity 2 is full. Check that doubling and the byte product fit before requesting four slots. If realloc returns NULL, keep [4, 6] at capacity 2. Which fields may change only after success? Skip zero-size and platform extensions.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1673,15 +1678,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R449",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.5 realloc"
+              "Array, data member and growth"
             ]
           },
-          "purpose": "Reference. Track an index and a borrowed address through a successful move. Identify which can be reused.",
+          "purpose": "Start here. An API returns a copy of 4. Another returns a pointer into the vector. Append enough items to force a successful resize. Check which earlier result a caller may still use without asking the vector for a fresh view.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1695,15 +1700,15 @@
           ]
         },
         {
-          "resource": "R256",
+          "resource": "R448",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.1 Out-Of-Memory Testing"
+              "5.1 More on Lists, append and pop"
             ]
           },
-          "purpose": "Reference. Select a growth step and predict the vector contents after a simulated allocation failure.",
+          "purpose": "Start here. Start with two reserved slots and a separate paper list. Append 4 and 6, remove the first entry, then append 8. Expect [6, 8]. Force the next growth to fail in C and leave the paper list alone. Compare both states before retrying.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1717,15 +1722,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R231",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.6 Lists"
+              "2.1.2 Growing and Shrinking, amortized analysis"
             ]
           },
-          "purpose": "Reference. Compare a single expensive append with many ordinary ones. Derive the cost for your own growth rule separately.",
+          "purpose": "Start here. Begin with one slot. In a model that doubles and copies on every growth, five appends copy 1 + 2 + 4 old elements. How many copies belong to the fifth append alone? Explain why these counts cannot predict the time of a real realloc.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1744,18 +1749,18 @@
       "number": 8,
       "title": "Owned Singly Linked Lists and Link Integrity",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7. Walk a removal through unlinking, release and final cleanup.",
+      "gap": "Independent check pending. Visit each live node once after a change. Check both endpoints when the last node leaves.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R446",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.21.1 Node Class"
+              "3.1 SLList, head and tail"
             ]
           },
-          "purpose": "Reference. Draw two links from the Python example. Add C ownership and cleanup obligations yourself.",
+          "purpose": "Start here. Draw one node containing 4. Both head and tail point to that node and its next link is null. How many objects must the list release? Erase the node and check both endpoints and the count.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1769,15 +1774,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R446",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.21.2 UnorderedList Class"
+              "3.1.1 Queue Operations, adding at the tail"
             ]
           },
-          "purpose": "Reference. Trace link order during insertion. Add the allocation failure path before changing any links.",
+          "purpose": "Start here. Trace an append to a one-node list. Now insert B between A and C. Set B’s next link to C before changing A’s next link to B. Walk from the head and check that all three nodes appear once.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1791,15 +1796,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R446",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.21.2 UnorderedList, remove"
+              "3.1.1 Queue Operations, removing the head"
             ]
           },
-          "purpose": "Reference. Draw the predecessor and successor before unlinking. Add explicit release duties for C.",
+          "purpose": "Start here. Remove A from A → B. Save B, update the head and count, then release A. Remove B next. Which step clears the tail? Check that a third removal reports empty without touching a node.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1813,15 +1818,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R256",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.2 Error Checking"
+              "3.1 Out-Of-Memory Testing, chosen allocation"
             ]
           },
-          "purpose": "Reference. Identify which list links must still have their old values if allocation fails.",
+          "purpose": "Start here. Start with A → C. Fail the allocation for B before changing A’s link. Expect the same head A, tail C and count 2. Which broken update would a count-only check miss?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1835,15 +1840,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R433",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.1 malloc and free"
+              "MEM30-C, first compliant list traversal"
             ]
           },
-          "purpose": "Reference. Draw the next link before ending a node’s lifetime. Identify the reference needed to reach the rest of the list.",
+          "purpose": "Start here. For A → B → C, save the next pointer while A is live. Release A and continue from B. Repeat and count three releases. Set both endpoints to null. Under a reset-to-empty policy, how many releases should a second cleanup make?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1857,15 +1862,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R448",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.21.2 UnorderedList Class"
+              "5.1 More on Lists, insert and remove"
             ]
           },
-          "purpose": "Reference. Write the logical sequence separately from the node drawing. Compare both after removing the first item.",
+          "purpose": "Start here. Model nodes A and B both carrying 4, then C carrying 6. Remove the first 4. The values should be [4, 6]. Check the surviving labels B and C too. Why would values alone miss removal of the wrong node?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1879,15 +1884,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R446",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.23.1 Analysis of Linked Lists"
+              "3.1.2 Summary, cost of removing the tail"
             ]
           },
-          "purpose": "Reference. Compare reaching a middle element with removing a known head. Check the alternative array costs separately.",
+          "purpose": "Start here. Compare finding the fourth value in a vector with following three next links. Then compare adding a new head. Which operation moves existing vector values? Why does knowing the list tail still leave work when deleting it?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1906,18 +1911,18 @@
       "number": 9,
       "title": "Hash Maps, Key Ownership and Collision-Safe Updates",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9. Check duplicate insertion and failed rehash with owned keys.",
+      "gap": "Independent check pending. Check a duplicate key and a different key in the same bucket. Trace ownership across a failed resize.",
       "resources": [
         {
-          "resource": "B48",
+          "resource": "R450",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.5.3 Map Abstract Data Type"
+              "new_full, key_destroy_func and value_destroy_func"
             ]
           },
-          "purpose": "Start here. Identify the key, associated value and behavior for a repeated key. Add the ownership rule separately.",
+          "purpose": "Start here. The practice map copies each uppercase key and stores a count by value. A client inserts AB then changes its own text to AC. Which spelling should still be present? Identify the owner that must release the copy.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1936,10 +1941,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "First hash table example"
+              "5.1 ChainedHashTable, bucket selection"
             ]
           },
-          "purpose": "Reference. Find two keys that share a bucket. Explain which comparison establishes equality.",
+          "purpose": "Start here. Use the number of letters modulo four for a paper map. AB and CD both select bucket 2. Compare the letters before returning a count. Which comparison would mistakenly treat the names as one key?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1958,10 +1963,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "ChainedHashTable"
+              "5.1 ChainedHashTable, array of lists"
             ]
           },
-          "purpose": "Reference. Trace lookup down one chain. Treat bucket layout and key ownership as separate choices.",
+          "purpose": "Start here. Draw four buckets. Put AB and CD into the chain at index 2, in that order. Search for EF. The first comparison fails. When can you report that the key is missing? Count the entries visited.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1975,15 +1980,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R451",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.5.2 Collision Resolution"
+              "insert, existing-key case"
             ]
           },
-          "purpose": "Reference. Compare resolving a collision with replacing an equal key. State the C ownership decision separately.",
+          "purpose": "Start here. Insert AB with 4 and CD with 6 into the same bucket. Update AB to 8. Check for two keys and a total count of 14. Delete AB and look up CD. What would disappear if deletion cleared the entire bucket?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -2002,10 +2007,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Bucket lengths and expected cost"
+              "5.1 ChainedHashTable, expected chain length"
             ]
           },
-          "purpose": "Reference. Compare the number of keys with the number of buckets. Identify the distribution assumption behind short chains.",
+          "purpose": "Start here. Four keys in four buckets give an average of one key per bucket. Put all four in a single chain instead. The average is still one. How many comparisons could a missing key need in that chain?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -2019,15 +2024,15 @@
           ]
         },
         {
-          "resource": "R186",
+          "resource": "R434",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "ChainedHashTable, bucket selection"
+              "MEM35-C, Compliant Solution (Integer), element count"
             ]
           },
-          "purpose": "Reference. Trace why a key can change buckets after growth. Check arithmetic and rollback independently.",
+          "purpose": "Start here. A toy allocator allows 31 bytes and each bucket costs 4. Growing from four to eight buckets fails the size check. With a larger limit, simulate a failed allocation instead. Keep the old table until the new one is complete. Which lookups from 9.4 would you repeat before and after failure?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -2041,37 +2046,38 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R450",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.2 Error Checking"
+              "new_full, key and value cleanup"
             ]
           },
-          "purpose": "Reference. On a failed allocation, identify which key and value remain owned by the caller. Check the declared contract.",
+          "purpose": "Start here. Trace a copied key whose entry allocation fails. The pending copy must be released once. If insertion succeeds, the map takes that responsibility. Draw the path for deletion followed by map cleanup. How many releases belong to that key?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
             "title": "**Lifecycle and failure postconditions** — Guarantee each key/value allocation has one release path, retain the old map on failed insert/resize, and make empty/duplicate/deletion results distinguishable."
           },
           "outcomeIds": [
-            "SEF6-O12"
+            "SEF6-O12",
+            "SEF6-O14"
           ],
           "assessmentIds": [
             "SEF6-AS6"
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R448",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.5.2 Collision Resolution"
+              "5.5 Dictionaries"
             ]
           },
-          "purpose": "Reference. Choose two distinct keys with a shared initial slot. Predict their independent values before looking at storage.",
+          "purpose": "Start here. Use a separate Python dictionary to record AB = 4 and CD = 6. Delete AB and reinsert it with 8. Compare both lookups with the C map after each step. On a simulated failure leave the dictionary unchanged. Can it tell you which C bucket was used?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -2085,15 +2091,15 @@
           ]
         },
         {
-          "resource": "B51",
+          "resource": "R452",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12.2 Error Checking"
+              "HashTable, lookup and lookup_extended"
             ]
           },
-          "purpose": "Reference. Compare who owns each object after a failure in two containers. Check how the public error contract communicates that result.",
+          "purpose": "Start here. Compare an absent key with a stored count of zero. For each, write a status and an output value. Reuse the distinction for an empty list and an out-of-range vector read. Which results are copies and which could expire after mutation?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -2112,18 +2118,18 @@
       "number": 10,
       "title": "Integrated C11 Library, Reproduction and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 10.2, 10.5, 10.6. Verify an unfamiliar client across translation units and error paths.",
+      "gap": "Independent check pending. Verify the build in a fresh directory. Reserve the independent case and defense for the reviewer.",
       "resources": [
         {
-          "resource": "R169",
+          "resource": "R444",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Rule Example"
+              "17.5.5 A Makefile for multiple source files"
             ]
           },
-          "purpose": "Reference. From a clean tree, trace which prerequisites produce one output. Verify the whole library build independently.",
+          "purpose": "Start here. In a disposable copy, list the files build may create. Run clean, build and test in that order. Edit a shared header and predict the objects that must rebuild. Run clean again. Which source files and test inputs must still be there?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -2137,15 +2143,15 @@
           ]
         },
         {
-          "resource": "R170",
+          "resource": "R256",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Symbolizing the Reports"
+              "5 Regression Testing"
             ]
           },
-          "purpose": "Reference. Locate the source line in a printed diagnostic and identify a second observation needed to test the hypothesis.",
+          "purpose": "Start here. Try this supplied paper fault. A reader rejects indices greater than size but allows index equal to size. For size 2, which check should reject index 2 before access? Test the predicate alone. Retain cases 1 and 2 after repair and label the fault as supplied.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -2159,15 +2165,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R203",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "9.1 Names and Objects"
+              "Assignment and shallow copies"
             ]
           },
-          "purpose": "Reference. Compare aliases across the two languages. Explain the release obligation in the C version.",
+          "purpose": "Start here. Compare two Python names for one list with a shallow copy containing the same nested list. Change the inner count. Which views change? Now draw one C owner and a borrower. Explain why a copied address gives no second right to free the object.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,

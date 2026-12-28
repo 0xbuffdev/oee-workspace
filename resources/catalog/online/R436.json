@@ -1,0 +1,15 @@
+{
+  "id": "R436",
+  "kind": "documentation",
+  "title": "SEI CERT C · FIO20-C · Truncated lines",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/input-output-fio/fio20-c/",
+    "notes": "Use Fail on Truncation. Skip the POSIX alternative. Decide separately how to handle an unterminated final line."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The newline check helps distinguish a complete record from an initial fragment.",
+    "checkedOn": "2026-12-28"
+  }
+}

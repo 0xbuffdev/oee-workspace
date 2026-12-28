@@ -1,0 +1,19 @@
+{
+  "id": "R422",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Qualifiers and storage classes",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/types-iv-qualifiers-and-specifiers.html",
+    "notes": "Use the const and static examples. The course determines who owns the storage."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish a qualified pointer from a qualified referent and a local name from a long-lived object.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

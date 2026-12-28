@@ -1,0 +1,15 @@
+{
+  "id": "R447",
+  "kind": "documentation",
+  "title": "Python 3.11 · Objects, values and types",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/reference/datamodel.html",
+    "notes": "Read the section on reachability and collection. Keep implementation details separate from language promises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text explains why losing a name does not determine when storage is reclaimed.",
+    "checkedOn": "2026-12-28"
+  }
+}

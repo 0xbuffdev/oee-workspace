@@ -1,0 +1,15 @@
+{
+  "id": "R431",
+  "kind": "documentation",
+  "title": "SEI CERT C · EXP30-C · Evaluation order",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/expressions-exp/exp30-c/",
+    "notes": "Draw the reads and writes. Use only the corrected sequence for execution."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The paired examples separate an unspecified choice of order from conflicting unsequenced operations.",
+    "checkedOn": "2026-12-28"
+  }
+}

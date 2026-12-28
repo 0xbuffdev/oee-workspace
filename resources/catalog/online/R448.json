@@ -1,0 +1,15 @@
+{
+  "id": "R448",
+  "kind": "documentation",
+  "title": "Python 3.11 · Data structures",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/tutorial/datastructures.html",
+    "notes": "Use the short list and dictionary examples as reference models. Keep the C error policy separate."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples show observable changes without exposing the C representation.",
+    "checkedOn": "2026-12-28"
+  }
+}

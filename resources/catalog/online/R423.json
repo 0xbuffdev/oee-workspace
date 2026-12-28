@@ -1,0 +1,19 @@
+{
+  "id": "R423",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Multifile Projects",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/multifile-projects.html",
+    "notes": "Use a fresh practice directory and ordinary C11 files. Keep definitions out of the shared header."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter connects guarded declarations to the object files the linker needs.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

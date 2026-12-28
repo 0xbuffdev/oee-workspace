@@ -1,0 +1,15 @@
+{
+  "id": "R443",
+  "kind": "documentation",
+  "title": "GCC · Warning options",
+  "access": {
+    "mode": "free",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+    "notes": "Find -Wall and -Wextra. Choose flags supported by the installed version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The option groups enable selected diagnostics and leave others out.",
+    "checkedOn": "2026-12-28"
+  }
+}

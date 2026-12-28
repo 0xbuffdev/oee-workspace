@@ -1,0 +1,19 @@
+{
+  "id": "R412",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Hello, World!",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/hello-world.html",
+    "notes": "Use the first complete program and the build instructions for your compiler. Keep C11 mode."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example separates source text, translation and printed output.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "R446",
+  "kind": "course-material",
+  "title": "Open Data Structures · Singly linked lists",
+  "access": {
+    "mode": "free",
+    "url": "https://opendatastructures.org/ods-python/3_1_SLList_Singly_Linked_Li.html",
+    "notes": "Use the Python edition. Draw the head, tail and next links on paper. Add C lifetime rules separately."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text traces insertion, removal and the last-node case with a head and tail.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Pat Morin"
+  ]
+}
