@@ -1,0 +1,20 @@
+{
+  "id": "R402",
+  "kind": "course-material",
+  "title": "Introduction to Modern Statistics · Exploring numerical data",
+  "access": {
+    "mode": "free",
+    "url": "https://openintro-ims.netlify.app/explore-numerical",
+    "notes": "Read section 5.6 on robust statistics. You can compare the two summaries on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The comparison of mean and median illustrates how an extreme observation affects each summary.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Mine Çetinkaya-Rundel",
+    "Johanna Hardin"
+  ],
+  "edition": "2"
+}

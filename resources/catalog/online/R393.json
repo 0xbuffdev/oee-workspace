@@ -1,0 +1,19 @@
+{
+  "id": "R393",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Dot Products and Orthogonality",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/dot-product.html",
+    "notes": "Read the dot product definition before the length and angle formulas."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The coordinate products give a scalar. The section connects a zero product with perpendicular directions.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

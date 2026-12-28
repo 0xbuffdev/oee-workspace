@@ -1,0 +1,19 @@
+{
+  "id": "R399",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Solution Sets",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/solution-sets.html",
+    "notes": "Use the written equations and the discussion of consistent systems. Skip the interactive plots."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The distinction between the homogeneous and inhomogeneous equations helps explain when a free variable gives a family of solutions.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

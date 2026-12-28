@@ -1,0 +1,19 @@
+{
+  "id": "R400",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Eigenvalues and Eigenvectors",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/eigenvectors.html",
+    "notes": "Check the definition by multiplication. Skip the determinant method for now."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The definition tests a proposed vector with one matrix product and excludes the zero vector.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

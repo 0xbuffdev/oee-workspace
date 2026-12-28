@@ -1,0 +1,20 @@
+{
+  "id": "R404",
+  "kind": "course-material",
+  "title": "Introduction to Modern Statistics · Inference for a single proportion",
+  "access": {
+    "mode": "free",
+    "url": "https://openintro-ims.netlify.app/inference-one-prop",
+    "notes": "Go to 16.2 for the normal approximation. Skip the bootstrap code and interactive exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter gives the success and failure checks, estimated standard error, interval calculation and examples of violations.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Mine Çetinkaya-Rundel",
+    "Johanna Hardin"
+  ],
+  "edition": "2"
+}

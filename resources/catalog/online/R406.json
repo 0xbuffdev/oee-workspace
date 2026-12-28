@@ -1,0 +1,15 @@
+{
+  "id": "R406",
+  "kind": "course-material",
+  "title": "Math is Fun · Bayes’ Theorem",
+  "access": {
+    "mode": "free",
+    "url": "https://www.mathsisfun.com/data/bayes-theorem.html",
+    "notes": "Read Picnic Day through the first result. Use counts if the fractions are hard to read."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The weather example gives a prior and the fraction of mornings with clouds. It distinguishes the two conditional probabilities.",
+    "checkedOn": "2026-12-28"
+  }
+}

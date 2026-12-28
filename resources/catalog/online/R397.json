@@ -1,0 +1,19 @@
+{
+  "id": "R397",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Linear Independence",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/linear-independence.html",
+    "notes": "Start with the definition and a pair of vectors. Leave the general test for later."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A nontrivial relation among the vectors explains why a redundant column gives a free variable.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

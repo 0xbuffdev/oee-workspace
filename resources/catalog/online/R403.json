@@ -1,0 +1,20 @@
+{
+  "id": "R403",
+  "kind": "course-material",
+  "title": "Introduction to Modern Statistics · Study design",
+  "access": {
+    "mode": "free",
+    "url": "https://openintro-ims.netlify.app/data-design",
+    "notes": "Read the population and sample definitions or the study types named in the lesson. Skip the software exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Chapter 2 separates sampling from assignment and gives examples of the limits of observational evidence.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Mine Çetinkaya-Rundel",
+    "Johanna Hardin"
+  ],
+  "edition": "2"
+}

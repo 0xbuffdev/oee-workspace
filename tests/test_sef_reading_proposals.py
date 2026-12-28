@@ -157,6 +157,23 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef8_starts_link_to_sections_and_preserve_independent_work(self):
+        _, draft, review = self.proposals["SEF8"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 53, "Course": 2})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"7.1", "7.6"})
+        notes = {key: note for key, _, _, _, note in rows}
+        for root in ("textbooks.math.gatech.edu/ila/", "openintro-ims.netlify.app/",
+                     "docs.python.org/3.11/tutorial/"):
+            self.assertNotIn(f"](https://{root})", review.read_text(encoding="utf-8"))
+        self.assertIn("random.Random(7)", notes["3.8"])
+        self.assertIn("approximate 95%", notes["4.3"])
+        self.assertIn("fails the count check", notes["4.4"])
+        self.assertIn("exhausted budget", notes["6.9"])
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

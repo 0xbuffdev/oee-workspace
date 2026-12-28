@@ -1,0 +1,19 @@
+{
+  "id": "R398",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · The Rank Theorem",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/rank-thm.html",
+    "notes": "Read the first matrix and the definitions of rank and nullity. The proof can wait."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening matrix has identical columns. Subtracting them gives a direct check of the dimension count.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

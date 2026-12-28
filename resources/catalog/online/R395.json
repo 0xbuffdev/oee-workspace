@@ -1,0 +1,19 @@
+{
+  "id": "R395",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Matrix Transformations",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/matrix-transformations.html",
+    "notes": "Use a two-coordinate example. Read the input and output as ordered lists."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples connect a matrix product to the effect of a transformation on a vector.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}
