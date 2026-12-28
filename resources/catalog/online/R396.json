@@ -1,0 +1,19 @@
+{
+  "id": "R396",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Row Reduction",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/row-reduction.html",
+    "notes": "Follow one row replacement in the augmented matrix. Keep the original equations nearby."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text pairs elimination on equations with the corresponding operations on rows.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

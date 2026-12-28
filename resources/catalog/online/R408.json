@@ -1,0 +1,15 @@
+{
+  "id": "R408",
+  "kind": "course-material",
+  "title": "Fundamentals of Numerical Computation · Finite differences",
+  "access": {
+    "mode": "free",
+    "url": "https://fncbook.com/finitediffs/",
+    "notes": "Use 5.4.1 Common examples. The two slopes need only arithmetic. Skip interpolation and the software tabs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The forward and centered formulas use different pairs of points. Example 5.4.1 shows how a slope comes from consecutive values.",
+    "checkedOn": "2026-12-28"
+  }
+}

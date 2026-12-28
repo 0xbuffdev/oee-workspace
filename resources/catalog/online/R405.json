@@ -1,0 +1,20 @@
+{
+  "id": "R405",
+  "kind": "course-material",
+  "title": "Introduction to Modern Statistics · Hypothesis testing with randomization",
+  "access": {
+    "mode": "free",
+    "url": "https://openintro-ims.netlify.app/foundations-randomization",
+    "notes": "Read the promotion study and its counts in Table 11.1. No R packages or data downloads are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example keeps the number of promotions fixed and compares the observed difference with differences under random assignment.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Mine Çetinkaya-Rundel",
+    "Johanna Hardin"
+  ],
+  "edition": "2"
+}

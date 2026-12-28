@@ -1,0 +1,15 @@
+{
+  "id": "R409",
+  "kind": "documentation",
+  "title": "W3C WAI · Complex Images",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+    "notes": "Read Example 1 through the chart description. You can skip the HTML techniques."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The description connects a chart to its scale, values and trends so that readers can check a claim without the graphic.",
+    "checkedOn": "2026-12-28"
+  }
+}

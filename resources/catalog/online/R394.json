@@ -1,0 +1,19 @@
+{
+  "id": "R394",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Matrix Multiplication",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/matrix-multiplication.html",
+    "notes": "Find the multiplication recipe. Check the size of the result before computing any entries."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The row and column rule lets the reader check a single entry without first learning the full composition argument.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

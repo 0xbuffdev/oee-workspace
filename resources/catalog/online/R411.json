@@ -1,0 +1,15 @@
+{
+  "id": "R411",
+  "kind": "course-material",
+  "title": "OpenStax, Calculus Volume 1, 1.5",
+  "access": {
+    "mode": "free",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/1-5-exponential-and-logarithmic-functions",
+    "notes": "Find Logarithmic Functions and read the inverse relationship with exponentiation. Skip the media."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The section relates a positive input to the exponent needed to get it from the chosen base.",
+    "checkedOn": "2026-12-28"
+  }
+}

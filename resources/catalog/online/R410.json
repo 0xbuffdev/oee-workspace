@@ -1,0 +1,15 @@
+{
+  "id": "R410",
+  "kind": "documentation",
+  "title": "Python 3.11 · Mathematical functions",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/math.html",
+    "notes": "Find math.isclose in Number-theoretic and representation functions. Compare the two tolerances."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The comparison uses the larger of an absolute bound and a scale-dependent bound. Near zero the absolute bound matters.",
+    "checkedOn": "2026-12-28"
+  }
+}

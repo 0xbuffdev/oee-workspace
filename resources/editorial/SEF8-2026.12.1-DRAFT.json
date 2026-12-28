@@ -10,13 +10,13 @@
     "course": "SEF8",
     "path": "curriculum/SEF/SEF8.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF8-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF8-2026.12.1-REVIEW.md for practice limits and access checks.",
   "modules": [
     {
       "number": 1,
       "title": "Functions, Domains and Limits for Numerical Reasoning",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.7. Justify a limit using algebra as well as a table.",
+      "gap": "Independent check pending. Explain why the table in 1.6 suggests a limit and what an algebraic argument adds.",
       "resources": [
         {
           "resource": "R162",
@@ -24,10 +24,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Representation Error"
+              "15. Floating Point Arithmetic, the first equality test"
             ]
           },
-          "purpose": "Start here. Compare three additions of 0.1 with 0.3. Predict the exact decimal result first. Stop after seeing why the equality test fails.",
+          "purpose": "Start here. On paper, three tenths equal 0.3. Predict what Python prints for 0.1 + 0.1 + 0.1 == 0.3. Stop at the first False and explain which numbers the computer had to store.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -46,10 +46,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Domain and Range"
+              "Example 1.2, Finding Domain and Range"
             ]
           },
-          "purpose": "Start here. Find a denominator that becomes zero. Mark that input as excluded before comparing your domain with the example.",
+          "purpose": "Start here. Find the fraction in the example. Set its denominator equal to zero. Which input must you leave out? Check the domain in the solution before reading about the range.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -68,10 +68,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Composition of Functions"
+              "Example 1.7, Compositions of Functions Defined by Formulas"
             ]
           },
-          "purpose": "Start here. Trace the inner result into the outer function. Check whether the intermediate value is allowed.",
+          "purpose": "Start here. Start with zero. Squaring and adding one gives 1, so its reciprocal is 1. Reverse the order. Which step fails before you can square anything? Check both domains.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -85,15 +85,15 @@
           ]
         },
         {
-          "resource": "R142",
+          "resource": "R411",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.3.1 Exponentials and Logarithms"
+              "1.5 Logarithmic Functions"
             ]
           },
-          "purpose": "Start here. Trace repeated halving for a power of two. Check the result by raising two to the step count.",
+          "purpose": "Start here. Double 1 until you reach 8. The three doublings tell you that log base 2 of 8 is 3. Predict the answer for 16. Check by raising 2 to your answer.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -112,10 +112,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Tangent lines, secant slopes"
+              "3.1 Tangent Lines, Example 3.1"
             ]
           },
-          "purpose": "Start here. Read two points from the example. Compute the change in height divided by the change in input before taking a limit.",
+          "purpose": "Start here. On the curve y = x², go from (3, 9) to (4, 16). The rise is 7 and the run is 1. Find the slope from 3 to 3.5 instead. Check that it falls to 6.5. Stop before taking a limit.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -134,10 +134,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Numerical approach to a limit"
+              "Example 2.5, Table 2.3"
             ]
           },
-          "purpose": "Start here. Compare inputs just below and just above the target. Keep the function value at the target separate.",
+          "purpose": "Start here. Compare the rows just below and above 4. Both suggest 0.25. What happens to the denominator at 4 itself? Explain why the table alone cannot prove the limit.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -151,15 +151,15 @@
           ]
         },
         {
-          "resource": "R162",
+          "resource": "R237",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Exact representations"
+              "fractions.Fraction, float and string inputs"
             ]
           },
-          "purpose": "Reference. Inspect as_integer_ratio for one decimal input. Compare the stored fraction with the intended one.",
+          "purpose": "Start here. Write 1.1 as 11/10. In Python, import Fraction from the fractions module. Compare Fraction(\"1.1\") and Fraction(1.1) with Fraction(11, 10). Of the two inputs, only the string gives exactly 11/10. Why can both still print as 1.1 when converted to float?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -178,18 +178,18 @@
       "number": 2,
       "title": "Linear Algebra, Systems and Transformations",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.7, 2.10. Check an accessible matrix trace and independent residual calculation.",
+      "gap": "Independent check pending. Read the matrix in 2.7 by columns and check both equations in 2.10 using rounded inputs.",
       "resources": [
         {
-          "resource": "B49",
+          "resource": "R392",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.1 Vectors"
+              "2.1 Vectors, vector addition"
             ]
           },
-          "purpose": "Start here. Read a two-coordinate vector and add components on paper. Check the resulting endpoint against the drawing.",
+          "purpose": "Start here. Start at (2, 1) and move by (−1, 3). Add the horizontal entries first, then the vertical ones. Check that you reach (1, 4). Which entry would be missing if the move had only one coordinate?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -203,7 +203,7 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R393",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -211,7 +211,7 @@
               "6.1 Dot Products and Orthogonality"
             ]
           },
-          "purpose": "Start here. Compute the first dot product one coordinate at a time. Check the zero case against the geometric explanation.",
+          "purpose": "Start here. Multiply matching coordinates of (1, 2) and (2, −1). The products 2 and −2 cancel. Check the angle this predicts. What length do you get by taking the square root of the first vector’s dot product with itself?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -225,15 +225,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R394",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.4 Matrix Multiplication"
+              "3.4 Matrix Multiplication, row and column rule"
             ]
           },
-          "purpose": "Start here. Check inner dimensions first. Compute just the first output entry and compare with the worked product.",
+          "purpose": "Start here. A matrix with two rows and three columns can multiply a column of length three. Pair the row (2, 0, 1) with (3, 4, 5). Check the first output, 6 + 0 + 5 = 11. How many outputs will there be?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R395",
           "role": "reference",
           "part": {
             "type": "topics",
@@ -255,7 +255,7 @@
               "3.1 Matrix Transformations"
             ]
           },
-          "purpose": "Start here. Follow one input vector through the matrix. Label the input and output dimensions.",
+          "purpose": "Start here. A matrix with rows (2, 0) and (0, 1) sends (1, 3) to (2, 3). Swap the coordinates after this step. Now swap them first and apply the matrix. Compare (3, 2) with (6, 1).",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -269,15 +269,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R396",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.2 Row Reduction"
+              "1.2 Row Reduction, row operations"
             ]
           },
-          "purpose": "Start here. Trace the first row operation. Substitute the proposed solution back into the original equations.",
+          "purpose": "Start here. Write x + y = 5 above x − y = 1. Subtract the second row from the first to get 2y = 4. Solve for x, then put (3, 2) back into both original equations.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -291,15 +291,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R397",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.5 Linear Independence"
+              "2.5 Linear Independence, definition"
             ]
           },
-          "purpose": "Start here. Compare a vector with a scalar multiple. Find a nonzero combination giving zero.",
+          "purpose": "Start here. The second column (6, 3) is three times (2, 1). Subtract three copies of the first from the second. What does the zero result tell you about the directions these columns can reach?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -313,15 +313,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R398",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.9 The Rank Theorem"
+              "2.9 The Rank Theorem, opening matrix"
             ]
           },
-          "purpose": "Reference. Match pivot and free columns to the two terms in the dimension count.",
+          "purpose": "Start here. The two columns in the first matrix are identical. Take one copy of the first and subtract the second. Check that (1, −1) gives three zeros. One independent column means rank one. How many of the two inputs are free?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -335,15 +335,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R399",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.4 Solution Sets"
+              "2.4 Solution Sets, consistent systems"
             ]
           },
-          "purpose": "Start here. Compare a contradiction row with a free variable in a consistent system. Explain why their solution counts differ.",
+          "purpose": "Start here. Start with x + y = 4. Double it and add 2x + 2y = 8 as a second equation. You can still choose y freely. Replace 8 with 9 and subtract twice the first row. Can any choice of y make 0 = 1 true?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -357,15 +357,15 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R400",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.1 Eigenvalues and Eigenvectors"
+              "5.1 Eigenvalues and Eigenvectors, definition"
             ]
           },
-          "purpose": "Start here. Follow one nonzero vector through the matrix. Check whether a single multiplier reproduces the result.",
+          "purpose": "Start here. Swapping the coordinates of (1, −1) gives (−1, 1). Which single multiplier does that? Check your answer against the definition. Why would testing the zero vector tell you nothing?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -379,22 +379,23 @@
           ]
         },
         {
-          "resource": "B49",
+          "resource": "R401",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.1 Systems of Linear Equations"
+              "1.1 Systems of Linear Equations, definition of a solution"
             ]
           },
-          "purpose": "Reference. Substitute the proposed solution in each equation. Compare the exact residual with what rounding could change.",
+          "purpose": "Start here. Check 3x = 1 and x + y = 1 with (1/3, 2/3) on paper. Now substitute (0.33, 0.67). The sum still works, but the first equation misses by 0.01. If x was rounded to the nearest hundredth, why might 3x miss by up to 0.015?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
             "title": "**Exact versus approximate linear-system checks** — Use small `fractions.Fraction` examples and labeled float approximations to show how rounding or input perturbation can affect a computed answer; state a justified tolerance rather than assuming numerical agreement proves uniqueness."
           },
           "outcomeIds": [
-            "SEF8-O7"
+            "SEF8-O7",
+            "SEF8-O3"
           ],
           "assessmentIds": [
             "SEF8-AS3"
@@ -406,7 +407,7 @@
       "number": 3,
       "title": "Probability, Random Variables and Descriptive Statistics",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.8. Work a small conditional probability problem with base rates and exact counts.",
+      "gap": "Independent check pending. Replay the two draws in 3.8 and check the counts against the conditional model.",
       "resources": [
         {
           "resource": "R167",
@@ -414,10 +415,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Sample space and events"
+              "3.1 Example 3.2"
             ]
           },
-          "purpose": "Start here. List the possible outcomes of one trial. Mark the outcomes that belong to the first event.",
+          "purpose": "Start here. List the six faces of a fair die. Circle the even faces. Count three out of six, then check the event lists in the solution.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -436,10 +437,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Conditional probability"
+              "3.1 Example 3.3, Table 3.1"
             ]
           },
-          "purpose": "Start here. Restrict the sample space to the given event first. Check whether its probability is positive before dividing.",
+          "purpose": "Start here. Cover the right-handed column. Of the 13 people left, 9 are in the first row. Compare 9/13 with 9/100. Which answers a question given left-handedness? What if the column total were zero?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -458,10 +459,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Independent events"
+              "3.2 Independent Events, Example 3.4"
             ]
           },
-          "purpose": "Start here. Compare the probability before and after conditioning. Check why disjoint outcomes can still be dependent.",
+          "purpose": "Start here. A deck has four aces among 52 cards. Restrict it to one suit and check that the chance of an ace stays 1/13. What happens instead if you already know the card is a king?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -475,15 +476,15 @@
           ]
         },
         {
-          "resource": "R238",
+          "resource": "R406",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.4.3 Marble and bag example"
+              "Example: Picnic Day"
             ]
           },
-          "purpose": "Start here. Return to Example 1.24 for the bag proportions. Compare the chance of selecting the first bag before and after observing red.",
+          "purpose": "Start here. Imagine 100 days with the example’s proportions. Of 10 rainy days, 5 start cloudy. Among all 40 cloudy mornings, how many lead to rain? Check 5/40 against the page and explain why 5/10 answers a different question.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -502,10 +503,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Probability distribution function"
+              "4.1 Example 4.1"
             ]
           },
-          "purpose": "Start here. List the distinct possible values and check that their probabilities total one. Compare with the first table.",
+          "purpose": "Start here. Read the first table. Each numerator counts observations out of 50. Add the probabilities and check that you get 1 before going on to the next example.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -524,10 +525,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Expected value"
+              "4.2 Example 4.3"
             ]
           },
-          "purpose": "Start here. Multiply each outcome by its probability. Add the products and compare with the example.",
+          "purpose": "Start here. Weight each number of soccer days by its probability. Add 0 × 0.2, 1 × 0.5 and 2 × 0.3. Check the mean of 1.1 days. Why can the mean differ from every possible weekly count?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -541,15 +542,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R402",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5 Exploring numerical data"
+              "5.6 Robust statistics"
             ]
           },
-          "purpose": "Start here. Compare the mean with the median after moving one extreme value. Check which summary shifts more.",
+          "purpose": "Start here. Compare 1, 2, 3 with 1, 2, 30. The mean rises from 2 to 11. What happens to the median? Check which summary resists the change. What else would you need to know before using it to describe a larger group?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -568,10 +569,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "random.Random and seed"
+              "random.Random and random(), uniform draws"
             ]
           },
-          "purpose": "Reference. Separate the two draws in a small simulation. Record the generator state needed to replay it.",
+          "purpose": "Start here. Import the random module and set r = random.Random(7). Call r.random() twice. Pick bag A if the first draw is below 0.5. Otherwise pick B. Count red if the second draw is below 0.75 for A or 0.25 for B. About 0.324 and 0.151 give A and red. Tally four pairs and replay from seed 7.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -590,18 +591,18 @@
       "number": 4,
       "title": "Sampling Uncertainty and Responsible Statistical Inference",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.3, 4.4, 4.7. Check a boundary case where an approximate interval performs poorly.",
+      "gap": "Independent check pending. Compare the interval in 4.3 with the failed count check in 4.4. Include misses in the coverage calculation.",
       "resources": [
         {
-          "resource": "B50",
+          "resource": "R403",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2 Study design"
+              "2.1.1 Populations and samples"
             ]
           },
-          "purpose": "Start here. Name the intended population and the people actually observed in one study. Identify who might be missing.",
+          "purpose": "Start here. In the swordfish example, name the fish the question covers. Imagine sampling from just one port. Which fish could the sample miss? Check whether your answer changes the population or the way you sampled it.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -615,15 +616,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R404",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "12 Confidence intervals with bootstrapping"
+              "16.2.2 Confidence interval for a proportion, standard error"
             ]
           },
-          "purpose": "Reference. Compare a resample with its original sample. Identify which statistic changes across repetitions.",
+          "purpose": "Start here. Suppose 32 of 64 independent draws give red. The estimated spread of one red-or-other result is √(0.5 × 0.5) = 0.5. Divide by √64 to estimate the spread of sample proportions, 0.0625. At the same proportion, what happens with 256 draws?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -637,15 +638,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R404",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "16 Inference for a single proportion"
+              "16.2.3 Variability of the sample proportion"
             ]
           },
-          "purpose": "Reference. Locate assumptions for a normal approximation. Check the course interval rule separately.",
+          "purpose": "Start here. With 32 reds in 64 independent draws, both counts meet the book’s minimum of 10. Multiply 0.0625 by 1.96 to get a margin of 0.1225. Subtract it from 0.5, then add it. Label [0.3775, 0.6225] an approximate 95% interval.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -659,15 +660,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R404",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "16 Inference for a single proportion"
+              "16.2.6 Violating conditions"
             ]
           },
-          "purpose": "Reference. Inspect the success and failure conditions. Test whether a sample with zero successes meets them.",
+          "purpose": "Start here. A bag has 10% red beads. Replace each bead after drawing. With zero reds in five draws the formula gives [0, 0]. It misses 0.1 and fails the count check. Repeat 20 times with seed 7. Divide the number of intervals containing 0.1 by 20. Why keep the misses?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -681,15 +682,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R405",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "11 Hypothesis testing with randomization"
+              "11.1.3 Observed statistic vs. null statistics"
             ]
           },
-          "purpose": "Start here. Write down what the null model keeps fixed. Locate results at least as extreme as the observation.",
+          "purpose": "Start here. In the promotion study, shuffle the decisions while keeping the total promotions fixed. Count differences at least as large in the stated direction. Which assumption makes that shuffle reasonable? Explain why the resulting fraction assumes the null model.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -703,15 +704,15 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R403",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2 Study design, observational studies and experiments"
+              "2.2 Experiments and 2.3 Observational studies"
             ]
           },
-          "purpose": "Start here. Check whether assignment was random. Name one competing explanation for the difference.",
+          "purpose": "Start here. Suppose volunteers choose whether to attend a revision class. Attendees score higher. Who assigned the groups? Compare the study types and name one earlier difference, such as prior practice, that could also explain the scores.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -725,21 +726,22 @@
           ]
         },
         {
-          "resource": "B50",
+          "resource": "R405",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "15 Applications, Foundations"
+              "11.1.1 Observed data, Table 11.1"
             ]
           },
-          "purpose": "Reference. Find a population, a statistic and the uncertainty reported in the example. Check what the sample cannot establish.",
+          "purpose": "Start here. Check that the two groups of 24 account for all 48 supervisors. Record who took part and what was assigned. Could the table alone support a claim about every employer? Add one sentence saying what a reader would need to replay the shuffle in 4.5.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
             "title": "**An inspectable inference report** — State the estimand, sampling process, approximation, seed, known bias, observed counts, interval/p-value interpretation and limits in an unfamiliar synthetic case with independent review."
           },
           "outcomeIds": [
+            "SEF8-O10",
             "SEF8-O18"
           ],
           "assessmentIds": [
@@ -752,7 +754,7 @@
       "number": 5,
       "title": "Analytic Calculus and Continuous Accumulation",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.7. Add a worked partial derivative, gradient and continuous density example.",
+      "gap": "Independent check pending. Check the signs in 5.7 and explain the area in 5.8 without relying on a graph.",
       "resources": [
         {
           "resource": "R165",
@@ -760,10 +762,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Tangent lines and rates of change"
+              "Example 3.4, Estimating a Derivative"
             ]
           },
-          "purpose": "Start here. Compare slopes over two shrinking intervals. Trace how the limiting rate differs from an average.",
+          "purpose": "Start here. Return to x² at 3. Use 2.9 and 3.1 in turn as the other point. Check that the two slopes, 5.9 and 6.1, surround 6. What happens to the gap when both points move closer?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -782,10 +784,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "The Power Rule"
+              "Example 3.19, Applying the Power Rule"
             ]
           },
-          "purpose": "Start here. Read the first monomial example. Compare the change in exponent with the new coefficient before applying the rule again.",
+          "purpose": "Start here. Trace how the exponent 10 becomes a multiplier and the power drops to 9. Try x⁴ next. Check that you get 4x³ before substituting a value for x.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -804,10 +806,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "The Chain Rule"
+              "Example 3.48, Using the Chain and Power Rules"
             ]
           },
-          "purpose": "Start here. Circle the inner expression in the first composite function. Track where its derivative appears.",
+          "purpose": "Start here. Find the expression inside the power. Replace it with u and differentiate the outer power first. Check where the derivative of the inside appears in the answer. Try (x² + 1)³ and look for a factor of 2x.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -826,10 +828,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Calculating partial derivatives"
+              "Example 4.15, Calculating Partial Derivatives"
             ]
           },
-          "purpose": "Start here. Hold the second input fixed and follow the first derivative. Swap the roles and compare the two expressions.",
+          "purpose": "Start here. Hold y fixed in x² + 2y. The second term stays constant, leaving 2x as the derivative in x. Now hold x fixed. Check that the other derivative is 2. Write the two answers in input order.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -848,10 +850,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "The gradient and directional derivatives"
+              "Example 4.34, Finding a Maximum Directional Derivative"
             ]
           },
-          "purpose": "Start here. Compare the gradient with a unit direction using the dot product. Check which direction gives the largest change.",
+          "purpose": "Start here. A gradient of (2, 0) gives a rate of 2 along (1, 0) and zero along (0, 1). Check both dot products. Why would using (2, 0) as the direction give a misleading comparison per unit distance?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -870,10 +872,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Approximating Areas"
+              "Example 5.4, Approximating the Area Under a Curve"
             ]
           },
-          "purpose": "Start here. Multiply one rectangle’s width by its height. Compare the left and right estimates for the same partition.",
+          "purpose": "Start here. For x² on [0, 2], use two rectangles of width 1. The left heights are 0 and 1. The right heights are 1 and 4. Compare the totals 1 and 5. Which overestimates the area and why?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -887,15 +889,15 @@
           ]
         },
         {
-          "resource": "R190",
+          "resource": "R407",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "The Definite Integral"
+              "Part 2, Example 5.20"
             ]
           },
-          "purpose": "Reference. Compare signed contributions above and below the axis. Check antiderivatives separately.",
+          "purpose": "Start here. Differentiate x³ to check that it gives 3x². To accumulate 3x² from 1 to 2, subtract the lower endpoint value from the upper one, 8 − 1 = 7. Reverse the bounds. How does the sign change?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -914,10 +916,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Continuous probability functions"
+              "5.1 Example 5.1"
             ]
           },
-          "purpose": "Start here. Compare a point with a short interval under the density. Identify the area representing probability.",
+          "purpose": "Start here. The density is 1/20 across a width of 20. Check that the total area is 1. A strip of width 4 has probability 4/20. What area remains when the strip shrinks to one point?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -936,7 +938,7 @@
       "number": 6,
       "title": "Floating-Point Reliability, Numerical Gradients and Optimization",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.3, 6.4, 6.5, 6.6, 6.9. Trace convergence and a failed stopping condition without a package dependency.",
+      "gap": "Independent check pending. Check the numerical slopes and the stopping rule without extra packages or interactive figures.",
       "resources": [
         {
           "resource": "R162",
@@ -944,10 +946,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Opening example with 0.1"
+              "15.1 Representation Error"
             ]
           },
-          "purpose": "Start here. Read the fraction comparison and trace the rounding in repeated addition. Stop before the longer derivation.",
+          "purpose": "Start here. Compare the stored fraction for 0.1 with 1/10. Multiply the numerator by 10 and compare it with the denominator. Which is larger? Explain why printing just 0.1 hides that difference.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -961,15 +963,15 @@
           ]
         },
         {
-          "resource": "R162",
+          "resource": "R410",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Comparing rounded values and math.isclose"
+              "math.isclose, relative and absolute tolerances"
             ]
           },
-          "purpose": "Start here. Compare rounding the inputs with comparing within a tolerance. State why the scale matters.",
+          "purpose": "Start here. If an instrument resolves only 0.01 units, compare 0.004 with zero. Try math.isclose(0.004, 0) after import math, then add abs_tol=0.01. Why does False become True? Decide whether the same tolerance suits a finer instrument.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -983,15 +985,15 @@
           ]
         },
         {
-          "resource": "R168",
+          "resource": "R408",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Forward difference"
+              "5.4.1 Common examples, formula (5.4.2)"
             ]
           },
-          "purpose": "Reference. Mark the two sample points in the first quotient. Use pencil and paper and skip the package imports.",
+          "purpose": "Start here. For x³ at 1, use a positive step h = 0.1. The rise is 1.331 − 1. Divide by 0.1 to get 3.31. Compare with the exact slope 3. Halve h and check that the estimate falls to 3.1525. Skip the code tabs.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1001,19 +1003,20 @@
             "SEF8-O12"
           ],
           "assessmentIds": [
-            "SEF8-AS7"
+            "SEF8-AS7",
+            "SEF8-AS9"
           ]
         },
         {
-          "resource": "R168",
+          "resource": "R408",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "5.5.1 Order of accuracy"
+              "5.4.1 Common examples, formula (5.4.5)"
             ]
           },
-          "purpose": "Reference. Compare the orders for forward and centered estimates. Predict the effect of halving the spacing.",
+          "purpose": "Start here. For x³ at 1, use both 0.9 and 1.1. The slope is (1.331 − 0.729)/0.2 = 3.01. Halve the step on each side to get 3.0025. Compare the two errors with 6.3. Why divide by twice the step?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1023,7 +1026,8 @@
             "SEF8-O12"
           ],
           "assessmentIds": [
-            "SEF8-AS7"
+            "SEF8-AS7",
+            "SEF8-AS9"
           ]
         },
         {
@@ -1032,10 +1036,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Roundoff and truncation"
+              "5.5.2 Stability, formula (5.5.4)"
             ]
           },
-          "purpose": "Reference. Locate where reducing the step stops improving accuracy. Compare numerator cancellation with truncation error.",
+          "purpose": "Start here. Use ((1.0 + h)**3 - 1.0) / h with h of 0.1, 1e-6 and 1e-18. Compare each slope with 3. In Python, 1.0 + 1e-18 rounds back to 1.0. What is left to divide? Stop before the error bounds.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1045,7 +1049,8 @@
             "SEF8-O12"
           ],
           "assessmentIds": [
-            "SEF8-AS7"
+            "SEF8-AS7",
+            "SEF8-AS9"
           ]
         },
         {
@@ -1054,10 +1059,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Partial derivatives of a function of two variables"
+              "Example 4.14, Calculating Partial Derivatives from the Definition"
             ]
           },
-          "purpose": "Reference. Change just one coordinate. Compare the symbolic derivative with a numerical estimate and state the step used.",
+          "purpose": "Start here. For x² + 2y at (2, 1), keep y at 1. At x = 1.9 and 2.1 the values are 5.61 and 6.41. Divide their difference by 0.2. Now keep x at 2 and vary y by 0.1 each way. Compare both slopes with (4, 2) from 5.4.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1067,7 +1072,8 @@
             "SEF8-O12"
           ],
           "assessmentIds": [
-            "SEF8-AS7"
+            "SEF8-AS7",
+            "SEF8-AS9"
           ]
         },
         {
@@ -1076,10 +1082,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Gradient descent steps"
+              "Gradient descent, steps before Figure 11"
             ]
           },
-          "purpose": "Start here. Trace one parameter from the old value through the gradient update. Keep the learning rate visible.",
+          "purpose": "Start here. Take loss x² and start at 4. The slope is 8. Subtract a quarter of that slope to reach 2. Recompute the slope before the next update. Check that you reach 1 and the loss falls from 16 to 4 to 1.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1098,10 +1104,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Learning rate"
+              "Learning rate, Figures 22 and 23"
             ]
           },
-          "purpose": "Start here. Compare the small and large steps in the loss curves. Identify the first overshoot and what the next step does.",
+          "purpose": "Start here. For loss x², each update multiplies x by (1 − 2 × learning rate). Start at 4. Try rates 0.75 and 1.25. Both cross zero, reaching −2 and −6. Which moves closer on the next step? Compare the distances with the loss curves.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -1123,7 +1129,7 @@
               "Model convergence and loss curves"
             ]
           },
-          "purpose": "Reference. Identify what a flat curve tells you. Define separate failure and iteration limits before applying any stop rule.",
+          "purpose": "Start here. Start at 2 and alternate between 2 and −2 for loss x². The loss stays at 4. Require a slope magnitude below 0.1 and allow only three updates. The slope magnitude stays at 4. Report the exhausted budget and the last value. What would a flat-loss check miss?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1142,18 +1148,18 @@
       "number": 7,
       "title": "Integrated Numerical Work and Independent Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.2, 7.3, 7.5. Compare exact and approximate checks in a reproducible experiment.",
+      "gap": "Independent check pending. Reproduce a successful run and a failure from the written instructions. Leave the independent challenge unseen.",
       "resources": [
         {
-          "resource": "R162",
+          "resource": "R237",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Exact rational arithmetic"
+              "fractions.Fraction, numerator and denominator"
             ]
           },
-          "purpose": "Reference. Use a small rational example to check the approximate value independently. Explain which error the comparison measures.",
+          "purpose": "Start here. A fair spinner has six sectors and two are blue. Reduce 2/6 by hand. Compare 0.33 with Fraction(1, 3) after importing Fraction from fractions. Rounding to hundredths allows an error of 0.005. Would 0.32 pass? Keep that rounding rule separate from sampling error.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1167,15 +1173,15 @@
           ]
         },
         {
-          "resource": "R128",
+          "resource": "R280",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "8.3 Handling Exceptions"
+              "8.4 Raising Exceptions"
             ]
           },
-          "purpose": "Reference. Distinguish a rejected input from a numerical result. Check the failure contract for each function in your own work.",
+          "purpose": "Start here. A step of zero makes the slope undefined. Before dividing, reject it with raise ValueError(\"step must be positive\"). Try zero and then a valid step. Check that the failure is distinguishable from a valid slope of zero on a constant function.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1197,7 +1203,7 @@
               "Notes on Reproducibility"
             ]
           },
-          "purpose": "Start here. Record the seed and version for a short sequence. Check the identical replay before interpreting variation across seeds.",
+          "purpose": "Start here. Record the Python version, seed and order of draws from 3.8. Recreate the generator with seed 7 and compare all four pairs. Then use seed 8. Which counts changed? Why can a faithful replay still give an uncertain estimate?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1211,22 +1217,23 @@
           ]
         },
         {
-          "resource": "R160",
+          "resource": "R409",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Write meaningful text alternatives for images"
+              "Example 1: Description containing structured information"
             ]
           },
-          "purpose": "Reference. Describe one plot with its variables, units and a numerical result. Check the description without the picture.",
+          "purpose": "Start here. Describe the results from 6.4 without a plot. A step of 0.1 gave an error of 0.01. A step of 0.05 gave 0.0025. State what each column measures and how the error changed. Give a reader the command and inputs to recreate both rows without the plot.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Clean-start and accessible mathematical communication** — Document Python version, standard-library commands, input fixtures, proofs, tables and optional diagrams with an equally accessible text explanation and outcome-to-evidence map."
           },
           "outcomeIds": [
-            "SEF8-O17"
+            "SEF8-O17",
+            "SEF8-O18"
           ],
           "assessmentIds": [
             "SEF8-AS10"

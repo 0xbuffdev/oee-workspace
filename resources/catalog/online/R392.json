@@ -1,0 +1,19 @@
+{
+  "id": "R392",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Vectors",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/vectors.html",
+    "notes": "Use the coordinate sums beside the drawings. You can skip the interactive figures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The addition rule combines entries in matching positions and the picture shows the resulting displacement.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}

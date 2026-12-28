@@ -1,0 +1,19 @@
+{
+  "id": "R401",
+  "kind": "course-material",
+  "title": "Interactive Linear Algebra · Systems of Linear Equations",
+  "access": {
+    "mode": "free",
+    "url": "https://textbooks.math.gatech.edu/ila/systems-of-eqns.html",
+    "notes": "Start at the definition of a solution. For the rounding exercise, use the numbers in the lesson prompt."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A solution must satisfy each equation. The practice calculation compares two substitutions for the same unknowns.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Dan Margalit",
+    "Joseph Rabinoff"
+  ]
+}
