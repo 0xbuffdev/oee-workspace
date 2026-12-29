@@ -1,0 +1,15 @@
+{
+  "id": "R487",
+  "kind": "documentation",
+  "title": "RFC Editor · RFC 4180, CSV format",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/info/rfc4180/",
+    "notes": "Read the status, related documents and Section 2. The exercise declares its own narrower profile."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The record identifies the informational publication and its update. Section 2 illustrates optional headers, record endings and escaped fields.",
+    "checkedOn": "2026-12-29"
+  }
+}

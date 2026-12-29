@@ -1,0 +1,15 @@
+{
+  "id": "R473",
+  "kind": "documentation",
+  "title": "GOV.UK Service Manual · Learning about users and their needs",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+    "notes": "Read the short user needs examples. Use fictional roles for practice."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples connect a task to the reason someone wants to complete it.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R479",
+  "kind": "documentation",
+  "title": "Tink · Keysets",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/tink/design/keysets",
+    "notes": "Trace the key rotation steps on paper using labels only. Skip configuration."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example separates adding a key from making it primary and retiring the old one.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R484",
+  "kind": "documentation",
+  "title": "Choose a License · MIT License",
+  "access": {
+    "mode": "free",
+    "url": "https://choosealicense.com/licenses/mit/",
+    "notes": "Read the license text and its notice condition. Check the actual versioned file before relying on the example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The permission paragraph and following condition let a reader identify a specific notice to retain.",
+    "checkedOn": "2026-12-29"
+  }
+}

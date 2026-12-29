@@ -1,0 +1,15 @@
+{
+  "id": "R490",
+  "kind": "course-material",
+  "title": "Introduction to Machine Learning · What is Machine Learning?",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+    "notes": "Compare the classification and generation passages. Use only the text and supplied cases."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The guide distinguishes choosing a category from generating new content and describes the role of training examples.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R475",
+  "kind": "documentation",
+  "title": "Cedar · How authorization works",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.cedarpolicy.com/auth/authorization.html",
+    "notes": "Read the parts of a request and the default decision. No policy engine is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The request distinguishes principal, action, resource and context. A missing permit leaves the request denied.",
+    "checkedOn": "2026-12-29"
+  }
+}

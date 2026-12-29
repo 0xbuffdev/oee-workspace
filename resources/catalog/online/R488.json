@@ -1,0 +1,15 @@
+{
+  "id": "R488",
+  "kind": "course-material",
+  "title": "CS50 AI · Search",
+  "access": {
+    "mode": "free",
+    "url": "https://cs50.harvard.edu/ai/notes/0/",
+    "notes": "Use the written definitions before the algorithms. No video, Python package or course account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text describes states, actions and a goal test through examples of search.",
+    "checkedOn": "2026-12-29"
+  }
+}

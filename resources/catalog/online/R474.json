@@ -1,0 +1,15 @@
+{
+  "id": "R474",
+  "kind": "course-material",
+  "title": "Threat Modeling Guide for Software Teams",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/agile-threat-modelling.html",
+    "notes": "Start with the data flow and trust boundary explanation. Trace one local file in text."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A data flow makes it easier to identify the point where access changes.",
+    "checkedOn": "2026-12-29"
+  }
+}

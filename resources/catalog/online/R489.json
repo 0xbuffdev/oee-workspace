@@ -1,0 +1,15 @@
+{
+  "id": "R489",
+  "kind": "course-material",
+  "title": "Google Machine Learning Crash Course · Dividing the original dataset",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+    "notes": "Read Training, validation, and test sets. Skip the interactive questions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example shows why evaluating on examples already used for fitting can give an optimistic result.",
+    "checkedOn": "2026-12-29"
+  }
+}

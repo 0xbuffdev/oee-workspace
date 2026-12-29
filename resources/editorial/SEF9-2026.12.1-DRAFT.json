@@ -10,24 +10,24 @@
     "course": "SEF9",
     "path": "curriculum/SEF/SEF9.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF9-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF9-2026.12.1-REVIEW.md for CSV practice and access limits.",
   "modules": [
     {
       "number": 1,
       "title": "Stakeholder Needs, Acceptance and Independent Evidence",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.6, 1.8, 1.10. Test a missed stakeholder need and a failed export independently.",
+      "gap": "Independent check pending. Check a user need against exact bytes, a denied request and a failed write.",
       "resources": [
         {
-          "resource": "R178",
+          "resource": "R473",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "How to write a user story"
+              "Writing user needs"
             ]
           },
-          "purpose": "Start here. Find the person, their task and why it matters in the first example. Stop before planning software.",
+          "purpose": "Start here. A coordinator asks for a blue Export button. Their actual task is to read a list of open jobs without a connection. Could the SEF5 command-line app meet that need? Name one saved result a second engineer could inspect.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -41,15 +41,15 @@
           ]
         },
         {
-          "resource": "R178",
+          "resource": "R473",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "What to include"
+              "Who to research with"
             ]
           },
-          "purpose": "Start here. Identify who benefits from the example. Add a second person who might struggle with the same task.",
+          "purpose": "Start here. A dispatcher opens the file with a keyboard. A technician whose private note appears in it never uses the exporter. List one problem for each person. Which would you miss by asking only the person who runs the command?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -68,10 +68,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "The right format for user stories"
+              "What to include and Focus on the goal"
             ]
           },
-          "purpose": "Start here. Compare the example with a one-sentence need in your own words. Check whether the goal survives.",
+          "purpose": "Start here. A dispatcher needs the task list offline to plan a shift. Underline the person, the capability and the reason. Someone adds “every night” to the story. What question would tell you whether that timing matters?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -93,7 +93,7 @@
               "Focus on the goal"
             ]
           },
-          "purpose": "Start here. Remove a proposed tool from the story. Check whether you can still tell what success means.",
+          "purpose": "Start here. A reader needs two columns in a saved file. A developer suggests a new package and a separate branch. Which of those choices can the reader observe? Mark the two-column result as acceptance evidence and check any dependency restriction separately.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -107,15 +107,15 @@
           ]
         },
         {
-          "resource": "R242",
+          "resource": "R474",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Four Question Framework"
+              "Start from your Dataflows"
             ]
           },
-          "purpose": "Start here. Start with what the application does. Mark one actor and the data they pass across a boundary before considering possible harm.",
+          "purpose": "Start here. Draw three boxes in words. The CLI reads a private task and writes a shared CSV. Mark where the audience changes. A copied note exposes data, a changed ID misleads the reader and an unavailable file stops the handoff. Which risk would a smaller set of columns reduce?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -129,21 +129,22 @@
           ]
         },
         {
-          "resource": "R198",
+          "resource": "R475",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Deny by Default"
+              "Request authorization, default deny"
             ]
           },
-          "purpose": "Reference. Use one invented actor and action. State the expected outcome when permission is missing.",
+          "purpose": "Start here. Only the owner may export task T1. Predict success for its owner A and denial for B. For B, expect no new file and no row in the diagnostic. Who must stop the release if the file appears? Which risk remains after an allowed recipient receives it?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
             "title": "**Threats into testable security requirements** — Prioritize plausible abuse and failure cases, derive independently expected allowed and denied behavior and protection goals, and record proportionate controls, residual risk, accountable owner and stop conditions."
           },
           "outcomeIds": [
+            "SEF9-O2",
             "SEF9-O21"
           ],
           "assessmentIds": [
@@ -159,7 +160,7 @@
               "Acceptance criteria"
             ]
           },
-          "purpose": "Start here. Turn one condition into an observable result. Check the example before writing your own cases.",
+          "purpose": "Start here. For this example the header is id,title and each record ends in CRLF, a carriage return followed by a line feed. Empty input gives just that header line. Task 1 has title A,B. Write the row as 1,\"A,B\" before running anything. How many fields should a reader recover?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -173,15 +174,15 @@
           ]
         },
         {
-          "resource": "R241",
+          "resource": "R223",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.5 Creating a Rollback Journal File"
+              "Raising exceptions with mocks"
             ]
           },
-          "purpose": "Reference. Identify which old values are retained before a change. A database journal has different guarantees from an ordinary CSV write.",
+          "purpose": "Start here. Put KEEP in a scratch destination. Simulate an OSError on a write after the header. Expect a failing exit status, no success message and the original four bytes. Which check would catch a program that reports failure after already replacing KEEP?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -200,10 +201,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Commitment, Definition of Done"
+              "Commitment: Definition of Done"
             ]
           },
-          "purpose": "Start here. Compare shared quality requirements with the acceptance criteria for one story. Name a check that applies to every change.",
+          "purpose": "Start here. The board says done and the README is current. A title containing a comma still becomes two fields. Separate the shared review checklist from the example that proves the feature works. Which result blocks this handoff?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -225,13 +226,14 @@
               "Acceptance criteria"
             ]
           },
-          "purpose": "Reference. Choose a vague result and specify how someone else could tell it happened.",
+          "purpose": "Start here. “Handle empty input” could mean a header alone or no file. Write a test that distinguishes those outcomes. Our practice assumes a header. What would you ask an actual reader before applying that choice to the project? Keep the answer open until they respond.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
             "title": "**An ambiguous requirement challenged and revised** — Have another reader question a genuine unknown, write the clarification and connect the updated acceptance criterion to a negative test without inventing stakeholder approval."
           },
           "outcomeIds": [
+            "SEF9-O1",
             "SEF9-O2"
           ],
           "assessmentIds": [
@@ -244,7 +246,7 @@
       "number": 2,
       "title": "Traceable Work, Dependencies and Decision History",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.3, 2.4, 2.5, 2.8, 2.9, 2.12, 2.13, 2.14, 2.15, 2.16, 2.17. Trace a decision through changing scope, ownership and delivery estimates.",
+      "gap": "Independent check pending. Trace one decision from a blocker through a test to a superseding revision.",
       "resources": [
         {
           "resource": "R255",
@@ -252,10 +254,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "CONTRIBUTING file"
+              "About contributing guidelines"
             ]
           },
-          "purpose": "Start here. Find where a repository records its contribution rules. Translate one rule into a local work item without creating a hosted issue.",
+          "purpose": "Start here. In a local README point contributors to a text board. Give the quoting issue the stable ID Q1. Put Q1 beside the expected two fields, the source change and its test revision. Can a reader still follow the issue after its title changes?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -277,7 +279,7 @@
               "Epics"
             ]
           },
-          "purpose": "Start here. Compare a large need with its smaller stories. Identify a piece that has an observable result on its own.",
+          "purpose": "Start here. The request covers exporting, importing and printing. Keep only the export. A header-only example can be checked before the first data row. Which tests belong with that change? Split off documentation only if another person needs a separate handoff.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -291,15 +293,15 @@
           ]
         },
         {
-          "resource": "R243",
+          "resource": "R477",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Product Owner and Developers"
+              "Defining and Visualizing the Workflow"
             ]
           },
-          "purpose": "Reference. Compare accountability for ordering work with responsibility for completing it. Keep the project’s actual roles visible.",
+          "purpose": "Start here. Q1 needs a decision on the header. Mark it blocked and name who can answer. When a patch arrives, move it to review. What recorded result would justify verified? Leave the reviewer unassigned if nobody has agreed.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -313,15 +315,15 @@
           ]
         },
         {
-          "resource": "R178",
+          "resource": "R476",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Planning with your user stories"
+              "Adding milestones and Adding issue dependencies"
             ]
           },
-          "purpose": "Reference. Pick a deliverable that depends on another. Explain the order without relying on a hosted board.",
+          "purpose": "Start here. A reader cannot verify the output until the column order is settled. Draw that dependency on the local board. Group the agreed order, a sample and a repeatable check under one milestone. Can a wording correction proceed while the order is unknown?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -343,13 +345,14 @@
               "Status"
             ]
           },
-          "purpose": "Reference. Follow a superseded decision to its replacement. Preserve the reason the old choice once made sense.",
+          "purpose": "Start here. A practice request changes the order from title,id to id,title. Keep the old decision and link a new revision to Q1. Find the earlier sample and the test that now need updating. What evidence would show who actually approved the change?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Scope change without rewriting history** — Record a new stakeholder constraint, update impacted issues and acceptance links, and preserve the earlier scope and rationale in version history."
           },
           "outcomeIds": [
+            "SEF9-O3",
             "SEF9-O4"
           ],
           "assessmentIds": [
@@ -362,10 +365,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Solution, Context and Decision"
+              "Context and Decision"
             ]
           },
-          "purpose": "Start here. Find the forces behind a choice and the sentence recording it. Stop before adopting a template.",
+          "purpose": "Start here. A comma in A,B breaks a simple join. Compare rejecting such titles with using a CSV writer that preserves them. If readers must get the original title back, which choice works? Write the deciding constraint beside the choice.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -387,13 +390,14 @@
               "Consequences"
             ]
           },
-          "purpose": "Start here. Name one cost of the choice as well as one benefit. State an observation that could challenge the decision.",
+          "purpose": "Start here. Quoting A,B adds two quote characters to the row. Count them, then check that a reader returns the original title. What cost did you observe? Which separate example would expose a problem with a quote inside the title?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
             "title": "**Consequences and observable decision checks** — Link a choice to actual fixtures, the failure it avoids, measurable trade-offs and unresolved constraints, rather than treating an ADR as a generic design essay."
           },
           "outcomeIds": [
+            "SEF9-O2",
             "SEF9-O5"
           ],
           "assessmentIds": [
@@ -401,15 +405,15 @@
           ]
         },
         {
-          "resource": "R245",
+          "resource": "R478",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Module introduction"
+              "Encrypt data and Ensure authenticity and integrity of data"
             ]
           },
-          "purpose": "Reference. Identify which property a shared-key message check provides. Read the course comparison before choosing other protections.",
+          "purpose": "Start here. A shared-key check lets either holder create a valid tag. A reader who should only verify could use a trusted public verification key instead. For a private file, find authenticated encryption in the table. Which property does a checksum alone lack? Keep password storage a separate decision.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -428,10 +432,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "hmac.digest and compare_digest"
+              "hmac.digest and hmac.compare_digest"
             ]
           },
-          "purpose": "Reference. Identify where the shared key and message enter the documented interface. Restrict the example to synthetic data.",
+          "purpose": "Start here. Use public test data only. Check an HMAC-SHA-256 result against RFC 4231 test case 1 with compare_digest. Repeat with a changed message and a different test key. Which comparisons should fail? Compare the trust needed for a separate SHA-256 checksum.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -445,15 +449,15 @@
           ]
         },
         {
-          "resource": "R246",
+          "resource": "R479",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Module introduction and Generating tokens"
+              "Key rotation"
             ]
           },
-          "purpose": "Start here. Contrast security-sensitive randomness with reproducible simulation. Stop before generating any actual credentials.",
+          "purpose": "Start here. Draw two labels, K1 and K2. Add K2 to the readers before writers switch to it. An older file still needs K1. Who can decide when to retire K1? Record where keys are generated, who may use them and how to handle revocation. Keep real keys out of the exercise.",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -472,10 +476,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Status and supersession"
+              "Status, superseded decisions"
             ]
           },
-          "purpose": "Start here. Compare the old and new status. Check whether someone can reconstruct the sequence of changes.",
+          "purpose": "Start here. Decision D1 allowed a simple join. A two-field example now reads back as three. Keep D1, mark it superseded by D2 and link D2 to the failing case. Which part of the history would vanish if you rewrote D1 in place?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -494,10 +498,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Context and Consequences"
+              "Consequences"
             ]
           },
-          "purpose": "Reference. Hide the decision sentence and see which options the remaining evidence supports.",
+          "purpose": "Start here. Give a reader the decision and one example without your explanation. Can they reconstruct why D2 preserves the comma? Ask for one case the example misses. Keep the question open until there is a real reply, then link any revision to the new test.",
           "verification": "review-needed",
           "lesson": {
             "number": 12,
@@ -511,15 +515,15 @@
           ]
         },
         {
-          "resource": "R227",
+          "resource": "R480",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Making Incompatible Changes"
+              "Consider user needs and Telling your users"
             ]
           },
-          "purpose": "Reference. Trace a public change from notice to removal. Identify what a dependent user needs at each transition.",
+          "purpose": "Start here. A new export drops a column needed by an older reader. Pause delivery and name the support owner. Reverting the exporter changes future runs. How would a user recover an already overwritten file? Record the transition and retirement checks as plans until tried.",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -533,15 +537,15 @@
           ]
         },
         {
-          "resource": "R196",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Explanations, build environment"
+              "Introducing Optional arguments, default values"
             ]
           },
-          "purpose": "Reference. Separate options needed to build the artifact from settings supplied when launching it.",
+          "purpose": "Start here. A Python script runs directly. Its default format is csv. A command-line option can select tsv for one run. Predict the separator for each run, reject an unknown format before writing, then omit the option. Which setting returns? Identify where a build step would fit, if any.",
           "verification": "review-needed",
           "lesson": {
             "number": 14,
@@ -555,15 +559,15 @@
           ]
         },
         {
-          "resource": "R243",
+          "resource": "R481",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Inspection and Adaptation"
+              "Differences between agile and waterfall planning"
             ]
           },
-          "purpose": "Reference. Locate the feedback point in this process. Compare it with a second process under the same delivery constraint.",
+          "purpose": "Start here. A reviewer has ten minutes today and no time next week. Compare showing a sample row now with waiting for the whole change. Which unknown can the sample settle? Keep the same final preservation test under either plan.",
           "verification": "review-needed",
           "lesson": {
             "number": 15,
@@ -577,15 +581,15 @@
           ]
         },
         {
-          "resource": "R243",
+          "resource": "R477",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Sprint Planning, Topic Two"
+              "Flow Metrics, cycle time"
             ]
           },
-          "purpose": "Reference. Compare a forecast with past performance. Keep the first estimate when revising it against actual effort.",
+          "purpose": "Start here. A task estimated at 10 to 15 active minutes takes 12 minutes to write, 20 waiting and 5 correcting. That is 17 active minutes and 37 elapsed. Which assumption should change for a similar task? Preserve the first estimate and label this example as invented.",
           "verification": "review-needed",
           "lesson": {
             "number": 16,
@@ -599,21 +603,22 @@
           ]
         },
         {
-          "resource": "R243",
+          "resource": "R482",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Scrum Team"
+              "Service owner and Developer and frontend developer"
             ]
           },
-          "purpose": "Reference. Identify who orders work in this model. Compare with who may authorize release in the actual project.",
+          "purpose": "Start here. In a small team one person may implement the change while another decides whether to release it. As a solo learner you can prepare the patch. Who can independently verify it and who can accept the risk? Leave approval pending when that authority is missing.",
           "verification": "review-needed",
           "lesson": {
             "number": 17,
             "title": "**Organizational responsibility and decision authority** — Compare small-team and independent-study responsibilities for request, implementation, review and support; distinguish accountable handoff and actual approval authority, with an explicit escalation or stop condition when authority is absent."
           },
           "outcomeIds": [
+            "SEF9-O4",
             "SEF9-O25"
           ],
           "assessmentIds": [
@@ -626,7 +631,7 @@
       "number": 3,
       "title": "Professional Responsibility, Foreseeable Harm and Escalation",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.4, 3.5, 3.7, 3.8, 3.9. Check escalation under pressure using a specific professional duty.",
+      "gap": "Independent check pending. Identify who could lose work and what remains uncertain after a passing test.",
       "resources": [
         {
           "resource": "R180",
@@ -634,10 +639,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Harm to society"
+              "2.2 The web does not cause harm to society"
             ]
           },
-          "purpose": "Start here. Pick one group affected by a design choice. Identify one harm even if the system works as designed.",
+          "purpose": "Start here. A handwritten change writes private notes to a shared CSV. The same change comes from a coding assistant. Whose information is exposed in each case? Name the duty that stays with the engineer and the decision that needs someone else’s authority.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -656,10 +661,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Harm to society"
+              "2.2 The web does not cause harm to society"
             ]
           },
-          "purpose": "Start here. Trace a choice to a person outside the immediate user group. Check which consequence the team could prevent.",
+          "purpose": "Start here. A failed export empties yesterday’s file. The dispatcher loses the shift plan. A diagnostic also reveals a private note to a reviewer. List the affected person and consequence for each failure. Which problem would restoring the file leave unresolved?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -681,7 +686,7 @@
               "Avoid Blame and Keep It Constructive"
             ]
           },
-          "purpose": "Start here. Separate an observed event from a personal judgment. Identify the missing evidence before proposing an action.",
+          "purpose": "Start here. A test shows zero bytes after a failed write. The team suspects a disk fault and wants to ship today. Mark the zero bytes as observed. What evidence could distinguish a storage failure from opening the destination too early? Keep the deadline separate from the diagnosis.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -700,10 +705,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Timer.repeat"
+              "Basic Examples, timing repeated calls"
             ]
           },
-          "purpose": "Reference. Identify what the timer measures and in which units. Elapsed time alone cannot establish energy, emissions or price.",
+          "purpose": "Start here. Compare two ways to write the same ten rows. Check the bytes first. If 100 runs take 0.2 seconds, that averages 2 ms per run. What did the timer exclude? Record the workload and units. What extra measurements would you need to estimate electricity use?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -722,10 +727,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Harm to society"
+              "2.2 The web does not cause harm to society"
             ]
           },
-          "purpose": "Reference. Compare two plausible harms and choose one feasible safeguard. Check who can authorize it.",
+          "purpose": "Start here. A new-file export passes while replacement can destroy old data. Compare a hold with allowing only new files. Which test would show the restriction actually prevents overwrite? State who accepts the remaining risk before recommending either option.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -744,10 +749,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.1 There is one web"
+              "2.4 The web is for all people"
             ]
           },
-          "purpose": "Reference. Identify one barrier a default design could create. Review conflicts of interest separately.",
+          "purpose": "Start here. A reviewer checks a green status icon and wants to meet a promised date. Remove the color. Can someone reading plain text tell that export failed? Explain the missing evidence and how the deadline might bias the reviewer’s decision.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -766,10 +771,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Google’s Postmortem Philosophy"
+              "Google’s Postmortem Philosophy, incident criteria"
             ]
           },
-          "purpose": "Reference. Identify one observed impact that triggers a review. Keep a hypothetical risk separate.",
+          "purpose": "Start here. A test with a made-up note shows what a log could reveal. A confirmed report that a private record reached a shared log is a different observation. Which evidence do you have? Pause further sharing and use the authorized incident route without copying the record.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -788,16 +793,17 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Collaborate and Share Knowledge"
+              "Google’s Postmortem Philosophy, follow-up actions"
             ]
           },
-          "purpose": "Reference. Find a follow-up with a named responsibility. Separate internal records from what can be shared.",
+          "purpose": "Start here. Replace “fix the export soon” with a proposed owner, a preservation test and a time to revisit the hold. What result would allow another review? Keep proposed ownership distinct from someone actually agreeing to take the task.",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
             "title": "**Traceable professional decision and follow-up** — Record an owner, next check, open uncertainty and defensible decision that can be revisited independently, without creating fictitious approval or a second application."
           },
           "outcomeIds": [
+            "SEF9-O4",
             "SEF9-O17"
           ],
           "assessmentIds": [
@@ -810,7 +816,7 @@
       "number": 4,
       "title": "Copyright, Licensing and Evidence of Permission",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.2, 4.4, 4.5, 4.6, 4.7. Show a dependency with incomplete provenance and an accountable hold decision.",
+      "gap": "Independent check pending. Separate the source you found from the rights you can document for that use.",
       "resources": [
         {
           "resource": "R181",
@@ -818,10 +824,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "No License, opening explanation"
+              "No License, For users"
             ]
           },
-          "purpose": "Start here. Compare viewing a public repository with permission to redistribute its contents. Stop at the options for users.",
+          "purpose": "Start here. A helper is visible in a public repository. You can identify the uploader but find no license text. What evidence would permit including it in a distributed tool? Mark permission unresolved and leave the helper out while you check.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -835,15 +841,15 @@
           ]
         },
         {
-          "resource": "R182",
+          "resource": "R483",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Annex D, introductory examples"
+              "8.5 Concluded license and 8.6 License information in file"
             ]
           },
-          "purpose": "Reference. List the separately licensed parts of the combined program. Check the original notices for each part.",
+          "purpose": "Start here. A file says MIT while the project page lists two licenses. Record the path, revision and text you found separately from your conclusion. Where would the helper be shipped? What evidence is still missing for that use?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -862,10 +868,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Annex D, introductory examples"
+              "Annex D, D.4.2 to D.4.4"
             ]
           },
-          "purpose": "Start here. Compare the AND and OR examples. Identify which describes a choice before consulting the actual licenses.",
+          "purpose": "Start here. Compare MIT OR Apache-2.0 with MIT AND Apache-2.0. One offers a choice and the other combines terms. Find the WITH example and identify the exception attached to its license. Which file does the expression cover? Check the actual text before deciding.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -879,15 +885,15 @@
           ]
         },
         {
-          "resource": "R181",
+          "resource": "R484",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "For users"
+              "MIT License, permission and notice paragraphs"
             ]
           },
-          "purpose": "Reference. List the missing permission and who could supply it. Keep distribution on hold while evidence is missing.",
+          "purpose": "Start here. For this example assume the exact helper carries the MIT text. Locate the notice condition. Compare an archive containing the whole helper and its notices with one missing the notices. Which archive needs attention? Leave different or missing terms for review.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -901,15 +907,15 @@
           ]
         },
         {
-          "resource": "R182",
+          "resource": "R485",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Annex D, compound license expressions"
+              "Detecting a license and Disclaimer"
             ]
           },
-          "purpose": "Reference. Separate a choice from combined obligations. Escalate questions about compatibility to an authorized reviewer.",
+          "purpose": "Start here. A repository badge says MIT. A bundled file has a different notice. Compare testing the package privately, importing it and shipping a copy. Which files actually travel to the recipient? Flag the difference and ask for a decision on that use.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -923,22 +929,23 @@
           ]
         },
         {
-          "resource": "R181",
+          "resource": "R483",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "For users"
+              "8.6 License information in file and 8.7 Comments on license"
             ]
           },
-          "purpose": "Reference. List what evidence remains missing when a snippet has no license record. Avoid attributing unknown material to an author.",
+          "purpose": "Start here. A recorded proposal names a package but gives no revision or source for a copied fragment. Record the proposal as the immediate source. Which creator, model and license facts can you verify separately? Leave the rest unknown.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
             "title": "**Unverified source and assistant provenance** — Assess code from an unattributed snippet, a recorded assistant proposal or a real repository, documenting what actual creator, model, license and permission facts are known."
           },
           "outcomeIds": [
-            "SEF9-O11"
+            "SEF9-O11",
+            "SEF9-O18"
           ],
           "assessmentIds": [
             "SEF9-AS17"
@@ -950,10 +957,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "For users"
+              "For users, options when permission is unclear"
             ]
           },
-          "purpose": "Reference. Compare requesting permission with replacing the dependency. Keep a record of the choice.",
+          "purpose": "Start here. Set aside the unverified fragment. Try the existing standard-library CSV writer against the same expected row. Which behavior does it cover? Record the replacement and its source, or request permission before reconsidering the fragment.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -972,18 +979,18 @@
       "number": 5,
       "title": "Privacy, Confidentiality and Controlled Data Lifecycles",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.4, 5.7, 5.8, 5.9, 5.10. Follow an invented record from collection through retention and disposal.",
+      "gap": "Independent check pending. Check denied access before writing and compare every visible copy of the record.",
       "resources": [
         {
-          "resource": "R183",
+          "resource": "R486",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Data Minimization"
+              "2.1 What information does this feature expose, and for what purposes?"
             ]
           },
-          "purpose": "Start here. Pick one field in a fictional export. State the user purpose and check whether the task survives without it.",
+          "purpose": "Start here. Follow the invented row 1,Repair,Zone7 from input to export, temporary file and error log. The task needs only ID and title. Could a location and shift together identify a person? Mark every copy a reviewer or assistant could see.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1005,7 +1012,7 @@
               "2.2 Data Minimization"
             ]
           },
-          "purpose": "Start here. Compare the smallest sufficient record with the full input. Identify an unnecessary disclosure.",
+          "purpose": "Start here. An offline list needs id and title. Drop the private note and check that the reader can still locate task 1. Does permission to read the original record include permission to paste it into a ticket? Identify who can approve a new audience.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1019,15 +1026,15 @@
           ]
         },
         {
-          "resource": "R198",
+          "resource": "R475",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Introduction"
+              "Request creation, principal, action and resource"
             ]
           },
-          "purpose": "Start here. Separate knowing who a user is from deciding what they may do. Check input validity as a third question.",
+          "purpose": "Start here. The trusted session says B. An input row claims owner A. A well-formed row tells you nothing about B’s authority. For task T1, owned by A in trusted storage, write a rule allowing only A to export it. What happens when the actor is missing?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1041,15 +1048,15 @@
           ]
         },
         {
-          "resource": "R198",
+          "resource": "R475",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Deny by Default and Validate the Permissions on Every Request"
+              "Request authorization, Algorithm and default deny"
             ]
           },
-          "purpose": "Reference. Describe one allowed and one denied action for a fictional user. Check which decision the program must enforce.",
+          "purpose": "Start here. Allow A to export T1. Change one fact at a time to B, no actor, an unsupported action or another owner’s task. Expect denial before any file changes. For each denial check KEEP, the directory listing and the absence of task text in the error.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1063,21 +1070,22 @@
           ]
         },
         {
-          "resource": "R239",
+          "resource": "R133",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "TemporaryDirectory"
+              "os.replace, source and destination"
             ]
           },
-          "purpose": "Reference. Trace the lifetime of a disposable folder used with a context manager. Consider unexpected termination separately.",
+          "purpose": "Start here. Start with KEEP at the destination. Write the new header to a temporary file in the same directory. If a row fails, remove the temporary file and check KEEP. Only replace after a complete write and successful close. What could go wrong across filesystems?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
             "title": "**Failure-safe output and temporary state** — Specify invalid destination, partial write, old-file preservation and cleanup policies; verify a failed CSV export cannot publish incomplete records or corrupt existing valid output."
           },
           "outcomeIds": [
+            "SEF9-O2",
             "SEF9-O19"
           ],
           "assessmentIds": [
@@ -1090,36 +1098,14 @@
           "part": {
             "type": "topics",
             "titles": [
-              "TemporaryDirectory, cleanup"
+              "TemporaryDirectory and cleanup"
             ]
           },
-          "purpose": "Reference. Trace normal cleanup against explicit cleanup. Distinguish deleting a temporary directory from controlling every retained copy.",
+          "purpose": "Start here. A reviewer needs a synthetic example until the check ends. List who may open it, where it lives and when its owner should remove it. Compare the directory before and after cleanup. Can that observation tell you whether an earlier copy still exists elsewhere?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
             "title": "**Retention, access and disposal decisions** — Document intended recipients, storage duration, temporary output ownership and deletion/cleanup criteria, without claiming deletion guarantees the runtime cannot establish."
-          },
-          "outcomeIds": [
-            "SEF9-O19"
-          ],
-          "assessmentIds": [
-            "SEF9-AS17"
-          ]
-        },
-        {
-          "resource": "R244",
-          "role": "reference",
-          "part": {
-            "type": "topics",
-            "titles": [
-              "Google’s Postmortem Philosophy"
-            ]
-          },
-          "purpose": "Reference. Compare evidence of an actual incident with a warning. Use the applicable reporting procedure for any real case.",
-          "verification": "review-needed",
-          "lesson": {
-            "number": 9,
-            "title": "**Potential incident and accountable hold** — Respond to a request to paste protected records into a public review channel, keep the unsafe action blocked and identify the actual authorized disclosure/escalation path."
           },
           "outcomeIds": [
             "SEF9-O19"
@@ -1134,16 +1120,39 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Data Minimization"
+              "2.10 Purpose limitation"
             ]
           },
-          "purpose": "Reference. Identify a field the recipient does not need. Check the released output and retained copies independently.",
+          "purpose": "Start here. A colleague asks for a raw row in a public issue. The row was collected for a local export. Pause the paste. Could a synthetic row reproduce the problem? Identify who can authorize any wider use and what to do if no such person is available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Potential incident and accountable hold** — Respond to a request to paste protected records into a public review channel, keep the unsafe action blocked and identify the actual authorized disclosure/escalation path."
+          },
+          "outcomeIds": [
+            "SEF9-O19"
+          ],
+          "assessmentIds": [
+            "SEF9-AS17"
+          ]
+        },
+        {
+          "resource": "R130",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic example, checking expected values"
+            ]
+          },
+          "purpose": "Start here. Set a private field to the invented marker HIDDEN7. Predict the exact allowed columns. Compare the output with that list and search the captured diagnostic for the marker. On a failed run, also check the old file. Which test catches an extra column with an empty value?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
             "title": "**Independent privacy failure check** — Run a controlled negative fixture that checks redacted logging, preserved prior output and lack of unintended extra exported fields, recording exact results and remaining limits."
           },
           "outcomeIds": [
+            "SEF9-O2",
             "SEF9-O19"
           ],
           "assessmentIds": [
@@ -1156,7 +1165,7 @@
       "number": 6,
       "title": "Accessible Engineering Communication and Evidence-Based Review",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.4, 6.5, 6.7, 6.8, 6.11, 6.13. Check a task with a real access constraint and record the limits of simulation.",
+      "gap": "Independent check pending. Repeat a recovery step without color or a hosted board and link the finding to evidence.",
       "resources": [
         {
           "resource": "R160",
@@ -1167,7 +1176,7 @@
               "Keep content clear and concise"
             ]
           },
-          "purpose": "Start here. Read the plain-language example. Replace one term your intended reader may not know.",
+          "purpose": "Start here. A failed export left the old file intact. The user needs to know where it is and how to retry. The maintainer needs the failing case and revision. Which decision belongs in the stakeholder update? Keep any private incident detail in its authorized channel.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1189,7 +1198,7 @@
               "Use headings to convey meaning and structure"
             ]
           },
-          "purpose": "Start here. Skim only the headings in the example. Check whether they reveal a usable reading order.",
+          "purpose": "Start here. In a plain Markdown file put the command under Run, the expected row under Check and the recovery step under Retry. Replace “click here” with a link naming the fixture. Can a reader repeat the steps without the screenshot?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1211,7 +1220,7 @@
               "Intent and Examples"
             ]
           },
-          "purpose": "Start here. Cover the color cues. Check which label or symbol still communicates the result.",
+          "purpose": "Start here. Hide the colored dots beside two runs. Add “Passed, two fields recovered” to one and “Failed, three fields returned” to the other. What should a reader do next? Include that step in text. This checks one barrier only.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1225,15 +1234,15 @@
           ]
         },
         {
-          "resource": "R151",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Help and Errors"
+              "The basics and Introducing Positional arguments"
             ]
           },
-          "purpose": "Reference. Compare one failure message with the help text. Check that a reader can find a recovery step.",
+          "purpose": "Start here. Compare help for demo export FILE with the result of omitting FILE. An actionable diagnostic names the missing destination and shows a valid example. Can a keyboard-only reader find the required argument, output format and meaning of the exit status?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1252,16 +1261,17 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Involving users in evaluation"
+              "Initial Review and Drawing Conclusions and Reporting"
             ]
           },
-          "purpose": "Reference. Choose one task and define an observable barrier. Keep simulated checks separate from actual user experience.",
+          "purpose": "Start here. With the network off, try to recover from a missing destination using a web link alone. Repeat with a local example in help. Record whether each route gets you to a saved file. Which observations came from your walkthrough, and which would require a real participant?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Task-based evaluation under access constraints** — Select a representative task and observable completion/recovery conditions; compare current behavior and one feasible alternative under an explicit device, language, connectivity or other access constraint; distinguish a synthetic walkthrough, actual observed interaction, automated behavior checks and representative user evidence."
           },
           "outcomeIds": [
+            "SEF9-O20",
             "SEF9-O29"
           ],
           "assessmentIds": [
@@ -1277,7 +1287,7 @@
               "Functionality and Tests"
             ]
           },
-          "purpose": "Start here. Trace a changed behavior to a test. Check whether the assertion would reject the old defect.",
+          "purpose": "Start here. A small patch replaces a CSV writer with a comma join. A test checks only that a file exists. Walk through A,B as one title. Which assertion would fail on this change? Identify unrelated edits before reviewing the rest.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -1291,15 +1301,15 @@
           ]
         },
         {
-          "resource": "R182",
+          "resource": "R487",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Annex D, grammar"
+              "About this RFC, Details and Errata"
             ]
           },
-          "purpose": "Reference. Identify the specification version and one precise rule. Distinguish a valid expression from evidence of permission.",
+          "purpose": "Start here. Find RFC 4180’s date, author and Informational status. Follow the update reference to RFC 7111 and check what it covers. Record the relevant section and errata status. Which requirement comes from the local project? A library default cannot decide that question.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1313,21 +1323,22 @@
           ]
         },
         {
-          "resource": "R182",
+          "resource": "R487",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Annex D, expression rules"
+              "Section 2, items 1 to 3 and 5 to 7"
             ]
           },
-          "purpose": "Reference. Identify the exact clause a parser check exercises. State what passing that check cannot establish about permission.",
+          "purpose": "Start here. Section 2 permits a final record with or without its last line break. Our practice profile requires CRLF after every record. Predict the last two bytes as hex 0D 0A. Which sample would meet the published alternative but fail our check? Limit your conclusion to the tested cases.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
             "title": "**Applicable requirements and bounded verification evidence** — Apply the stated project profile to a synthetic CSV example; identify one permitted alternative or non-applicable clause, derive expected behavior before executing the fixture, and distinguish an observed test result from a universal compliance claim. No prerequisite on parallel systems courses or formal certification."
           },
           "outcomeIds": [
+            "SEF9-O6",
             "SEF9-O28"
           ],
           "assessmentIds": [
@@ -1343,7 +1354,7 @@
               "Show me how to show myself"
             ]
           },
-          "purpose": "Start here. Follow the written reproduction from a known initial state. Identify a missing prerequisite before blaming the patch.",
+          "purpose": "Start here. Write down the expected row 1,\"A,B\" before opening the exporter. If it emits 1,A,B, a reader sees three fields. Record the command, source line, revision, status and bytes. Which observation would still reveal the fault if the status were zero?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1365,7 +1376,7 @@
               "Courtesy and Explain Why"
             ]
           },
-          "purpose": "Start here. Replace a personal judgment with the observed result. Explain how the author can reproduce it.",
+          "purpose": "Start here. Replace “bad code” with a reproducible observation. In Q1 the title A,B becomes two fields, so the next column shifts. Ask for a test that reads back one title and mark the data error as blocking. What location would help the author reproduce it?",
           "verification": "review-needed",
           "lesson": {
             "number": 10,
@@ -1379,15 +1390,15 @@
           ]
         },
         {
-          "resource": "R158",
+          "resource": "R391",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Accepting Explanations"
+              "Fix the Code and Think Collaboratively"
             ]
           },
-          "purpose": "Reference. Read the reviewer’s perspective and write a response that points to evidence. Stop before posting anything.",
+          "purpose": "Start here. A reviewer asks why an empty list creates no file. Compare that result with the agreed header rule. Change only the behavior that violates it and retain the empty-input test. What evidence would support declining an unrelated request to rename the command?",
           "verification": "review-needed",
           "lesson": {
             "number": 11,
@@ -1401,15 +1412,15 @@
           ]
         },
         {
-          "resource": "R158",
+          "resource": "R375",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Label comment severity"
+              "Body is Informative"
             ]
           },
-          "purpose": "Reference. Distinguish a blocking observation from a suggestion in a handoff. Attach evidence to the former.",
+          "purpose": "Start here. Write that comma titles now round-trip but replacement still needs a failure check. Link the test and identify the person who can decide on release. What would a user need to know about existing files? Record unresolved privacy or permission questions before handoff.",
           "verification": "review-needed",
           "lesson": {
             "number": 13,
@@ -1428,40 +1439,41 @@
       "number": 7,
       "title": "Bounded AI Assistance, Provenance and Instruction Authority",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 7.2, 7.3, 7.8, 7.9. Demonstrate the boundary between task authority and untrusted text without live tools.",
+      "gap": "Independent check pending. Distinguish a fitted prediction, generated text, a tool result and human authorization.",
       "resources": [
         {
-          "resource": "R184",
+          "resource": "R488",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2 Key terms"
+              "Search, states, actions and goal test"
             ]
           },
-          "purpose": "Start here. Distinguish the model from the editor context in one inline suggestion. Skip product setup.",
+          "purpose": "Start here. A rule rejects a blank title. A search explores possible task orders until all prerequisites are met. A fitted model uses learned values to predict a label. A generator drafts a summary. Which example needs a goal test? Look for how each works before inferring its mechanism from its answer.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
             "title": "**Mechanisms and task boundaries** — Compare handwritten rules, classical goal/constraint search, a documented prefit predictor and a generative system. Distinguish programmed rules, fitted parameters, training versus inference, prediction versus generation and output variability; classical AI and learned inference can be deterministic, and generation can also be learned. Justify mechanism claims from documentation, not human-like outputs."
           },
           "outcomeIds": [
-            "SEF9-O8"
+            "SEF9-O8",
+            "SEF9-O27"
           ],
           "assessmentIds": [
             "SEF9-AS15"
           ]
         },
         {
-          "resource": "R184",
+          "resource": "R489",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2 Key terms, training data"
+              "Training, validation, and test sets"
             ]
           },
-          "purpose": "Reference. Distinguish an output learned from examples from an independently written expectation.",
+          "purpose": "Start here. For practice, assume a supplied model labels titles longer than five characters urgent. The written rule uses a priority flag. A routine task named Repair has six letters. Predict both labels before running the comparison. What evidence would show the cutoff was fitted? Keep evaluation rows out of fitting.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -1475,21 +1487,22 @@
           ]
         },
         {
-          "resource": "R184",
+          "resource": "R490",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "7 Limitations"
+              "Classification and Generative AI"
             ]
           },
-          "purpose": "Reference. Identify a risk of plausible but incorrect output. Set an independent expectation before accepting any generated result.",
+          "purpose": "Start here. Choosing urgent or routine assigns a label. Drafting a release note generates text. If a draft claims the export passed, locate the actual run and compare its revision. Which check could a fixed rule perform more reliably? Leave unsupported claims out.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
             "title": "**Generated output, limits and justified use** — Inspect the authentic assistant proposal already used for the feature; check a claim against independently known facts or tests. Distinguish generation, tool execution and verification, compare rule, learned aid, generation or no AI for the task, and justify human review, access limits, failure impact and a stop or fallback decision."
           },
           "outcomeIds": [
+            "SEF9-O9",
             "SEF9-O27"
           ],
           "assessmentIds": [
@@ -1502,10 +1515,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "3 Key features and 7 Limitations"
+              "2. Key terms and 7. Limitations"
             ]
           },
-          "purpose": "Start here. Compare a suggested completion with an executed test. Identify which claim still needs evidence.",
+          "purpose": "Start here. A suggestion calls a plausible CSV method. Find it in the library documentation before relying on it. A generated line, a logged execution and a verified result are different records. Which do you have? If the model version is missing, mark it unknown.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1519,21 +1532,22 @@
           ]
         },
         {
-          "resource": "R198",
+          "resource": "R157",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Enforce Least Privileges"
+              "Every Line and Context"
             ]
           },
-          "purpose": "Reference. Compare the access a stated task needs with the permissions it was offered. Use an invented role on paper.",
+          "purpose": "Start here. A proposal meant for export.py also edits a dependency file and skips a test. List every changed path and compare it with the allowed list before running code. Which edits need to stop? Check for new network or credential use without granting access.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
             "title": "**Least privilege and unapproved change detection** — Inspect a candidate diff for added dependency, disabled test, overly broad path edit and network or credential access, explaining how an offline file/permission inventory exposes it."
           },
           "outcomeIds": [
+            "SEF9-O12",
             "SEF9-O13"
           ],
           "assessmentIds": [
@@ -1546,10 +1560,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "7 Limitations"
+              "2. Key terms, context and public code matching"
             ]
           },
-          "purpose": "Reference. Identify an uncertainty that a plausible output cannot settle. Check permission and confidentiality independently.",
+          "purpose": "Start here. A task sample includes a private note and a copied helper of unknown origin. Exclude both before sharing any context. Can a made-up row explain the issue? Which permission question remains even when no source match is reported?",
           "verification": "review-needed",
           "lesson": {
             "number": 9,
@@ -1568,7 +1582,7 @@
       "number": 8,
       "title": "Independent Verification and Repair of Assistant-Proposed Code",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 8.1, 8.3, 8.4, 8.5, 8.6, 8.7. Verify an unfamiliar proposal, actual failures and independent repair.",
+      "gap": "Independent check pending. Run the same independent case before and after repair. Check the old file on failure.",
       "resources": [
         {
           "resource": "R157",
@@ -1579,7 +1593,7 @@
               "Tests"
             ]
           },
-          "purpose": "Reference. Write the expected behavior before considering a proposed change. Ask whether the test can fail for the original defect.",
+          "purpose": "Start here. Before inspecting the proposed code, write down the exact two-field row for a comma title and the unchanged bytes KEEP after an error. Which test would reject a program that exits zero without writing anything? Keep expected bytes independent of the proposed writer.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -1598,10 +1612,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Dialects and Formatting Parameters"
+              "Dialects and Formatting Parameters, doublequote and QUOTE_MINIMAL"
             ]
           },
-          "purpose": "Reference. Look up how quoting handles a delimiter inside a field. Choose your own independent cases.",
+          "purpose": "Start here. For title Say \"go\", the second field becomes \"Say \"\"go\"\"\" with the usual double-quote dialect. Read it back and count the two literal quotes. Try a title with a line break inside it. Why might counting physical lines overstate the number of records?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -1620,10 +1634,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Raising exceptions with mocks"
+              "Raising exceptions with mocks, side_effect"
             ]
           },
-          "purpose": "Reference. Trace how the caller observes an I/O exception. A simulated failure alone cannot verify the real output file.",
+          "purpose": "Start here. Have the test writer raise OSError. A candidate catches it and prints success. Check the exit status as well as the message. Which result should reach the caller? Capture the diagnostic and verify that it omits private row contents.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -1637,15 +1651,15 @@
           ]
         },
         {
-          "resource": "R241",
+          "resource": "R133",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.5 Creating a Rollback Journal File"
+              "os.replace, success and failure conditions"
             ]
           },
-          "purpose": "Reference. Compare the previous state with the pending change. Avoid assuming a simple file has database guarantees.",
+          "purpose": "Start here. Opening the old file for writing can truncate it before the first row is checked. Start with KEEP and an invalid second row. Compare direct writing with preparing a complete file beside the destination. Which path leaves KEEP intact? Check for leftover temporary files too.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -1664,32 +1678,34 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Every Line"
+              "Every Line and Tests"
             ]
           },
-          "purpose": "Reference. Compare the stated scope with every affected file. Flag an unrelated edit for review.",
+          "purpose": "Start here. The stated fix changes quoting. The diff also drops a negative test and adds an unfamiliar import. Locate the proposed API in the exact documentation and check the source of each borrowed line. Which edits can you justify without expanding the approved scope?",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
             "title": "**Check provenance and diff scope** — Inspect actual changed paths for fabricated APIs, disabled checks, a new dependency, data exposure and unsupported licensing claims, then justify every kept line."
           },
           "outcomeIds": [
-            "SEF9-O10"
+            "SEF9-O10",
+            "SEF9-O11",
+            "SEF9-O13"
           ],
           "assessmentIds": [
             "SEF9-AS5"
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R130",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Tests"
+              "Distinguishing test iterations using subtests"
             ]
           },
-          "purpose": "Reference. Check the same regression before and after a proposed correction. Preserve both observations.",
+          "purpose": "Start here. Run the comma case on both revisions. Keep the original failing result beside the repaired one. Add a separate embedded-quote case and label each result. Which evidence must still come from an unfamiliar example selected by a real reviewer?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -1708,7 +1724,7 @@
       "number": 9,
       "title": "One Feature Delivery, Independent Review and Professional Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 9.2, 9.4, 9.5. Reproduce a bounded feature with a distinct reviewer and a candid release decision.",
+      "gap": "Independent check pending. Verify the handoff against a clean revision. Reserve the final change for independent review.",
       "resources": [
         {
           "resource": "R178",
@@ -1719,36 +1735,40 @@
               "Acceptance criteria"
             ]
           },
-          "purpose": "Reference. Trace one stated result to a check in your own work. Keep the full evidence chain independent.",
+          "purpose": "Start here. Trace the offline need to Q1, decision D2, the reviewed revision and the two-field test. Now remove the revision from the run log. Which link can a reader no longer verify? Mark the chain incomplete until the exact source is known.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
             "title": "**Evidence trace from need to behavior** — Link each required acceptance criterion and problem scenario to an issue, reviewed decision, actual source revision, independent test and observed passing or failing state."
           },
           "outcomeIds": [
-            "SEF9-O2"
+            "SEF9-O1",
+            "SEF9-O2",
+            "SEF9-O3"
           ],
           "assessmentIds": [
             "SEF9-AS12"
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R256",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Tests"
+              "5 Regression Testing"
             ]
           },
-          "purpose": "Reference. Compare what failed before the correction with what passes afterwards. Preserve the reviewer’s original concern.",
+          "purpose": "Start here. A comma case fails on the first revision and passes after a narrow repair. Repeat the old-file and failed-write checks on that same revision. If either fails, which claim must stay open? Record rework time and revise the next estimate without changing the original.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
             "title": "**Failure-driven implementation and review** — Repair intentionally seeded quoting, error-reporting and overwrite defects with real before/after tests, maintain a focused diff and address genuine reviewer objections without hiding unaddressed risks; preserve actual effort observations against the initial plan and revise the forecast."
           },
           "outcomeIds": [
-            "SEF9-O10"
+            "SEF9-O6",
+            "SEF9-O10",
+            "SEF9-O14"
           ],
           "assessmentIds": [
             "SEF9-AS12"
@@ -1760,17 +1780,18 @@
           "part": {
             "type": "topics",
             "titles": [
-              "When is a build reproducible?"
+              "When is a build reproducible? and Explanations"
             ]
           },
-          "purpose": "Reference. Compare another person’s starting inputs and environment with the recorded ones. Verify actual behavior independently.",
+          "purpose": "Start here. Give a reader a clean source revision, Python version, command and expected bytes. State if the script has no build stage. Run with the default, one permitted override and one invalid value. Restore the default and compare bytes. Which results still need independent reproduction?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
             "title": "**Clean independent reproduction** — Provide a plain-text/Markdown README, Python/stdlib commands, fixtures and expected output for a genuinely independent reviewer to reproduce normal and negative cases; run the predicted local setting and invalid-setting scenarios, verify preservation and restoration, and link the observed results to the lifecycle plan."
           },
           "outcomeIds": [
-            "SEF9-O16"
+            "SEF9-O16",
+            "SEF9-O24"
           ],
           "assessmentIds": [
             "SEF9-AS12"

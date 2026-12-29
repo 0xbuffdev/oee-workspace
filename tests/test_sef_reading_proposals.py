@@ -214,6 +214,25 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef9_readings_keep_independent_work_in_the_signed_course(self):
+        _, draft, review = self.proposals["SEF9"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 77, "Course": 18})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"}, {
+            "3.6", "4.8", "5.5", "5.6", "6.12", "7.5", "7.6", "7.7", "7.10",
+            "7.11", "7.12", "8.2", "8.8", "9.1", "9.3", "9.6", "9.7", "9.8",
+        })
+        notes = {key: note for key, _, _, _, note in rows}
+        self.assertIn('1,"A,B"', notes["1.7"])
+        self.assertIn("before any file changes", notes["5.4"])
+        self.assertIn("Informational", notes["6.7"])
+        self.assertIn("0D 0A", notes["6.8"])
+        self.assertIn("fitted", notes["7.2"])
+        self.assertIn("without granting access", notes["7.8"])
+        self.assertIn('""go""', notes["8.3"])
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

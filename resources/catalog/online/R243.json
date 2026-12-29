@@ -4,12 +4,12 @@
   "title": "The Scrum Guide, 2020",
   "access": {
     "mode": "free",
-    "url": "https://www.scrumguides.org/scrum-guide.html",
+    "url": "https://scrumguides.org/scrum-guide.html",
     "notes": "Read the guidance as one team model. No prescribed delivery process follows."
   },
   "verification": {
     "status": "review-needed",
-    "basis": "Public web text or index inspected for SEF9. Check each proposed passage, access conditions and reuse terms before approval.",
-    "checkedOn": "2026-12-19"
+    "basis": "The Definition of Done describes shared quality expectations for an increment. A particular export still needs its own checks.",
+    "checkedOn": "2026-12-29"
   }
 }
