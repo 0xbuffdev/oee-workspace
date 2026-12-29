@@ -1,0 +1,15 @@
+{
+  "id": "R498",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Introduction to RISC-V",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/rv-intro/",
+    "notes": "Read the interface description beside the stack diagram."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening section locates the instruction set between software and hardware.",
+    "checkedOn": "2026-12-29"
+  }
+}

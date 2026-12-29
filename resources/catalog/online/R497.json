@@ -1,0 +1,15 @@
+{
+  "id": "R497",
+  "kind": "documentation",
+  "title": "offsetof(3) - Linux manual page",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man3/offsetof.3.html",
+    "notes": "Read the sample Linux/i386 output on paper. Local layouts may differ."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example reports offsets and total size for one compiler target.",
+    "checkedOn": "2026-12-29"
+  }
+}

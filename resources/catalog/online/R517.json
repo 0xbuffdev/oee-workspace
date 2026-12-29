@@ -1,0 +1,15 @@
+{
+  "id": "R517",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Page Table Design",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/vm/page-table/",
+    "notes": "Read the status bit explanations. No access to actual page tables required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Write permission is checked separately from page presence.",
+    "checkedOn": "2026-12-29"
+  }
+}

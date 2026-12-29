@@ -1,0 +1,15 @@
+{
+  "id": "R511",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Direct Mapped Cache",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/caches-ii/direct-mapped/",
+    "notes": "Follow a single address through the text and cache table."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The worked trace connects address fields with a particular cache line.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -20,7 +20,7 @@ The [Toolkit lock](oee-toolkit.lock.json) selects the software. The [curriculum 
 1. Check existing issues and pull requests. Describe the problem and the smallest example that shows it.
 2. For a change to setup, commands or documentation, follow the [learner instructions](README.md#install-once) from a clean source copy. Try the examples from outside the application.
 3. For changes to a template or file operation, preview and create a course. Repeat the operation after editing a generated file and check that the edit survives.
-4. For a resource change, check each proposed section, its edition, access conditions and lesson against the signed course. Include the [beginner review record](resources/editorial/SEF-BEGINNER-REVIEW.md#review-record) for Foundations.
+4. For a resource change, check each proposed section, its edition, access conditions and lesson against the signed course. Include the [beginner review record](resources/editorial/SEF-BEGINNER-REVIEW.md#review-record) for Foundations and Systems Engineering.
 5. Describe the checks you ran, any steps you skipped and remaining risks. Remove credentials, learner records, restricted material and unrelated generated files.
 
 ## Run checks locally
@@ -47,7 +47,9 @@ Publication creates missing files without replacing existing ones. After an inte
 
 Resource maps use schema v3. Each map needs independent review against the exact curriculum release and course hash. Check free alternatives and the generated guide before activation. [Compare releases](docs/OEE-UPSTREAM-DRIFT.md) to find recommendations that need another look. Review changes to the signing key or release selection separately using the [trust record](docs/OEE-RELEASE-TRUST.md).
 
-To check the browser preview, open a course and choose **Preview draft readings**. Compare a module with its lessons and follow each source link. Return to the lesson and check that the draft stays out of the study plan. The installer includes only the eleven public SEF proposals for the pinned release. Review reports stay in the repository.
+To check the browser preview, open a course and choose **Preview draft readings**. Compare a module with its lessons and follow each source link. Return to the lesson and check that the draft stays out of the study plan. The installer includes only the proposals listed in `preview_paths` in [the resource checker](scripts/check-resources.py) for the pinned release. Review reports stay in the repository.
+
+Use the [SYS index](resources/editorial/SYS-2026.12.1.md) for Systems Engineering. Record each independent decision in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91) before activation.
 
 The [SEF review index](resources/editorial/SEF-2026.12.1.md) lists all eleven drafts. Start with SEF1. Record independent decisions by course in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before activating any readings. See [resources](resources/README.md).
 

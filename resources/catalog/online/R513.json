@@ -1,0 +1,15 @@
+{
+  "id": "R513",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Average Memory Access Time (AMAT)",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/caches-intro/amat/",
+    "notes": "Read the single-level example. Use the stated time units throughout."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text relates hit time and extra miss cost to the mean.",
+    "checkedOn": "2026-12-29"
+  }
+}

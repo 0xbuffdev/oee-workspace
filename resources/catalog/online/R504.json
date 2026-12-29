@@ -1,0 +1,15 @@
+{
+  "id": "R504",
+  "kind": "documentation",
+  "title": "GCC, Optimize Options",
+  "access": {
+    "mode": "free",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html",
+    "notes": "Read the option descriptions. Compiler version and target affect the result."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "GCC describes which optimizations are disabled by default at level zero.",
+    "checkedOn": "2026-12-29"
+  }
+}

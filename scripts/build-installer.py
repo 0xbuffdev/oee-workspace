@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import zipfile
 
@@ -30,8 +31,8 @@ def build(output):
     # Only public proposals for the selected release can enter the review view.
     # They stay outside the mappings directory and cannot generate study guides.
     release = json.loads((ROOT / "oee-curriculum.lock.json").read_bytes())["releaseId"]
-    previews = {f"resources/editorial/SEF{n}-{release}-DRAFT.json" for n in range(1, 12)}
-    files.update(previews.intersection(tracked))
+    preview_paths = runpy.run_path(str(ROOT / "scripts/check-resources.py"))["preview_paths"]
+    files.update(preview_paths(release).values())
     files.add("scripts/installer.py")
     if files.difference(tracked) or "oee_workspace/cli.py" not in files:
         raise ValueError("missing tracked application files")

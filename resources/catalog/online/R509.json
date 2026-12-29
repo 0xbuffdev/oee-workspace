@@ -1,0 +1,15 @@
+{
+  "id": "R509",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Amdahl's Law",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/parallel-performance/",
+    "notes": "Read the worked speedup examples. Check equation rendering or use a time budget on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples separate improved and unchanged portions of runtime.",
+    "checkedOn": "2026-12-29"
+  }
+}

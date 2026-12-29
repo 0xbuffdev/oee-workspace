@@ -1,0 +1,15 @@
+{
+  "id": "R521",
+  "kind": "documentation",
+  "title": "Valgrind, Cachegrind manual",
+  "access": {
+    "mode": "free",
+    "url": "https://valgrind.org/docs/manual/cg-manual.html",
+    "notes": "Read the accuracy discussion only. No profiler installation required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The manual identifies events omitted from its model.",
+    "checkedOn": "2026-12-29"
+  }
+}

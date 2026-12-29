@@ -1,0 +1,15 @@
+{
+  "id": "R519",
+  "kind": "course-material",
+  "title": "Operating Systems: Three Easy Pieces, Faster Translations (TLBs)",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf",
+    "notes": "PDF, chapter 19. The array example starts on page 3. Check PDF reading order and the figure description."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter follows successive array entries across tiny pages.",
+    "checkedOn": "2026-12-29"
+  }
+}

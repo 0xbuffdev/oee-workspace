@@ -1,0 +1,15 @@
+{
+  "id": "R508",
+  "kind": "course-material",
+  "title": "Computation Structures, Parallel Processing",
+  "access": {
+    "mode": "free",
+    "url": "https://computationstructures.org/lectures/parallel/parallel.html",
+    "notes": "Use the lecture transcript. The video and processor diagram are optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The transcript discusses independent work behind a stalled instruction.",
+    "checkedOn": "2026-12-29"
+  }
+}

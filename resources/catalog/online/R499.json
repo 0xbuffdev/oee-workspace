@@ -1,0 +1,15 @@
+{
+  "id": "R499",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, 6.1 CALL Overview",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/call/",
+    "notes": "Use the four text sections. A local compiler is optional for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example separates assembly, linking and loading.",
+    "checkedOn": "2026-12-29"
+  }
+}
