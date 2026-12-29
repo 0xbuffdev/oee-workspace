@@ -1,0 +1,15 @@
+{
+  "id": "R470",
+  "kind": "documentation",
+  "title": "Linux manual, connect(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/connect.2.html",
+    "notes": "Use the nonblocking stream case under EINPROGRESS. Skip remote examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The SO_ERROR check distinguishes successful completion from a failed connection.",
+    "checkedOn": "2026-12-29"
+  }
+}

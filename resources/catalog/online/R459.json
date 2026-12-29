@@ -1,0 +1,18 @@
+{
+  "id": "R459",
+  "kind": "course-material",
+  "title": "Beej’s Guide to IPC · Pipes",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgipc/html/split/pipes.html",
+    "notes": "Trace the inherited descriptors in 5.2 on paper. Use a fixed local pair for practice."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The parent and child close opposite ends of their pipe.",
+    "checkedOn": "2026-12-29"
+  },
+  "authors": [
+    "Brian Hall"
+  ]
+}

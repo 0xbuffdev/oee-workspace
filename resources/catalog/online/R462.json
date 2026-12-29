@@ -1,0 +1,15 @@
+{
+  "id": "R462",
+  "kind": "course-material",
+  "title": "Dive Into Systems · Mutual Exclusion",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C14-SharedMemory/mutex.html",
+    "notes": "Trace the protected update and lock order in 14.3.1. Avoid running the deadlock example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text connects mutex placement to a shared update and shows a circular wait.",
+    "checkedOn": "2026-12-29"
+  }
+}

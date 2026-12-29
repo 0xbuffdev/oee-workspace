@@ -1,0 +1,15 @@
+{
+  "id": "R467",
+  "kind": "documentation",
+  "title": "Linux manual, send(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/send.2.html",
+    "notes": "Look up MSG_NOSIGNAL and EPIPE for a local stream. Check system support before reuse."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The per-call flag suppresses the signal while preserving the error return.",
+    "checkedOn": "2026-12-29"
+  }
+}

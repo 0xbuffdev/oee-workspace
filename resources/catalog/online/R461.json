@@ -1,0 +1,15 @@
+{
+  "id": "R461",
+  "kind": "course-material",
+  "title": "Dive Into Systems · Synchronizing Threads",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C14-SharedMemory/synchronization.html",
+    "notes": "Read the interleaving in Table 1. Keep unsafe updates on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Two workers can read the same count and lose one increment.",
+    "checkedOn": "2026-12-29"
+  }
+}

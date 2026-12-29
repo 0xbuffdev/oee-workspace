@@ -1,0 +1,15 @@
+{
+  "id": "R466",
+  "kind": "documentation",
+  "title": "Python documentation · Socket programming guide",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3/howto/sockets.html",
+    "notes": "Read Using a Socket for the message examples. Skip the server and external connections. Use C return values in the lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The length prefix may arrive in pieces and the same read may also contain the next message.",
+    "checkedOn": "2026-12-29"
+  }
+}

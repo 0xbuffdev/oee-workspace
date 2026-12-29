@@ -713,6 +713,26 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef7_preview_isolates_pipe_and_frame_examples(self):
+        for lesson, expected, absent in (
+            ("1/10", "POSIX.1-2024", "interrupted before progress"),
+            ("1/12", "Use the course text for this lesson", "Open reading:"),
+            ("2/5", "silent pipe", "terminating signal"),
+            ("4/3", "child writes AB", "bounded poll"),
+            ("4/7", "bounded poll", "child writes AB"),
+            ("5/8", "all eleven bytes", "SO_ERROR"),
+            ("5/12", "Use the course text for this lesson", "Open reading:"),
+            ("6/3", "SO_ERROR", "all eleven bytes"),
+            ("7/9", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF7/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+        self.assertEqual(self.get("readings/SEF7")[0], 404)
+
     def test_sef6_preview_separates_failure_traces_and_course_only_work(self):
         for lesson, expected, absent in (
             ("4/6", "temporary pointer", "address comparison"),
