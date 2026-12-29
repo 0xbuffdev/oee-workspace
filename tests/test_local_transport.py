@@ -685,6 +685,32 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Computer Science Field Guide", self.get("topic/SEF1/1/1")[2])
         self.assertEqual(snapshot(), before)
 
+    def test_sys1_preview_respects_registration_and_study_boundaries(self):
+        def snapshot():
+            return {p.relative_to(self.root): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        self.assertIn('reading-review/SYS1"', self.get("course/SYS1")[2])
+        topic = self.get("topic/SYS1/1/1")[2]
+        self.assertIn('reading-review/SYS1/1/1"', topic)
+        self.assertNotIn("The Program Counter", topic)
+        for suffix in ("", "/1", "/1/1"):
+            status, _, page = self.get("reading-review/SYS1" + suffix)
+            self.assertEqual(status, 200)
+            self.assertIn("Preview only", page)
+            self.assertIn("The Program Counter", page)
+            if suffix:
+                self.assertIn("Start here", page)
+                self.assertIn('topic/SYS1/1/1"', page)
+        status, _, lesson = self.get("reading-review/SYS1/7/1")
+        self.assertEqual(status, 200)
+        self.assertIn("Use the course text for this lesson", lesson)
+        self.assertNotIn("Open reading:", lesson)
+        for route in ("readings/SYS1", "reading-review/SYS2", "reading-review/SYS1/1/5"):
+            self.assertEqual(self.get(route)[0], 404)
+        self.assertEqual(snapshot(), before)
+
     def test_sef2_preview_matches_lesson_starts_and_course_only_topics(self):
         status, _, index = self.get("reading-review/SEF2")
         self.assertEqual(status, 200)

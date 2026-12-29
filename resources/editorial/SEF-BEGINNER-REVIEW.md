@@ -1,8 +1,8 @@
-# Choosing resources for Software Engineering Foundations
+# Choosing resources for Foundations and Systems Engineering
 
 Before recommending a reading, video or tool, try its first example. Can a beginner follow each step using only what the course has taught so far? Record the first step that needs another explanation.
 
-Use this standard for all eleven SEF courses. Track reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18). OEE sets the course requirements. Every Workspace recommendation is optional.
+Track Foundations reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) and Systems Engineering reviews in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91). OEE sets the course requirements. Every Workspace recommendation is optional.
 
 ## Start with the learner
 
@@ -10,6 +10,8 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 
 - At SEF1 entry, assume no programming, electronics, terminal experience or formal mathematics course. Look for an everyday example before technical vocabulary.
 - At SEF2 entry, a learner can have traced a teaching computer without ever writing Python. Check that the introduction explains how to run its first example.
+- SYS1 follows assessed SEF completion through SEF10. Build on C and POSIX practice. Explain the first machine trace without assuming prior assembly language, Rust or APP coursework. SYS2 introduces Rust.
+- In SYS, try each exercise on one Linux computer or VM as a regular user. Use disposable local data. A first example must work without privileged counters, a cluster, a paid service or a public network experiment. Name the target and distinguish predictions on paper from measurements.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route
@@ -59,7 +61,7 @@ Copy this table into the course's editorial review. Repeat the lesson rows as ne
 | Beginner check | First unexplained term or step, worked example inspected, practice and feedback available, or why these do not apply |
 | Access and rights | Checks run and results, unchecked conditions, terms, equipment, cost and equivalent free fallback with locator |
 | Limits and disposition | Model differences, specific gap, decision below, correction or next check and who will verify it |
-| Independent decision | Reviewer distinct from the author, date, exact revision examined, reasons and link to the decision in issue #18 |
+| Independent decision | Reviewer distinct from the author, date, exact revision examined, reasons and link to the decision in the program issue above |
 
 ### Decide for each lesson
 
@@ -72,7 +74,7 @@ Copy this table into the course's editorial review. Repeat the lesson rows as ne
 
 Reconcile the review with the exported lesson list. Count each lesson once under free start, course alone or gap. Count a lesson with only supplementary material as a gap unless the course itself suffices. List remaining limitations even where the first step works. A link count cannot establish coverage.
 
-A reviewer can approve a partial map with explicit later gaps. Verify each catalogue record and its lesson reference before publishing. Remove unchecked recommendations from the candidate and record what is missing. Keep the working draft available for review. For every SEF course the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
+A reviewer can approve a partial map with explicit later gaps. Verify each catalogue record and its lesson reference before publishing. Remove unchecked recommendations from the candidate and record what is missing. Keep the working draft available for review. For every SEF or SYS course the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
 
 ### Calibrate the review
 

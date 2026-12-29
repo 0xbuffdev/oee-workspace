@@ -78,7 +78,7 @@ Open **Curriculum**, choose **SEF1** and look for **Course resources** above the
 
 Already in a lesson? Under **Optional study resources**, choose **Preview draft readings for this lesson**. Use **Open lesson** to return.
 
-All eleven Foundations courses have drafts for curriculum 2026.12.1. The [reading plans](resources/README.md) still need independent review. Opening a preview leaves your files and progress alone. You can skip the readings and finish the course without buying a book.
+All eleven Foundations courses and [SYS1](resources/editorial/SYS-2026.12.1.md) have drafts for curriculum 2026.12.1. The [reading plans](resources/README.md) still need independent review. Opening a preview leaves your files and progress alone. You can skip the readings and finish the course without buying a book.
 
 ## Stop and come back later
 

@@ -1,0 +1,15 @@
+{
+  "id": "R522",
+  "kind": "article",
+  "title": "Brendan Gregg, Performance Analysis Methodology",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/methodology.html",
+    "notes": "Read the short method lists. Apply them to synthetic observations on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The article contrasts a prediction and test with unexamined benchmark results.",
+    "checkedOn": "2026-12-29"
+  }
+}

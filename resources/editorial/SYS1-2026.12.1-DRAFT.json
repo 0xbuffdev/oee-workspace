@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "e92736476fc1a58691061076871c7c12a47d1f86306698ee9771a0df79bdca6f",
+    "specification": "v0.2.0",
+    "course": "SYS1",
+    "path": "curriculum/SYS/SYS1.md"
+  },
+  "notes": "Optional SYS1 practice for independent review in #91. See SYS1-2026.12.1-REVIEW.md for access limits and course-only decisions.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Machine Contracts and Representation",
+      "coverage": "partial",
+      "gap": "Check the text route around the animation. RISC-V and i386 examples use different targets. A local layout needs its own ABI assumptions.",
+      "resources": [
+        {
+          "resource": "R496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Example: Arithmetic Instruction"
+            ]
+          },
+          "purpose": "Start here. The program counter holds the address of the next instruction to fetch. Start at byte 8. This instruction takes four bytes and goes straight on. Predict the next address, then check step 4 below the animation. Hexadecimal 0x0c means twelve.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From a teaching computer to a real ISA contract** — Start with a defined program and the SEF1 machine model, then inspect the observable registers, instruction effects and exceptions of one named real ISA. Explain why stored-program execution remains compatible with changing pipelines and memory hierarchies; identify one behavior that an ISA promises and one that depends on an implementation. Do not repeat gate construction or a survey of computer history."
+          },
+          "outcomeIds": [
+            "SYS1-O1"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R497",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EXAMPLES"
+            ]
+          },
+          "purpose": "Start here. Sketch the sample structure as byte boxes. The one-byte c starts at 4 and d starts at 8. Which three boxes are padding? Check the printed offsets and label the diagram Linux/i386.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Machine data and ABI-dependent layout** — Calculate integer widths, endian byte order, field offsets, padding and alignment for a declared target ABI, then check a defined-behavior C example with `sizeof` and `offsetof`. Contrast a valid numeric address calculation with a C pointer that cannot legally be dereferenced because of provenance or lifetime; reject signed-overflow and representation assumptions not justified by the selected language/target contract."
+          },
+          "outcomeIds": [
+            "SYS1-O3"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R188",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION and RETURN VALUE"
+            ]
+          },
+          "purpose": "Start here. Draw three boxes for your C code, its library wrapper and the kernel. Follow a typical failed call back through the wrapper. Circle the box that sets errno and check the return value seen by C.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Privilege transitions, exceptions and observation limits** — Trace a user call through a library wrapper and a syscall boundary, distinguishing a synchronous exception, external interrupt and normal function call. Compare what a disassembler, emulator trace and Linux userspace syscall trace can actually observe. Explain which mechanism must be investigated later in SYS10 rather than falsely inferring kernel implementation from a user trace."
+          },
+          "outcomeIds": [
+            "SYS1-O2"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R498",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.1 Instruction Set Architecture"
+            ]
+          },
+          "purpose": "Start here. Two processors run the same ordinary add instruction on identical inputs. One takes an extra cycle. Put the destination value and cycle count on opposite sides of the interface. Which difference could change the program result?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Architectural state versus hidden execution mechanisms** — Given two hypothetical implementations of the same ISA, predict which register/memory results must agree for a defined program and which cache, predictor or timing behavior may differ. Assign sample claims to C language, compiler, ABI, ISA, microarchitecture or OS authority, and correct an example that treats simulated or observed timing as a machine guarantee."
+          },
+          "outcomeIds": [
+            "SYS1-O2"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Compiled Code, ISA and ABI",
+      "coverage": "partial",
+      "gap": "Check each example against the chosen compiler and loader. The practice objects do not cover the required independent linking diagnosis.",
+      "resources": [
+        {
+          "resource": "R499",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Translate and Run a Program"
+            ]
+          },
+          "purpose": "Start here. Sketch the path from C to a running program. Place a source file, assembly text, an object file and an executable in order. Check which step joins two object files and stop before execution.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From C source to relocatable and linked machine code** — Follow one small defined C program through separate translation, inspecting defined and undefined symbols and a relevant relocation in an actual object before connecting the reference to its provider and the final linked machine code. Explain why source statements do not correspond one-to-one to instructions, how a linker resolves references and why ELF is a target-specific object format rather than a universal execution contract."
+          },
+          "outcomeIds": [
+            "SYS1-O1"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R500",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "-l library, link order example"
+            ]
+          },
+          "purpose": "Start here. Read the foo.o example. Suppose only the last object needs an archive member. Draw a single left-to-right scan. Where must you place the archive so that the unresolved name is already known? Check the explanation of search order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Archive and shared-library resolution** — Build a tiny reusable C function and its caller as separate objects. For example, predict that a function returning twice its input returns fourteen for seven before building; use `ar` for an archive and the compiler driver with target-appropriate position-independent code and shared-library options for a shared library. Explicitly select the archive for one build and the teaching shared library for the other. Predict which archive member or shared symbol supplies the reference, then inspect definitions, references and a relevant relocation (`nm`, `readelf` or equivalent). Compare final executable dependency metadata and the independently expected output. Distinguish build-time search from runtime loading and explain why linking the teaching library statically does not imply a wholly static executable."
+          },
+          "outcomeIds": [
+            "SYS1-O12"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R501",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symbol type letters T and U"
+            ]
+          },
+          "purpose": "Start here. Imagine that caller.o shows U bump and helper.o shows T bump. Decode both letters. Which file supplies the function? Predict what an ordinary final link of the caller alone would lack, then check the symbol key.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Link-time symbol failure and repair** — In a disposable local fixture, predict and reproduce an unresolved-symbol link failure by omitting the provider or introducing a controlled name mismatch. Inspect the actual diagnostic and symbol evidence, repair its cause and check the rebuilt result against an independently derived oracle."
+          },
+          "outcomeIds": [
+            "SYS1-O12"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dynamic string tokens, $ORIGIN"
+            ]
+          },
+          "purpose": "Start here. On paper place a program in demo/bin and its library in demo/lib. Expand $ORIGIN/../lib from the program directory. Check which directory the loader would search if you launched the program from elsewhere.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Runtime loader failure and recovery** — In the same fixture, make only the teaching shared library unavailable in its controlled runtime search location, distinguish the loader error from the earlier link error, restore the dependency and verify recovery. On Linux/ELF a unique library name and an executable-local search path (for example `$ORIGIN`) suffice; inspect dependency metadata and compare with the archive-linked variant. Do not change system-wide loader configuration."
+          },
+          "outcomeIds": [
+            "SYS1-O12"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Example: Arithmetic Instruction, steps 2 and 3"
+            ]
+          },
+          "purpose": "Start here. Read slli as a logical left shift. In a 32-bit register, a shift by 16 places moves the low four hexadecimal digits left by four digit positions. Try 0x00000002 first. Check your method against the x10 to x12 trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Instruction, register and control-flow tracing** — Starting from supplied register and memory state, derive effective addresses, operand sizes, branch destinations and observable state changes in real disassembly. Annotate a wrong-width operand or incorrectly interpreted branch as a negative case; check the trace against the selected ISA rather than guessing from source expressions."
+          },
+          "outcomeIds": [
+            "SYS1-O1"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 House-Sitting Analogy and 2.2 Fundamental Steps"
+            ]
+          },
+          "purpose": "Start here. A calls B and B calls C. Write each return address on a separate card. Put the newest on top. Follow the two returns and check which address B would lose if C overwrote its only copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Calling conventions and nested-stack state** — Trace nested calls, argument and return placement, stack alignment and caller/callee-preserved registers under one documented target ABI. Predict the consequence of a deliberate preservation/alignment violation. Compare one meaningful convention difference using a separately documented target; never splice two target ABIs into a single trace."
+          },
+          "outcomeIds": [
+            "SYS1-O1"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        },
+        {
+          "resource": "R504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "-O0, first paragraph"
+            ]
+          },
+          "purpose": "Start here. For unsigned x equal to 7, predict the value of x + 0. A compiler can omit the addition. Check why a missing add instruction alone cannot establish that a result changed. Compare the outputs before counting instructions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Optimization and observational equivalence** — Compare two compiler optimization settings using the same defined-behavior program, verified outputs and inspected disassembly. Account for inlining, removed work, changed branches or altered stack layout without assuming those are guaranteed optimizations. Explain how an invalid benchmark or undefined operation could make a purported speedup uninterpretable."
+          },
+          "outcomeIds": [
+            "SYS1-O8"
+          ],
+          "assessmentIds": [
+            "SYS1-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Pipelines and Quantitative Processor Models",
+      "coverage": "partial",
+      "gap": "Confirm the pipeline tables have usable text equivalents. Example penalties and execution widths belong to the stated models.",
+      "resources": [
+        {
+          "resource": "R505",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.1 Example 1 and 2 Stalling"
+            ]
+          },
+          "purpose": "Start here. Underline the register the add writes and the subtract reads. Draw an arrow from producer to consumer. Check the stall diagram for the first cycle when the consumer can use the value under this model.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Instruction dependencies and pipeline hazards** — Derive a dependency graph and critical path for a supplied instruction sequence, then count data/control stalls in an explicitly defined teaching pipeline. State stages, forwarding and branch resolution assumptions; correct a false hazard inferred solely from source order or a model that silently assumes ideal forwarding."
+          },
+          "outcomeIds": [
+            "SYS1-O4"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R506",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Approach 2: Assume branch not taken"
+            ]
+          },
+          "purpose": "Start here. Predict fall-through every time. For taken, taken, fall-through, mark the two wrong guesses. With a fixed two-cycle penalty each, how much extra time do they cost? Check why the wrong-path work is discarded.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Branch predictions and control cost** — Apply a stated one- or two-bit teaching predictor to a branch sequence, calculate predictions and penalties, and contrast predictable with varying input paths. Check an actual compiled C branch comparison to ensure the optimizing compiler has not eliminated the feature being studied; distinguish toy-model misses from real hardware events."
+          },
+          "outcomeIds": [
+            "SYS1-O4"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R507",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Transportation Analogy"
+            ]
+          },
+          "purpose": "Start here. Distinguish one passenger’s journey from passengers per hour. Now suppose six instructions finish in twelve cycles. Divide cycles by instructions and reverse the ratio. Check that the two rates multiply to one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Latency, throughput, CPI and IPC** — Calculate instruction latency, reciprocal throughput, cycle counts, CPI and IPC under explicit workload and clock assumptions. Contrast dependency-limited and throughput-limited cases and identify why CPU clock rate or retired instruction counts alone cannot establish elapsed performance or a universal micro-operation count."
+          },
+          "outcomeIds": [
+            "SYS1-O4"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Processing, paragraph beginning “If there’s an instruction stalled”"
+            ]
+          },
+          "purpose": "Start here. Draw two loads with known, separate addresses. Now make the second address depend on the first result. Mark which pair could overlap and check why a free execution unit alone cannot break the dependency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Memory-level and out-of-order overlap** — Trace dependent pointer-chasing loads against independent memory operations in a bounded schematic schedule. Distinguish overlap, speculative execution and in-order retirement as separate claims; explain a counterexample where apparent instruction parallelism cannot hide a serial data dependency."
+          },
+          "outcomeIds": [
+            "SYS1-O4"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R509",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4 Amdahl’s Law: Examples"
+            ]
+          },
+          "purpose": "Start here. Split ten seconds into six that stay fixed and four that can run twice as fast. Add the new times before dividing old time by new. Check whether even an infinitely fast second part could beat the six-second floor.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Quantitative speedup and model limitations** — Apply Amdahl's law to a declared accelerated fraction and check limiting cases; relate bottleneck reasoning to a simple pipeline or memory-bound model. Reject a reported end-to-end improvement when only a small microbenchmark or an unspecified instruction timeline was observed."
+          },
+          "outcomeIds": [
+            "SYS1-O7"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Cache Organization and Memory Locality",
+      "coverage": "partial",
+      "gap": "Check the bit diagrams and tables. Learners still need their own expected traces for the specified replacement and write policies.",
+      "resources": [
+        {
+          "resource": "R510",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Principle of Locality"
+            ]
+          },
+          "purpose": "Start here. Compare byte addresses 4, 5, 6 with 4, 20, 4. Circle the revisit and underline nearby addresses. Check which sequence illustrates temporal reuse and which illustrates spatial locality.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Locality from actual access sequences** — Generate and inspect address traces for scans, strides, reuse and pointer chasing. Predict temporal/spatial locality under a declared line size; identify how prefetching, cache capacity and compiler transformations could undermine a direct timing inference."
+          },
+          "outcomeIds": [
+            "SYS1-O5"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Tag, Index, and Offset"
+            ]
+          },
+          "purpose": "Start here. Use four-byte lines and two sets. Byte address 13 gives block 3 with one byte left over. Divide block 3 by two. Label the quotient as the tag and the remainder as the set. Rebuild 13 to check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cache geometry, mapping and misses** — Derive offset, set and tag for valid power-of-two geometry, verify total capacity with safe integer arithmetic and classify compulsory/conflict/capacity misses relative to a stated reference model. Compare direct-mapped, set-associative and fully associative traces rather than assigning a universal miss label without reference."
+          },
+          "outcomeIds": [
+            "SYS1-O5"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R512",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5 Replacement Policy"
+            ]
+          },
+          "purpose": "Start here. Give two cards A and B a slot each. Touch A again, then make room for C by discarding the least recently used card. Check which card loses its slot and what would change if hits never refreshed recency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Replacement, writes and state invariants** — Hand-trace hit recency, LRU victim selection, write allocation, dirty eviction and write-back versus write-through under separately declared policies. Explain why cache write-back is not persistent storage durability and detect an impossible counter or incorrect post-eviction state."
+          },
+          "outcomeIds": [
+            "SYS1-O5"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R513",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2 Average Memory Access Time"
+            ]
+          },
+          "purpose": "Start here. Every access takes two cycles to check. One in four adds twelve more cycles. Price four accesses separately and divide by four. Compare your mean with the formula using twelve as the extra penalty.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Hierarchy, latency and bandwidth bounds** — Work a declared single- or two-level average-memory-access-time estimate and an achievable-bandwidth lower bound. Distinguish latency hiding, prefetch traffic, private/shared caches and hierarchy organization from a serial simulator's simplified results; explain the assumptions that make overlap invalidate a simple AMAT calculation."
+          },
+          "outcomeIds": [
+            "SYS1-O7"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 Walkthrough"
+            ]
+          },
+          "purpose": "Start here. Cover the next row in the walkthrough. Before revealing it, write the incoming address, current tag and valid bit. Predict the result and updated tag. Compare just that row and fix the earliest difference before going on.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent oracle traces for later implementation** — Produce short expected per-access set/tag/LRU/dirty-state tables before writing a simulator. Include a cold start, repeated hit, conflict, associativity change and write policy negative case, so later correctness does not rely on the learner's own implementation output."
+          },
+          "outcomeIds": [
+            "SYS1-O10"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R514",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Example under Conflict misses, in detail"
+            ]
+          },
+          "purpose": "Start here. Two hot blocks keep displacing each other. Keep the number of slots fixed and allow either block to occupy either slot in a two-slot example. Which repeat misses disappear? Check whether placement alone explains the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Model boundary and causal diagnosis** — For one unexplained locality or simulated miss result, compare two hypotheses and select an address or policy change that discriminates them. State explicitly why a serial private-cache trace cannot establish coherence, speculative access or a particular physical processor's timing."
+          },
+          "outcomeIds": [
+            "SYS1-O7"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Virtual Translation, TLB and Protection",
+      "coverage": "partial",
+      "gap": "Check the PDF and diagrams with assistive technology. The examples omit parts of the course permission and invalidation contract.",
+      "resources": [
+        {
+          "resource": "R515",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Case I: Page Is In Memory"
+            ]
+          },
+          "purpose": "Start here. Take 16-byte pages. Virtual byte 35 is two whole pages plus three bytes. Map page 2 to frame 5. Rebuild the physical address and check that dividing it by 16 leaves the same remainder.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Virtual-address decomposition and page walks** — Compute virtual page numbers, page offsets, page-table indices and physical addresses from supplied page size, levels, entries and mappings. Distinguish a missing page mapping from a TLB miss and avoid inventing properties of Linux's actual page tables."
+          },
+          "outcomeIds": [
+            "SYS1-O6"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R516",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4 Address Translation with the TLB"
+            ]
+          },
+          "purpose": "Start here. A translation lookaside buffer remembers recent page mappings. Start empty and read two bytes in the same resident page. Mark the lookup that needs a page walk. Cross out the cached mapping and try the second byte again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TLB reuse, replacement and mapping changes** — Trace a declared TLB policy across hits, misses and address-space/mapping changes. Show why a changed mapping requires an appropriate invalidation in the teaching model; identify and correct an incorrectly reused stale translation without claiming a universal hardware policy."
+          },
+          "outcomeIds": [
+            "SYS1-O6"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R517",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.3 Write Protection Bit"
+            ]
+          },
+          "purpose": "Start here. Two processes can read a shared page. Mark the page read-only and predict the result of one load and one store. Check which request fails even though the page is present.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Protection, faults and OS responsibility** — Evaluate present, absent, read-only and user/supervisor cases using a specified permission table. Explain how demand faults or copy-on-write require an OS mapping decision and distinguish that decision from permission checks, cache misses and C pointer validity. Kernel implementation remains SYS10's responsibility."
+          },
+          "outcomeIds": [
+            "SYS1-O6"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R518",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3 Physically Indexed, Physically Tagged Caches"
+            ]
+          },
+          "purpose": "Start here. Two different virtual pages point to one physical frame. Choose offset 6 in both. Draw both translations before looking up the data. How many distinct physical byte addresses reach the cache? Check the lookup order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Composition of translation and data-cache state** — Specify whether a toy cache consumes virtual or translated physical addresses, and perform permission validation in a defined order. Demonstrate by trace why denied/absent accesses cannot increment a successful data-cache-access count or expose a fictional physical mapping."
+          },
+          "outcomeIds": [
+            "SYS1-O6"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        },
+        {
+          "resource": "R519",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "19.2 Example: Accessing An Array, pages 3 and 4"
+            ]
+          },
+          "purpose": "Start here. Start four bytes into a 16-byte page. Fit four-byte integers into the remaining twelve bytes. Mark the first element on the next page. Check Figure 19.2 and explain why a new page alone does not prove a fault.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Page footprints and independent fault oracles** — Compare access patterns with similar byte work but different page footprints, calculate predicted TLB/page events and test independently hand-derived invalidation and protection fixtures. State cache/prefetch and OS scheduling confounders that prevent attributing a timing change uniquely to TLB misses."
+          },
+          "outcomeIds": [
+            "SYS1-O6"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Reproducible Performance Investigation",
+      "coverage": "partial",
+      "gap": "Check timer availability and the statistics explanation. Learners must collect their own samples and explain uncertainty.",
+      "resources": [
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preventing Optimization"
+            ]
+          },
+          "purpose": "Start here. Suppose one loop discards its sum. Predict what you would see in the compiled code if the work vanished. Before comparing times, check both results for an empty input and a single 7. Read the warning about optimizing expressions and skip the C++ setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Falsifiable performance questions and correctness oracles** — Before measuring, write competing explanations for a real defined-behavior C workload and predict an observation that separates them. Confirm identical intended outputs on boundary inputs, inspect machine code to rule out eliminated work, and reject a hypothesis if the compared variants perform different work."
+          },
+          "outcomeIds": [
+            "SYS1-O8"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R208",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, CLOCK_MONOTONIC"
+            ]
+          },
+          "purpose": "Start here. Choose a clock for elapsed time. If two readings are 100 and 160 nanoseconds apart from a common origin, find the interval. Predict what back-to-back calls with no work might show and check whether equal readings are possible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Metrics, controls and environment** — Choose latency, throughput or bandwidth metrics with meaningful units and denominators, then specify compiler flags, target, OS, input sizes, warmups, timer and sampling conditions. Design a no-work timer control and sufficient workload size to reveal overhead; explain when CPU frequency, scheduling, caches or thermal changes threaten comparison."
+          },
+          "outcomeIds": [
+            "SYS1-O9"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Statistics: Reporting the Mean, Median and Standard Deviation"
+            ]
+          },
+          "purpose": "Start here. On paper sort 8, 10, 9, 8 and 25 milliseconds. Compare the middle value with the fastest and report the range as well. Check why one run could mislead you. Keep the slow trial visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repeated measurement and uncertainty** — Collect individual trial results, center, spread and relevant confounders rather than a best-time screenshot. State assumptions about independence and variability; explain how an observed difference may be too small or inconsistent to support a claimed speedup."
+          },
+          "outcomeIds": [
+            "SYS1-O9"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R521",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.8.3 Accuracy"
+            ]
+          },
+          "purpose": "Start here. A model counts one million user instructions. At two instructions per cycle and one billion cycles per second, estimate the ideal time. Check what the model omits about kernel activity before comparing your estimate with a wall clock.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Analytical bounds and optional hardware evidence** — Calculate a traffic, dependency, bandwidth, CPI/IPC, AMAT or Amdahl bound with declared parameters and compare it to actual observations. Where hardware counters are accessible, interpret counting scope, multiplexing and scaling; otherwise use free nonprivileged timers, disassembly and explicitly labeled synthetic models without pretending they observed physical misses."
+          },
+          "outcomeIds": [
+            "SYS1-O7"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scientific Method"
+            ]
+          },
+          "purpose": "Start here. Suppose the second of two variants always looks faster. Predict what reversing their order would show if warmup explains the result. Hold input and output checks fixed. Write an observation that would weaken your explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Discriminating interventions and bounded conclusions** — Vary one causal factor at a time in instruction/branch and locality/page-footprint comparisons; inspect negative or inconclusive results and propose a follow-up falsifier. Report claims, evidence, alternative explanations and limitations; do not extend a bounded microbenchmark to an unknown production workload."
+          },
+          "outcomeIds": [
+            "SYS1-O7"
+          ],
+          "assessmentIds": [
+            "SYS1-AS3"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passive Benchmarking Anti-Method"
+            ]
+          },
+          "purpose": "Start here. A chart shows one program finishing sooner but says nothing about its output. Find the missing check in the example workflow. Write one question that could invalidate the comparison before diagnosing the machine. Leave the unseen case for independent review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unfamiliar diagnostic reasoning** — Given a new timing or trace discrepancy, predict which observation would distinguish compiler removal, branch behavior, cache locality or translation effects. Justify an affordable intervention, revise the explanation when contradicted and separate a reasoned uncertainty from a verified diagnosis."
+          },
+          "outcomeIds": [
+            "SYS1-O11"
+          ],
+          "assessmentIds": [
+            "SYS1-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cache/TLB Simulator and Independent Defense",
+      "coverage": "partial",
+      "gap": "Review the course-only decisions against AS2 and AS4. Preserve independent traces and the unseen defense.",
+      "resources": [
+        {
+          "resource": "R512",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 Write Policy"
+            ]
+          },
+          "purpose": "Start here. Imagine a clean block that is already in the cache. Modify it under write-back and mark what is now out of date. Compare a later eviction with eviction of a clean block. Check the dirty-bit explanation before designing your own tests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Implement deterministic cache state** — Build set/tag lookup, LRU state updates, read/write behavior, dirty evictions and exact hit/miss/writeback accounting in a reproducible implementation. Trace state transitions for a small input and explain why the declared serial model does not simulate physical latency or coherence."
+          },
+          "outcomeIds": [
+            "SYS1-O5"
+          ],
+          "assessmentIds": [
+            "SYS1-AS2"
+          ]
+        }
+      ]
+    }
+  ]
+}

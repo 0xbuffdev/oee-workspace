@@ -1,0 +1,15 @@
+{
+  "id": "R512",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Fully Associative Cache",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/caches-ii/fully-associative/",
+    "notes": "Use the replacement and write examples separately. Check that the tables remain readable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples discuss recency, write policies and eviction.",
+    "checkedOn": "2026-12-29"
+  }
+}

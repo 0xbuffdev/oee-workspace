@@ -1,0 +1,15 @@
+{
+  "id": "R506",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Control Hazards",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/pipeline-hazards/control-hazards/",
+    "notes": "Trace the branch on paper using the stated pipeline."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The fall-through example explains why a wrong guess wastes work.",
+    "checkedOn": "2026-12-29"
+  }
+}

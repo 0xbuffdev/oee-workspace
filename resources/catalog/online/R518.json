@@ -1,0 +1,15 @@
+{
+  "id": "R518",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Putting It All Together, Virtual Memory and Caches",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/vm/memory-hierarchy-full/",
+    "notes": "Read the physical cache case. Restate each arrow in the diagram as a step."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The physical indexing example distinguishes translation from cache lookup.",
+    "checkedOn": "2026-12-29"
+  }
+}

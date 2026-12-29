@@ -1,0 +1,15 @@
+{
+  "id": "R503",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Procedure Calls",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/rv-procs/",
+    "notes": "Use the C call and house-sitting analogy. The register names are target specific."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example motivates saving state across calls.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -30,6 +30,14 @@ SHA = re.compile(r"[a-f0-9]{64}\Z")
 RELEASE = re.compile(r"[0-9]{4}\.(?:0[1-9]|1[0-2])\.[1-9][0-9]*\Z")
 
 
+def preview_paths(release: str) -> dict[str, str]:
+    """Public proposals shared by the installer and the read-only browser."""
+    if release != "2026.12.1":
+        return {}
+    courses = [f"SEF{n}" for n in range(1, 12)] + ["SYS1"]
+    return {code: f"resources/editorial/{code}-{release}-DRAFT.json" for code in courses}
+
+
 class Check:
     def __init__(self):
         self.errors: list[str] = []
@@ -288,9 +296,9 @@ def validate_map_shape(mapping, catalog, check, loc):
                     check.error(el, "link directly to the free source for a start")
             if type(number) is int:
                 lesson_numbers.add(number)
-        if reviewed and program == "SEF":
+        if reviewed and program in {"SEF", "SYS"}:
             if index == 1 and 1 not in starts:
-                check.error(ml, "the first SEF lesson needs a free start")
+                check.error(ml, f"the first {program} lesson needs a free start")
             if coverage == "mapped" and lesson_numbers - starts:
                 check.error(ml, "record lessons with only supplementary readings as partial")
         if coverage == "mapped" and not free_verified:

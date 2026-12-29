@@ -1,0 +1,15 @@
+{
+  "id": "R510",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Cache Terminology",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/caches-ii/",
+    "notes": "Read the two locality definitions and trace short sequences on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text distinguishes reuse of a location from access to nearby locations.",
+    "checkedOn": "2026-12-29"
+  }
+}

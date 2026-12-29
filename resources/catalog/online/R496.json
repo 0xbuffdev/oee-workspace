@@ -1,0 +1,15 @@
+{
+  "id": "R496",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, The Program Counter",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/rv-decision-making/",
+    "notes": "Use the numbered text below the animation. No emulator required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The arithmetic example follows both a destination register and the next instruction address.",
+    "checkedOn": "2026-12-29"
+  }
+}

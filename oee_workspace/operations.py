@@ -175,9 +175,10 @@ def topic_resources(code: str, identity: dict, module: int, lesson: int, *,
 
 def reading_preview_path(code: str, release: str) -> Path | None:
     """Look only in application data. A study folder cannot supply a proposal."""
-    if not re.fullmatch(r"SEF(?:[1-9]|1[01])", code) or not re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]+", release):
+    relative = load_reader().preview_paths(release).get(code)
+    if relative is None or (ROOT / "resources").is_symlink():
         return None
-    path = ROOT / "resources" / "editorial" / f"{code}-{release}-DRAFT.json"
+    path = ROOT / relative
     if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
         return None
     return path

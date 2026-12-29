@@ -1,0 +1,15 @@
+{
+  "id": "R514",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Cache Misses",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/caches-iii/",
+    "notes": "Use the conflict example and its address sequence."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The placement example shows how repeated accesses can still miss.",
+    "checkedOn": "2026-12-29"
+  }
+}

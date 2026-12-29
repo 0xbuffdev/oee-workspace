@@ -1,0 +1,15 @@
+{
+  "id": "R507",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 61C, Performance Metrics",
+  "access": {
+    "mode": "free",
+    "url": "https://notes.cs61c.org/content/pipeline/",
+    "notes": "Use the transport comparison in the text. No timing tools required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The worked comparison separates trip duration from passengers moved per unit time.",
+    "checkedOn": "2026-12-29"
+  }
+}

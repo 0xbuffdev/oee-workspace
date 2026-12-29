@@ -1,0 +1,15 @@
+{
+  "id": "R502",
+  "kind": "documentation",
+  "title": "Linux manual, ld.so(8)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man8/ld.so.8.html",
+    "notes": "Use the path example on paper. Leave installed libraries and environment settings alone."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The Linux manual explains the origin of a relative library lookup.",
+    "checkedOn": "2026-12-29"
+  }
+}

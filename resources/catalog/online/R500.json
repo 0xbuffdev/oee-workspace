@@ -1,0 +1,15 @@
+{
+  "id": "R500",
+  "kind": "documentation",
+  "title": "GCC, Link Options",
+  "access": {
+    "mode": "free",
+    "url": "https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html",
+    "notes": "Read the archive search example only. Local tools may follow other rules."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The GCC manual gives an ordered object and library example.",
+    "checkedOn": "2026-12-29"
+  }
+}

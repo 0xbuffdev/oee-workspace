@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-On a Foundations course page, choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+On a Foundations course page or the SYS1 page, choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -20,6 +20,8 @@ A **Partly free** source may offer one chapter or a companion site. Check the ac
 
 ## Reading plans and review status
 
+The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
+
 The [SEF review index](editorial/SEF-2026.12.1.md) lists draft readings, course passages and gaps for all eleven courses. Start with the [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md). Each course needs independent review in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before a separate activation change. No reading plan is active for this release. You can still study and record evidence without one.
 
 Use the [SEF1 course in curriculum 2026.12.1](https://github.com/0xbuffdev/open-engineering-education/blob/527dbe6a96fa407d493c369d218e06d7906bbc3d/curriculum/SEF/SEF1.md) for its 42 lessons and AS4 source requirements. [The comparison](../docs/OEE-UPSTREAM-DRIFT.md#sef1-release-comparison) explains the gaps. Use `notes/SEF/SEF1/resources.md` for your own reading notes after you [create the course folder](../docs/CLI-SETUP.md#create-course-folders).
@@ -30,7 +32,7 @@ For SEF1, *Nand to Tetris* teaches a 16-bit Hack computer while the OEE referenc
 
 ## Reviewing a resource map
 
-For Software Engineering Foundations, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
+For Foundations and Systems Engineering, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
 
 Every entry needs a [reading cue](editorial/SEF-BEGINNER-REVIEW.md#choose-the-shortest-useful-route) and an instruction, even in a draft. For example, write `Reference. Look up the two input columns in the truth table.` Workspace rejects an entry that leaves the reader to guess how to use it. Choose the cue when you review the passage.
 
