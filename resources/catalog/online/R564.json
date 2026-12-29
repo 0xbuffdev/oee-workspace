@@ -1,0 +1,15 @@
+{
+  "id": "R564",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Installation",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch01-01-installation.html",
+    "notes": "Use the Linux section. Check local policy before installing tools or a linker."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The version checks and troubleshooting steps separate setup failures from program errors.",
+    "checkedOn": "2026-12-29"
+  }
+}

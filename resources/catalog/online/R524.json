@@ -1,0 +1,15 @@
+{
+  "id": "R524",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Variables and Mutability",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+    "notes": "Use the first let binding or the shadowing example as directed. A compiler is optional for the paper trace."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples compare reassignment with a new binding under the same name.",
+    "checkedOn": "2026-12-29"
+  }
+}

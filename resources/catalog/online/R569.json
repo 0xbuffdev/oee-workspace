@@ -1,0 +1,15 @@
+{
+  "id": "R569",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Defining and Instantiating Structs",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch05-01-defining-structs.html",
+    "notes": "Use the named fields in the first two listings. Leave update syntax for later."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A declaration and an instance separate a record type from a particular value.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R580",
+  "kind": "documentation",
+  "title": "BufWriter in std::io",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/io/struct.BufWriter.html",
+    "notes": "Read the description and flush contract. Skip network examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The buffering description explains how a delayed error can go unreported on drop.",
+    "checkedOn": "2026-12-29"
+  }
+}

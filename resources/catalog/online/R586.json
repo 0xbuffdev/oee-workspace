@@ -1,0 +1,15 @@
+{
+  "id": "R586",
+  "kind": "documentation",
+  "title": "CStr::as_ptr in std::ffi",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.as_ptr",
+    "notes": "Paper review only. Never run the dangling pointer example or dereference an invalid pointer."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lifetime warning and corrected binding show why a borrowed pointer needs a live owner.",
+    "checkedOn": "2026-12-29"
+  }
+}

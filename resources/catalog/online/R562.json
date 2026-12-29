@@ -1,0 +1,15 @@
+{
+  "id": "R562",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Refactoring to Improve Modularity and Error Handling",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch12-03-improving-error-handling-and-modularity.html",
+    "notes": "Read the design checklist. The rest of the book project is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening checklist separates the command interface and reusable library logic.",
+    "checkedOn": "2026-12-29"
+  }
+}

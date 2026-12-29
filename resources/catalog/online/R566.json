@@ -1,0 +1,15 @@
+{
+  "id": "R566",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch03-03-how-functions-work.html",
+    "notes": "Trace the last expression before running the examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The returned expression and the compiler error expose the effect of a semicolon.",
+    "checkedOn": "2026-12-29"
+  }
+}

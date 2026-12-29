@@ -1,0 +1,15 @@
+{
+  "id": "R567",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Control Flow",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch03-05-control-flow.html",
+    "notes": "Stop before loops for the first exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The two branches of an if expression must produce compatible values.",
+    "checkedOn": "2026-12-29"
+  }
+}

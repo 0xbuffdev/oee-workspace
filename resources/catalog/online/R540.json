@@ -1,0 +1,15 @@
+{
+  "id": "R540",
+  "kind": "documentation",
+  "title": "Rust standard library, BufRead in std::io",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/io/trait.BufRead.html",
+    "notes": "Use the finite in-memory example. A live producer needs an independent byte limit."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The delimiter example shows the bytes retained when a separator or EOF ends a read.",
+    "checkedOn": "2026-12-29"
+  }
+}

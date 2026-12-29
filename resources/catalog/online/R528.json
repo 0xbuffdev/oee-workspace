@@ -1,0 +1,15 @@
+{
+  "id": "R528",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Processing a Series of Items with Iterators",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch13-02-iterators.html",
+    "notes": "Read the warning and the test output. Work with three integers on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Two listings compare a lazy map with collecting its results.",
+    "checkedOn": "2026-12-29"
+  }
+}

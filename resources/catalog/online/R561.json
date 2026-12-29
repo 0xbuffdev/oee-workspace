@@ -1,0 +1,15 @@
+{
+  "id": "R561",
+  "kind": "documentation",
+  "title": "Rust compiler error E0382, use after move",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/error_codes/E0382.html",
+    "notes": "Read the compiler example. No unsafe operations or native diagnostics needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first rejected example identifies use of a value after ownership moved.",
+    "checkedOn": "2026-12-29"
+  }
+}

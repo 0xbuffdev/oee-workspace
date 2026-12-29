@@ -1,0 +1,15 @@
+{
+  "id": "R541",
+  "kind": "documentation",
+  "title": "Rust standard library, std::os::unix::ffi",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/os/unix/ffi/index.html",
+    "notes": "Use a byte sequence on paper. Unix path handling differs from other platforms."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The Unix extension exposes a byte view of an operating system string.",
+    "checkedOn": "2026-12-29"
+  }
+}

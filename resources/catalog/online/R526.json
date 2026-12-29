@@ -1,0 +1,15 @@
+{
+  "id": "R526",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Packages and Crates",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html",
+    "notes": "Use the directory names in the text. Creating a package locally requires Cargo."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The Cargo package example distinguishes library and binary roots.",
+    "checkedOn": "2026-12-29"
+  }
+}

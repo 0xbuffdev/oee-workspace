@@ -1,0 +1,15 @@
+{
+  "id": "R572",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Paths for Referring to an Item in the Module Tree",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html",
+    "notes": "Trace the path in the example without creating a restaurant project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The private module and its public replacement distinguish visibility from location.",
+    "checkedOn": "2026-12-29"
+  }
+}

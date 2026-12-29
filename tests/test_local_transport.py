@@ -707,9 +707,51 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS2", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS10", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
+
+    def test_sys2_preview_scopes_reused_sources_and_preserves_independent_work(self):
+        before = {p.relative_to(self.root): p.read_bytes()
+                  for p in self.root.rglob("*") if p.is_file()}
+        self.assertIn('reading-review/SYS2"', self.get("course/SYS2")[2])
+        self.assertIn("Hello, World!", self.get("reading-review/SYS2")[2])
+        self.assertIn("Listing 1-1", self.get("reading-review/SYS2/1")[2])
+        for key, expected, excluded in (
+            ("1/1", "Listing 1-1", "Shadowing, first example"),
+            ("4/5", "Asynchronous callbacks", "FFI and unwinding"),
+            ("4/6", "FFI and unwinding", "Asynchronous callbacks"),
+            ("7/4", "return count at EOF", "Cursor example"),
+            ("7/6", "proofreading slips", "Interrupted and UnexpectedEof"),
+            ("8/3", "label printer", "env_clear"),
+        ):
+            with self.subTest(lesson=key):
+                status, _, page = self.get(f"reading-review/SYS2/{key}")
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", page)
+                self.assertIn("Start here", page)
+                self.assertIn(expected, page)
+                self.assertNotIn(excluded, page)
+                self.assertIn(f'topic/SYS2/{key}"', page)
+        page = self.get("reading-review/SYS2/1/3")[2]
+        self.assertEqual(page.count("Open reading:"), 1)
+        self.assertEqual(page.count("Open resource:"), 3)
+        for text in ("Defining and Instantiating Structs", "Enum Values",
+                     "Matches Are Exhaustive", "WebEvent and inspect"):
+            self.assertIn(text, page)
+            page = page.split(text, 1)[1]
+        for key in ("9/1", "9/3", "9/5"):
+            status, _, page = self.get(f"reading-review/SYS2/{key}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/SYS2")[0], 404)
+        topic = self.get("topic/SYS2/1/1")[2]
+        self.assertIn('reading-review/SYS2/1/1"', topic)
+        self.assertNotIn("Listing 1-1", topic)
+        after = {p.relative_to(self.root): p.read_bytes()
+                 for p in self.root.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
 
     def test_sef2_preview_matches_lesson_starts_and_course_only_topics(self):
         status, _, index = self.get("reading-review/SEF2")

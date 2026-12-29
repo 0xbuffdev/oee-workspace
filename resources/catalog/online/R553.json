@@ -1,0 +1,15 @@
+{
+  "id": "R553",
+  "kind": "documentation",
+  "title": "Rust standard library, OpenOptions in std::fs",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/fs/struct.OpenOptions.html",
+    "notes": "Check the documented result on paper. Never test overwrite behavior on personal data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The create_new example describes a single operation that fails on an existing path.",
+    "checkedOn": "2026-12-29"
+  }
+}

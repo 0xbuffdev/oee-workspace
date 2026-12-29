@@ -1,0 +1,15 @@
+{
+  "id": "R568",
+  "kind": "documentation",
+  "title": "TryFrom in std::convert",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/convert/trait.TryFrom.html",
+    "notes": "Use the checked integer conversion example only. Rust 2021 includes TryFrom in the prelude."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The conversion example contrasts losing information with reporting failure.",
+    "checkedOn": "2026-12-29"
+  }
+}

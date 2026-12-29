@@ -1,0 +1,15 @@
+{
+  "id": "R554",
+  "kind": "documentation",
+  "title": "Rust standard library, Command in std::process",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/process/struct.Command.html",
+    "notes": "Use the Unix rules and invented names. Inspect the descriptions without launching commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The builder documents literal arguments, executable search and inherited environment.",
+    "checkedOn": "2026-12-29"
+  }
+}

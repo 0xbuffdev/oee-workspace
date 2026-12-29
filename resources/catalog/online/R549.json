@@ -1,0 +1,15 @@
+{
+  "id": "R549",
+  "kind": "documentation",
+  "title": "Rust standard library, Read in std::io",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/io/trait.Read.html",
+    "notes": "Use small fixed buffers. A byte cap alone does not bound waiting time."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The read contract covers short transfers and the take adapter limits bytes read.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R584",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Transfer Data Between Threads with Message Passing",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch16-02-message-passing.html",
+    "notes": "Trace one message on paper. The introductory channel has no fixed queue bound."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The sender and receiver examples demonstrate a value changing hands.",
+    "checkedOn": "2026-12-29"
+  }
+}

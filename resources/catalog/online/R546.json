@@ -1,0 +1,15 @@
+{
+  "id": "R546",
+  "kind": "documentation",
+  "title": "Rust standard library, CString in std::ffi",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/ffi/struct.CString.html",
+    "notes": "Read the named contracts on paper. Never exercise invalid pointers or mismatched release operations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The constructor checks for interior zero bytes and supplies termination.",
+    "checkedOn": "2026-12-29"
+  }
+}

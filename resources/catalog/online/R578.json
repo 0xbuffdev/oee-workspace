@@ -1,0 +1,15 @@
+{
+  "id": "R578",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Unrecoverable Errors with panic!",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+    "notes": "Use the opening explanation only. No crash experiment is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The two panic strategies explain when stack cleanup can happen.",
+    "checkedOn": "2026-12-29"
+  }
+}

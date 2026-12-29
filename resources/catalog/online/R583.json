@@ -1,0 +1,15 @@
+{
+  "id": "R583",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Using Threads to Run Code Simultaneously",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch16-01-threads.html",
+    "notes": "Predict the possible orders. Printed interleavings can differ."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The join and move examples separate waiting for completion from transferring ownership.",
+    "checkedOn": "2026-12-29"
+  }
+}

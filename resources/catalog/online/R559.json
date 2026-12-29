@@ -1,0 +1,15 @@
+{
+  "id": "R559",
+  "kind": "documentation",
+  "title": "Rust standard library, ErrorKind in std::io",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/io/enum.ErrorKind.html",
+    "notes": "Read the two named variants. Skip experimental entries."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separate variants distinguish a retryable interruption from an incomplete fixed-size input.",
+    "checkedOn": "2026-12-29"
+  }
+}
