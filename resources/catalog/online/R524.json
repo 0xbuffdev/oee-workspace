@@ -1,0 +1,15 @@
+{
+  "id": "R524",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Variables and Mutability",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
+    "notes": "Read the compiler message alongside the corrected code. No online runner needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples compare reassignment with a new binding under the same name.",
+    "checkedOn": "2026-12-29"
+  }
+}

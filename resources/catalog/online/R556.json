@@ -1,0 +1,15 @@
+{
+  "id": "R556",
+  "kind": "documentation",
+  "title": "Rust standard library, Instant in std::time",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/time/struct.Instant.html",
+    "notes": "Use relative times on paper. Actual clock behavior depends on the platform."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example checks the ordering of two monotonic clock readings.",
+    "checkedOn": "2026-12-29"
+  }
+}

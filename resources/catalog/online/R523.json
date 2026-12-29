@@ -1,0 +1,15 @@
+{
+  "id": "R523",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Hello, World!",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch01-02-hello-world.html",
+    "notes": "Read the Linux commands and expected output on the page. To try them locally use stable Rust and a linker."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The first listing connects a source file to a compiler command and visible output.",
+    "checkedOn": "2026-12-29"
+  }
+}

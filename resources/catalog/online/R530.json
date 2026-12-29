@@ -1,0 +1,15 @@
+{
+  "id": "R530",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, What is Ownership?",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+    "notes": "Follow the variable names in the text if the heap diagrams are hard to read."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The assignment examples compare a moved String with a copied integer.",
+    "checkedOn": "2026-12-29"
+  }
+}

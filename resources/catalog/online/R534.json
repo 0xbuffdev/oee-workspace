@@ -1,0 +1,15 @@
+{
+  "id": "R534",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Running Code on Cleanup with the Drop Trait",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch15-03-drop.html",
+    "notes": "Read the log in the first example without installing a package."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The printed messages expose destruction order at the end of a scope.",
+    "checkedOn": "2026-12-29"
+  }
+}

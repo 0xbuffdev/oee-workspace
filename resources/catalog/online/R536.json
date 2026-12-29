@@ -1,0 +1,15 @@
+{
+  "id": "R536",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, RefCell<T> and the Interior Mutability Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch15-05-interior-mutability.html",
+    "notes": "Read the reported failure. No deliberate runtime failure is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The mock object example checks borrowing rules during execution.",
+    "checkedOn": "2026-12-29"
+  }
+}

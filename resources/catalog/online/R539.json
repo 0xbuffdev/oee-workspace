@@ -1,0 +1,15 @@
+{
+  "id": "R539",
+  "kind": "documentation",
+  "title": "Rust standard library, usize",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/primitive.usize.html#method.checked_add",
+    "notes": "Use checked_add only. The size of usize depends on the target."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The checked addition examples compare a representable sum with overflow.",
+    "checkedOn": "2026-12-29"
+  }
+}

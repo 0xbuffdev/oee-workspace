@@ -1,0 +1,15 @@
+{
+  "id": "R555",
+  "kind": "documentation",
+  "title": "Rust standard library, Child in std::process",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/process/struct.Child.html",
+    "notes": "Trace the lifecycle on paper. Skip the process-launch examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The warning and method descriptions distinguish dropping a handle, requesting termination and collecting status.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R531",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, References and Borrowing",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    "notes": "Use the rejected and corrected examples side by side. Diagnostic wording can vary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The compiler diagnostic marks two mutable borrows that overlap.",
+    "checkedOn": "2026-12-29"
+  }
+}

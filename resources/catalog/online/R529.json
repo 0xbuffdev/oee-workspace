@@ -1,0 +1,15 @@
+{
+  "id": "R529",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Test Organization",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch11-03-test-organization.html",
+    "notes": "Use the two file locations in the chapter. Cargo is needed only to run tests."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The adder example separates private tests from callers of a public library interface.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R538",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, The match Control Flow Construct",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch06-02-match.html",
+    "notes": "Use the Option example and its diagnostic in the chapter."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The missing match arm example shows how the compiler checks case coverage.",
+    "checkedOn": "2026-12-29"
+  }
+}

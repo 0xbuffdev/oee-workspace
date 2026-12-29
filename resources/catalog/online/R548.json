@@ -1,0 +1,15 @@
+{
+  "id": "R548",
+  "kind": "documentation",
+  "title": "Rust standard library, File in std::fs",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/fs/struct.File.html",
+    "notes": "Use the seek example on paper. Any local experiment should use a new disposable file."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The clone example demonstrates the shared file position.",
+    "checkedOn": "2026-12-29"
+  }
+}

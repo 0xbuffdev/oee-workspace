@@ -1,0 +1,15 @@
+{
+  "id": "R545",
+  "kind": "documentation",
+  "title": "Rust standard library, from_raw_parts in std::slice",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html",
+    "notes": "Inspect the written preconditions only. Do not construct invalid slices."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The safety list requires a valid range within one allocation.",
+    "checkedOn": "2026-12-29"
+  }
+}

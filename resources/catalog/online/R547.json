@@ -1,0 +1,15 @@
+{
+  "id": "R547",
+  "kind": "documentation",
+  "title": "FFI - The Rustonomicon",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/nomicon/ffi.html",
+    "notes": "Read the named paragraphs only. No native library, build script or foreign call is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The callback and unwinding sections describe obligations that outlive a call and depend on the ABI.",
+    "checkedOn": "2026-12-29"
+  }
+}

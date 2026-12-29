@@ -62,7 +62,9 @@ class InstallerTests(unittest.TestCase):
             previews = {name for name in names if "editorial/" in name}
             self.assertEqual(previews, {
                 f"app/resources/editorial/SEF{n}-2026.12.1-DRAFT.json" for n in range(1, 12)
-            } | {"app/resources/editorial/SYS1-2026.12.1-DRAFT.json"})
+            } | {
+                f"app/resources/editorial/SYS{n}-2026.12.1-DRAFT.json" for n in (1, 2)
+            })
             for name in previews:
                 proposal = json.loads(archive.read(name))
                 self.assertEqual(proposal["status"], "draft")

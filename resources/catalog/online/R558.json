@@ -1,0 +1,15 @@
+{
+  "id": "R558",
+  "kind": "documentation",
+  "title": "Rust standard library, sync_channel in std::sync::mpsc",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/mpsc/fn.sync_channel.html",
+    "notes": "Use a paper queue. Message count alone does not cap payload bytes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The bounded channel example describes the point where a sender must wait.",
+    "checkedOn": "2026-12-29"
+  }
+}

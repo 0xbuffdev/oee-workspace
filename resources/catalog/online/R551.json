@@ -1,0 +1,15 @@
+{
+  "id": "R551",
+  "kind": "documentation",
+  "title": "Rust standard library, Stdio in std::process",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/process/struct.Stdio.html",
+    "notes": "Draw the endpoints on paper. Do not run a blocking producer."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The page describes stream inheritance and a cyclic wait involving pipes.",
+    "checkedOn": "2026-12-29"
+  }
+}

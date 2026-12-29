@@ -1,0 +1,15 @@
+{
+  "id": "R543",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Unsafe Rust",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html",
+    "notes": "Read the opening explanation only. No unsafe code needs to run."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The chapter distinguishes extra operations inside unsafe blocks from rules that still apply.",
+    "checkedOn": "2026-12-29"
+  }
+}

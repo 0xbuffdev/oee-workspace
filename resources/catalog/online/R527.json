@@ -1,0 +1,15 @@
+{
+  "id": "R527",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Defining Shared Behavior with Traits",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
+    "notes": "Trace method signatures in the first two sections. No publishing or external crates needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Two different types provide the same summary operation.",
+    "checkedOn": "2026-12-29"
+  }
+}

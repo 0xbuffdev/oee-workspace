@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "4a2db6f009afa95ffcfdce563b6c21fc9f337a0df002f6fe73844d6965e63ca8",
+    "specification": "v0.2.0",
+    "course": "SYS2",
+    "path": "curriculum/SYS/SYS2.md"
+  },
+  "notes": "Optional SYS2 practice for review in #91. See SYS2-2026.12.1-REVIEW.md for the C comparison and course passages.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Rust Programs, Toolchains and Language Foundations",
+      "coverage": "partial",
+      "gap": "Check local stable Rust, Cargo and C11 setup. The first exercise uses only small positive integers. Larger values require separate conversion and overflow policies.",
+      "resources": [
+        {
+          "resource": "R523",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rust Program Basics, Listing 1-1"
+            ]
+          },
+          "purpose": "Start here. Find main in the first Rust program. Which command builds it and which runs it? Check the greeting. For the C sum 6u + 4u, try println!(\"{}\", 6u32 + 4u32) in place of the original print call. Keep the final semicolon and predict the output. The u32 suffix means an unsigned 32-bit integer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rust compiler contracts and the SEF boundary** — Compile a small, defined-behavior C calculation in Rust under a declared stable toolchain, target and edition. Identify what SEF already establishes about C and Unix interfaces, what Rust now adds, and which behavior depends on the language, compiler, library or platform. Record actual build identity without presenting one Rust version as universal."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R524",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shadowing, first example"
+            ]
+          },
+          "purpose": "Start here. Follow x from 5 through the next two let bindings. Write its value inside the braces and again after them. Compare the two printed lines. Which binding survived when the inner scope ended?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bindings, expressions and checked numeric decisions** — Translate a bounded C computation using let/mut, expressions, if/match, typed returns and checked conversions. Distinguish rebinding from mutation and test overflow, zero and invalid widths rather than assuming safe arithmetic removes input-validation duties."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R525",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "WebEvent and inspect"
+            ]
+          },
+          "purpose": "Start here. Compare PageLoad with Click. Draw an empty card for one and put x and y on the other. Match each to the branch in inspect that can read those fields. Which card can describe a position?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Structs, enums and explicit variants** — Represent a request, successful result and distinct failure categories with structs, enums and exhaustive pattern matching. Predict state-specific output for valid and invalid inputs, and identify where a supposedly impossible state was merely left unhandled."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R526",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Packages and Crates, Cargo.toml example"
+            ]
+          },
+          "purpose": "Start here. Sketch a package with Cargo.toml, src/main.rs and src/lib.rs. Circle each crate root and count the packages separately. Check where Cargo looks for library code that a second binary could reuse.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Crate boundaries, Cargo and repeatable builds** — Create a library/binary crate with purposeful public/private module interfaces, a manifest and reproducible build commands; distinguish a module, dependency, binary target and edition/feature choice. Explain the role and limits of Cargo.lock and --locked, including dependency availability."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R527",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Defining a Trait and Implementing a Trait on a Type"
+            ]
+          },
+          "purpose": "Start here. A trait names behavior several types can provide. Find the summary method on the two example types. Cover both bodies. From the signature alone, what can a caller ask for without knowing the fields?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Generics and traits as bounded contracts** — Implement one genuinely useful generic or trait-bounded operation and test it against two small implementations; justify which constraints belong in the interface and when a generic abstraction would obscure instead of simplify resource ownership."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R528",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Methods That Produce Other Iterators, Listings 13-14 and 13-15"
+            ]
+          },
+          "purpose": "Start here. Follow the three integers through map. Predict the new values before looking at the assertion. Compare the unused iterator with collect. Which line asks for the values and builds a new collection?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Iterators, closures and allocation behavior** — Trace a slice through a borrowed iterator and a capturing closure; compare laziness, early exit, collecting into a new buffer and a simple loop. Verify equivalent outputs and explicitly identify what can allocate, move or keep a borrow alive."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R529",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listings 11-12 and 11-13"
+            ]
+          },
+          "purpose": "Start here. Place one check beside a private helper and another in the tests directory. Compare which functions each test can call. Write the expected sum for two zeros before running either test. Would compiling alone check that sum?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Test design and reproducibility** — Separate unit/integration tests from compile checks, format checks and runtime behavior verification. Derive expected outcomes independently for normal, boundary and invalid cases, reproduce from a clean checkout and explain why a successful compile or local passing test is not a correctness proof."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Ownership, Borrowing, Lifetimes and Resource Invariants",
+      "coverage": "partial",
+      "gap": "Confirm that diagnostic excerpts and lifetime diagrams have a usable text route. Ordinary scope exit cannot establish fallible cleanup.",
+      "resources": [
+        {
+          "resource": "R530",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Variables and Data Interacting with Move, String assignment"
+            ]
+          },
+          "purpose": "Start here. Draw one owner label on a string buffer. Move the label from s1 to s2. Check the diagnostic for using s1 again, then repeat the assignment with an integer. Which assignment leaves two usable names?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Moves, Copy, Clone and unique resource ownership** — Trace assignment, argument passing and return for resource-owning and Copy values. Explain why Clone may perform a separate allocation or handle duplication and show a negative case where assuming a moved resource remains available would be invalid."
+          },
+          "outcomeIds": [
+            "SYS2-O2"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mutable References, two mutable references example"
+            ]
+          },
+          "purpose": "Start here. Mark the first borrow and its last use. Mark the second borrow on the same timeline. Predict which overlap the compiler rejects. Compare with the example that ends one borrow before the next begins.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Shared, exclusive and scoped borrows** — Trace immutable/mutable borrows, reborrowing and nonoverlapping scopes through branches and early returns. Diagnose genuine alias conflicts from compiler output and repair a rejected snippet by changing borrow scope or state, not by gratuitous cloning."
+          },
+          "outcomeIds": [
+            "SYS2-O2"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R532",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Other Slices, array example"
+            ]
+          },
+          "purpose": "Start here. Number the five array positions from zero. A range of 1..3 includes position 1 and stops before 3. Predict both elements and check the assertion. Which variable still owns the full array?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Slices and bounded collections** — Operate on Vec, String and byte slices with correct length/capacity and indexing behavior. Test empty, oversized and invalid-UTF-8 data; distinguish an owned buffer from a borrowed view and disclose allocation/resource limits not guaranteed by type checking."
+          },
+          "outcomeIds": [
+            "SYS2-O2"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R533",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "In Function Signatures, Listing 10-21"
+            ]
+          },
+          "purpose": "Start here. In longest, underline the same lifetime label on both inputs and the result. Suppose one input disappears at the end of an inner block. Mark the last place the caller can rely on the returned view when either input might win.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lifetime relationships and capture** — Derive a function returning a view into one input, then trace borrowing versus moving a value into a callback or iterator. Explain that lifetime annotations relate references but never extend an object's lifetime; use a compile-fail and corrected variant to reveal a misconception."
+          },
+          "outcomeIds": [
+            "SYS2-O2"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R534",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listing 15-14 and its output"
+            ]
+          },
+          "purpose": "Start here. List c and d in creation order. Cover the output and predict which cleanup message appears first at scope exit. Compare the log. Does a printed message tell you that a file write reached disk?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**RAII, Drop and fallible cleanup** — Draw a state/ownership trace across success, error and early return for buffers, files and process handles. Distinguish deterministic ordinary Drop from explicit fallible completion, child reaping and process-abort limitations; do not claim file close implies durability."
+          },
+          "outcomeIds": [
+            "SYS2-O4"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R535",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OwnedFd, opening description"
+            ]
+          },
+          "purpose": "Start here. Draw a file descriptor as a numbered ticket. Move its owner from one variable to another, then lend a view to a function. Mark the single owner responsible for closing it. Check what happens when that owner goes out of scope.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**OwnedFd, BorrowedFd and raw handle obligations** — Analyze ownership transfer and borrowing through the stable std::os::fd traits. Show why a forged or multiply-owned raw descriptor can violate safety, why duplicating an fd need not create an independent open-file description, and how to avoid executing unsafe ownership defects."
+          },
+          "outcomeIds": [
+            "SYS2-O4"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R536",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tracking Borrows at Runtime"
+            ]
+          },
+          "purpose": "Start here. Trace the two attempts to borrow the mock message list mutably. Circle the first borrow still in use. Compare the reported failure with lesson 2.2. At which point does each check happen?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Interior mutability and language-enforced limits** — Use Cell or RefCell only for a bounded single-thread design that needs it; predict a RefCell runtime borrow failure and contrast it with compile-time exclusion of invalid reference aliases. Distinguish these rules from cross-thread Send/Sync and atomic correctness, which SYS3 assesses."
+          },
+          "outcomeIds": [
+            "SYS2-O2"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Explicit States, Errors and Bounded Input",
+      "coverage": "partial",
+      "gap": "Check short input, byte limits and error categories independently. A delimiter example on fixed bytes needs further safeguards for a live stream.",
+      "resources": [
+        {
+          "resource": "R537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Matching on Different Errors, Listing 9-5"
+            ]
+          },
+          "purpose": "Start here. Trace a missing file through both matches without running the program. Then substitute a permission error. Where do the paths split? Check why treating every open failure as a missing file would lose information.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typed fallible APIs and error propagation** — Design Option/Result and a documented error type that distinguishes absence, malformed bytes, interrupted I/O and internal invariant failure. Propagate errors with ? while preserving recovery decisions and safe source context; test a counterexample where a generic error loses necessary state."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Matches Are Exhaustive"
+            ]
+          },
+          "purpose": "Start here. Find the missing case in the plus_one example. Now draw a table for an operation that can be pending or finished. Give each state a row for a finish request. Mark the repeat request invalid and check that both rows have a decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Impossible-state prevention and transition tables** — Model requested, running, exited, canceled and failed operations with enums and a transition table. Reject double completion, missing ownership and invalid retry transitions before integrating a real child process."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, Examples"
+            ]
+          },
+          "purpose": "Start here. Read the two near-maximum sums. Predict which returns None. Then give a buffer an eight-byte limit and add six and three. The sum fits the integer. Which separate budget check must still fail?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Checked quantities and resource budgets** — Convert untrusted counts and lengths through checked integer operations and explicit maxima before allocation, spawn or buffering. Test zero, negative-represented, huge and overflowing values; distinguish a declared policy limit from a Rust allocation guarantee."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "read_until, Cursor example"
+            ]
+          },
+          "purpose": "Start here. Split the example input just before the hyphen. Rejoin the pieces on paper and count the bytes through the separator. Check whether the separator appears in the first result. Where would you stop if it never arrived and only eight bytes were allowed?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Byte framing and incremental parsing** — Define a bounded byte protocol with length or delimiter, EOF and invalid-prefix rules, then parse partial records without treating bytes as UTF-8 by default. Check malformed lengths, truncation, empty messages and incremental completion against independent expected outputs."
+          },
+          "outcomeIds": [
+            "SYS2-O11"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R541",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OsStrExt, as_bytes"
+            ]
+          },
+          "purpose": "Start here. Follow the example from an operating system string back to bytes. Imagine a Unix name ending in byte 255. Keep its bytes in one column and an escaped display in another. Which column can preserve exact identity if a display replaces invalid text?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Unix argument and path identity; safe diagnostics** — Use OsStr/OsString for non-UTF-8 Unix paths and arguments, keeping display escaping separate from identity and authorization. Specify concise error/exit classifications while redacting secrets and untrusted terminal control sequences."
+          },
+          "outcomeIds": [
+            "SYS2-O11"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, test_writes_bytes"
+            ]
+          },
+          "purpose": "Start here. Find where an in-memory buffer replaces a file. For a parser expecting three bytes, draw inputs containing two, three and four. Predict which lacks a byte and which has one left over. What additional test double would you need to simulate an interrupted read?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent parser and failure tests** — Exercise a parser and fallible adapter through independently prepared normal, boundary, interrupted, partial and invalid cases; use a controlled fault seam rather than assuming the real OS will fail on command. Explain why the tests support specific behaviors but not every resource-safety claim."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "C/Rust Safety and FFI Contracts",
+      "coverage": "partial",
+      "gap": "Review on paper. Verify layout against the selected ABI and account for ownership and unwinding before trusting a boundary.",
+      "resources": [
+        {
+          "resource": "R543",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Performing Unsafe Superpowers, opening list"
+            ]
+          },
+          "purpose": "Start here. Suppose both a C function and a safe Rust function return the larger input when the caller wants the smaller. Pick two unequal numbers that expose the mistake. Check which operations require unsafe and why the wrong comparison can still compile.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**C and Rust correctness promises** — Contrast a documented defined-behavior C11 operation with safe Rust, separating compile-time alias/lifetime guarantees from logic, protocol, security and availability obligations. Identify implementation-defined ABI/OS assumptions and reject a comparison based on undefined C output."
+          },
+          "outcomeIds": [
+            "SYS2-O5"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R544",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "#[repr(C)] Structs, layout algorithm"
+            ]
+          },
+          "purpose": "Start here. Reuse the SYS1 byte boxes. Assume a one-byte field followed by a four-byte field aligned to four, with struct alignment four. Mark the first permitted start for the second field and check the final size. Keep the calling convention as a separate question.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**FFI representations and calling contracts** — Derive a named-target #[repr(C)] layout against a C struct and identify field types that cannot simply cross the boundary. Distinguish C ABI/calling conventions from size coincidence and verify an independently documented layout/oracle."
+          },
+          "outcomeIds": [
+            "SYS2-O9"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R545",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Safety, single allocation requirement"
+            ]
+          },
+          "purpose": "Start here. Draw two separately allocated two-byte regions next to each other. Can one slice span all four bytes just because the addresses line up? Find the condition that decides this before considering alignment. Stop at the written rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Raw pointers, aliasing and unsafe invariants** — Inspect a small unsafe/FFI wrapper without executing undefined behavior; write its validity, alignment, provenance, alias and lifetime preconditions and identify how an invalid safe-wrapper promise would expose a caller to unsoundness."
+          },
+          "outcomeIds": [
+            "SYS2-O9"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R546",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CString::new, constructor contract"
+            ]
+          },
+          "purpose": "Start here. Compare byte sequences [65, 66] and [65, 0, 66]. A C string ends at its first zero byte. Predict which input the constructor rejects and which gets a trailing zero. Check the error description before considering pointer ownership.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Foreign strings, buffers and allocation ownership** — Compare CString/CStr NUL-terminated contracts with byte-slice length contracts. Specify which side allocates, borrows, retains and deallocates a buffer; reject embedded-NUL confusion, allocator mismatches and use-after-free through state diagrams or supplied diagnostics."
+          },
+          "outcomeIds": [
+            "SYS2-O9"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R547",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Asynchronous callbacks, final paragraph"
+            ]
+          },
+          "purpose": "Start here. A library keeps a way to call your function later. Draw registration, a call and destruction of the object the callback uses. Insert one late call after destruction. What guarantee must the library give before the object can be released?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Callbacks and retained foreign state** — Analyze a callback and user-data pointer retained after a call, including ownership, reentrancy and when destruction is permitted. Identify a trace where an initially valid Rust borrow becomes invalid through foreign retention and provide a bounded refusal or corrected contract."
+          },
+          "outcomeIds": [
+            "SYS2-O9"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R547",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "FFI and unwinding, opening paragraphs"
+            ]
+          },
+          "purpose": "Start here. On paper draw a Rust call into a foreign function. Label one boundary C and another C-unwind. Which one permits unwinding across it? Check how a Rust panic and a foreign exception differ at a boundary that forbids unwinding. Skip the code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unwinding and boundary failure diagnosis** — Differentiate panic strategies, foreign exceptions and an explicitly permitted C-unwind ABI from a non-unwinding C boundary. For a supplied FFI fault, locate the breached invariant and justify a safe interface or recovery boundary without claiming all cross-language unwinding is categorically forbidden."
+          },
+          "outcomeIds": [
+            "SYS2-O9"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Files, Descriptors and Portable Unix Resource Policies",
+      "coverage": "partial",
+      "gap": "Keep Unix examples local. Check the selected filesystem and Linux version before making claims about persistence or path resolution.",
+      "resources": [
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "try_clone, second example"
+            ]
+          },
+          "purpose": "Start here. Two handles share a file position. Mark the position before and after the example seeks through the original. Which byte does the copy read next? Check the assertion and explain why two owners can still share a cursor.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Descriptor identity and Rust ownership** — Apply SEF7's descriptor/open-file-description model to Rust File, OwnedFd, BorrowedFd and try_clone/dup-like operations. Show who owns each handle, what can be inherited and why an fd number alone is not a lifetime guarantee."
+          },
+          "outcomeIds": [
+            "SYS2-O8"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "read, return value and Errors"
+            ]
+          },
+          "purpose": "Start here. Ask for five bytes and receive two. Cross out only the bytes delivered. How many are still needed? Check why a short read alone cannot establish end of input. Contrast that result with an interrupted read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Partial I/O and buffering contracts** — Implement bounded std::io reads and writes with partial, EOF and interrupted/error outcomes. Compare BufReader/BufWriter with kernel I/O, verifying what has actually been flushed and explaining why a single read/write need not transfer the full request."
+          },
+          "outcomeIds": [
+            "SYS2-O4"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, directory entry paragraph"
+            ]
+          },
+          "purpose": "Start here. Draw two boxes for the contents of a new file and its name in the directory. Mark which box a successful file sync covers. Check the separate step the Linux manual describes for the directory. Keep the claim local to this example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Fallible completion versus crash durability** — Distinguish dropping a File, user-space flush, explicit file synchronization and directory metadata persistence where applicable. Demonstrate an injected sync/close failure policy and state clearly that SYS5—not SYS2—owns engine-level ordering and crash recovery."
+          },
+          "outcomeIds": [
+            "SYS2-O8"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R551",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "inherit, opening description"
+            ]
+          },
+          "purpose": "Start here. Draw a parent with its output attached to a terminal. Follow one output byte if the child inherits that stream. Now replace the output with a pipe. Which process must keep the read end and which extra write end could delay end of input?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Descriptor inheritance and child stdio policy** — Trace which owned handles become child stdin/stdout/stderr and which remain in the parent, including inheritance/close-on-exec assumptions. Identify how an unintentionally retained pipe writer can prevent EOF without claiming std abstracts away every Linux descriptor rule."
+          },
+          "outcomeIds": [
+            "SYS2-O6"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R552",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RESOLVE_BENEATH, opening paragraph"
+            ]
+          },
+          "purpose": "Start here. Draw a project folder and a sibling folder. Mark which targets lie below the selected directory. Check what the Linux lookup rule does if resolution leaves that directory. Why might a separate earlier check see a different file?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Path authority, races and Linux-specific defenses** — Threat-model symlinks, path components, current directory and canonicalize-then-open races within owned fixtures. Explain the conceptual role of directory-relative APIs and optional Linux openat2, while refusing to promise general hostile-path confinement from lexical checks."
+          },
+          "outcomeIds": [
+            "SYS2-O14"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R553",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "create_new, first three paragraphs"
+            ]
+          },
+          "purpose": "Start here. Two writers each want to create the same missing file. Give the first one a successful creation. Predict the second result while the file still exists. Check which step protects the existing bytes and what happens if the first writer later fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Safe file publication and failure evidence** — Compare create-new and overwrite under missing, denied, partial-write or injected disk-full cases. Specify how prior output and temporary owned files are protected, and record the OS/target assumptions necessary to interpret the observed failure."
+          },
+          "outcomeIds": [
+            "SYS2-O4"
+          ],
+          "assessmentIds": [
+            "SYS2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Process Execution, Ownership and Lifecycle States",
+      "coverage": "partial",
+      "gap": "Check all exit paths for directly owned children. A request to stop a process leaves a separate duty to collect its status.",
+      "resources": [
+        {
+          "resource": "R554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "arg, literal argument example"
+            ]
+          },
+          "purpose": "Start here. Draw a box for the authorized executable and one box per argument. Add a single argument named blue card. How many boxes does the two-word value occupy? Check the Unix rule and explain why choosing a trusted executable is a separate decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Executable, arguments and environment policy** — Configure Command with an explicitly authorized executable and separate OsString arguments, a controlled working directory and minimal environment. Show that Command is not a shell, but PATH resolution, inherited variables and executable selection still require policy."
+          },
+          "outcomeIds": [
+            "SYS2-O8"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R555",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Warning, waiting for a child"
+            ]
+          },
+          "purpose": "Start here. Make two rows. In one, starting a missing program fails. In the other, a child runs and exits with code 3. Mark which row has a child handle. Check why discarding that handle cannot take the place of collecting its status.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Spawn, exit and direct-child ownership** — Differentiate spawn failure from nonzero/signal exit, and use Child/ExitStatus to trace every directly owned child from creation to wait/reap. Reject a lifecycle that drops Child without reaping or assumes PID identity is permanently unique."
+          },
+          "outcomeIds": [
+            "SYS2-O6"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R173",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, first two paragraphs"
+            ]
+          },
+          "purpose": "Start here. Draw A starting B and B starting C. While all parent links remain intact, circle the direct child whose status A normally collects. Check which relationship the manual names. Could that one status tell you whether C still holds a pipe open?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Process-tree and descriptor scope** — Distinguish a direct Child from descendants and inherited stream endpoints; identify which cleanup the Rust standard process API can establish and what descendant/group containment would require platform-specific mechanisms not mandated here."
+          },
+          "outcomeIds": [
+            "SYS2-O6"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_duration_since, Examples"
+            ]
+          },
+          "purpose": "Start here. On one clock mark the start at 0 ms and a deadline at 8 ms. At 5 ms, which subtraction gives the three milliseconds remaining? Reverse its inputs and compare with the example. Decide what to check again when a timer wakes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Monotonic time and cancellation conditions** — Specify Instant-based deadlines, polling/notification and bounded scheduling assumptions for a child state machine. Analyze race cases where natural exit and cancellation coincide; do not promise guaranteed wall-clock completion during arbitrary host overload."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R555",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "kill and wait, method descriptions"
+            ]
+          },
+          "purpose": "Start here. A child finishes just before its parent requests termination. Read the already-exited case. Does success from kill tell you what ended the child? Underline the call that returns the exit status. Skip the launch examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Termination, signals and cleanup** — Derive a controlled request-to-terminate, force-kill and wait/reap sequence for a direct child, with status and error handling for repeated attempts. Distinguish forceful Child::kill from graceful SIGTERM and optional process-group signaling; compare safe signal-policy claims with SEF7 without re-teaching handlers."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R557",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "success and code"
+            ]
+          },
+          "purpose": "Start here. Predict the two method results for exit code 0, exit code 3 and termination by a Unix signal. Which two cases both report failure yet differ in whether a code exists? Keep a failed launch outside this table.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Lifecycle oracle and negative states** — Write an independently expected transition ledger for successful spawn, missing executable, nonzero exit, timeout, cancel and already-reaped/error cases. Link public result/error values to actual observed transitions and flag an impossible double-wait or unowned child."
+          },
+          "outcomeIds": [
+            "SYS2-O3"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Bounded Child I/O, IPC and Failure Recovery",
+      "coverage": "partial",
+      "gap": "Check the course requirements for simultaneous streams, aggregate limits and cleanup. Single-stream examples cannot show that a complete supervisor is bounded.",
+      "resources": [
+        {
+          "resource": "R551",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "piped, warning after the examples"
+            ]
+          },
+          "purpose": "Start here. On paper fill the input pipe while the child fills its output pipe. Draw an arrow from each blocked writer to the reader it needs. Trace the cycle. Check why waiting for exit before reading both outputs can leave everyone waiting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pipes, EOF and cyclic waiting** — Trace a finite-pipe schedule where a parent writes stdin or waits while a child blocks on full stdout/stderr. Show the necessary closure/EOF transitions and predict a deadlock before choosing the supervisor's I/O strategy."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R558",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Bounded channel description, buffer size"
+            ]
+          },
+          "purpose": "Start here. Draw one queue slot shared by two producers. Fill it and pause the receiver. Which send has to wait? Check what permits it to continue. Now double the number of bytes in each message. Did the queue length change?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Concurrent stream handling with bounded helpers** — Teach sufficient safe std-thread and channel ownership to write bounded child stdin and drain both outputs without cyclic blocking. Specify a finite helper/thread budget and join/error policy, leaving atomic-order, lock-free and generalized concurrency proofs to SYS3."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "take, first example"
+            ]
+          },
+          "purpose": "Start here. Give a reader a five-byte limit and a seven-byte input. Which bytes can pass through the adapter? Check what the next read reports. Sketch a separate budget shared by two readers and explain why two independent limits alone may exceed it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Streaming resource ceilings** — Enforce maximum stdin/frame bytes, per-stream output capture and aggregate memory across all live children during acquisition, not after collection. Prove with a flood fixture why wait_with_output or post-hoc truncation fails a hard memory bound."
+          },
+          "outcomeIds": [
+            "SYS2-O4"
+          ],
+          "assessmentIds": [
+            "SYS2-AS4"
+          ]
+        },
+        {
+          "resource": "R540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "read_until, return count at EOF"
+            ]
+          },
+          "purpose": "Start here. Use a three-byte stream containing A, a hyphen and B. Require a hyphen to finish each frame. Predict the two nonempty reads and the next empty read. Which nonempty result still lacks a complete frame? Compare the counts with the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Frame extraction under partial I/O** — Apply M3's parser incrementally to child-generated bytes and an explicitly specified maximum frame, rather than teaching framing afresh. Distinguish malformed payload, partial data, early EOF, interrupted write and broken pipe through typed outcomes and an independent test."
+          },
+          "outcomeIds": [
+            "SYS2-O11"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R176",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, end-of-file on the read end"
+            ]
+          },
+          "purpose": "Start here. Draw two copies of the same pipe writer and an empty pipe. Cross out the first writer when its child exits. Can the reader observe end of file yet? Cross out the last copy and check the condition in the manual.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cancellation, open endpoints and reaping** — Coordinate deadline expiry, stream closure, direct-child termination, helper completion and wait/reap across success and partial failure. Explain the unavoidable limits of local process control, including descendants that retain pipe endpoints or a helper that cannot be joined promptly."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        },
+        {
+          "resource": "R559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Interrupted and UnexpectedEof"
+            ]
+          },
+          "purpose": "Start here. A helper expects four bytes. Compare a temporary interruption with a stream that ends after two bytes. Mark which condition can normally be retried. Check the two definitions and write the expected observation before injecting either fault.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault fixtures and observable cleanup** — Test immediate exit, output flood, backpressure, malformed frame, failure to spawn, short read/write and timeout with owned local fixtures. Record independent expected status, limited diagnostic fields and repeatable evidence of directly owned child cleanup; do not claim finite tests prove all races absent."
+          },
+          "outcomeIds": [
+            "SYS2-O7"
+          ],
+          "assessmentIds": [
+            "SYS2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Independent C/Rust Verification and Resource Trust",
+      "coverage": "partial",
+      "gap": "Check independent predictions against both implementations. Review the full boundary contract separately from individual compiler diagnostics.",
+      "resources": [
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listings 11-1 and 11-2"
+            ]
+          },
+          "purpose": "Start here. Cover the expected value in the addition test. Compute it by hand before reading the assertion. Make a fresh row with one zero input. Use the same expected column for both languages. Could agreement alone reveal that both used the wrong rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent C/Rust equivalence** — Before attributing a result to language safety, prepare one shared bounded-byte or resource-operation oracle for C and Rust; execute normal, boundary and invalid fixtures against both and document any actual specified semantic differences."
+          },
+          "outcomeIds": [
+            "SYS2-O5"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R561",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First MyStruct example"
+            ]
+          },
+          "purpose": "Start here. Mark the line where ownership moves from x to y and the next use of x. Check the rejection. Compare with a defined C copy of a struct containing only an unsigned integer. Would the same check catch a perfectly legal but incorrect calculation?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Controlled defects and what Rust does not prove** — Investigate a reproducible defined C resource mistake, an safely isolated or supplied sanitizer case where appropriate, and a corresponding borrow-checker rejection if applicable. Separately reproduce a safe Rust logic, bounds or process-policy failure; distinguish evidence of memory-safety restrictions from overall utility correctness."
+          },
+          "outcomeIds": [
+            "SYS2-O10"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        },
+        {
+          "resource": "R554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "env_clear, first two paragraphs"
+            ]
+          },
+          "purpose": "Start here. Imagine the parent has two invented variables, LABEL and COLOR. Add SIZE to a command, clear the environment and then add only LABEL. Predict which of the three reaches the child. Check the distinction between inherited and explicitly added values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Executable/path trust and assessment provenance** — Audit the real utility's selected executable, args, inherited environment, path handling, output disclosure and resource limits through safe malicious-fixture cases. Record toolchain, OS, test oracles and claim limits; classify each guarantee as Rust, C, library, ABI, POSIX, Linux or environment-specific."
+          },
+          "outcomeIds": [
+            "SYS2-O14"
+          ],
+          "assessmentIds": [
+            "SYS2-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Cumulative Rust Utility and Engineering Defense",
+      "coverage": "partial",
+      "gap": "Review the same integrated utility across failure cases. Preserve fresh inputs for the independent defense.",
+      "resources": [
+        {
+          "resource": "R562",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separating Concerns in Binary Projects, opening checklist"
+            ]
+          },
+          "purpose": "Start here. Imagine a small tool that reads a color name and prints a label. Sort argument handling, label selection and reporting between main and a library. Which decision can you test without a terminal? Compare the checklist, then return to your own module boundaries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrate earlier modules, not duplicate projects** — Re-use AS1's bounded/error components and AS3's supervised-child engine in a clearly separated CLI, parser, process adapter, limits and reporting implementation. Verify ownership and failure-propagation boundaries instead of submitting an unrelated second supervisor."
+          },
+          "outcomeIds": [
+            "SYS2-O12"
+          ],
+          "assessmentIds": [
+            "SYS2-AS4"
+          ]
+        },
+        {
+          "resource": "R563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "--locked and --offline"
+            ]
+          },
+          "purpose": "Start here. A fresh checkout has a lockfile but lacks a cached dependency. Which option checks dependency resolution and which prevents a download? Check why a locked build may still need a connection. Record what a second operator would need locally.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Clean reproduction and operator handoff** — Demonstrate a fresh checkout with pinned/declared toolchain and freely accessible dependencies; publish concise runbook commands, bounded fixtures, exit-code behavior, diagnostic redaction and realistic portability/authority limitations."
+          },
+          "outcomeIds": [
+            "SYS2-O1"
+          ],
+          "assessmentIds": [
+            "SYS2-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}
