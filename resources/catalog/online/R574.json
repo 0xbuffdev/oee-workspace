@@ -1,0 +1,15 @@
+{
+  "id": "R574",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Closures",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch13-01-closures.html",
+    "notes": "Use the short function comparisons or the named capture examples. No extra crate is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The function comparison and capture examples explain how a closure gets its inputs.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R565",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Data Types",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+    "notes": "Use the integer table for fixed widths. Check the target for pointer-sized types."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Integer ranges and signedness explain which inputs can be represented.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -5,7 +5,7 @@
   "access": {
     "mode": "free",
     "url": "https://doc.rust-lang.org/std/process/struct.Command.html",
-    "notes": "Inspect the Unix rules only. Use fictitious names and values without inspecting your environment."
+    "notes": "Use the Unix rules and invented names. Inspect the descriptions without launching commands."
   },
   "verification": {
     "status": "review-needed",

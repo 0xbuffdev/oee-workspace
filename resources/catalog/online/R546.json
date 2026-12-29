@@ -5,7 +5,7 @@
   "access": {
     "mode": "free",
     "url": "https://doc.rust-lang.org/std/ffi/struct.CString.html",
-    "notes": "Use the safe constructor description. Skip the raw pointer examples."
+    "notes": "Read the named contracts on paper. Never exercise invalid pointers or mismatched release operations."
   },
   "verification": {
     "status": "review-needed",

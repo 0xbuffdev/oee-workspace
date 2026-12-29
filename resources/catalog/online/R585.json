@@ -1,0 +1,15 @@
+{
+  "id": "R585",
+  "kind": "documentation",
+  "title": "Iterator::any in std::iter",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.any",
+    "notes": "Use the stable any examples. The predicate can stop early."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The short-circuit example distinguishes a summary decision from collecting every result.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R575",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Storing Lists of Values with Vectors",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch08-01-vectors.html",
+    "notes": "Use small vectors and inspect the borrowing diagnostic on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The push example explains why a view into a growing vector can become invalid.",
+    "checkedOn": "2026-12-29"
+  }
+}

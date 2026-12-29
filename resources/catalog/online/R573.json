@@ -1,0 +1,15 @@
+{
+  "id": "R573",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Methods",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch05-03-method-syntax.html",
+    "notes": "Read the Rectangle example. The temporary shared view is revisited in module 2."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Method syntax relates the receiver to the value used at the call site.",
+    "checkedOn": "2026-12-29"
+  }
+}

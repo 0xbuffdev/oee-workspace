@@ -722,6 +722,8 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             ("4/5", "Asynchronous callbacks", "FFI and unwinding"),
             ("4/6", "FFI and unwinding", "Asynchronous callbacks"),
             ("7/4", "return count at EOF", "Cursor example"),
+            ("7/6", "proofreading slips", "Interrupted and UnexpectedEof"),
+            ("8/3", "label printer", "env_clear"),
         ):
             with self.subTest(lesson=key):
                 status, _, page = self.get(f"reading-review/SYS2/{key}")
@@ -731,7 +733,14 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
                 self.assertIn(expected, page)
                 self.assertNotIn(excluded, page)
                 self.assertIn(f'topic/SYS2/{key}"', page)
-        for key in ("7/6", "8/3", "9/1", "9/3", "9/5"):
+        page = self.get("reading-review/SYS2/1/3")[2]
+        self.assertEqual(page.count("Open reading:"), 1)
+        self.assertEqual(page.count("Open resource:"), 3)
+        for text in ("Defining and Instantiating Structs", "Enum Values",
+                     "Matches Are Exhaustive", "WebEvent and inspect"):
+            self.assertIn(text, page)
+            page = page.split(text, 1)[1]
+        for key in ("9/1", "9/3", "9/5"):
             status, _, page = self.get(f"reading-review/SYS2/{key}")
             self.assertEqual(status, 200)
             self.assertIn("Use the course text for this lesson", page)

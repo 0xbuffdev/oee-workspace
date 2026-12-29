@@ -1,0 +1,15 @@
+{
+  "id": "R577",
+  "kind": "documentation",
+  "title": "OsStr in std::ffi",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/ffi/struct.OsStr.html",
+    "notes": "Read the Unix invalid-text example on paper. Keep real names private."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lossy conversion demonstrates which identity information a display string can discard.",
+    "checkedOn": "2026-12-29"
+  }
+}

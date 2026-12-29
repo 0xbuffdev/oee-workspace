@@ -5,7 +5,7 @@
   "access": {
     "mode": "free",
     "url": "https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html",
-    "notes": "Read the compiler message alongside the corrected code. No online runner needed."
+    "notes": "Use the first let binding or the shadowing example as directed. A compiler is optional for the paper trace."
   },
   "verification": {
     "status": "review-needed",

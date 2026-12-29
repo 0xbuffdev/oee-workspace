@@ -1,0 +1,15 @@
+{
+  "id": "R570",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Defining an Enum",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html",
+    "notes": "Focus on one variant at a time. No networking knowledge is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The message example attaches different fields to different variants.",
+    "checkedOn": "2026-12-29"
+  }
+}

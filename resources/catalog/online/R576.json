@@ -1,0 +1,15 @@
+{
+  "id": "R576",
+  "kind": "documentation",
+  "title": "Module std::os::fd",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/os/fd/index.html",
+    "notes": "Unix only. Read the type and trait summaries without creating raw handles."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The module distinguishes borrowing a descriptor from transferring ownership of it.",
+    "checkedOn": "2026-12-29"
+  }
+}

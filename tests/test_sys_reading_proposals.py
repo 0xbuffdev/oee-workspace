@@ -1,5 +1,5 @@
 """Check SYS proposals against their review records and the signed course."""
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -19,7 +19,7 @@ INDEX = EDITORIAL / f"SYS-{RELEASE}.md"
 # Number of distinct sources, course-only decisions and linked assessments.
 PROPOSALS = {
     "SYS1": (29, {"7.1", "7.3", "7.4", "7.5"}, {2, 3, 4, 5}),
-    "SYS2": (43, {"7.6", "8.3", "9.1", "9.3", "9.5"}, {1, 2, 3, 4}),
+    "SYS2": (66, {"9.1", "9.3", "9.5"}, {1, 2, 3, 4}),
 }
 
 
@@ -58,44 +58,82 @@ class SYSReadingProposals(unittest.TestCase):
                 self.assertIn(sha256(data).hexdigest(), record)
                 for key in ("courseSha256", "manifestSha256"):
                     self.assertIn(draft["curriculum"][key], record)
-                entries = {}
+                entries = defaultdict(list)
                 for module in draft["modules"]:
                     self.assertEqual(module["coverage"], "partial")
                     for item in module["resources"]:
                         key = f'{module["number"]}.{item["lesson"]["number"]}'
-                        self.assertNotIn(key, entries)
-                        entries[key] = item
+                        entries[key].append(item)
                 sources, course_only, _ = PROPOSALS[code]
-                self.assertEqual(len({item["resource"] for item in entries.values()}), sources)
+                links = [item for group in entries.values() for item in group]
+                self.assertEqual(len({item["resource"] for item in links}), sources)
                 self.assertIn("1.1", entries)
                 rows = list(decisions(review))
                 self.assertEqual(len({r[0] for r in rows}), len(rows))
                 self.assertEqual({r[0] for r in rows if r[2] == "Course"}, course_only)
-                starts = len(entries)
+                starts = sum(self.reader.reading_instruction(item)[0] == "Start here"
+                             for item in links)
+                self.assertEqual(starts, len(entries))
                 for key, title, state, rid, note in rows:
                     counts[state] += 1
                     if state == "Course":
+                        self.assertNotIn(key, entries)
                         self.assertEqual(rid, "—")
                         self.assertIn(f"{code}-AS", note)
                         continue
                     self.assertEqual(state, "Start")
-                    item = entries.pop(key)
-                    self.assertEqual(item["lesson"]["title"].split("**")[1], title)
-                    self.assertEqual(item["resource"], rid)
-                    self.assertEqual(item["verification"], "review-needed")
-                    self.assertTrue(item["purpose"].startswith("Start here. "))
-                    self.assertEqual(catalog[rid]["access"]["mode"], "free")
-                    self.assertIn(catalog[rid]["access"]["url"], note)
-                    self.assertIn(item["part"]["titles"][0], note)
-                    self.assertIn(item["purpose"].removeprefix("Start here. "), note)
+                    items = entries.pop(key)
+                    self.assertEqual([item["resource"] for item in items], rid.split(", "))
+                    for position, item in enumerate(items):
+                        self.assertEqual(item["lesson"]["title"].split("**")[1], title)
+                        self.assertEqual(item["verification"], "review-needed")
+                        cue, instruction = self.reader.reading_instruction(item)
+                        self.assertEqual(cue == "Start here", position == 0)
+                        access = catalog[item["resource"]]["access"]
+                        self.assertEqual(access["mode"], "free")
+                        self.assertIn(access["url"], note)
+                        self.assertIn(item["part"]["titles"][0], note)
+                        self.assertIn(instruction, note)
+                        note = note.split(instruction, 1)[1]
                 self.assertFalse(entries)
                 line = next(s for s in index.splitlines() if s.startswith(f"| [{code}]"))
                 self.assertIn(review.name, line)
                 self.assertIn(path.name, line)
                 self.assertEqual([int(v) for v in line.strip("|").split("|")[2:]],
-                                 [len(rows), starts, len(course_only), 0, 0, starts])
-        self.assertEqual(counts, {"Start": 83, "Course": 9})
+                                 [len(rows), starts, len(course_only), 0, 0, len(links)])
+        self.assertEqual(counts, {"Start": 85, "Course": 7})
         self.assertFalse(check.errors)
+
+    def test_sys2_supplements_follow_one_start_in_both_views(self):
+        _, draft, _ = self.proposals["SYS2"]
+        renderer = operations.guide_renderer()
+        catalog = renderer.load_catalog()
+        guide = renderer.render(draft, catalog, {"originCommit": "0" * 40})
+        lesson = guide.split("### 1.3 ", 1)[1].split("### 1.4 ", 1)[0]
+        rows = renderer.readings(draft["modules"][0], catalog, lesson=3)
+        self.assertEqual([row["cue"] for row in rows],
+                         ["Start here", "See it work", "See it work", "Try it yourself"])
+        self.assertEqual([row["item"]["id"] for row in rows],
+                         ["R569", "R570", "R538", "R525"])
+        for row in rows:
+            card = f'**{row["cue"]}.** {row["instruction"]}'
+            self.assertIn(card, lesson)
+            lesson = lesson.split(card, 1)[1]
+
+    def test_sys2_rejects_a_second_start_or_a_start_after_practice(self):
+        path, draft, _ = self.proposals["SYS2"]
+        for change in ("duplicate", "late"):
+            with self.subTest(change=change):
+                candidate = deepcopy(draft)
+                items = candidate["modules"][0]["resources"]
+                if change == "duplicate":
+                    items[1]["purpose"] = "Start here. Read this example."
+                else:
+                    items[0], items[1] = items[1], items[0]
+                check = self.reader.Check()
+                self.assertFalse(self.reader.validate_map_shape(
+                    candidate, self.reader.validate_catalog(check), check, path.name))
+                self.assertTrue(any("put one start before" in e for e in check.errors))
 
     def test_review_cannot_skip_the_free_first_lesson(self):
         path, draft, _ = self.proposals["SYS2"]

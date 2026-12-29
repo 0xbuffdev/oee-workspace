@@ -1,0 +1,15 @@
+{
+  "id": "R582",
+  "kind": "documentation",
+  "title": "Module std::fs",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/fs/index.html",
+    "notes": "Use the race example on paper with invented names."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example shows what can change between two filesystem operations.",
+    "checkedOn": "2026-12-29"
+  }
+}

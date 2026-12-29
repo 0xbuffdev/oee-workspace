@@ -5,7 +5,7 @@
   "access": {
     "mode": "free",
     "url": "https://doc.rust-lang.org/std/fs/struct.File.html",
-    "notes": "Use the seek example on paper. Any local experiment should use a new disposable file."
+    "notes": "Use the named method on paper. Any local experiment should use a new disposable file."
   },
   "verification": {
     "status": "review-needed",

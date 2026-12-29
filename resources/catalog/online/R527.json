@@ -5,7 +5,7 @@
   "access": {
     "mode": "free",
     "url": "https://doc.rust-lang.org/book/ch10-02-traits.html",
-    "notes": "Trace method signatures in the first two sections. No publishing or external crates needed."
+    "notes": "Compare the named signatures and bounds. No publishing or external crates needed."
   },
   "verification": {
     "status": "review-needed",

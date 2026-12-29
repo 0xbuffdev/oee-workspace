@@ -1,0 +1,15 @@
+{
+  "id": "R581",
+  "kind": "documentation",
+  "title": "Module std::process",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/process/index.html",
+    "notes": "Use the diagrams you draw from the text. No subprocess or shell command is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The stream configuration examples connect the child writer to a parent reader.",
+    "checkedOn": "2026-12-29"
+  }
+}

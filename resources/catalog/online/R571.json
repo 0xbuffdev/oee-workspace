@@ -1,0 +1,15 @@
+{
+  "id": "R571",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Hello, Cargo!",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch01-03-hello-cargo.html",
+    "notes": "Use a new local practice directory. Record the edition Cargo actually chooses."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Creating and running a project connects the manifest, source file and build output.",
+    "checkedOn": "2026-12-29"
+  }
+}
