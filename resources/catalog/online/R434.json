@@ -1,0 +1,15 @@
+{
+  "id": "R434",
+  "kind": "documentation",
+  "title": "SEI CERT C · MEM35-C · Allocation sizes",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem35-c/",
+    "notes": "Find the compliant integer example. Check divisions before evaluating products."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The element count is compared with the largest safe count for the actual element type.",
+    "checkedOn": "2026-12-28"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R440",
+  "kind": "course-material",
+  "title": "Dive Into Systems · Functions in Assembly",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C7-x86_64/functions.html",
+    "notes": "Start with the return address and trace one call. The book uses x86-64. Use the lesson’s smaller convention on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example shows how a call saves the point where its caller must resume.",
+    "checkedOn": "2026-12-28"
+  }
+}

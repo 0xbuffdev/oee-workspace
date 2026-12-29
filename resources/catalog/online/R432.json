@@ -1,0 +1,15 @@
+{
+  "id": "R432",
+  "kind": "documentation",
+  "title": "SEI CERT C · EXP39-C · Compatible access types",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/expressions-exp/exp39-c/",
+    "notes": "Read the opening list of permitted access types. Leave incompatible accesses on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The character-type exception permits inspecting bytes without assuming another object type.",
+    "checkedOn": "2026-12-28"
+  }
+}

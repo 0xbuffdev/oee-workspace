@@ -1,0 +1,15 @@
+{
+  "id": "R435",
+  "kind": "documentation",
+  "title": "SEI CERT C · ERR34-C · Numeric conversion errors",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/error-handling-err/err34-c/",
+    "notes": "Start with the compliant strtol example. State the accepted spelling separately."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example checks range and trailing text before narrowing the value.",
+    "checkedOn": "2026-12-28"
+  }
+}

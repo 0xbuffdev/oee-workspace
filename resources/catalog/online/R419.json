@@ -1,0 +1,19 @@
+{
+  "id": "R419",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Pointer arithmetic",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/pointers2.html",
+    "notes": "Follow the array indices. Keep arithmetic within one array or just past its end."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A difference between related pointers counts elements.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

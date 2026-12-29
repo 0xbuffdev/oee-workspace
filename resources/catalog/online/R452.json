@@ -1,0 +1,15 @@
+{
+  "id": "R452",
+  "kind": "documentation",
+  "title": "GLib · HashTable",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.gtk.org/glib/struct.HashTable.html",
+    "notes": "Compare lookup and lookup_extended in the function list. No build is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The additional result distinguishes a missing entry from a stored null value.",
+    "checkedOn": "2026-12-28"
+  }
+}

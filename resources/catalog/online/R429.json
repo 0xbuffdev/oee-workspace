@@ -1,0 +1,19 @@
+{
+  "id": "R429",
+  "kind": "documentation",
+  "title": "Beej’s C Library Reference · Character classification",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgclr/html/split/ctype.html",
+    "notes": "Use the digit example on a single byte. Keep the EOF check separate."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The function accepts EOF or a value representable as unsigned char.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "0.9.13"
+}

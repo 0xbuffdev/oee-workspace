@@ -1,0 +1,15 @@
+{
+  "id": "R444",
+  "kind": "documentation",
+  "title": "Dive Into Systems · make and Makefiles",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/Appendix2/makefiles.html",
+    "notes": "Use the small build rules. Name only the outputs of your disposable project in its clean target."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples show which object files depend on a header and which outputs a clean target removes.",
+    "checkedOn": "2026-12-28"
+  }
+}

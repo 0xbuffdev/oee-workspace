@@ -1,0 +1,19 @@
+{
+  "id": "R415",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Pointers",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/pointers.html",
+    "notes": "Draw boxes for objects and arrows for pointers. Leave any invalid access on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The parameter examples distinguish a copied address from the object it designates.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

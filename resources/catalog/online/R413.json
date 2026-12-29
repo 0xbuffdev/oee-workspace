@@ -1,0 +1,19 @@
+{
+  "id": "R413",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Variables and Statements",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/variables-and-statements.html",
+    "notes": "Try the initialized examples and stop before changing an object twice in one expression."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Declarations, assignments and conditions show how values change.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

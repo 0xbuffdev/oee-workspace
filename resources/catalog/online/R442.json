@@ -1,0 +1,15 @@
+{
+  "id": "R442",
+  "kind": "course-material",
+  "title": "Dive Into Systems · Locality",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C11-MemHierarchy/locality.html",
+    "notes": "Use the two locality definitions and a short index trace. No timing tools are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish reusing one location from accessing its neighbours.",
+    "checkedOn": "2026-12-28"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "R420",
+  "kind": "course-material",
+  "title": "Beej’s Guide to C Programming · Manual Memory Allocation",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgc/html/split/manual-memory-allocation.html",
+    "notes": "Use positive sizes, guard the byte count and check the result before use. Read unsafe examples only on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The growth example saves the new result separately so failure leaves the original owner intact.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "1.1.2"
+}

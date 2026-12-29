@@ -174,6 +174,26 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef6_starts_keep_the_integration_and_defense_in_the_course(self):
+        _, draft, review = self.proposals["SEF6"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 95, "Course": 5})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"10.1", "10.3", "10.4", "10.7", "10.8"})
+        notes = {key: note for key, _, _, _, note in rows}
+        self.assertIn("-std=c11", notes["1.2"])
+        self.assertIn("supplied report only", notes["2.10"])
+        self.assertIn("before access", notes["3.4"])
+        self.assertIn("Do not evaluate", notes["3.11"])
+        self.assertIn("before it calls the allocator", notes["4.9"])
+        self.assertIn("No trailing data", notes["6.1"])
+        for _, _, kind, rid, note in rows:
+            if kind == "Start":
+                self.assertNotIn(rid, {"B48", "B51", "B53", "R128", "R202"})
+                self.assertNotIn("/split/)", note)
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

@@ -1,0 +1,15 @@
+{
+  "id": "R451",
+  "kind": "documentation",
+  "title": "GLib · HashTable.insert",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.gtk.org/glib/type_func.HashTable.insert.html",
+    "notes": "Read the existing-key case on paper. The practice map declares its own duplicate policy."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The description distinguishes inserting a new key from replacing an existing value.",
+    "checkedOn": "2026-12-28"
+  }
+}

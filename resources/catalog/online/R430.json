@@ -1,0 +1,15 @@
+{
+  "id": "R430",
+  "kind": "documentation",
+  "title": "SEI CERT C · INT32-C · Signed integer overflow",
+  "access": {
+    "mode": "free",
+    "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/integers-int/int32-c/",
+    "notes": "Read the first compliant addition or division check. Skip C23 facilities and never run an invalid expression."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The guards test operands before an unrepresentable result could be evaluated.",
+    "checkedOn": "2026-12-28"
+  }
+}

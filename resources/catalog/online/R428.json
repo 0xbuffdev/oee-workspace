@@ -1,0 +1,19 @@
+{
+  "id": "R428",
+  "kind": "documentation",
+  "title": "Beej’s C Library Reference · String manipulation",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgclr/html/split/stringref.html",
+    "notes": "Use the C11 memcpy, memmove and strncpy entries. Skip later additions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish overlapping ranges and termination requirements.",
+    "checkedOn": "2026-12-28"
+  },
+  "authors": [
+    "Brian Hall"
+  ],
+  "edition": "0.9.13"
+}
