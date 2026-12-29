@@ -713,6 +713,24 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertNotIn("Open reading:", body)
         self.assertEqual(self.get("readings/SEF2")[0], 404)
 
+    def test_sef10_preview_keeps_practice_out_of_the_unaided_challenge(self):
+        for lesson, expected, absent in (
+            ("1/1", "Use the course text for this lesson", "Open reading:"),
+            ("2/3", "waiting cards", "batch times"),
+            ("4/2", "batch times", "waiting cards"),
+            ("5/5", "PRIVATE7", "batch times"),
+            ("6/6", "Use the course text for this lesson", "Open reading:"),
+            ("6/7", "Use the course text for this lesson", "Open reading:"),
+            ("6/8", "Use the course text for this lesson", "Open reading:"),
+        ):
+            with self.subTest(lesson=lesson):
+                status, _, body = self.get("reading-review/SEF10/" + lesson)
+                self.assertEqual(status, 200)
+                self.assertIn("Preview only", body)
+                self.assertIn(expected, body)
+                self.assertNotIn(absent, body)
+        self.assertEqual(self.get("readings/SEF10")[0], 404)
+
     def test_sef9_preview_separates_examples_from_independent_decisions(self):
         for lesson, expected, absent in (
             ("1/7", "header line", "0D 0A"),

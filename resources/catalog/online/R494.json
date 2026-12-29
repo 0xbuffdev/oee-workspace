@@ -1,0 +1,15 @@
+{
+  "id": "R494",
+  "kind": "course-material",
+  "title": "Cornell CS 2110, Method Specifications and Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.cornell.edu/courses/cs2110/2025fa/lectures/lec03/",
+    "notes": "Use the prose and small Java specifications. No Java installation is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The side-effect examples identify what a caller may observe after a method returns.",
+    "checkedOn": "2026-12-29"
+  }
+}

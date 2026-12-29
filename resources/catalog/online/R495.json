@@ -1,0 +1,15 @@
+{
+  "id": "R495",
+  "kind": "course-material",
+  "title": "Software Carpentry, Version Control with Git, Exploring History",
+  "access": {
+    "mode": "free",
+    "url": "https://swcarpentry.github.io/git-novice/05-history.html",
+    "notes": "Read the history example or follow along with Git in a disposable local repository."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lesson shows how to inspect an earlier change by its commit identifier.",
+    "checkedOn": "2026-12-29"
+  }
+}

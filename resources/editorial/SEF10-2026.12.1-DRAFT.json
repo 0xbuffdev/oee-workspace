@@ -10,13 +10,13 @@
     "course": "SEF10",
     "path": "curriculum/SEF/SEF10.md"
   },
-  "notes": "Optional readings for independent review in #18. See SEF10-2026.12.1-REVIEW.md for access checks and gaps.",
+  "notes": "Optional readings for independent review in #18. See SEF10-2026.12.1-REVIEW.md for capstone practice and access limits.",
   "modules": [
     {
       "number": 1,
       "title": "Verified Entry, User Problem and Safe Scope",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 1.5, 1.6. Check an independently derived acceptance example for an unrelated utility.",
+      "gap": "Independent check pending. Verify entry first. Derive expected results before seeing any implementation.",
       "resources": [
         {
           "resource": "R178",
@@ -27,7 +27,7 @@
               "Focus on the goal"
             ]
           },
-          "purpose": "Start here. Name the person and their task before choosing a tool. Compare two possible scopes and keep one observable benefit.",
+          "purpose": "Start here. A tutor needs to call numbered cards in arrival order. Would sorting 7, 2, 7 help? Write the one action the tutor needs and drop the leaderboard from the brief.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -41,15 +41,15 @@
           ]
         },
         {
-          "resource": "R151",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Help and Output"
+              "Introducing Positional arguments"
             ]
           },
-          "purpose": "Start here. Compare an example invocation with its promised output. Identify where a caller learns the failure status.",
+          "purpose": "Start here. Compare the tutorial’s missing argument with a valid one. Suppose cards takes one file name. Predict the output, error stream, exit status and file changes for a valid file and for no argument.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -63,15 +63,15 @@
           ]
         },
         {
-          "resource": "R178",
+          "resource": "R377",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Acceptance criteria"
+              "Choosing test cases by partitioning"
             ]
           },
-          "purpose": "Reference. State the expected result before implementation. Check how a reader could distinguish success from a no-op.",
+          "purpose": "Start here. Follow the abs() example. Before coding, deal 7, 2, 7 by hand. The last 7 must survive. Write separate expectations for no cards, one card, a bad token and a missing file. Which should succeed silently?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -90,10 +90,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Harm to society"
+              "2.2 The web does not cause harm to society"
             ]
           },
-          "purpose": "Reference. Identify who would bear the cost of losing a file. Decide who can authorize the risk.",
+          "purpose": "Start here. Apply the harm question to a shared queue. A failed export replaces the only good list. Who loses a turn? Name who can stop distribution and try a read-only demonstration until preservation is proven.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -112,7 +112,7 @@
       "number": 2,
       "title": "Algorithmic Architecture, Contracts and Proof Obligations",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 2.1, 2.2, 2.3, 2.5, 2.6. Justify resource use and termination for a different design.",
+      "gap": "Independent check pending. Trace the cards by hand and explain both the order and the cost of each move.",
       "resources": [
         {
           "resource": "R157",
@@ -120,10 +120,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Design"
+              "Design and Complexity"
             ]
           },
-          "purpose": "Reference. Draw the responsibilities in your proposal. Locate one boundary a reviewer could challenge.",
+          "purpose": "Start here. Trace the text 07 from a file to the number 7 and back to a printed line. Mark where validation ends. Could you change the display to two digits without changing how a card is selected?",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -137,15 +137,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R491",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "1.5 Why Study Data Structures and Abstract Data Types?"
+              "deque objects"
             ]
           },
-          "purpose": "Reference. List the operations your utility needs before choosing a representation. Check how the interface hides storage.",
+          "purpose": "Start here. Place 7, 2, 7 in a list and a deque. Remove the first card with pop(0) and popleft() respectively. Both leave 2, 7. Which shifts the remaining entries? Compare that cost with keeping all cards in memory.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -159,15 +159,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R492",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "4.4 Three Laws of Recursion"
+              "Using loop invariants to show code is correct"
             ]
           },
-          "purpose": "Reference. For a recursive design, name the smaller input and the base case. Keep the proof specific to your own method.",
+          "purpose": "Start here. Write dealt cards followed by waiting cards. Together they must reproduce the original sequence. Check this before the first move, after moving 7 and when none remain. Which count strictly decreases at every step?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -181,15 +181,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R493",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 What Is Algorithm Analysis?"
+              "Counting Basic Operations"
             ]
           },
-          "purpose": "Start here. Compare the counting methods in the sum example. Choose the unit of work for your own design independently.",
+          "purpose": "Start here. Count shifted entries when draining a four-item list from the front. The sum is 3 + 2 + 1 + 0. Extend to n cards. Compare with n constant-time deque removals. Count space for the saved output separately.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -203,15 +203,15 @@
           ]
         },
         {
-          "resource": "R151",
+          "resource": "R494",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Arguments and flags"
+              "Specifying Side-Effects"
             ]
           },
-          "purpose": "Reference. Compare an option and a positional input. Document where an invalid combination is rejected.",
+          "purpose": "Start here. A caller lends an open file to a reader. Write who closes it, where reading stops on bad text and whether any card escapes on failure. After an invalid second line, which file and queue changes are permitted?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -225,15 +225,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R377",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Unit Testing, Test via Public APIs"
+              "Unit and integration testing"
             ]
           },
-          "purpose": "Reference. Identify one result a caller can verify without inspecting the implementation. Plan your own independent example.",
+          "purpose": "Start here. Trace one file name through parsing, validation and dealing to printed lines. Write the lines by hand. Which test catches a correct queue wired to a reversed display? Repeat with an invalid second card and check for leaked output.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -255,7 +255,7 @@
               "Consequences"
             ]
           },
-          "purpose": "Start here. Check whether the decision records a disadvantage of your chosen approach. State a condition for reconsidering it.",
+          "purpose": "Start here. Compare keeping a list with switching to a deque. If the tutor only reads once from front to back, could plain iteration work? Record the operation that would change your choice and any real challenge to that assumption.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -274,7 +274,7 @@
       "number": 3,
       "title": "Versioned CLI Construction and Failure-Driven Verification",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 3.2, 3.4, 3.5, 3.8. Follow a failed operation through recovery without supplying a project solution.",
+      "gap": "Independent check pending. Check a real failing run, its correction and the status returned by the outer command.",
       "resources": [
         {
           "resource": "R196",
@@ -285,7 +285,7 @@
               "When is a build reproducible?"
             ]
           },
-          "purpose": "Start here. List the inputs a second person needs. Distinguish a successful rerun from identical build artifacts.",
+          "purpose": "Start here. Read the three inputs to a reproducible build. List the revision, runtime version and exact test command for a fresh checkout. Try with no private files. Explain why matching test output alone cannot establish identical build bytes.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -299,15 +299,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R359",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Tests"
+              "Test-Driven Development"
             ]
           },
-          "purpose": "Reference. Check that a failing test identifies an unmet requirement before making any edit.",
+          "purpose": "Start here. Before fixing a routine that drops duplicates, expect 7, 2, 7 in full. Run the test and save the revision and actual result. Does it fail on the missing card or because the test never started?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -321,15 +321,15 @@
           ]
         },
         {
-          "resource": "R151",
+          "resource": "R134",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Errors"
+              "Introducing Positional arguments"
             ]
           },
-          "purpose": "Reference. Inspect one recovery hint. Decide what the caller should see when an argument is missing.",
+          "purpose": "Start here. Compare an omitted file name with a named empty file. Only one reaches the reader. Try a valid file at your stated limit, one just over it and a missing path. Check which layer reports each error.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -343,15 +343,15 @@
           ]
         },
         {
-          "resource": "R241",
+          "resource": "R256",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "3.5 Creating a Rollback Journal File"
+              "3.2. I/O Error Testing"
             ]
           },
-          "purpose": "Reference. Identify the old state protected during a change. Compare with your own persistence model without adopting SQLite.",
+          "purpose": "Start here. Borrow the idea of forcing one failure. In a scratch directory make a test writer raise an error after the first card. Compare the previous output and an unrelated marker byte for byte. Did the command report failure and clean up?",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -373,7 +373,7 @@
               "Works for me. So what goes wrong?"
             ]
           },
-          "purpose": "Start here. Capture the input and the exact difference between expected and observed behavior. Separate this from the theory of the cause.",
+          "purpose": "Start here. A repeated 7 disappears. Did parsing discard it or did the queue lose it? Check the sequence just after parsing. Keep a tiny failing input and run the same check on both sides of the fix.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -387,15 +387,15 @@
           ]
         },
         {
-          "resource": "B10",
+          "resource": "R495",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.3 Viewing the Commit History"
+              "Exploring History"
             ]
           },
-          "purpose": "Start here. Find one behavior change in a short history. Match the revision to the check that motivated it.",
+          "purpose": "Start here. Find the commit that restored the repeated 7. Use git show with its identifier to locate the failing case and the changed line. Link the requirement and the actual test run. Which claim still needs a reviewer?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -409,15 +409,15 @@
           ]
         },
         {
-          "resource": "B11",
+          "resource": "R161",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Testing Overview, The Limits of Automated Testing"
+              "subprocess.run"
             ]
           },
-          "purpose": "Reference. State one failure a green run can miss. Preserve the release decision as a separate judgment.",
+          "purpose": "Start here. Inspect returncode after running a required test as a child process. Deliberately break one expectation in a disposable copy. Verify the outer check also exits nonzero, then restore it and run every stage again.",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -436,7 +436,7 @@
       "number": 4,
       "title": "Controlled Quantitative Decision and Reproducible Candidate",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7. Compare two alternatives under equal conditions including an unfavorable result.",
+      "gap": "Independent check pending. Preserve raw observations and rerun the same behavior checks on each revision.",
       "resources": [
         {
           "resource": "R185",
@@ -444,10 +444,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Timer, setup and statement"
+              "Python Interface"
             ]
           },
-          "purpose": "Reference. Separate setup from repeated work. Use this only for small Python timings and choose a metric appropriate to your project.",
+          "purpose": "Start here. Plan five batches of ten deals from the same 1,000 cards. Time construction and draining together. Why must each deal build a fresh queue? Fix the units and record the runtime, machine load and order of variants before comparing.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -466,10 +466,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Timer.repeat"
+              "timeit.repeat"
             ]
           },
-          "purpose": "Reference. Record every repetition with identical inputs. Keep setup and environment details beside the baseline.",
+          "purpose": "Start here. Run the list version first. Keep its revision and all five batch times in seconds. A batch of ten taking 0.02 seconds costs 2 milliseconds per deal on average. Can you recover that batch total from the converted value?",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -491,7 +491,7 @@
               "Timer.repeat"
             ]
           },
-          "purpose": "Reference. Keep inputs and repeat counts equivalent for two small Python operations. Use a different tool for whole-program measurements.",
+          "purpose": "Start here. Change only the queue and removal operation. Check every dealt value against the same input before timing. Repeat with the variants in reverse order. What could explain a faster second run even if the code stayed the same?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -505,15 +505,15 @@
           ]
         },
         {
-          "resource": "R185",
+          "resource": "R402",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Timer.repeat, interference note"
+              "5.6 Robust statistics"
             ]
           },
-          "purpose": "Reference. Identify what else could change elapsed time. Avoid generalizing a microbenchmark to a whole application.",
+          "purpose": "Start here. Try invented times of 2, 2, 3, 3 and 20 milliseconds. The median is 3 and the mean is 6. Keep the slow run visible. Compare the spread and order of your own batches before claiming a difference.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -535,7 +535,7 @@
               "Consequences"
             ]
           },
-          "purpose": "Reference. Record an unfavorable result beside the improvement. Decide which trade-off the initial goal permits.",
+          "purpose": "Start here. Suppose the deque helps at 10,000 cards but the tutor sees at most 30. Which measurement is missing? Record a keep, revert or defer decision with the raw runs and the condition that would change it.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -549,15 +549,15 @@
           ]
         },
         {
-          "resource": "R157",
+          "resource": "R130",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Tests"
+              "Distinguishing test iterations using subtests"
             ]
           },
-          "purpose": "Reference. Recheck the public behavior after an optimization. Inspect failure cases as well as normal output.",
+          "purpose": "Start here. Label each variant and input separately. Try no cards, 7, 2, 7 and a malformed line. A count of three also fits 2, 7, 7. Check order, the dealt prefix and unchanged files on failure before trusting speed.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -576,10 +576,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Explanations, build environment"
+              "Explanations"
             ]
           },
-          "purpose": "Reference. List tool versions and inputs for a second build. Keep evidence of a clean replay.",
+          "purpose": "Start here. List the exact files a new checkout needs. Follow only the documented install, run, test and quality commands there. Which local artifact is produced? Compare it with the named candidate and explain any differences.",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -598,7 +598,7 @@
       "number": 5,
       "title": "Independent Reproduction, Professional Risk and Release Review",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 5.2, 5.3, 5.4, 5.5, 5.6, 5.8. Check an independent replay, review and remediation record.",
+      "gap": "Independent check pending. Check who performed the replay and what evidence would hold up a release.",
       "resources": [
         {
           "resource": "R196",
@@ -609,7 +609,7 @@
               "When is a build reproducible?"
             ]
           },
-          "purpose": "Reference. Compare another person’s environment with the documented one. Record any manual repair needed for a replay.",
+          "purpose": "Start here. Replay the recorded revision in a second empty directory. Hide any untracked helper and compare the observed output with the written expectation. Name who ran it. A second directory alone gives no independent witness.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -628,10 +628,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Explain Why"
+              "Label comment severity"
             ]
           },
-          "purpose": "Reference. Connect one reviewer concern to an observed failure and the revision that addressed it.",
+          "purpose": "Start here. Compare a spelling suggestion with a success exit after a lost write. For the latter give the file, line, smallest input and reason to block release. Keep practice comments separate from feedback someone actually gave.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -650,10 +650,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 Harm to society"
+              "2.2 The web does not cause harm to society"
             ]
           },
-          "purpose": "Reference. Check an affected group outside the user list before deciding whether to hold release.",
+          "purpose": "Start here. A write fails but the tutor sees success. Use the failed run to explain who may be skipped. Who can hold the release, and what observed recovery and preservation checks would justify lifting that hold?",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -675,7 +675,7 @@
               "2.2 Data Minimization"
             ]
           },
-          "purpose": "Reference. Inspect a synthetic record and remove one unnecessary field. Check retention and disposal separately.",
+          "purpose": "Start here. Use the invented marker PRIVATE7 in a rejected card. Trace who can read the input, error stream, log and temporary file. Can a line number replace the token? Trigger the failure and check redaction and cleanup.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -694,10 +694,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "No License"
+              "For users"
             ]
           },
-          "purpose": "Reference. Identify one component whose redistribution rights need evidence. Keep an unresolved decision visible.",
+          "purpose": "Start here. A public snippet has no visible license. Record its source and version. Where is permission to distribute it? Leave it out while permission is unclear. For a licensed dependency locate the actual terms and required notices.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -719,7 +719,7 @@
               "Provide clear instructions"
             ]
           },
-          "purpose": "Start here. Test the first command in the guide using only the stated prerequisites. Note the first missing step.",
+          "purpose": "Start here. Replace a red cross with text such as “Line 2 needs a number. Correct the line and run again.” Put the command under a descriptive heading. Can a reader find the failing line and next action without seeing color?",
           "verification": "review-needed",
           "lesson": {
             "number": 7,
@@ -741,7 +741,7 @@
               "Examples"
             ]
           },
-          "purpose": "Reference. Check a success or failure indicator without color. Record the actual result and remaining barriers.",
+          "purpose": "Start here. Hide color and use text alone to recover from the bad second card. Record the error, correction and exit status. If only a green check marks success, add words and repeat. What other access barriers remain untested?",
           "verification": "review-needed",
           "lesson": {
             "number": 8,
@@ -760,18 +760,18 @@
       "number": 6,
       "title": "Graduation Transfer, Unassisted Challenge and Technical Defense",
       "coverage": "partial",
-      "gap": "Still need a first explanation for 6.3, 6.4, 6.5. Separate evidence of prior completion from evidence of transfer. Leave the challenge to the evaluator.",
+      "gap": "Independent check pending. Keep conceptual practice separate from the evaluator’s task and the independent defense.",
       "resources": [
         {
-          "resource": "R188",
+          "resource": "R172",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Library wrappers"
+              "RETURN VALUE and ERRORS"
             ]
           },
-          "purpose": "Reference. Separate a public function call from a kernel event when explaining an actual project boundary.",
+          "purpose": "Start here. Trace a quoted file name with a space as one shell argument. In an ASCII file the digit 7 is byte 0x37. Compare a read at end of file with a read through an invalid descriptor. Which returns zero and which reports EBADF?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -785,15 +785,15 @@
           ]
         },
         {
-          "resource": "B48",
+          "resource": "R492",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "2.2 What Is Algorithm Analysis?"
+              "Using loop invariants to show code is correct"
             ]
           },
-          "purpose": "Reference. Contrast a count with elapsed time. Prepare your own correctness argument before the defense.",
+          "purpose": "Start here. Try moving the last card first. With 7, 2, 7 the first value looks right. Does the dealt prefix followed by the waiting cards still match? Explain separately why the loop stops and how much work each move costs.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -807,15 +807,15 @@
           ]
         },
         {
-          "resource": "R179",
+          "resource": "R402",
           "role": "reference",
           "part": {
             "type": "topics",
             "titles": [
-              "Consequences"
+              "5.6 Robust statistics"
             ]
           },
-          "purpose": "Reference. Identify a risk your evidence cannot rule out. State who can decide whether to accept it.",
+          "purpose": "Start here. Would a lower median justify shipping a change that leaks PRIVATE7 on the slow run? Separate the timing uncertainty from the observed disclosure. Identify the decision owner and the privacy, rights, access and assistance records they need.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
