@@ -1,0 +1,15 @@
+{
+  "id": "R628",
+  "kind": "course-material",
+  "title": "Mara Bos, Rust Atomics and Locks, chapter 2",
+  "access": {
+    "mode": "free",
+    "url": "https://mara.nl/atomics/atomics.html",
+    "notes": "Trace the small integer operations on paper. Skip long polling loops."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The counter and retry examples show both the old value and the next state.",
+    "checkedOn": "2026-12-29"
+  }
+}

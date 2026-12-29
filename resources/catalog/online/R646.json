@@ -1,0 +1,15 @@
+{
+  "id": "R646",
+  "kind": "documentation",
+  "title": "Rust standard library, atomic Ordering",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/atomic/enum.Ordering.html",
+    "notes": "Use the variant descriptions alongside the worked examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Defines the visibility guarantees for each ordering and explains split operation semantics.",
+    "checkedOn": "2026-12-29"
+  }
+}

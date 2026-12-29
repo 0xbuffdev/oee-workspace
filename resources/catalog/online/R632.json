@@ -1,0 +1,15 @@
+{
+  "id": "R632",
+  "kind": "article",
+  "title": "Kyle Kingsbury, Strong consistency models",
+  "access": {
+    "mode": "free",
+    "url": "https://aphyr.com/posts/313-strong-consistency-models",
+    "notes": "Read the labeled operations beside the diagrams. Use two rows of text for the two participants."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Overlapping reads and writes illustrate where an operation can take effect.",
+    "checkedOn": "2026-12-29"
+  }
+}

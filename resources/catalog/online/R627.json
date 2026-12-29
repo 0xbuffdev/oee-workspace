@@ -1,0 +1,15 @@
+{
+  "id": "R627",
+  "kind": "course-material",
+  "title": "Mara Bos, Rust Atomics and Locks, chapter 1",
+  "access": {
+    "mode": "free",
+    "url": "https://mara.nl/atomics/basics.html",
+    "notes": "Use the named safe example. Skip manual trait implementations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects ownership and guard lifetimes to the queue predicate in a worked example.",
+    "checkedOn": "2026-12-29"
+  }
+}

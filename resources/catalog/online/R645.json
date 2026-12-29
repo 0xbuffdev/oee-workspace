@@ -1,0 +1,15 @@
+{
+  "id": "R645",
+  "kind": "documentation",
+  "title": "Rust standard library, Barrier",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/struct.Barrier.html",
+    "notes": "Use two participants on paper. No blocking test required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The example distinguishes arrival at a barrier from ordering after it.",
+    "checkedOn": "2026-12-29"
+  }
+}

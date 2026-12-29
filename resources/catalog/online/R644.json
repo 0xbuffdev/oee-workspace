@@ -1,0 +1,15 @@
+{
+  "id": "R644",
+  "kind": "documentation",
+  "title": "Rust standard library, Condvar",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/struct.Condvar.html",
+    "notes": "Read the named method and example. Model the wakeups without a live wait."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains predicate loops, relative timeouts and notification behavior.",
+    "checkedOn": "2026-12-29"
+  }
+}

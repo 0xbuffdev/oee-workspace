@@ -1,0 +1,15 @@
+{
+  "id": "R647",
+  "kind": "documentation",
+  "title": "Rust standard library, sync::atomic",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/atomic/index.html",
+    "notes": "Read the memory model prose only. Do not run invalid access examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Defines the conflict and synchronization conditions behind the data race rule.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R631",
+  "kind": "course-material",
+  "title": "Mara Bos, Rust Atomics and Locks, chapter 5",
+  "access": {
+    "mode": "free",
+    "url": "https://mara.nl/atomics/building-channels.html",
+    "notes": "Read only the first safe channel. Stop before the unsafe one-shot design."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The receive loop shows what a mutex and notification can do before adding a size limit.",
+    "checkedOn": "2026-12-29"
+  }
+}

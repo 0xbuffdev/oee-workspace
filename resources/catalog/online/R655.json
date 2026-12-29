@@ -1,0 +1,15 @@
+{
+  "id": "R655",
+  "kind": "documentation",
+  "title": "Linux kernel documentation, RT-mutex implementation design",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/locking/rt-mutex-design.html",
+    "notes": "Read the first two sections only. No scheduler changes or kernel build."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Three priorities illustrate the effect of an intermediate runnable task.",
+    "checkedOn": "2026-12-29"
+  }
+}

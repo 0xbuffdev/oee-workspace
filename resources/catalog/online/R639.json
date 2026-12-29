@@ -1,0 +1,15 @@
+{
+  "id": "R639",
+  "kind": "documentation",
+  "title": "Rust standard library, thread::scope",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/thread/fn.scope.html",
+    "notes": "Read the borrowing example with its scope boundary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why borrowed data can outlive the worker that uses it.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R636",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Shared-State Concurrency",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch16-03-shared-state.html",
+    "notes": "Use the small counter examples. Check the text after each compiler diagnostic."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Builds a guarded counter from a single owner to shared access.",
+    "checkedOn": "2026-12-29"
+  }
+}

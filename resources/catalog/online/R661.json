@@ -1,0 +1,15 @@
+{
+  "id": "R661",
+  "kind": "documentation",
+  "title": "Linux kernel documentation, False Sharing",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/kernel-hacking/false-sharing.html",
+    "notes": "Read the opening example and possible mitigations. Skip the privileged tools."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates cache line sharing from a conflict on the same field.",
+    "checkedOn": "2026-12-29"
+  }
+}

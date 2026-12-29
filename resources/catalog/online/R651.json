@@ -1,0 +1,15 @@
+{
+  "id": "R651",
+  "kind": "documentation",
+  "title": "Rust 1.90.0 source, AtomicBool::compare_exchange_weak",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/rust-lang/rust/blob/1.90.0/library/core/src/sync/atomic.rs#L950-L1007",
+    "notes": "Read the documentation comments at lines 950 to 1007. The full source file may be large."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The retry example specifies failure orderings and warns about value reuse.",
+    "checkedOn": "2026-12-29"
+  }
+}

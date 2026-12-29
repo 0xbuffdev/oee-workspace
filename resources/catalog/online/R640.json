@@ -1,0 +1,15 @@
+{
+  "id": "R640",
+  "kind": "documentation",
+  "title": "Rust standard library, JoinHandle",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/thread/struct.JoinHandle.html",
+    "notes": "Use the drop explanation and the join result. Skip examples that wait indefinitely."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates detaching a worker from collecting a result or panic.",
+    "checkedOn": "2026-12-29"
+  }
+}

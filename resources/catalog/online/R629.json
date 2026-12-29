@@ -1,0 +1,15 @@
+{
+  "id": "R629",
+  "kind": "course-material",
+  "title": "Mara Bos, Rust Atomics and Locks, chapter 3",
+  "access": {
+    "mode": "free",
+    "url": "https://mara.nl/atomics/memory-ordering.html",
+    "notes": "Use event tables only. Leave out unsafe code and unbounded waits."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Derives synchronization edges and the consequences of a common order across flags.",
+    "checkedOn": "2026-12-29"
+  }
+}

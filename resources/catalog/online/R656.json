@@ -1,0 +1,15 @@
+{
+  "id": "R656",
+  "kind": "course-material",
+  "title": "Oracle Java tutorials, Starvation and Livelock",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html",
+    "notes": "Read the two analogies from the JDK 8 tutorial. No Java setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The passing example distinguishes active interference from waiting.",
+    "checkedOn": "2026-12-29"
+  }
+}

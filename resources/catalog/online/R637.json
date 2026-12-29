@@ -1,0 +1,15 @@
+{
+  "id": "R637",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Extensible Concurrency with Send and Sync",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html",
+    "notes": "Read the two trait explanations only. No manual implementations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes moving ownership from sharing references across threads.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R660",
+  "kind": "article",
+  "title": "Tokio, Making the Tokio scheduler 10x faster",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/blog/2019-10-scheduler",
+    "notes": "Use the testing discussion and measurement context only. No async runtime or unsafe code needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A scheduler case study distinguishes repeated tests from controlled permutations and application performance.",
+    "checkedOn": "2026-12-29"
+  }
+}

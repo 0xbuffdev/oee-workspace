@@ -1,0 +1,15 @@
+{
+  "id": "R653",
+  "kind": "course-material",
+  "title": "Operating Systems, Three Easy Pieces, Semaphores",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+    "notes": "PDF chapter 31. Read the operation descriptions without compiling C."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how waiting and posting change the ability to enter a protected region.",
+    "checkedOn": "2026-12-29"
+  }
+}

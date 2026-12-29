@@ -1,0 +1,15 @@
+{
+  "id": "R641",
+  "kind": "documentation",
+  "title": "Rust standard library, Arc",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/struct.Arc.html",
+    "notes": "Read Thread Safety before the examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes shared ownership from synchronization of the inner value.",
+    "checkedOn": "2026-12-29"
+  }
+}

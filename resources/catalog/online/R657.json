@@ -1,0 +1,15 @@
+{
+  "id": "R657",
+  "kind": "course-material",
+  "title": "James Aspnes, ObstructionFreedom",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.yale.edu/homes/aspnes/pinewiki/ObstructionFreedom.html",
+    "notes": "Archived notes. Use the opening prose only. Skip the broken formulas."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates progress for some participant from a bound for each participant.",
+    "checkedOn": "2026-12-29"
+  }
+}
