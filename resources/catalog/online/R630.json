@@ -1,0 +1,15 @@
+{
+  "id": "R630",
+  "kind": "course-material",
+  "title": "Mara Bos, Rust Atomics and Locks, chapter 7",
+  "access": {
+    "mode": "free",
+    "url": "https://mara.nl/atomics/hardware.html",
+    "notes": "Go straight to Caching. Use the array layout on paper without running the background loop."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The adjacent and aligned layouts give a concrete test for the cache line hypothesis.",
+    "checkedOn": "2026-12-29"
+  }
+}

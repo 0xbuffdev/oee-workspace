@@ -1,0 +1,15 @@
+{
+  "id": "R662",
+  "kind": "documentation",
+  "title": "Rust standard library, thread::spawn",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/thread/fn.spawn.html",
+    "notes": "Read the signature and lifetime explanation. Use the short example only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates ownership bounds to the possibility that a thread outlives its caller.",
+    "checkedOn": "2026-12-29"
+  }
+}

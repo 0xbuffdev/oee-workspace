@@ -1,0 +1,15 @@
+{
+  "id": "R638",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, Graceful Shutdown and Cleanup",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch21-03-graceful-shutdown-and-cleanup.html",
+    "notes": "Read the pool shutdown code only. Do not start a server."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The order of dropping the sender and joining workers exposes a shutdown dependency.",
+    "checkedOn": "2026-12-29"
+  }
+}

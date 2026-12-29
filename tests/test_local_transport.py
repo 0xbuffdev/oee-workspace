@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS3", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS4", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,28 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys3_preview_separates_channel_example_from_capacity_rule(self):
+        def snapshot():
+            return {p.relative_to(self.root): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        self.assertIn('reading-review/SYS3"', self.get("course/SYS3")[2])
+        self.assertIn("Rust Atomics and Locks", self.get("reading-review/SYS3")[2])
+        page = self.get("reading-review/SYS3/6/3")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS3/6/3"', page)
+        self.assertLess(page.index("The example can grow"), page.index("Reserve space"))
+        self.assertLess(page.index("Reserve space"), page.index("two fixed-size jobs"))
+        self.assertNotIn("The example can grow", self.get("reading-review/SYS3/6/2")[2])
+        for lesson in (1, 2, 3):
+            status, _, page = self.get(f"reading-review/SYS3/9/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/SYS3")[0], 404)
+        self.assertEqual(before, snapshot())
 
     def test_sys10_preview_keeps_kernel_and_extension_in_order(self):
         def snapshot():

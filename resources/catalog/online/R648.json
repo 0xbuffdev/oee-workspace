@@ -1,0 +1,15 @@
+{
+  "id": "R648",
+  "kind": "documentation",
+  "title": "Rust standard library, sync::mpsc",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/mpsc/index.html",
+    "notes": "Compare the two constructors and the disconnection examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why multiple send handles still feed one receiver.",
+    "checkedOn": "2026-12-29"
+  }
+}

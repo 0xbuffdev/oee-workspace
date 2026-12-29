@@ -1,0 +1,15 @@
+{
+  "id": "R652",
+  "kind": "course-material",
+  "title": "Operating Systems, Three Easy Pieces, Common Concurrency Problems",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+    "notes": "PDF chapter 32. Trace the diagrams as sequences of lock events on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples show both split critical sections and cycles between locks.",
+    "checkedOn": "2026-12-29"
+  }
+}

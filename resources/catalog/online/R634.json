@@ -1,0 +1,15 @@
+{
+  "id": "R634",
+  "kind": "documentation",
+  "title": "The Rustonomicon, Data Races and Race Conditions",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/nomicon/races.html",
+    "notes": "Use the definitions and safe example only. Stop before unsafe indexing."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes an invalid memory access pattern from an unexpected result in safe code.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R642",
+  "kind": "documentation",
+  "title": "Rust standard library, Mutex",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/struct.Mutex.html",
+    "notes": "Read Poisoning and clear_poison together. Trace panics on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The advisory warning and recovery example make the invariant check explicit.",
+    "checkedOn": "2026-12-29"
+  }
+}

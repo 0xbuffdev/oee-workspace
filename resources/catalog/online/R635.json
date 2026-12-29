@@ -1,0 +1,15 @@
+{
+  "id": "R635",
+  "kind": "documentation",
+  "title": "Loom, testing concurrent Rust code",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/loom/latest/loom/",
+    "notes": "Read the 0.7 documentation. Paper schedules need no crate installation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to model a load racing a store and explains cases the explorer can miss.",
+    "checkedOn": "2026-12-29"
+  }
+}

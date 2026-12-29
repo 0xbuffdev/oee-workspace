@@ -1,0 +1,15 @@
+{
+  "id": "R643",
+  "kind": "documentation",
+  "title": "Rust standard library, RwLock",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/struct.RwLock.html",
+    "notes": "Use the opening policy discussion. Keep the deadlock example on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Gives the reader and writer exclusion rules and the limit on fairness assumptions.",
+    "checkedOn": "2026-12-29"
+  }
+}

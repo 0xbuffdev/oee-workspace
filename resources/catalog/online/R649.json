@@ -1,0 +1,15 @@
+{
+  "id": "R649",
+  "kind": "documentation",
+  "title": "Rust standard library, SyncSender",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/sync/mpsc/struct.SyncSender.html",
+    "notes": "Read send and try_send. Use a paper queue so that no sender blocks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates waiting for space from immediate failure and explains what success means.",
+    "checkedOn": "2026-12-29"
+  }
+}

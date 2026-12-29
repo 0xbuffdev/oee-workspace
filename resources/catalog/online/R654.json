@@ -1,0 +1,15 @@
+{
+  "id": "R654",
+  "kind": "course-material",
+  "title": "Operating Systems, Three Easy Pieces, Condition Variables",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+    "notes": "PDF chapter 30. Use the event sequences without running the programs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The parent and child traces show why waiting needs both state and synchronization.",
+    "checkedOn": "2026-12-29"
+  }
+}

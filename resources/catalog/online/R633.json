@@ -1,0 +1,15 @@
+{
+  "id": "R633",
+  "kind": "course-material",
+  "title": "Leslie Lamport, PlusCal tutorial, session 9",
+  "access": {
+    "mode": "free",
+    "url": "https://lamport.azurewebsites.net/tla/tutorial/session9.html",
+    "notes": "Stop after the opening prose on safety and liveness. No notation or tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The empty critical section example separates exclusion from progress.",
+    "checkedOn": "2026-12-29"
+  }
+}

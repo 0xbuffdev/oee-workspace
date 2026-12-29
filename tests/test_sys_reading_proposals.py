@@ -21,6 +21,7 @@ PROPOSALS = {
     "SYS1": (29, {"7.1", "7.3", "7.4", "7.5"}, {2, 3, 4, 5}),
     "SYS2": (66, {"9.1", "9.3", "9.5"}, {1, 2, 3, 4}),
     "SYS10": (43, {"9.2", "9.5", "9.7"}, {1, 2, 3, 4, 5}),
+    "SYS3": (44, {"9.1", "9.2", "9.3"}, {1, 2, 3, 4, 5}),
 }
 
 
@@ -37,9 +38,9 @@ class SYSReadingProposals(unittest.TestCase):
     def test_only_registered_release_and_course_are_visible(self):
         for code, (path, _, _) in self.proposals.items():
             self.assertEqual(operations.reading_preview_path(code, RELEASE), path)
-        self.assertNotIn("SYS3", self.reader.preview_paths(RELEASE))
+        self.assertNotIn("SYS4", self.reader.preview_paths(RELEASE))
         self.assertEqual(self.reader.preview_paths("2026.11.1"), {})
-        for code in ("SYS3", "SYS010", "SYS01", "../SYS1", "APP1"):
+        for code in ("SYS4", "SYS010", "SYS01", "../SYS1", "APP1"):
             self.assertIsNone(operations.reading_preview_path(code, RELEASE))
 
     def test_review_and_index_reconcile_every_lesson(self):
@@ -102,8 +103,25 @@ class SYSReadingProposals(unittest.TestCase):
                 self.assertIn(path.name, line)
                 self.assertEqual([int(v) for v in line.strip("|").split("|")[2:]],
                                  [len(rows), starts, len(course_only), 0, 0, len(links)])
-        self.assertEqual(counts, {"Start": 137, "Course": 10})
+        self.assertEqual(counts, {"Start": 185, "Course": 13})
         self.assertFalse(check.errors)
+
+    def test_sys3_markdown_keeps_the_reading_order_for_each_lesson(self):
+        _, draft, _ = self.proposals["SYS3"]
+        renderer = operations.guide_renderer()
+        catalog = renderer.load_catalog()
+        guide = renderer.render(draft, catalog, {"originCommit": "0" * 40})
+        expected = defaultdict(list)
+        for module in draft["modules"]:
+            for row in renderer.readings(module, catalog):
+                key = f'{module["number"]}.{row["lesson"]}'
+                expected[key].append(f'- **{row["cue"]}.** {row["instruction"]}')
+        actual = {}
+        for section in guide.split("\n### ")[1:]:
+            key = section.split(" ", 1)[0]
+            self.assertNotIn(key, actual)
+            actual[key] = [line for line in section.splitlines() if line.startswith("- **")]
+        self.assertEqual(actual, expected)
 
     def test_sys10_source_links_share_one_revision_and_keep_cow_separate(self):
         _, draft, review = self.proposals["SYS10"]

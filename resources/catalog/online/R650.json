@@ -1,0 +1,15 @@
+{
+  "id": "R650",
+  "kind": "documentation",
+  "title": "Rust standard library, VecDeque",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/collections/struct.VecDeque.html",
+    "notes": "Use stable push_back and pop_front. The initial allocation is not a queue limit."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Provides a sequential check for item order at opposite ends of a queue.",
+    "checkedOn": "2026-12-29"
+  }
+}

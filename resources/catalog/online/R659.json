@@ -1,0 +1,15 @@
+{
+  "id": "R659",
+  "kind": "documentation",
+  "title": "Loom, model::Builder",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/loom/latest/loom/model/struct.Builder.html",
+    "notes": "Use the field descriptions in the 0.7 documentation only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Names explicit bounds for an exploration and distinguishes branches and permutations.",
+    "checkedOn": "2026-12-29"
+  }
+}

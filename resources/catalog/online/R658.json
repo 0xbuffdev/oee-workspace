@@ -1,0 +1,15 @@
+{
+  "id": "R658",
+  "kind": "documentation",
+  "title": "Crossbeam channel documentation",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/crossbeam-channel/latest/crossbeam_channel/",
+    "notes": "Read the 0.5 examples on channel handles. No dependency required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The cloned receivers share a single message stream.",
+    "checkedOn": "2026-12-29"
+  }
+}
