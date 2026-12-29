@@ -233,57 +233,48 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
-    def test_gap_questions_point_to_earlier_free_readings(self):
-        starts = {}
+    def test_sef10_keeps_entry_and_independent_work_in_the_course(self):
+        _, draft, review = self.proposals["SEF10"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 35, "Course": 12})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"}, {
+            "1.1", "1.3", "1.7", "3.3", "5.1", "5.9", "5.10",
+            "6.1", "6.2", "6.6", "6.7", "6.8",
+        })
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
+    def test_program_counts_one_free_start_per_lesson_with_readings(self):
         catalog = self.reader.validate_catalog(self.reader.Check())
-        for code, path in self.draft_paths():
-            for module in json.loads(path.read_bytes())["modules"]:
-                for row in module["resources"]:
-                    if row["purpose"].startswith("Start here."):
-                        key = (code, module["number"], row["lesson"]["number"])
-                        starts[key] = row
-        for code, lesson, prior, note in self.gap_questions():
-            with self.subTest(course=code, lesson=lesson):
-                if prior[0] == code:
-                    self.assertLess(prior[1:], lesson)
-                reading = starts[prior]
-                access = catalog[reading["resource"]]["access"]
-                self.assertEqual(access["mode"], "free")
-                self.assertIn(access["url"], note)
-                self.assertIn(reading["part"]["titles"][0], note)
-                self.assertIn("? Then check ", note)
-
-    def draft_paths(self):
-        yield "SEF1", EDITORIAL / f"SEF1-{RELEASE}-DRAFT.json"
-        for code, (path, _, _) in self.proposals.items():
-            yield code, path
-
-    def gap_questions(self):
-        for code, (_, _, review) in self.proposals.items():
-            for key, _, state, _, note in decisions(review):
-                if state != "Gap":
-                    continue
-                self.assertTrue(note.startswith("Revisit "), (code, key))
-                _, earlier, location, _ = note.split(" ", 3)
-                number, topic = map(int, location.split("."))
-                yield code, tuple(map(int, key.split("."))), (earlier, number, topic), note
+        totals = Counter()
+        for number in range(1, 12):
+            code = f"SEF{number}"
+            with self.subTest(course=code):
+                path = EDITORIAL / f"{code}-{RELEASE}-DRAFT.json"
+                draft = json.loads(path.read_bytes())
+                self.assertEqual(draft["status"], "draft")
+                review = EDITORIAL / f"{code}-{RELEASE}-REVIEW.md"
+                rows = list(decisions(review))
+                self.assertEqual(len(rows), len({row[0] for row in rows}))
+                totals.update(row[2] for row in rows)
+                starts = Counter()
+                linked = set()
+                for module in draft["modules"]:
+                    for item in module["resources"]:
+                        key = f'{module["number"]}.{item["lesson"]["number"]}'
+                        linked.add(key)
+                        totals["links"] += 1
+                        if item["purpose"].startswith("Start here."):
+                            self.assertEqual(catalog[item["resource"]]["access"]["mode"], "free")
+                            starts[key] += 1
+                self.assertEqual(starts, Counter(row[0] for row in rows if row[2] == "Start"))
+                self.assertEqual(linked, set(starts))
+        self.assertEqual(totals, {"Start": 690, "Course": 66, "links": 700})
 
     @unittest.skipUnless(os.getenv("OEE_TEST_SIGNED_RELEASE") == "1", "signed release required")
-    def test_cross_course_readings_follow_real_prerequisites(self):
+    def test_capstone_requires_all_ten_prior_courses(self):
         runtime = os.getenv("OEE_BROWSER_TEST_RUNTIME")
         store = Path(runtime) / "store" if runtime else None
-        parents = {}
-        for code, _ in self.draft_paths():
-            export = self.reader.read_pinned_export(LOCK, store, code)
-            parents[code] = export["course"]["prerequisites"]
-        for code, lesson, prior, _ in self.gap_questions():
-            if prior[0] == code:
-                continue
-            reachable = set()
-            pending = list(parents[code])
-            while pending:
-                parent = pending.pop()
-                if parent not in reachable:
-                    reachable.add(parent)
-                    pending.extend(parents[parent])
-            self.assertIn(prior[0], reachable, (code, lesson))
+        export = self.reader.read_pinned_export(LOCK, store, "SEF10")
+        self.assertCountEqual(export["course"]["prerequisites"],
+                              [f"SEF{n}" for n in range(1, 12) if n != 10])

@@ -1,0 +1,15 @@
+{
+  "id": "R491",
+  "kind": "documentation",
+  "title": "Python 3.11, collections",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/collections.html",
+    "notes": "Find deque objects and the short example with popleft(). No package installation is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The list comparison explains the cost of moving elements on removal.",
+    "checkedOn": "2026-12-29"
+  }
+}

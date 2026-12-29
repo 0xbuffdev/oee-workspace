@@ -1,0 +1,15 @@
+{
+  "id": "R493",
+  "kind": "course-material",
+  "title": "Cornell CS 2110, Analyzing Complexity",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.cornell.edu/courses/cs2110/2025fa/lectures/lec05/",
+    "notes": "Read Counting Basic Operations and Space Complexity. Trace the counts on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Worked counts connect input size to operations and distinguish extra storage.",
+    "checkedOn": "2026-12-29"
+  }
+}

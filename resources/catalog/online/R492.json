@@ -1,0 +1,15 @@
+{
+  "id": "R492",
+  "kind": "course-material",
+  "title": "Cornell CS 2112, Loop invariants",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cs.cornell.edu/courses/cs2112/2020fa/lectures/loopinv/",
+    "notes": "Start with the correctness checklist. Skip the longer algorithm examples on a first pass."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The four steps separate what stays true from the reason iteration ends.",
+    "checkedOn": "2026-12-29"
+  }
+}
