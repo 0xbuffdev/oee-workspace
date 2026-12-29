@@ -4,12 +4,12 @@
   "title": "Computer Science Field Guide · Numbers",
   "access": {
     "mode": "free",
-    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/numbers/",
-    "notes": "Read sections 5.3.1 and 5.3.2. Use the place values in the text if the controls are unavailable."
+    "url": "https://github.com/uccser/cs-field-guide/blob/0a194b91644656c27cceba034ebcc1add2184885/csfieldguide/chapters/content/en/data-representation/sections/numbers.md#representing-whole-numbers-in-binary",
+    "notes": "In the GitHub preview, find “Binary works”. Skip the teacher notes and calculator."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "The decimal and binary examples show how each position contributes to a total.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "The Field Guide 3.17.0 explains how the value of each binary position relates to its right-hand neighbour. The learner can apply this rule on paper.",
+    "checkedOn": "2026-12-29"
   }
 }

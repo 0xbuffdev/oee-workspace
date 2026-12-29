@@ -1,15 +1,15 @@
 {
   "id": "R267",
   "kind": "course-material",
-  "title": "All About Circuits · Multiple-input Gates",
+  "title": "Lessons in Electric Circuits, Volume IV · Multiple-input gates",
   "access": {
     "mode": "free",
-    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/multiple-input-gates/",
-    "notes": "Search for the gate name and read its two-input table. You can skip the transistor diagrams."
+    "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_3.html#xtocid91603",
+    "notes": "Use the gate headings in Chapter 3. Each rule is written in words. Skip the circuit drawings."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "Separate sections show AND, NAND, OR and exclusive OR. Table and diagram accessibility still need review.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "The multiple-input section explains AND, NAND, OR and exclusive OR in prose. The truth tables are images. The two-input rules can be checked without them.",
+    "checkedOn": "2026-12-29"
   }
 }

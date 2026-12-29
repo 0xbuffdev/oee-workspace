@@ -1,15 +1,15 @@
 {
   "id": "R109",
   "kind": "course-material",
-  "title": "All About Circuits — Full-Adder",
+  "title": "Lessons in Electric Circuits, Volume IV · A Full-Adder",
   "access": {
     "mode": "free",
-    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/full-adder/",
-    "notes": "The opening example needs binary addition. Diagrams and mathematical symbols may need an accessible alternative."
+    "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92142",
+    "notes": "Read the paragraph below the first stacked addition. The lesson restates the two numbers if the columns are hard to follow."
   },
   "verification": {
     "status": "verified",
-    "basis": "The worked addition identifies the incoming carry as a third input before combining two half-adders.",
-    "checkedOn": "2026-12-13"
+    "basis": "The text below the addition identifies the carry from the preceding column as the third input. The example uses two-bit numbers.",
+    "checkedOn": "2026-12-29"
   }
 }

@@ -1,15 +1,15 @@
 {
   "id": "R108",
   "kind": "course-material",
-  "title": "All About Circuits — Half-Adder",
+  "title": "Lessons in Electric Circuits, Volume IV · A Half-Adder",
   "access": {
     "mode": "free",
-    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/half-adder/",
-    "notes": "The first four additions and table are in the web page. Skip the later wiring diagrams on the first pass."
+    "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92141",
+    "notes": "Read the four additions before the table image. The paragraph below the sums names the two output bits."
   },
   "verification": {
     "status": "verified",
-    "basis": "The table distinguishes the sum bit from the outgoing carry for all four pairs of input bits.",
-    "checkedOn": "2026-12-13"
+    "basis": "Chapter 9 gives all four one-bit sums in text. The explanation identifies the low bit as the sum and the high bit as the carry.",
+    "checkedOn": "2026-12-29"
   }
 }

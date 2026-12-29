@@ -5,11 +5,11 @@
   "access": {
     "mode": "free",
     "url": "https://www.computerhistory.org/timeline/1949/",
-    "notes": "Find “EDSAC completed” on the 1949 page. Read the paragraph below that heading."
+    "notes": "Find “EDSAC completed” on the 1949 timeline. Read the paragraph under that heading."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "The Computer History Museum entry describes the role of a stored program in the Cambridge computing service.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "The Computer History Museum describes the stored-program machine and the computing service it provided at Cambridge. The heading and text were visible without a login.",
+    "checkedOn": "2026-12-29"
   }
 }

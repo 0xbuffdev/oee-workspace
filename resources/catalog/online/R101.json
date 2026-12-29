@@ -4,12 +4,12 @@
   "title": "Computer Science Field Guide — What’s the big picture?",
   "access": {
     "mode": "free",
-    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/whats-the-big-picture/",
-    "notes": "Free web text. The card activity is optional. The text below the puzzle gives an example using words and digits."
+    "url": "https://github.com/uccser/cs-field-guide/blob/0a194b91644656c27cceba034ebcc1add2184885/csfieldguide/chapters/content/en/data-representation/sections/whats-the-big-picture.md#solution-to-card-puzzles",
+    "notes": "Use the GitHub preview. Find “low low high” below the card solutions. Skip the text in braces."
   },
   "verification": {
     "status": "verified",
-    "basis": "University of Canterbury section 5.1 describes two physical states, a dot-card puzzle with a solution and a low/high sequence. The interactive controls still need accessibility testing.",
-    "checkedOn": "2026-12-13"
+    "basis": "The University of Canterbury’s Field Guide 3.17.0 shows a line of signal words followed by its binary digits. Both lines were visible without signing in or running the card activity.",
+    "checkedOn": "2026-12-29"
   }
 }

@@ -54,12 +54,20 @@ class DecemberResources(unittest.TestCase):
                     for m in self.mapping["modules"] for e in m["resources"]
                     if e["purpose"].startswith("Start here.")}
         for key, page in {
-            (1, 3): "getting-started/", (1, 4): "numbers/", (1, 5): "text/",
-            (2, 1): "multiple-input-gates/", (2, 3): "multiple-input-gates/",
-            (3, 3): "multiplexers/", (6, 1): "program-instructions/",
+            (1, 1): "whats-the-big-picture.md#solution-to-card-puzzles",
+            (1, 3): "getting-started.md#why-does-adding-one-more-dot-double-the-number-of-possible-patterns",
+            (1, 4): "numbers.md#representing-whole-numbers-in-binary",
+            (1, 5): "text.md#ascii",
+            (2, 1): "DIGI_3.html#xtocid91603", (2, 3): "DIGI_3.html#xtocid91603",
+            (3, 3): "DIGI_9.html#xtocid92146",
+            (4, 2): "DIGI_9.html#xtocid92141", (4, 3): "DIGI_9.html#xtocid92142",
+            (6, 1): "program-instructions.md",
         }.items():
             record = catalog[readings[key]["resource"]]
-            self.assertTrue(record["access"]["url"].endswith(page), key)
+            self.assertTrue(record["access"]["url"].endswith("/" + page), key)
+        self.assertEqual({catalog[e["resource"]]["verification"]["status"]
+                          for m in self.mapping["modules"] for e in m["resources"]},
+                         {"verified"})
         self.assertIn("Complete a truth table", readings[2, 4]["part"]["titles"][0])
 
     def test_review_counts_lessons_once_and_separates_supplements(self):
