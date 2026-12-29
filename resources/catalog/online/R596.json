@@ -1,0 +1,15 @@
+{
+  "id": "R596",
+  "kind": "documentation",
+  "title": "RISC-V supervisor ISA, translation fences",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.riscv.org/reference/isa/priv/supervisor.html",
+    "notes": "Find SFENCE.VMA in the supervisor chapter. Keep this a paper trace."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The specification limits the ordering effect to the issuing hart and describes remote coordination.",
+    "checkedOn": "2026-12-29"
+  }
+}

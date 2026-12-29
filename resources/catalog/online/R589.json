@@ -1,0 +1,15 @@
+{
+  "id": "R589",
+  "kind": "course-material",
+  "title": "OSTEP, The Multi-Level Feedback Queue",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+    "notes": "PDF, chapter 8. Keep the arrival stream finite."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Priority boosting illustrates how an otherwise runnable job can starve.",
+    "checkedOn": "2026-12-29"
+  }
+}

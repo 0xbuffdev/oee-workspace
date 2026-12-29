@@ -1,0 +1,15 @@
+{
+  "id": "R591",
+  "kind": "course-material",
+  "title": "OSTEP, Beyond Physical Memory, Policies",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+    "notes": "PDF, chapter 22. Use two paper slots and a hand position."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "FIFO and clock choose victims with different evidence about prior use.",
+    "checkedOn": "2026-12-29"
+  }
+}

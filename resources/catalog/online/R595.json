@@ -1,0 +1,15 @@
+{
+  "id": "R595",
+  "kind": "documentation",
+  "title": "Linux kernel, Unreliable Guide to Locking",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/kernel-hacking/locking.html",
+    "notes": "Use the named context rules only. Leave the host kernel unchanged."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The hard interrupt and worker examples show when a waiting operation can prevent completion.",
+    "checkedOn": "2026-12-29"
+  }
+}

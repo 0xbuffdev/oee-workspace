@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS10", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS3", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,28 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys10_preview_keeps_kernel_and_extension_in_order(self):
+        def snapshot():
+            return {p.relative_to(self.root): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        self.assertIn('reading-review/SYS10"', self.get("course/SYS10")[2])
+        self.assertIn("MIT xv6", self.get("reading-review/SYS10")[2])
+        page = self.get("reading-review/SYS10/4/4")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS10/4/4"', page)
+        self.assertLess(page.index("uvmcopy"), page.index("This lab proposes an extension"))
+        self.assertNotIn("SFENCE.VMA", page)
+        self.assertNotIn("uvmcopy", self.get("reading-review/SYS1/1/1")[2])
+        for key in ("9/2", "9/5", "9/7"):
+            status, _, page = self.get("reading-review/SYS10/" + key)
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/SYS10")[0], 404)
+        self.assertEqual(before, snapshot())
 
     def test_sef2_preview_matches_lesson_starts_and_course_only_topics(self):
         status, _, index = self.get("reading-review/SEF2")

@@ -1,0 +1,2420 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "31558f5c66f4ccaf942a8b239437acd7e8c76e02b81432306deb448d3fb23f53",
+    "specification": "v0.2.0",
+    "course": "SYS10",
+    "path": "curriculum/SYS/SYS10.md"
+  },
+  "notes": "Optional SYS10 readings for #91. Use the linked xv6 revision, distinguish extensions and Linux comparisons, and keep fault examples on paper. Use the course alone for 9.2, 9.5 and 9.7.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Kernel Boundaries, Traps and System Calls",
+      "coverage": "partial",
+      "gap": "Compare the call interface with the pinned RISC-V code. A source trace alone gives no measured timing.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.2 I/O and File descriptors, first read loop"
+            ]
+          },
+          "purpose": "Start here. Start with the SYS2 file handle. A descriptor is a small number the kernel uses to find an open file. Suppose a file has two bytes left and the program requests four. How many can the loop use? Only the two returned. Mark the call into the kernel separately from any buffering in a Rust library.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Userspace contract versus kernel implementation** — Begin with an already assessed SYS2 process/file API, then follow one call to a named kernel implementation. Distinguish ISO C or Rust wrapper behavior, a public syscall contract, the target ISA trap instruction, kernel privilege and internal dispatcher. Correct a trace that treats kernel entry as an ordinary function call."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R610",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sys_read and argfd, lines 69 and 22"
+            ]
+          },
+          "purpose": "See it work. Trace descriptor 3 in the process table. With an empty slot, argfd fails and sys_read returns minus one before fileread. With a live slot, follow the file pointer. Which step depends on the implementation? The table lookup is xv6 code. The caller only sees the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Userspace contract versus kernel implementation** — Begin with an already assessed SYS2 process/file API, then follow one call to a named kernel implementation. Distinguish ISO C or Rust wrapper behavior, a public syscall contract, the target ISA trap instruction, kernel privilege and internal dispatcher. Correct a trace that treats kernel entry as an ordinary function call."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R172",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE, short reads"
+            ]
+          },
+          "purpose": "Reference. Compare the two-byte prediction with Linux read. A positive short count can be successful. The manual documents what the caller may see. It cannot tell you which xv6 function ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Userspace contract versus kernel implementation** — Begin with an already assessed SYS2 process/file API, then follow one call to a named kernel implementation. Distinguish ISO C or Rust wrapper behavior, a public syscall contract, the target ISA trap instruction, kernel privilege and internal dispatcher. Correct a trace that treats kernel entry as an ordinary function call."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 User mode and supervisor mode, then 2.5 Process overview"
+            ]
+          },
+          "purpose": "Start here. Draw two columns for user instructions and kernel instructions. The processor restricts certain operations to privileged code. A system call transfers control to an approved entry. Put the user stack and kernel stack in the appropriate columns. Why switch stacks? The kernel needs storage it controls while serving the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source-pinned OS and execution domains** — Pin the exact xv6 RISC-V source/architecture, or another public educational kernel, before attributing any behavior to it. Identify privileged execution, kernel stack, process address space and firmware responsibility; contrast monolithic versus microkernel organization without projecting Linux details onto the selected source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R611",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "struct proc, from kstack through trapframe"
+            ]
+          },
+          "purpose": "Try it yourself. Record the full revision between blob and kernel in the URL, the RISC-V target and the path kernel/proc.h. Locate the kernel stack address, page table and saved user state. The record identifies all three. If a later checkout moves a field, which revision supports your original observation?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source-pinned OS and execution domains** — Pin the exact xv6 RISC-V source/architecture, or another public educational kernel, before attributing any behavior to it. Identify privileged execution, kernel stack, process address space and firmware responsibility; contrast monolithic versus microkernel organization without projecting Linux details onto the selected source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.1 RISC-V trap machinery through the start of 4.2"
+            ]
+          },
+          "purpose": "Start here. A trap is a transfer to a handler. For a user ecall at address 100, note the saved instruction address in sepc and the reason in scause. The processor selects the handler. Who saves the ordinary registers? Mark the point where software takes over. Use decimal addresses for this paper trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Trap entry, saved state and return** — For a real reference source path, annotate user/supervisor mode, saved PC/cause/status, registers, checked syscall arguments, trapframe/trampoline where present, dispatcher and return. Independently predict one invalid argument or return-state consequence and check it against the cited source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R612",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "uservec through the jump to usertrap, then userret"
+            ]
+          },
+          "purpose": "See it work. The trampoline is entry and return code mapped at the same virtual address in both page tables. Follow a saved register into the trapframe, the memory record used for resuming the user program. Find the switch to the kernel stack. On return, find the restore and sret. Which instructions run before the page table changes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Trap entry, saved state and return** — For a real reference source path, annotate user/supervisor mode, saved PC/cause/status, registers, checked syscall arguments, trapframe/trampoline where present, dispatcher and return. Independently predict one invalid argument or return-state consequence and check it against the cited source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R613",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "usertrap and usertrapret, ecall path"
+            ]
+          },
+          "purpose": "See it work. Cause 8 selects a user system call. The saved address starts at 100. Find the addition of four and predict the return address, 104. Repeating 100 would issue the same call again. Find where usertrapret prepares user mode and restores sepc. Do not apply that increment to every fault.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Trap entry, saved state and return** — For a real reference source path, annotate user/supervisor mode, saved PC/cause/status, registers, checked syscall arguments, trapframe/trampoline where present, dispatcher and return. Independently predict one invalid argument or return-state consequence and check it against the cited source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R614",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "syscall, lines 132 onward, and the dispatch table"
+            ]
+          },
+          "purpose": "Try it yourself. Use a7 as the call number. Find the entry for read and follow the selected handler to the result in a0. Try a number outside the table. The bounds check leads to an error value instead of indexing that entry. Reconnect this step to the descriptor check in 1.1.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Trap entry, saved state and return** — For a real reference source path, annotate user/supervisor mode, saved PC/cause/status, registers, checked syscall arguments, trapframe/trampoline where present, dispatcher and return. Independently predict one invalid argument or return-state consequence and check it against the cited source."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter 4, opening classification and 4.4 System call arguments"
+            ]
+          },
+          "purpose": "Start here. A syscall is deliberate. A bad instruction or forbidden access is tied to the current instruction. A timer or device can interrupt unrelated work. Sort these five events by cause. Then ask whether passing a number as a pointer proves the whole range is usable. It establishes only the proposed address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Exceptions, interrupts and safe user access** — Classify explicit syscall, protection fault, invalid instruction, timer and device interrupt by initiating event and permitted response. Trace a user-memory copy across a valid and denied mapping, explaining why an in-range numeric pointer cannot replace ownership, access and page checks."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R620",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "copyout, lines 359 to 381"
+            ]
+          },
+          "purpose": "Try it yourself. Draw two pages. The first allows a user write, the second does not. Start one byte before the boundary and request two. The loop can copy one byte before the second check fails. Find the valid, user and writable tests. A failure return does not undo the first byte.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Exceptions, interrupts and safe user access** — Classify explicit syscall, protection fault, invalid instruction, timer and device interrupt by initiating event and permitted response. Trace a user-memory copy across a valid and denied mapping, explaining why an in-range numeric pointer cannot replace ownership, access and page checks."
+          },
+          "outcomeIds": [
+            "SYS10-O1"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R594",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NOTES, architecture calling conventions, riscv rows"
+            ]
+          },
+          "purpose": "Start here. Compare Linux on RISC-V with lesson 1.3. Both tables use a7 for the call number and a0 for the first result. Would that establish an identical handler table? No. Write three labels beside your notes, documented convention, source code and model prediction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Limits of an observed kernel trace** — Compare a source-backed educational-kernel transition with a documented Linux example and a supplied hypothetical model. Label which observations are implementation details, ISA requirements or API promises, and identify at least one property a user trace or simulator cannot establish."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R614",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "syscall, assignment to the saved a0"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose a classroom trace claims the handler took three ticks. Find where the result is stored. Can that source line establish elapsed time? It establishes a data path. A measured duration would require a run and a clock. Mark the three ticks as an assumption.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Limits of an observed kernel trace** — Compare a source-backed educational-kernel transition with a documented Linux example and a supplied hypothetical model. Label which observations are implementation details, ISA requirements or API promises, and identify at least one property a user trace or simulator cannot establish."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Kernel Process Lifecycle, Context Switching and Scheduling",
+      "coverage": "partial",
+      "gap": "The policy examples use one CPU and zero switch cost unless stated. Keep the queue model separate from the xv6 table scan.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5 Process overview, user and kernel state"
+            ]
+          },
+          "purpose": "Start here. A parent can hold a handle to a child without owning the child’s saved registers. Draw the handle in the parent and the process record in the kernel. Separate user mappings, trapframe and kernel stack. A suspended process still needs a place to resume.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Kernel-owned process and thread state** — Trace the chosen kernel's process table, user mappings, trapframe, kernel stack and scheduler context through allocation and release, distinguishing these resources from a userspace Child handle. Contrast its process representation with Linux task/thread concepts only where public documentation supports the claim."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "proc_mapstacks, allocproc and freeproc"
+            ]
+          },
+          "purpose": "See it work. Find what is set up for process slots at boot and what is allocated per use. Cross out the trapframe and process page table during freeproc. The kernel stack mapping for the slot survives. A different kernel might keep separate records for several threads sharing one address space.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Kernel-owned process and thread state** — Trace the chosen kernel's process table, user mappings, trapframe, kernel stack and scheduler context through allocation and release, distinguishing these resources from a userspace Child handle. Contrast its process representation with Linux task/thread concepts only where public documentation supports the claim."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.1 Processes and memory, fork and exec example, then 7.8 Wait, exit, and kill"
+            ]
+          },
+          "purpose": "Start here. Write one row per process ID. Fork adds a row. A successful exec changes the image in that row. Exit leaves status for the parent, and wait can collect it. How many new IDs does exec add? Zero. Explain why a terminated child may still occupy a slot.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fork, exec, exit and wait below the API** — Follow source-backed creation, replacement of address-space image, exit status, zombie retention and final reaping; draw a resource ownership ledger for one parent and child. Diagnose a double release or premature free without repeating SEF7's public fork/exec usage."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fork, exit and wait, ZOMBIE branches"
+            ]
+          },
+          "purpose": "See it work. Follow the child’s file references from fork to the close loop in exit. Mark where the state becomes ZOMBIE and where wait calls freeproc. If the parent delays collection, the status remains available even though the child is no longer runnable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fork, exec, exit and wait below the API** — Follow source-backed creation, replacement of address-space image, exit status, zombie retention and final reaping; draw a resource ownership ledger for one parent and child. Diagnose a double release or premature free without repeating SEF7's public fork/exec usage."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R616",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "exec, Commit to the user image and bad path"
+            ]
+          },
+          "purpose": "Try it yourself. Find the point at which the new page table replaces the old one. Imagine an earlier allocation failed. Check which temporary image is freed. The old mapping must remain available on that failure path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fork, exec, exit and wait below the API** — Follow source-backed creation, replacement of address-space image, exit status, zombie retention and final reaping; draw a resource ownership ledger for one parent and child. Diagnose a double release or premature free without repeating SEF7's public fork/exec usage."
+          },
+          "outcomeIds": [
+            "SYS10-O2"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R611",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "enum procstate and struct proc, lock comment"
+            ]
+          },
+          "purpose": "Start here. A runnable task can be selected. A running task already has a processor. A sleeping task needs an event. Draw a task card and two CPUs. If both read RUNNABLE before either claims it, each might run the same task. Write one rule that forbids that overlap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Runnable, blocked and terminated state invariants** — Define legal transitions and an atomic run-queue selection obligation for a small kernel scheduling model. Show a counterexample where the same task runs on two CPUs or a blocked task is treated as runnable; disclose whether the reference kernel uses a single or multicore scheduler."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "scheduler, scan and claim, lines 445 to 480"
+            ]
+          },
+          "purpose": "See it work. The scheduler takes the process lock, checks the state and changes it to RUNNING before switching. Repeat the two-CPU trace with this protected step. The second CPU cannot claim the same runnable state. This revision scans a table rather than removing an entry from a separate queue.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Runnable, blocked and terminated state invariants** — Define legal transitions and an atomic run-queue selection obligation for a small kernel scheduling model. Show a counterexample where the same task runs on two CPUs or a blocked task is treated as runnable; disclose whether the reference kernel uses a single or multicore scheduler."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2 Context switching, first switch sequence"
+            ]
+          },
+          "purpose": "Start here. A trap saves what user code needs to resume. A scheduler switch preserves a kernel execution path. Draw a path from process A’s kernel stack to the scheduler stack and on to B. Which stack supplies the next return address at each switch?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Trap context versus scheduler context** — Trace what a trap saves and what a kernel context switch saves, including the scheduler stack and per-CPU state on the declared target. Explain why a reschedule is not a plain call between user functions and show when a timer event may trigger preemption."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R617",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "swtch, save and load pairs through ret"
+            ]
+          },
+          "purpose": "Try it yourself. Match each store to a load. ra holds a return address and sp a stack pointer. The stores use the old context and the loads use the new one. Predict whose saved address ret follows. Compare the shorter saved list with uservec. The kernel call convention already accounts for other registers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Trap context versus scheduler context** — Trace what a trap saves and what a kernel context switch saves, including the scheduler stack and per-CPU state on the declared target. Explain why a reschedule is not a plain call between user functions and show when a timer event may trigger preemption."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R588",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2 and 7.3, scheduling metrics and FIFO"
+            ]
+          },
+          "purpose": "Start here. Two tasks arrive at 0. A needs three ticks and B needs one. Run A first with no switch cost. Completion times are 3 and 4. Subtract arrival for turnaround. Subtract service from turnaround for waiting here because neither task blocks. B waits three ticks. Check the mean turnaround, 3.5.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hand-derived policy comparisons** — Calculate waiting time, response time, turnaround and CPU service for a supplied arrival/blocking workload under FIFO and round-robin, and challenge a priority/MLFQ alternative under explicitly documented assumptions. Compare identical workloads using independently solved schedules, not one policy's self-reported statistics."
+          },
+          "outcomeIds": [
+            "SYS10-O4"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R588",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6 through 7.8, response time, round robin and I/O"
+            ]
+          },
+          "purpose": "Try it yourself. Give each task one tick per turn, starting with A. Write A, B, A, A. B first runs at 1 and finishes at 2. A finishes at 4. Mean turnaround is 3 and throughput is two jobs in four ticks. Repeat with A blocked from 1 to 3. Tick 2 is idle. Keep blocked time separate from ready waiting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hand-derived policy comparisons** — Calculate waiting time, response time, turnaround and CPU service for a supplied arrival/blocking workload under FIFO and round-robin, and challenge a priority/MLFQ alternative under explicitly documented assumptions. Compare identical workloads using independently solved schedules, not one policy's self-reported statistics."
+          },
+          "outcomeIds": [
+            "SYS10-O4"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R589",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.1 through 8.3, priority rules and the priority boost"
+            ]
+          },
+          "purpose": "Start here. Draw a low-priority task that is ready at 0. Supply a fresh high-priority one-tick job every tick for four ticks. Count its service under strict priority, zero. Now boost all jobs at tick 2 and order ties oldest first. Which assumption lets the waiting task run? A finite trace alone cannot promise a universal delay bound.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Fairness, starvation and preemption limits** — Diagnose a blocked/ready workload with a timer quantum, CPU idling and repeated high-priority arrivals. Distinguish policy fairness from guaranteed bounded completion under adversarial scheduling, resource exhaustion or host preemption; do not label finite simulation runs proof of liveness."
+          },
+          "outcomeIds": [
+            "SYS10-O4"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.5 Sleep and wakeup, condition and waiting process"
+            ]
+          },
+          "purpose": "Start here. A wakeup makes a sleeper eligible. A scheduler decides when it runs. Mark sleep at tick 1, a wake at 3 and service at 5. The task spent two ticks asleep and two ready. If the event goes unnoticed, which change of state would be absent?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Wakeups as observable scheduling events** — Connect a blocked-task transition and wake event to the scheduler's ready queue and subsequent service without assuming a Linux wakeup implementation. Predict an observable missed-wakeup symptom; develop its lock/atomicity repair in the next module rather than repeating synchronization protocol here."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "wakeup, matching the channel and changing state"
+            ]
+          },
+          "purpose": "See it work. Here a channel is an identifier for an event being awaited. Give two sleepers distinct channels. A wake for one changes only the matching process to RUNNABLE. Find where the scheduler later changes that state to RUNNING. These are separate decisions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Wakeups as observable scheduling events** — Connect a blocked-task transition and wake event to the scheduler's ready queue and subsequent service without assuming a Linux wakeup implementation. Predict an observable missed-wakeup symptom; develop its lock/atomicity repair in the next module rather than repeating synchronization protocol here."
+          },
+          "outcomeIds": [
+            "SYS10-O3"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Kernel Locks, Interrupt Context and Wakeup Safety",
+      "coverage": "partial",
+      "gap": "Check every waiting step against its execution context. A single successful run cannot rule out other interleavings.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.1 Console input, reader and interrupt handler"
+            ]
+          },
+          "purpose": "Start here. Compare the caller waiting for a line with the interrupt handler delivering a character. The caller can give up the CPU while it waits. The handler must finish without sleeping for the next character. Mark which path can wake the other.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Execution context and permissible operations** — Distinguish process context, a hard interrupt handler, deferred work and ordinary user mode in the pinned kernel or labeled Linux comparison. Identify which operations can sleep, acquire particular locks or allocate memory under the declared implementation; a generic 'kernel code may block' rule is insufficient."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R595",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hard IRQ Context and Cheat Sheet For Locking"
+            ]
+          },
+          "purpose": "Reference. For this Linux comparison separate a hard interrupt from work deferred to a worker thread. An operation that may sleep cannot run in the hard interrupt handler. Check the actual deferred context too. Deferral alone does not make sleeping legal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Execution context and permissible operations** — Distinguish process context, a hard interrupt handler, deferred work and ordinary user mode in the pinned kernel or labeled Linux comparison. Identify which operations can sleep, acquire particular locks or allocate memory under the declared implementation; a generic 'kernel code may block' rule is insufficient."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.1 Races and 6.2 Locks, free-list example"
+            ]
+          },
+          "purpose": "Start here. Two CPUs both read the old head H. Each links a different new node to H. The last head store hides the other node. Draw the missing link. Protect the entire read, link and publish sequence as one operation. Why is guarding only the final store too late?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Spin locks, interrupts and protected invariants** — Derive the critical section needed for a run queue or free-list invariant under one- and multi-CPU assumptions. Trace interrupt masking and spin-lock ownership where implemented and show why disabling local interrupts does not serialize a shared structure across CPUs."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R618",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "acquire, release and push_off"
+            ]
+          },
+          "purpose": "See it work. Find where local interrupts are disabled and where the lock is acquired atomically. Masking interrupts on CPU A leaves CPU B running. The lock excludes B. Explain why an interrupt handler spinning for a lock held by the code it interrupted could prevent release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Spin locks, interrupts and protected invariants** — Derive the critical section needed for a run queue or free-list invariant under one- and multi-CPU assumptions. Trace interrupt masking and spin-lock ownership where implemented and show why disabling local interrupts does not serialize a shared structure across CPUs."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.5 Sleep and wakeup, lost notification example"
+            ]
+          },
+          "purpose": "Start here. A reader checks an empty queue. A writer adds an item and wakes nobody. The reader then sleeps. The item exists but the reader may wait forever. Mark the gap between checking and becoming visibly asleep. The wakeup leaves no stored notification here.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Atomic sleep/wakeup and the lost-wakeup counterexample** — Construct a check/sleep/wake history with a gap that loses a notification, then specify the reference kernel's lock and state-transition protocol that closes it. Verify the corrected schedule with an independent event history, not a successful guest run alone."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sleep and wakeup, lines 548 to 594"
+            ]
+          },
+          "purpose": "See it work. Find the process lock acquired before releasing the condition lock. A waker checking that process must wait until the sleeping state is visible. Replay the gap with these locks. Which check can no longer pass between release and publication of sleep?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Atomic sleep/wakeup and the lost-wakeup counterexample** — Construct a check/sleep/wake history with a gap that loses a notification, then specify the reference kernel's lock and state-transition protocol that closes it. Verify the corrected schedule with an independent event history, not a successful guest run alone."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R619",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "piperead, while loop around sleep"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose two readers wake for one byte. One consumes it first. The second must recheck availability. Find the loop and explain why waking once cannot reserve a byte for each reader.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Atomic sleep/wakeup and the lost-wakeup counterexample** — Construct a check/sleep/wake history with a gap that loses a notification, then specify the reference kernel's lock and state-transition protocol that closes it. Verify the corrected schedule with an independent event history, not a successful guest run alone."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4 Deadlock and lock ordering, then 6.6 Locks and interrupt handlers"
+            ]
+          },
+          "purpose": "Start here. One path holds A and requests B. Another holds B and requests A. Draw the two waiting edges. If both acquire A before B, that two-lock cycle disappears. Repeat with an interrupt that needs a lock held by the interrupted path. Which holder is unable to resume?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lock order, interrupt completion and deadlock** — Analyze an AB/BA dependency and a device interrupt/deferred wakeup crossing that lock boundary. Identify the first illegal waiting or reentrancy transition and repair ordering or ownership; distinguish an interrupt acknowledgement from a blocked process becoming runnable."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R595",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hard IRQ Context, sharing data with a hard interrupt"
+            ]
+          },
+          "purpose": "Try it yourself. Use a paper device queue. A worker holds its lock while waiting for completion. The interrupt needs that lock to record completion. Release the lock before waiting using a protocol that preserves notification. Identify which state must be checked again afterward.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lock order, interrupt completion and deadlock** — Analyze an AB/BA dependency and a device interrupt/deferred wakeup crossing that lock boundary. Identify the first illegal waiting or reentrancy transition and repair ordering or ownership; distinguish an interrupt acknowledgement from a blocked process becoming runnable."
+          },
+          "outcomeIds": [
+            "SYS10-O10"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.7 Instruction and memory ordering"
+            ]
+          },
+          "purpose": "Start here. A producer writes a value and then marks it ready. A consumer sees ready and reads the value. What would go wrong if the flag became visible first? The reader could see old data. Mark the ordering required on both sides. One successful run cannot exclude another permitted order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Memory-order and test limitations** — Explain conceptually why compiler and CPU reordering affect kernel lock and device ownership and when a documented architectural barrier is relevant. Use an explicit trace or source annotation rather than inventing a generic barrier recipe; leave Rust user-space atomic litmus and lock-free proofs to SYS3."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        },
+        {
+          "resource": "R618",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "acquire and release, synchronization comments"
+            ]
+          },
+          "purpose": "See it work. Locate the synchronization operations around the critical section. Explain which reads and writes must stay inside it. The source identifies intended ordering. A claim about emitted instructions also needs the compiler, target and generated code. Device visibility has separate rules in 7.4.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Memory-order and test limitations** — Explain conceptually why compiler and CPU reordering affect kernel lock and device ownership and when a documented architectural barrier is relevant. Use an explicit trace or source annotation rather than inventing a generic barrier recipe; leave Rust user-space atomic litmus and lock-free proofs to SYS3."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Kernel Page Tables, Faults and Copy-on-Write",
+      "coverage": "partial",
+      "gap": "Use 4 KiB pages for the hand traces. Treat lazy paging and copy-on-write as alternative policies or explicit extensions.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 Paging hardware, Sv39 address breakdown"
+            ]
+          },
+          "purpose": "Start here. Start with a virtual address of 0x2003 and 4 KiB pages. Separate the low 12 bits for offset 3. The remaining page number is 2. Split its bits into three groups of nine. Reading from the root gives indices 0, 0, 2. If a permitted leaf maps frame 5, the physical address is 0x5003. Who creates that leaf?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**OS ownership behind virtual translation** — Extend SYS1's already assessed page/TLB arithmetic into kernel allocation, page table installation, permissions and teardown. For a selected Sv39 source path, calculate VPN levels, PTE validity and accessible versus forbidden translations; distinguish specified ISA behavior from teaching-kernel choices."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R620",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "walk and mappages, allocation and leaf assignment"
+            ]
+          },
+          "purpose": "See it work. Follow a missing intermediate table in walk. With allocation disabled the walk can fail. With it enabled, a new table page may be needed before installing the leaf. Separate the frame holding data from frames holding translation entries. Count only the tables missing on this path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**OS ownership behind virtual translation** — Extend SYS1's already assessed page/TLB arithmetic into kernel allocation, page table installation, permissions and teardown. For a selected Sv39 source path, calculate VPN levels, PTE validity and accessible versus forbidden translations; distinguish specified ISA behavior from teaching-kernel choices."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.6 Process address space and 3.8 exec, stack construction"
+            ]
+          },
+          "purpose": "Start here. Draw the program, stack and inaccessible guard page below the stack. Add the trapframe and trampoline high in the address space. A mapping can exist without user access. Which design choice keeps a growing user stack from silently writing through the guard?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Process address-space creation and destruction** — Follow kernel source or a declared model for executable mappings, user stack, trapframe/trampoline and free paths where applicable. Draw ownership of page-table pages and mapped frames and identify a leak or stale mapping at process exit."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "proc_pagetable, proc_freepagetable and freeproc"
+            ]
+          },
+          "purpose": "Try it yourself. Watch the two special mappings get removed without freeing their target pages there. The trampoline code is shared and the process trapframe has its own release path. Cross out each owned resource once. Would freeing every mapped target on unmap respect that split?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Process address-space creation and destruction** — Follow kernel source or a declared model for executable mappings, user stack, trapframe/trampoline and free paths where applicable. Draw ownership of page-table pages and mapped frames and identify a leak or stale mapping at process exit."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.6 Page-fault exceptions, lazy allocation example"
+            ]
+          },
+          "purpose": "Start here. Separate a missing page from a write to a read-only page. In a toy lazy allocator the first might be filled and retried if the region is allowed. The second needs a permission decision. An instruction fetch from a non-executable page is another distinct cause. Which facts come from hardware and which require policy?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Fault delivery and policy** — Trace read/write/execute faults, absent mappings and protection failures from trap through kernel decision and resume/termination. Distinguish hardware fault classification from optional OS handling policies such as lazy allocation; do not claim unmodified xv6 implements Linux demand paging."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R613",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "usertrap, unexpected cause and killed checks"
+            ]
+          },
+          "purpose": "Try it yourself. Look for a recovery branch for an ordinary user page fault in this revision. Follow the unhandled case to the killed check. This kernel does not provide the lazy repair just modeled. Record that difference before describing a retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Fault delivery and policy** — Trace read/write/execute faults, absent mappings and protection failures from trap through kernel decision and resume/termination. Distinguish hardware fault classification from optional OS handling policies such as lazy allocation; do not claim unmodified xv6 implements Linux demand paging."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R620",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "uvmcopy, allocation, copy and failure path"
+            ]
+          },
+          "purpose": "Start here. Start with one parent page containing A. Find the new frame allocation and the byte copy for the child. After a successful fork, changing the child’s private copy leaves the parent’s A in place. What happens to child pages already mapped if a later allocation fails?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fork and copy-on-write variants** — Compare eager-copy fork with an explicitly added COW extension or independently specified model; derive read-only sharing, frame reference-count increments, write-fault copy and last-reference free. Identify where baseline source does not implement the lab extension and test a second write, failure-to-allocate and exit."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R593",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem and The solution, stop before implementation"
+            ]
+          },
+          "purpose": "See it work. This lab proposes an extension. Draw one originally writable frame shared read-only by two mappings. A child write needs a private copy when both still share it. After success each frame has one reference. An originally read-only page must stay protected. Which allocation moves from fork to the first qualifying write?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fork and copy-on-write variants** — Compare eager-copy fork with an explicitly added COW extension or independently specified model; derive read-only sharing, frame reference-count increments, write-fault copy and last-reference free. Identify where baseline source does not implement the lab extension and test a second write, failure-to-allocate and exit."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R612",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "userret, satp change and surrounding sfence.vma instructions"
+            ]
+          },
+          "purpose": "Start here. A hart is one hardware execution thread. Its cached translations can outlive a page-table update. On the return path find the page-table register change and the fences around it. Draw an old translation to frame A and a new one to B. What could a stale lookup reach if A were reused early?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Page-table modification and translation synchronization** — Analyze mapping updates, address-space switch and reuse under declared RISC-V assumptions, including when SFENCE.VMA or appropriate cross-hart synchronization is necessary. Explain that speculative/cached translations and permission checks cannot be replaced by a universal 'flush the TLB' slogan."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R596",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Supervisor Memory-Management Fence Instruction, local and remote harts"
+            ]
+          },
+          "purpose": "Reference. Read the scope of SFENCE.VMA. A fence on one hart does not by itself clear another hart’s cached translations. In a two-hart model mark the update, communication, remote synchronization and confirmation before reusing the frame. Which of those events did the local assembly actually show?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Page-table modification and translation synchronization** — Analyze mapping updates, address-space switch and reuse under declared RISC-V assumptions, including when SFENCE.VMA or appropriate cross-hart synchronization is necessary. Explain that speculative/cached translations and permission checks cannot be replaced by a universal 'flush the TLB' slogan."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R620",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "copyin and walkaddr, then copyout, lines 359 to 381"
+            ]
+          },
+          "purpose": "Start here. Give the first page read and write access and leave the next unmapped. Copy two bytes beginning at offset 4095. One byte fits. The next lookup fails and the function returns minus one. Repeat with a read-only user page as destination. Find the explicit writable check in copyout. Does walkaddr perform that same check?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**User buffer validation and fault oracles** — Work copyin/copyout and a request crossing a page boundary with an invalid user pointer or partial result; state exactly which validation is source-observed. Prepare hand-solved normal, unmapped, protection and stale-translation cases before consulting any simulator."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R172",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE and ERRORS, EFAULT"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the kernel helper with a public read call. The helper reports success or failure. The Linux API can report a byte count or an error. A copied prefix in a helper alone cannot establish the caller’s return value. Add one case wholly inside a writable page as a control.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**User buffer validation and fault oracles** — Work copyin/copyout and a request crossing a page boundary with an invalid user pointer or partial result; state exactly which validation is source-observed. Prepare hand-solved normal, unmapped, protection and stale-translation cases before consulting any simulator."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.6 Process address space, guard and trapframe"
+            ]
+          },
+          "purpose": "Start here. Draw three columns for present, user-accessible and writable. A present kernel-only page fails the user test. A user-readable page may still fail the write test. After a mapping changes, which previous decision can you reuse? Check the current translation and permissions again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Memory protection and model scope** — Contrast a modeled successful translation, a denied access and a kernel-owned frame whose mapping has changed; demonstrate why one cannot authorize the other. Identify which COW, swap or replacement behavior is a teaching extension and what must be tested later in the independent memory subsystem."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R620",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "uvmclear and walkaddr, PTE_U checks"
+            ]
+          },
+          "purpose": "See it work. Follow the guard page’s user bit as uvmclear removes it. The entry can remain valid while walkaddr returns zero. Mark this as a protection decision. There is no evidence here of disk paging or automatic copy-on-write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Memory protection and model scope** — Contrast a modeled successful translation, a denied access and a kernel-owned frame whose mapping has changed; demonstrate why one cannot authorize the other. Identify which COW, swap or replacement behavior is a teaching extension and what must be tested later in the independent memory subsystem."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Physical Frames, Allocation and Reclamation Invariants",
+      "coverage": "partial",
+      "gap": "State pool size, selection rule and permitted ownership changes. The teaching allocator does not provide every model check.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Physical memory allocation through 3.5 Physical memory allocator"
+            ]
+          },
+          "purpose": "Start here. A frame is a page-sized piece of physical memory. Use two cards F0 and F1 and a separate mapping slip. Allocate F0 and give it one mapping. Which card stays on the free list? Only F1. The slip describes access to a frame. It is not a second frame.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Frame identity, free-list and references** — Model the difference between a physical frame, a page-table entry and allocator metadata. Specify unique free/owned membership and legal reference counts; trace allocation, mapping, sharing and release with a deliberately invalid free."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R621",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "kalloc and kfree, free-list head updates"
+            ]
+          },
+          "purpose": "See it work. Track a list with F0 before F1. Allocation removes F0. A legal release puts it back at the head. Find the lock protecting both updates. The mapping count in the card exercise is extra model metadata. This allocator keeps a linked list of free pages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Frame identity, free-list and references** — Model the difference between a physical frame, a page-table entry and allocator metadata. Specify unique free/owned membership and legal reference counts; trace allocation, mapping, sharing and release with a deliberately invalid free."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R621",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "kfree address checks and kalloc empty-list branch"
+            ]
+          },
+          "purpose": "Start here. An empty list makes kalloc return zero. Compare that result with the checks on an invalid free. For a two-frame teaching model reject IDs outside 0 and 1 before indexing, and reject a repeated free before changing the list. Predict which checks the source actually contains. Never call it with an invalid address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Checked allocator operations and failures** — Implement or inspect a bounded frame allocator state machine that rejects out-of-range, double-free, integer-overflow and exhaustion cases without mutating unrelated state. Independently predict post-failure ownership rather than accepting one clean allocator test."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First generated test and the expected value, Listings 11-1 and 11-2"
+            ]
+          },
+          "purpose": "Try it yourself. Use SYS2 assertions on a paper model. Allocate both frames, then request a third. Expect exhaustion with both owners unchanged. Try releasing F1 twice. Only the first release may add F1. For a counter capped at three, reject an increment from three before writing the new count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Checked allocator operations and failures** — Implement or inspect a bounded frame allocator state machine that rejects out-of-range, double-free, integer-overflow and exhaustion cases without mutating unrelated state. Independently predict post-failure ownership rather than accepting one clean allocator test."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R593",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The solution and the reference count hint"
+            ]
+          },
+          "purpose": "Start here. Use one shared frame with two mappings. On a failed private allocation keep both mappings and count two. After one valid unmap the count is one. Only the final release allows reuse. A further decrement must fail. Which updates must be protected together to prevent two CPUs from both reclaiming the frame?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Shared ownership, COW and safe last-reference free** — Work a reference-counted frame trace that includes last-owner release, underflow, a failed allocation and an outstanding mapping. State who must synchronize updates and why reclaiming a frame before removing or synchronizing mappings violates isolation."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R621",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "kfree, insertion into kmem.freelist"
+            ]
+          },
+          "purpose": "Try it yourself. Point to the exact operation that makes a frame available again. In the extension, who verifies that no mapping can still reach it before this point? Mark the count check as an added obligation. Do not infer it from the free-list lock.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Shared ownership, COW and safe last-reference free** — Work a reference-counted frame trace that includes last-owner release, underflow, a failed allocation and an outstanding mapping. State who must synchronize updates and why reclaiming a frame before removing or synchronizing mappings violates isolation."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R591",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "22.3 FIFO and 22.8 Approximating LRU, clock algorithm"
+            ]
+          },
+          "purpose": "Start here. Use two occupied slots, A then B. A is oldest. The clock hand points to A with use bits 1 and 0. A request for C misses. FIFO evicts A. Clock clears A’s bit and selects B. Predict the next access to A under each rule. FIFO misses and clock hits. This is a replacement model.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Replacement and working-set policy models** — Compare FIFO and clock/second-chance traces under a small fixed frame budget, with accessed/dirty state, workload choices and legal victim selection. Mark swap/replacement as an explicitly configured educational model or Linux comparison, not a claim about untouched xv6."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R591",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Considering Dirty Pages, after the clock illustration"
+            ]
+          },
+          "purpose": "Try it yourself. Mark B dirty and A clean. A dirty victim can require writeback before reuse. If writeback fails, preserve the old data and report that no replacement completed. State whether your version prefers clean pages. The name clock alone does not fix that policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Replacement and working-set policy models** — Compare FIFO and clock/second-chance traces under a small fixed frame budget, with accessed/dirty state, workload choices and legal victim selection. Mark swap/replacement as an explicitly configured educational model or Linux comparison, not a claim about untouched xv6."
+          },
+          "outcomeIds": [
+            "SYS10-O6"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R590",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "21.3 The Page Fault through 21.5 Page Fault Control Flow"
+            ]
+          },
+          "purpose": "Start here. A process asks for a permitted page that is absent. Draw one run with a free frame and one with none. The second needs a legal victim or a failure decision. A full memory pool is separate from the fault that exposed it. Stop before assuming this teaching kernel swaps pages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Pressure, paging and system-level guarantees** — Differentiate page faults, memory pressure, eligible reclamation, writeback and out-of-memory responses under a specified OS model. Analyze a bounded failure/recovery case and avoid attributing a simulator's OOM decision to the host Linux policy."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R599",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reclaim and OOM killer"
+            ]
+          },
+          "purpose": "Reference. Compare a clean file-backed page that can be fetched again with a dirty page still awaiting writeback. Which might be reclaimed immediately? If neither is eligible, an allocation may fail. Check what Linux can do under continuing pressure. Keep the whole comparison on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Pressure, paging and system-level guarantees** — Differentiate page faults, memory pressure, eligible reclamation, writeback and out-of-memory responses under a specified OS model. Analyze a bounded failure/recovery case and avoid attributing a simulator's OOM decision to the host Linux policy."
+          },
+          "outcomeIds": [
+            "SYS10-O5"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Cases, Expectations and Assertions"
+            ]
+          },
+          "purpose": "Start here. An oracle gives an expected answer derived independently of the code under test. For a pool of two numbered tokens with lowest-free selection, predict allocations 0, 1, failure. Release 0 and expect 0 next. Before reading model output, record both membership and owner counts. Which failed prerequisite would make later observations meaningless?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Subsystem invariants and independent oracles** — Choose one scoped implementation among allocation/ownership, translation/permissions or replacement, and publish its state-machine contract and implementation-specific invariants. Verify normal and adversarial cases with independent expected state, documenting which mechanisms are only solved by hand or source trace rather than implemented."
+          },
+          "outcomeIds": [
+            "SYS10-O12"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests that compare results, first assertion"
+            ]
+          },
+          "purpose": "Try it yourself. Choose just one AS3 path. Write the normal result, an exact boundary and a rejected operation with unchanged state. Change one expected value on purpose. A useful test should fail. Restore it and compare each step with a hand table rather than a second call to your implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Subsystem invariants and independent oracles** — Choose one scoped implementation among allocation/ownership, translation/permissions or replacement, and publish its state-machine contract and implementation-specific invariants. Verify normal and adversarial cases with independent expected state, documenting which mechanisms are only solved by hand or source trace rather than implemented."
+          },
+          "outcomeIds": [
+            "SYS10-O12"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Kernel File Objects, Filesystems and Durability Boundaries",
+      "coverage": "partial",
+      "gap": "Keep Linux page-cache and persistence claims separate from the xv6 log. Use paper failures only.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.13 File descriptor layer"
+            ]
+          },
+          "purpose": "Start here. Revisit the shared cursor from SYS2. Two descriptor slots point to one file object at offset 3. A successful two-byte read through either advances the shared offset to 5. Close one slot. Which state must remain for the other reader?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**File descriptor to kernel object and lifetime** — Trace a SYS2 user file operation to process fd table, shared open-file description, offsets, permissions and final release in the named teaching source. Compare Linux struct file semantics only as documented and identify a counterexample where a removed pathname is not equivalent to a closed handle."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R622",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "filedup, fileclose and fileread, inode branch"
+            ]
+          },
+          "purpose": "See it work. Trace a reference count of two through two closes. The first leaves one. Only the last proceeds to the underlying release. In fileread, check where readability is tested and why a zero count does not advance the offset.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**File descriptor to kernel object and lifetime** — Trace a SYS2 user file operation to process fd table, shared open-file description, offsets, permissions and final release in the named teaching source. Compare Linux struct file semantics only as documented and identify a counterexample where a removed pathname is not equivalent to a closed handle."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.8 Inode layer and 8.12 Path names"
+            ]
+          },
+          "purpose": "Start here. An inode records a file’s identity and metadata. A directory entry connects a name to it. Draw a name and an open handle pointing to one file. Remove its last name. Which path can still reach it? The existing handle can retain a reference after lookup by that name fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Path lookup, inode identity and Linux VFS contrast** — Follow directory lookup and inode references through an open and unlink case. Contrast xv6 file/inode/buffer structures with Linux superblock, dentry, inode and struct file without asserting xv6 has Linux VFS or the same symlink and permission policies."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R623",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "namex, then iput, last reference with zero links"
+            ]
+          },
+          "purpose": "See it work. Follow one path component through the directory lookup. Compare a failed lookup with an inode whose link count is zero but which still has another reference. Find the two counts involved before storage is released.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Path lookup, inode identity and Linux VFS contrast** — Follow directory lookup and inode references through an open and unlink case. Contrast xv6 file/inode/buffer structures with Linux superblock, dentry, inode and struct file without asserting xv6 has Linux VFS or the same symlink and permission policies."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R598",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Directory Entry Cache through The File Object, then The Superblock Object"
+            ]
+          },
+          "purpose": "Reference. Label the Linux directory entry, inode, open file and filesystem instance. Two opens can have different positions while referring to the same inode. Which object carries the open state? Use the Linux file object here. Keep these names separate from xv6 structures.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Path lookup, inode identity and Linux VFS contrast** — Follow directory lookup and inode references through an open and unlink case. Contrast xv6 file/inode/buffer structures with Linux superblock, dentry, inode and struct file without asserting xv6 has Linux VFS or the same symlink and permission policies."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R623",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "readi, end-of-file bound and block loop"
+            ]
+          },
+          "purpose": "Start here. A file is six bytes long. Start at offset four and request five bytes. The bound reduces the count to two. Follow bmap to the block and bread to its buffer. A successful read returns two. Now start at six. Predict zero with no data block needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Read/write to buffers and block I/O** — Trace a bounded syscall through file position, inode/block mapping, buffer lookup and a device request/return. Show where short read/write, end-of-file, denied access or I/O error changes the observable result rather than treating every operation as one whole message."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R624",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bread, valid-buffer test and virtio_disk_rw"
+            ]
+          },
+          "purpose": "See it work. Compare a buffer already holding valid bytes with a miss. Only the latter needs the device read here. Locate the return to readi and then the offset update in fileread from 6.1. Does seeing two returned bytes prove the disk was contacted? No.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Read/write to buffers and block I/O** — Trace a bounded syscall through file position, inode/block mapping, buffer lookup and a device request/return. Show where short read/write, end-of-file, denied access or I/O error changes the observable result rather than treating every operation as one whole message."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.4 Logging layer and 8.5 Log design"
+            ]
+          },
+          "purpose": "Start here. A transaction groups changes that recovery should apply together. Draw a data block and a metadata block. The log first stores their new contents and then a header marking the transaction committed. Stop before and after that header. Which version can recovery replay? Assume the documented ordering and intact block writes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Dirty state, journal and crash ordering** — Analyze a source-supported teaching filesystem log or a declared toy commit/flush sequence with a crash between metadata/data stages. Distinguish block buffer, Linux page cache and application data buffer, and explain why a filesystem journal is not SYS5's application WAL."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R625",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "commit and recover_from_log"
+            ]
+          },
+          "purpose": "Try it yourself. Mark write_log, the first write_head, installation at the home blocks and clearing the header. A stop after a committed header but before installation leaves a transaction for recovery. Before that header the new transaction is not committed. This paper trace establishes no device power-loss guarantee.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Dirty state, journal and crash ordering** — Analyze a source-supported teaching filesystem log or a declared toy commit/flush sequence with a crash between metadata/data stages. Distinguish block buffer, Linux page cache and application data buffer, and explain why a filesystem journal is not SYS5's application WAL."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R599",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Page cache, buffered file data"
+            ]
+          },
+          "purpose": "Start here. Give a write four checkpoints. Bytes leave an application buffer, the OS accepts them, dirty cached data is written back, and the required persistence operation succeeds. Stop after acceptance. Which later events remain unknown? A successful write can precede both of them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Acknowledgement versus persistence** — Differentiate userspace buffering, OS write acceptance, kernel dirty state, file sync, directory entry persistence and device flush under named assumptions. Reject a claim that ordinary write or a simulated journal commit always proves power-loss durability."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, synchronization and the directory entry"
+            ]
+          },
+          "purpose": "Reference. A new file’s data and the name in its directory have separate persistence questions. On Linux mark the file sync and the directory sync. Inject a failed file sync on paper. Report the error even if the original write succeeded. State the storage assumptions behind any stronger claim.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Acknowledgement versus persistence** — Differentiate userspace buffering, OS write acceptance, kernel dirty state, file sync, directory entry persistence and device flush under named assumptions. Reject a claim that ordinary write or a simulated journal commit always proves power-loss durability."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R598",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Handling errors during writeback, opening paragraphs"
+            ]
+          },
+          "purpose": "Start here. On paper a write succeeds but later writeback fails. Mark when the bytes were accepted, when failure arose and where the caller might learn of it. Compare an open that failed at lookup. Only the first scenario has an open writer whose completion must be checked.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent filesystem failure path** — Build a source-backed state/ownership table for missing inode, open-unlink lifetime and one injected block or writeback failure. Derive expected behavior before consulting a fixture, and explain which recovery semantics depend on actual journal/device guarantees."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R610",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sys_unlink, lookup failure and link-count update"
+            ]
+          },
+          "purpose": "Try it yourself. Build rows for a missing name and an existing file with a live handle. Only the successful unlink removes a directory entry. Revisit iput from 6.2. Put a simulated block failure in a separate row. Do not attribute Linux writeback error reporting to this function.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent filesystem failure path** — Build a source-backed state/ownership table for missing inode, open-unlink lifetime and one injected block or writeback failure. Derive expected behavior before consulting a fixture, and explain which recovery semantics depend on actual journal/device guarantees."
+          },
+          "outcomeIds": [
+            "SYS10-O7"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Devices, Interrupts and I/O Completion",
+      "coverage": "partial",
+      "gap": "Label each device event as a source prediction or a model step. Never access host devices or trigger a real failure.",
+      "resources": [
+        {
+          "resource": "R592",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "36.2 to 36.4, canonical device, polling and interrupts"
+            ]
+          },
+          "purpose": "Start here. A device exposes a status that software can check. Suppose one request finishes at tick 3. Poll at ticks 1, 2 and 3. Two checks find it busy. Compare a completion interrupt at 3 followed by a worker running at 5. Which time belongs to the device and which to the scheduler?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Polling, interrupts and request ownership** — Compare bounded polling, interrupt notification and deferred completion for a single guest device. Specify queue, in-flight and owned-buffer state; identify why a request may be waiting despite a ready CPU."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R626",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "virtio_disk_rw, descriptor allocation through sleep"
+            ]
+          },
+          "purpose": "See it work. A descriptor here describes part of an I/O request. Label the three for request, data and status. Mark waiting for free descriptors separately from sleeping after submission. Which wait can happen before the device even has this request? Only the first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Polling, interrupts and request ownership** — Compare bounded polling, interrupt notification and deferred completion for a single guest device. Specify queue, in-flight and owned-buffer state; identify why a request may be waiting despite a ready CPU."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R592",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "36.6 Methods of Device Interaction, memory-mapped I/O"
+            ]
+          },
+          "purpose": "Start here. With memory-mapped I/O a load or store at a documented address can reach a device register. Draw a notification register beside the request queue. Writing the register tells the device to look. Does that show the work has finished? Look for a separate completion event.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**MMIO and interrupt routing** — Trace a named emulated device's control/status access, interrupt-controller route, trap entry, acknowledge and wake-up sequence, separating guest-source behavior from Linux driver variations. Explain why MMIO is not ordinary cacheable RAM and why volatile alone is not a complete synchronization policy."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R613",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "devintr, external interrupt branch"
+            ]
+          },
+          "purpose": "See it work. The interrupt controller reports an interrupt number. Follow the VirtIO branch from plic_claim through virtio_disk_intr to plic_complete. Mark service of the device separately from telling the controller that this interrupt was handled. A timer takes a different branch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**MMIO and interrupt routing** — Trace a named emulated device's control/status access, interrupt-controller route, trap entry, acknowledge and wake-up sequence, separating guest-source behavior from Linux driver variations. Explain why MMIO is not ordinary cacheable RAM and why volatile alone is not a complete synchronization policy."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R626",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "virtio_disk_intr, interrupt acknowledgement through wakeup"
+            ]
+          },
+          "purpose": "Try it yourself. Locate the device acknowledgement, the used-ring entry, status check and clearing of the buffer’s disk flag. Which event can make the waiter runnable? Follow wakeup. The handler can process more than one used entry, so one interrupt is a poor proxy for a request count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**MMIO and interrupt routing** — Trace a named emulated device's control/status access, interrupt-controller route, trap entry, acknowledge and wake-up sequence, separating guest-source behavior from Linux driver variations. Explain why MMIO is not ordinary cacheable RAM and why volatile alone is not a complete synchronization policy."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R592",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "36.5 More Efficient Data Movement With DMA"
+            ]
+          },
+          "purpose": "Start here. With direct memory access, a device transfers data without the CPU copying each word. Draw one buffer and label when the CPU prepares it, when the device may use it and when the CPU regains access. Which event supplies evidence of completion?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**DMA and distinct address domains** — Distinguish CPU virtual, physical, guest physical and device DMA/bus addresses, including when IOMMU mappings and buffer-ownership transitions matter. Identify an invalid attempt to hand a raw user pointer directly to hardware, without any real DMA demonstration."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R600",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CPU and DMA addresses, example with X, Y and Z"
+            ]
+          },
+          "purpose": "See it work. Map X, the CPU’s virtual address, to physical Y. The device may use DMA address Z through an I/O memory management unit. A guest adds another physical address domain. Do not hand a CPU pointer to a device based on numerical equality. Trace the three labels on paper only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**DMA and distinct address domains** — Distinguish CPU virtual, physical, guest physical and device DMA/bus addresses, including when IOMMU mappings and buffer-ownership transitions matter. Identify an invalid attempt to hand a raw user pointer directly to hardware, without any real DMA demonstration."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R600",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of DMA mappings, coherent example and the ordering warning"
+            ]
+          },
+          "purpose": "Start here. Imagine writing the buffer address into a descriptor and then setting its valid flag. Even coherent memory can need ordering. What if the device sees valid before the address? Mark the required order. For a streaming mapping also check the direction and when ownership must be synchronized.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Device-visible ordering and buffered writes** — Analyze a small queue descriptor or DMA ownership sequence, specifying coherent versus streaming mapping assumptions and appropriate synchronization. Contrast an acknowledged block request with device flush/persistence guarantees; avoid claiming a CPU fence alone solves every DMA visibility problem."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R626",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "virtio_disk_rw, ring publication and queue notification"
+            ]
+          },
+          "purpose": "Try it yourself. Follow the descriptor index into the available ring, then the barrier, index increment, next barrier and device notification. Predict what information would be missing if notification came first. Publication, completion and persistence are three different observations. This guest driver cannot establish Linux DMA behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Device-visible ordering and buffered writes** — Analyze a small queue descriptor or DMA ownership sequence, specifying coherent versus streaming mapping assumptions and appropriate synchronization. Contrast an acknowledged block request with device flush/persistence guarantees; avoid claiming a CPU fence alone solves every DMA visibility problem."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R601",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introduction and Initializing completions, timeout lifetime warning"
+            ]
+          },
+          "purpose": "Start here. A completion lets one path signal another. If the waiter times out, the producer may still be using the object. Draw a late signal after timeout. Which state must stay live? Keep the record until no producer can touch it. A timeout does not revoke device access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cancellation, duplicate completion and recovery** — Construct a request state machine for queued, in-flight, completed, canceled and failed states. Inject one late interrupt, duplicate completion or device error; prove by state/identity checks that a buffer cannot be freed twice or a waiter silently remain blocked."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Cases, Expectations, first equality example"
+            ]
+          },
+          "purpose": "Try it yourself. Model one slot with request number 7. Cancel its wait, drain outstanding work and only then reuse the slot for 8. Inject an old notification tagged 7. It must not finish 8. Deliver 8 twice and expect just one release. This identity check is a model rule. It cannot substitute for stopping actual device writes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cancellation, duplicate completion and recovery** — Construct a request state machine for queued, in-flight, completed, canceled and failed states. Inject one late interrupt, duplicate completion or device error; prove by state/identity checks that a buffer cannot be freed twice or a waiter silently remain blocked."
+          },
+          "outcomeIds": [
+            "SYS10-O8"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R626",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "virtio_disk_intr, status test and used index"
+            ]
+          },
+          "purpose": "Start here. On the normal branch mark status checked, buffer released from device work and waiter notified. Follow a nonzero status separately. In this revision the handler panics before the normal wakeup. Do this on paper only. Label both as source predictions. No timing has been measured.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Source-grounded device observation and limits** — Compare a reproducible source trace and a synthetic failure fixture for the same bounded completion mechanism. State which events were actually observed and which were inferred, and identify one Linux-specific or physical-device behavior that the simulator cannot establish."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        },
+        {
+          "resource": "R601",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signaling completions, then Waiting for completions"
+            ]
+          },
+          "purpose": "Try it yourself. Create a finite model that reports a failed status to a waiter instead of panicking. Keep request, signal and worker-resume events in separate columns. Which line differs from the pinned handler? A modeled error return is an added policy. A successful notification alone cannot identify the I/O result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Source-grounded device observation and limits** — Compare a reproducible source trace and a synthetic failure fixture for the same bounded completion mechanism. State which events were actually observed and which were inferred, and identify one Linux-specific or physical-device behavior that the simulator cannot establish."
+          },
+          "outcomeIds": [
+            "SYS10-O11"
+          ],
+          "assessmentIds": [
+            "SYS10-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Process Isolation, Resource Control and Virtualization",
+      "coverage": "partial",
+      "gap": "Keep resource and permission examples hypothetical. No elevated access, VM or container runtime is required.",
+      "resources": [
+        {
+          "resource": "R587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 User mode and supervisor mode, then 2.7 Security Model"
+            ]
+          },
+          "purpose": "Start here. A user program asks the kernel to open a file. Entering privileged code lets the kernel evaluate the request. It does not entitle the caller to success. Separate processor privilege, the caller’s identity and the access rule. Which of these does a mode switch decide?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Privileges, credentials and denied operations** — Use a named kernel or Linux documentation to trace a user/kernel protection decision, permission/credential state and a rejected operation. Contrast actual xv6 mechanisms with documented Linux credential and capability behavior without running a privileged exploit."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R602",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, traditional permission checks and CAP_DAC_OVERRIDE"
+            ]
+          },
+          "purpose": "See it work. In a simplified Linux example, a file allows only its owner to read it. Assume an unrelated caller without special capabilities, extra grants or an open handle. Predict denial. A capability is a particular authority. Do not infer Linux credential checks from the xv6 processor mode.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Privileges, credentials and denied operations** — Use a named kernel or Linux documentation to trace a user/kernel protection decision, permission/credential state and a rejected operation. Contrast actual xv6 mechanisms with documented Linux credential and capability behavior without running a privileged exploit."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R603",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, namespace types table"
+            ]
+          },
+          "purpose": "Start here. A namespace changes which instances of a resource a process sees. Place process numbers, mount points and network interfaces in three columns. Match each to PID, mount and network namespaces. A different process-number view says nothing by itself about the mount list or CPU allowance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Namespaces as scoped views, not full security** — Compare PID, mount and network namespace effects on identity and visibility in a stated Linux process example. Identify shared-kernel operations that namespaces alone do not prohibit, and state explicitly that unmodified xv6 does not implement Linux namespaces."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R604",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, nested namespaces and process IDs"
+            ]
+          },
+          "purpose": "See it work. Draw one process visible as 6 inside and 406 in an ancestor namespace. Count distinct processes. There is one. Check which direction visibility runs and why the two observers can report different identifiers. No namespace setup is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Namespaces as scoped views, not full security** — Compare PID, mount and network namespace effects on identity and visibility in a stated Linux process example. Identify shared-kernel operations that namespaces alone do not prohibit, and state explicitly that unmodified xv6 does not implement Linux namespaces."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R605",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is cgroup, then pids.max and pids.current"
+            ]
+          },
+          "purpose": "Start here. A control group accounts for resource use across a group of tasks. Suppose a group has two single-threaded tasks and a limit of two with no other restriction. Predict a third creation attempt. It fails at the limit. Removing a task frees capacity. The limit does not authenticate the requester.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Cgroup v2 resource policy** — Interpret a declared Linux cgroup v2 CPU/memory/pids example, its accounting/limit response and an overload/denial case. Distinguish resource allocation from authentication and verify which controller behavior the cited Linux documentation actually promises."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R605",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "cpu.max, memory.max and the events files"
+            ]
+          },
+          "purpose": "Try it yourself. Read 20000 per 100000 microseconds as an aggregate CPU quota for ordinary fair-class work. That is one fifth of one CPU over a period, with no guarantee of service at a particular instant. Compare reaching a memory limit. Reclaim may intervene before a group runs out of memory. Which counter could distinguish the cases?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Cgroup v2 resource policy** — Interpret a declared Linux cgroup v2 CPU/memory/pids example, its accounting/limit response and an overload/denial case. Distinguish resource allocation from authentication and verify which controller behavior the cited Linux documentation actually promises."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R606",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Kernel namespaces, Control groups and Linux kernel capabilities"
+            ]
+          },
+          "purpose": "Start here. Draw a service that needs one input directory and a fixed memory allowance. Use a mount view to describe visible paths, a group limit for the budget and a list of allowed privileges. Which rule prevents the service from reading a mistakenly exposed file? The memory limit makes no such decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Container boundary composition** — Reason about namespace, mount, capabilities, seccomp and cgroup contributions to a bounded service sandbox. Show one bypassable assumption if only a single mechanism is configured; identify which protections still depend on the shared host kernel."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R607",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening explanation of seccomp profiles, before configuration"
+            ]
+          },
+          "purpose": "Reference. A system call filter can restrict operations reaching the kernel. Consider a permitted file read. A filter allowing the operation cannot by itself decide whether the file belongs to the caller. Recheck the mount view and permissions. Read the overview only and leave the host configuration unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Container boundary composition** — Reason about namespace, mount, capabilities, seccomp and cgroup contributions to a bounded service sandbox. Show one bypassable assumption if only a single mechanism is configured; identify which protections still depend on the shared host kernel."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R608",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does virtualization work, Virtual machines and Hypervisors"
+            ]
+          },
+          "purpose": "Start here. Sketch a guest application, a guest kernel, a hypervisor and host resources. A virtual machine can run its own kernel. Compare the shared kernel in the previous container example. Which layer presents virtual hardware to the guest? The hypervisor manages that boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hypervisors and layered address translation** — Contrast guest kernel, hypervisor, host and hardware protections for a toy virtual machine. Trace guest virtual, guest physical and host physical identity in a declared model, and explain why virtualization is not proof of secure device passthrough or side-channel isolation."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R609",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acronyms and Translation, guest paging enabled"
+            ]
+          },
+          "purpose": "See it work. Use a toy two-stage map with 4096-byte pages. Guest virtual page 2 maps to guest physical frame 5 and then host frame 9. Carry offset 3 through both stages. The host address is 36867. A missing second mapping stops the trace. The source describes x86 KVM. Keep it separate from the xv6 guest.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Hypervisors and layered address translation** — Contrast guest kernel, hypervisor, host and hardware protections for a toy virtual machine. Trace guest virtual, guest physical and host physical identity in a declared model, and explain why virtualization is not proof of secure device passthrough or side-channel isolation."
+          },
+          "outcomeIds": [
+            "SYS10-O9"
+          ],
+          "assessmentIds": [
+            "SYS10-AS1"
+          ]
+        },
+        {
+          "resource": "R605",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "PID controller, pids.events and the max counter"
+            ]
+          },
+          "purpose": "Start here. A toy service cannot create a new worker. Predict two records before looking. Hitting a configured task limit should be consistent with a limit event. A separate permission denial need not change that counter. A shared counter alone cannot identify the responsible request. What time and group information is missing?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Cross-layer threat and source provenance** — Analyze supplied failed access or resource exhaustion using a comparison table of source-observed teaching-kernel behavior, Linux-documented features and synthetic model states. State exactly which layer should reject the request; do not infer equivalence from similar API names."
+          },
+          "outcomeIds": [
+            "SYS10-O13"
+          ],
+          "assessmentIds": [
+            "SYS10-AS5"
+          ]
+        },
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "allocproc, scan for an unused slot and failure return"
+            ]
+          },
+          "purpose": "Try it yourself. Now fill every slot on a paper xv6 process table. Follow the unsuccessful search. Compare its failure with a Linux control-group limit. The symptom can look similar. Label the first row pinned source, the second Linux documentation and any invented counts model assumptions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Cross-layer threat and source provenance** — Analyze supplied failed access or resource exhaustion using a comparison table of source-observed teaching-kernel behavior, Linux-documented features and synthetic model states. State exactly which layer should reject the request; do not infer equivalence from similar API names."
+          },
+          "outcomeIds": [
+            "SYS10-O13"
+          ],
+          "assessmentIds": [
+            "SYS10-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Integrated Educational-Kernel Investigation and Defense",
+      "coverage": "partial",
+      "gap": "For 9.2 reuse the AS3 subsystem as specified in AS5 Work. For 9.5 reserve the unseen case for independent review. Follow AS5 Evidence for the handoff in 9.7.",
+      "resources": [
+        {
+          "resource": "R615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fork, call to uvmcopy, and scheduler, call to swtch"
+            ]
+          },
+          "purpose": "Start here. Build a source record with the full revision in the URL, RISC-V target, file, function and one predicted transition. Cross-check the same revision for the syscall and memory paths. Mark an added copy-on-write rule as an extension. A source walk can be repeated without a guest run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One source-pinned investigation contract** — Pin the public educational kernel and selected RISC-V/other target, document absent lab extensions and choose a safe nonprivileged guest or reproducible source-backed simulator route. Reference the real syscall, scheduler and memory pathways studied earlier; no second kernel project or invented Linux implementation is required."
+          },
+          "outcomeIds": [
+            "SYS10-O14"
+          ],
+          "assessmentIds": [
+            "SYS10-AS5"
+          ]
+        },
+        {
+          "resource": "R597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Cases, Expectations and Assertions"
+            ]
+          },
+          "purpose": "Start here. Write one claim that must always hold and one that needs a progress assumption. In a two-ticket model no ticket has two owners. A waiting caller gets a turn only if an owner releases a ticket and the selection rule eventually chooses that caller. Try an unowned release. Predict rejection and unchanged counts before checking.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Explicit safety, progress and resource claims** — Write one inspectable state contract with ownership invariants, an appropriate progress or fairness assumption, and a denied-access condition for the chosen interaction. Label source-backed transitions separately from simulator assumptions and demonstrate normal, boundary and fault effects with independently hand-derived oracles."
+          },
+          "outcomeIds": [
+            "SYS10-O14"
+          ],
+          "assessmentIds": [
+            "SYS10-AS5"
+          ]
+        },
+        {
+          "resource": "R597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Isolating Behavior, opening discussion"
+            ]
+          },
+          "purpose": "Start here. Replace a helper in a local model with three scripted replies, success, failure, success. Fix the input order and stop after three calls. Record which state may change on failure and verify the last success. Repeat from reset. Identical inputs make the comparison reproducible. No kernel build or host fault injection is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe reproducible fault injection** — Use isolated synthetic state, declared deterministic seeds or an optional QEMU guest to introduce a lost wakeup, stale mapping, invalid owner, I/O error or denied privilege. Limit memory, time and permissions, and distinguish actual guest execution from a modeled event without risky host-kernel actions."
+          },
+          "outcomeIds": [
+            "SYS10-O12"
+          ],
+          "assessmentIds": [
+            "SYS10-AS3"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First generated test, then a failing test and its output"
+            ]
+          },
+          "purpose": "Start here. Use an unrelated counter limited to two. Suppose a correction now refuses the third item but also rejects the second. A test for overflow alone passes. Add the previously valid second item and check both expected states. If an invariant remains unsupported, record the limit of the proposed repair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Minimal correction and previously-correct regression** — Repair the first violated invariant in the implemented model or explain a justified bounded refusal when the safe change cannot be established. Re-run both the unfamiliar failure and previously successful fixtures against independent expected states, not the implementation's own output."
+          },
+          "outcomeIds": [
+            "SYS10-O14"
+          ],
+          "assessmentIds": [
+            "SYS10-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

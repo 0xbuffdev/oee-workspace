@@ -1,0 +1,15 @@
+{
+  "id": "R613",
+  "kind": "documentation",
+  "title": "MIT xv6 RISC-V, kernel/trap.c",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/mit-pdos/xv6-riscv/blob/9b9ab5e130a120210c540a20a6ba288a952cb3d5/kernel/trap.c",
+    "notes": "Source at 9b9ab5e, 31 August 2024. Find the named symbol in the file. Read only, without building or booting the kernel."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The cause branches separate user calls, device interrupts and unhandled traps.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R597",
+  "kind": "documentation",
+  "title": "Linux kernel, Writing Tests with KUnit",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/dev-tools/kunit/usage.html",
+    "notes": "Use the assertion and isolation examples on paper. A kernel build is unnecessary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The examples distinguish expected results, test assumptions and replaceable dependencies.",
+    "checkedOn": "2026-12-29"
+  }
+}
