@@ -1,0 +1,15 @@
+{
+  "id": "R664",
+  "kind": "course-material",
+  "title": "Beej’s Guide to Network Programming, System Calls or Bust",
+  "access": {
+    "mode": "free",
+    "url": "https://beej.us/guide/bgnet/html/split/system-calls-or-bust.html",
+    "notes": "Read the explanations in chapter 5. Replace external addresses with paper examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how listening and accepting produce distinct sockets.",
+    "checkedOn": "2026-12-30"
+  }
+}

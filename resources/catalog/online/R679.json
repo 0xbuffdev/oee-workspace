@@ -1,0 +1,15 @@
+{
+  "id": "R679",
+  "kind": "course-material",
+  "title": "Tokio tutorial, Framing",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/tokio/tutorial/framing",
+    "notes": "Use the buffered read and parsing examples. No Tokio or Redis setup required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why a parser retains incomplete bytes and consumes only a complete frame.",
+    "checkedOn": "2026-12-30"
+  }
+}

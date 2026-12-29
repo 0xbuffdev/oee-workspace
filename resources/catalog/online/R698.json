@@ -1,0 +1,15 @@
+{
+  "id": "R698",
+  "kind": "course-material",
+  "title": "Google SRE, Handling Overload",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/handling-overload/",
+    "notes": "Use the load and rejection examples on paper. No public traffic needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates the cost of a request from the count of attempts.",
+    "checkedOn": "2026-12-30"
+  }
+}

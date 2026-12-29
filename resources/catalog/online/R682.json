@@ -1,0 +1,15 @@
+{
+  "id": "R682",
+  "kind": "article",
+  "title": "Amazon Builders’ Library, Making retries safe with idempotent APIs",
+  "access": {
+    "mode": "free",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "notes": "Read the response-loss example only. No cloud account or deployment required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects an uncertain outcome to the risk of repeating a side effect.",
+    "checkedOn": "2026-12-30"
+  }
+}

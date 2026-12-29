@@ -1,0 +1,15 @@
+{
+  "id": "R690",
+  "kind": "documentation",
+  "title": "Linux manual, epoll(7)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+    "notes": "Use the pipe and event cache examples on paper. No raw system calls required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how unread bytes, starvation and cached events complicate edge-triggered loops.",
+    "checkedOn": "2026-12-30"
+  }
+}

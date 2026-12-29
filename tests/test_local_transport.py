@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS4", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS5", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,28 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys4_preview_distinguishes_quota_from_would_block(self):
+        def snapshot():
+            return {p.relative_to(self.root): p.read_bytes()
+                    for p in self.root.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        self.assertIn('reading-review/SYS4"', self.get("course/SYS4")[2])
+        self.assertIn("Mio 1.2.2", self.get("reading-review/SYS4")[2])
+        page = self.get("reading-review/SYS4/4/3")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS4/4/3"', page)
+        self.assertLess(page.index("first edge"), page.index("A quota is a voluntary stop"))
+        self.assertLess(page.index("A quota is a voluntary stop"), page.index("three chunks"))
+        self.assertNotIn("three chunks", self.get("reading-review/SYS4/4/4")[2])
+        for lesson in (2, 3, 4):
+            status, _, page = self.get(f"reading-review/SYS4/9/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/SYS4")[0], 404)
+        self.assertEqual(before, snapshot())
 
     def test_sys3_preview_separates_channel_example_from_capacity_rule(self):
         def snapshot():

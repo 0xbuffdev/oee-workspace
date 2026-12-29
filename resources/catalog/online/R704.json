@@ -1,0 +1,15 @@
+{
+  "id": "R704",
+  "kind": "documentation",
+  "title": "The Cargo Book, Cargo.toml vs Cargo.lock",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+    "notes": "Read the resolution example only. No dependency update required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why a version requirement and the exact selected dependency can differ.",
+    "checkedOn": "2026-12-30"
+  }
+}

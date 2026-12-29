@@ -1,0 +1,15 @@
+{
+  "id": "R674",
+  "kind": "documentation",
+  "title": "Linux manual, listen(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/listen.2.html",
+    "notes": "Read the TCP backlog note only. No system tuning."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains which Linux queue the backlog argument addresses.",
+    "checkedOn": "2026-12-30"
+  }
+}

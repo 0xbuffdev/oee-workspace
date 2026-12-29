@@ -1,0 +1,15 @@
+{
+  "id": "R681",
+  "kind": "article",
+  "title": "Amazon Builders’ Library, Timeouts, retries, and backoff with jitter",
+  "access": {
+    "mode": "free",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "notes": "Read the timing discussion. Keep the example local and finite."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates a caller’s waiting policy from the outcome of the call.",
+    "checkedOn": "2026-12-30"
+  }
+}

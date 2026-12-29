@@ -1,0 +1,15 @@
+{
+  "id": "R677",
+  "kind": "documentation",
+  "title": "RFC 9525, Service Identity in TLS",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
+    "notes": "Use section 6 with a supplied name and certificate record. Do not change trust settings."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes the identifiers a client expects from those a server presents.",
+    "checkedOn": "2026-12-30"
+  }
+}

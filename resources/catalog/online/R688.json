@@ -1,0 +1,15 @@
+{
+  "id": "R688",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, TCP tests",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/tests/tcp.rs",
+    "notes": "Read the named test only. Skip live reset experiments and do not run the suite."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Provides concrete loopback expectations for accept, read and connection failures.",
+    "checkedOn": "2026-12-30"
+  }
+}

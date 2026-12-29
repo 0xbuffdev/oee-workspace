@@ -1,0 +1,15 @@
+{
+  "id": "R683",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, TCP server example",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/examples/tcp_server.rs",
+    "notes": "Read the pinned example only. Skip its fixed port, unbounded loop and raw logging."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Exposes registration, dispatch and deliberate simplifications in a short Rust example.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R686",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, Waker documentation",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/src/waker.rs",
+    "notes": "Read the cross-thread example as normal thread code. Keep it outside raw signal handlers."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a controller can wake a waiting poll loop using a separate token.",
+    "checkedOn": "2026-12-30"
+  }
+}

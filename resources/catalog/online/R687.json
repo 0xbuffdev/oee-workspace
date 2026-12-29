@@ -1,0 +1,15 @@
+{
+  "id": "R687",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, package manifest",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/Cargo.toml",
+    "notes": "Inspect version and feature names only. This is a source snapshot."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes the polling feature from the network types used in the example.",
+    "checkedOn": "2026-12-30"
+  }
+}

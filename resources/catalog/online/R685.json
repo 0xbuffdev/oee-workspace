@@ -1,0 +1,15 @@
+{
+  "id": "R685",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, Linux epoll selector",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/src/sys/unix/selector/epoll.rs",
+    "notes": "Inspect the flag conversion only. Use safe public APIs for learner code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows which epoll flags the pinned backend selects for each interest.",
+    "checkedOn": "2026-12-30"
+  }
+}

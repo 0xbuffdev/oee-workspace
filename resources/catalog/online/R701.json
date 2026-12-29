@@ -1,0 +1,15 @@
+{
+  "id": "R701",
+  "kind": "course-material",
+  "title": "Tokio, Unit Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/tokio/topics/testing",
+    "notes": "Read the mock input and output examples only. Translate the steps to a paper script."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows a controlled reader and an independently specified expected response.",
+    "checkedOn": "2026-12-30"
+  }
+}
