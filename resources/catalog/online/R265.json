@@ -4,12 +4,12 @@
   "title": "Computer Science Field Guide · Text",
   "access": {
     "mode": "free",
-    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/text/",
-    "notes": "Use the ASCII table in 5.4.1. The Unicode section comes later."
+    "url": "https://github.com/uccser/cs-field-guide/blob/0a194b91644656c27cceba034ebcc1add2184885/csfieldguide/chapters/content/en/data-representation/sections/text.md#ascii",
+    "notes": "In the GitHub preview, find 1000001. Each row contains three code and character pairs."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "The character table pairs letters and seven-bit patterns.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "The Field Guide 3.17.0 ASCII table pairs seven-bit codes with letters. The browser exposed uppercase A and B and their codes as separate cells in consecutive rows.",
+    "checkedOn": "2026-12-29"
   }
 }

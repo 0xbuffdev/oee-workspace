@@ -24,10 +24,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.1. What's the big picture?"
+              "Solution to card puzzles, low and high signals"
             ]
           },
-          "purpose": "Start here. Read the opening paragraphs and picture a card face up or face down. Predict the number of dots on the third card, then check it. Stop before the number puzzle. If the cards do not load, use the low and high words below the puzzle.",
+          "purpose": "Start here. A lamp can be off or on. Give off the digit 0 and on the digit 1. Find “low low high” in the reading. Use 0 for low and 1 for high. Predict the first four digits, then check the line below. Stop there.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -90,10 +90,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.1. What's the big picture?"
+              "Solution to card puzzles, physical signals and digits"
             ]
           },
-          "purpose": "Start here. Find the line of low and high words. Match the first four words to the digits below. Stop at Bits Jargon Buster. You only need the text.",
+          "purpose": "Start here. Return to the line of low and high signals. Imagine swapping the labels so high means 0. What happens to the first four digits? Check that every digit flips. Read the paragraph below the digits and stop before Bits.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -134,10 +134,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.2. Getting started — Dot Combinations"
+              "Why does adding one more dot double the number of possible patterns?"
             ]
           },
-          "purpose": "Start here. Compare two dots with three, then check the explanation below the activity. Stop after the six-dot example. The same doubling rule works with eight positions.",
+          "purpose": "Start here. Three dots can make eight patterns. For each one, a fourth dot can be flat or raised. Predict how many patterns four dots can make. Check the explanation under the doubling question, then try six dots and stop at the answer.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -156,10 +156,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.3.1 and 5.3.2 — Numbers"
+              "Representing whole numbers in binary"
             ]
           },
-          "purpose": "Start here. Follow the decimal place values and the first binary example. Stop before negative numbers. Return to the course practice for two interpretations of the same byte.",
+          "purpose": "Start here. Find “Binary works” and read the next sentence. Start at the right with 1. Double it twice to get 2 and 4. In 101 the two ones count 4 and 1. What is 110 worth? Check by adding 4 and 2. Stop before the calculator.",
           "verification": "review-needed",
           "lesson": {
             "number": 4,
@@ -178,10 +178,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.4.1. ASCII"
+              "ASCII, first two capital letters"
             ]
           },
-          "purpose": "Start here. Read the opening character examples and find one letter in the table. Stop before the control characters. Some text encodings need more than one byte per character.",
+          "purpose": "Start here. Find 1000001 in the ASCII table. The next cell is A. Predict the next capital letter and its code, then check the row below. If the columns run together, compare A (1000001) with B (1000010). Stop there.",
           "verification": "review-needed",
           "lesson": {
             "number": 5,
@@ -203,7 +203,7 @@
               "Picture of Main Memory"
             ]
           },
-          "purpose": "Start here. Skip the arithmetic above the heading. Find the number outside a box and the bits inside it. Read the explanation of the boxes and stop before the question.",
+          "purpose": "Start here. Skip the arithmetic above the heading. Imagine that box 3 holds 00000101. Replace those bits with 00000000. Which number still tells you where to look? Check the paragraph about addresses. Stop before question 7.",
           "verification": "review-needed",
           "lesson": {
             "number": 6,
@@ -252,10 +252,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Chapter 3, Multiple-input Gates — The AND Gate and The NAND Gate"
+              "Chapter 3, The AND gate and The NAND gate"
             ]
           },
-          "purpose": "Start here. Find the two-input AND rule. Predict its output for each input pair and compare with the first table. Skip the transistor schematic and read the NAND rule.",
+          "purpose": "Start here. Read the AND rule. High means 1. Only two ones together give 1. Try 00, 01, 10 and 11 in order. Check that only the last pair gives 1. Flip each result and compare with the NAND rule. Stop there.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -297,10 +297,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Chapter 3, Multiple-input Gates — The OR Gate and The Exclusive-OR Gate"
+              "Chapter 3, The OR gate and The Exclusive-OR gate"
             ]
           },
-          "purpose": "Start here. Compare the two rules when both inputs are high. Check your prediction against the tables and stop before the alternative circuits.",
+          "purpose": "Start here. OR needs at least one 1. Exclusive OR needs exactly one. For inputs 0 and 1 both give 1. Now try two ones. Check your predictions against the rules in words under each heading. Stop before the circuits.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -440,7 +440,7 @@
               "Chapter 9, Multiplexers"
             ]
           },
-          "purpose": "Start here. Read the opening definition and look at the first selector symbol. Identify the single output. Stop before larger circuits. This example leaves conflicting drivers open.",
+          "purpose": "Start here. Read the opening definition. Here A selects which input reaches output D. Set I1 to 1 and I0 to 0. In this table A = 0 selects I1 and A = 1 selects I0. Predict D as A changes from 0 to 1. It should go from 1 to 0. Stop before the decoder.",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -511,10 +511,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Chapter 3, Multiple-input Gates — The Exclusive-OR Gate"
+              "Chapter 3, The Exclusive-OR gate"
             ]
           },
-          "purpose": "Reference. Check one pair of bits against the XOR rule. Stop at the two-input table. A whole-byte shift needs a different example.",
+          "purpose": "Reference. For one pair of bits, XOR gives 1 when the bits differ. Try 1 with 1, then 1 with 0. Check the rule in words and stop before the circuits.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,
@@ -533,10 +533,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Half-Adder"
+              "Chapter 9, A Half-Adder"
             ]
           },
-          "purpose": "Start here. Compare the four sums with the first table. Follow the two output columns for the final pair. Stop before the circuit drawings.",
+          "purpose": "Start here. Read the four sums. In binary, 1 plus 1 makes 10. Write the right digit in this column and carry the left digit to the next. Which digit is the sum bit? Check the paragraph above the table and stop.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -555,10 +555,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Full-Adder"
+              "Chapter 9, A Full-Adder"
             ]
           },
-          "purpose": "See it work. Find the middle column in the first addition and identify the extra input. Stop before the equations.",
+          "purpose": "See it work. Add binary 11 and 11. The right column sends a carry of 1 to the next. How many ones must that column add? Check the paragraph below the sum. Stop before the equations.",
           "verification": "review-needed",
           "lesson": {
             "number": 2,
@@ -577,10 +577,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "Full-Adder"
+              "Chapter 9, A Full-Adder"
             ]
           },
-          "purpose": "Start here. Follow the carry into the next column of the opening sum. Stop at the three-input explanation. Use the course width when you extend the chain.",
+          "purpose": "Start here. In binary 11 plus 11, the left column adds two ones and the carry, giving binary 11. Write 1 and carry 1 again. Check the full result against 110. Now try eight ones plus 1. What remains if you keep only eight bits?",
           "verification": "review-needed",
           "lesson": {
             "number": 3,
@@ -793,10 +793,10 @@
           "part": {
             "type": "topics",
             "titles": [
-              "5.6. Program Instructions"
+              "Program Instructions, first load and add example"
             ]
           },
-          "purpose": "Start here. Read the explanation of load and add below the first example. No programming is needed. Stop before the 32-bit encoding. Use the SEF1 table to look up actual instruction bytes.",
+          "purpose": "Start here. In the first example, each name starting with $ labels a register. The two li instructions put 10 and 20 in separate registers. Predict what add puts in $a0. Check the comments after #. The sum should be 30. Stop before the table. Use SEF1 for instruction bytes.",
           "verification": "review-needed",
           "lesson": {
             "number": 1,

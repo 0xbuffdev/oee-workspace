@@ -74,7 +74,7 @@ Already installed? Run `oee-workspace` in any terminal to reopen your last study
 
 ### Find readings for a lesson
 
-Open **Curriculum**, choose **SEF1** and look for **Course resources** above the outline. Choose **Preview draft readings** to see the sources for the course. Pick **Module 1** to find the card exercise for lesson 1.1. Each entry tells you where to start and when to stop.
+Open **Curriculum**, choose **SEF1** and look for **Course resources** above the outline. Choose **Preview draft readings** to see the sources for the course. Pick **Module 1** to find the signal exercise for lesson 1.1. Each entry tells you where to start and when to stop.
 
 Already in a lesson? Under **Optional study resources**, choose **Preview draft readings for this lesson**. Use **Open lesson** to return.
 

@@ -678,7 +678,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
             self.assertIn("Preview only", page)
             self.assertIn("Computer Science Field Guide", page)
             if suffix:
-                self.assertIn("Stop before the number puzzle", page)
+                self.assertIn("Predict the first four digits", page)
                 self.assertIn('topic/SEF1/1/1"', page)
         for route in ("readings/SEF1", "reading-review/SEF1/99", "reading-review/SEF1/1/99"):
             self.assertEqual(self.get(route)[0], 404)

@@ -1,15 +1,15 @@
 {
   "id": "R268",
   "kind": "course-material",
-  "title": "All About Circuits · Multiplexers",
+  "title": "Lessons in Electric Circuits, Volume IV · Multiplexers",
   "access": {
     "mode": "free",
-    "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/multiplexers/",
-    "notes": "Use the first diagram and definition. Skip the circuit construction."
+    "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Digital/DIGI_9.html#xtocid92146",
+    "notes": "Read the first sentence of Multiplexers. The table is an image. The lesson gives a two-row example in words."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "The opening explanation shows how a selector chooses a single input. It does not cover bus contention.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "In the pictured table the columns are I1, I0, A and D. With I1 high and I0 low, D is high for A equal to 0 and low for A equal to 1. Check these labels before comparing other selectors.",
+    "checkedOn": "2026-12-29"
   }
 }

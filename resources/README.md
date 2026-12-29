@@ -8,7 +8,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 On a Foundations course page, choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
-For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to predict the number of dots on a card. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
+For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
 A preview leaves your study folder alone. After a course passes review and its plan goes live, choose **Browse course readings** or **View readings** for a module. The lesson page will show its readings directly.
 

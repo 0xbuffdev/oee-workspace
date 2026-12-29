@@ -4,12 +4,12 @@
   "title": "Computer Science Field Guide · Getting started",
   "access": {
     "mode": "free",
-    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/getting-started/",
-    "notes": "Count the patterns in the text below Dot Combinations. You can skip the interactive."
+    "url": "https://github.com/uccser/cs-field-guide/blob/0a194b91644656c27cceba034ebcc1add2184885/csfieldguide/chapters/content/en/data-representation/sections/getting-started.md#why-does-adding-one-more-dot-double-the-number-of-possible-patterns",
+    "notes": "Read the explanation of doubling in the GitHub preview. Skip the lines in braces."
   },
   "verification": {
-    "status": "review-needed",
-    "basis": "The explanation doubles the number of possible patterns for each extra dot.",
-    "checkedOn": "2026-12-19"
+    "status": "verified",
+    "basis": "The Field Guide 3.17.0 explains how a fourth dot gives each three-dot pattern two versions. The written example works without the interactive.",
+    "checkedOn": "2026-12-29"
   }
 }
