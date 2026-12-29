@@ -1,0 +1,15 @@
+{
+  "id": "R601",
+  "kind": "documentation",
+  "title": "Linux kernel, Completions",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/scheduler/completion.html",
+    "notes": "Use a timeline of two participants. No running kernel experiment is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The timeout warning shows why a signal can outlive its original waiter.",
+    "checkedOn": "2026-12-29"
+  }
+}

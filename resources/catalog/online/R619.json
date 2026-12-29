@@ -1,0 +1,15 @@
+{
+  "id": "R619",
+  "kind": "documentation",
+  "title": "MIT xv6 RISC-V, kernel/pipe.c",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/mit-pdos/xv6-riscv/blob/9b9ab5e130a120210c540a20a6ba288a952cb3d5/kernel/pipe.c",
+    "notes": "Source at 9b9ab5e, 31 August 2024. Find the named symbol in the file. Read only, without building or booting the kernel."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The repeated empty-buffer test explains why a reader must recheck after waking.",
+    "checkedOn": "2026-12-29"
+  }
+}

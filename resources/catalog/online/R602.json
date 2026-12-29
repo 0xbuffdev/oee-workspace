@@ -1,0 +1,15 @@
+{
+  "id": "R602",
+  "kind": "documentation",
+  "title": "Linux manual, capabilities(7)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+    "notes": "Use the introductory permission example. Do not change credentials or capabilities."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The access check illustrates how the kernel considers specific authority.",
+    "checkedOn": "2026-12-29"
+  }
+}

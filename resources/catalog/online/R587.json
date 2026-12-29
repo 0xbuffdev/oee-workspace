@@ -1,0 +1,15 @@
+{
+  "id": "R587",
+  "kind": "course-material",
+  "title": "MIT xv6, a simple Unix-like teaching operating system",
+  "access": {
+    "mode": "free",
+    "url": "https://pdos.csail.mit.edu/6.S081/2024/xv6/book-riscv-rev4.pdf",
+    "notes": "PDF, RISC-V edition, revision 4 dated 31 August 2024. Use the section number and the adjacent text. No installation is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Links the user interface to worked kernel code and explains the assumptions behind each mechanism.",
+    "checkedOn": "2026-12-29"
+  }
+}

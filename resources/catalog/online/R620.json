@@ -1,0 +1,15 @@
+{
+  "id": "R620",
+  "kind": "documentation",
+  "title": "MIT xv6 RISC-V, kernel/vm.c",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/mit-pdos/xv6-riscv/blob/9b9ab5e130a120210c540a20a6ba288a952cb3d5/kernel/vm.c",
+    "notes": "Source at 9b9ab5e, 31 August 2024. Find the named symbol in the file. Read only, without building or booting the kernel."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Page walks, eager copies and the copy helpers expose different validation rules.",
+    "checkedOn": "2026-12-29"
+  }
+}

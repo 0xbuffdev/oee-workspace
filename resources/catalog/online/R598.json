@@ -1,0 +1,15 @@
+{
+  "id": "R598",
+  "kind": "documentation",
+  "title": "Linux kernel, Virtual File System overview",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/filesystems/vfs.html",
+    "notes": "Compare only the named objects and error descriptions. Record the documentation version used."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains directory entries, open files and the visibility of later writeback errors.",
+    "checkedOn": "2026-12-29"
+  }
+}

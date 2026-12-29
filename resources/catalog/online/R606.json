@@ -1,0 +1,15 @@
+{
+  "id": "R606",
+  "kind": "documentation",
+  "title": "Docker Docs, Docker Engine security",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/security/",
+    "notes": "Read the overview and the named mechanisms only. No installation or daemon access is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The document separates resource limits and namespace visibility from process privileges.",
+    "checkedOn": "2026-12-29"
+  }
+}

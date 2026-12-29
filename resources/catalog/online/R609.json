@@ -1,0 +1,15 @@
+{
+  "id": "R609",
+  "kind": "documentation",
+  "title": "Linux kernel, The x86 KVM shadow MMU",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/virt/kvm/x86/mmu.html",
+    "notes": "Read the acronym table and first translation cases. No VM or virtualization support is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Names the address spaces on the guest-to-host translation path.",
+    "checkedOn": "2026-12-29"
+  }
+}

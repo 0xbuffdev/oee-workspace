@@ -1,0 +1,15 @@
+{
+  "id": "R593",
+  "kind": "course-material",
+  "title": "MIT 6.1810, Copy-on-Write Fork for xv6",
+  "access": {
+    "mode": "free",
+    "url": "https://pdos.csail.mit.edu/6.1810/2024/labs/cow.html",
+    "notes": "2024 lab. Read the explanation and hints as an extension. No checkout or submission is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lab distinguishes the initial sharing rule from work deferred until a write fault.",
+    "checkedOn": "2026-12-29"
+  }
+}

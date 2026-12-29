@@ -1,0 +1,15 @@
+{
+  "id": "R590",
+  "kind": "course-material",
+  "title": "OSTEP, Beyond Physical Memory, Mechanisms",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+    "notes": "PDF, chapter 21. This is a paging model for comparison."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The fault path distinguishes getting a page from choosing a frame for it.",
+    "checkedOn": "2026-12-29"
+  }
+}

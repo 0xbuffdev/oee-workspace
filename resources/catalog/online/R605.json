@@ -1,0 +1,15 @@
+{
+  "id": "R605",
+  "kind": "documentation",
+  "title": "Linux kernel, Control Group v2",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+    "notes": "Use invented counts and limits on paper. Do not mount or write to control files."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The controller descriptions distinguish quota, memory pressure and task creation limits.",
+    "checkedOn": "2026-12-29"
+  }
+}

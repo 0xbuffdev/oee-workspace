@@ -1,0 +1,15 @@
+{
+  "id": "R607",
+  "kind": "documentation",
+  "title": "Docker Docs, Seccomp security profiles",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/security/seccomp/",
+    "notes": "Read the opening explanation only. Keep the existing host configuration unchanged."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The profile overview explains a filter’s scope at the system call boundary.",
+    "checkedOn": "2026-12-29"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R592",
+  "kind": "course-material",
+  "title": "OSTEP, I/O Devices",
+  "access": {
+    "mode": "free",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+    "notes": "PDF, chapter 36. Use only the paper device, without a host driver or physical hardware."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The simple register protocol leads into interrupts, DMA and device interfaces.",
+    "checkedOn": "2026-12-29"
+  }
+}

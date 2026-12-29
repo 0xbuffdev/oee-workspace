@@ -1,0 +1,15 @@
+{
+  "id": "R608",
+  "kind": "documentation",
+  "title": "Red Hat, What is virtualization?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.redhat.com/en/topics/virtualization/what-is-virtualization",
+    "notes": "Use the text on guest machines and hypervisors. Skip videos, product links and sign-up forms."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Introduces the role of a hypervisor before a two-stage translation example.",
+    "checkedOn": "2026-12-29"
+  }
+}

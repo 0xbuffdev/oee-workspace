@@ -1,0 +1,15 @@
+{
+  "id": "R600",
+  "kind": "documentation",
+  "title": "Linux kernel, Dynamic DMA mapping guide",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/core-api/dma-api-howto.html",
+    "notes": "Read the address diagram with the accompanying prose. No physical device is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The X, Y and Z example separates CPU and device addresses and explains memory ordering.",
+    "checkedOn": "2026-12-29"
+  }
+}
