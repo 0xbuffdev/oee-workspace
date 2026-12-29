@@ -1,0 +1,15 @@
+{
+  "id": "R471",
+  "kind": "documentation",
+  "title": "GNU C Library · Program Arguments",
+  "access": {
+    "mode": "free",
+    "url": "https://sourceware.org/glibc/manual/latest/html_node/Program-Arguments.html",
+    "notes": "Read the argc and argv example. Program names can vary across invocations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The array separates the invocation name from the arguments supplied by the caller.",
+    "checkedOn": "2026-12-29"
+  }
+}

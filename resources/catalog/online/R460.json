@@ -1,0 +1,15 @@
+{
+  "id": "R460",
+  "kind": "course-material",
+  "title": "Dive Into Systems · POSIX Threads",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C14-SharedMemory/posix.html",
+    "notes": "Read the create and join example in 14.2.1. Keep threads separate from the process exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The main thread supplies an argument and waits for the worker to finish.",
+    "checkedOn": "2026-12-29"
+  }
+}

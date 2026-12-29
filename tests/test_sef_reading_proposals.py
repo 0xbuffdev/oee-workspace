@@ -194,6 +194,26 @@ class SEFReadingProposals(unittest.TestCase):
         self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
                             for module in draft["modules"]))
 
+    def test_sef7_starts_preserve_course_boundaries_and_local_practice(self):
+        _, draft, review = self.proposals["SEF7"]
+        rows = list(decisions(review))
+        self.assertEqual(Counter(row[2] for row in rows), {"Start": 73, "Course": 5})
+        self.assertEqual({key for key, _, kind, _, _ in rows if kind == "Course"},
+                         {"1.12", "5.12", "6.10", "7.1", "7.9"})
+        notes = {key: note for key, _, _, _, note in rows}
+        self.assertIn("POSIX.1-2024", notes["1.10"])
+        self.assertIn("saved errno", notes["2.5"])
+        self.assertIn("on paper", notes["4.10"])
+        self.assertIn("127.0.0.1", notes["5.5"])
+        self.assertIn("4097", notes["5.11"])
+        self.assertIn("SO_ERROR", notes["6.3"])
+        self.assertIn("original deadline", notes["6.9"])
+        for _, _, kind, rid, _ in rows:
+            if kind == "Start":
+                self.assertNotIn(rid, {"B4", "B52", "B53"})
+        self.assertTrue(all(module["coverage"] == "partial" and module["gap"]
+                            for module in draft["modules"]))
+
     def test_gap_questions_point_to_earlier_free_readings(self):
         starts = {}
         catalog = self.reader.validate_catalog(self.reader.Check())

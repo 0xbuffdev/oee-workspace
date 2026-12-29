@@ -1,0 +1,15 @@
+{
+  "id": "R469",
+  "kind": "documentation",
+  "title": "Linux manual, udp(7)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man7/udp.7.html",
+    "notes": "Read the datagram receive rule. Use small loopback messages and a finite wait."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A receive takes at most one packet and a short buffer can discard its tail.",
+    "checkedOn": "2026-12-29"
+  }
+}

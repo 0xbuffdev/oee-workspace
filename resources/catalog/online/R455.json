@@ -1,0 +1,15 @@
+{
+  "id": "R455",
+  "kind": "course-material",
+  "title": "Dive Into Systems · Virtual Memory",
+  "access": {
+    "mode": "free",
+    "url": "https://diveintosystems.org/book/C13-OS/vm.html",
+    "notes": "Read the two-process example in 13.3.3. Draw a mapping for each process if the figure is hard to read."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The same virtual page number can lead to different physical frames.",
+    "checkedOn": "2026-12-29"
+  }
+}
