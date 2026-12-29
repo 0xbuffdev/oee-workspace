@@ -1,0 +1,15 @@
+{
+  "id": "R486",
+  "kind": "documentation",
+  "title": "W3C · Self-Review Questionnaire for Security and Privacy",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/TR/security-privacy-questionnaire/",
+    "notes": "Use the first questions with a synthetic local record. Skip features specific to browsers."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The questions ask which information a feature exposes, why and what else it could reveal.",
+    "checkedOn": "2026-12-29"
+  }
+}

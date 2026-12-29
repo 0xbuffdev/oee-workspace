@@ -1,0 +1,15 @@
+{
+  "id": "R482",
+  "kind": "documentation",
+  "title": "GOV.UK Service Manual · What each role does in a service team",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team",
+    "notes": "Compare the service owner and developer descriptions. Identify the actual reviewer separately."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The roles distinguish accountability for a decision from responsibility for implementation.",
+    "checkedOn": "2026-12-29"
+  }
+}

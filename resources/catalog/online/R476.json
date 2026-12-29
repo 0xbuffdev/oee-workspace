@@ -1,0 +1,15 @@
+{
+  "id": "R476",
+  "kind": "documentation",
+  "title": "GitHub Issues · Quickstart",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/quickstart",
+    "notes": "Read the sections on milestones and dependencies. Draw the same links in a local file without signing in."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A dependency describes a prerequisite. A milestone groups work toward a shared result.",
+    "checkedOn": "2026-12-29"
+  }
+}

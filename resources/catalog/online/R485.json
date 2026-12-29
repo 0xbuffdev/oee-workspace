@@ -1,0 +1,15 @@
+{
+  "id": "R485",
+  "kind": "documentation",
+  "title": "GitHub Docs · Licensing a repository",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository",
+    "notes": "Read the licensing guidance without changing a repository. Refer unclear cases to an authorized reviewer."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The text distinguishes repository visibility from permission and explains the limits of automatic detection.",
+    "checkedOn": "2026-12-29"
+  }
+}

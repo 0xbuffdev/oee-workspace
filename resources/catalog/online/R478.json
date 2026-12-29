@@ -1,0 +1,15 @@
+{
+  "id": "R478",
+  "kind": "documentation",
+  "title": "Tink · Choose a primitive",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/tink/choose-primitive",
+    "notes": "Compare the rows for authenticated encryption, a MAC and a signature. No package or key setup is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The comparison shows who can verify a message and which operations also protect its contents.",
+    "checkedOn": "2026-12-29"
+  }
+}

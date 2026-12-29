@@ -1,0 +1,15 @@
+{
+  "id": "R480",
+  "kind": "documentation",
+  "title": "GOV.UK Service Manual · Retiring your service",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+    "notes": "Read the transition and communication questions as a planning example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The guidance asks who relies on the old service and where those people can go next.",
+    "checkedOn": "2026-12-29"
+  }
+}
