@@ -1,0 +1,15 @@
+{
+  "id": "R771",
+  "kind": "documentation",
+  "title": "Grafana k6, Dropped iterations",
+  "access": {
+    "mode": "free",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/",
+    "notes": "Read the two explanations of missed starts. No account or software is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates client limits from slowing service as reasons for skipped work.",
+    "checkedOn": "2026-12-30"
+  }
+}

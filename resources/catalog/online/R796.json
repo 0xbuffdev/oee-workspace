@@ -1,0 +1,15 @@
+{
+  "id": "R796",
+  "kind": "documentation",
+  "title": "Tokio, Module mpsc",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/tokio/latest/tokio/sync/mpsc/index.html",
+    "notes": "Read the opening comparison of bounded and unbounded channels."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes what happens when a sender reaches a channel’s capacity.",
+    "checkedOn": "2026-12-30"
+  }
+}

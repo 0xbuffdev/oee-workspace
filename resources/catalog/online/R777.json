@@ -1,0 +1,15 @@
+{
+  "id": "R777",
+  "kind": "article",
+  "title": "Brendan Gregg, Off-CPU Analysis",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/offcpuanalysis.html",
+    "notes": "Read the named method and caveats. Skip system tracing commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates trace evidence from time missing in an on-CPU sample.",
+    "checkedOn": "2026-12-30"
+  }
+}

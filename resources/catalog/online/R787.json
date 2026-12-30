@@ -1,0 +1,15 @@
+{
+  "id": "R787",
+  "kind": "documentation",
+  "title": "OpenTelemetry, Metrics SDK",
+  "access": {
+    "mode": "free",
+    "url": "https://opentelemetry.io/docs/specs/otel/metrics/sdk/",
+    "notes": "Find Cardinality limits, then Overflow attribute. Skip exporter configuration."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes the handling of measurements beyond a series limit.",
+    "checkedOn": "2026-12-30"
+  }
+}

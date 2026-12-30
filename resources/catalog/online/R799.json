@@ -1,0 +1,15 @@
+{
+  "id": "R799",
+  "kind": "course-material",
+  "title": "Google SRE, Service Level Objectives",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/service-level-objectives/",
+    "notes": "Focus on setting measurable targets. Use the local workload on the card."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates a target to its indicator and population.",
+    "checkedOn": "2026-12-30"
+  }
+}

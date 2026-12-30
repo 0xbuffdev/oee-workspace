@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS7", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS8", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys7_preview_separates_scheduled_work_from_integration(self):
+        self.assertIn('reading-review/SYS7"', self.get("course/SYS7")[2])
+        self.assertIn("Constant arrival rate", self.get("reading-review/SYS7")[2])
+        page = self.get("reading-review/SYS7/2/4")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS7/2/4"', page)
+        self.assertLess(page.index("Record due"), page.index("A send timer shows 3 ms"))
+        self.assertLess(page.index("A send timer shows 3 ms"), page.index("synthetic values"))
+        self.assertNotIn("A send timer shows 3 ms", self.get("reading-review/SYS7/2/5")[2])
+        self.assertIn("Open reading:", self.get("reading-review/SYS7/9/1")[2])
+        for lesson in (2, 3, 4):
+            status, _, page = self.get(f"reading-review/SYS7/9/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/SYS7")[0], 404)
 
     def test_sys6_preview_keeps_retry_example_and_defense_separate(self):
         self.assertIn('reading-review/SYS6"', self.get("course/SYS6")[2])

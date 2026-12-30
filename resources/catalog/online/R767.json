@@ -1,0 +1,15 @@
+{
+  "id": "R767",
+  "kind": "documentation",
+  "title": "The Cargo Book, Profiles",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/cargo/reference/profiles.html",
+    "notes": "Use the profile settings table and the two named fields."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Documents optimization levels and debug information separately.",
+    "checkedOn": "2026-12-30"
+  }
+}

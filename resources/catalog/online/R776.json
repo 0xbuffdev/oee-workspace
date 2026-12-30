@@ -1,0 +1,15 @@
+{
+  "id": "R776",
+  "kind": "article",
+  "title": "Brendan Gregg, CPU Flame Graphs",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html",
+    "notes": "Read sections 2 and 3 with the text stack example on the cards. Skip tool setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains stack depth, sample width, ordering and color.",
+    "checkedOn": "2026-12-30"
+  }
+}

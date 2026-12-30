@@ -1,0 +1,15 @@
+{
+  "id": "R795",
+  "kind": "documentation",
+  "title": "Brendan Gregg, The USE Method",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/usemethod.html",
+    "notes": "Read the summary and short saturation example. Skip tool lists."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates time busy from work waiting for service.",
+    "checkedOn": "2026-12-30"
+  }
+}

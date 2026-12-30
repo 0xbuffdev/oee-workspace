@@ -1,0 +1,15 @@
+{
+  "id": "R783",
+  "kind": "course-material",
+  "title": "Tokio tutorial, Shared state",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/tokio/tutorial/shared-state",
+    "notes": "Use the lock scope and contention examples. Skip application setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how work under a guard affects other tasks.",
+    "checkedOn": "2026-12-30"
+  }
+}

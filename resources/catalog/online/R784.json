@@ -1,0 +1,15 @@
+{
+  "id": "R784",
+  "kind": "documentation",
+  "title": "Tokio, TcpStream",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/tokio/latest/tokio/net/struct.TcpStream.html",
+    "notes": "Read writable and try_write together. Use the local fixture on the card."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains partial writes, readiness and WouldBlock.",
+    "checkedOn": "2026-12-30"
+  }
+}

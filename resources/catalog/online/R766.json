@@ -1,0 +1,15 @@
+{
+  "id": "R766",
+  "kind": "article",
+  "title": "Brendan Gregg, Active Benchmarking",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/activebenchmarking.html",
+    "notes": "Read the two approaches and examples. Skip command output on the first pass."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Contrasts accepting a benchmark result with examining resource use during the run.",
+    "checkedOn": "2026-12-30"
+  }
+}

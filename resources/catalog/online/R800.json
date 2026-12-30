@@ -1,0 +1,15 @@
+{
+  "id": "R800",
+  "kind": "article",
+  "title": "Amazon Builders’ Library, Fairness in multi-tenant systems",
+  "access": {
+    "mode": "free",
+    "url": "https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems/",
+    "notes": "Read the sections on load shedding and local admission. Skip service setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how shared limits and per-customer decisions affect fairness.",
+    "checkedOn": "2026-12-30"
+  }
+}

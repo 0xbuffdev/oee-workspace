@@ -1,0 +1,15 @@
+{
+  "id": "R780",
+  "kind": "article",
+  "title": "Brendan Gregg, CPU Utilization is Wrong",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/blog/2017-05-09/cpu-utilization-is-wrong.html",
+    "notes": "Read the section about stalls. No hardware counters are required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how memory stalls can occur while a core appears busy.",
+    "checkedOn": "2026-12-30"
+  }
+}
