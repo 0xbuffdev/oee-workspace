@@ -1,0 +1,15 @@
+{
+  "id": "R858",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, To panic! or Not to panic!",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html",
+    "notes": "Read the checked value example. Use the existing Rust toolchain."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to keep invalid values out of a typed interface.",
+    "checkedOn": "2026-12-30"
+  }
+}

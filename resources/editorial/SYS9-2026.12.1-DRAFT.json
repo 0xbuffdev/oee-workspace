@@ -1,0 +1,2676 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "06fbd7bf22bd92fbfbbd70c0ffae06b49970834e7dd990435def14cf5a34ecac",
+    "specification": "v0.2.0",
+    "course": "SYS9",
+    "path": "curriculum/SYS/SYS9.md"
+  },
+  "notes": "Optional SYS9 readings for #91. Use the receipt log for practice. Follow the course alone for 7.3, 8.5 and 8.6.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Capstone Admission, Prior Mastery and Responsible Problem Selection",
+      "coverage": "partial",
+      "gap": "Use the signed admission rule. The practice rows cannot confer credit for earlier work.",
+      "resources": [
+        {
+          "resource": "R845",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating and Using Rubrics, opening definitions"
+            ]
+          },
+          "purpose": "Start here. Pick one SYS5 outcome. Separate what a reviewer had to judge, what the submitted work showed and the decision the reviewer actually recorded. Stop before the sample rubrics.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pre-entry evidence and independent capstone admission** — Before any assessed capstone implementation, audit all nine predecessor course decisions for SYS1–SYS8 and SYS10 by actual outcome evidence, course/spec revision, reviewer and governed equivalence if applicable. Record an explicit admit/hold result; missing competence must be completed under its own governing assessment, never inferred from a promising SYS9 proposal or later project work."
+          },
+          "outcomeIds": [
+            "SYS9-O1"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R846",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What if the components of a course are misaligned?"
+            ]
+          },
+          "purpose": "See it work. A restart demo shows that a process ran again. It says nothing about whether a reviewer accepted the recovered values. A demo link alone leaves that decision missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pre-entry evidence and independent capstone admission** — Before any assessed capstone implementation, audit all nine predecessor course decisions for SYS1–SYS8 and SYS10 by actual outcome evidence, course/spec revision, reviewer and governed equivalence if applicable. Record an explicit admit/hold result; missing competence must be completed under its own governing assessment, never inferred from a promising SYS9 proposal or later project work."
+          },
+          "outcomeIds": [
+            "SYS9-O1"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R847",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Various points and measures"
+            ]
+          },
+          "purpose": "Try it yourself. Make nine rows for SYS1 through SYS8 and SYS10. Include revision, outcome evidence, reviewer and completion or authorized equivalence. Remove one decision in a practice copy. Check that admission goes on hold even with an excellent proposal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pre-entry evidence and independent capstone admission** — Before any assessed capstone implementation, audit all nine predecessor course decisions for SYS1–SYS8 and SYS10 by actual outcome evidence, course/spec revision, reviewer and governed equivalence if applicable. Record an explicit admit/hold result; missing competence must be completed under its own governing assessment, never inferred from a promising SYS9 proposal or later project work."
+          },
+          "outcomeIds": [
+            "SYS9-O1"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R382",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Writing tests to describe and fix existing code"
+            ]
+          },
+          "purpose": "Start here. Read the first example. Take an inherited SYS3 queue and describe what happens when it fills. Record that behavior before changing it. Which part do you still need to justify?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Prior-art reuse without repeated courses** — Inventory previously built SYS artifacts and suitable openly licensed examples; identify modules that can be reused unchanged, new integrations that require evaluation and work that would merely repeat SYS3/SYS4/SYS5/SYS6 assignments."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. Write two lines for a reviewer. Identify the original queue and revision, then name the new guarantee you plan to test. If you remove the new work, can the old project already meet the claim?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Prior-art reuse without repeated courses** — Inventory previously built SYS artifacts and suitable openly licensed examples; identify modules that can be reused unchanged, new integrations that require evaluation and work that would merely repeat SYS3/SYS4/SYS5/SYS6 assignments."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Writing user needs"
+            ]
+          },
+          "purpose": "Start here. Try one sentence for an operator who resubmits a job after losing the reply. Describe the harm a second submission might cause before naming any technology.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Legitimate systems problem and minimal credible solution** — Select one real bounded operator/user need such as a durable local processor, streaming service or fault-aware runner, then compare a library-only answer, composition of existing SYS work and one justified new Rust systems mechanism. Show who observes correctness, why an added mechanism changes genuine capability and why gratuitous cluster/network/storage features would weaken the scope."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R857",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Minimal APIs"
+            ]
+          },
+          "purpose": "See it work. A local receipt log can answer whether the same submission was recorded. An in-memory set forgets after restart. A receipt alone cannot tell the operator whether a separate machine finished the job.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Legitimate systems problem and minimal credible solution** — Select one real bounded operator/user need such as a durable local processor, streaming service or fault-aware runner, then compare a library-only answer, composition of existing SYS work and one justified new Rust systems mechanism. Show who observes correctness, why an added mechanism changes genuine capability and why gratuitous cluster/network/storage features would weaken the scope."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and Decision"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a library, your existing queue and a queue with a recoverable log. Cross out any mechanism that changes no observable answer. Write the smallest promise that still helps the operator.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Legitimate systems problem and minimal credible solution** — Select one real bounded operator/user need such as a durable local processor, streaming service or fault-aware runner, then compare a library-only answer, composition of existing SYS work and one justified new Rust systems mechanism. Show who observes correctness, why an added mechanism changes genuine capability and why gratuitous cluster/network/storage features would weaken the scope."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R826",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "AdWords Example, feasibility questions"
+            ]
+          },
+          "purpose": "Start here. Take the feasibility questions back to one Linux account. List the available memory, disk, CPU time, Rust toolchain, rehearsal time and reviewer access. Mark estimates before measuring anything.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Feasibility and available resources** — Inventory nonprivileged Linux access, toolchain, CPU/memory/disk/network limits, realistic study time, test fixtures and reviewer availability before selecting an algorithm or deployment requirement."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resource List"
+            ]
+          },
+          "purpose": "Try it yourself. Budget one worker, two waiting slots and four three-byte records. The log payload fits in 12 bytes. List the memory and filesystem costs this count leaves out. Set a time limit for the rehearsal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Feasibility and available resources** — Inventory nonprivileged Linux access, toolchain, CPU/memory/disk/network limits, realistic study time, test fixtures and reviewer availability before selecting an algorithm or deployment requirement."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R853",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State your document's scope"
+            ]
+          },
+          "purpose": "Start here. Read the example before the first exercise. Write the input, visible reply and recovery boundary of one operation. State whether a second process can write the same file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Public scope and explicit non-goals** — State functional boundaries, expected input/output, operational constraints, threat/failure conditions and excluded concerns; defend why attempting every prior SYS technology or a production cluster would dilute one coherent exit capability."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R852",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define your audience"
+            ]
+          },
+          "purpose": "Try it yourself. Ask what a caller could infer from the word stored. If it only means that a receipt was recorded, remove any promise that an external job ran. List the failures excluded from your test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Public scope and explicit non-goals** — State functional boundaries, expected input/output, operational constraints, threat/failure conditions and excluded concerns; defend why attempting every prior SYS technology or a production cluster would dilute one coherent exit capability."
+          },
+          "outcomeIds": [
+            "SYS9-O2"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R856",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Are public GitHub projects open source?"
+            ]
+          },
+          "purpose": "Start here. Pick a dependency and locate the license at the revision you used. If you cannot establish permission for the intended use, flag it for review and keep it out of the practice bundle.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Provenance, license and responsible assistance** — Record external code dependencies, prior personal work, collaborative contributions and any generated assistance used to produce artifacts. Identify the learner's owned design and code decisions, license/privacy obligations and how a reviewer can challenge understanding rather than equate repository authorship with competence."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R849",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, dependency tree example"
+            ]
+          },
+          "purpose": "Try it yourself. Follow one direct dependency to a dependency of its own. Add both to your inventory. Record personal reuse, collaborator work and generated suggestions separately. Who can explain each changed line?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Provenance, license and responsible assistance** — Record external code dependencies, prior personal work, collaborative contributions and any generated assistance used to produce artifacts. Identify the learner's owned design and code decisions, license/privacy obligations and how a reviewer can challenge understanding rather than equate repository authorship with competence."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Engineering Contract, Architecture and Proof Obligations",
+      "coverage": "partial",
+      "gap": "Use the receipt example on paper or substitute one operation from your own project. State who can observe it.",
+      "resources": [
+        {
+          "resource": "R494",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pre-conditions and Post-conditions"
+            ]
+          },
+          "purpose": "Start here. Specify a local receipt as a digit from 1 to 4 and one lowercase ASCII letter. Give each ID one permanent value. Write what changes in an empty log when the caller sends 1a.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Public operation contract and partial-progress semantics** — Specify independently decidable normal, boundary, invalid and refused requests with result bytes/state, identity, cancellation, pending versus committed progress and explicit unknown outcomes. Include the case where a timeout follows a completed effect and distinguish it from rollback, and where an unsynced file write cannot justify an unqualified durable acknowledgment."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries - demonstrated with APPEND"
+            ]
+          },
+          "purpose": "See it work. Suppose 1a reaches the log but the reply is lost. The caller sees silence. Retrying 1a should report known. Sending 1b should report conflict. Neither request adds a record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Public operation contract and partial-progress semantics** — Specify independently decidable normal, boundary, invalid and refused requests with result bytes/state, identity, cancellation, pending versus committed progress and explicit unknown outcomes. Include the case where a timeout follows a completed effect and distinguish it from rollback, and where an unsynced file write cannot justify an unqualified durable acknowledgment."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R494",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Specifying Side-Effects"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a second history where the process stops before writing. Which retry now returns stored? Compare the final log with the first history. Can the final bytes alone distinguish the histories?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Public operation contract and partial-progress semantics** — Specify independently decidable normal, boundary, invalid and refused requests with result bytes/state, identity, cancellation, pending versus committed progress and explicit unknown outcomes. Include the case where a timeout follows a completed effect and distinguish it from rollback, and where an unsynced file write cannot justify an unqualified durable acknowledgment."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R584",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transferring Ownership Through Channels"
+            ]
+          },
+          "purpose": "Start here. Trace one request from caller to queue to worker. Mark who can still change its buffer after a successful send. Give the log handle a single owner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Resource ownership and lifecycle maps** — Trace the ownership of Rust values, task/thread contexts, buffers, file descriptors, processes, files or sockets actually used by this project. Explain cleanup order across shutdown, cancellation and unexpected errors without repeating Rust language tutorials."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R638",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signaling to the Threads to Stop Listening for Jobs"
+            ]
+          },
+          "purpose": "Try it yourself. Stop accepting work, release all sender handles and join the worker after it drains. Leave one sender alive on paper. Which wait might never finish?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Resource ownership and lifecycle maps** — Trace the ownership of Rust values, task/thread contexts, buffers, file descriptors, processes, files or sockets actually used by this project. Explain cleanup order across shutdown, cancellation and unexpected errors without repeating Rust language tutorials."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sequential Specifications"
+            ]
+          },
+          "purpose": "Start here. Read the register history. Write down the legal one-at-a-time answers for two overlapping submissions of 1a. What observation makes the receipt visible to the next request?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and progress invariant** — State an actual synchronization, single-writer or work-queue rule derived from SYS3; include linearization/visibility point where relevant, wait/lock order, cancellation ownership and a case that would violate it."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R635",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Background"
+            ]
+          },
+          "purpose": "See it work. Draw two workers both checking for ID 1 before either writes. Both see an empty slot. Show where moving the check and append into a single worker rules out two stored replies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and progress invariant** — State an actual synchronization, single-writer or work-queue rule derived from SYS3; include linearization/visibility point where relevant, wait/lock order, cancellation ownership and a case that would violate it."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R645",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Barrier::wait, example"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a two-participant schedule that forces both checks to finish before either append. Mark who owns the request when a caller cancels. Keep the schedule on paper unless your test has a timeout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and progress invariant** — State an actual synchronization, single-writer or work-queue rule derived from SYS3; include linearization/visibility point where relevant, wait/lock order, cancellation ownership and a case that would violate it."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 3, Recover from the WALs"
+            ]
+          },
+          "purpose": "Start here. Follow one record back into memory after restart. Compare the receipt promise with a memory-only queue. Point to the operation whose answer changes after the process exits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Network/storage/distributed boundary chosen by need** — Select one substantial SYS4/SYS5/SYS6 domain that materially changes the project's behavior; show its protocol, commit/recovery or membership/consistency semantics without requiring all three domains as feature checkboxes."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R857",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Virtue of Boring"
+            ]
+          },
+          "purpose": "Try it yourself. Remove replication and the network from the receipt example. Which recovery obligation remains? For your project, retain the boundary that changes a user-visible result and explain the others you omitted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Network/storage/distributed boundary chosen by need** — Select one substantial SYS4/SYS5/SYS6 domain that materially changes the project's behavior; show its protocol, commit/recovery or membership/consistency semantics without requiring all three domains as feature checkboxes."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R474",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Start from your Dataflows"
+            ]
+          },
+          "purpose": "Start here. Mark the caller, queue and log in a short table. Treat an input and a reopened file as separately checked data. Name who selects the output path and who may change it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Trust assumptions and state invariants** — Define input trust, file or message format validation, permission/secret boundaries, legitimate transitions, denied requests and resource exhaustion refusal; align claimed security to exact checks performed."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R858",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom Types for Validation"
+            ]
+          },
+          "purpose": "Try it yourself. Assign the input check to one constructor. Try 0a, 1a and 5a. Only 1a should enter the queue. Check that a bad input never creates a path or extends the log.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Trust assumptions and state invariants** — Define input trust, file or message format validation, permission/secret boundaries, legitimate transitions, denied requests and resource exhaustion refusal; align claimed security to exact checks performed."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context through Consequences"
+            ]
+          },
+          "purpose": "Start here. Compare one worker owning the file with callers sharing a locked file. Hold the request list, storage rule and limits fixed. State exactly which operations must stay together.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Alternative architecture, risk threshold and design review** — Compare two feasible ownership/algorithm choices under identical workload, failure, security and maintenance constraints, stating their resource and complexity costs. Set a review criterion that would reject unsafe assumptions, unsupported durability/availability or excessive implementation scope before coding and a measurable signal that would reopen the decision."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complexity"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the shortest interleaving that could make each design accept a duplicate. Reject a design that permits it. Name a measured waiting cost that would reopen the choice between safe designs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Alternative architecture, risk threshold and design review** — Compare two feasible ownership/algorithm choices under identical workload, failure, security and maintenance constraints, stating their resource and complexity costs. Set a review criterion that would reject unsafe assumptions, unsupported durability/availability or excessive implementation scope before coding and a measurable signal that would reopen the decision."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test-first programming"
+            ]
+          },
+          "purpose": "Start here. Cover the implementation and predict replies for a new ID, an identical retry, a conflicting retry and an invalid ID. Save your answers before running the program.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Verification plan and independent oracles** — For every claimed invariant and important output, design a hand-derived or separately implemented normal, invalid and failure oracle and identify which observation would falsify it; never generate expected results from the system under test."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        },
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sequential Specifications"
+            ]
+          },
+          "purpose": "Try it yourself. Write the expected state after each request by hand. Change one expected reply in a copy. If the comparison still passes, find where your checker accidentally trusts the program.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Verification plan and independent oracles** — For every claimed invariant and important output, design a hand-derived or separately implemented normal, invalid and failure oracle and identify which observation would falsify it; never generate expected results from the system under test."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Incremental Rust Systems Construction and Authorship",
+      "coverage": "partial",
+      "gap": "Keep one Rust tree. Work as a regular user with a single writer and a disposable directory.",
+      "resources": [
+        {
+          "resource": "R851",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Splitting Vertically"
+            ]
+          },
+          "purpose": "Start here. Follow one behavior through all layers. In the same Rust tree, let one valid receipt cross the queue, reach one worker and produce a record. Leave unrelated commands out of the first change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One executable vertical slice and cumulative source checkpoint** — Build the smallest correct Rust operation crossing the chosen concurrency/resource boundary and meaningful process, socket, durable-state or distributed mechanism, with independently expected output. Keep it in the same versioned source tree through every milestone, recording validated behavior, newly introduced constraints, regressions and unresolved risks rather than starting another course-shaped mini-project."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R529",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integration Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Start with an empty file. Submit 1a and check the reply and file independently. Save the commit and the two observations. Keep this case when you add recovery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One executable vertical slice and cumulative source checkpoint** — Build the smallest correct Rust operation crossing the chosen concurrency/resource boundary and meaningful process, socket, durable-state or distributed mechanism, with independently expected output. Keep it in the same versioned source tree through every milestone, recording validated behavior, newly introduced constraints, regressions and unresolved risks rather than starting another course-shaped mini-project."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Good CL Descriptions, Refactoring"
+            ]
+          },
+          "purpose": "Start here. Find what changed and why. Annotate the diff between your inherited queue and the first working receipt. Separate borrowed code, suggested edits and your own decisions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Inherited Rust components, authorship and code-level defense** — Mark reused SYS3/SYS4/SYS5/SYS6 source, external dependencies, prior personal work and generated assistance separately from newly owned integration and invariants. Demonstrate comprehension by tracing a concrete new error path and answering a bounded unfamiliar code-level modification; copying an earlier reviewed project or explanation is not newly assessed capstone competence."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Every Line"
+            ]
+          },
+          "purpose": "Try it yourself. Choose one newly introduced error return. Trace the caller, the resource it still owns and the next legal action. Can you explain how a different return value would change the caller’s decision?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Inherited Rust components, authorship and code-level defense** — Mark reused SYS3/SYS4/SYS5/SYS6 source, external dependencies, prior personal work and generated assistance separately from newly owned integration and invariants. Demonstrate comprehension by tracing a concrete new error path and answering a bounded unfamiliar code-level modification; copying an earlier reviewed project or explanation is not newly assessed capstone competence."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R858",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom Types for Validation"
+            ]
+          },
+          "purpose": "Start here. Stop after the checked constructor. Validate exactly two ASCII bytes before queuing. Keep the wire input distinct from the three bytes stored on disk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Versioned interfaces, strict validation and resource budgets** — Publish typed bounded API/record/message rules for the mechanism actually used, including version and compatibility, checked length arithmetic, request counts, file/queue/byte/worker budgets, malformed data and unsupported-operation refusal before allocation. Test a hostile boundary that would otherwise grow memory or admit an invalid path; no unrelated formats or protocols are mandatory."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, WAL Encoding"
+            ]
+          },
+          "purpose": "See it work. Use a one-byte version, a numeric ID byte and the value byte. Input 1a becomes decimal bytes 1, 1, 97. The character 1 on input has byte value 49. The stored ID is numeric.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Versioned interfaces, strict validation and resource budgets** — Publish typed bounded API/record/message rules for the mechanism actually used, including version and compatibility, checked length arithmetic, request counts, file/queue/byte/worker budgets, malformed data and unsupported-operation refusal before allocation. Test a hostile boundary that would otherwise grow memory or admit an invalid path; no unrelated formats or protocols are mandatory."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "usize::checked_add"
+            ]
+          },
+          "purpose": "Try it yourself. For a 12-byte log calculate the next end offset from 9 and from 12. Reject overflow or an end above 12 before extending any buffer. Check that an unsupported version also stops replay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Versioned interfaces, strict validation and resource budgets** — Publish typed bounded API/record/message rules for the mechanism actually used, including version and compatibility, checked length arithmetic, request counts, file/queue/byte/worker budgets, malformed data and unsupported-operation refusal before allocation. Test a hostile boundary that would otherwise grow memory or admit an invalid path; no unrelated formats or protocols are mandatory."
+          },
+          "outcomeIds": [
+            "SYS9-O5"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R534",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Running Code on Cleanup with the Drop Trait, first example"
+            ]
+          },
+          "purpose": "Start here. Follow cleanup in reverse creation order. Sketch a file opened successfully followed by a failed worker setup. What closes the file? Which work could still require a join?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Failure-aware ownership and RAII** — Demonstrate the project's actual resource owners, fallible construction/destruction and cleanup after partially initialized tasks/files/sockets. Show that errors do not leak clients, leave unjoined work or silently reuse invalid state."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File::sync_all"
+            ]
+          },
+          "purpose": "Try it yourself. Find how explicit synchronization reports a failure. Inject an error through your local adapter. Check that no stored reply escapes and the worker stops accepting writes until state is inspected.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Failure-aware ownership and RAII** — Demonstrate the project's actual resource owners, fallible construction/destruction and cleanup after partially initialized tasks/files/sockets. Show that errors do not leak clients, leave unjoined work or silently reuse invalid state."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R584",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating Multiple Producers"
+            ]
+          },
+          "purpose": "Start here. Follow two producers to one receiver. Assign checking and appending to that receiver. Replace the introductory unlimited queue with a fixed capacity of two.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Concurrency and load control integration** — Apply SYS3 synchronization to the real path: single-writer admission, actor ownership, worker queue or lock protocol, termination and backpressure. Verify no broken invariant under multiple clients or operations rather than adding threads decoratively."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R558",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sync_channel, bounded buffer"
+            ]
+          },
+          "purpose": "See it work. Hold the receiver idle. Two sends can fill the waiting slots. A third blocking send would wait, so use a nonblocking attempt to observe a full queue.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Concurrency and load control integration** — Apply SYS3 synchronization to the real path: single-writer admission, actor ownership, worker queue or lock protocol, termination and backpressure. Verify no broken invariant under multiple clients or operations rather than adding threads decoratively."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R649",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SyncSender::try_send"
+            ]
+          },
+          "purpose": "Try it yourself. Predict which item comes back on Full. Drain one, retry the returned item once and check the remaining order. Repeat with the receiver gone. How does the error change?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Concurrency and load control integration** — Apply SYS3 synchronization to the real path: single-writer admission, actor ownership, worker queue or lock protocol, termination and backpressure. Verify no broken invariant under multiple clients or operations rather than adding threads decoratively."
+          },
+          "outcomeIds": [
+            "SYS9-O3"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solving the retry problem with command de-duplication"
+            ]
+          },
+          "purpose": "Start here. Identify what survives between a first request and a retry. For the local log, decide how the worker can recover the original value for each ID without contacting another service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Systems mechanism deepening** — Implement one substantive networking, persistence or distributed correctness feature that extends predecessor work: e.g. durable job dedup after restart, bounded streaming checkpoint, safe peer reconnect or term-fenced task processing, with a precise applicable contract."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 3, Recover from the WALs"
+            ]
+          },
+          "purpose": "Try it yourself. Reopen the two records for 1a and 2b. Predict the reply to 1a before starting the worker. Check that an identical retry leaves the six log bytes unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Systems mechanism deepening** — Implement one substantive networking, persistence or distributed correctness feature that extends predecessor work: e.g. durable job dedup after restart, bounded streaming checkpoint, safe peer reconnect or term-fenced task processing, with a precise applicable contract."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Matching on Different Errors"
+            ]
+          },
+          "purpose": "Start here. Give the caller separate outcomes for invalid input, a full queue and an interrupted append. Mark which paths can rule out a state change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Partial work, idempotence and error returns** — Handle failed I/O, duplicate input, canceled request, unknown completion and retry under the selected mechanism. Show why a rejected request is observable and why any replay or compensation rule is safe."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Write::write_all, errors"
+            ]
+          },
+          "purpose": "See it work. Suppose a three-byte append writes one byte and then fails. Draw the two bytes still missing. Why would blindly appending the whole record again create an invalid history?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Partial work, idempotence and error returns** — Handle failed I/O, duplicate input, canceled request, unknown completion and retry under the selected mechanism. Show why a rejected request is observable and why any replay or compensation rule is safe."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries - demonstrated with APPEND"
+            ]
+          },
+          "purpose": "Try it yourself. Contrast that partial record with a complete record whose reply was lost. Check which case can use the request ID immediately and which must stop for recovery first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Partial work, idempotence and error returns** — Handle failed I/O, duplicate input, canceled request, unknown completion and retry under the selected mechanism. Show why a rejected request is observable and why any replay or compensation rule is safe."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock"
+            ]
+          },
+          "purpose": "Start here. Follow the revision example. Save the edition, target, compiler version and dependency lock alongside one command for a fresh build. Identify which inputs must be available offline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Build reproducibility and trust boundaries** — Pin Rust toolchain/edition/dependencies, record Linux/target/platform assumptions, and make the clean checkout build work without private secrets, production network, root or unknown external data."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R850",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The toolchain file"
+            ]
+          },
+          "purpose": "See it work. Compare the selected toolchain in two clean directories. Check for an overriding environment setting. Use the same installed version before comparing output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Build reproducibility and trust boundaries** — Pin Rust toolchain/edition/dependencies, record Linux/target/platform assumptions, and make the clean checkout build work without private secrets, production network, root or unknown external data."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Manifest Options, --frozen"
+            ]
+          },
+          "purpose": "Try it yourself. With dependencies already present, run cargo build --release --frozen in both copies. Compare artifacts and one known reply. Record missing inputs or differences instead of silently updating them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Build reproducibility and trust boundaries** — Pin Rust toolchain/edition/dependencies, record Linux/target/platform assumptions, and make the clean checkout build work without private secrets, production network, root or unknown external data."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Independent Correctness, Adversarial Failure and Recovery",
+      "coverage": "partial",
+      "gap": "Choose failures that apply to your component. Local process stops leave physical power loss untested.",
+      "resources": [
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sequential Specifications"
+            ]
+          },
+          "purpose": "Start here. Start with four empty boxes on paper. Each holds the first value accepted for one ID. Cover the Rust code. Walk through 1a, 1a, 1b and 2b before reading the next card.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent reference oracle and normal/boundary regression** — Derive a separate small sequential or state-transition model with explicit input histories, permitted states and expected response bytes, without calling the implementation's handlers. Run legitimate, empty, maximum-size, repeated and controlled stop cases, matching exact independently calculated results rather than treating a clean build or snapshot produced by the system as its own oracle."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing test cases by partitioning"
+            ]
+          },
+          "purpose": "See it work. The four replies should be stored, known, conflict and stored. Boxes 1 and 2 contain a and b. Each of the middle requests exercises a different rule even though neither changes a box.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent reference oracle and normal/boundary regression** — Derive a separate small sequential or state-transition model with explicit input histories, permitted states and expected response bytes, without calling the implementation's handlers. Run legitimate, empty, maximum-size, repeated and controlled stop cases, matching exact independently calculated results rather than treating a clean build or snapshot produced by the system as its own oracle."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Equality with assert_eq! and assert_ne!"
+            ]
+          },
+          "purpose": "Try it yourself. Add an empty request and 4z. Compare both replies and the final nine bytes with a handwritten prediction. Change one expected byte and verify the checker catches the difference.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent reference oracle and normal/boundary regression** — Derive a separate small sequential or state-transition model with explicit input histories, permitted states and expected response bytes, without calling the implementation's handlers. Run legitimate, empty, maximum-size, repeated and controlled stop cases, matching exact independently calculated results rather than treating a clean build or snapshot produced by the system as its own oracle."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.2. Malformed Database Files"
+            ]
+          },
+          "purpose": "Start here. Make a private copy of a six-byte log. Remove its last byte. Predict the first position where the reader has too few bytes to finish a record. Keep the original unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Malformation and trust-boundary failures** — Inject truncated/oversized protocol or file records, invalid config, unauthorized paths or incompatible versions as applicable; verify safe refusal/containment without leaking secrets, accepting corrupt committed state or crashing other fixtures."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Read::read_exact"
+            ]
+          },
+          "purpose": "Try it yourself. Compare an empty log, one complete record and a record missing its last byte. Decide how to tell clean end of input from a partial read. Verify that a partial record blocks new writes and leaks no payload.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Malformation and trust-boundary failures** — Inject truncated/oversized protocol or file records, invalid config, unauthorized paths or incompatible versions as applicable; verify safe refusal/containment without leaking secrets, accepting corrupt committed state or crashing other fixtures."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R635",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Background and Solution"
+            ]
+          },
+          "purpose": "Start here. Compare testing a random schedule many times with forcing one ordering. Choose two points where cancellation could arrive, before the worker takes the item and after it appends.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and cancellation schedules** — Control overlapping requests, delays, task joins or state changes to challenge a real progress/ownership invariant. Distinguish 'no observed race' from a tested schedule or proof that all interleavings are safe."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R645",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Barrier::wait"
+            ]
+          },
+          "purpose": "See it work. Draw caller and worker in separate columns. Hold one at a time at a checkpoint. Predict who can still cancel, who must finish and which result might be unknown. Use bounded test signals for a live run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and cancellation schedules** — Control overlapping requests, delays, task joins or state changes to challenge a real progress/ownership invariant. Distinguish 'no observed race' from a tested schedule or proof that all interleavings are safe."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R638",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signaling to the Threads to Stop Listening for Jobs"
+            ]
+          },
+          "purpose": "Try it yourself. Release every waiting task during teardown and join the worker. Record the exact orders you checked. Which other order could still give a different answer?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency and cancellation schedules** — Control overlapping requests, delays, task joins or state changes to challenge a real progress/ownership invariant. Distinguish 'no observed race' from a tested schedule or proof that all interleavings are safe."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Recovery and Durability"
+            ]
+          },
+          "purpose": "Start here. Mark append, successful sync and reply as separate events. In an empty disposable log, stop one child before append and another after sync but before replying. Use separate files. Predict what survives each restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Storage and restart cut points** — For a persistence-bearing project, stop a process before/after actual append/sync/acknowledgment and compare acknowledged versus ambiguous post-restart state. If no persistent store is in scope, substitute a meaningful recovery/failure case and explain the omission."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File::sync_all"
+            ]
+          },
+          "purpose": "See it work. Both callers saw silence. After the first stop the log is empty. After the second it contains 1, 1, 97. Retrying 1a returns stored in the first run and known in the second.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Storage and restart cut points** — For a persistence-bearing project, stop a process before/after actual append/sync/acknowledgment and compare acknowledged versus ambiguous post-restart state. If no persistent store is in scope, substitute a meaningful recovery/failure case and explain the omission."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.2. Incomplete Disk Flushes"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the final bytes after both retries. They match. Identify the earlier observation that distinguishes the runs. State why stopping one child does not simulate loss of power. For a stateless project use a relevant recovery boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Storage and restart cut points** — For a persistence-bearing project, stop a process before/after actual append/sync/acknowledgment and compare acknowledged versus ambiguous post-restart state. If no persistent store is in scope, substitute a meaningful recovery/failure case and explain the omission."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries - demonstrated with APPEND"
+            ]
+          },
+          "purpose": "Start here. Follow the response that never reaches its caller. If your service is local, drop the reply receiver after the worker accepts a request. Keep the request ID unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Network failure and unknown completion** — For remote-client designs, inject delayed/duplicated frames, peer disconnect, blocked writer or partition simulation and track retry identity and incomplete outcomes; for strictly local designs, use relevant process/task loss instead of adding artificial networking."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R584",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transferring Ownership Through Channels"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with the request receiver gone before the send. Find which error returns the unsent item. Contrast a request that never left its owner with an effect whose reply was lost.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Network failure and unknown completion** — For remote-client designs, inject delayed/duplicated frames, peer disconnect, blocked writer or partition simulation and track retry identity and incomplete outcomes; for strictly local designs, use relevant process/task loss instead of adding artificial networking."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management"
+            ]
+          },
+          "purpose": "Start here. Set the waiting limit to two with one worker already processing a request. Offer three more without letting the worker drain. Predict the admitted and refused counts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded overload and cleanup** — Saturate a declared queue/file/connection/CPU resource limit under synthetic load, verify backpressure/rejection policy, bounded memory and recovery after cancellation or shutdown, and demonstrate no damage to unrelated host state."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R649",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SyncSender::try_send"
+            ]
+          },
+          "purpose": "See it work. Check for two waiting and one refused among the three new offers. Let the worker finish, drain the queue and confirm that a fresh request can enter. Record the peak including the in-flight item.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded overload and cleanup** — Saturate a declared queue/file/connection/CPU resource limit under synthetic load, verify backpressure/rejection policy, bounded memory and recovery after cancellation or shutdown, and demonstrate no damage to unrelated host state."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6. Automatic Resource Leak Detection"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat the same bounded cycle five times. Compare open handles at the same point after each drain. Check a separate untouched file before and after cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded overload and cleanup** — Saturate a declared queue/file/connection/CPU resource limit under synthetic load, verify backpressure/rejection policy, bounded memory and recovery after cancellation or shutdown, and demonstrate no damage to unrelated host state."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.3. Crash Testing"
+            ]
+          },
+          "purpose": "Start here. Identify which failure the test setup imitates. Make separate rows for an injected write error, a terminated process and a power loss. Label each row with the actual mechanism used.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault history, physical-assumption limits and assurance scope** — Record bounded seeded injection stages and independently allowed post-fault outcomes, differentiating synthetic short I/O, controlled process termination, Linux observations and unsupported power-cut or multi-host claims. Publish which transitions and invariants each fixture tested, which remain untested and why even many green cases are not a universal concurrency, security or durability proof."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R635",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Limitations and Caveats"
+            ]
+          },
+          "purpose": "Try it yourself. For one finite schedule list the initial state, seed, interruption point and allowed final states. Mark every unrun case as untested. Which statement in your report would a reader wrongly generalize?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault history, physical-assumption limits and assurance scope** — Record bounded seeded injection stages and independently allowed post-fault outcomes, differentiating synthetic short I/O, controlled process termination, Linux observations and unsupported power-cut or multi-host claims. Publish which transitions and invariants each fixture tested, which remain untested and why even many green cases are not a universal concurrency, security or durability proof."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R751",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shrinking Basics"
+            ]
+          },
+          "purpose": "Start here. Read how a smaller input can preserve a failure. Reduce a failing local history one request at a time. Keep the original history and the smallest one that still fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A real failing or risky case and correction** — Show an authentic failing baseline or a deliberately specified unsafe scenario that the independent checker rejects; make a minimal justified correction or a verified fail-closed limitation, then retain a negative regression. Do not manufacture a fake incident or hide a known material defect."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5. Regression Testing"
+            ]
+          },
+          "purpose": "Try it yourself. Write down the violated rule, correct one cause and replay both histories plus a valid case. If using a deliberately faulty example, label it as such and show that the independent check rejects it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A real failing or risky case and correction** — Show an authentic failing baseline or a deliberately specified unsafe scenario that the independent checker rejects; make a minimal justified correction or a verified fail-closed limitation, then retain a negative regression. Do not manufacture a fake incident or hide a known material defect."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Performance, Capacity and Evidence-Based Engineering Choices",
+      "coverage": "partial",
+      "gap": "The trial numbers are invented. Collect your own observations with the correctness checks enabled.",
+      "resources": [
+        {
+          "resource": "R765",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking, opening comparison and workloads"
+            ]
+          },
+          "purpose": "Start here. Choose an operation with an independently known result. Compare two queue limits using the same input schedule, initial file, sync rule and expected receipts. Verify the result before timing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Critical-path selection, comparable workloads and correct results** — Choose one meaningful client-observed operation and two bounded comparable workload/resource configurations under the same correctness and durability contract. Independently verify completed, refused and erroneous work before timing; separate service CPU, synchronization, queue waiting, disk I/O and network completion rather than measuring a changed amount of useful work."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R766",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Active Benchmarking"
+            ]
+          },
+          "purpose": "Try it yourself. Mark the time a request waits, the time the worker spends writing and the time the client sees a reply. If total time shrinks, which interval changed? Keep refusals visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Critical-path selection, comparable workloads and correct results** — Choose one meaningful client-observed operation and two bounded comparable workload/resource configurations under the same correctness and durability contract. Independently verify completed, refused and erroneous work before timing; separate service CPU, synchronization, queue waiting, disk I/O and network completion rather than measuring a changed amount of useful work."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R769",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Constant arrival rate, spacing example"
+            ]
+          },
+          "purpose": "Start here. Work on paper. Schedule six submissions at 0, 5, 10, 15, 20 and 25 ms even if replies are late. Keep scheduled time and actual send time in separate columns.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Arrival and waiting accounting** — Choose scheduled-arrival or a correctly caveated response-driven load generator, logging offered, admitted, completed, refused, timed-out and outstanding operations so slow or unavailable requests do not disappear from claims."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dropped iterations, opening definition"
+            ]
+          },
+          "purpose": "See it work. The driver misses one start. Five requests reach the service. It refuses one and admits four. At the cutoff three have replied and one remains pending. Six scheduled requests did not become six service attempts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Arrival and waiting accounting** — Choose scheduled-arrival or a correctly caveated response-driven load generator, logging offered, admitted, completed, refused, timed-out and outstanding operations so slow or unavailable requests do not disappear from claims."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Instant::duration_since"
+            ]
+          },
+          "purpose": "Try it yourself. Let the request due at 5 ms start at 9 and reply at 17. Check for 8 ms after sending and 12 ms after the due time. Explain the missing 4 ms. Keep overdue pending work separate from late replies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Arrival and waiting accounting** — Choose scheduled-arrival or a correctly caveated response-driven load generator, logging offered, admitted, completed, refused, timed-out and outstanding operations so slow or unavailable requests do not disappear from claims."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R766",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Statistical Analysis"
+            ]
+          },
+          "purpose": "Start here. Before comparing results, record units, warmup, cache state and trial order. Use at least five independent runs per condition. Keep each trial and separate per-request latency from whole-run duration.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repeated raw observations and uncertainty** — Capture at least five independent timed trials per meaningful comparison, units, configuration, warmup/cache details, center/spread and a stated tail-latency sampling limitation rather than a cherry-picked fastest run or fabricated p99 confidence."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R763",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Median, opening definitions"
+            ]
+          },
+          "purpose": "See it work. Five invented batch times are 12, 10, 15, 11 and 42 ms. Sorting gives 10, 11, 12, 15 and 42. The middle time is 12 ms and the range is 32 ms.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repeated raw observations and uncertainty** — Capture at least five independent timed trials per meaningful comparison, units, configuration, warmup/cache details, center/spread and a stated tail-latency sampling limitation rather than a cherry-picked fastest run or fabricated p99 confidence."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R798",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definition of percentiles"
+            ]
+          },
+          "purpose": "Try it yourself. Compare with 11, 12, 12, 13 and 14 ms. Check the median and range. Explain why five batch totals cannot establish the 99th percentile of individual request latency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repeated raw observations and uncertainty** — Capture at least five independent timed trials per meaningful comparison, units, configuration, warmup/cache details, center/spread and a stated tail-latency sampling limitation rather than a cherry-picked fastest run or fabricated p99 confidence."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Does Low Utilization Mean No Saturation?"
+            ]
+          },
+          "purpose": "Start here. Find the example where a resource can queue work despite a low average. Label each limit in your service with a unit, an observation and a way to detect waiting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resource ceiling and queue evidence** — Measure or estimate CPU use, memory/heap, file descriptors, queue depth, disk and local network utilization as appropriate, and identify the bottleneck or a valid unresolved pair of causes without inventing a production service ceiling."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dependencies among resources"
+            ]
+          },
+          "purpose": "Try it yourself. A worker waits on file sync while the queue fills. Compare queue depth, sync duration and CPU time. Which observation would make CPU saturation a stronger explanation? Mark estimates separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resource ceiling and queue evidence** — Measure or estimate CPU use, memory/heap, file descriptors, queue depth, disk and local network utilization as appropriate, and identify the bottleneck or a valid unresolved pair of causes without inventing a production service ceiling."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scientific Method"
+            ]
+          },
+          "purpose": "Start here. Before changing the queue, predict how a slower worker and a smaller queue would each affect waits and refusals. Choose one observation that distinguishes them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Discriminating intervention and correctness** — Compare a targeted change, controlled perturbation or justified no-change choice with the baseline using the same useful-work and failure contracts; detect an apparent speedup that drops work, weakens durability or shifts burden into the client."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R765",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking, workload comparison"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat the same valid history after one change. A run falls from 12 to 9 ms but omits a receipt. Check the expected bytes before including it in a speed comparison. Keep the failure in the report.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Discriminating intervention and correctness** — Compare a targeted change, controlled perturbation or justified no-change choice with the baseline using the same useful-work and failure contracts; detect an apparent speedup that drops work, weakens durability or shifts burden into the client."
+          },
+          "outcomeIds": [
+            "SYS9-O8"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Start here. Compare two valid builds with the same median and different spreads. Record the additional memory, code paths and maintenance each requires. What observation would change your choice?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Measured trade-off, negative cases and maintainable regression decision** — Compare the selected implementation or algorithm alternative against raw effect/uncertainty, resource demands, portability, maintenance and operational risk. Retain a reproducible correctness and finite performance guard, including an inconclusive or harmful option, and defend optimize/revert/retain/no-change without cherry-picking throughput or inventing an SLA."
+          },
+          "outcomeIds": [
+            "SYS9-O11"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complexity and Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Keep one correctness regression and one bounded performance comparison. Have another reader identify the reason to keep or revert the change. If the measurements are inconclusive, say what you still need.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Measured trade-off, negative cases and maintainable regression decision** — Compare the selected implementation or algorithm alternative against raw effect/uncertainty, resource demands, portability, maintenance and operational risk. Retain a reproducible correctness and finite performance guard, including an inconclusive or harmful option, and defend optimize/revert/retain/no-change without cherry-picking throughput or inventing an SLA."
+          },
+          "outcomeIds": [
+            "SYS9-O11"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Operator Handoff, Privacy and Responsible Release",
+      "coverage": "partial",
+      "gap": "Rehearse with synthetic data and local paths. Keep any operational claim within the tested scope.",
+      "resources": [
+        {
+          "resource": "R854",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Packaging Artifacts"
+            ]
+          },
+          "purpose": "Start here. Read the README advice. Write down the exact commit, toolchain, dependency sources, inputs and expected output for a fresh account. Skip the conference submission steps.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Attributed clean build, nonprivileged install and safe cleanup** — Publish exact source commit, dependency/license/assistance inventory, pinned Rust toolchain and lockfile, synthetic fixtures, accepted target/OS assumptions and nonprivileged build/start/config commands. Keep state, socket and temp paths entirely learner owned, with numeric resource budgets and cleanup that cannot damage unrelated data or require credentials or root."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Manifest Options, --locked and --offline"
+            ]
+          },
+          "purpose": "See it work. Start from an empty build directory with only the documented local inputs. Run the pinned build. If an undeclared file is needed, record the first failed step before correcting the instructions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Attributed clean build, nonprivileged install and safe cleanup** — Publish exact source commit, dependency/license/assistance inventory, pinned Rust toolchain and lockfile, synthetic fixtures, accepted target/OS assumptions and nonprivileged build/start/config commands. Keep state, socket and temp paths entirely learner owned, with numeric resource budgets and cleanup that cannot damage unrelated data or require credentials or root."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R553",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OpenOptions::create_new"
+            ]
+          },
+          "purpose": "Try it yourself. Plant a harmless file in a disposable directory and try the proposed setup again. Confirm that it refuses to replace the file. Limit cleanup to files created by this run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Attributed clean build, nonprivileged install and safe cleanup** — Publish exact source commit, dependency/license/assistance inventory, pinned Rust toolchain and lockfile, synthetic fixtures, accepted target/OS assumptions and nonprivileged build/start/config commands. Keep state, socket and temp paths entirely learner owned, with numeric resource budgets and cleanup that cannot damage unrelated data or require credentials or root."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R817",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of probe"
+            ]
+          },
+          "purpose": "Start here. Trace the difference between starting, making progress and accepting work. Apply it to one local process while the log is being checked. Skip orchestration setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Readiness, liveness and supported operations** — Define meaningful health checks that distinguish a running process from a service able to uphold its actual contract, including a quorum or storage-recovery requirement if those mechanisms were chosen."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Try it yourself. Supply a truncated log copy. Even if a supervisor sees a running worker, the client must never get a stored reply. Check the readiness signal or explicit startup refusal against that observation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Readiness, liveness and supported operations** — Define meaningful health checks that distinguish a running process from a service able to uphold its actual contract, including a quorum or storage-recovery requirement if those mechanisms were chosen."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R829",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mechanics of Configuration, semantic validation"
+            ]
+          },
+          "purpose": "Start here. Try a valid setting with an impossible value, such as a queue above your declared cap. Require rejection before opening state for writes. Use only synthetic settings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Configuration and secrets without private prerequisites** — Use synthetic values, typed validation and safe refusal for invalid state, and demonstrate no credentials, user payloads or raw keys are included in public logs/trace fixtures."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Try it yourself. Include one recognizable dummy marker in the rejected configuration. Inspect every exported error, log and trace for that marker. Record a count and the affected field names without publishing the marker.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Configuration and secrets without private prerequisites** — Use synthetic values, typed validation and safe refusal for invalid state, and demonstrate no credentials, user payloads or raw keys are included in public logs/trace fixtures."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R848",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How-to guides addressed to problems"
+            ]
+          },
+          "purpose": "Start here. Start the runbook with the symptom the operator sees. Give a first check, a stop condition and a safe path back to service. Include how to handle a request with an unknown result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actionable failure runbook, independent rehearsal and release judgment** — Write one symptom-to-diagnosis, stop-admission, safe shutdown/restart and ambiguous-work runbook tied to the actual mechanism; have another reviewer or independent scripted procedure reproduce it from fresh state and compare expected versus actual outcomes. Correct unusable steps and make a defensible limited-local-release or no-go decision rather than calling a green startup production certification."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triage"
+            ]
+          },
+          "purpose": "Try it yourself. Give a fresh reader the procedure and a disposable failure. Ask them to record the first unclear step and the client result after recovery. Hold release if the procedure can lose an accepted receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actionable failure runbook, independent rehearsal and release judgment** — Write one symptom-to-diagnosis, stop-admission, safe shutdown/restart and ambiguous-work runbook tied to the actual mechanism; have another reviewer or independent scripted procedure reproduce it from fresh state and compare expected versus actual outcomes. Correct unusable steps and make a defensible limited-local-release or no-go decision rather than calling a green startup production certification."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Knowing That Data Recovery Will Work"
+            ]
+          },
+          "purpose": "Start here. Save an independent list of acknowledged IDs before the rehearsal. Restore a known copy into a new directory. Compare each returned value and check for unexpected entries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State preservation, backup or reset procedures** — Where applicable, specify how to recover committed state or safely restore a supplied fixture/backup. A destructive reset is allowed only for a disposable learning directory and must never masquerade as preserving acknowledged data."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R842",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backup and restore"
+            ]
+          },
+          "purpose": "Try it yourself. Start a second run with an empty fixture. Both processes may start, but which one can account for earlier acknowledgments? If the project has no saved state, specify exactly what a reset discards.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State preservation, backup or reset procedures** — Where applicable, specify how to recover committed state or safely restore a supplied fixture/backup. A destructive reset is allowed only for a disposable learning directory and must never masquerade as preserving acknowledged data."
+          },
+          "outcomeIds": [
+            "SYS9-O10"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change, expand and migrate"
+            ]
+          },
+          "purpose": "Start here. Draw a reader that accepts only version 1 and another that accepts both versions. Mark the last step where returning to the old reader can preserve every accepted record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compatibility and safe rollback boundaries** — Describe supported binary/protocol/storage versions and when a rollback is unsafe after state migration; provide a bounded release gate/hold procedure rather than promising a complete deployment platform."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment, shared database example"
+            ]
+          },
+          "purpose": "Try it yourself. Change the version byte only in a disposable copy. Check that the old reader stops safely. What additional evidence would you need before treating that copy as a valid migration?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compatibility and safe rollback boundaries** — Describe supported binary/protocol/storage versions and when a rollback is unsafe after state migration; provide a bounded release gate/hold procedure rather than promising a complete deployment platform."
+          },
+          "outcomeIds": [
+            "SYS9-O9"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R409",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example 1, description containing structured information"
+            ]
+          },
+          "purpose": "Start here. Follow the chart’s text explanation. Describe the two batches from 5.3 with units, medians, ranges and a sentence about the slowest run. Check that the comparison works without the plot.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Accessibility, privacy and ethical impact** — Provide readable text alternatives to diagrams/plots, bounded synthetic test data, artifact redaction and risks to downstream users from loss, latency, resource abuse or misleading availability claims."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R160",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Write meaningful text alternatives for images"
+            ]
+          },
+          "purpose": "Try it yourself. Have someone read the account without the image. Can they identify which users might wait longer? Remove raw payloads and identifiers while preserving the observation that supports the warning.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Accessibility, privacy and ethical impact** — Provide readable text alternatives to diagrams/plots, bounded synthetic test data, artifact redaction and risks to downstream users from loss, latency, resource abuse or misleading availability claims."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Independent Reproduction, Unseen Challenge and Revision",
+      "coverage": "partial",
+      "gap": "Practise with disclosed cases only. For 7.3 use the course instructions when you receive the new constraint.",
+      "resources": [
+        {
+          "resource": "R854",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Criteria, Artifacts Functional and Results Reproduced"
+            ]
+          },
+          "purpose": "Start here. Look for the difference between being able to run a package and reproducing its main claim. Give a reviewer a fixed revision, seed, order, limits and input. Keep your output separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reviewer-independent reproduction and separately derived oracles** — Publish the exact commit, fixture seed, deterministic run order, bounded commands and expected user-visible output in an independently reproducible bundle. Separate the learner's previously written tests from reviewer-generated challenge input and an independently calculated oracle; passing a copied golden fixture is not proof of transferable understanding."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black box and glass box testing"
+            ]
+          },
+          "purpose": "Try it yourself. Ask the reviewer to calculate an answer from the public rules before seeing yours. Save their reasoning and compare both predictions with the run. Record any disagreement before changing the fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reviewer-independent reproduction and separately derived oracles** — Publish the exact commit, fixture seed, deterministic run order, bounded commands and expected user-visible output in an independently reproducible bundle. Separate the learner's previously written tests from reviewer-generated challenge input and an independently calculated oracle; passing a copied golden fixture is not proof of transferable understanding."
+          },
+          "outcomeIds": [
+            "SYS9-O6"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R845",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating and Using Rubrics, criteria and descriptors"
+            ]
+          },
+          "purpose": "Start here. Set the rules for a fair challenge before anyone chooses the case. State the permitted kinds of change, resource limits and evidence expected. Keep the specific input with the independent reviewer or generator.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fair unfamiliar-case envelope and equivalent defense access** — Prepublish the bounded allowed novelty classes—invalid input, race, failure, demand change or resource bound—without revealing a specific future variant or requiring new professional infrastructure. Permit written, recorded, live or equivalent accessible technical reasoning under the same evidence standard, with no hidden paid grader or artificial speed-pressure criterion."
+          },
+          "outcomeIds": [
+            "SYS9-O12"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R160",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create transcripts and captions for multimedia"
+            ]
+          },
+          "purpose": "Try it yourself. Make the same evidence available in writing. Check that a written, recorded or live defense can show the prediction, reasoning and result without relying on speed or visual cues.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fair unfamiliar-case envelope and equivalent defense access** — Prepublish the bounded allowed novelty classes—invalid input, race, failure, demand change or resource bound—without revealing a specific future variant or requiring new professional infrastructure. Permit written, recorded, live or equivalent accessible technical reasoning under the same evidence standard, with no hidden paid grader or artificial speed-pressure criterion."
+          },
+          "outcomeIds": [
+            "SYS9-O12"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simplify and reduce"
+            ]
+          },
+          "purpose": "Start here. Practise on an old failure. Mark the last state that meets the contract and the first observation outside it. State what you cannot infer if a reply is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Locate the first violated invariant or honest limit** — Use source, model and observed state to distinguish a violated safety property from unsupported behavior or finite experiment limits; show why a lost client response, process crash or noisy benchmark need not mean data loss."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R751",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shrinking Basics, first simplification example"
+            ]
+          },
+          "purpose": "Try it yourself. Remove one event at a time while preserving the original preconditions. Stop when the same violation disappears. Keep both the shortest failing history and the passing comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Locate the first violated invariant or honest limit** — Use source, model and observed state to distinguish a violated safety property from unsupported behavior or finite experiment limits; show why a lost client response, process crash or noisy benchmark need not mean data loss."
+          },
+          "outcomeIds": [
+            "SYS9-O12"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5. Regression Testing"
+            ]
+          },
+          "purpose": "Start here. Use a previously disclosed failure for rehearsal. Keep the failing case, an earlier valid case and the original expected answers. Change only the step responsible for the failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Causal correction, old-case regression and operator safety** — Given a new failure, apply the smallest justified code/config/runbook correction or proven bounded refusal; rerun a reviewer-supplied negative and an existing valid case. Verify that resource caps, safe startup, teardown, secrets/log redaction and compatibility still hold; a material missing core invariant remains a failed assessment rather than disappearing behind a stated limitation."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R851",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep related test code in the same CL"
+            ]
+          },
+          "purpose": "Try it yourself. Read the change beside its regression. Rerun both cases, check cleanup and inspect diagnostic output for sensitive data. If a required property still fails, leave it open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Causal correction, old-case regression and operator safety** — Given a new failure, apply the smallest justified code/config/runbook correction or proven bounded refusal; rerun a reviewer-supplied negative and an existing valid case. Verify that resource caps, safe startup, teardown, secrets/log redaction and compatibility still hold; a material missing core invariant remains a failed assessment rather than disappearing behind a stated limitation."
+          },
+          "outcomeIds": [
+            "SYS9-O12"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R391",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fix the Code"
+            ]
+          },
+          "purpose": "Start here. Take one review comment. Show the original behavior, the revised line or procedure, and the observation that changed. Keep the first result available to a second reviewer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reviewer feedback and coherent artifact history** — Publish changed assumptions, one real regression/failure explanation, remaining unknowns, commit or patch provenance and an accountable decision; separate formative comments from the final summative reviewer judgment."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        },
+        {
+          "resource": "R855",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Formative assessment and Summative assessment"
+            ]
+          },
+          "purpose": "Try it yourself. Sort a suggestion, a corrected trace and a formal decision into feedback, evidence and judgment. Verify the final decision identifies the reviewed revision. Who has authority to record it?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reviewer feedback and coherent artifact history** — Publish changed assumptions, one real regression/failure explanation, remaining unknowns, commit or patch provenance and an accountable decision; separate formative comments from the final summative reviewer judgment."
+          },
+          "outcomeIds": [
+            "SYS9-O13"
+          ],
+          "assessmentIds": [
+            "SYS9-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Graduation Defense, Decision Records and Limitations",
+      "coverage": "partial",
+      "gap": "Bring your own evidence. Lessons 8.5 and 8.6 use the course alone for the defense and separate decisions.",
+      "resources": [
+        {
+          "resource": "R529",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integration Tests"
+            ]
+          },
+          "purpose": "Start here. Pick one accepted operation a reviewer can repeat from clean state. Trace its input through the Rust ownership transfer and the actual systems boundary. Keep expected results outside the implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Demonstrate a real end-to-end accepted operation** — Run or show an independently reproducible clean-state request that crosses the chosen systems boundary with observable bytes/state, declared resource owners and expected-versus-actual outputs."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R854",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Packaging Artifacts, Artifact claims"
+            ]
+          },
+          "purpose": "Try it yourself. Have a second reader follow the shortest path to that operation. Ask them to point to the observed output, state and resource count. Correct any step that assumes an unrecorded previous run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Demonstrate a real end-to-end accepted operation** — Run or show an independently reproducible clean-state request that crosses the chosen systems boundary with observable bytes/state, declared resource owners and expected-versus-actual outputs."
+          },
+          "outcomeIds": [
+            "SYS9-O4"
+          ],
+          "assessmentIds": [
+            "SYS9-AS2"
+          ]
+        },
+        {
+          "resource": "R824",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integration tests and System tests"
+            ]
+          },
+          "purpose": "Start here. Select a controlled fault you have actually run. State the expected user-visible outcome before showing the trace. Mark where a normal run and the failure first diverge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Demonstrate one meaningful controlled failure** — Exercise an actual faulty/adversarial sequence appropriate to the project with evidence of bounded refusal, recovery or corrected regression; a healthy demonstration alone cannot satisfy the failure requirements."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3. Anomaly Testing"
+            ]
+          },
+          "purpose": "Try it yourself. Show how you triggered the fault within a limit and where you checked recovery or refusal. Distinguish a simulated failure from a process you actually stopped. Keep the original failed check alongside its regression.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Demonstrate one meaningful controlled failure** — Exercise an actual faulty/adversarial sequence appropriate to the project with evidence of bounded refusal, recovery or corrected regression; a healthy demonstration alone cannot satisfy the failure requirements."
+          },
+          "outcomeIds": [
+            "SYS9-O7"
+          ],
+          "assessmentIds": [
+            "SYS9-AS3"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Every Line and Context"
+            ]
+          },
+          "purpose": "Start here. Rehearse with an existing change. Point to an inherited line, a new decision and the exact boundary where ownership changes. Explain which invariant the new code protects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Source-level ownership, invariants and appropriately limited claims** — Defend the new Rust code and inherited pieces through exact resource, synchronization, command/protocol, error and state transitions, showing which trust, consistency, durability and availability properties follow from observed/model evidence. Identify untested physical fault modes, replay ambiguity, security exposure and alternative architectures instead of conflating local passes with fully proven production guarantees."
+          },
+          "outcomeIds": [
+            "SYS9-O14"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. Link a claim about that code to one trace and one untested assumption. Ask a reader what would happen if the operation stopped one step earlier. Preserve the distinction between your reasoning and a collaborator’s.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Source-level ownership, invariants and appropriately limited claims** — Defend the new Rust code and inherited pieces through exact resource, synchronization, command/protocol, error and state transitions, showing which trust, consistency, durability and availability properties follow from observed/model evidence. Identify untested physical fault modes, replay ambiguity, security exposure and alternative architectures instead of conflating local passes with fully proven production guarantees."
+          },
+          "outcomeIds": [
+            "SYS9-O14"
+          ],
+          "assessmentIds": [
+            "SYS9-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conduct workload assessment"
+            ]
+          },
+          "purpose": "Start here. Put the two measured conditions side by side. Use the same time period and useful work. Compare resources and operator effort, keeping any invented prices clearly labeled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Capacity evidence, economic choice and responsible release** — Present raw repeated trial conditions, offered/admitted/completed work, uncertainty and a real resource ceiling, tying an optimization or no-change decision to operational/maintenance costs. State a justified local-go, restricted-go or no-go result with privacy, licensing, reliability and support risks, without turning a successful graduation defense into permission to deploy real customer data."
+          },
+          "outcomeIds": [
+            "SYS9-O11"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R806",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toil Defined"
+            ]
+          },
+          "purpose": "See it work. Suppose the faster option needs ten minutes of manual recovery each day. Over 30 days that adds five hours. Revisit the choice with that cost and identify the strongest remaining reason to restrict release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Capacity evidence, economic choice and responsible release** — Present raw repeated trial conditions, offered/admitted/completed work, uncertainty and a real resource ceiling, tying an optimization or no-change decision to operational/maintenance costs. State a justified local-go, restricted-go or no-go result with privacy, licensing, reliability and support risks, without turning a successful graduation defense into permission to deploy real customer data."
+          },
+          "outcomeIds": [
+            "SYS9-O11"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        },
+        {
+          "resource": "R831",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rollout Planning"
+            ]
+          },
+          "purpose": "Try it yourself. Present the performance evidence alongside privacy, licensing and recovery limits. State who could use the result safely and which claim lacks support. A classroom demonstration cannot authorize live customer use.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Capacity evidence, economic choice and responsible release** — Present raw repeated trial conditions, offered/admitted/completed work, uncertainty and a real resource ceiling, tying an optimization or no-change decision to operational/maintenance costs. State a justified local-go, restricted-go or no-go result with privacy, licensing, reliability and support risks, without turning a successful graduation defense into permission to deploy real customer data."
+          },
+          "outcomeIds": [
+            "SYS9-O11"
+          ],
+          "assessmentIds": [
+            "SYS9-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}

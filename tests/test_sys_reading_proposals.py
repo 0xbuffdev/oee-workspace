@@ -27,6 +27,7 @@ PROPOSALS = {
     "SYS6": (47, {"10.2", "10.3", "10.5"}, {1, 2, 3, 4, 5}),
     "SYS7": (58, {"9.2", "9.3", "9.4"}, {1, 2, 3, 4}),
     "SYS8": (73, {"9.3", "9.4", "9.5"}, {2, 3, 4, 6}),
+    "SYS9": (72, {"7.3", "8.5", "8.6"}, {1, 2, 3, 4, 5, 6}),
 }
 
 
@@ -43,9 +44,10 @@ class SYSReadingProposals(unittest.TestCase):
     def test_only_registered_release_and_course_are_visible(self):
         for code, (path, _, _) in self.proposals.items():
             self.assertEqual(operations.reading_preview_path(code, RELEASE), path)
-        self.assertNotIn("SYS9", self.reader.preview_paths(RELEASE))
+        self.assertEqual({code for code in self.reader.preview_paths(RELEASE)
+                          if code.startswith("SYS")}, {f"SYS{n}" for n in range(1, 11)})
         self.assertEqual(self.reader.preview_paths("2026.11.1"), {})
-        for code in ("SYS9", "SYS010", "SYS01", "../SYS1", "APP1"):
+        for code in ("SYS11", "SYS010", "SYS01", "../SYS1", "APP1"):
             self.assertIsNone(operations.reading_preview_path(code, RELEASE))
 
     def test_review_and_index_reconcile_every_lesson(self):
@@ -108,8 +110,25 @@ class SYSReadingProposals(unittest.TestCase):
                 self.assertIn(path.name, line)
                 self.assertEqual([int(v) for v in line.strip("|").split("|")[2:]],
                                  [len(rows), starts, len(course_only), 0, 0, len(links)])
-        self.assertEqual(counts, {"Start": 483, "Course": 28})
+        self.assertEqual(counts, {"Start": 534, "Course": 31})
         self.assertFalse(check.errors)
+
+    def test_sys9_guide_distinguishes_the_two_silent_stops(self):
+        _, draft, _ = self.proposals["SYS9"]
+        renderer = operations.guide_renderer()
+        catalog = renderer.load_catalog()
+        rows = renderer.readings(draft["modules"][3], catalog, lesson=4)
+        self.assertEqual([row["cue"] for row in rows],
+                         ["Start here", "See it work", "Try it yourself"])
+        self.assertIn("before append", rows[0]["instruction"])
+        self.assertIn("stored in the first run and known in the second", rows[1]["instruction"])
+        self.assertIn("loss of power", rows[2]["instruction"])
+        guide = renderer.render(draft, catalog, {"originCommit": "0" * 40})
+        lesson = guide.split("### 4.4 ", 1)[1].split("### 4.5 ", 1)[0]
+        for row in rows:
+            card = f'**{row["cue"]}.** {row["instruction"]}'
+            self.assertIn(card, lesson)
+            lesson = lesson.split(card, 1)[1]
 
     def test_sys8_guide_keeps_capacity_and_delivery_decisions_connected(self):
         _, draft, _ = self.proposals["SYS8"]
@@ -303,6 +322,10 @@ class SYSReadingProposals(unittest.TestCase):
                             for n, module in checked["modules"].items()
                             for lesson in module["lessons"]]
                 self.assertEqual([(r[0], r[1]) for r in decisions(review)], expected)
+                if code == "SYS9":
+                    self.assertEqual({oid for module in draft["modules"]
+                                      for entry in module["resources"] for oid in entry["outcomeIds"]},
+                                     {f"SYS9-O{n}" for n in range(1, 15)})
                 assessments = set()
                 for module in draft["modules"]:
                     current = checked["modules"][module["number"]]

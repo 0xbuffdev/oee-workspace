@@ -34,7 +34,7 @@ def preview_paths(release: str) -> dict[str, str]:
     """Public proposals shared by the installer and the read-only browser."""
     if release != "2026.12.1":
         return {}
-    courses = [f"SEF{n}" for n in range(1, 12)] + ["SYS1", "SYS2", "SYS10", "SYS3", "SYS4", "SYS5", "SYS6", "SYS7", "SYS8"]
+    courses = [f"SEF{n}" for n in range(1, 12)] + ["SYS1", "SYS2", "SYS10", "SYS3", "SYS4", "SYS5", "SYS6", "SYS7", "SYS8", "SYS9"]
     return {code: f"resources/editorial/{code}-{release}-DRAFT.json" for code in courses}
 
 

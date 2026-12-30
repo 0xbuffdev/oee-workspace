@@ -1,0 +1,15 @@
+{
+  "id": "R851",
+  "kind": "documentation",
+  "title": "Google Engineering Practices, Small CLs",
+  "access": {
+    "mode": "free",
+    "url": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+    "notes": "A CL is a proposed change. Apply the examples to one local change and its tests."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to isolate one working behavior for review.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R856",
+  "kind": "documentation",
+  "title": "Open Source Guides, Understanding the Legal Implications of Open Source",
+  "access": {
+    "mode": "free",
+    "url": "https://opensource.guide/legal/",
+    "notes": "Read the public repository example. Check the actual license with the reviewer."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes public access to a project from permission to reuse it.",
+    "checkedOn": "2026-12-30"
+  }
+}

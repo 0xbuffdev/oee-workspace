@@ -1,0 +1,15 @@
+{
+  "id": "R849",
+  "kind": "documentation",
+  "title": "The Cargo Book, cargo tree",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/cargo/commands/cargo-tree.html",
+    "notes": "Trace the example tree in the text. No package download is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a direct dependency brings in other packages.",
+    "checkedOn": "2026-12-30"
+  }
+}

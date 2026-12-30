@@ -1,0 +1,15 @@
+{
+  "id": "R848",
+  "kind": "documentation",
+  "title": "Diátaxis, How-to guides",
+  "access": {
+    "mode": "free",
+    "url": "https://diataxis.fr/how-to-guides/",
+    "notes": "Follow the problem-focused guidance and adapt it to a local operator."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to organize instructions around a real task.",
+    "checkedOn": "2026-12-30"
+  }
+}
