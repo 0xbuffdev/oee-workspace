@@ -1,0 +1,15 @@
+{
+  "id": "R845",
+  "kind": "course-material",
+  "title": "Carnegie Mellon University, Creating and Using Rubrics",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html",
+    "notes": "Read the definitions at the top. The downloadable example files are optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes the criterion, the description of performance and the level achieved.",
+    "checkedOn": "2026-12-30"
+  }
+}

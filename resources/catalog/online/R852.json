@@ -1,0 +1,15 @@
+{
+  "id": "R852",
+  "kind": "course-material",
+  "title": "Google Technical Writing, Audience",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/tech-writing/one/audience",
+    "notes": "Use the audience example. The interactive exercises are optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects a reader’s prior knowledge with the detail a procedure needs.",
+    "checkedOn": "2026-12-30"
+  }
+}

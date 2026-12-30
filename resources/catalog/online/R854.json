@@ -1,0 +1,15 @@
+{
+  "id": "R854",
+  "kind": "documentation",
+  "title": "USENIX OSDI 2024, Call for Artifacts",
+  "access": {
+    "mode": "free",
+    "url": "https://www.usenix.org/conference/osdi24/call-for-artifacts",
+    "notes": "Read the evaluation criteria and packaging advice. Skip the submission process."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes access, a working artifact and an independently reproduced result.",
+    "checkedOn": "2026-12-30"
+  }
+}

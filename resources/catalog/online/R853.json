@@ -1,0 +1,15 @@
+{
+  "id": "R853",
+  "kind": "course-material",
+  "title": "Google Technical Writing, Documents",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.google.com/tech-writing/one/documents",
+    "notes": "Read the scope example before the exercise. Use the text without the answer control."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to make exclusions as clear as supported behavior.",
+    "checkedOn": "2026-12-30"
+  }
+}

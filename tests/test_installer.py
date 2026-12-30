@@ -63,7 +63,7 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(previews, {
                 f"app/resources/editorial/SEF{n}-2026.12.1-DRAFT.json" for n in range(1, 12)
             } | {
-                f"app/resources/editorial/SYS{n}-2026.12.1-DRAFT.json" for n in (1, 2, 10, 3, 4, 5, 6, 7, 8)
+                f"app/resources/editorial/SYS{n}-2026.12.1-DRAFT.json" for n in range(1, 11)
             })
             for name in previews:
                 proposal = json.loads(archive.read(name))

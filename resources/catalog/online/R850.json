@@ -1,0 +1,15 @@
+{
+  "id": "R850",
+  "kind": "documentation",
+  "title": "The rustup book, Overrides",
+  "access": {
+    "mode": "free",
+    "url": "https://rust-lang.github.io/rustup/overrides.html",
+    "notes": "Read the precedence list and toolchain file example. Use a compiler you already have."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why the compiler selected in a directory can differ from the default.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R857",
+  "kind": "course-material",
+  "title": "Google SRE, Simplicity",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/simplicity/",
+    "notes": "Focus on the interface examples. No deployment is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how each additional feature increases operating and maintenance work.",
+    "checkedOn": "2026-12-30"
+  }
+}

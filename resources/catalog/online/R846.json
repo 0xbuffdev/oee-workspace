@@ -1,0 +1,15 @@
+{
+  "id": "R846",
+  "kind": "course-material",
+  "title": "Carnegie Mellon University, Aligning assessments, objectives and instruction",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+    "notes": "Use the two short examples of a mismatch before the table."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why a task can leave an important skill unobserved.",
+    "checkedOn": "2026-12-30"
+  }
+}
