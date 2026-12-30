@@ -1,0 +1,15 @@
+{
+  "id": "R842",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for reliability testing",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/testing-strategy",
+    "notes": "Use the scenario descriptions and stay on loopback."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Links expected behavior to controlled load, failure and recovery exercises.",
+    "checkedOn": "2026-12-30"
+  }
+}

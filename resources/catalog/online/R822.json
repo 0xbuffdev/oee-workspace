@@ -1,0 +1,15 @@
+{
+  "id": "R822",
+  "kind": "course-material",
+  "title": "Google SRE, Managing Incidents",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/managing-incidents/",
+    "notes": "Adapt the roles to a small local exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates incident leadership, operations and communications.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R817",
+  "kind": "documentation",
+  "title": "Kubernetes, Liveness, Readiness, and Startup Probes",
+  "access": {
+    "mode": "free",
+    "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "notes": "Read the definitions only. Try the checks with a local process."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why a running process may need traffic withheld.",
+    "checkedOn": "2026-12-30"
+  }
+}

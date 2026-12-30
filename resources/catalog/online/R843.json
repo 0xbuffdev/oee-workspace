@@ -1,0 +1,15 @@
+{
+  "id": "R843",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for safe deployment practices",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments",
+    "notes": "Use the failure response choices without deploying to a provider."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why an unsuccessful rollout can demand a state-aware recovery plan.",
+    "checkedOn": "2026-12-30"
+  }
+}

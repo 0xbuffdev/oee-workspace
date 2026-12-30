@@ -1,0 +1,15 @@
+{
+  "id": "R812",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Bulkhead pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+    "notes": "Read the pool example. No cloud resources are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how one slow dependency can consume a shared resource pool.",
+    "checkedOn": "2026-12-30"
+  }
+}

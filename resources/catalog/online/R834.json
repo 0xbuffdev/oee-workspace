@@ -1,0 +1,15 @@
+{
+  "id": "R834",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for disaster recovery",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery",
+    "notes": "Read the two recovery definitions near the start."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates time to resume service from the acceptable recovery point.",
+    "checkedOn": "2026-12-30"
+  }
+}

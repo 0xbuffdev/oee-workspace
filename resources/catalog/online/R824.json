@@ -1,0 +1,15 @@
+{
+  "id": "R824",
+  "kind": "course-material",
+  "title": "Google SRE, Testing for Reliability",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/testing-reliability/",
+    "notes": "Read the test descriptions. Use a small offline workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains what a stress test can reveal about limits.",
+    "checkedOn": "2026-12-30"
+  }
+}

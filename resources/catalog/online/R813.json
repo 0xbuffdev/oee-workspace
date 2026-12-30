@@ -1,0 +1,15 @@
+{
+  "id": "R813",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Autoscaling",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+    "notes": "Start with the two definitions. Model the workers on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes larger instances from additional instances and discusses limits elsewhere.",
+    "checkedOn": "2026-12-30"
+  }
+}

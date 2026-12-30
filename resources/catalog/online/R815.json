@@ -1,0 +1,15 @@
+{
+  "id": "R815",
+  "kind": "documentation",
+  "title": "etcd 3.6, Disaster recovery",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/op-guide/recovery/",
+    "notes": "Read the snapshot examples without running the cluster commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains revision metadata and the limited scope of integrity checks.",
+    "checkedOn": "2026-12-30"
+  }
+}

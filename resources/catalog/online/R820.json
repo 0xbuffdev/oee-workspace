@@ -1,0 +1,15 @@
+{
+  "id": "R820",
+  "kind": "course-material",
+  "title": "Google SRE, Release Engineering",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/release-engineering/",
+    "notes": "Follow one build through the named stages without adopting the tooling."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates the build, package and authorization records.",
+    "checkedOn": "2026-12-30"
+  }
+}

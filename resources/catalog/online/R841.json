@@ -1,0 +1,15 @@
+{
+  "id": "R841",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Monitoring",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/monitoring/",
+    "notes": "Work through the alert tests using short written traces."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why a rule needs examples of both expected silence and expected alerts.",
+    "checkedOn": "2026-12-30"
+  }
+}

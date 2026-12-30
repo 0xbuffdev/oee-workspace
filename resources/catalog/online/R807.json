@@ -1,0 +1,15 @@
+{
+  "id": "R807",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Shared responsibility in the cloud",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+    "notes": "Use the text and responsibility matrix. No subscription is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows which duties stay with a customer when a provider takes over a layer.",
+    "checkedOn": "2026-12-30"
+  }
+}

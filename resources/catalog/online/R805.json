@@ -1,0 +1,15 @@
+{
+  "id": "R805",
+  "kind": "course-material",
+  "title": "Google SRE, Launch Coordination Checklist",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/launch-checklist/",
+    "notes": "Choose one checklist row and try it against a local service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Turns launch assumptions into questions about dependencies and recovery.",
+    "checkedOn": "2026-12-30"
+  }
+}

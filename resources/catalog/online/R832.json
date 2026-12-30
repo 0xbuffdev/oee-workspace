@@ -1,0 +1,15 @@
+{
+  "id": "R832",
+  "kind": "course-material",
+  "title": "Google SRE, Example Incident State Document",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/incident-document/",
+    "notes": "Read the summary and a few timeline entries. Keep your exercise local."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Demonstrates how a live handoff records roles, progress and exit conditions.",
+    "checkedOn": "2026-12-30"
+  }
+}

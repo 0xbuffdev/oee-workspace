@@ -1,0 +1,15 @@
+{
+  "id": "R806",
+  "kind": "course-material",
+  "title": "Google SRE, Eliminating Toil",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/eliminating-toil/",
+    "notes": "Compare the tasks with one week of solo maintenance."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains which repeated operations grow with demand.",
+    "checkedOn": "2026-12-30"
+  }
+}

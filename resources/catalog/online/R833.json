@@ -1,0 +1,15 @@
+{
+  "id": "R833",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for creating a cost model",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/cost-model",
+    "notes": "Use invented rates on paper. Skip provider calculators."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects workload characteristics with recurring and usage-based costs.",
+    "checkedOn": "2026-12-30"
+  }
+}

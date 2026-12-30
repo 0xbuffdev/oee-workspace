@@ -1,0 +1,15 @@
+{
+  "id": "R827",
+  "kind": "course-material",
+  "title": "Google SRE, A Collection of Best Practices for Production Services",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/service-best-practices/",
+    "notes": "Use the short section about the user’s view of a service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Links a service objective to what a client experiences.",
+    "checkedOn": "2026-12-30"
+  }
+}

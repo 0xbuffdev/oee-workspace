@@ -1,0 +1,15 @@
+{
+  "id": "R808",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Choose an Azure compute service",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree",
+    "notes": "Read the hosting descriptions below the chart. Skip provisioning."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Contrasts hosting models, operational duties and service limits.",
+    "checkedOn": "2026-12-30"
+  }
+}

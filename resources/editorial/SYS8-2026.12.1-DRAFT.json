@@ -1,0 +1,3058 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "2f8546d99ee96952e1c283ae24573d831ba1c6d7beb0d0584044634e9794c752",
+    "specification": "v0.2.0",
+    "course": "SYS8",
+    "path": "curriculum/SYS/SYS8.md"
+  },
+  "notes": "Optional SYS8 readings for #91. Reuse the SYS6 service and SYS7 client. Follow the course alone for 9.3 through 9.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Systems Requirements, Workloads and Service-Level Contracts",
+      "coverage": "partial",
+      "gap": "Use synthetic requests with known answers. Separate measured demand from your forecast.",
+      "resources": [
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Do You and Your Users Care About?"
+            ]
+          },
+          "purpose": "Start here. Reuse one SYS6 service and the SYS7 client on loopback. Write blue under key k. After the service acknowledges the write, what answer should a strong read return? Stop before Collecting Indicators.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From predecessor evidence to user-visible service semantics** — Use SYS6's measured consistency/recovery and SYS7's verified workload evidence to define a bounded service, legitimate users/operators, success, correct refusal, timeout and declared degraded behavior. Distinguish a listening process from an actually usable service, and identify which behavior remains unverified rather than reteach Raft or profiling."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "See it work. The port accepts connections. The client reads red. A process check passes while the read fails. A refusal during loss of quorum protects the data but still leaves the reader waiting for blue.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From predecessor evidence to user-visible service semantics** — Use SYS6's measured consistency/recovery and SYS7's verified workload evidence to define a bounded service, legitimate users/operators, success, correct refusal, timeout and declared degraded behavior. Distinguish a listening process from an actually usable service, and identify which behavior remains unverified rather than reteach Raft or profiling."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Equality with assert_eq! and assert_ne!"
+            ]
+          },
+          "purpose": "Try it yourself. Give the client a separate list of expected replies. Try a wrong value, a refusal and a deadline with no reply. Check that each gets a different label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From predecessor evidence to user-visible service semantics** — Use SYS6's measured consistency/recovery and SYS7's verified workload evidence to define a bounded service, legitimate users/operators, success, correct refusal, timeout and declared degraded behavior. Distinguish a listening process from an actually usable service, and identify which behavior remains unverified rather than reteach Raft or profiling."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R826",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "AdWords Example, basic design questions"
+            ]
+          },
+          "purpose": "Start here. Stop at the feasibility questions. List what your SYS7 trace actually records. Add a separate forecast for a busy minute, including request sizes, mix, concurrency and starting data size.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Workload envelope and seasonal demand** — Define request mix, payloads, concurrency, offered arrivals, burst/steady distribution, state size and expected growth using recorded synthetic fixtures; name which assumptions are measured versus hypothetical."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Volume estimates, capacity, and performance"
+            ]
+          },
+          "purpose": "Try it yourself. Plan 8 reads and 2 writes each second for 10 seconds. Double the rate for the last two seconds only. Check for 96 reads and 24 writes. Which bytes travel back to the client?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Workload envelope and seasonal demand** — Define request mix, payloads, concurrency, offered arrivals, burst/steady distribution, state size and expected growth using recorded synthetic fixtures; name which assumptions are measured versus hypothetical."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A Worked Example"
+            ]
+          },
+          "purpose": "Start here. Find the fraction of good events. For one minute count every valid read offered by the test client once, even if retried. Require the right value within 50 ms. Keep all 200 reads in the denominator.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**User-centered SLI population and verifiable SLO objectives** — Define exact eligible events, success/failure/timeout and unknown-completion treatment, numerator/denominator, measurement window, missing telemetry and any justified exclusion. Select bounded correctness, latency or freshness objectives with units; a rapid incorrect response or excluded overload failure must not appear as SLO success."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R836",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "API availability, measurement point"
+            ]
+          },
+          "purpose": "See it work. Suppose 197 reads succeed on time, one returns the wrong value, one is refused and one times out. A server log omits the timeout. The client still sees 197 good reads out of 200, or 98.5%.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**User-centered SLI population and verifiable SLO objectives** — Define exact eligible events, success/failure/timeout and unknown-completion treatment, numerator/denominator, measurement window, missing telemetry and any justified exclusion. Select bounded correctness, latency or freshness objectives with units; a rapid incorrect response or excluded overload failure must not appear as SLO success."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Collecting Indicators"
+            ]
+          },
+          "purpose": "Try it yourself. Hide one good client result while retaining its send record. Report 196 known good, three bad and one unknown. Bound success between 98% and 98.5%. Which log could narrow that interval?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**User-centered SLI population and verifiable SLO objectives** — Define exact eligible events, success/failure/timeout and unknown-completion treatment, numerator/denominator, measurement window, missing telemetry and any justified exclusion. Select bounded correctness, latency or freshness objectives with units; a rapid incorrect response or excluded overload failure must not appear as SLO success."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decision Making Using SLOs and Error Budgets"
+            ]
+          },
+          "purpose": "Start here. Set the internal objective at 99% good reads in a fixed window of 200. Multiply 200 by the allowed 1% failure fraction. How many bad reads fit?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Error-budget arithmetic, policy and SLA boundaries** — Compute permitted/remaining bad events for a declared SLI window and account for low traffic, missing samples and nonstationary demand. Distinguish an internal objective and risk/change policy from a contractual SLA or independently established availability guarantee; show the decision consequence of an exhausted illustrative budget."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R804",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Error Budget Policy, release rule"
+            ]
+          },
+          "purpose": "See it work. Two fit. With three bad reads you are one over budget. Under a policy that pauses feature releases when over budget, a faster build still waits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Error-budget arithmetic, policy and SLA boundaries** — Compute permitted/remaining bad events for a declared SLI window and account for low traffic, missing samples and nonstationary demand. Distinguish an internal objective and risk/change policy from a contractual SLA or independently established availability guarantee; show the decision consequence of an exhausted illustrative budget."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Agreements"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat for 50 reads. Even one failure would miss 99%. Explain why a release pause alone promises the customer no compensation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Error-budget arithmetic, policy and SLA boundaries** — Compute permitted/remaining bad events for a declared SLI window and account for low traffic, missing samples and nonstationary demand. Distinguish an internal objective and risk/change policy from a contractual SLA or independently established availability guarantee; show the decision consequence of an exhausted illustrative budget."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R806",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toil Defined"
+            ]
+          },
+          "purpose": "Start here. Find the manual work that grows with traffic. For a single maintainer available two hours a week, subtract four 20-minute backup checks. What maintenance can fit in the remaining 40 minutes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Privacy, staffing and infrastructure constraints** — Record team size, maintenance capacity, data retention, access, available hosts, security restrictions, budget and legal/organizational obligations as explicit scenario assumptions, not an invisible mandatory enterprise environment."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Try it yourself. List who can read a diagnostic file, what question it answers and when to delete it. Remove payloads. Check whether counts and elapsed times still answer the question.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Privacy, staffing and infrastructure constraints** — Record team size, maintenance capacity, data retention, access, available hosts, security restrictions, budget and legal/organizational obligations as explicit scenario assumptions, not an invisible mandatory enterprise environment."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R831",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Developing a Launch Checklist, Failure Modes"
+            ]
+          },
+          "purpose": "Start here. Pick one failure question and follow it to an action. Translate “survives restart” into a named write, the answer expected after restart and the saved client record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Acceptance and traceability matrix** — For each important functional, error-handling, SLO, overload, recovery and maintenance requirement, publish the observable evaluation, source artifact and legitimate failure condition; distinguish blocker from negotiable non-goal before selecting an architecture."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "System reliability and failover"
+            ]
+          },
+          "purpose": "Try it yourself. Add a row for a refused write. Give each row a test, evidence file and blocking result. Hand the rows to a reader who cannot see the design. Can they tell when to stop?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Acceptance and traceability matrix** — For each important functional, error-handling, SLO, overload, recovery and maintenance requirement, publish the observable evaluation, source artifact and legitimate failure condition; distinguish blocker from negotiable non-goal before selecting an architecture."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Architecture Ownership, Consistency and Failure-Domain Decisions",
+      "coverage": "partial",
+      "gap": "Compare the same service and workload in both designs. Treat hosted behavior as an assumption.",
+      "resources": [
+        {
+          "resource": "R828",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Strong Module Boundaries (Pro) through Distribution (Con)"
+            ]
+          },
+          "purpose": "Start here. Compare one process with a separate request handler and store. Hold the data and request mix fixed. Circle the call that becomes a message and list its new failure outcomes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Credible architecture options and rejection criteria** — Compare at least two suitable designs such as one deployable, split processes or a fixed replica group under identical traffic, staffing, state and failure assumptions. Quantify added protocols, ownership and operating burden, record the discarded alternative, and identify a changed constraint that would reverse the decision; do not presume microservices are automatically safer."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R828",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Operational Complexity (Con)"
+            ]
+          },
+          "purpose": "Try it yourself. Count deploys, version pairs and restart steps for each option. Name one reason independent releases could outweigh the extra work for this operator.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Credible architecture options and rejection criteria** — Compare at least two suitable designs such as one deployable, split processes or a fixed replica group under identical traffic, staffing, state and failure assumptions. Quantify added protocols, ownership and operating burden, record the discarded alternative, and identify a changed constraint that would reverse the decision; do not presume microservices are automatically safer."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R808",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understand the hosting models"
+            ]
+          },
+          "purpose": "Start here. Sketch four ways to host the same service. Compare a self-run VM, a packaged container on a host you run, a managed service and a serverless function. Which options preserve the listener and durable state?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Delivery models and responsibility boundaries** — Compare VM-hosted, container-packaged, managed-service and serverless arrangements for the same service contract. Distinguish virtualization/packaging from the provider operating model: a managed service may itself use containers or VMs and serverless may use containers. Map who owns artifact/runtime, OS patching, infrastructure configuration, network and identity policy, state/backup/restore, readiness, scaling, quotas and incident response. For each option identify one relevant portability or operational constraint and the evidence needed to establish it. Compare actual local execution with explicitly hypothetical or source-grounded hosted behavior. Reject an infeasible option rather than change the service contract silently."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R807",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Responsibility matrix"
+            ]
+          },
+          "purpose": "See it work. A container can run on your VM or on a managed host. Moving the same image changes who patches the host. It still leaves someone responsible for deciding which identities can read k.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Delivery models and responsibility boundaries** — Compare VM-hosted, container-packaged, managed-service and serverless arrangements for the same service contract. Distinguish virtualization/packaging from the provider operating model: a managed service may itself use containers or VMs and serverless may use containers. Map who owns artifact/runtime, OS patching, infrastructure configuration, network and identity policy, state/backup/restore, readiness, scaling, quotas and incident response. For each option identify one relevant portability or operational constraint and the evidence needed to establish it. Compare actual local execution with explicitly hypothetical or source-grounded hosted behavior. Reject an infeasible option rather than change the service contract silently."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R808",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Team skills and operational overhead"
+            ]
+          },
+          "purpose": "Try it yourself. Assign patching, quotas, backups, readiness and incident response in each column. Mark unverified features as assumptions. Reject an option that cannot keep the contract. Recheck the choice after measuring capacity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Delivery models and responsibility boundaries** — Compare VM-hosted, container-packaged, managed-service and serverless arrangements for the same service contract. Distinguish virtualization/packaging from the provider operating model: a managed service may itself use containers or VMs and serverless may use containers. Map who owns artifact/runtime, OS patching, infrastructure configuration, network and identity policy, state/backup/restore, readiness, scaling, quotas and incident response. For each option identify one relevant portability or operational constraint and the evidence needed to establish it. Compare actual local execution with explicitly hypothetical or source-grounded hosted behavior. Reject an infeasible option rather than change the service contract silently."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R757",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Atomicity"
+            ]
+          },
+          "purpose": "Start here. Read what it means for a request to take effect as one change. Trace a request ID and its new value from a queue to the authoritative store. Which two records must survive together if the client retries?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Data ownership and state transitions** — Map authoritative data, caches, queues, durable state and request identity to components and identify which transitions must be atomic, ordered or explicitly ambiguous after a failed call."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solving the retry problem with command de-duplication"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a restart between saving an append and saving its request ID. Replay the same ID. Check whether the stored suffix appears twice and mark the unsafe boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Data ownership and state transitions** — Map authoritative data, caches, queues, durable state and request identity to components and identify which transitions must be atomic, ordered or explicitly ambiguous after a failed call."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries - demonstrated with APPEND"
+            ]
+          },
+          "purpose": "Start here. Stop after the failed reply. A client sees a timeout after an append. Write two possible histories, one with the change and one without. Use the text only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Consistency, ambiguous outcomes and recoverable component replacement** — Map the actual SYS6 quorum/stale-read/dedup contracts onto allowed degraded operation, fail-closed cases, durable state and restart boundaries. Distinguish easily replaceable stateless processes from stateful recovery and show how retrying a non-idempotent effect or serving a minority strong read can violate the public service claim."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R757",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Operation completed"
+            ]
+          },
+          "purpose": "See it work. Ask what a replacement worker must recover before answering the retry. Test your rule against a worker with an empty memory cache and a persisted result for the same ID.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Consistency, ambiguous outcomes and recoverable component replacement** — Map the actual SYS6 quorum/stale-read/dedup contracts onto allowed degraded operation, fail-closed cases, durable state and restart boundaries. Distinguish easily replaceable stateless processes from stateful recovery and show how retrying a non-idempotent effect or serving a minority strong read can violate the public service claim."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network partition"
+            ]
+          },
+          "purpose": "Try it yourself. Separate one voter from two on paper. Which side may return a strong answer? Write what the isolated worker tells a client when it cannot confirm the latest value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Consistency, ambiguous outcomes and recoverable component replacement** — Map the actual SYS6 quorum/stale-read/dedup contracts onto allowed degraded operation, fail-closed cases, durable state and restart boundaries. Distinguish easily replaceable stateless processes from stateful recovery and show how retrying a non-idempotent effect or serving a minority strong read can violate the public service claim."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R835",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Recommendations"
+            ]
+          },
+          "purpose": "Start here. Find a shared point of failure. Draw three voting processes inside one host. Strike out a process, then restore it and strike out the host. Count voters left each time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent failure domains, correlated loss and redundancy limits** — Inventory process, host, disk, filesystem, power, network, rack and site failure domains and the single points shared by candidate architectures. Work through a three-process-on-one-host counterexample and the real conditions for independent redundancy, quorum or failover; a local process simulation does not establish geographic availability."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Majority failure"
+            ]
+          },
+          "purpose": "See it work. Two voters can still form a majority. Zero cannot. Split the processes across hosts but give all hosts one power supply. Which original claim still fails?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent failure domains, correlated loss and redundancy limits** — Inventory process, host, disk, filesystem, power, network, rack and site failure domains and the single points shared by candidate architectures. Work through a three-process-on-one-host counterexample and the real conditions for independent redundancy, quorum or failover; a local process simulation does not establish geographic availability."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Spans"
+            ]
+          },
+          "purpose": "Start here. Read how a child operation fits inside its parent. Trace a read through handler, store and optional audit sink. Mark the calls that delay the response. No tracing setup is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Dependency graphs and critical paths** — Trace one client operation through front end, handler, persistence and any optional peer/dependency; label synchronous waits, retry edges, timeouts, queue bounds and first component to fail when one dependency stalls."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R747",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deadline Propagation"
+            ]
+          },
+          "purpose": "Try it yourself. The caller allows 50 ms. The handler has spent 12 ms and needs 3 ms to reply. Budget the store call from the remaining 35 ms. Mark the queue that fills first if the store stops.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Dependency graphs and critical paths** — Trace one client operation through front end, handler, persistence and any optional peer/dependency; label synchronous waits, retry edges, timeouts, queue bounds and first component to fail when one dependency stalls."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R809",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scope and primary elements"
+            ]
+          },
+          "purpose": "Start here. Follow one arrow from client to handler to store. In this diagram a container can mean a running application or a data store. Write each arrow as sender, operation, receiver and owner of the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Evidence-based architecture diagrams** — Produce a component, authority/data-lifecycle and failure-domain diagram or equivalent text table linked to public behavior and test fixtures; drawings without invariants are not substitutes for engineering reasoning."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R810",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deployment nodes, opening example"
+            ]
+          },
+          "purpose": "Try it yourself. Put the handler and store on host A in a text table. Add the data path and the restart test for each. Cross out A and check the surviving paths against your claim in 2.5.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Evidence-based architecture diagrams** — Produce a component, authority/data-lifecycle and failure-domain diagram or equivalent text table linked to public behavior and test fixtures; drawings without invariants are not substitutes for engineering reasoning."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Capacity, Backpressure, Resilience and Recovery Objectives",
+      "coverage": "partial",
+      "gap": "Use measured local limits for your own estimates. The numbers on the cards are for practice.",
+      "resources": [
+        {
+          "resource": "R826",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "AdWords Example, first throughput estimate"
+            ]
+          },
+          "purpose": "Start here. Follow one rate into a hardware limit. At 40 requests per second and 5 ms of CPU per request, demand is 200 CPU ms each second. Keep CPU time separate from the time a client waits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Measured multidimensional capacity and demand headroom** — Translate raw SYS7 offered/completed work into CPU seconds, active memory, temporary/steady disk bytes, network payload rate, file descriptors and queue-slot limits. Calculate at least one steady and one burst demand envelope under declared per-instance assumptions, choose justified headroom and reject treating a short peak benchmark as sustainable host capacity."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resource List"
+            ]
+          },
+          "purpose": "Try it yourself. Double the rate. Check for 400 CPU ms per second. Repeat with measured payload bytes and disk writes. Budget memory, open files and waiting slots from simultaneous work. Which limit leaves the least room?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Measured multidimensional capacity and demand headroom** — Translate raw SYS7 offered/completed work into CPU seconds, active memory, temporary/steady disk bytes, network payload rate, file descriptors and queue-slot limits. Calculate at least one steady and one burst demand envelope under declared per-instance assumptions, choose justified headroom and reject treating a short peak benchmark as sustainable host capacity."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management"
+            ]
+          },
+          "purpose": "Start here. Stop when the text turns to shedding load. With four waiting slots of 8 KiB each, reserve 32 KiB for queued payloads. What else consumes memory while two workers run?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded queues and rejection semantics** — Select max connections, outstanding work, per-client and aggregate buffers, queue length and deadlines; calculate worst-case resource demand before tuning and show when fast refusal is safer than unbounded waiting."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R649",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SyncSender::try_send"
+            ]
+          },
+          "purpose": "Try it yourself. Use a local channel of capacity two with the receiver alive and idle. Try three sends. Expect the third item back as Full. Drain one and retry once. Count each logical item only once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded queues and rejection semantics** — Select max connections, outstanding work, per-client and aggregate buffers, queue length and deadlines; calculate worst-case resource demand before tuning and show when fast refusal is safer than unbounded waiting."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R747",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deadline Propagation"
+            ]
+          },
+          "purpose": "Start here. Start with 50 ms. Reserve 5 ms for the reply. After a 25 ms attempt and 8 ms of backoff, calculate the most time a second attempt can use.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Timeout, retry and deadline composition** — Budget an end-to-end deadline across upstream/worker/dependency stages; model retry fan-out, max attempts, backoff with jitter and dedup/idempotency obligations to prevent cascaded overload or duplicate effects."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retries"
+            ]
+          },
+          "purpose": "See it work. Only 12 ms remain. If three layers each make two total attempts, one request can reach the last service eight times. Draw the branches before choosing one layer to retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Timeout, retry and deadline composition** — Budget an end-to-end deadline across upstream/worker/dependency stages; model retry fan-out, max attempts, backoff with jitter and dedup/idempotency obligations to prevent cascaded overload or duplicate effects."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R681",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Jitter"
+            ]
+          },
+          "purpose": "Try it yourself. Stagger three clients with waits of 2, 5 and 8 ms. Recompute the remaining time for each. Stop after two attempts and reuse the original request ID for a write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Timeout, retry and deadline composition** — Budget an end-to-end deadline across upstream/worker/dependency stages; model retry fan-out, max attempts, backoff with jitter and dedup/idempotency obligations to prevent cascaded overload or duplicate effects."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Sketch the three states. Close the circuit for ordinary calls. After two consecutive failures open it for five seconds. Then allow one trial call. Draw both possible outcomes of that trial.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Circuit breakers, bulkheads and degraded modes** — Specify state and trigger thresholds for circuit opening, half-open probes, resource isolation and recovery; compare against simpler immediate refusal and prevent breaker logic from silently inventing a strongly consistent answer."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R812",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Give the slow audit sink one slot of its own. Fill it and compare an unrelated read with a read that needs a missing voter. Which can still succeed? Keep the strong-read rule unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Circuit breakers, bulkheads and degraded modes** — Specify state and trigger thresholds for circuit opening, half-open probes, resource isolation and recovery; compare against simpler immediate refusal and prevent breaker logic from silently inventing a strongly consistent answer."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R813",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Autoscaling, opening comparison of vertical and horizontal scaling"
+            ]
+          },
+          "purpose": "Start here. On paper a worker handles 30 requests per second. A larger one handles 45. Both share a store capped at 40. Use the lower limit for each setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fixed capacity, vertical changes and saturation** — Compare fixed capacity and vertical changes under measured per-configuration limits. Calculate admitted, queued or refused work under a changed demand, and check how a shared resource bottleneck limits safe useful work even with more capacity."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Pitfalls of \"Queries per Second\""
+            ]
+          },
+          "purpose": "Try it yourself. Offer 50 identical reads for one second with no queue. Check for 20 refusals on the first setup and 10 on the larger one. What would you need to remeasure for larger replies?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fixed capacity, vertical changes and saturation** — Compare fixed capacity and vertical changes under measured per-configuration limits. Calculate admitted, queued or refused work under a changed demand, and check how a shared resource bottleneck limits safe useful work even with more capacity."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R830",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Autoscaling"
+            ]
+          },
+          "purpose": "Start here. Model a burst of 50 reads per second for three seconds. One stateless worker is ready. A second takes two seconds to start. Cap the pool at two. Each handles 30 per second. The shared store handles 40. Keep no queue.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded horizontal scaling and ready capacity** — Analyze load-driven scale-up/down using only a small numerical model or free local executor. Compare a bounded stateless horizontal scaling model with the preceding fixed and vertical choices; distinguish desired from ready workers, specify a finite cap and startup delay, and derive admitted, queued or refused work under changed demand or instance failure. Work a case in which adding workers cannot increase capacity because of a shared bottleneck. Distinguish scaling stateless workers from safe scaling of quorum-bearing state; preserve quorum and durable-state safety. No automatic controller implementation is required."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R813",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Application design considerations"
+            ]
+          },
+          "purpose": "See it work. In seconds one and two only one worker serves reads. In second three the store limits both workers together. The service completes 30, 30 and 40 reads. It refuses 20, 20 and 10.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded horizontal scaling and ready capacity** — Analyze load-driven scale-up/down using only a small numerical model or free local executor. Compare a bounded stateless horizontal scaling model with the preceding fixed and vertical choices; distinguish desired from ready workers, specify a finite cap and startup delay, and derive admitted, queued or refused work under changed demand or instance failure. Work a case in which adding workers cannot increase capacity because of a shared bottleneck. Distinguish scaling stateless workers from safe scaling of quorum-bearing state; preserve quorum and durable-state safety. No automatic controller implementation is required."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Minor followers failure"
+            ]
+          },
+          "purpose": "Try it yourself. Lose the new worker before it serves. Check for 90 completions and 60 refusals across the burst. Now explain why changing the voter count would require a separate decision about quorum.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded horizontal scaling and ready capacity** — Analyze load-driven scale-up/down using only a small numerical model or free local executor. Compare a bounded stateless horizontal scaling model with the preceding fixed and vertical choices; distinguish desired from ready workers, specify a finite cap and startup delay, and derive admitted, queued or refused work under changed demand or instance failure. Work a case in which adding workers cannot increase capacity because of a shared bottleneck. Distinguish scaling stateless workers from safe scaling of quorum-bearing state; preserve quorum and durable-state safety. No automatic controller implementation is required."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R761",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Space quota"
+            ]
+          },
+          "purpose": "Start here. Follow what happens to writes at the quota. Model 60 MiB of live files, a 25 MiB temporary copy and 2 MiB of logs per minute under a 100 MiB cap. Use paper only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Memory, disk and retention growth** — Budget caches, WAL/snapshots, compaction temporary space, error logs and stale file retention over time. Identify a write-amplification or full-disk scenario where a service must stop acknowledging durability rather than keep accepting writes."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retention"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the copy for eight minutes. Check that minute seven fits at 99 MiB and minute eight exceeds the cap. Choose an earlier stop point that preserves space for recovery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Memory, disk and retention growth** — Budget caches, WAL/snapshots, compaction temporary space, error logs and stale file retention over time. Identify a write-amplification or full-disk scenario where a service must stop acknowledging durability rather than keep accepting writes."
+          },
+          "outcomeIds": [
+            "SYS8-O5"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definitions, Recovery Point Objective and Recovery Time Objective"
+            ]
+          },
+          "purpose": "Start here. A snapshot covers writes through second 20. The service fails at 26 and the first correct reply after restore comes at 35. Measure how far back the snapshot reaches and how long clients wait for service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**RTO, RPO and consistent recovery points** — Set recovery-time and acceptable-data-loss objectives with actual event/clock and acknowledged-state boundaries, then define a version-compatible, access-controlled backup and restore point. Predict the allowed recovered state and the measured interval against the stated objectives."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R815",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status of a snapshot"
+            ]
+          },
+          "purpose": "See it work. The recovery point is six seconds old. Recovery takes nine seconds. A ten-second time target passes while a five-second loss limit fails. Record the snapshot revision and the writes it should include.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**RTO, RPO and consistent recovery points** — Set recovery-time and acceptable-data-loss objectives with actual event/clock and acknowledged-state boundaries, then define a version-compatible, access-controlled backup and restore point. Predict the allowed recovered state and the measured interval against the stated objectives."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backups Versus Archives"
+            ]
+          },
+          "purpose": "Try it yourself. Move the snapshot boundary to second 22. With the same failure and reply times, recheck both targets. Which acknowledgments still need another source of recovery?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**RTO, RPO and consistent recovery points** — Set recovery-time and acceptable-data-loss objectives with actual event/clock and acknowledged-state boundaries, then define a version-compatible, access-controlled backup and restore point. Predict the allowed recovered state and the measured interval against the stated objectives."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Knowing That Data Recovery Will Work"
+            ]
+          },
+          "purpose": "Start here. Save expected values outside the backup. Restore a disposable copy to a fresh directory. Start the timer at the simulated failure and stop at the first correct read. Keep the original untouched.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Independently verified restore** — Reopen a disposable target from the preceding recovery point and compare its recovered data against an independent oracle; a successful startup or copied directory is not proof of an RPO/RTO guarantee or site disaster recovery. Compare the observed recovery interval and state with the preceding predictions, retaining unsupported fault assumptions."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R815",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integrity Checks"
+            ]
+          },
+          "purpose": "Try it yourself. Make a second valid snapshot from before the last required write. Compare both restored replies with the client list. Which stale snapshot might pass a file integrity check but fail your data test?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Independently verified restore** — Reopen a disposable target from the preceding recovery point and compare its recovered data against an independent oracle; a successful startup or copied directory is not proof of an RPO/RTO guarantee or site disaster recovery. Compare the observed recovery interval and state with the preceding predictions, retaining unsupported fault assumptions."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Criticality"
+            ]
+          },
+          "purpose": "Start here. Compare an optional background job with an eligible foreground read. Decide which to shed first. Record the effect of rejecting a read even if doing so keeps the service alive.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Failure-budget-informed capacity choice** — Connect capacity, timeouts, rejected work and SLO bad-event policy, disclosing that intentional rejection may preserve safety while still consuming user-facing availability or latency budget."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R804",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Error Budget Policy, change restrictions"
+            ]
+          },
+          "purpose": "Try it yourself. In 200 eligible reads at a 99% target, two refusals spend the full allowance. Add one timeout. State the decision under the policy from 1.4 and the capacity change you would test first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Failure-budget-informed capacity choice** — Connect capacity, timeouts, rejected work and SLO bad-event policy, disclosing that intentional rejection may preserve safety while still consuming user-facing availability or latency budget."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Secure Service Configuration, Trust and Supply-Chain Provenance",
+      "coverage": "partial",
+      "gap": "Use dummy credentials, new files and an unprivileged loopback process. Keep secrets out of logs.",
+      "resources": [
+        {
+          "resource": "R474",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Start from your Dataflows"
+            ]
+          },
+          "purpose": "Start here. Trace a synthetic write from the client through memory to a file and a diagnostic counter. At each boundary say who can supply or read data. Include a second local user.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded threat model and truthful security assurance** — Identify untrusted clients, local filesystem users, operators, build dependencies and network peers for the nonprivileged fixture. Separate checksum/integrity, authentication, encryption and secure erase, and document precisely why loopback-only evidence or an SBOM cannot claim public Internet safety, regulatory compliance or security certification."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R816",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Purpose and Model"
+            ]
+          },
+          "purpose": "Try it yourself. A matching file digest can help you compare bytes. Find the separate claim about who built them. Explain what neither check tells you about a client’s permission to read k.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded threat model and truthful security assurance** — Identify untrusted clients, local filesystem users, operators, build dependencies and network peers for the nonprivileged fixture. Separate checksum/integrity, authentication, encryption and secure erase, and document precisely why loopback-only evidence or an SBOM cannot claim public Internet safety, regulatory compliance or security certification."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R829",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mechanics of Configuration, semantic validation"
+            ]
+          },
+          "purpose": "Start here. A queue size of zero parses as an integer. For a service requiring one to eight waiting slots, it still fails. Decide which of file, environment or command line wins before opening a socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Typed configuration and startup validation** — Specify schema, defaults, valid ranges and precedence for config file/environment/CLI settings; reject missing required credentials, impossible capacities, wildcard exposure and incompatible storage format before serving traffic."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R562",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Returning a Result Instead of Calling panic!"
+            ]
+          },
+          "purpose": "Try it yourself. Build a settings value or return an error. Try limits 0, 1, 8 and 9, then a wildcard address. Check that only valid limits with the required loopback address reach startup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Typed configuration and startup validation** — Specify schema, defaults, valid ranges and precedence for config file/environment/CLI settings; reject missing required credentials, impossible capacities, wildcard exposure and incompatible storage format before serving traffic."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R844",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening definition of least privilege"
+            ]
+          },
+          "purpose": "Start here. List what an ordinary process needs to read and write in its private directory. Remove unrelated access from the design. Stop before the platform recommendations. Which resources does it still share with its host?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Least privilege and local isolation** — Run as a normal user on ephemeral loopback ports with restricted fixture paths and file permissions. Compare what OS permissions, Linux namespaces and a guest VM do without requiring privileged container configuration."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R837",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OpenOptionsExt::mode"
+            ]
+          },
+          "purpose": "Try it yourself. Request mode 0o600 when creating a new test file. Check the resulting permissions. A creation mask can remove bits. Repeat with a new filename so no existing file is touched.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Least privilege and local isolation** — Run as a normal user on ephemeral loopback ports with restricted fixture paths and file permissions. Compare what OS permissions, Linux namespaces and a guest VM do without requiring privileged container configuration."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TcpListener::bind and local_addr"
+            ]
+          },
+          "purpose": "Try it yourself. Bind to 127.0.0.1 on port zero and read back the assigned address. Check for loopback and a nonzero port. Close the listener. What isolation would a separate guest add?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Least privilege and local isolation** — Run as a normal user on ephemeral loopback ports with restricted fixture paths and file permissions. Compare what OS permissions, Linux namespaces and a guest VM do without requiring privileged container configuration."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R840",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Secret rotation"
+            ]
+          },
+          "purpose": "Start here. Draw the steps from replacing a credential to retiring its predecessor. Use two dummy values in a private local fixture. Keep them out of arguments, source files and diagnostic output. Skip hosted setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Secret generation, storage and rotation boundaries** — Use only disposable synthetic tokens/credentials; never commit or log them. Demonstrate safe injection, redaction, replacement and revocation behavior, with honest limitations of environment variables, logs and host permissions."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Protecting sensitive data"
+            ]
+          },
+          "purpose": "Try it yourself. After the cutover, try both values. Expect only the replacement to work. Search the local logs for both markers and record just the match count. If either appears, stop the release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Secret generation, storage and rotation boundaries** — Use only disposable synthetic tokens/credentials; never commit or log them. Demonstrate safe injection, redaction, replacement and revocation behavior, with honest limitations of environment variables, logs and host permissions."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.3. Boundary Value Tests"
+            ]
+          },
+          "purpose": "Start here. Set an eight-byte maximum for a value. Predict acceptance for lengths seven, eight and nine. Add an unknown operation. Decide which checks must run before reserving a buffer or opening a file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Input and resource abuse defenses** — Verify length/schema rejection, no arbitrary file/process action and bounded concurrent/queued work from earlier courses; apply explicit security acceptance rules instead of presuming safe Rust or a reverse proxy secures a service."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parsing"
+            ]
+          },
+          "purpose": "Try it yourself. On loopback send only the header declaring nine bytes. Verify the service rejects it within the deadline without waiting for the body. Check the original value and queue depth after the refusal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Input and resource abuse defenses** — Verify length/schema rejection, no arbitrary file/process action and bounded concurrent/queued work from earlier courses; apply explicit security acceptance rules instead of presuming safe Rust or a reverse proxy secures a service."
+          },
+          "outcomeIds": [
+            "SYS8-O6"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock"
+            ]
+          },
+          "purpose": "Start here. Find the example where two builds select different revisions. Save the source revision, compiler version and lockfile identity beside the command used for a clean build.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pinned provenance, authorized change and artifact evidence** — Record source revision, Rust toolchain, lockfile, dependencies, build artifact hash/inventory and reproducible commands. Specify who approves or cancels a configuration/release change, how secrets remain out of source and how risky changes are blocked or reverted; a digest or component inventory supports traceability but is not a security audit."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R816",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "BuildDefinition and RunDetails"
+            ]
+          },
+          "purpose": "See it work. Match each input to the resulting artifact. If the same source produces different bytes, which builder or parameter could explain it? Keep the evidence separate from the approval.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pinned provenance, authorized change and artifact evidence** — Record source revision, Rust toolchain, lockfile, dependencies, build artifact hash/inventory and reproducible commands. Specify who approves or cancels a configuration/release change, how secrets remain out of source and how risky changes are blocked or reverted; a digest or component inventory supports traceability but is not a security audit."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforcement of Policies and Procedures"
+            ]
+          },
+          "purpose": "Try it yourself. Give the reviewer two artifacts and an approval naming only the first. Ask which can proceed and who can halt it. Check that the record contains no private settings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pinned provenance, authorized change and artifact evidence** — Record source revision, Rust toolchain, lockfile, dependencies, build artifact hash/inventory and reproducible commands. Specify who approves or cancels a configuration/release change, how secrets remain out of source and how risky changes are blocked or reverted; a digest or component inventory supports traceability but is not a security audit."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Reproducible Packaging, Rollout, Health and Rollback",
+      "coverage": "partial",
+      "gap": "Test on disposable copies. Check the data format before switching back to an older build.",
+      "resources": [
+        {
+          "resource": "R196",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When is a build reproducible?"
+            ]
+          },
+          "purpose": "Start here. Read the definition before building twice in separate fresh directories. List the toolchain, inputs and output you will compare. A second successful compile alone leaves byte equality open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Clean-checkout release artifact and safe owned paths** — Build a pinned Rust artifact from an inspectable checkout and declare executable, config, persistent data, log, backup and fixture/version identity. Establish restricted nonprivileged local directories, isolated temp/backup paths and cleanup rules that cannot overwrite or remove unrelated files; publish exact rebuild/start commands."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Manifest Options, --locked and --offline"
+            ]
+          },
+          "purpose": "Try it yourself. With pinned dependencies already cached, run cargo build --release --frozen in each checkout. Compare the binaries. If dependencies are missing, record that setup gap and keep the lockfile.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Clean-checkout release artifact and safe owned paths** — Build a pinned Rust artifact from an inspectable checkout and declare executable, config, persistent data, log, backup and fixture/version identity. Establish restricted nonprivileged local directories, isolated temp/backup paths and cleanup rules that cannot overwrite or remove unrelated files; publish exact rebuild/start commands."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R553",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OpenOptions::create_new"
+            ]
+          },
+          "purpose": "Try it yourself. Give config, data, logs and backups separate owned paths. Try creating the same snapshot twice with create_new. Check the second attempt fails and the first bytes survive.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Clean-checkout release artifact and safe owned paths** — Build a pinned Rust artifact from an inspectable checkout and declare executable, config, persistent data, log, backup and fixture/version identity. Establish restricted nonprivileged local directories, isolated temp/backup paths and cleanup rules that cannot overwrite or remove unrelated files; publish exact rebuild/start commands."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R817",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of probe"
+            ]
+          },
+          "purpose": "Start here. Follow startup, liveness and readiness in order. A process can advance its replay loop while refusing strong reads. Record which signal should change once replay and quorum checks pass. No cluster is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Health, readiness and recovery-gated startup** — Distinguish liveness/progress of the process from *readiness to honor the published service contract*. Order configuration checks, durable replay, dependent state/quorum validation and listener/ready advertisement, with an independent bad-disk or lost-quorum fixture where process/TCP health remains positive but readiness must fail."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network partition"
+            ]
+          },
+          "purpose": "Try it yourself. On paper isolate a live voter from its two peers. Keep its progress check positive. Predict its readiness for strong reads and the reply a client should see before restoring the link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Health, readiness and recovery-gated startup** — Distinguish liveness/progress of the process from *readiness to honor the published service contract*. Order configuration checks, durable replay, dependent state/quorum validation and listener/ready advertisement, with an independent bad-disk or lost-quorum fixture where process/TCP health remains positive but readiness must fail."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R638",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signaling to the Threads to Stop Listening for Jobs"
+            ]
+          },
+          "purpose": "Start here. Find where the sender closes before workers join. On paper stop new requests while one write has replied and one is still waiting. Give the drain a deadline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Graceful stop, handoff and in-flight ambiguity** — Define stop-admission, bounded drain, cancellation, checkpoint or flush when applicable and hard-stop fallback. Distinguish client-visible acknowledgment from in-flight outcomes without pretending SIGTERM guarantees remote delivery."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R700",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Waiting for things to finish shutting down"
+            ]
+          },
+          "purpose": "Try it yourself. Trace the second write through a flush followed by a lost reply. Label its client outcome unknown. Reopen the store and check its request ID before retrying. Use the sequence without adding Tokio.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Graceful stop, handoff and in-flight ambiguity** — Define stop-admission, bounded drain, cancellation, checkpoint or flush when applicable and hard-stop fallback. Distinguish client-visible acknowledgment from in-flight outcomes without pretending SIGTERM guarantees remote delivery."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment, routing switch"
+            ]
+          },
+          "purpose": "Start here. Draw old and new listeners as two rows. Keep one authoritative store. Mark the point at which the new listener may accept work and the spare memory required while both run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Rolling, blue-green and local replacement choices** — Compare recreate, staged local replacement and blue/green-style routing in terms of state ownership, readiness, spare capacity and client retry semantics; a cloud orchestrator is not necessary to reason about release order."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Is Canarying?"
+            ]
+          },
+          "purpose": "Try it yourself. Compare switching all ten synthetic reads at once with trying one on the new build first. What would stop the next nine? Repeat with room for only one process and include downtime.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Rolling, blue-green and local replacement choices** — Compare recreate, staged local replacement and blue/green-style routing in terms of state ownership, readiness, spare capacity and client retry semantics; a cloud orchestrator is not necessary to reason about release order."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change, expand and migrate"
+            ]
+          },
+          "purpose": "Start here. Trace how an old caller keeps working while a new interface appears. Draw a table with old and new readers as rows and old and new stored formats as columns.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Storage/protocol compatibility matrix** — Publish old/new binary, RPC and on-disk schema compatibility and a rollback-safe cut line; show why a forward-only schema/data migration can make reverting the program binary unsafe."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shared database and schema changes"
+            ]
+          },
+          "purpose": "See it work. Reader A accepts format 1. B reads both formats but initially writes 1. After B writes the first format 2 record, A can no longer read the entire store. Mark that cell unsafe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Storage/protocol compatibility matrix** — Publish old/new binary, RPC and on-disk schema compatibility and a rollback-safe cut line; show why a forward-only schema/data migration can make reverting the program binary unsafe."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change, contract phase"
+            ]
+          },
+          "purpose": "Try it yourself. Add an old client that still sends the first request format. Decide whether to remove that parser. Check storage and protocol separately before declaring a rollback safe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Storage/protocol compatibility matrix** — Publish old/new binary, RPC and on-disk schema compatibility and a rollback-safe cut line; show why a forward-only schema/data migration can make reverting the program binary unsafe."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement failure-detection mechanisms"
+            ]
+          },
+          "purpose": "Start here. Find the warning about rolling back stateful changes. Fail a health check on a disposable candidate that still writes format 1. Stop admission and verify the previous reader against a copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Rollback drill and state preservation** — Run one bounded release change followed by a deliberately failed verification and corrective rollback or documented safe refusal; verify accepted data, configuration and error contract against independent fixtures."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment, rollback point"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with a format 2 record. Hold the change if the old reader cannot open it. Check the last acknowledged value through a compatible reader and retain both results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Rollback drill and state preservation** — Run one bounded release change followed by a deliberately failed verification and corrective rollback or documented safe refusal; verify accepted data, configuration and error contract against independent fixtures."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing through Packaging"
+            ]
+          },
+          "purpose": "Start here. Follow one build into a package. Attach its identity to the test result, configuration version, approval and recovery rehearsal. Which evidence goes stale if you rebuild?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Release gates and artifact records** — Define minimum tests, dependency/source provenance, operator approval, synthetic fault pass, restore/rollback result and monitored post-release acceptance before a decision to promote or stop a build."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Selecting and Evaluating Metrics"
+            ]
+          },
+          "purpose": "Try it yourself. Choose one client check and a stopping rule before a trial. Give the candidate faster replies but one wrong answer. Check that the gate stops it despite the speed gain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Release gates and artifact records** — Define minimum tests, dependency/source provenance, operator approval, synthetic fault pass, restore/rollback result and monitored post-release acceptance before a decision to promote or stop a build."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Operational Signals, Actionable Alerts and Incident Procedures",
+      "coverage": "partial",
+      "gap": "Keep the incident local. Use synthetic counts and write the updates without sending them.",
+      "resources": [
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symptoms Versus Causes"
+            ]
+          },
+          "purpose": "Start here. Start with a client that cannot read k. List two possible causes and one signal that would distinguish them. Decide what the operator should do if the process still responds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User-visible symptoms, black-box probes and internal causes** — Use previously assessed SYS7 bounded metrics, logs, traces and client response oracles to choose a minimal SLO-linked alert signal. Contrast an actual black-box operation with internal CPU, queue, storage and quorum indicators, including a working process with failed client requests; require a specific operator action for each signal."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R841",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Alerting Logic"
+            ]
+          },
+          "purpose": "Try it yourself. Replay two short traces on paper. In one only CPU rises. In the other five reads fail while CPU stays flat. Which warrants an immediate user-impact alert under your rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User-visible symptoms, black-box probes and internal causes** — Use previously assessed SYS7 bounded metrics, logs, traces and client response oracles to choose a minimal SLO-linked alert signal. Contrast an actual black-box operation with internal CPU, queue, storage and quorum indicators, including a working process with failed client requests; require a specific operator action for each signal."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R821",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ways to Alert on Significant Events, burn rate near Table 5-4"
+            ]
+          },
+          "purpose": "Start here. Divide the observed bad fraction by the allowed fraction. For a 99% target and three bad reads out of 200 in one minute, the rate is 1.5% divided by 1%, or 1.5 times budget pace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Burn-rate alerts, low traffic and missing observations** — Hand-calculate an error-budget burn rate from eligible bad events and an exact observation window; distinguish paging-worthy fast burn from slower ticket response. Set minimum-sample, low-traffic, missing-telemetry, maintenance and deploy-noise rules so zero samples never masquerade as 100% reliability or a silent telemetry outage."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R821",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Low-Traffic Services and Error Budget Alerting"
+            ]
+          },
+          "purpose": "See it work. Compare one failure in one request with zero requests. The first gives 100 times budget pace. The second gives no rate. Check the client ledger before calling a quiet minute healthy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Burn-rate alerts, low traffic and missing observations** — Hand-calculate an error-budget burn rate from eligible bad events and an exact observation window; distinguish paging-worthy fast burn from slower ticket response. Set minimum-sample, low-traffic, missing-telemetry, maintenance and deploy-noise rules so zero samples never masquerade as 100% reliability or a silent telemetry outage."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid missing metrics"
+            ]
+          },
+          "purpose": "Try it yourself. Set a minimum sample count and separate rules for fast burn, slow burn and missing telemetry. Try one planned pause and one broken exporter. What additional observation separates them?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Burn-rate alerts, low traffic and missing observations** — Hand-calculate an error-budget burn rate from eligible bad events and an exact observation window; distinguish paging-worthy fast burn from slower ticket response. Set minimum-sample, low-traffic, missing-telemetry, maintenance and deploy-noise rules so zero samples never masquerade as 100% reliability or a silent telemetry outage."
+          },
+          "outcomeIds": [
+            "SYS8-O4"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Do not overuse labels"
+            ]
+          },
+          "purpose": "Start here. A series is one combination of label values. Count two operations across three result classes. How many distinct series could a single counter produce?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monitoring cardinality and privacy budget** — Bound per-label combinations, retained traces and diagnostic IDs, sanitizing payloads, secret values and user metadata. Explain how increased observability cost can itself saturate the service."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R786",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Labels"
+            ]
+          },
+          "purpose": "See it work. Six combinations become as many as 600 when a third label takes 100 values for every pair. Estimate the effect on storage before adding another label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monitoring cardinality and privacy budget** — Bound per-label combinations, retained traces and diagnostic IDs, sanitizing payloads, secret values and user metadata. Explain how increased observability cost can itself saturate the service."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Try it yourself. Remove request IDs from labels and secret values from traces. Cap a diagnostic sample at ten records. Check that you can still identify the operation with rising refusals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monitoring cardinality and privacy budget** — Bound per-label combinations, retained traces and diagnostic IDs, sanitizing payloads, secret values and user metadata. Explain how increased observability cost can itself saturate the service."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Recursive Separation of Responsibilities"
+            ]
+          },
+          "purpose": "Start here. Identify who directs the incident, changes the service and updates users. On a solo shift, order those tasks and mark the first point at which help is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Incident detection, roles and escalation** — Specify a small-team on-call scenario with incident severity, discoverer, decision owner, communications, first responder and optional escalation; document what can be supported with a solo maintainer rather than requiring a 24/7 enterprise rotation."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R832",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Command Hierarchy"
+            ]
+          },
+          "purpose": "Try it yourself. Make a one-person version with a named backup available only during stated hours. Simulate an unanswered escalation. What can the operator safely promise before help arrives?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Incident detection, roles and escalation** — Specify a small-team on-call scenario with incident severity, discoverer, decision owner, communications, first responder and optional escalation; document what can be supported with a solo maintainer rather than requiring a 24/7 enterprise rotation."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triage"
+            ]
+          },
+          "purpose": "Start here. A rollout and a rise in timeouts occur together. Write the confirmed user impact first. Name one check that could disprove your first explanation while the rollout is paused.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**First-minute stabilization and rollback decisions** — Distinguish user impact, suspected root cause and confirmed event; choose safe mitigation such as rejection, pausing rollout or isolating background work before invasive fixes."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Immediate Steps to Address Cascading Failures, Eliminate Batch Load"
+            ]
+          },
+          "purpose": "Try it yourself. On paper pause optional exports and watch the next ten reads. If timeouts persist and the format has changed, explain why an immediate binary rollback could worsen the incident.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**First-minute stabilization and rollback decisions** — Distinguish user impact, suspected root cause and confirmed event; choose safe mitigation such as rejection, pausing rollout or isolating background work before invasive fixes."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R832",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Summary and Incident timeline"
+            ]
+          },
+          "purpose": "Start here. Compare the short summary with the time-stamped events. Draft a local update with affected operations, first observation, mitigation and next update time. Keep guesses separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Status communication and factual timelines** — Draft an incident update with affected operations, time bounds, confidence level, mitigation and next checkpoint, while protecting identifying data and distinguishing measured events from inferences."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timeline"
+            ]
+          },
+          "purpose": "Try it yourself. Write two entries in time order. A release began at 10:00 and reads failed at 10:02. Ask a reader to remove any unsupported claim about cause and any client identifiers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Status communication and factual timelines** — Draft an incident update with affected operations, time bounds, confidence level, mitigation and next checkpoint, while protecting identifying data and distinguishing measured events from inferences."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Start here. Find what turns an incident into a learning opportunity. Replace “the operator missed it” with the missing signal and the decision that the available information supported.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Post-incident learning and prevention** — Build a blameless causal timeline, contributing conditions, detection gap, regression test, responsible follow-up and risk acceptance; do not attribute an outage solely to a worker when systemic causes remain."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lessons Learned"
+            ]
+          },
+          "purpose": "Try it yourself. Turn one detection gap into a repeatable failing test. Give the fix an owner and a date. Check whether the same timeline would trigger earlier action after the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Post-incident learning and prevention** — Build a blameless causal timeline, contributing conditions, detection gap, regression test, responsible follow-up and risk acceptance; do not attribute an outage solely to a worker when systemic causes remain."
+          },
+          "outcomeIds": [
+            "SYS8-O8"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Controlled Load, Fault and Restore Readiness Exercises",
+      "coverage": "partial",
+      "gap": "Limit the workload and simulate storage faults in your own adapter. Never fill a real disk.",
+      "resources": [
+        {
+          "resource": "R824",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Stress test"
+            ]
+          },
+          "purpose": "Start here. Turn the test into a small local experiment. Before sending anything, set limits for time, CPU, storage, memory, ports and processes. Stop at the first limit. Keep expected replies in the client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded readiness experiment and independent demand oracle** — Use the same learner-owned SYS4/SYS6-derived service with numeric CPU, memory, storage, port, process and runtime caps. Predeclare normal, burst and overload traffic, offered/admitted/completed/error counts and separate expected client outcomes before running tests; calculate capacity and queue pressure without discarding slow or refused work."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R842",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load and scaling response"
+            ]
+          },
+          "purpose": "Try it yourself. Plan three short batches below, near and above the measured limit. Reconcile offers with admissions and refusals, then admissions with completed, failed and pending work. Compare correct replies with the client list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded readiness experiment and independent demand oracle** — Use the same learner-owned SYS4/SYS6-derived service with numeric CPU, memory, storage, port, process and runtime caps. Predeclare normal, burst and overload traffic, offered/admitted/completed/error counts and separate expected client outcomes before running tests; calculate capacity and queue pressure without discarding slow or refused work."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retries"
+            ]
+          },
+          "purpose": "Start here. On paper let five original requests time out together. With one retry each, ten attempts can reach the peer. Draw one more round to see how an uncapped policy grows. Never run that policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dependency stall and retry storm** — Inject a delayed peer or handler and compare bounded timeout/retry/backoff/queue policy against a naïve unbounded retry history, keeping the load finite and independent of external hosts."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R681",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Jitter"
+            ]
+          },
+          "purpose": "Try it yourself. Delay one local handler by 25 ms with a 20 ms attempt limit. Allow at most one retry per request within a 60 ms overall deadline. Stagger retries and check the attempt count and duplicate effects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dependency stall and retry storm** — Inject a delayed peer or handler and compare bounded timeout/retry/backoff/queue policy against a naïve unbounded retry history, keeping the load finite and independent of external hosts."
+          },
+          "outcomeIds": [
+            "SYS8-O3"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2. I/O Error Testing"
+            ]
+          },
+          "purpose": "Start here. Read how an injected failure replaces a real disk error. In a disposable adapter, acknowledge blue, then fail the next write before it reaches storage. Leave the host disk alone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Disk full and storage recovery** — In a disposable constrained directory or simulated adapter, inject full disk or failed sync, then verify correct refusal, preserved acknowledged state and documented restart/replay or supported restore."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R761",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Space quota"
+            ]
+          },
+          "purpose": "Try it yourself. Check for a refusal, restart and read blue through a fresh client. Then model a failure during sync. Explain why the latter can leave an uncertain result even if no success reply went out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Disk full and storage recovery** — In a disposable constrained directory or simulated adapter, inject full disk or failed sync, then verify correct refusal, preserved acknowledged state and documented restart/replay or supported restore."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R817",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Readiness probe"
+            ]
+          },
+          "purpose": "Start here. Let a local test switch mark the required store unavailable. Leave the worker loop running. Check that progress remains visible but readiness turns false and the strong read fails safely.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Readiness and liveness conflict** — Inject a missing quorum, corrupted local state or unavailable dependency while the process remains running. Confirm that readiness and monitoring communicate the contractual inability to serve strong operations."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Try it yourself. Capture the client result beside the two probe values. Restore the store and issue a known read. If readiness returns before replay finishes, which trace exposes the gap?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Readiness and liveness conflict** — Inject a missing quorum, corrupted local state or unavailable dependency while the process remains running. Confirm that readiness and monitoring communicate the contractual inability to serve strong operations."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A Roll Forward Deployment Versus a Simple Canary Deployment"
+            ]
+          },
+          "purpose": "Start here. Use a second process with a disposable copy of state. Give only the candidate a faulty configuration. Send it one known check. Keep ordinary work on the original.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Failed rollout and rollback preconditions** — Exercise a newly built artifact/config, deliberately failed health or compatibility check, and safe rollback/hold decision; verify that no irreversible schema migration was silently undone."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement failure-detection mechanisms"
+            ]
+          },
+          "purpose": "Try it yourself. Check that the failure stops promotion. Inspect the candidate’s stored version before reverting. Verify both the value and refusal behavior on the selected build, or record why neither build may serve.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Failed rollout and rollback preconditions** — Exercise a newly built artifact/config, deliberately failed health or compatibility check, and safe rollback/hold decision; verify that no irreversible schema migration was silently undone."
+          },
+          "outcomeIds": [
+            "SYS8-O7"
+          ],
+          "assessmentIds": [
+            "SYS8-AS3"
+          ]
+        },
+        {
+          "resource": "R842",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backup and restore"
+            ]
+          },
+          "purpose": "Start here. Write down expected keys, values and last acknowledged ID before restoring. Use a fresh directory. Compare every expected value and check for unexpected keys or accepted invalid requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Backup restoration and integrity checks** — Recover a known fixture snapshot/backup into a clean isolated directory, compare independently derived key/state and refusal outcomes, and record which broader disaster-recovery properties were not tested."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Out-of-band data validation"
+            ]
+          },
+          "purpose": "Try it yourself. Omit one key in a second disposable copy. A count alone could miss a substitution. Replace the key with a different one and check that the independent comparison still fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Backup restoration and integrity checks** — Recover a known fixture snapshot/backup into a clean isolated directory, compare independently derived key/state and refusal outcomes, and record which broader disaster-recovery properties were not tested."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6. Automatic Resource Leak Detection"
+            ]
+          },
+          "purpose": "Start here. Identify resources beyond memory. Warm up the service, then repeat five batches of ten reads with a 30-second stop. After each drain record open files, memory, queued work and log size.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Soak, resource leakage and cleanup** — Run a bounded short-duration repetitive workload with finite data to inspect descriptor, queue, log and heap growth, then prove cleanup and disclose why such a test is not a months-long reliability demonstration."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File descriptors"
+            ]
+          },
+          "purpose": "Try it yourself. If each batch leaves one extra descriptor, predict the final change and compare it with the trace. Stop the service, verify its listener is gone and account for leftover files. State the duration tested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Soak, resource leakage and cleanup** — Run a bounded short-duration repetitive workload with finite data to inspect descriptor, queue, log and heap growth, then prove cleanup and disclose why such a test is not a months-long reliability demonstration."
+          },
+          "outcomeIds": [
+            "SYS8-O9"
+          ],
+          "assessmentIds": [
+            "SYS8-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Architecture Decision Records, Cost and Independent Readiness Review",
+      "coverage": "partial",
+      "gap": "Use the same budget period for both designs. Keep operator time and omitted costs visible.",
+      "resources": [
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context through Consequences"
+            ]
+          },
+          "purpose": "Start here. Read the short record format. Write one decision about splitting the handler from storage. Cite the trace that favors it and the threshold that would change your mind.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Evidence-based architecture decision and operational cost ledger** — Write one concise architecture decision record with context, options, constraints, evidence, consequences and one threshold that would change the recommendation. Compare CPU, memory, storage redundancy, transfer, observability and staff/toil costs with shared units and explicit unknowns; do not invent provider prices or require documents divorced from a real decision."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conduct workload assessment"
+            ]
+          },
+          "purpose": "Try it yourself. Add one row each for compute, copies of state, transfer, monitoring and operator time. Use the same month for both designs. Mark a missing unit price as unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Evidence-based architecture decision and operational cost ledger** — Write one concise architecture decision record with context, options, constraints, evidence, consequences and one threshold that would change the recommendation. Compare CPU, memory, storage redundancy, transfer, observability and staff/toil costs with shared units and explicit unknowns; do not invent provider prices or require documents divorced from a real decision."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Estimate workload costs"
+            ]
+          },
+          "purpose": "Start here. Price two otherwise feasible options in invented credits per month. A costs 30 plus 1 per GB transferred. B costs 10 plus 3 per GB. At 5 GB, A costs 35 and B costs 25. Keep labor equal for now.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compare delivery cost and decision sensitivity** — Reuse the same measured service configuration comparison. Translate useful-work capacity, CPU/memory, storage, network, requests, retention and operator effort into a declared monthly or other common budget period. Apply explicitly supplied or illustrative rates and quotas with units; distinguish fixed, variable and labor cost, omitted charges and provider assumptions. Test a changed demand, startup/availability constraint or transfer rate that could reverse the choice; check the arithmetic with an independently derived expectation. Report measured local inputs separately from modeled costs and provider behavior."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Align estimates to cost drivers"
+            ]
+          },
+          "purpose": "See it work. A costs 20 more in fixed charges each month but saves 2 per GB. Divide 20 by 2. Both cost 40 at 10 GB. Above that point the lower transfer rate matters more.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compare delivery cost and decision sensitivity** — Reuse the same measured service configuration comparison. Translate useful-work capacity, CPU/memory, storage, network, requests, retention and operator effort into a declared monthly or other common budget period. Apply explicitly supplied or illustrative rates and quotas with units; distinguish fixed, variable and labor cost, omitted charges and provider assumptions. Test a changed demand, startup/availability constraint or transfer rate that could reverse the choice; check the arithmetic with an independently derived expectation. Report measured local inputs separately from modeled costs and provider behavior."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R806",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toil Defined"
+            ]
+          },
+          "purpose": "Try it yourself. Check 15 GB by adding each bill separately. Then charge A two additional operator hours at 6 credits each. Which choice wins now? Recheck ready capacity before recommending either one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compare delivery cost and decision sensitivity** — Reuse the same measured service configuration comparison. Translate useful-work capacity, CPU/memory, storage, network, requests, retention and operator effort into a declared monthly or other common budget period. Apply explicitly supplied or illustrative rates and quotas with units; distinguish fixed, variable and labor cost, omitted charges and provider assumptions. Test a changed demand, startup/availability constraint or transfer rate that could reverse the choice; check the arithmetic with an independently derived expectation. Report measured local inputs separately from modeled costs and provider behavior."
+          },
+          "outcomeIds": [
+            "SYS8-O13"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R806",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Qualifies as Engineering?"
+            ]
+          },
+          "purpose": "Start here. Compare manually restoring a fixture every week with writing a repeatable restore check. List the investigation and maintenance time each still needs from a person.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Operational ownership and toil** — Estimate who can operate, troubleshoot, upgrade and restore the proposed system; include human-response time, unknown dependencies and repeated manual work as costs of an elaborate architecture."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R838",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Case Study 1: Work Overload When Half a Team Leaves"
+            ]
+          },
+          "purpose": "Try it yourself. Give a solo maintainer 90 minutes. Reserve 40 for upgrades, 30 for recovery and 25 for triage. Find the shortfall and name the task or support promise that must change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Operational ownership and toil** — Estimate who can operate, troubleshoot, upgrade and restore the proposed system; include human-response time, unknown dependencies and repeated manual work as costs of an elaborate architecture."
+          },
+          "outcomeIds": [
+            "SYS8-O10"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R825",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Production Readiness Reviews: Simple PRR Model, Analysis"
+            ]
+          },
+          "purpose": "Start here. Find who reviews gaps. Write a release condition for a service that promises to retain every acknowledged value. What observation would block it despite a complete course submission?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent release blockers versus educational completion** — Publish explicit contract-bound go/limited-go/no-go criteria distinct from passing a course. Treat accepted-data loss, unverified restoration, leaked credentials, unauthorized exposure, misleading health and unbounded capacity as blockers when material; document less critical risks with named ownership and evidence rather than declaring local educational success as production readiness."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Knowing That Data Recovery Will Work"
+            ]
+          },
+          "purpose": "Try it yourself. A backup job succeeded but nobody has read the result. Classify that claim as untested. Assign an owner and state what evidence could remove the block.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent release blockers versus educational completion** — Publish explicit contract-bound go/limited-go/no-go criteria distinct from passing a course. Treat accepted-data loss, unverified restoration, leaked credentials, unauthorized exposure, misleading health and unbounded capacity as blockers when material; document less critical risks with named ownership and evidence rather than declaring local educational success as production readiness."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Negative Results Are Magic"
+            ]
+          },
+          "purpose": "Start here. Place a diagram claiming redundancy next to a trace showing all three processes failed together. List one explanation and the observation that would rule it out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Evidence matrix and contradiction resolution** — Map SLO, failover, deployment, config security, runtime, recovery and operator handoff claims to actual artifact, test and observed result. Resolve cases where a promising diagram contradicts a negative exercise trace."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R831",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Failure Modes, Example action items"
+            ]
+          },
+          "purpose": "Try it yourself. Give each claim an artifact, expected answer and observation. Keep the negative trace. Narrow the claim to the failure you actually survived and flag the unresolved case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Evidence matrix and contradiction resolution** — Map SLO, failover, deployment, config security, runtime, recovery and operator handoff claims to actual artifact, test and observed result. Resolve cases where a promising diagram contradicts a negative exercise trace."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R825",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Training and Onboarding"
+            ]
+          },
+          "purpose": "Start here. Give a reviewer only the package, runbook and a fresh temporary path. Have them record the first step that depends on your shell history. Preserve their first attempt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent operator reproducibility** — Have another reviewer follow a cold-start, load, failure or rollback procedure against a fresh disposable environment, or use a clearly independent scripted variant with reviewer inspection; report confusing or unsafe steps rather than rewriting history."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R842",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and assess your plan with tabletop exercises"
+            ]
+          },
+          "purpose": "Try it yourself. Rehearse a failed start aloud or in text. Follow with an independent local run. If using a separately written check, ask a reviewer to inspect its expected answers and execution record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent operator reproducibility** — Have another reviewer follow a cold-start, load, failure or rollback procedure against a fresh disposable environment, or use a clearly independent scripted variant with reviewer inspection; report confusing or unsafe steps rather than rewriting history."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R831",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rollout Planning"
+            ]
+          },
+          "purpose": "Start here. Follow one checklist question to the action it implies. Specify who can stop the release and how long a limited trial lasts. Name the observation that ends the trial early.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Go/no-go board and conditional decision** — Reach a defendable approve, block or limited local-release decision with named conditions, unresolved risks, time/owner for corrective action and a statement of what controlled tests cannot establish."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R804",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Error Budget Policy, release restrictions"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two cases with budget remaining. One has a verified restore and the other has lost an acknowledged value. Explain which gate takes precedence and what would reopen review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Go/no-go board and conditional decision** — Reach a defendable approve, block or limited local-release decision with named conditions, unresolved risks, time/owner for corrective action and a statement of what controlled tests cannot establish."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Integrated Systems Design, Operational Handoff and Unseen Defense",
+      "coverage": "partial",
+      "gap": "Use the course alone for 9.3 to 9.5. Bring your own release and recovery records and reserve the new constraint for independent review.",
+      "resources": [
+        {
+          "resource": "R836",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example SLO Document, API availability and latency"
+            ]
+          },
+          "purpose": "Start here. Reuse your original service. Replace the example measurement point with your client. State the operations, window, success test and missing-result rule in one short table.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One previously assessed service and measurable operating contract** — Reuse an existing SYS4/SYS6-style nonprivileged service or equivalent free fixture, not a new infrastructure product. Declare synthetic demand, legitimate operations, scoped SLI denominator/SLO, admission/retry contract, RTO/RPO goals, staffing and intentionally unsupported production claims, with independently checked success and refusal cases."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R827",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define SLOs Like a User"
+            ]
+          },
+          "purpose": "Try it yourself. Ask a reader to classify one correct result and one safe refusal using only your table. If the answers differ, clarify eligibility before running another test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One previously assessed service and measurable operating contract** — Reuse an existing SYS4/SYS6-style nonprivileged service or equivalent free fixture, not a new infrastructure product. Declare synthetic demand, legitimate operations, scoped SLI denominator/SLO, admission/retry contract, RTO/RPO goals, staffing and intentionally unsupported production claims, with independently checked success and refusal cases."
+          },
+          "outcomeIds": [
+            "SYS8-O1"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R826",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "AdWords Example, feasibility and resilience questions"
+            ]
+          },
+          "purpose": "Start here. Test two designs against the same measured demand. Mark who can commit a write, which resource runs out first and what a restart can restore. Stop before adopting the example’s scale.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Produce alternatives and one target architecture** — Compare at least two component/data-authority arrangements under measured demand, actual resource/failure constraints, ownership and operational complexity, retaining a decision rationale that can change with new evidence."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consequences"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the losing design in the record. Point to the measurement or operator constraint that decided the choice. Ask a reader to find the assumption that could reverse it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Produce alternatives and one target architecture** — Compare at least two component/data-authority arrangements under measured demand, actual resource/failure constraints, ownership and operational complexity, retaining a decision rationale that can change with new evidence."
+          },
+          "outcomeIds": [
+            "SYS8-O2"
+          ],
+          "assessmentIds": [
+            "SYS8-AS6"
+          ]
+        },
+        {
+          "resource": "R825",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Analysis through Improvements and Refactoring"
+            ]
+          },
+          "purpose": "Start here. Find how review gaps turn into concrete work. Separate claims proved on one machine from estimates for hosting elsewhere. Put the most consequential unsupported claim first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Issue the responsible release recommendation** — Present the minimum evidence packet, measured and modeled guarantees, rejected design, remaining risks and a justified go/limited-go/no-go judgment, including why a student local rehearsal is not a production certification."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        },
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Schedule and rollout planning"
+            ]
+          },
+          "purpose": "Try it yourself. Give a reader your proposed scope, rejected option, open risks and stop condition. Ask them to find who can lift each restriction and which result they would need. Keep the release judgment your own.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Issue the responsible release recommendation** — Present the minimum evidence packet, measured and modeled guarantees, rejected design, remaining risks and a justified go/limited-go/no-go judgment, including why a student local rehearsal is not a production certification."
+          },
+          "outcomeIds": [
+            "SYS8-O11"
+          ],
+          "assessmentIds": [
+            "SYS8-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}

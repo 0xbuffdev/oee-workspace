@@ -1,0 +1,15 @@
+{
+  "id": "R840",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for protecting application secrets",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/application-secrets",
+    "notes": "Use dummy values offline and skip the hosted tools."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains rotation and what a consumer must do when credentials change.",
+    "checkedOn": "2026-12-30"
+  }
+}

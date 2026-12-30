@@ -1,0 +1,15 @@
+{
+  "id": "R831",
+  "kind": "course-material",
+  "title": "Google SRE, Reliable Product Launches at Scale",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/reliable-product-launches/",
+    "notes": "Pair one example question with one concrete action."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to turn a risk into a test before rollout.",
+    "checkedOn": "2026-12-30"
+  }
+}

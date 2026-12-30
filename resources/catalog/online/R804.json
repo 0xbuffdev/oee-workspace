@@ -1,0 +1,15 @@
+{
+  "id": "R804",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Example Error Budget Policy",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/error-budget-policy/",
+    "notes": "Read the game service policy as an example. Set your own limits."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Ties a missed objective to specific changes that can proceed or must wait.",
+    "checkedOn": "2026-12-30"
+  }
+}

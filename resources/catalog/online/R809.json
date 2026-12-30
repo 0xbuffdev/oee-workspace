@@ -1,0 +1,15 @@
+{
+  "id": "R809",
+  "kind": "documentation",
+  "title": "C4 model, Container diagram",
+  "access": {
+    "mode": "free",
+    "url": "https://c4model.com/diagrams/container",
+    "notes": "Use the scope and element descriptions to make a text table."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates software responsibilities from physical placement.",
+    "checkedOn": "2026-12-30"
+  }
+}

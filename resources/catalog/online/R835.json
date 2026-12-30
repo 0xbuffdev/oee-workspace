@@ -1,0 +1,15 @@
+{
+  "id": "R835",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Make all things redundant",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/redundancy",
+    "notes": "Use the written recommendations. Draw the dependencies on one host."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how shared infrastructure can defeat redundant service instances.",
+    "checkedOn": "2026-12-30"
+  }
+}
