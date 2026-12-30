@@ -1,0 +1,15 @@
+{
+  "id": "R880",
+  "kind": "documentation",
+  "title": "MDN, Evolution of HTTP",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The version comparison connects stable request semantics with new framing.",
+    "checkedOn": "2026-12-30"
+  }
+}

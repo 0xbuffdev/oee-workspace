@@ -1,0 +1,15 @@
+{
+  "id": "R944",
+  "kind": "article",
+  "title": "web.dev, Optimize Cumulative Layout Shift",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/optimize-cls",
+    "notes": "Read the text beside the diagrams. Skip live measurements and code changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The image examples compare a delayed insertion with reserved space.",
+    "checkedOn": "2026-12-30"
+  }
+}

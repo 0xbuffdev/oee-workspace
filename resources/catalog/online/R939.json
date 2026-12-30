@@ -1,0 +1,15 @@
+{
+  "id": "R939",
+  "kind": "documentation",
+  "title": "MDN, Layout and the containing block",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The percentage examples identify the dimensions a child uses for layout.",
+    "checkedOn": "2026-12-30"
+  }
+}

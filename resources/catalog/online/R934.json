@@ -1,0 +1,15 @@
+{
+  "id": "R934",
+  "kind": "documentation",
+  "title": "MDN, Accessibility tree",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Roles and names explain how a link can be represented for assistive technology.",
+    "checkedOn": "2026-12-30"
+  }
+}

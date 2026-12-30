@@ -1,0 +1,15 @@
+{
+  "id": "R873",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is a computer port?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Numbered ports identify which service a transport endpoint addresses.",
+    "checkedOn": "2026-12-30"
+  }
+}

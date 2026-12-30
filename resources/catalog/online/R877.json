@@ -1,0 +1,15 @@
+{
+  "id": "R877",
+  "kind": "documentation",
+  "title": "Cloudflare, Common load balancing error codes",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/",
+    "notes": "Read the error descriptions only. Skip product setup and remediation steps."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separate error descriptions distinguish transport symptoms and trust failures.",
+    "checkedOn": "2026-12-30"
+  }
+}

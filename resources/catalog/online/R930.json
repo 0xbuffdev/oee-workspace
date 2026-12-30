@@ -1,0 +1,15 @@
+{
+  "id": "R930",
+  "kind": "documentation",
+  "title": "MDN, Document: DOMContentLoaded event",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The event definition distinguishes document readiness from the arrival of other files.",
+    "checkedOn": "2026-12-30"
+  }
+}

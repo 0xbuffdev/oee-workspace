@@ -1,0 +1,15 @@
+{
+  "id": "R935",
+  "kind": "documentation",
+  "title": "MDN, CSS error handling",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Error_handling",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The recovery examples distinguish a discarded declaration from a discarded rule.",
+    "checkedOn": "2026-12-30"
+  }
+}

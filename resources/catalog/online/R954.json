@@ -1,0 +1,15 @@
+{
+  "id": "R954",
+  "kind": "documentation",
+  "title": "Python 3.11, http.server",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3.11/library/http.server.html",
+    "notes": "Use a disposable directory with no personal files or symlinks. Bind only to loopback."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The bind option limits the local file server to the selected interface.",
+    "checkedOn": "2026-12-30"
+  }
+}

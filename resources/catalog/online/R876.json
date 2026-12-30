@@ -1,0 +1,15 @@
+{
+  "id": "R876",
+  "kind": "documentation",
+  "title": "Node.js documentation, Common system errors",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/api/errors.html",
+    "notes": "Use Find for the three named errors on this long page. No Node.js installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Three system error definitions distinguish rejection, interruption and a missed deadline.",
+    "checkedOn": "2026-12-30"
+  }
+}

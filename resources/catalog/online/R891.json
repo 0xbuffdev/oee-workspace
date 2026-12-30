@@ -1,0 +1,15 @@
+{
+  "id": "R891",
+  "kind": "documentation",
+  "title": "MDN, HTTP caching",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Age, validation and variant examples show when stored bytes can answer a request.",
+    "checkedOn": "2026-12-30"
+  }
+}

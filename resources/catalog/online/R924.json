@@ -1,0 +1,15 @@
+{
+  "id": "R924",
+  "kind": "documentation",
+  "title": "MDN, What are browser developer tools?",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+    "notes": "Use a disposable local page. Skip public demos, data exports and external validation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The inspector walkthrough gives a first route to the document and its rules.",
+    "checkedOn": "2026-12-30"
+  }
+}

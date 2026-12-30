@@ -1,0 +1,15 @@
+{
+  "id": "R936",
+  "kind": "documentation",
+  "title": "MDN, Handling conflicts",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Precedence and inheritance examples explain which declaration supplies a value.",
+    "checkedOn": "2026-12-30"
+  }
+}

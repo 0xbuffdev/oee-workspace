@@ -1,0 +1,15 @@
+{
+  "id": "R953",
+  "kind": "documentation",
+  "title": "MDN, How do you set up a local testing server?",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server",
+    "notes": "Use only the explanation. Follow the signed course command for loopback instead of the defaults."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The file URL comparison explains why a static HTTP server is useful for observation.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R866",
+  "kind": "documentation",
+  "title": "Microsoft Learn, What is DHCP Server in Windows Server?",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top",
+    "notes": "Read the lease settings only. No Windows Server installation or account needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The lease settings distinguish a host address from its default gateway.",
+    "checkedOn": "2026-12-30"
+  }
+}

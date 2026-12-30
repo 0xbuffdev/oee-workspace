@@ -1,0 +1,15 @@
+{
+  "id": "R928",
+  "kind": "documentation",
+  "title": "MDN, The script element",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The external script examples separate fetching from execution order.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R879",
+  "kind": "documentation",
+  "title": "MDN, QUIC",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/QUIC",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Independent streams explain how HTTP/3 uses UDP and TLS.",
+    "checkedOn": "2026-12-30"
+  }
+}

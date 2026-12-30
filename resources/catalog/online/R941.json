@@ -1,0 +1,15 @@
+{
+  "id": "R941",
+  "kind": "article",
+  "title": "web.dev, Optimize WebFont loading and rendering",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/optimize-webfont-loading",
+    "notes": "Read the text beside the diagrams. Skip live measurements and code changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The fallback example shows why text can change geometry after loading.",
+    "checkedOn": "2026-12-30"
+  }
+}

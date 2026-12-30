@@ -1,0 +1,15 @@
+{
+  "id": "R867",
+  "kind": "course-material",
+  "title": "High Performance Browser Networking, Primer on Latency and Bandwidth",
+  "access": {
+    "mode": "free",
+    "url": "https://hpbn.co/primer-on-latency-and-bandwidth/",
+    "notes": "Use the named section of the free online book. Leave older tuning advice aside."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The delay components distinguish transit time from link capacity.",
+    "checkedOn": "2026-12-30"
+  }
+}

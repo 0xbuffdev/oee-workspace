@@ -1,0 +1,15 @@
+{
+  "id": "R905",
+  "kind": "documentation",
+  "title": "MDN, HTTP response status codes",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The code groups locate success, redirection and error responses.",
+    "checkedOn": "2026-12-30"
+  }
+}

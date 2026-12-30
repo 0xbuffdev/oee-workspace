@@ -1,0 +1,15 @@
+{
+  "id": "R909",
+  "kind": "documentation",
+  "title": "MDN, Cache-Control header",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The directive definitions separate storage, freshness and validation rules.",
+    "checkedOn": "2026-12-30"
+  }
+}

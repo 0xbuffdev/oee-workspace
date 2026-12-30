@@ -1,0 +1,15 @@
+{
+  "id": "R865",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is a router?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-router/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The router’s forwarding role explains why a working local link can coexist with lost upstream access.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R946",
+  "kind": "documentation",
+  "title": "MDN, Using HTTP cookies",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The scope examples identify which requests can carry session state.",
+    "checkedOn": "2026-12-30"
+  }
+}

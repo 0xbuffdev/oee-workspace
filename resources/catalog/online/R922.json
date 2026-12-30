@@ -1,0 +1,15 @@
+{
+  "id": "R922",
+  "kind": "documentation",
+  "title": "MDN, Introduction to cross-browser testing",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/Introduction",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Examples of variation guide comparisons under matching conditions.",
+    "checkedOn": "2026-12-30"
+  }
+}
