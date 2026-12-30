@@ -1,0 +1,15 @@
+{
+  "id": "R1013",
+  "kind": "documentation",
+  "title": "MDN, Image file type and format guide",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Common image file types”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,4 +1,4 @@
-"""Check APP preview boundaries and the loopback diagnosis exercise."""
+"""Check APP preview boundaries and local browser exercises."""
 from copy import deepcopy
 import unittest
 
@@ -8,10 +8,13 @@ from reading_proposals import ProposalChecks
 
 class APPReadingProposals(ProposalChecks, unittest.TestCase):
     program = "APP"
-    totals = {"Start": 95, "Course": 1}
-    expected = {"APP1": (103, {"14.4"}, {1, 2, 3, 4})}
-    outcome_counts = {"APP1": 14}
-    unregistered = ("APP17", "APP01", "../APP1", "APP1/1")
+    totals = {"Start": 149, "Course": 2}
+    expected = {
+        "APP1": (103, {"14.4"}, {1, 2, 3, 4}),
+        "APP17": (76, {"10.5"}, {1, 2, 3, 4, 5}),
+    }
+    outcome_counts = {"APP1": 14, "APP17": 12}
+    unregistered = ("APP18", "APP01", "../APP1", "APP1/1")
 
     def test_review_requires_a_free_first_lesson(self):
         path, draft, _ = self.proposals["APP1"]

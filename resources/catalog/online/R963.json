@@ -1,0 +1,15 @@
+{
+  "id": "R963",
+  "kind": "documentation",
+  "title": "W3C WAI, An alt Decision Tree",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “An alt Decision Tree”.",
+    "checkedOn": "2026-12-30"
+  }
+}

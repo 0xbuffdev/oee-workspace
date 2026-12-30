@@ -1,0 +1,15 @@
+{
+  "id": "R969",
+  "kind": "documentation",
+  "title": "MDN, Forms and buttons in HTML",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “<input> elements”, “Radio buttons”, “Checkboxes”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R973",
+  "kind": "documentation",
+  "title": "MDN, Client-side form validation",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Using built-in form validation”, “The required attribute”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R990",
+  "kind": "documentation",
+  "title": "MDN, Using CSS custom properties (variables)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “First steps with custom properties”, “Defining fallbacks in the var() function”.",
+    "checkedOn": "2026-12-30"
+  }
+}

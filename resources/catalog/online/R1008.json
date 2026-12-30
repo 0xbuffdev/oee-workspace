@@ -1,0 +1,15 @@
+{
+  "id": "R1008",
+  "kind": "documentation",
+  "title": "W3C WAI, Evaluating Web Accessibility Overview",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/test-evaluate/",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Initial Checks”.",
+    "checkedOn": "2026-12-30"
+  }
+}

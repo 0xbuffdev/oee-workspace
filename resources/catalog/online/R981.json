@@ -1,0 +1,15 @@
+{
+  "id": "R981",
+  "kind": "documentation",
+  "title": "MDN, Cascade layers",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Cascade layer precedence order”, “Precedence order of regular cascade layers”.",
+    "checkedOn": "2026-12-30"
+  }
+}

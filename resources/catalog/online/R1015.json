@@ -1,0 +1,15 @@
+{
+  "id": "R1015",
+  "kind": "documentation",
+  "title": "web.dev, Responsive images",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/learn/design/responsive-images",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Hints for sizing”, “Constrain your images”.",
+    "checkedOn": "2026-12-30"
+  }
+}

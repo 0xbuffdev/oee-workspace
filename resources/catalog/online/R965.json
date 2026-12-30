@@ -1,0 +1,15 @@
+{
+  "id": "R965",
+  "kind": "documentation",
+  "title": "W3C WAI, Tables with Two Headers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/tables/two-headers/",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Overview”, “Table with header cells in the top row and first column”.",
+    "checkedOn": "2026-12-30"
+  }
+}

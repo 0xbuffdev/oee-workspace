@@ -1,0 +1,15 @@
+{
+  "id": "R1018",
+  "kind": "documentation",
+  "title": "MDN, Handling common HTML and CSS problems",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing/HTML_and_CSS",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “CSS fallback behavior”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R982",
+  "kind": "documentation",
+  "title": "MDN, @scope CSS at-rule",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “How @scope conflicts are resolved”.",
+    "checkedOn": "2026-12-30"
+  }
+}

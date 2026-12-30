@@ -1,0 +1,15 @@
+{
+  "id": "R978",
+  "kind": "documentation",
+  "title": "MDN, Getting started with CSS",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “External stylesheets”.",
+    "checkedOn": "2026-12-30"
+  }
+}

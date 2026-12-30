@@ -1,0 +1,15 @@
+{
+  "id": "R962",
+  "kind": "documentation",
+  "title": "MDN, Creating links",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Same directory”, “Document fragments”.",
+    "checkedOn": "2026-12-30"
+  }
+}

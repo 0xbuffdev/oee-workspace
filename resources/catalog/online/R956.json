@@ -1,0 +1,15 @@
+{
+  "id": "R956",
+  "kind": "documentation",
+  "title": "MDN, What's in the head? Web page metadata",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Adding a title”, “Setting the primary language of the document”.",
+    "checkedOn": "2026-12-30"
+  }
+}

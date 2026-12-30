@@ -1,0 +1,15 @@
+{
+  "id": "R1004",
+  "kind": "documentation",
+  "title": "W3C WAI, Understanding SC 1.4.4 Resize Text (Level AA)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Success Criterion (SC)”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1007",
+  "kind": "documentation",
+  "title": "MDN, Overflowing content",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Overflow",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Unwanted overflow in web design”.",
+    "checkedOn": "2026-12-30"
+  }
+}

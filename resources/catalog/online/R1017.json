@@ -1,0 +1,15 @@
+{
+  "id": "R1017",
+  "kind": "documentation",
+  "title": "web.dev, Prescriptive syntaxes",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/learn/images/prescriptive",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “The type attribute”.",
+    "checkedOn": "2026-12-30"
+  }
+}
