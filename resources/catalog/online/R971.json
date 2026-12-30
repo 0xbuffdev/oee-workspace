@@ -1,0 +1,15 @@
+{
+  "id": "R971",
+  "kind": "documentation",
+  "title": "W3C WAI, Grouping Controls",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/forms/grouping/",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Radio buttons”.",
+    "checkedOn": "2026-12-30"
+  }
+}

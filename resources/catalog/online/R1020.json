@@ -1,0 +1,15 @@
+{
+  "id": "R1020",
+  "kind": "documentation",
+  "title": "MDN, Organizing your CSS",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Organizing",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Create logical sections in your stylesheet”, “Avoid overly-specific selectors”.",
+    "checkedOn": "2026-12-30"
+  }
+}

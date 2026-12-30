@@ -1,0 +1,15 @@
+{
+  "id": "R985",
+  "kind": "documentation",
+  "title": "web.dev, Typography",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/learn/design/typography",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Line length”, “Clamping text”.",
+    "checkedOn": "2026-12-30"
+  }
+}

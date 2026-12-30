@@ -1,0 +1,15 @@
+{
+  "id": "R983",
+  "kind": "documentation",
+  "title": "MDN, :focus-visible CSS pseudo-class",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Comparing :focus and :focus-visible”.",
+    "checkedOn": "2026-12-30"
+  }
+}

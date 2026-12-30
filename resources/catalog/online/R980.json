@@ -1,0 +1,15 @@
+{
+  "id": "R980",
+  "kind": "documentation",
+  "title": "MDN, Introduction to the CSS cascade",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Cascading order”.",
+    "checkedOn": "2026-12-30"
+  }
+}

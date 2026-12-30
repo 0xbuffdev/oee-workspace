@@ -1,0 +1,15 @@
+{
+  "id": "R976",
+  "kind": "documentation",
+  "title": "MDN, Sending form data",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “The GET method”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R966",
+  "kind": "documentation",
+  "title": "MDN, HTML video and audio",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Displaying video text tracks”.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R968",
+  "kind": "documentation",
+  "title": "Chrome DevTools, Accessibility features reference",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/accessibility/reference",
+    "notes": "Use the illustrated steps in Chrome or the equivalent panel in your browser. No extension is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “The Accessibility tab”, “Discover and fix low-contrast text”, “View an element's computed accessibility properties”.",
+    "checkedOn": "2026-12-30"
+  }
+}

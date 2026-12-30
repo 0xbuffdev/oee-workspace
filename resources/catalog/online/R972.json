@@ -1,0 +1,15 @@
+{
+  "id": "R972",
+  "kind": "documentation",
+  "title": "W3C WAI, Form Instructions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/forms/instructions/",
+    "notes": "Read the examples without sending data. Use fictional values in local standalone controls."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Placeholder text”, “Overall instructions”.",
+    "checkedOn": "2026-12-30"
+  }
+}

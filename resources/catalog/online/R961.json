@@ -1,0 +1,15 @@
+{
+  "id": "R961",
+  "kind": "documentation",
+  "title": "W3C WAI, Page Regions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/page-structure/regions/",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Navigation”.",
+    "checkedOn": "2026-12-30"
+  }
+}

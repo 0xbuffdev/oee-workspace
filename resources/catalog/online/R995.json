@@ -1,0 +1,15 @@
+{
+  "id": "R995",
+  "kind": "documentation",
+  "title": "MDN, CSS grid layout",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Defining a grid”, “Flexible grids with the fr unit”, “Gaps between tracks”.",
+    "checkedOn": "2026-12-30"
+  }
+}

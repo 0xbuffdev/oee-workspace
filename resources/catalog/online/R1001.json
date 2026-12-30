@@ -1,0 +1,15 @@
+{
+  "id": "R1001",
+  "kind": "documentation",
+  "title": "MDN, Media query fundamentals",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Width and height”, “Creating a two-column layout for medium widths”.",
+    "checkedOn": "2026-12-30"
+  }
+}

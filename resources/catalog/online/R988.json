@@ -1,0 +1,15 @@
+{
+  "id": "R988",
+  "kind": "documentation",
+  "title": "MDN, Handling different text directions",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_different_text_directions",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Logical properties and values”, “Logical margin, border, and padding properties”.",
+    "checkedOn": "2026-12-30"
+  }
+}

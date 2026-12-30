@@ -1,0 +1,15 @@
+{
+  "id": "R967",
+  "kind": "documentation",
+  "title": "W3C WAI, Easy Checks – A First Review of Web Accessibility",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Transcripts”, “Visible Keyboard Focus”, “Zoom”, “Introduction”.",
+    "checkedOn": "2026-12-30"
+  }
+}

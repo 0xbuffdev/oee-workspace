@@ -1,0 +1,15 @@
+{
+  "id": "R1003",
+  "kind": "documentation",
+  "title": "W3C WAI, Understanding SC 1.4.10 Reflow (Level AA)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "notes": "Use the text and examples for a focused check. No audit service is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Basic text reflow”, “Content that can benefit from two-dimensional layout for meaning or functionality”.",
+    "checkedOn": "2026-12-30"
+  }
+}

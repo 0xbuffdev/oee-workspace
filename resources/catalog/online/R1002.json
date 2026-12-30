@@ -1,0 +1,15 @@
+{
+  "id": "R1002",
+  "kind": "documentation",
+  "title": "MDN, CSS container queries",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Using container size queries”, “Naming containment contexts”, “Fallbacks for container queries”.",
+    "checkedOn": "2026-12-30"
+  }
+}

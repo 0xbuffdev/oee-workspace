@@ -1,0 +1,15 @@
+{
+  "id": "R991",
+  "kind": "documentation",
+  "title": "MDN, forced-colors CSS media feature",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Properties affected by forced-color mode”, “Examples”.",
+    "checkedOn": "2026-12-30"
+  }
+}

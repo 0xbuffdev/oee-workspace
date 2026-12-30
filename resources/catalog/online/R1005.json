@@ -1,0 +1,15 @@
+{
+  "id": "R1005",
+  "kind": "documentation",
+  "title": "MDN, Using media queries for accessibility",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using_for_accessibility",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Reduced Motion”.",
+    "checkedOn": "2026-12-30"
+  }
+}

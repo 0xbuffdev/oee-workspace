@@ -1,0 +1,2996 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "171f428b6d806bc04fd404337abd0900bab81049228f1abaee63119a6a09eaa0",
+    "specification": "v0.2.0",
+    "course": "APP17",
+    "path": "curriculum/APP/APP17.md"
+  },
+  "notes": "Optional APP17 readings for #102. Use one local practice site without scripts or submissions. Lesson 10.5 uses the course alone.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "From Web Foundations to Correct HTML Documents",
+      "coverage": "partial",
+      "gap": "Build on APP1. Work in a disposable directory containing only your practice files. Keep the server on loopback.",
+      "resources": [
+        {
+          "resource": "R955",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anatomy of an HTML element"
+            ]
+          },
+          "purpose": "Start here. Read through the first element exercise. In a fresh folder save index.html as plain text. Copy the paragraph example, change both p tags to h1 and put Bus times between them. The slash closes the heading.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose and Authoring Loop** — Build an authored local page from APP1's observational foundation using an editor, static server and browser inspection; briefly situate HTML/CSS development and applications rather than requiring separate history."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R955",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anatomy of an HTML document"
+            ]
+          },
+          "purpose": "See it work. The tab uses the title in the head. The heading appears in the body. Put your h1 inside the example body and give the tab a different title, Stop guide.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose and Authoring Loop** — Build an authored local page from APP1's observational foundation using an editor, static server and browser inspection; briefly situate HTML/CSS development and applications rather than requiring separate history."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R953",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Python"
+            ]
+          },
+          "purpose": "Try it yourself. From that project folder serve only your files with python3 -m http.server 8000 --bind 127.0.0.1 or your APP1 equivalent. Open the loopback address 127.0.0.1 on port 8000 in your browser and change Bus to Ferry. Save and reload. Which label changed? Stop with Ctrl+C.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose and Authoring Loop** — Build an authored local page from APP1's observational foundation using an editor, static server and browser inspection; briefly situate HTML/CSS development and applications rather than requiring separate history."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R956",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding a title"
+            ]
+          },
+          "purpose": "Start here. Compare the tab and heading. Keep the doctype first and put a meta element with charset=\"utf-8\" near the start of head. Save Café in UTF-8 and check its accent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Document Identity and Metadata** — Author doctype, html/head/body, document language, title, encoding and viewport metadata; choose writing direction where needed and verify their effects."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R956",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Setting the primary language of the document"
+            ]
+          },
+          "purpose": "See it work. Set lang=\"en\" on html for this English page. A language describes the words. Direction controls where a line begins. Try dir=\"rtl\" temporarily and watch the heading move.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Document Identity and Metadata** — Author doctype, html/head/body, document language, title, encoding and viewport metadata; choose writing direction where needed and verify their effects."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R957",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The viewport meta tag"
+            ]
+          },
+          "purpose": "Try it yourself. Copy just the viewport declaration. Compare a narrow phone simulation before and after reloading. Check the page scale and leave zoom available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Document Identity and Metadata** — Author doctype, html/head/body, document language, title, encoding and viewport metadata; choose writing direction where needed and verify their effects."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R958",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implementing structural hierarchy"
+            ]
+          },
+          "purpose": "Start here. Read the heading example. Sketch one page heading, then two peer sections called Times and Fares. Give both peers the same level.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Readable Content Hierarchy** — Use meaningful headings, paragraphs, emphasis, quotations and lists based on information relationships, not visual appearance."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R959",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use well-structured text content"
+            ]
+          },
+          "purpose": "Try it yourself. Read the two versions of the text. Turn three stops in travel order into an ordered list. Remove the styling mentally. Can you still recover the sequence from the elements?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Readable Content Hierarchy** — Use meaningful headings, paragraphs, emphasis, quotations and lists based on information relationships, not visual appearance."
+          },
+          "outcomeIds": [
+            "APP17-O1"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R932",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using the DOM inspector"
+            ]
+          },
+          "purpose": "Start here. Compare View Source with the live element tree as in APP1. Find the first place where the nesting differs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Validation, DOM Recovery and Correction** — Compare source to the parsed DOM; reproduce an invalid nesting, duplicate identifier or missing metadata defect and correct it without repeating APP1's complete parsing theory."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R932",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Your turn: Studying HTML using the DOM inspector"
+            ]
+          },
+          "purpose": "See it work. Start a paragraph with First, nest an h2 containing Times, then write Last before closing the paragraph. The browser closes the first paragraph before the heading. The stray closing tag can leave another empty paragraph.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Validation, DOM Recovery and Correction** — Compare source to the parsed DOM; reproduce an invalid nesting, duplicate identifier or missing metadata defect and correct it without repeating APP1's complete parsing theory."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R932",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Interpreting the error messages"
+            ]
+          },
+          "purpose": "Try it yourself. Wrap First and Last in separate paragraphs around the heading. Reload and count two paragraphs in the inspector. Read the sample validator messages locally without uploading your page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Validation, DOM Recovery and Correction** — Compare source to the parsed DOM; reproduce an invalid nesting, duplicate identifier or missing metadata defect and correct it without repeating APP1's complete parsing theory."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Semantic Relationships, Navigation and Content Media",
+      "coverage": "partial",
+      "gap": "Use two local pages. Check the structure a browser exposes as well as what you see.",
+      "resources": [
+        {
+          "resource": "R960",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTML layout elements in more detail"
+            ]
+          },
+          "purpose": "Start here. Read through the section choices. Give the timetable one main region. Decide whether an independently reusable service notice deserves its own article.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Landmarks and Content Relationships** — Choose header, main, nav, article, section, aside and footer according to real meaning; inspect programmatic roles and reject mandatory landmark templates."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R961",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Navigation"
+            ]
+          },
+          "purpose": "Try it yourself. Put the major route links in nav. Leave a lone link to a fare note in its paragraph. In the accessibility tree count the navigation regions and explain each one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Landmarks and Content Relationships** — Choose header, main, nav, article, section, aside and footer according to real meaning; inspect programmatic roles and reject mandatory landmark templates."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R962",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same directory"
+            ]
+          },
+          "purpose": "Start here. Link index.html to fares.html in the same folder. Use Ticket prices as the link text. Open it with Enter and check the destination title.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Links and Navigation Integrity** — Apply prior URL/fragment knowledge to linked pages, meaningful link text and safe destination behavior; diagnose broken links and misleading new-window actions."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R962",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Document fragments"
+            ]
+          },
+          "purpose": "Try it yourself. Give the fare heading id=\"prices\". Try fares.html#price and then fares.html#prices. Both can load the file. Only the second identifies that heading. Keep navigation in the same tab.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Links and Navigation Integrity** — Apply prior URL/fragment knowledge to linked pages, meaningful link text and safe destination behavior; diagnose broken links and misleading new-window actions."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R963",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "An alt Decision Tree"
+            ]
+          },
+          "purpose": "Start here. Follow the questions for an arrow that is the only content of a link to fares. Repeat with Ticket prices already inside the link. What information is missing without the arrow?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Figures and Image Alternatives** — Distinguish informative, decorative and complex images; select captions, text alternatives and longer explanation when the communication task needs them."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R964",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Annotating images with figures and figure captions"
+            ]
+          },
+          "purpose": "See it work. A map caption can identify the route. An alternative such as Step-free entrance on Oak Road supplies a fact a reader might otherwise lose. Give purely decorative art an empty alt value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Figures and Image Alternatives** — Distinguish informative, decorative and complex images; select captions, text alternatives and longer explanation when the communication task needs them."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R409",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Approach 1: A text link to the long description adjacent to the image"
+            ]
+          },
+          "purpose": "Try it yourself. Write the route and stops beside a local map. Hide the map and follow the directions using the text. Add the first missing turn and repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Figures and Image Alternatives** — Distinguish informative, decorative and complex images; select captions, text alternatives and longer explanation when the communication task needs them."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R965",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview"
+            ]
+          },
+          "purpose": "Start here. Read the overview and sketch the two directions. A caption names the timetable. A row header identifies a stop and a column header identifies a day.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Real Data Tables** — Use table caption, header cells and scope/associations for genuine tabular data; avoid using tables merely for visual layout."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R965",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Table with header cells in the top row and first column"
+            ]
+          },
+          "purpose": "Try it yourself. Make a two-stop timetable. Mark the stop names with scope=\"row\" on th and the days with scope=\"col\". Pick one time and read both headings aloud. Can a reader tell which bus it describes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Real Data Tables** — Use table caption, header cells and scope/associations for genuine tabular data; avoid using tables merely for visual layout."
+          },
+          "outcomeIds": [
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R966",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Displaying video text tracks"
+            ]
+          },
+          "purpose": "Start here. Read the track example. Match a spoken stop name to its time and add a meaningful sound like a departure bell. Use a paper timeline if you have no clip.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Local Media and Embeds** — Provide usable text or captions for included audio/video, suitable fallbacks and honest privacy limits; no third-party embed is a mandatory dependency."
+          },
+          "outcomeIds": [
+            "APP17-O2",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transcripts"
+            ]
+          },
+          "purpose": "Try it yourself. Write a transcript for the two sounds. Check whether a reader can find the stop with sound off. Explain what a timed caption adds. Leave remote players out of the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Local Media and Embeds** — Provide usable text or captions for included audio/video, suitable fallbacks and honest privacy limits; no third-party embed is a mandatory dependency."
+          },
+          "outcomeIds": [
+            "APP17-O2",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R968",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Accessibility tab"
+            ]
+          },
+          "purpose": "Start here. Select the main route links in Elements. Find the accessibility panel or its equivalent. Read the role and name the browser exposes for one link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Semantic Inspection and Repair** — Compare visual groups and accessible names, roles and relationships through browser observations; repair a misleading landmark or content structure."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        },
+        {
+          "resource": "R961",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Navigation"
+            ]
+          },
+          "purpose": "Try it yourself. Change nav to div and back. Compare the group role each time and check the links still have names. A similar appearance can hide a missing landmark.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Semantic Inspection and Repair** — Compare visual groups and accessible names, roles and relationships through browser observations; repair a misleading landmark or content structure."
+          },
+          "outcomeIds": [
+            "APP17-O1",
+            "APP17-O2"
+          ],
+          "assessmentIds": [
+            "APP17-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Native Forms, Feedback and Safe Demonstration",
+      "coverage": "partial",
+      "gap": "Use fictional data. Keep practice controls outside any form, without a form attribute or scripts. Do not send the publisher examples.",
+      "resources": [
+        {
+          "resource": "R969",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "<input> elements"
+            ]
+          },
+          "purpose": "Start here. Read the input examples without submitting them. Put a text field and two radio choices in a fieldset outside any form. Use fictional values throughout this module.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Controls and Submission Semantics** — Select text, email, number, radio, checkbox, select and textarea by input purpose; explain form names/values and why a static page is not a processing service."
+          },
+          "outcomeIds": [
+            "APP17-O3"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R969",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Radio buttons"
+            ]
+          },
+          "purpose": "See it work. Give both choices name=\"trip\" and different values, single and return. Select Return. On paper the selected pair is trip=return. The local controls have no form owner to send it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Controls and Submission Semantics** — Select text, email, number, radio, checkbox, select and textarea by input purpose; explain form names/values and why a static page is not a processing service."
+          },
+          "outcomeIds": [
+            "APP17-O3"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R969",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checkboxes"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the radios with checkboxes. Select both. Decide which control fits two independent extras and which fits one ticket type. Check all selected names and values in the inspector.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Controls and Submission Semantics** — Select text, email, number, radio, checkbox, select and textarea by input purpose; explain form names/values and why a static page is not a processing service."
+          },
+          "outcomeIds": [
+            "APP17-O3"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R970",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Associating labels explicitly"
+            ]
+          },
+          "purpose": "Start here. Match the for value on a visible label to the unique id of the email input. Click the words and look for the caret in the field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Labels, Groups and Persistent Guidance** — Associate explicit labels, fieldsets, legends and instructions with controls; demonstrate why placeholders do not replace labels."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R971",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Radio buttons"
+            ]
+          },
+          "purpose": "See it work. Put the ticket choices under a legend called Ticket type. Each label names one option. The legend supplies the question that both options answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Labels, Groups and Persistent Guidance** — Associate explicit labels, fieldsets, legends and instructions with controls; demonstrate why placeholders do not replace labels."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R972",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Placeholder text"
+            ]
+          },
+          "purpose": "Try it yourself. Put a format hint beside the field. Type a letter. Check which hint disappears if you use a placeholder alone, then restore the visible guidance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Labels, Groups and Persistent Guidance** — Associate explicit labels, fieldsets, legends and instructions with controls; demonstrate why placeholders do not replace labels."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R973",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using built-in form validation"
+            ]
+          },
+          "purpose": "Start here. Read only the built-in checks. Use an input with type=\"email\" and required outside a form. Inspect the element and its validity by adding input:invalid { border: 3px dashed navy } inside a style element in head.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native Constraints and Error Limits** — Apply justified required/type/length/range/pattern constraints, distinguish valid and invalid states and explain browser differences and the limits of client-side security or announced error feedback."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R973",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The required attribute"
+            ]
+          },
+          "purpose": "See it work. An empty required field fails. The value rider fails the email syntax check. With rider@example.invalid the dashed border clears. The browser cannot verify delivery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native Constraints and Error Limits** — Apply justified required/type/length/range/pattern constraints, distinguish valid and invalid states and explain browser differences and the limits of client-side security or announced error feedback."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R974",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              ":valid and :invalid"
+            ]
+          },
+          "purpose": "Try it yourself. Remove required and empty the field. Predict the outline, then check. Restore required. Explain why a change in CSS tells you nothing about a spoken error or a server decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native Constraints and Error Limits** — Apply justified required/type/length/range/pattern constraints, distinguish valid and invalid states and explain browser differences and the limits of client-side security or announced error feedback."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Visible Keyboard Focus"
+            ]
+          },
+          "purpose": "Start here. Start above the controls. Use Tab and Shift+Tab to move in both directions. Find the focus mark before typing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Keyboard Form Recovery** — Use keyboard-only input and correction; inspect focus indication, activation and grouping, without claiming dynamic error announcements from CSS alone."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R975",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How elements get focus"
+            ]
+          },
+          "purpose": "Try it yourself. Choose a ticket with the arrow keys, return to the email field and correct rider. Confirm that you can still see focus after the error border clears. Record any step that needs a pointer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Keyboard Form Recovery** — Use keyboard-only input and correction; inspect focus indication, activation and grouping, without claiming dynamic error announcements from CSS alone."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R976",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The GET method"
+            ]
+          },
+          "purpose": "Start here. Read the address example on paper only. Find where a named value would appear after a GET submission. Never try it with personal information.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Nontransmitting Fixtures and Privacy** — Use synthetic data and local-only validation; prevent accidental external actions and GET query leaks. Testing constraints does not require form transmission."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R977",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Attributes for form submission"
+            ]
+          },
+          "purpose": "See it work. Omitting the action can still target the current page. Leave practice controls outside any form without a form attribute or script. There is no submit button in this example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Nontransmitting Fixtures and Privacy** — Use synthetic data and local-only validation; prevent accidental external actions and GET query leaks. Testing constraints does not require form transmission."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clear requests"
+            ]
+          },
+          "purpose": "Try it yourself. Enable Preserve log and clear Network after loading the practice page. Type rider@example.invalid and press Enter. Check for no new request and an unchanged address. If either changes, stop and inspect the form owner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Nontransmitting Fixtures and Privacy** — Use synthetic data and local-only validation; prevent accidental external actions and GET query leaks. Testing constraints does not require form transmission."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Predictable CSS Cascade and State Styling",
+      "coverage": "partial",
+      "gap": "Use stop.css from lesson 4.1. Keep one matching rule per case until you can explain which value wins.",
+      "resources": [
+        {
+          "resource": "R978",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "External stylesheets"
+            ]
+          },
+          "purpose": "Start here. Put stop.css beside index.html and link it from head. Check the request in Network before investigating an unmatched rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Selectors and Relevant Rules** — Apply type, class, attribute, combinator and state selectors to actual elements, minimizing incidental matches."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R979",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Class selectors"
+            ]
+          },
+          "purpose": "Try it yourself. Give only one of two paragraphs class=\"fare\". Try p { color: navy } and then .fare { color: maroon }. Check which rule matches both. Add the same class to the other paragraph and predict again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Selectors and Relevant Rules** — Apply type, class, attribute, combinator and state selectors to actual elements, minimizing incidental matches."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R980",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cascading order"
+            ]
+          },
+          "purpose": "Start here. Read the order through the basic example. Group matching declarations by origin and importance before comparing selectors. Set animations and transitions aside for this trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Origins, Importance and Cascade Layers** — Trace relevant declarations through user-agent, user and author origins, normal/important precedence and reversed important-layer order; reject specificity-first shortcuts."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R981",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cascade layer precedence order"
+            ]
+          },
+          "purpose": "See it work. Declare layers base, page in that order. With the same selector in each, normal page beats normal base. Mark both declarations important and base wins. The order reverses.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Origins, Importance and Cascade Layers** — Trace relevant declarations through user-agent, user and author origins, normal/important precedence and reversed important-layer order; reject specificity-first shortcuts."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R981",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Precedence order of regular cascade layers"
+            ]
+          },
+          "purpose": "Try it yourself. Use navy in base and maroon in page. Inspect the computed color in both runs. Remove both important flags and swap the declared layer order. Which layer now supplies the normal color?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Origins, Importance and Cascade Layers** — Trace relevant declarations through user-agent, user and author origins, normal/important precedence and reversed important-layer order; reject specificity-first shortcuts."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Specificity"
+            ]
+          },
+          "purpose": "Start here. Compare two matching rules within one origin, importance and layer. Count IDs first, then classes, then types. A class outweighs two types.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Specificity, Scope and Order** — Compare specificity, applicable scoping proximity and final source-order ties, choosing low-conflict CSS rather than escalating !important."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R982",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How @scope conflicts are resolved"
+            ]
+          },
+          "purpose": "See it work. In nested scopes with equal selector weights, count parent steps to each scope root. A nearer root wins before source order. Swapping two equally close rules can change the winner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Specificity, Scope and Order** — Compare specificity, applicable scoping proximity and final source-order ties, choosing low-conflict CSS rather than escalating !important."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Source order"
+            ]
+          },
+          "purpose": "Try it yourself. Outside any scope put two .fare rules in the same layer. Reverse their order and inspect the color. Repeat with one selector changed to p.fare. Explain why reversing no longer works.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Specificity, Scope and Order** — Compare specificity, applicable scoping proximity and final source-order ties, choosing low-conflict CSS rather than escalating !important."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding inheritance"
+            ]
+          },
+          "purpose": "Start here. Give a parent a color and a border. Inspect a plain child span. Which property reaches the child by default?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Inheritance and Resolved Values** — Explain inherited/noninherited properties, initial/inherit/unset/revert and specified versus computed styles."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Controlling inheritance"
+            ]
+          },
+          "purpose": "Try it yourself. Apply unset to both on the child. Compare with inherit on the border and initial on the color. Inspect computed values. Try revert and look for a lower origin or the default inheritance behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Inheritance and Resolved Values** — Explain inherited/noninherited properties, initial/inherit/unset/revert and specified versus computed styles."
+          },
+          "outcomeIds": [
+            "APP17-O4"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R975",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Styling focus"
+            ]
+          },
+          "purpose": "Start here. Read the outline example. Keep the browser focus indicator while adding your own cue. A hover effect alone gives a keyboard user no location.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Interactive and Focus States** — Style hover, focus-visible, active, invalid and disabled states without removing meaningful native affordances or conveying status by color alone."
+          },
+          "outcomeIds": [
+            "APP17-O4",
+            "APP17-O10"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R983",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Comparing :focus and :focus-visible"
+            ]
+          },
+          "purpose": "Try it yourself. Add a thick offset outline to a:focus-visible. Compare Tab with a mouse click. Keep links underlined. Temporarily disable one practice control and check whether Tab still visits it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Interactive and Focus States** — Style hover, focus-visible, active, invalid and disabled states without removing meaningful native affordances or conveying status by color alone."
+          },
+          "outcomeIds": [
+            "APP17-O4",
+            "APP17-O10"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspecting the applied CSS"
+            ]
+          },
+          "purpose": "Start here. Find the crossed-out color rule and the computed winner. Check which declarations match before editing selectors.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Contradictory Rule Diagnosis** — Predict and inspect a rule conflict, including a scoped tie case (supplied when unsupported locally); repair it and show which observable declaration won."
+          },
+          "outcomeIds": [
+            "APP17-O4",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R982",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How @scope conflicts are resolved"
+            ]
+          },
+          "purpose": "See it work. Paper case. Put .fare inside .card inside .board. An earlier @scope (.card) gives .fare navy. A later @scope (.board) gives it maroon. Equal weights leave one hop against two, so navy wins.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Contradictory Rule Diagnosis** — Predict and inspect a rule conflict, including a scoped tie case (supplied when unsupported locally); repair it and show which observable declaration won."
+          },
+          "outcomeIds": [
+            "APP17-O4",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Make a reduced test case of the problem"
+            ]
+          },
+          "purpose": "Try it yourself. Remove the inner rule and predict the remaining color. Restore it and swap the rule order. In a browser with scope support, verify that proximity still wins. Otherwise label both predictions untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Contradictory Rule Diagnosis** — Predict and inspect a rule conflict, including a scoped tie case (supplied when unsupported locally); repair it and show which observable declaration won."
+          },
+          "outcomeIds": [
+            "APP17-O4",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Readable Visual Design and Box Constraints",
+      "coverage": "partial",
+      "gap": "Check computed values on a narrow card and a wide one. Record unavailable preference modes as untested.",
+      "resources": [
+        {
+          "resource": "R984",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Font stacks"
+            ]
+          },
+          "purpose": "Start here. Read the font stack example. Put a nonexistent family before a generic sans-serif fallback. Check the rendered font and look for a changed line break.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typography and Readability** — Use robust font stacks, relative sizes, line height and readable measures that survive text enlargement and unavailable fonts."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R985",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Line length"
+            ]
+          },
+          "purpose": "Try it yourself. Limit the article to 60ch and use a unitless line height of 1.5. Enlarge the text. Check a long stop name and the space between lines. The ch unit only approximates a character count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typography and Readability** — Use robust font stacks, relative sizes, line height and readable measures that survive text enlargement and unavailable fonts."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Read the examples and imagine a red dot next to a cancelled trip. If the hue disappeared, what would still tell a passenger to wait?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Color and Noncolor Communication** — Check normal and large text contrasts as well as meaningful non-text indicators and focus cues; never rely on hue alone."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R986",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Success Criterion (SC)"
+            ]
+          },
+          "purpose": "See it work. Add the word Cancelled. Ordinary text needs at least 4.5 to 1 against its background. Qualifying large text needs 3 to 1. A bold label alone may still be ordinary text.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Color and Noncolor Communication** — Check normal and large text contrasts as well as meaningful non-text indicators and focus cues; never rely on hue alone."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R968",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Discover and fix low-contrast text"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect the label on a solid background with the color picker or equivalent. Record both colors and the ratio. Try #777 on white, then #555. Only the latter clears the ordinary text threshold.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Color and Noncolor Communication** — Check normal and large text contrasts as well as meaningful non-text indicators and focus cues; never rely on hue alone."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R987",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parts of a box"
+            ]
+          },
+          "purpose": "Start here. Draw the four edges of a box. Label the content, padding, border and outside margin before assigning a width.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSS Box Geometry** — Predict dimensions from content, padding, border, margin and box-sizing rules, then explain an observed sizing defect."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R987",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The standard CSS box model"
+            ]
+          },
+          "purpose": "See it work. A 200px content width plus 12px padding and a 2px border on each side occupies 228px before margins. With border-box the same 200px width leaves 172px for content.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSS Box Geometry** — Predict dimensions from content, padding, border, margin and box-sizing rules, then explain an observed sizing defect."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R987",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using browser DevTools to view the box model"
+            ]
+          },
+          "purpose": "Try it yourself. Switch box-sizing on a block with those dimensions. Read each band in the inspector and reconcile the total. Add a margin and check which band stays outside.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSS Box Geometry** — Predict dimensions from content, padding, border, margin and box-sizing rules, then explain an observed sizing defect."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R988",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Logical properties and values"
+            ]
+          },
+          "purpose": "Start here. Follow the horizontal writing example. Mark the start of a line before choosing a side for the route marker.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Flow, Spacing and Logical Directions** — Use normal flow, proportional spacing and logical properties instead of fragile physical-direction assumptions or source order distortion."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R988",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Logical margin, border, and padding properties"
+            ]
+          },
+          "purpose": "Try it yourself. Add padding-inline-start and border-inline-start to a paragraph. Toggle its dir attribute between ltr and rtl. Compare with padding-left. Which spacing follows the marker?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Flow, Spacing and Logical Directions** — Use normal flow, proportional spacing and logical properties instead of fragile physical-direction assumptions or source order distortion."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R989",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Finding the min-content size"
+            ]
+          },
+          "purpose": "Start here. Imagine a stop code with no spaces. Read how its smallest unbroken width can force a narrow box to grow or spill.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Intrinsic Sizes and Overflow** — Investigate min/max constraints, long words, replaced-element dimensions and overflow without clipping essential information."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R989",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Breaking long words"
+            ]
+          },
+          "purpose": "Try it yourself. Put a long code in a 12rem block. Try overflow-wrap: anywhere and count whether every character remains visible. Compare with hiding overflow and restore the readable version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Intrinsic Sizes and Overflow** — Investigate min/max constraints, long words, replaced-element dimensions and overflow without clipping essential information."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R990",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First steps with custom properties"
+            ]
+          },
+          "purpose": "Start here. Define --gap: 1rem on the route list. Read how a child can use that value for its padding with var(--gap).",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reusable Design Tokens** — Define coherent typography, spacing and color custom properties with fallbacks; inspect inheritance and maintainability trade-offs."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R990",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Defining fallbacks in the var() function"
+            ]
+          },
+          "purpose": "Try it yourself. Try var(--gap, 8px) on one child. Delete the definition and inspect the padding. Restore it on just one branch. Which siblings still use 8px?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reusable Design Tokens** — Define coherent typography, spacing and color custom properties with fallbacks; inspect inheritance and maintainability trade-offs."
+          },
+          "outcomeIds": [
+            "APP17-O5"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Zoom"
+            ]
+          },
+          "purpose": "Start here. Follow the zoom check on a route card. Enlarge the page and look at the last line of any fixed-height box. Restore zoom after the check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**User Preference Stress Test** — Observe zoom, enlarged text and forced-colors/high-contrast where available; repair a legitimate reading obstacle and document coverage limits."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R991",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Properties affected by forced-color mode"
+            ]
+          },
+          "purpose": "See it work. A shadow used as the only boundary can disappear in forced colors. A real border can retain a boundary in a system color.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**User Preference Stress Test** — Observe zoom, enlarged text and forced-colors/high-contrast where available; repair a legitimate reading obstacle and document coverage limits."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R991",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a bordered notice with a shadow-only one in forced colors if available. Check the text and the boundary. Record unavailable mode as untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**User Preference Stress Test** — Observe zoom, enlarged text and forced-colors/high-contrast where available; repair a legitimate reading obstacle and document coverage limits."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Flow, Flexbox, Grid and Content-Based Layout",
+      "coverage": "partial",
+      "gap": "Compare the same links in source order before and after applying layout rules.",
+      "resources": [
+        {
+          "resource": "R992",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Normal flow example"
+            ]
+          },
+          "purpose": "Start here. Trace the block and inline boxes in the example. Read the page with layout rules switched off. Identify the sequence a reader gets by default.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Intrinsic Flow as Baseline** — Establish usable normal formatting and content-based sizing before imposing rigid layout constraints."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R993",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Flow layout"
+            ]
+          },
+          "purpose": "Try it yourself. Add two lines to the first paragraph. Observe where the next block begins. Remove any fixed height that makes the lines collide and repeat at a narrow width.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Intrinsic Flow as Baseline** — Establish usable normal formatting and content-based sizing before imposing rigid layout constraints."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R994",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The flex model"
+            ]
+          },
+          "purpose": "Start here. Draw the main and cross axes for a row of three route links. Read the wrapping example before adjusting alignment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Flexbox for One-Dimensional Relationships** — Choose axis, alignment, gaps and wrapping for a realistic navigation or card group and predict long-content behavior."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R994",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Wrapping"
+            ]
+          },
+          "purpose": "Try it yourself. Set display: flex, gap: 1rem and flex-wrap: wrap on the link group. Narrow the window. Predict which link moves first and Tab across the break to check the order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Flexbox for One-Dimensional Relationships** — Choose axis, alignment, gaps and wrapping for a realistic navigation or card group and predict long-content behavior."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R995",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Defining a grid"
+            ]
+          },
+          "purpose": "Start here. Put four short cards in a grid. Sketch the two columns and the automatic second row before picking sizes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Grid for Two-Dimensional Relationships** — Choose tracks, placement or areas for a genuinely two-dimensional page arrangement, preserving source meaning."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R995",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Flexible grids with the fr unit"
+            ]
+          },
+          "purpose": "See it work. With grid-template-columns: 1fr 2fr and a 12px gap in a 312px box, short items leave 300px to divide. The tracks get 100px and 200px.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Grid for Two-Dimensional Relationships** — Choose tracks, placement or areas for a genuinely two-dimensional page arrangement, preserving source meaning."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R995",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Gaps between tracks"
+            ]
+          },
+          "purpose": "Try it yourself. Double the gap and inspect the tracks again. Expect 96px and 192px if content fits. Check that the document order still makes sense with the grid disabled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Grid for Two-Dimensional Relationships** — Choose tracks, placement or areas for a genuinely two-dimensional page arrangement, preserving source meaning."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R996",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "One-dimensional versus two-dimensional layout"
+            ]
+          },
+          "purpose": "Start here. Compare the wrapped flex example with the grid version. Which requires the second row to share the first row’s column boundaries?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Choosing a Layout Mechanism** — Compare Flexbox, Grid and flow for identical content demands; defend source order and keyboard progression."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R996",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content out or layout in?"
+            ]
+          },
+          "purpose": "Try it yourself. Use the same four links in flow, a wrapping row and a grid. Lengthen one label. Choose the simplest layout that keeps related content aligned and Tab order predictable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Choosing a Layout Mechanism** — Compare Flexbox, Grid and flow for identical content demands; defend source order and keyboard progression."
+          },
+          "outcomeIds": [
+            "APP17-O6"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R989",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Finding the min-content size"
+            ]
+          },
+          "purpose": "Start here. Place an unbroken 60-letter code in the first of two equal flex items inside a 16rem row. Compare its minimum width with the space available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Min-Content and Alignment Faults** — Reproduce and repair shrink/overflow or surprising sizing in flex/grid items by finding the underlying constraint."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R997",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Values"
+            ]
+          },
+          "purpose": "See it work. In a normal row the automatic minimum can keep the item as wide as its unbroken word. Setting min-width: 0 can shrink the item while the word still sticks out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Min-Content and Alignment Faults** — Reproduce and repair shrink/overflow or surprising sizing in flex/grid items by finding the underlying constraint."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R989",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Breaking long words"
+            ]
+          },
+          "purpose": "Try it yourself. Add overflow-wrap: anywhere to the item. Inspect its box and the last letter separately. Remove each fix in turn and keep only what this case needs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Min-Content and Alignment Faults** — Reproduce and repair shrink/overflow or surprising sizing in flex/grid items by finding the underlying constraint."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R998",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sticky positioning"
+            ]
+          },
+          "purpose": "Start here. Read the sticky heading example. Find the scrolling area and the edge at which the heading stops moving. Notice which text passes underneath.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Positioning, Stacking and Obscuration** — Use sticky, relative and absolute positioning deliberately; inspect overlap, stacking context and hidden focused content."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R999",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Tab backwards toward a link under a sticky header. If the header covers it, switch the header to normal flow. Repeat at the same height and verify the focus mark is visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Positioning, Stacking and Obscuration** — Use sticky, relative and absolute positioning deliberately; inspect overlap, stacking context and hidden focused content."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Responsive Behavior from Actual Constraints",
+      "coverage": "partial",
+      "gap": "Keep the viewport width, the space inside a component and text enlargement separate in your notes.",
+      "resources": [
+        {
+          "resource": "R1000",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pick major breakpoints by starting small, then working up"
+            ]
+          },
+          "purpose": "Start here. Start with one column. Widen it until two route cards can sit together without clipping the longer label. Record that width and the content that determined it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fluid Sizing and Content-Derived Breakpoints** — Combine intrinsic, percentage, rem, min/max and clamp sizing and derive breakpoint changes from a genuine content failure rather than preset device categories."
+          },
+          "outcomeIds": [
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R985",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clamping text"
+            ]
+          },
+          "purpose": "Try it yourself. Try font-size: clamp(1rem, 0.8rem + 1vw, 2rem). Check the computed size at both ends and the middle. Enlarge text separately and watch for a cap that limits growth.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fluid Sizing and Content-Derived Breakpoints** — Combine intrinsic, percentage, rem, min/max and clamp sizing and derive breakpoint changes from a genuine content failure rather than preset device categories."
+          },
+          "outcomeIds": [
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1001",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Width and height"
+            ]
+          },
+          "purpose": "Start here. Read the width example. Treat the space you measured in 7.1 as a hypothesis for a minimum viewport width.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Viewport-Based Adaptation** — Use media queries for actual space constraints while maintaining accessible content and function."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1001",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating a two-column layout for medium widths"
+            ]
+          },
+          "purpose": "Try it yourself. Add a two-column rule above that threshold. Test just below, at and just above it. Increase the gap and decide whether the same breakpoint still works.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Viewport-Based Adaptation** — Use media queries for actual space constraints while maintaining accessible content and function."
+          },
+          "outcomeIds": [
+            "APP17-O6",
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1002",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using container size queries"
+            ]
+          },
+          "purpose": "Start here. Use a wrapper with container-type: inline-size around a card. Put the layout change on the child. A sidebar and a main area can offer different widths in the same window.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Container-Based Adaptation and Fallback** — Use container queries where appropriate, explain support assumptions and preserve usable baseline styles."
+          },
+          "outcomeIds": [
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1002",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Naming containment contexts"
+            ]
+          },
+          "purpose": "See it work. Name both wrappers stop and target that name. With a 24rem minimum in the query, a 20rem wrapper keeps the single column while a 30rem wrapper can show two. The viewport stays fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Container-Based Adaptation and Fallback** — Use container queries where appropriate, explain support assumptions and preserve usable baseline styles."
+          },
+          "outcomeIds": [
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1002",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fallbacks for container queries"
+            ]
+          },
+          "purpose": "Try it yourself. Disable the query block and inspect both copies. Can you still read each fare and reach each link? Record browser support separately from this fallback simulation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Container-Based Adaptation and Fallback** — Use container queries where appropriate, explain support assumptions and preserve usable baseline styles."
+          },
+          "outcomeIds": [
+            "APP17-O7"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic text reflow"
+            ]
+          },
+          "purpose": "Start here. Set the viewport to 320 CSS pixels for a vertically scrolling page. Read a paragraph and follow a link. Look for page-wide sideways scrolling.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reflow Versus Text Resize** — Inspect approximately 320 CSS pixels for WCAG-style reflow (honoring necessary two-dimensional data exceptions), and independently test 200% text/zoom behavior; one does not prove the other."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content that can benefit from two-dimensional layout for meaning or functionality"
+            ]
+          },
+          "purpose": "See it work. A timetable may need both axes to preserve relationships. Keep its scrolling inside a bounded region so the paragraph below still fits the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reflow Versus Text Resize** — Inspect approximately 320 CSS pixels for WCAG-style reflow (honoring necessary two-dimensional data exceptions), and independently test 200% text/zoom behavior; one does not prove the other."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1004",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Success Criterion (SC)"
+            ]
+          },
+          "purpose": "Try it yourself. Restore a wide viewport. Enlarge text to 200% or use browser zoom and name the method. Check for clipped labels and lost controls. Record this separately from the 320px run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reflow Versus Text Resize** — Inspect approximately 320 CSS pixels for WCAG-style reflow (honoring necessary two-dimensional data exceptions), and independently test 200% text/zoom behavior; one does not prove the other."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1005",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reduced Motion"
+            ]
+          },
+          "purpose": "Start here. Find the motion preference in the CSS. Keep a route change visible as permanent text even when movement is disabled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**User Preferences Without Content Loss** — Adapt to reduced motion and relevant color/contrast/input preferences while preserving essential information without hover."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1006",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toning down the animation scaling"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the two rules without playing an animation. Simulate reduce if available and inspect the chosen style. Then use only the keyboard to find any details previously shown on hover.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**User Preferences Without Content Loss** — Adapt to reduced motion and relevant color/contrast/input preferences while preserving essential information without hover."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1007",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unwanted overflow in web design"
+            ]
+          },
+          "purpose": "Start here. Narrow a card, then replace its short title with a long compound stop name. Note the first width where a letter or focus outline goes missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Content Stress and Failure Diagnosis** — Test long translated-like strings, missing imagery and constrained space; identify overflow/focus causes and recheck a repair."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Make a reduced test case of the problem"
+            ]
+          },
+          "purpose": "Try it yourself. Reduce the example to that card. Replace the image with a missing local path and check the alternative text. Restore the path and fix wrapping. Retest each change in isolation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Content Stress and Failure Diagnosis** — Test long translated-like strings, missing imagery and constrained space; identify overflow/focus causes and recheck a repair."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Independent Accessibility Evaluation and Repair",
+      "coverage": "partial",
+      "gap": "Report only the tasks and browser you tried. A tree inspection cannot establish screen reader behavior.",
+      "resources": [
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introduction"
+            ]
+          },
+          "purpose": "Start here. Choose a task such as finding a fare by keyboard. Record the page, starting focus and expected destination before checking it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Scoped Accessibility Evaluation** — Choose realistic keyboard, reading, navigation and form tasks and identify which representative WCAG 2.2 AA criteria can be tested without claiming certification."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1008",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Initial Checks"
+            ]
+          },
+          "purpose": "Try it yourself. Pick a heading check and a focus check for that task. List one page or interaction they miss. Keep the result limited to the checks you ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Scoped Accessibility Evaluation** — Choose realistic keyboard, reading, navigation and form tasks and identify which representative WCAG 2.2 AA criteria can be tested without claiming certification."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Visible Keyboard Focus"
+            ]
+          },
+          "purpose": "Start here. Trace Tab, Shift+Tab and Enter between the route and fare pages. Mark the first invisible stop or unexpected jump.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Keyboard Reachability and Focus** — Follow actual tab/activation paths; identify traps, invisible or fully obscured focus and inappropriate source/visual order."
+          },
+          "outcomeIds": [
+            "APP17-O8",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R999",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "See it work. A link can receive focus behind a sticky notice. A visible fragment of the link and a visible focus indicator answer different questions. Check both.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Keyboard Reachability and Focus** — Follow actual tab/activation paths; identify traps, invisible or fully obscured focus and inappropriate source/visual order."
+          },
+          "outcomeIds": [
+            "APP17-O8",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1009",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat without a mouse. Compare the route with the source order, then remove one visual reorder and retest. Record whether every control can be reached, operated and left.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Keyboard Reachability and Focus** — Follow actual tab/activation paths; identify traps, invisible or fully obscured focus and inappropriate source/visual order."
+          },
+          "outcomeIds": [
+            "APP17-O8",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R968",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View an element's computed accessibility properties"
+            ]
+          },
+          "purpose": "Start here. Inspect a link, a labelled input and a row header. Predict each role and name from the markup before opening the accessibility panel.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Names, Roles and Relationships** — Compare actual heading, table, landmark, image and form semantics using DOM/accessibility-tree inspection, not just a visual screenshot."
+          },
+          "outcomeIds": [
+            "APP17-O2",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R970",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Associating labels explicitly"
+            ]
+          },
+          "purpose": "Try it yourself. Break the match between for and id on an input with no other label. Compare the name and label click before and after repairing it. Keep the tree observation separate from speech.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Names, Roles and Relationships** — Compare actual heading, table, landmark, image and form semantics using DOM/accessibility-tree inspection, not just a visual screenshot."
+          },
+          "outcomeIds": [
+            "APP17-O3",
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS2"
+          ]
+        },
+        {
+          "resource": "R986",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Success Criterion (SC)"
+            ]
+          },
+          "purpose": "Start here. Recheck ordinary and qualifying large text against their actual backgrounds. A measured 4 to 1 clears the large text threshold and misses the ordinary text threshold.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Contrast, Reflow and Preferences** — Evaluate applicable 4.5:1 ordinary text, 3:1 large text and 3:1 meaningful non-text contrast; check constrained reflow and user preference states."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1010",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adjacent colors"
+            ]
+          },
+          "purpose": "See it work. For an author-drawn boundary needed to identify a control, compare it with the adjacent surface. A ratio below 3 to 1 needs attention even if the label is legible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Contrast, Reflow and Preferences** — Evaluate applicable 4.5:1 ordinary text, 3:1 large text and 3:1 meaningful non-text contrast; check constrained reflow and user preference states."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic text reflow"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat the same task at 320 CSS pixels and check the focus marker in forced colors if available. Record ratios, reflow and preference observations in separate fields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Contrast, Reflow and Preferences** — Evaluate applicable 4.5:1 ordinary text, 3:1 large text and 3:1 meaningful non-text contrast; check constrained reflow and user preference states."
+          },
+          "outcomeIds": [
+            "APP17-O8"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1011",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The forms"
+            ]
+          },
+          "purpose": "Start here. Read the form brief only. Reproduce a missing label locally. Write down what failed before you repair it and retry the same keyboard task.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Adversarial Repairs and Test Limits** — Reproduce label, keyboard/focus and content/contrast failures, repair them and repeat the same task. Distinguish automated warnings, keyboard observations and accessibility-tree inspection from actual assistive-technology behavior. For example, an accessible name in the tree does not establish what a screen reader announces or whether a person can complete the task."
+          },
+          "outcomeIds": [
+            "APP17-O8",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1012",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Auditing tools"
+            ]
+          },
+          "purpose": "Try it yourself. Compare an audit warning with your observed focus path and the repaired name in the tree. Name one question that requires an actual screen reader session. Mark it untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Adversarial Repairs and Test Limits** — Reproduce label, keyboard/focus and content/contrast failures, repair them and repeat the same task. Distinguish automated warnings, keyboard observations and accessibility-tree inspection from actual assistive-technology behavior. For example, an accessible name in the tree does not establish what a screen reader announces or whether a person can complete the task."
+          },
+          "outcomeIds": [
+            "APP17-O8",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Resource-Aware Assets and Maintainable Static Delivery",
+      "coverage": "partial",
+      "gap": "Use your own local assets. Record the actual request before drawing conclusions about transfer size.",
+      "resources": [
+        {
+          "resource": "R1013",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Common image file types"
+            ]
+          },
+          "purpose": "Start here. Compare a simple route diagram with a photograph. Pick a candidate format for each using the table. Use only files you made or have permission to reuse.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Asset Choice and Communication** — Select local asset formats and text alternatives according to content, size and accessibility requirements rather than technology fashion."
+          },
+          "outcomeIds": [
+            "APP17-O9"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R964",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Alternative text"
+            ]
+          },
+          "purpose": "Try it yourself. Compare file sizes for two local exports if available. Hide the selected image and check whether a passenger can still find the entrance. Record any detail lost to compression.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Asset Choice and Communication** — Select local asset formats and text alternatives according to content, size and accessibility requirements rather than technology fashion."
+          },
+          "outcomeIds": [
+            "APP17-O9"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1014",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resolution switching: Different sizes"
+            ]
+          },
+          "purpose": "Start here. Read the width descriptor example. Distinguish a file’s pixel width from the CSS space the page offers it. Use candidates with the same aspect ratio.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Responsive Images and Reserved Geometry** — Use srcset/sizes or picture when beneficial; reserve dimensions/aspect ratios and compare loading evidence and visible layout shifts."
+          },
+          "outcomeIds": [
+            "APP17-O9"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R944",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modern best practice for setting image dimensions"
+            ]
+          },
+          "purpose": "See it work. A 600 by 300 image reserves a 2 to 1 shape when its dimensions are declared. At 240 CSS pixels wide with automatic height that shape needs 120 pixels before the file arrives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Responsive Images and Reserved Geometry** — Use srcset/sizes or picture when beneficial; reserve dimensions/aspect ratios and compare loading evidence and visible layout shifts."
+          },
+          "outcomeIds": [
+            "APP17-O9"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1015",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hints for sizing"
+            ]
+          },
+          "purpose": "Try it yourself. Use local candidates and reload at two widths with cache disabled. Record the actual file and bytes in Network. Compare the position of the next line with and without dimensions under throttling. Restore normal settings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Responsive Images and Reserved Geometry** — Use srcset/sizes or picture when beneficial; reserve dimensions/aspect ratios and compare loading evidence and visible layout shifts."
+          },
+          "outcomeIds": [
+            "APP17-O9"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1016",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Image loading errors"
+            ]
+          },
+          "purpose": "Start here. Read the failure list. Predict the effect of renaming a local file while leaving its URL unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Failure and Resilience** — Verify missing/delayed media and unsupported formats retain text meaning, accessible layout and safe local privacy boundaries."
+          },
+          "outcomeIds": [
+            "APP17-O9",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1017",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The type attribute"
+            ]
+          },
+          "purpose": "Try it yourself. On paper skip a source with an unsupported type and trace the fallback image. Then break a local path and inspect the request and remaining text. Restore it. Do not assume a failed download retries every candidate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Failure and Resilience** — Verify missing/delayed media and unsupported formats retain text meaning, accessible layout and safe local privacy boundaries."
+          },
+          "outcomeIds": [
+            "APP17-O9",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS4"
+          ]
+        },
+        {
+          "resource": "R1018",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CSS fallback behavior"
+            ]
+          },
+          "purpose": "Start here. Keep a readable block layout first. Read what happens to declarations a browser cannot parse.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Progressive Enhancement and Compatibility** — Keep the baseline HTML usable without script; compare an optional CSS feature and fallback with disclosed browser-version or supplied compatibility evidence."
+          },
+          "outcomeIds": [
+            "APP17-O10",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R1019",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing for the support of a CSS property"
+            ]
+          },
+          "purpose": "Try it yourself. Put a grid enhancement inside a display: grid support test. Switch off the block and follow every link. Distinguish this simulation from testing a second browser and record the version you used.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Progressive Enhancement and Compatibility** — Keep the baseline HTML usable without script; compare an optional CSS feature and fallback with disclosed browser-version or supplied compatibility evidence."
+          },
+          "outcomeIds": [
+            "APP17-O10",
+            "APP17-O11"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R1020",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create logical sections in your stylesheet"
+            ]
+          },
+          "purpose": "Start here. Find two copies of the same spacing rule. Decide which section should own it and which differences are intentional.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**CSS Organization and Regression Checks** — Organize maintainable source, refactor repeated styling and verify that meaning, navigation, focus and responsiveness do not regress."
+          },
+          "outcomeIds": [
+            "APP17-O10"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        },
+        {
+          "resource": "R1020",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid overly-specific selectors"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the duplicate rules with one class. Compare computed spacing on both pages and repeat keyboard navigation at narrow width. Check an unrelated element for an accidental match.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**CSS Organization and Regression Checks** — Organize maintainable source, refactor repeated styling and verify that meaning, navigation, focus and responsiveness do not regress."
+          },
+          "outcomeIds": [
+            "APP17-O10"
+          ],
+          "assessmentIds": [
+            "APP17-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "One Integrated Static Site and Technical Defense",
+      "coverage": "partial",
+      "gap": "Use disposable examples for practice. Follow APP17-AS5 in the course for the clean run and defense in 10.5.",
+      "resources": [
+        {
+          "resource": "R1021",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First things first: planning"
+            ]
+          },
+          "purpose": "Start here. Read the planning questions. For a practice route guide, name the person looking for a fare and what they should be able to do on arrival.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Product and Reusable Evidence** — Define real audience, information tasks, three or more purposeful pages and observable acceptance criteria; plan APP17-AS1–AS5 around the same evolving site."
+          },
+          "outcomeIds": [
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R922",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Initial planning"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch three connected pages. Give one task a visible pass condition and a place to record the result once. Check the course for how earlier evidence carries forward.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Product and Reusable Evidence** — Define real audience, information tasks, three or more purposeful pages and observable acceptance criteria; plan APP17-AS1–AS5 around the same evolving site."
+          },
+          "outcomeIds": [
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R959",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use meaningful text labels"
+            ]
+          },
+          "purpose": "Start here. Read the label examples. Trace one path from a descriptive link through a figure to a group of practice controls.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Information Architecture and Safe Native Form** — Build linked semantic content, informative media and a nontransmitting form demonstration with explicit privacy and functional limits."
+          },
+          "outcomeIds": [
+            "APP17-O2",
+            "APP17-O3",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R972",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overall instructions"
+            ]
+          },
+          "purpose": "Try it yourself. Put a visible practice-only notice before the group. Try fictional entries and check that labels, guidance and a route back remain usable. Verify no transmission as in 3.5.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Information Architecture and Safe Native Form** — Build linked semantic content, informative media and a nontransmitting form demonstration with explicit privacy and functional limits."
+          },
+          "outcomeIds": [
+            "APP17-O2",
+            "APP17-O3",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R1020",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid overly-specific selectors"
+            ]
+          },
+          "purpose": "Start here. Review one shared card rule against two different pages. Identify a page-specific selector that unnecessarily ties it to one location.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Integrate and Refine Static Delivery** — Combine readable CSS, appropriate layout, responsive behavior and local assets in maintainable, script-free source."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O9",
+            "APP17-O10",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R1015",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Constrain your images"
+            ]
+          },
+          "purpose": "Try it yourself. Move the sample card to a narrow column. Check the image shape, wrapping and keyboard path before and after simplifying that selector. Record any changed behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Integrate and Refine Static Delivery** — Combine readable CSS, appropriate layout, responsive behavior and local assets in maintainable, script-free source."
+          },
+          "outcomeIds": [
+            "APP17-O7",
+            "APP17-O9",
+            "APP17-O10",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Make a reduced test case of the problem"
+            ]
+          },
+          "purpose": "Start here. Practise on a disposable copy. Lengthen a route label until a fault appears. Keep the smallest example that still fails. Save the unfamiliar assessment change for the actual review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Change and Negative Cases** — Apply a bounded unexpected content or styling change, diagnose a real failure, verify the correction and check previously accepted evidence without recreating earlier submissions."
+          },
+          "outcomeIds": [
+            "APP17-O11",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        },
+        {
+          "resource": "R922",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fixes/iteration"
+            ]
+          },
+          "purpose": "Try it yourself. Fix one cause. Repeat the failing case and one previously passing width. Update only the affected observation and link back to unchanged evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Change and Negative Cases** — Apply a bounded unexpected content or styling change, diagnose a real failure, verify the correction and check previously accepted evidence without recreating earlier submissions."
+          },
+          "outcomeIds": [
+            "APP17-O11",
+            "APP17-O12"
+          ],
+          "assessmentIds": [
+            "APP17-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

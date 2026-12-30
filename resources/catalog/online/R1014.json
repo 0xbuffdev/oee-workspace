@@ -1,0 +1,15 @@
+{
+  "id": "R1014",
+  "kind": "documentation",
+  "title": "MDN, Using responsive images in HTML",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Resolution switching: Different sizes”.",
+    "checkedOn": "2026-12-30"
+  }
+}

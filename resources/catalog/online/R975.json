@@ -1,0 +1,15 @@
+{
+  "id": "R975",
+  "kind": "documentation",
+  "title": "web.dev, Focus",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/learn/css/focus",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “How elements get focus”, “Styling focus”.",
+    "checkedOn": "2026-12-30"
+  }
+}

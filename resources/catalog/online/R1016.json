@@ -1,0 +1,15 @@
+{
+  "id": "R1016",
+  "kind": "documentation",
+  "title": "MDN, HTML image embed element",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Image loading errors”.",
+    "checkedOn": "2026-12-30"
+  }
+}

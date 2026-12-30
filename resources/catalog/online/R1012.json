@@ -1,0 +1,15 @@
+{
+  "id": "R1012",
+  "kind": "documentation",
+  "title": "MDN, Accessibility tooling and assistive technology",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/Tooling",
+    "notes": "Read the text and examples. Use your own files locally. Skip sign-in and online editors."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The public page includes “Auditing tools”.",
+    "checkedOn": "2026-12-30"
+  }
+}
