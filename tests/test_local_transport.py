@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS5", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS6", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys5_preview_keeps_tombstone_example_and_defense_separate(self):
+        self.assertIn('reading-review/SYS5"', self.get("course/SYS5")[2])
+        self.assertIn("LevelDB 1.23", self.get("reading-review/SYS5")[2])
+        page = self.get("reading-review/SYS5/6/4")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS5/6/4"', page)
+        self.assertLess(page.index("A=red at 3"), page.index("a reader at 5"))
+        self.assertLess(page.index("a reader at 5"), page.index("deeper-level check"))
+        self.assertNotIn("A=red at 3", self.get("reading-review/SYS5/6/5")[2])
+        for lesson in (2, 3, 5):
+            status, _, page = self.get(f"reading-review/SYS5/10/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertIn("Open reading:", self.get("reading-review/SYS5/10/4")[2])
+        self.assertEqual(self.get("readings/SYS5")[0], 404)
 
     def test_sys4_preview_distinguishes_quota_from_would_block(self):
         def snapshot():

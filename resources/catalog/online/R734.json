@@ -1,0 +1,15 @@
+{
+  "id": "R734",
+  "kind": "course-material",
+  "title": "Mini-LSM, Multi-Version Concurrency Control overview",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week3-overview.html",
+    "notes": "Use the guarantee table and small self-checks only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes a stable snapshot from atomicity and isolation between writers.",
+    "checkedOn": "2026-12-30"
+  }
+}

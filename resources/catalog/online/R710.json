@@ -1,0 +1,15 @@
+{
+  "id": "R710",
+  "kind": "documentation",
+  "title": "Rust standard library, BTreeMap",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/collections/struct.BTreeMap.html",
+    "notes": "Read the examples on the page. No additional crate required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Ordered iteration and replacement provide a small reference model.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R727",
+  "kind": "course-material",
+  "title": "Mini-LSM, Compaction Implementation",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week2-01-compaction.html",
+    "notes": "Trace the example inputs. No simulator required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes merging overlapping sorted files while new writes arrive.",
+    "checkedOn": "2026-12-30"
+  }
+}

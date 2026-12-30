@@ -1,0 +1,15 @@
+{
+  "id": "R729",
+  "kind": "course-material",
+  "title": "Mini-LSM, Write-Ahead Log",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week2-06-wal.html",
+    "notes": "Read the numbered rules and restart example. Skip setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Pairs a log with the memory table it protects until a durable flush.",
+    "checkedOn": "2026-12-30"
+  }
+}

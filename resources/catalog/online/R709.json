@@ -1,0 +1,15 @@
+{
+  "id": "R709",
+  "kind": "documentation",
+  "title": "LevelDB 1.23, DBImpl source",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/google/leveldb/blob/99b3c03b3284f5886f9ef9a4ef703d57373e61be/db/db_impl.cc",
+    "notes": "Large C++ file. Search for the named expression. Trace only the indicated branch."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how one engine handles sync uncertainty and protects old versions.",
+    "checkedOn": "2026-12-30"
+  }
+}

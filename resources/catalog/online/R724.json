@@ -1,0 +1,15 @@
+{
+  "id": "R724",
+  "kind": "course-material",
+  "title": "Mini-LSM, Read Path",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-05-read-path.html",
+    "notes": "Follow the scan and point lookup on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Compares merging memory and file iterators with a single lookup.",
+    "checkedOn": "2026-12-30"
+  }
+}

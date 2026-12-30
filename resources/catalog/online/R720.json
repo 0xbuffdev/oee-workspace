@@ -1,0 +1,15 @@
+{
+  "id": "R720",
+  "kind": "course-material",
+  "title": "Mini-LSM, Memtable",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-01-memtable.html",
+    "notes": "Trace the examples on paper. Empty values encode deletion in this exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how newer memory entries mask earlier ones.",
+    "checkedOn": "2026-12-30"
+  }
+}

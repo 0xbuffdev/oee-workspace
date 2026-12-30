@@ -1,0 +1,3264 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "220f34f7e9bbc055e871814effa9b4ca6d0e594be30d44143fe4b199a1626dd4",
+    "specification": "v0.2.0",
+    "course": "SYS5",
+    "path": "curriculum/SYS/SYS5.md"
+  },
+  "notes": "Optional SYS5 readings for #91. Use bounded paper histories and private fixtures. The course supplies integration in 10.2 and 10.3 and the independent defense in 10.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Storage Contracts, Crash Models and Observable Guarantees",
+      "coverage": "partial",
+      "gap": "Assume a durable log name and an ordered prefix for the first histories. Specify what a successful sync covers.",
+      "resources": [
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reads And Writes through the first paragraph of Atomic Updates"
+            ]
+          },
+          "purpose": "Start here. Draw two columns for keys and values. Start with A holding 7. Copy 7 to B, then stop before deleting A. Both keys now hold 7. A lock can keep another writer out while the copy runs. What would make the whole move survive a restart as one change?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From prerequisite APIs to a public persistent-state model** — Build from SYS2's owned files/checked byte I/O and SYS3's concurrent invariants without retesting either. Define byte-key `get`, `put`, `delete` and ordered `scan` semantics, bounded inputs and a sequential reference map; exhibit a case where individually correct writes and race-free code nevertheless violate post-restart state."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R710",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ordered iteration and Examples"
+            ]
+          },
+          "purpose": "Try it yourself. On a fresh sheet put B=2, A=1, replace B with 3 and scan from A up to but excluding C. Expect A=1 then B=3. Delete A and repeat. Only B=3 remains. Keep this sheet independent of your file parser.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From prerequisite APIs to a public persistent-state model** — Build from SYS2's owned files/checked byte I/O and SYS3's concurrent invariants without retesting either. Define byte-key `get`, `put`, `delete` and ordered `scan` semantics, bounded inputs and a sequential reference map; exhibit a case where individually correct writes and race-free code nevertheless violate post-restart state."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Synchronous Writes, first example"
+            ]
+          },
+          "purpose": "Start here. Write down when the engine receives a change, appends it and asks the system to persist it. A successful sync under the stated storage assumptions lets the engine rely on the bytes after restart. Publishing lets readers see them. Sending a reply is another event.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Visibility, acknowledgment and persistence** — Separate receipt, append, memory publication, successful sync, client acknowledgment and recovery after restart. Show a legal failure trace where an unacknowledged write survives and why the protocol must not promise it disappears."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrying and the potential for undesirable side effects"
+            ]
+          },
+          "purpose": "See it work. Replace the remote request with a local put. The log sync succeeds and the new value becomes visible. Stop before the reply arrives. The caller has no result, yet recovery must include that change under this model. A timeout alone cannot tell you which step ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Visibility, acknowledgment and persistence** — Separate receipt, append, memory publication, successful sync, client acknowledgment and recovery after restart. Show a legal failure trace where an unacknowledged write survives and why the protocol must not promise it disappears."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 2, Hardware Assumptions"
+            ]
+          },
+          "purpose": "Start here. Separate bytes in a program buffer from bytes the kernel has accepted. Stopping the program can leave the kernel running. A power cut can lose unsynced kernel state too. List what each event removes before predicting a restart. Skip SQLite’s journal algorithm.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Crash classes, recovery prefixes and acknowledgment uncertainty** — Distinguish process termination, injected short write, kernel crash, power loss and corruption under named fault assumptions. Derive legal recovered operation prefixes when a sync succeeds but the response is lost, requiring all acknowledged durable writes while allowing some unacknowledged writes to survive; do not treat a process-kill fixture as a physical power-loss experiment."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R711",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening discussion of the risk window"
+            ]
+          },
+          "purpose": "Try it yourself. Assume ordered complete records, a durable log name and no corruption. Write 1 is durable and acknowledged. Write 2 was appended without a reply. Before its sync, allow prefixes ending at 1 or 2. After successful sync of 2, cross out 1 even if no reply arrived.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Crash classes, recovery prefixes and acknowledgment uncertainty** — Distinguish process termination, injected short write, kernel crash, power loss and corruption under named fault assumptions. Derive legal recovered operation prefixes when a sync succeeds but the response is lost, requiring all acknowledged durable writes while allowing some unacknowledged writes to survive; do not treat a process-kill fixture as a physical power-loss experiment."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R711",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First three paragraphs on synchronous and asynchronous commit"
+            ]
+          },
+          "purpose": "Start here. Draw one line for a success reply and another for the sync that covers it. In the weaker mode the reply may come first. Shade the interval during which a machine failure could lose a reported success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Durable and weaker explicit modes** — Compare a selected durable-acknowledgment mode with an optional batch/no-sync mode. Explain which acknowledged writes are expected after restart *under the declared filesystem/device assumptions* and why the modes must not share a durability claim."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Synchronous Writes, hybrid scheme"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine syncing every third write in one ordered log. After the first sync succeeds, accept a fourth write without syncing. Under the weaker policy, losing only the fourth after power loss can be legal. Which replies would you delay to offer durable success for all four?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Durable and weaker explicit modes** — Compare a selected durable-acknowledgment mode with an optional batch/no-sync mode. Explain which acknowledged writes are expected after restart *under the declared filesystem/device assumptions* and why the modes must not share a durability claim."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Atomic Updates, WriteBatch example"
+            ]
+          },
+          "purpose": "Start here. Return to the interrupted move. Group deletion of A and insertion of B as one edit. If A and B are distinct, the complete change leaves only B. The earlier read still sits outside that group. Identify what a second writer could change after the read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Atomicity and consistency scope** — Define single-operation atomic update, ordered single-writer semantics and optional atomic batch as separate contracts; do not imply SQL transactions, multi-key isolation or distributed consensus merely because a WAL exists."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R734",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separate the Guarantees"
+            ]
+          },
+          "purpose": "Try it yourself. Give a single writer two independent puts. A reader between them can see only the first change. Compare with publishing both together. Which promise rules out that intermediate view? Neither arrangement by itself protects an earlier read from later changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Atomicity and consistency scope** — Define single-operation atomic update, ordered single-writer semantics and optional atomic batch as separate contracts; do not imply SQL transactions, multi-key isolation or distributed consensus merely because a WAL exists."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Start here. Invent a private fixture under a fresh temporary directory. Allow two files of at most 64 bytes each. Log stage, synthetic sequence and error category. Remove raw keys, values and full paths. List what a copy of the files could still reveal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Threat, privacy and test isolation** — Bound learner-owned fixture directories, file sizes, keys and logs; distinguish accidental checksum-detected corruption from malicious tampering, encryption, authorization and secure erasure. Never fault-inject against a real user database."
+          },
+          "outcomeIds": [
+            "SYS5-O13"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R715",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "crc32, return value and warning"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose the file and its error check are both writable. Could the check establish who made a change? No. Separate accidental damage detection from permissions, confidentiality and what remains in backups after a delete.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Threat, privacy and test isolation** — Bound learner-owned fixture directories, file sizes, keys and logs; distinguish accidental checksum-detected corruption from malicious tampering, encryption, authorization and secure erasure. Never fault-inject against a real user database."
+          },
+          "outcomeIds": [
+            "SYS5-O13"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Binary Record Formats, Checked Parsing and Integrity",
+      "coverage": "partial",
+      "gap": "The example checksum and four-byte header are practice fields. Keep empty values distinct from deletes in your own grammar.",
+      "resources": [
+        {
+          "resource": "R714",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3 header table through 1.3.3"
+            ]
+          },
+          "purpose": "Start here. Find the bytes that identify the file family and the separate bytes that describe compatibility. For a toy file keep the same magic bytes but change version 1 to 2. If 2 changes length widths, a version 1 reader would start the key at the wrong offset. Reject before parsing the body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned disk grammar and incompatible-format policy** — Specify magic, type, sequence, key/value lengths, checksum coverage, endianness and maximum file/record sizes before encoding. Define an explicit reject or migration rule for an unsupported version, and provide a counterexample where accepting an unknown layout based only on its magic corrupts interpretation."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R708",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Record fields before the trailer rules"
+            ]
+          },
+          "purpose": "See it work. Count four checksum bytes, two length bytes and one type byte. Length bytes 02 00 mean two in little-endian order. This fragment needs nine bytes in all. Decide separately where your file version, operation identity and limits belong.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned disk grammar and incompatible-format policy** — Specify magic, type, sequence, key/value lengths, checksum coverage, endianness and maximum file/record sizes before encoding. Define an explicit reject or migration rule for an unsupported version, and provide a counterexample where accepting an unknown layout based only on its magic corrupts interpretation."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, both examples"
+            ]
+          },
+          "purpose": "Start here. Treat the current offset as the first unread byte. With only 16 bytes available, offset 12 plus length 5 gives 17. The sum fits in a machine word but exceeds the file. Check the sum and the file boundary before slicing or allocating.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Checked record arithmetic** — Use try_from and checked_add to verify offsets, length headers and file sizes before allocation or slicing; derive a corrupted maximum-length fixture that a naïve unchecked parser would mishandle."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R568",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Generic Implementations, narrowing an integer"
+            ]
+          },
+          "purpose": "See it work. A stored length of 256 cannot fit in an unsigned byte. A narrowing cast can turn it into zero. Compare the reported conversion failure with that misleading empty field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Checked record arithmetic** — Use try_from and checked_add to verify offsets, length headers and file sizes before allocation or slicing; derive a corrupted maximum-length fixture that a naïve unchecked parser would mishandle."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R722",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Block Builder, entry offsets and count"
+            ]
+          },
+          "purpose": "Try it yourself. Reserve bytes 14 and 15 of a 16-byte practice block for its count. Try an entry at 12 with length 3. It overlaps metadata even though it fits the file. Now add 3 to the largest machine offset minus one. Reject this sum before any range comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Checked record arithmetic** — Use try_from and checked_add to verify offsets, length headers and file sizes before allocation or slicing; derive a corrupted maximum-length fixture that a naïve unchecked parser would mishandle."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R720",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, deletion representation"
+            ]
+          },
+          "purpose": "Start here. Mini-LSM uses an empty value as its delete marker. Write two requests for A, first storing an empty value and then deleting the key. Under that convention they look alike. Give each operation a distinct tag so a lookup can distinguish present and empty from absent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Record types, monotonic identities and tombstone semantics** — Distinguish put, delete tombstone, empty value, optional control record and duplicate sequence/operation IDs in a canonical byte contract. State which replay duplicates are idempotent, which conflicting same-sequence record must be refused, and why a tombstone must not be decoded as an absent record."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same client request ID, different intent"
+            ]
+          },
+          "purpose": "Try it yourself. Use sequence 8 for a put and replay its identical bytes. Under a deduplicating policy expect one effect. Now reuse 8 for a delete. Stop on conflicting content even when both records pass their checksums.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Record types, monotonic identities and tombstone semantics** — Distinguish put, delete tombstone, empty value, optional control record and duplicate sequence/operation IDs in a canonical byte contract. State which replay duplicates are idempotent, which conflicting same-sequence record must be refused, and why a tombstone must not be decoded as an absent record."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 4, WAL Checksum"
+            ]
+          },
+          "purpose": "Start here. Draw a box around the stored lengths, key and value in the example. Feed the bytes in file order, stopping before the checksum field. Mark which additional fields your own format must protect, including its operation tag.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Checksums and covered regions** — Define which header/payload bytes contribute to an accidental-error checksum, where the checksum is stored and what a mismatch means. Explain CRC collision limits and why it neither authenticates records nor protects against a malicious editor."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R708",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Log header, checksum comment"
+            ]
+          },
+          "purpose": "See it work. Compare LevelDB’s type and data coverage with the preceding layout. The length is outside this checksum. A decoder still needs an independent bound on length before locating the end of a record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Checksums and covered regions** — Define which header/payload bytes contribute to an accidental-error checksum, where the checksum is stored and what a mismatch means. Explain CRC collision limits and why it neither authenticates records nor protects against a malicious editor."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R715",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "crc32, incremental input and warning"
+            ]
+          },
+          "purpose": "Reference. Check why processing two adjacent slices in order can agree with processing their concatenation. A 32-bit result has finitely many possible values, so different long messages can share a result. Never use it to establish authorship.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Checksums and covered regions** — Define which header/payload bytes contribute to an accidental-error checksum, where the checksum is stored and what a mismatch means. Explain CRC collision limits and why it neither authenticates records nor protects against a malicious editor."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint, truncated fields"
+            ]
+          },
+          "purpose": "Start here. Give a record four header bytes, two payload bytes and four check bytes. With zero bytes left at a known boundary there is no next record. Two bytes leave an incomplete header. Five leave an incomplete body. All ten with a wrong check are a complete corrupt record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Header and body truncation states** — Classify EOF at a record boundary, truncated header, truncated body and a checksum-failed *complete* record separately; prescribe a conservative parser/recovery action rather than skipping arbitrary bytes to find magic."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.2 Malformed Database Files and 4.3 Boundary Value Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Try cuts after bytes 4, 6 and 9. The last two lack some or all check bytes. At 10, change a payload byte. Refuse a failed check even at the end. Only consider removing an incomplete final suffix when the stated fault model rules out damage to a promised write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Header and body truncation states** — Classify EOF at a record boundary, truncated header, truncated body and a checksum-failed *complete* record separately; prescribe a conservative parser/recovery action rather than skipping arbitrary bytes to find magic."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R716",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pages with Variable Length Records"
+            ]
+          },
+          "purpose": "Start here. Draw a page with records growing from one end and a directory of slots at the other. A slot records where to find one record. Move a record to fill a hole and update its slot. Which identifier can a reader keep using?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pages and block-layout comparison** — Model fixed-size pages, slotted-page offsets and sequential-log records to compare update locality, fragmentation and storage overhead without requiring a production page manager or raw direct I/O."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R722",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, two entry offset example"
+            ]
+          },
+          "purpose": "Try it yourself. In a 32-byte toy block reserve two bytes for a count and two per offset. Two entries of 12 and 10 bytes use 28 bytes in all. A third four-byte entry also needs an offset. It will not fit. Compare appending it to a new log block.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pages and block-layout comparison** — Model fixed-size pages, slotted-page offsets and sequential-log records to compare update locality, fragmentation and storage overhead without requiring a production page manager or raw direct I/O."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test-first programming, first example"
+            ]
+          },
+          "purpose": "Start here. Before writing an encoder, fix a practice header of four one-byte fields in order. Use version 1, put tag 1, key length 1 and value length 1. Append ASCII A and B. The six protected hex bytes should be 01 01 01 01 41 42.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent golden byte oracles** — Hand-derive exact bytes and checksum inputs for normal put/delete, empty value, maximum allowed length, invalid checksum, overflow, early EOF and unknown-version cases. Compare implementation output to independent fixtures."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R715",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "crc32, initial value 0"
+            ]
+          },
+          "purpose": "See it work. For those six bytes the standard zlib CRC-32 is 8f30081c. Store it high byte first for this exercise. Keep this expected result outside the encoder. Changing a length or switching the checksum variant changes the fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent golden byte oracles** — Hand-derive exact bytes and checksum inputs for normal put/delete, empty value, maximum allowed length, invalid checksum, overflow, early EOF and unknown-version cases. Compare implementation output to independent fixtures."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Correctness and Corruption, encoded byte order"
+            ]
+          },
+          "purpose": "Try it yourself. Use tag 2 for delete. Predict the protected bytes for putting an empty value at A and for deleting A. Expect 01 01 01 00 41 and 01 02 01 00 41. Try unknown tag 3 and a length over your cap. Reject both even with a matching check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent golden byte oracles** — Hand-derive exact bytes and checksum inputs for normal put/delete, empty value, maximum allowed length, invalid checksum, overflow, early EOF and unknown-version cases. Compare implementation output to independent fixtures."
+          },
+          "outcomeIds": [
+            "SYS5-O2"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "File Synchronization, Directory Metadata and Publication Ordering",
+      "coverage": "partial",
+      "gap": "Use a private directory and name the Linux filesystem assumptions. Model power loss separately from process exit.",
+      "resources": [
+        {
+          "resource": "R580",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening description and warning about drop"
+            ]
+          },
+          "purpose": "Start here. Follow a small write into the Rust buffer. An explicit flush forwards pending bytes to the underlying writer and can report failure. Dropping the buffer can hide that error. Stop if the flush fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User buffers, handles and fallible persistence completion** — Trace BufWriter::flush, file writes, File::sync_all/sync_data, ordinary Drop and opened handles to the actual userspace/kernel boundary without reteaching SYS2 APIs. Distinguish errors that must be observed explicitly, kernel writeback and durability guarantees a destructor or a successful partial write cannot establish."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sync_all and sync_data"
+            ]
+          },
+          "purpose": "See it work. Now put a File under that buffer. After a successful flush, request the required file sync and inspect the result. Compare which metadata sync_data may omit. Neither call drains bytes still held in an outer Rust buffer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User buffers, handles and fallible persistence completion** — Trace BufWriter::flush, file writes, File::sync_all/sync_data, ordinary Drop and opened handles to the actual userspace/kernel boundary without reteaching SYS2 APIs. Distinguish errors that must be observed explicitly, kernel writeback and durability guarantees a destructor or a successful partial write cannot establish."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, parent directory paragraph"
+            ]
+          },
+          "purpose": "Reference. Locate the extra step needed when a new filename must survive. Keep the containing directory and the opened file on separate lines in your trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User buffers, handles and fallible persistence completion** — Trace BufWriter::flush, file writes, File::sync_all/sync_data, ordinary Drop and opened handles to the actual userspace/kernel boundary without reteaching SYS2 APIs. Distinguish errors that must be observed explicitly, kernel writeback and durability guarantees a destructor or a successful partial write cannot establish."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "write and write_all, return values and errors"
+            ]
+          },
+          "purpose": "Start here. A writer accepts two of five bytes. A manual loop advances by two and has three left. Retry Interrupted without moving the cursor. If a nonempty write returns zero, stop with an error instead of spinning.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Short I/O and persistent error handling** — Handle partial writes, Interrupted, disk-full and a failed sync before returning an acknowledgment; show why an I/O error may leave a partial physical/logical file and why retry may require recovery inspection."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R453",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE, ERRORS and NOTES on partial writes"
+            ]
+          },
+          "purpose": "See it work. Suppose the next call reports ENOSPC. The two earlier bytes may already be present. A helper that reports final failure need not report how far it got. Inspect the file through recovery before attempting another append.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Short I/O and persistent error handling** — Handle partial writes, Interrupted, disk-full and a failed sync before returning an acknowledgment; show why an I/O error may leave a partial physical/logical file and why retry may require recovery inspection."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R709",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DBImpl::Write, lines 1230 to 1247"
+            ]
+          },
+          "purpose": "Try it yourself. Follow sync_error after an apparently complete write. Cover the log with a card marked uncertain. Check which later writes the engine refuses. Keep the failed write out of the successful reply count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Short I/O and persistent error handling** — Handle partial writes, Interrupted, disk-full and a failed sync before returning an acknowledgment; show why an I/O error may leave a partial physical/logical file and why retry may require recovery inspection."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, replacement and open descriptors"
+            ]
+          },
+          "purpose": "Start here. In one private directory open old A, then replace its name with a completed temporary file. A fresh open sees the replacement. The original handle still reaches old A. Trace both before thinking about a restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rename visibility, directory identity and filesystem assumptions** — Analyze same-filesystem atomic namespace visibility, changing directory entries and stable open-file identity; separate it from persistence of directory metadata and platform-specific rename guarantees. Use collision-safe private temporary paths and reject cross-filesystem or unverified hostile-path publication assumptions."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How it works and fsync"
+            ]
+          },
+          "purpose": "Try it yourself. Place a unique temporary file beside its destination. Explain why this avoids a cross-filesystem rename. Add one step to persist the file content and another for the changed directory. Assume an owned directory with no competing path edits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rename visibility, directory identity and filesystem assumptions** — Analyze same-filesystem atomic namespace visibility, changing directory entries and stable open-file identity; separate it from persistence of directory metadata and platform-specific rename guarantees. Use collision-safe private temporary paths and reject cross-filesystem or unverified hostile-path publication assumptions."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 2, order of file and manifest writes"
+            ]
+          },
+          "purpose": "Start here. A manifest tells recovery which files count. Start with old generation G. Write a new segment, sync it, rename it in its directory and sync that directory. Only then let the next manifest name it. Keep G and its inputs available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**File-before-manifest publication and dependency ordering** — Derive the write-temp, complete-file-sync, rename, directory-sync and manifest-generation publication graph under an explicitly supported Linux filesystem model. Ensure a durable manifest never names an unsynced segment, old generations remain until the new one is authoritative, and show one crash state where a reversed dependency would lose acknowledged data."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "End-of-week self-check 2, Crash-Safe File Installation"
+            ]
+          },
+          "purpose": "See it work. Reverse two events on paper. Make the manifest durable while the new segment name is still volatile. A crash can leave a valid list pointing to a missing file. Check the answer criteria before marking any old input reclaimable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**File-before-manifest publication and dependency ordering** — Derive the write-temp, complete-file-sync, rename, directory-sync and manifest-generation publication graph under an explicitly supported Linux filesystem model. Ensure a durable manifest never names an unsynced segment, old generations remain until the new one is authoritative, and show one crash state where a reversed dependency would lose acknowledged data."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fsync, replacement sequence"
+            ]
+          },
+          "purpose": "Try it yourself. Switch from an appended manifest to a replacement file. Write and sync the new manifest privately, replace the authoritative name, then sync the parent. What if that final sync fails? Preserve both input sets and report uncertainty.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**File-before-manifest publication and dependency ordering** — Derive the write-temp, complete-file-sync, rename, directory-sync and manifest-generation publication graph under an explicitly supported Linux filesystem model. Ensure a durable manifest never names an unsynced segment, old generations remain until the new one is authoritative, and show one crash state where a reversed dependency would lose acknowledged data."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How it works through fsync"
+            ]
+          },
+          "purpose": "Start here. Draw one row after each of write, file sync, rename and directory sync. Assume a previously durable old name and a filesystem that recovers either old or new after an unsynced atomic replacement. Before rename only the old name is authoritative.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Crash-points in two-phase publication** — Trace failures before temporary file sync, after sync, after rename, before directory sync and after directory sync. Classify whether startup chooses the previous or next generation under explicit persistence assumptions."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint, crash after each event"
+            ]
+          },
+          "purpose": "Try it yourself. For a replacement manifest, stop just after rename. The new view is visible now, but either generation can return after the modeled crash. After successful parent sync require the new one. Compare with the chapter’s append-only manifest.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Crash-points in two-phase publication** — Trace failures before temporary file sync, after sync, after rename, before directory sync and after directory sync. Classify whether startup chooses the previous or next generation under explicit persistence assumptions."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hardware Assumptions, flush behavior"
+            ]
+          },
+          "purpose": "Start here. Underline every claim that relies on the operating system or the storage device honoring a flush. Mark any assumption you cannot check on a VM. Describe only the process-level behavior you can defend there.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Fail-safe conservative fallback** — When host filesystem/OS assumptions are not verifiable, refuse an unsupported durability level or document a narrower one; no mandatory raw block-device or privileged power-failure experiment."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ERRORS, EIO and ENOSPC"
+            ]
+          },
+          "purpose": "Try it yourself. A system accepts the write but the file sync fails. Withhold durable success, preserve recovery material and stop further mutation pending inspection. Would a successful read from cache settle the persistence question? It would not.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Fail-safe conservative fallback** — When host filesystem/OS assumptions are not verifiable, refuse an unsupported durability level or document a narrower one; no mandatory raw block-device or privileged power-failure experiment."
+          },
+          "outcomeIds": [
+            "SYS5-O3"
+          ],
+          "assessmentIds": [
+            "SYS5-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Write-Ahead Logging, Commit Decisions and Restart Replay",
+      "coverage": "partial",
+      "gap": "Preserve ambiguous effects and refuse corrupt complete records. Only a documented incomplete tail can qualify for removal.",
+      "resources": [
+        {
+          "resource": "R712",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening explanation of redo"
+            ]
+          },
+          "purpose": "Start here. Start with a file that represents changes through sequence 4. A write-ahead log, or WAL, records later changes before the file needs to be rewritten. After a restart, replay means applying the needed log entries again. Which record do you need first? For consecutive IDs, start at 5.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**WAL role, sequence identity and commit frontier** — Distinguish WAL-as-authoritative-append from WAL-protecting-memtable-and-segments, and publish record sequence/high-water/optional grouped-ack rules. Identify the durable-ack frontier and replay range, and explain why a complete but unacknowledged record beyond that frontier may still be recovered without falsely implying absence."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Before You Begin, numbered recovery rules"
+            ]
+          },
+          "purpose": "See it work. Treat the sorted file as a durable checkpoint through 4. With valid changes 5 and 6 in the log, replay both. If only 5 got a durable reply, the reply count alone cannot tell you where to stop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**WAL role, sequence identity and commit frontier** — Distinguish WAL-as-authoritative-append from WAL-protecting-memtable-and-segments, and publish record sequence/high-water/optional grouped-ack rules. Identify the durable-ack frontier and replay range, and explain why a complete but unacknowledged record beyond that frontier may still be recovered without falsely implying absence."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, buffered writes and sync"
+            ]
+          },
+          "purpose": "Start here. Write five events for sequence 6. Check the request, append a complete record, sync the existing log, publish the change, then send success. Draw a vertical cut before each event. Label the last value a reader can see and the value a restart must keep separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Single-writer commit pipeline and ambiguous response** — Trace validate → append full framed record → successful required sync → publish visible state → reply under a stated single-writer policy. Derive independent recovery oracles for failure before sync, after sync before response and after acknowledgment; distinguish the client's unknown result from an engine claim that a synced update disappeared."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R709",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DBImpl::Write, lines 1229 to 1247"
+            ]
+          },
+          "purpose": "See it work. Follow the successful path from AddRecord through optional Sync to InsertInto. Repeat with the sync option off. Identify the absent step before comparing the promises made by the two paths.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Single-writer commit pipeline and ambiguous response** — Trace validate → append full framed record → successful required sync → publish visible state → reply under a stated single-writer policy. Derive independent recovery oracles for failure before sync, after sync before response and after acknowledgment; distinguish the client's unknown result from an engine claim that a synced update disappeared."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrying and side effects, first lost response"
+            ]
+          },
+          "purpose": "Try it yourself. Assume sequence 5 already had durable success. Stop after 6 syncs and before its reply. Recovery through 5 alone would lose a required record. Move the cut before the sync and list both possible complete prefixes. Do not invent a second effect on retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Single-writer commit pipeline and ambiguous response** — Trace validate → append full framed record → successful required sync → publish visible state → reply under a stated single-writer policy. Derive independent recovery oracles for failure before sync, after sync before response and after acknowledgment; distinguish the client's unknown result from an engine claim that a synced update disappeared."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "write, partial progress and Interrupted"
+            ]
+          },
+          "purpose": "Start here. Use the ten-byte fixture from 2.5. Script three accepted bytes, Interrupted, two more accepted bytes and then a disk-full error. The append stopped at five bytes. Locate the last complete record before this one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Partial append and write failure** — Simulate short writes, no-space, interrupted transfers and a process stop between header and body bytes; ensure an incomplete tail is not treated as a complete committed operation."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing"
+            ]
+          },
+          "purpose": "Try it yourself. Fail just one call, then fail every call from the same position. Record whether cleanup itself needed a write. Neither run earns a durable reply. Simulate the errors in a writer adapter without filling a disk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Partial append and write failure** — Simulate short writes, no-space, interrupted transfers and a process stop between header and body bytes; ensure an incomplete tail is not treated as a complete committed operation."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 3, recovery from WALs"
+            ]
+          },
+          "purpose": "Start here. Start with a checkpoint through 5. Replay 6 putting A and 7 deleting it. Stop after applying 6 to memory. A fresh restart from the unchanged checkpoint still needs both entries. A must end deleted at 7.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Idempotent replay through repeated interruption** — Reconstruct latest key versions and tombstones from ordered WAL records plus a durable checkpoint high-water mark, refusing conflicted sequence IDs. Inject a second shutdown during replay or checkpoint cleanup and prove repeated clean reopens do not apply one accepted effect twice or retire evidence needed for acknowledged state."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same client request ID, different intent"
+            ]
+          },
+          "purpose": "Try it yourself. Add a second copy of 7. Accept an identical duplicate once under your stated policy. Change the second 7 to a put and require refusal. Reopen twice and compare sequence, value and marker, since a repeated put can hide duplicate work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Idempotent replay through repeated interruption** — Reconstruct latest key versions and tombstones from ordered WAL records plus a durable checkpoint high-water mark, refusing conflicted sequence IDs. Inject a second shutdown during replay or checkpoint cleanup and prove repeated clean reopens do not apply one accepted effect twice or retire evidence needed for acknowledged state."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 4 and Chapter Checkpoint"
+            ]
+          },
+          "purpose": "Start here. Draw two complete records and the beginning of a third. A missing suffix of the last record may match an interrupted append. A failed checksum in the first record invalidates the history needed to interpret the rest. Stop at the first failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tail damage versus internal corruption** — Allow a carefully specified incomplete **final tail** to be truncated/rejected based on policy, while treating checksum/structure corruption *inside an earlier required record* as an error requiring refusal or explicit repair—not silent resynchronization."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.2 Malformed Database Files"
+            ]
+          },
+          "purpose": "Try it yourself. Move the bad checksum to the last complete record. Refuse it there too. Now remove the last two bytes instead. Only consider removing that suffix under a rule that proves it is an incomplete final append outside the required prefix.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tail damage versus internal corruption** — Allow a carefully specified incomplete **final tail** to be truncated/rejected based on policy, while treating checksum/structure corruption *inside an earlier required record* as an error requiring refusal or explicit repair—not silent resynchronization."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R713",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Checkpointing and the first part of 2.2"
+            ]
+          },
+          "purpose": "Start here. Find where SQLite moves work from its WAL into the database file. Translate the idea to a sorted file covering sequences through 8. Your engine needs a durable way to find that file after restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Checkpoint state and WAL retirement** — Describe a checkpoint generation that durably captures records through a known sequence, ensuring referenced segments and manifest are published and synced before older WAL extents may be retired."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Before You Begin, NewMemtable and Flush example"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the old log beside a durable checkpoint through 8. A log with 7, 8 and 9 still contains a needed entry. Replay 9 and keep its only durable copy. When would a whole-file deletion be safe?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Checkpoint state and WAL retirement** — Describe a checkpoint generation that durably captures records through a known sequence, ensuring referenced segments and manifest are published and synced before older WAL extents may be retired."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing, failure counter"
+            ]
+          },
+          "purpose": "Start here. Replace the count of calls with named stop points. Record run ID, sequence, stage, call number and reported outcome. Place separate hooks before and after sync so the record shows whether it succeeded.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault hooks and publication trace ledger** — Install deterministic user-space hooks after append, sync, memtable publish, segment sync, manifest publish, directory sync and WAL retirement; log enough stage and sequence identity to reconstruct recovery decisions."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint"
+            ]
+          },
+          "purpose": "Try it yourself. Add entries for segment sync, directory sync, manifest replacement, parent sync and retirement. Move the stop one row at a time. At which row can a new reader rely on a durable replacement? Check the dependencies from 3.4.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Fault hooks and publication trace ledger** — Install deterministic user-space hooks after append, sync, memtable publish, segment sync, manifest publish, directory sync and WAL retirement; log enough stage and sequence identity to reconstruct recovery decisions."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.3 Crash Testing and 3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Start here. Identify what the test harness controls. Compare losing a simulated pending write, returning an error during recovery and stopping an owned process. Only the first directly chooses which pending bytes survive in its model.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Evidence versus physical crash guarantees** — Separate a simulated write tear, injected sync error and process termination from actual kernel crash or sudden power loss. Document why tests exercise algorithmic ordering and cannot establish every device/cache persistence behavior."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hardware Assumptions"
+            ]
+          },
+          "purpose": "Try it yourself. List two things a process stop leaves running, such as the kernel and a device cache. Label a passing run with the exact fault exercised. Which claims about loss of power remain untested?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Evidence versus physical crash guarantees** — Separate a simulated write tear, injected sync error and process termination from actual kernel crash or sudden power loss. Document why tests exercise algorithmic ordering and cannot establish every device/cache persistence behavior."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Memtables, B+Tree Comparison and Indexed Read Paths",
+      "coverage": "partial",
+      "gap": "The page sizes are invented. The second tree example adds rebalancing. Bloom filters remain optional.",
+      "resources": [
+        {
+          "resource": "R720",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1 through the deletion example"
+            ]
+          },
+          "purpose": "Start here. A memtable holds recent changes in memory. Track A=1, B=2 and a later delete of A. The marker for A still takes space. Use an explicit delete tag to keep empty values available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**In-memory memtable state** — Choose a bounded ordered map for the initial single-writer memtable, keeping latest version/tombstone per key and calculating size accounting for key/value plus container overhead."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R710",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, inserting and replacing entries"
+            ]
+          },
+          "purpose": "Try it yourself. Budget one byte per key, one per live value, eight for a sequence and one for a tag. One live entry and one deletion need 21 bytes before container costs. Add an explicit overhead allowance, then test admission against your cap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**In-memory memtable state** — Choose a bounded ordered map for the initial single-writer memtable, keeping latest version/tombstone per key and calculating size accounting for key/value plus container overhead."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R719",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "From Bitcask to Mini-LSM"
+            ]
+          },
+          "purpose": "Start here. Append C, A and a newer C at offsets 0, 10 and 20. A scan of the log discovers both versions of C. A hash directory can jump to 20. Which structure already knows that A comes before C?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**From append offsets to lookup** — Contrast scanning the full WAL, a hash index of current offsets and a sorted run with sparse index. Explain the effect of workload and key order on point lookup, ordered iteration and rebuild cost."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R707",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Index block, item 4"
+            ]
+          },
+          "purpose": "Try it yourself. Split a sorted run into blocks A through C and D through F. Keep the last key of each block as a separator. To find E, choose the first separator at least E. Check the second block for the actual key.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**From append offsets to lookup** — Contrast scanning the full WAL, a hash index of current offsets and a sorted run with sparse index. Explain the effect of workload and key order on point lookup, ordered iteration and rebuild cost."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R717",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Properties and Insertion, first leaf split"
+            ]
+          },
+          "purpose": "Start here. Use 64-byte teaching pages, a 16-byte header and 12 bytes per leaf entry. Four entries fit. Give the root room for five children. Follow one cold lookup through root and leaf, then insert 5 into the leaf 2, 4, 6, 8. Split it into [2, 4] and [5, 6, 8]. Copy 5 into the parent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**B+tree lookup, update paths and LSM trade-offs** — Under an explicit page size/fanout, hand-trace B+tree root-to-leaf lookup plus split/merge/rebalance for a small index, deriving page reads and rewritten nodes. Contrast with the log-structured read/write pattern without requiring a second executable B+tree engine or treating a toy calculation as a universal performance winner."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R718",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "PDF page 42, leaf redistribution and merge"
+            ]
+          },
+          "purpose": "See it work. Require two entries per nonroot leaf. Delete 2. Move 5 left to join 4 and change the parent separator to 6. Now delete 4. The right sibling holds only 6 and 8, so merge into 5, 6, 8 and remove the separator. A root with one child can shrink away.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**B+tree lookup, update paths and LSM trade-offs** — Under an explicit page size/fanout, hand-trace B+tree root-to-leaf lookup plus split/merge/rebalance for a small index, deriving page reads and rewritten nodes. Contrast with the log-structured read/write pattern without requiring a second executable B+tree engine or treating a toy calculation as a universal performance winner."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R719",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "From Bitcask to Mini-LSM, sorted runs"
+            ]
+          },
+          "purpose": "Try it yourself. Count two cold page reads for the original lookup. The split changes two leaves and their parent if the parent has room. Ignore allocation metadata. Compare with appending the same key and later rewriting an overlapping run. Which writes did you postpone?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**B+tree lookup, update paths and LSM trade-offs** — Under an explicit page size/fanout, hand-trace B+tree root-to-leaf lookup plus split/merge/rebalance for a small index, deriving page reads and rewritten nodes. Contrast with the log-structured read/write pattern without requiring a second executable B+tree engine or treating a toy calculation as a universal performance winner."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R719",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview of LSM, Write Path and Read Path"
+            ]
+          },
+          "purpose": "Start here. Follow a change from a mutable map to a frozen map and then an immutable sorted file. A sorted run is a sequence in key order. Draw two runs containing A and label which copy is newer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Log-structured merge organization** — Explain write buffer, immutable sorted-table files, generation/level metadata and the read path merging newer and older runs, without promising RocksDB's exact production compaction semantics."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sorted tables through Current"
+            ]
+          },
+          "purpose": "Try it yourself. Mark overlapping files in the youngest level and disjoint key ranges within a deeper level. How many files could hold A? Keep that count separate from how many a lookup actually opens before finding the newest answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Log-structured merge organization** — Explain write buffer, immutable sorted-table files, generation/level metadata and the read path merging newer and older runs, without promising RocksDB's exact production compaction semantics."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R723",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, block metadata and Task 2, seeking"
+            ]
+          },
+          "purpose": "Start here. Read the table from the end. Locate its metadata, select the candidate block for a key and only then search within that block. Mark the first byte reserved for metadata. A block must end no later than that byte.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Checked sparse index lookup** — Specify bounded SSTable block offsets, footer lengths and sparse key entries checked before dereferencing or allocating; reject an out-of-range corrupt index."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R707",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "BlockHandle and items 4 and 5"
+            ]
+          },
+          "purpose": "See it work. In a 100-byte teaching file, reserve bytes 80 through 99 for index and footer. Offset 64 with size 16 ends exactly at 80. Size 17 would read an index byte. Reject it even though byte 80 exists.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Checked sparse index lookup** — Specify bounded SSTable block offsets, footer lengths and sparse key entries checked before dereferencing or allocating; reject an out-of-range corrupt index."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, overflow example"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with an offset one below the machine maximum and size 8. Reject the overflow. Also test a file shorter than the footer before subtracting its size. Neither case should allocate a block.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Checked sparse index lookup** — Specify bounded SSTable block offsets, footer lengths and sparse key entries checked before dereferencing or allocating; reject an out-of-range corrupt index."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R726",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, seven-bit example"
+            ]
+          },
+          "purpose": "Start here. A Bloom filter remembers a few bit positions per inserted key. Follow e and g. One clear required bit gives a definite miss for that correctly built file. All required bits set still call for checking the key itself.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optional Bloom filters and membership limits** — Where a Bloom filter is used, calculate its memory/false-positive trade-off and explain why a reliable negative depends on correct version/segment coverage and a positive never proves membership. Compare the filter's predicted decisions with independently known keys in the same segment fixture; a Bloom filter implementation remains optional."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Filters, bits per key example"
+            ]
+          },
+          "purpose": "Try it yourself. Budget ten bits each for 80 keys. That is 100 bytes before metadata. If four of 100 known absent probes say maybe, the observed false-positive fraction is 4 percent. Repeat with a larger budget on paper. Never apply one file’s negative to another file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optional Bloom filters and membership limits** — Where a Bloom filter is used, calculate its memory/false-positive trade-off and explain why a reliable negative depends on correct version/segment coverage and a positive never proves membership. Compare the filter's predicted decisions with independently known keys in the same segment fixture; a Bloom filter implementation remains optional."
+          },
+          "outcomeIds": [
+            "SYS5-O5"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R721",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 2, ordering the merge iterator"
+            ]
+          },
+          "purpose": "Start here. Lay three sorted lists side by side. Repeatedly choose the smallest front key. For ties take the greatest visible sequence and advance every list showing that key. A winning deletion consumes the key without producing a row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Range scans and merge order** — Perform an ordered k-way merge across memtable and multiple immutable runs with duplicate keys, latest sequence wins and tombstones suppressing older values; specify range endpoints and output count limits."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R724",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 2, scan across memory and tables"
+            ]
+          },
+          "purpose": "See it work. Use memory B deleted at 6, a run A at 4 and C at 5, and an older run A at 1 and B at 2. Scan A up to D, excluding D. Expect A at 4 then C at 5. With a one-row limit stop after A.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Range scans and merge order** — Perform an ordered k-way merge across memtable and multiple immutable runs with duplicate keys, latest sequence wins and tombstones suppressing older values; specify range endpoints and output count limits."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading Amplification Numbers, question and answer criteria"
+            ]
+          },
+          "purpose": "Start here. For each ratio name the work counted and what you divide by. A 20-byte logical update causes 30 WAL bytes, 24 flush bytes and 46 compaction bytes. At the engine boundary that is 100 divided by 20, or five times the input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Read and write amplification accounting** — Calculate an illustrative point-read file count, scan work, bytes written and storage overhead for two workload mixes; identify cache and compression/size limitations rather than treating one LSM configuration as universal."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Compactions, overlapping input files"
+            ]
+          },
+          "purpose": "Try it yourself. Compare ten point misses probing three runs each with two scans touching the same three runs each. That gives 30 and six run visits. A scan can still read far more bytes. Add a byte count before ranking the workloads.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Read and write amplification accounting** — Calculate an illustrative point-read file count, scan work, bytes written and storage overhead for two workload mixes; identify cache and compression/size limitations rather than treating one LSM configuration as universal."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Immutable SSTables, Manifest Generations and Crash-Safe Compaction",
+      "coverage": "partial",
+      "gap": "Translate the append-only manifest example to generation replacement. Check both old readers and deeper files.",
+      "resources": [
+        {
+          "resource": "R725",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, Flush Memtable to SST"
+            ]
+          },
+          "purpose": "Start here. Freeze a map containing B then A. Emit A before B and check both keys against the frozen view. The file can be readable while recovery still depends on the WAL. Keep the log during construction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Sorted immutable segment and WAL-covered flush** — Create a sorted checked SSTable-like file with valid key order, block/footer layout and integrity checks, built from a frozen bounded memtable. Trace incomplete write, file sync and live publication, showing why the WAL still covers updates until a verified durable segment and manifest are authoritative."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tasks 2 and 3, block and metadata checks"
+            ]
+          },
+          "purpose": "Try it yourself. Give a block valid data but change its indexed offset. A payload check alone cannot protect the lookup. Verify the metadata and range separately before the file becomes eligible for publication.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Sorted immutable segment and WAL-covered flush** — Create a sorted checked SSTable-like file with valid key order, block/footer layout and integrity checks, built from a frozen bounded memtable. Trace incomplete write, file sync and live publication, showing why the WAL still covers updates until a verified durable segment and manifest are authoritative."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Manifest and Current"
+            ]
+          },
+          "purpose": "Start here. Find the file naming the current manifest. List the live segment IDs, their order and the highest sequence fully covered in your own generation. A directory listing cannot tell you which generation committed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Authoritative manifest generations and atomic replacement** — Define versioned checksummed manifest contents, active segment IDs, order and covered sequence high-water mark. Derive next-generation temp-write/sync/rename/parent-directory-sync publication under named filesystem assumptions; identify why a renamed but unsynced directory entry is not a universally durable commit."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 2, synchronize the directory"
+            ]
+          },
+          "purpose": "See it work. The chapter appends a record. For a replacement design, first make segment contents and names durable. Then sync a checked temporary generation, rename it to the authoritative name and sync the parent. Keep the old inputs until the switch is durable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Authoritative manifest generations and atomic replacement** — Define versioned checksummed manifest contents, active segment IDs, order and covered sequence high-water mark. Derive next-generation temp-write/sync/rename/parent-directory-sync publication under named filesystem assumptions; identify why a renamed but unsynced directory entry is not a universally durable commit."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 5, Manifest Checksum"
+            ]
+          },
+          "purpose": "Try it yourself. Change a digit in the covered sequence without changing the check. Refuse the damaged manifest. If the check passes but a required segment is missing, refuse that state too. An older list may omit promised writes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Authoritative manifest generations and atomic replacement** — Define versioned checksummed manifest contents, active segment IDs, order and covered sequence high-water mark. Derive next-generation temp-write/sync/rename/parent-directory-sync publication under named filesystem assumptions; identify why a renamed but unsynced directory entry is not a universally durable commit."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 4, Recover from the State"
+            ]
+          },
+          "purpose": "Start here. Start at the authoritative metadata and reconstruct the live IDs before opening tables. Suppose it names 2 and 5 while the directory holds 2, 5 and 8. An extra file with a higher number does not win by age.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Startup selection and orphan cleanup** — Choose the valid published generation deterministically after crash; ignore or quarantine unreferenced temporary/new files and distinguish safe garbage collection from deleting still-live segments."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Recovery and Garbage collection of files"
+            ]
+          },
+          "purpose": "Try it yourself. Mark 8 as a possible orphan. Check for an in-progress job, another retained generation and pinned readers before removing anything. Now remove required file 5 on paper. Stop recovery instead of silently substituting 8.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Startup selection and orphan cleanup** — Choose the valid published generation deterministically after crash; ignore or quarantine unreferenced temporary/new files and distinguish safe garbage collection from deleting still-live segments."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sorted tables, first paragraph on deletion markers"
+            ]
+          },
+          "purpose": "Start here. A delete marker is called a tombstone. A deeper file holds A=red at 3. A newer file deletes A at 8. Search newest first and stop on that marker. Now compact only the newer file and throw away the marker. The next lookup reaches red again. Keep the marker while that older value can surface.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Version-aware compaction, tombstones and resurrection prevention** — Merge sorted runs with latest-sequence-wins for point lookups/scans and explicitly retain values needed by active snapshots or deeper overlapping runs. Hand-derive a delete whose tombstone removal resurrects an older value; permit drop only when the relevant older-version and reader retention horizons are proven safe."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R731",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Before You Begin, retention rules"
+            ]
+          },
+          "purpose": "See it work. Add a reader at 5. It must still see red while a current reader sees absence. Even when both files are merged, check whether the old reader still needs a version. A reader can also pin a separate old generation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Version-aware compaction, tombstones and resurrection prevention** — Merge sorted runs with latest-sequence-wins for point lookups/scans and explicitly retain values needed by active snapshots or deeper overlapping runs. Hand-derive a delete whose tombstone removal resurrects an older value; permit drop only when the relevant older-version and reader retention horizons are proven safe."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R709",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DoCompactionWork, lines 961 to 974"
+            ]
+          },
+          "purpose": "Try it yourself. Locate the deletion branch. Mark the oldest snapshot test and the deeper-level check separately. Release the reader while leaving the deeper file untouched. Which check still prevents dropping the marker?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Version-aware compaction, tombstones and resurrection prevention** — Merge sorted runs with latest-sequence-wins for point lookups/scans and explicitly retain values needed by active snapshots or deeper overlapping runs. Hand-derive a delete whose tombstone removal resurrects an older value; permit drop only when the relevant older-version and reader retention horizons are proven safe."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Space Amplification"
+            ]
+          },
+          "purpose": "Start here. Keep old inputs in the count until replacement is safe. With 60 MiB live, a 35 MiB output, 1 MiB for metadata and 8 MiB for incoming writes, reserve 104 MiB at peak. A 100 MiB budget cannot admit this merge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Peak disk and temporary-space constraints** — Budget input and output files, temporary manifest, source retention and concurrent writes so compaction may refuse or pause safely when free-space budget is exhausted without deleting the last recoverable copy."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R727",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, output and input files"
+            ]
+          },
+          "purpose": "Try it yourself. Pause the merge or choose a smaller job. If output falls to 28 MiB with the other numbers unchanged, the estimate becomes 97 MiB. List additional costs such as pinned files before treating three spare MiB as sufficient.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Peak disk and temporary-space constraints** — Budget input and output files, temporary manifest, source retention and concurrent writes so compaction may refuse or pause safely when free-space budget is exhausted without deleting the last recoverable copy."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint, interruption during compaction"
+            ]
+          },
+          "purpose": "Start here. Draw old inputs P and Q and proposed output R. Stop after R is written, then after its name is durable. In both cases the unchanged authoritative list still selects P and Q. Verify the same key and delete marker on both paths.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Interruption before and after publication** — Inject failure during output file construction, sync, manifest write, rename, directory sync and old-file reclaim; reopen and verify active keys and tombstones against independent expected generations."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Crash-Safe File Installation, answer criteria"
+            ]
+          },
+          "purpose": "Try it yourself. Move the cut to just after replacement of the manifest, then after its parent sync. Under the two-generation model allow either valid list at the first cut and only the new list at the second. Never mix R with a subset of its inputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Interruption before and after publication** — Inject failure during output file construction, sync, manifest write, rename, directory sync and old-file reclaim; reopen and verify active keys and tombstones against independent expected generations."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R641",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening description, cloning and dropping an Arc"
+            ]
+          },
+          "purpose": "Start here. Hand a reader a shared handle to an immutable file list. Replace the engine’s handle. The reader still owns a reference to the old list. Dropping the last handle releases memory. Your file cleanup policy must separately respect durability.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Reader generations and safe reclamation** — Keep immutable segment generations pinned until readers release them; schedule deferred unlink only after durable new manifest and absence of consumers needing older files."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R731",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Before You Begin, reader counts and scan lifetime"
+            ]
+          },
+          "purpose": "Try it yourself. Two scans pin generation 3. Publish and persist generation 4. Close one scan. One pin remains. Drop the second and check for other owners or recovery dependencies before scheduling removal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Reader generations and safe reclamation** — Keep immutable segment generations pinned until readers release them; schedule deferred unlink only after durable new manifest and absence of consumers needing older files."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Before You Begin, durable Flush with a leftover log"
+            ]
+          },
+          "purpose": "Start here. A manifest covers all updates through 12. The old WAL contains 10 through 12. Confirm the segment and its metadata are durable before ignoring this redundant log during restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**WAL checkpoint truncation order** — Link compacted sequence coverage, durable segment/manifest publication and WAL retirement, verifying that replay never assumes a missing checkpoint record and that old WAL is not removed prematurely."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R713",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Checkpointing and 2.2 Concurrency"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the reason a SQLite reader can delay recycling. Now extend the toy WAL through 13 with no other copy of 13. Which file must remain even after the final reader leaves? Keep the log carrying 13.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**WAL checkpoint truncation order** — Link compacted sequence coverage, durable segment/manifest publication and WAL retirement, verifying that replay never assumes a missing checkpoint record and that old WAL is not removed prematurely."
+          },
+          "outcomeIds": [
+            "SYS5-O6"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Snapshot Visibility, Concurrency Control and Resource Policies",
+      "coverage": "partial",
+      "gap": "Name the writer and the lifetime of each view. A lock within one process leaves other processes outside its scope.",
+      "resources": [
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concurrency"
+            ]
+          },
+          "purpose": "Start here. Separate threads sharing a database object from independent processes opening the same directory. Choose one mutating owner. Draw two readers that take a stable view from that owner. Mark a second process as unsupported unless you have a separate exclusion protocol.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Explicit single-writer architecture** — Specify a single mutating writer and multiple readers using SYS3's Rust synchronization competencies; say how other process instances are excluded or unsupported rather than silently asserting inter-process lock correctness."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R643",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening description, readers and writer"
+            ]
+          },
+          "purpose": "Try it yourself. Trace two simultaneous read guards and a waiting writer. Both guards must leave before the writer takes exclusive access. Which fact would prove that another process obeys this Rust lock? The lock alone supplies no such evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Explicit single-writer architecture** — Specify a single mutating writer and multiple readers using SYS3's Rust synchronization competencies; say how other process instances are excluded or unsupported rather than silently asserting inter-process lock correctness."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R734",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separate the Guarantees"
+            ]
+          },
+          "purpose": "Start here. Mark the instant a complete new view replaces an old one. Under a sync-before-publication policy, a read that finishes before that switch sees the old view even if the log is already durable. A new read starting after publication sees the new one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Commit visibility and read ordering** — Define an operation's linearization/visibility point relative to the synced WAL and in-memory state; demonstrate how a concurrent get can see a complete old or new version, not a partial multi-step mutation."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R643",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, read and write scopes"
+            ]
+          },
+          "purpose": "Try it yourself. Use a single protected pair of value and sequence. Switch from red at 2 to blue at 3. Copy both under one guard. Cross out red at 3 and blue at 2. Explain how two separate guard acquisitions could admit a mixed pair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Commit visibility and read ordering** — Define an operation's linearization/visibility point relative to the synced WAL and in-memory state; demonstrate how a concurrent get can see a complete old or new version, not a partial multi-step mutation."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R734",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Self-check 1, Snapshot Visibility and Tombstones"
+            ]
+          },
+          "purpose": "Start here. A snapshot fixes a read sequence for the whole scan. Skip changes beyond that sequence and stop at the first visible version of each key. Try the four reads in the example before opening the answer criteria.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Snapshot sequence, pinned generations and tombstone retention** — Define a snapshot's sequence/visibility point and pin immutable segments plus in-memory versions for its full lifetime, including scans during concurrent compaction. Prove which tombstones and old values remain necessary until the oldest relevant reader releases its reference, then identify a premature-reclaim counterexample."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R731",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 3, Garbage Collection in Compaction"
+            ]
+          },
+          "purpose": "See it work. Take a put at 2, a replacement at 5 and a delete at 9. With the oldest reader at 6, keep the value at 5 and the marker at 9. Removing the marker can break current reads. Removing 5 can break the older scan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Snapshot sequence, pinned generations and tombstone retention** — Define a snapshot's sequence/visibility point and pin immutable segments plus in-memory versions for its full lifetime, including scans during concurrent compaction. Prove which tombstones and old values remain necessary until the oldest relevant reader releases its reference, then identify a premature-reclaim counterexample."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Snapshots, release step"
+            ]
+          },
+          "purpose": "Try it yourself. Let a scan outlive the object that started it. Keep its memory versions and file list alive until the scan finishes. Which release actually ends the obligation? Check both handles before advancing the oldest active sequence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Snapshot sequence, pinned generations and tombstone retention** — Define a snapshot's sequence/visibility point and pin immutable segments plus in-memory versions for its full lifetime, including scans during concurrent compaction. Prove which tombstones and old values remain necessary until the oldest relevant reader releases its reference, then identify a premature-reclaim counterexample."
+          },
+          "outcomeIds": [
+            "SYS5-O7"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R462",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.3.1, two locks and deadlock"
+            ]
+          },
+          "purpose": "Start here. Name the two locks writer and manifest. If one task holds writer and waits for manifest while another holds manifest and waits for writer, neither finishes. Pick one order for both paths. Keep the example on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lock order and maintenance lifecycle** — Apply SYS3 lock-order and wakeup reasoning to writer, memtable, manifest and compaction work; keep blocking disk I/O outside inappropriate long-held critical sections under an explicit invariant."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R709",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DBImpl::Write, lines 1223 to 1240"
+            ]
+          },
+          "purpose": "See it work. Find the unlock around log work. Read the comment explaining who can still mutate the log. Before releasing a lock for slow I/O, name the owner or frozen state that keeps another worker from invalidating your plan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lock order and maintenance lifecycle** — Apply SYS3 lock-order and wakeup reasoning to writer, memtable, manifest and compaction work; keep blocking disk I/O outside inappropriate long-held critical sections under an explicit invariant."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R727",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 1, concurrent changes during compaction"
+            ]
+          },
+          "purpose": "Try it yourself. Choose inputs from generation 4 and let a flush publish generation 5 during the merge. On reacquiring the lock check that the inputs still apply and preserve the new file. Otherwise abandon the stale plan. Wake waiting writers when capacity actually changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lock order and maintenance lifecycle** — Apply SYS3 lock-order and wakeup reasoning to writer, memtable, manifest and compaction work; keep blocking disk I/O outside inappropriate long-held critical sections under an explicit invariant."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Atomic Updates, ordering of batch edits"
+            ]
+          },
+          "purpose": "Start here. In a batch delete A and then put a new A. The order matters even if outsiders never see the intermediate deletion. Decide whether your API offers a group at all before promising its behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Batch atomicity versus unsupported transactions** — Describe a possible atomic batch with one commit marker or protected group, but make any implementation optional unless explicitly covered by selected API. Do not claim serializable arbitrary multi-key transactions from per-record append."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R732",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tasks 3 and 4, Commit and Atomic WAL"
+            ]
+          },
+          "purpose": "Try it yourself. Compare publishing two edits together in memory with logging them as separate complete records. Cut between the records. A recovered half-batch violates all-or-nothing recovery. A protected group needs a way to recognize completion. Leave general transactions outside this exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Batch atomicity versus unsupported transactions** — Describe a possible atomic batch with one commit marker or protected group, but make any implementation optional unless explicitly covered by selected API. Do not claim serializable arbitrary multi-key transactions from per-record append."
+          },
+          "outcomeIds": [
+            "SYS5-O8"
+          ],
+          "assessmentIds": [
+            "SYS5-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing"
+            ]
+          },
+          "purpose": "Start here. Reserve one file handle for recovery in a budget of eight. With seven already in other use, refuse another reader. Repeat the admission check for key size, memory, log growth, snapshot count and temporary disk before work begins.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Engine-wide resource quotas and fail-closed persistence** — Publish numeric bounds for key/value sizes, memtable, WAL, open readers/files, snapshots, disk footprint and peak compaction temporary space. Inject ENOSPC and sync failure, accounting for already-dirty state without acknowledging an unsynced write; use a safe refusal or read-only/fail-closed policy rather than continuing with unresolved corruption."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R709",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DBImpl::Write, sync_error branch"
+            ]
+          },
+          "purpose": "See it work. A sync fails after an append. Older dirty data and the new bytes may both be present. Follow the branch that blocks further writes. Record the uncertainty and retain evidence for recovery instead of claiming rollback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Engine-wide resource quotas and fail-closed persistence** — Publish numeric bounds for key/value sizes, memtable, WAL, open readers/files, snapshots, disk footprint and peak compaction temporary space. Inject ENOSPC and sync failure, accounting for already-dirty state without acknowledging an unsynced write; use a safe refusal or read-only/fail-closed policy rather than continuing with unresolved corruption."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ERRORS, delayed allocation and writeback"
+            ]
+          },
+          "purpose": "Try it yourself. Simulate a full disk at sync after the writer accepted all bytes. Require no durable reply. Check that the previous checkpoint and its needed log still exist. Use an injected result and leave actual free space alone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Engine-wide resource quotas and fail-closed persistence** — Publish numeric bounds for key/value sizes, memtable, WAL, open readers/files, snapshots, disk footprint and peak compaction temporary space. Inject ENOSPC and sync failure, accounting for already-dirty state without acknowledging an unsynced write; use a safe refusal or read-only/fail-closed policy rather than continuing with unresolved corruption."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Where to record event data and Data to exclude"
+            ]
+          },
+          "purpose": "Start here. Give your private fixture a neutral filename. Replace a raw request in its log with a synthetic run ID, stage and outcome. List who can read the directory, the diagnostics and any backups.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Operational privacy and access boundaries** — Describe OS file permissions, possible filename/backup data exposure, checksums versus authentication and the absence of built-in encryption or secure erase; keep logs from leaking key/value contents by default."
+          },
+          "outcomeIds": [
+            "SYS5-O13"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R715",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "crc32 warning"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine copying a file with a correct checksum to a different account. Which bytes can that reader see? A check does not hide content. A logical delete also leaves older files or copies outside the current read path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Operational privacy and access boundaries** — Describe OS file permissions, possible filename/backup data exposure, checksums versus authentication and the absence of built-in encryption or secure erase; keep logs from leaking key/value contents by default."
+          },
+          "outcomeIds": [
+            "SYS5-O13"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Independent State Models, Crash Sweeps and Corruption Diagnosis",
+      "coverage": "partial",
+      "gap": "Write the expected state independently before injecting a fault. Use disposable data and finite scripted errors.",
+      "resources": [
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test-first programming and Choosing test cases by partitioning"
+            ]
+          },
+          "purpose": "Start here. Make a paper oracle, a separate model that tells you what should happen. List operations and expected replies before running the engine. Include a new key, a replacement, a missing delete and a scan with a key just outside the upper bound.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent state model and reproducible operation histories** — Construct a separate sequential put/get/delete/ordered-scan oracle with sequence IDs, accepted/failed replies and reference key-version state. Generate seeded normal, replacement, deletion, duplicate and range histories within published budgets, comparing every acknowledged result rather than deriving expectations from the storage engine's own output."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R710",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ordered iteration and Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Use a fixed seed to choose at most eight operations on A, B and C. Save the actual list too. Work it out by hand, then compare every reply with a separate sorted map. Keep failed and uncertain writes distinct from confirmed successes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent state model and reproducible operation histories** — Construct a separate sequential put/get/delete/ordered-scan oracle with sequence IDs, accepted/failed replies and reference key-version state. Generate seeded normal, replacement, deletion, duplicate and range histories within published budgets, comparing every acknowledged result rather than deriving expectations from the storage engine's own output."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing through 3.3 Crash Testing"
+            ]
+          },
+          "purpose": "Start here. Start from the same tiny fixture on every run. Number each append, sync and publication. Interrupt one stage at a time, keeping an uninterrupted run for comparison. Save the stage and expected state before reopening.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Enumerate persistence cut points** — Define a finite crash sweep over the WAL append/sync/memory publish, segment write/sync, manifest write/rename/directory sync and obsolete-file reclaim stages, with repeatable small fixtures."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R728",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint, crash after each event"
+            ]
+          },
+          "purpose": "Try it yourself. Extend the table through segment sync, both name changes, both directory syncs and removal of an input. For each row identify all allowed file lists. An extra unreferenced file and a missing required file deserve different results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Enumerate persistence cut points** — Define a finite crash sweep over the WAL append/sync/memory publish, segment write/sync, manifest write/rename/directory sync and obsolete-file reclaim stages, with repeatable small fixtures."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrying and side effects, ambiguous result"
+            ]
+          },
+          "purpose": "Start here. A caller saw no answer to change 12. From the caller’s view, it might never have run. From a test ledger showing a successful required sync through 12, the engine owes recovery through 12. Write these observations in separate columns.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Unacknowledged versus acknowledged uncertainty** — Compute allowed recovered states for a crash before/after acknowledgment, preserving all acknowledged durable operations and allowing a synced-but-unacknowledged operation under the declared mode rather than insisting it disappear."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R711",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening comparison of commit timing"
+            ]
+          },
+          "purpose": "Try it yourself. Assume an ordered log with a durable name and no corruption. Take a durable reply through 11, a complete append at 12 and a cut before syncing 12. Allow 11 or 12 under the ordered-prefix model. Move the cut after a successful sync of 12. Only 12 remains. No cut allows losing 11.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Unacknowledged versus acknowledged uncertainty** — Compute allowed recovered states for a crash before/after acknowledgment, preserving all acknowledged durable operations and allowing a synced-but-unacknowledged operation under the declared mode rather than insisting it disappear."
+          },
+          "outcomeIds": [
+            "SYS5-O1"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chapter Checkpoint, field boundaries and damage"
+            ]
+          },
+          "purpose": "Start here. Keep an untouched baseline. On separate paper copies remove the last check byte, alter a complete interior value, move an index offset past its block and damage the manifest. Name the first check that should fail for each copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tail tear and internal corruption adversaries** — Inject partial final header/body, a checksum-invalid complete interior record, malformed sparse offset and corrupted manifest. Require explicit distinguishable recover, refuse, quarantine or supported repair outcomes."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.2 Malformed Database Files"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a refused full record with an incomplete final record eligible for a documented tail policy. Test the same full record at the end. Refuse a failed check there as well. Keep the offending file available for diagnosis.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tail tear and internal corruption adversaries** — Inject partial final header/body, a checksum-invalid complete interior record, malformed sparse offset and corrupted manifest. Require explicit distinguishable recover, refuse, quarantine or supported repair outcomes."
+          },
+          "outcomeIds": [
+            "SYS5-O9"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing, one-shot and persistent failures"
+            ]
+          },
+          "purpose": "Start here. Put a small adapter between the engine and its file operations. Have it return a short count, then a chosen error on call two. Log the exact stage and bytes accepted. Repeat with later calls failing too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Controlled I/O fault seams versus process termination** — Inject partial writes, failed sync, ENOSPC and permission/EOF faults using bounded adapters, with deterministic recovery-stage provenance. Optionally stop an owned subprocess at a declared hook then reopen it; explicitly distinguish modeled failure, real process death and untested kernel/power-failure behavior."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R453",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ERRORS, EINTR and ENOSPC"
+            ]
+          },
+          "purpose": "Try it yourself. Compare interruption before any byte with a short successful transfer. Advance only by reported bytes. Try permission denial at open and unexpected end during a read in separate scripts. Label all four as simulated even if the error names match Linux.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Controlled I/O fault seams versus process termination** — Inject partial writes, failed sync, ENOSPC and permission/EOF faults using bounded adapters, with deterministic recovery-stage provenance. Optionally stop an owned subprocess at a declared hook then reopen it; explicitly distinguish modeled failure, real process death and untested kernel/power-failure behavior."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R729",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 3, reconstructing unflushed state"
+            ]
+          },
+          "purpose": "Start here. Draw the active file list, covered sequence, surviving markers and next log entries. Reopen twice without new writes. Compare the logical contents and coverage. A fresh empty log name alone need not mean an update ran twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Repeated reopen and idempotence oracle** — Reopen recovered stores multiple times without new writes, compare version/tombstone/manifest state and prove no additional effects, leakage or premature segment deletion across repeated recovery."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Try it yourself. Interrupt recovery once more before cleanup. On the next two clean opens count applied effects and retained obsolete files. Investigate a growing file count even when lookups agree. A repeated put can hide repeated application.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Repeated reopen and idempotence oracle** — Reopen recovered stores multiple times without new writes, compare version/tombstone/manifest state and prove no additional effects, leakage or premature segment deletion across repeated recovery."
+          },
+          "outcomeIds": [
+            "SYS5-O4"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing test cases by partitioning, first worked example"
+            ]
+          },
+          "purpose": "Start here. Practise with a known fixture where a lookup misses A. Predict two explanations before looking. A stale index could hide a valid entry. A damaged record could make its bytes unusable. Which observation separates them?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Causal corruption diagnosis and independent regression** — For a rehearsed or independently specified failure, contrast record checksum, stale index, WAL commit frontier, manifest publication and tombstone reclamation explanations. Select a discriminating fixture, justify a minimal repair or conservative refusal and rerun an independent negative oracle plus previously correct cases; reserve a genuinely novel variant for AS5."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        },
+        {
+          "resource": "R707",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Index block and footer"
+            ]
+          },
+          "purpose": "Try it yourself. On a copy, compare an independently checked sequential decode with the candidate block selected by the index. Valid bytes in a different block implicate the lookup path. Keep a correctly indexed control and a damaged-record refusal case. Save the unfamiliar case for the reviewer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Causal corruption diagnosis and independent regression** — For a rehearsed or independently specified failure, contrast record checksum, stale index, WAL commit frontier, manifest publication and tombstone reclamation explanations. Select a discriminating fixture, justify a minimal repair or conservative refusal and rerun an independent negative oracle plus previously correct cases; reserve a genuinely novel variant for AS5."
+          },
+          "outcomeIds": [
+            "SYS5-O10"
+          ],
+          "assessmentIds": [
+            "SYS5-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Performance, Write Amplification and Storage Capacity Evidence",
+      "coverage": "partial",
+      "gap": "The timings are examples. Collect raw trials under equivalent guarantees and count failed operations separately.",
+      "resources": [
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timing options, minimum warmup time"
+            ]
+          },
+          "purpose": "Start here. Choose one fixed dataset and two operation lists. For example, compare eight puts and two gets with two puts and eight scans. Fix value sizes, scan limits, sync policy and expected replies. Describe what each warmup touches. A fresh process can still benefit from cached files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Comparable workload, datasets and cache provenance** — Specify fixed key/value distribution, point-write/update/delete/get/scan mix, working-set size and independently checked data results. State warm/cold cache limitations and filesystem/device assumptions, and avoid comparing a synced engine with an unsynced alternative as if their guarantees were identical."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading Amplification Numbers"
+            ]
+          },
+          "purpose": "Try it yourself. Count the rows returned by each scan and check the final state as well as operation totals. Repeat with the same key distribution. If one run skips sync or loses deletes, exclude it from the same-guarantee comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Comparable workload, datasets and cache provenance** — Specify fixed key/value distribution, point-write/update/delete/get/scan mix, working-set size and independently checked data results. State warm/cold cache limitations and filesystem/device assumptions, and avoid comparing a synced engine with an unsynced alternative as if their guarantees were identical."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timing options, repetitions and aggregate reporting"
+            ]
+          },
+          "purpose": "Start here. For five invented run times of 8, 9, 10, 11 and 12 ms, keep the raw rows. The median is 10 ms and the range spans 4 ms. A trial duration measures the whole workload. Collect per-operation times separately for latency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Throughput, latency and repeated-trial uncertainty** — Measure useful operations/s, logical bytes/s, operation latencies and only sample-supported percentiles; retain at least five individual trials per configuration plus center/spread, units, refused operations and actual toolchain/OS/storage environment. Explain background work and cache/warmup confounders rather than presenting an unsupported precision claim."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading Amplification Numbers, definitions"
+            ]
+          },
+          "purpose": "Try it yourself. During a two-second trial imagine 100 requests, four refusals and 960 useful bytes from the successes. Report 48 successes per second and 480 useful bytes per second. Keep refusals visible. Five trial totals cannot establish a tail latency for individual operations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Throughput, latency and repeated-trial uncertainty** — Measure useful operations/s, logical bytes/s, operation latencies and only sample-supported percentiles; retain at least five individual trials per configuration plus center/spread, units, refused operations and actual toolchain/OS/storage environment. Explain background work and cache/warmup confounders rather than presenting an unsupported precision claim."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Space Amplification and self-check 3"
+            ]
+          },
+          "purpose": "Start here. For 100 useful bytes, count 120 bytes of WAL, 110 of flush and 170 of compaction. The engine wrote 400 bytes, or four per useful byte. With 150 bytes on disk for 100 live bytes the steady space ratio is 1.5.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Write/read/space amplification** — Measure or derive logical payload bytes, WAL bytes, segment/compaction bytes, pages or runs examined per lookup and temporary/steady disk usage; distinguish ratios from end-to-end filesystem device writes."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R706",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Compactions, file overlap"
+            ]
+          },
+          "purpose": "Try it yourself. Add an 80-byte temporary output before reclaiming any input. The peak ratio becomes 2.3. For three point reads visiting one, two and three runs, average two visits. Keep cache hits and device writes separate from these engine counts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Write/read/space amplification** — Measure or derive logical payload bytes, WAL bytes, segment/compaction bytes, pages or runs examined per lookup and temporary/steady disk usage; distinguish ratios from end-to-end filesystem device writes."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Two Extremes of Compaction and Write Amplification"
+            ]
+          },
+          "purpose": "Start here. Keep one scan active. Compare leaving each flush as a separate run with merging overlapping runs after a size threshold. Predict the extra probes, bytes rewritten and temporary files before timing either policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Compaction policy under concurrent reads and disk limits** — Compare no/size-triggered/level-like compaction with read latency under fixed correct workloads, explicitly accounting for lock hold, cache effects, temporary disk, tombstone horizons and write/read amplification. Reject an apparent optimization that discards acknowledged data or exhausts disk before safe publication."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R727",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Correctness and Concurrency"
+            ]
+          },
+          "purpose": "Try it yourself. Insert a delete during the merge. Check the active scan’s older view and a fresh lookup after publication. Reject any faster result that revives a deleted value. Compare reader delay and peak disk only across correct runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Compaction policy under concurrent reads and disk limits** — Compare no/size-triggered/level-like compaction with read latency under fixed correct workloads, explicitly accounting for lock hold, cache effects, temporary disk, tombstone horizons and write/read amplification. Reject an apparent optimization that discards acknowledged data or exhausts disk before safe publication."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R712",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Paragraph on committing several transactions with one sync"
+            ]
+          },
+          "purpose": "Start here. Draw three appends followed by one successful sync that covers all three. Delay each durable reply until it completes. Compare with three separate syncs. Which caller waits for the group to fill?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Flush and synchronization cost** — Measure log-sync grouping under durable and weaker modes separately, explaining how batching changes acknowledgment latency, failure windows and reproducibility rather than advertising unsafe speedup."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R711",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening discussion of delayed persistence"
+            ]
+          },
+          "purpose": "Try it yourself. Move just the first reply before the group sync. A crash in the gap can now lose a reported success. Put this run in a separate weaker-mode table. Keep the maximum batch wait in the durable comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Flush and synchronization cost** — Measure log-sync grouping under durable and weaker modes separately, explaining how batching changes acknowledgment latency, failure windows and reproducibility rather than advertising unsafe speedup."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R733",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading Amplification Numbers, answer criteria"
+            ]
+          },
+          "purpose": "Start here. Assume the same workload and a 100 MiB disk cap. A fast policy needs 112 MiB at peak. A slower one needs 91 MiB. Rule out the first before looking at its timing. State what evidence is still needed to admit the second.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Performance-informed engineering decision** — Defend one memory/disk/latency trade-off using measured evidence and explicit threat to durability or correctness, including a rationale for rejecting a faster configuration."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Repetitions and random interleaving options"
+            ]
+          },
+          "purpose": "Try it yourself. Check each trial’s recovered keys, durability mode and resource use. Then alternate candidate order and compare the raw times and spread. If the apparent gain occurs only when one candidate runs second, investigate cache effects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Performance-informed engineering decision** — Defend one memory/disk/latency trade-off using measured evidence and explicit threat to durability or correctness, including a rationale for rejecting a faster configuration."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Integrated Rust Storage Engine and Independent Defense",
+      "coverage": "partial",
+      "gap": "Use the course for integration in 10.2 and 10.3 and for the unfamiliar defense in 10.5. Keep one engine.",
+      "resources": [
+        {
+          "resource": "R705",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening A Database through Reads And Writes"
+            ]
+          },
+          "purpose": "Start here. Read the opening and error paths as an API checklist. Sketch the Rust equivalents for opening an owned directory, returning a missing key, reporting damaged data and closing after a failed sync. Add explicit scan bounds and unsupported modes to your contract.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One bounded engine API, modes and implementation scope** — Release a single nonprivileged Rust key-value engine with get/put/delete/ordered-scan, clear byte-format and key/value limits, single-writer/readers contract, durable versus weaker acknowledgment modes and error categories. State unsupported multi-key transactions and filesystem/power-loss guarantees before testing."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R710",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples and ordered iteration"
+            ]
+          },
+          "purpose": "Try it yourself. Run a paper conformance check on B, A, B with the second B replacing the first. Check get, ordered scan and delete against your independent model. Repeat after a clean restart. A matching in-memory view alone cannot check recovery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One bounded engine API, modes and implementation scope** — Release a single nonprivileged Rust key-value engine with get/put/delete/ordered-scan, clear byte-format and key/value limits, single-writer/readers contract, durable versus weaker acknowledgment modes and error categories. State unsupported multi-key transactions and filesystem/power-loss guarantees before testing."
+          },
+          "outcomeIds": [
+            "SYS5-O12"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock, dependency resolution example"
+            ]
+          },
+          "purpose": "Start here. Record the exact build inputs another person needs, including the selected dependency versions, toolchain and target. Add a disposable fixture path, filesystem assumptions, numeric budgets, sync mode, commands and expected state. Exclude private logs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reproducible runbook, capacity and meaningful measurement** — Publish exact Rust/Cargo/target/FS assumptions, commands and finite memory/disk/fd budgets, with privacy-safe logs and separate durability modes. Reuse same-guarantee read/write/scan/compaction trials with raw data, checked recovered state, amplification and carefully bounded performance claims, not a misleading no-sync speedup."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Repetitions and aggregate reporting"
+            ]
+          },
+          "purpose": "Try it yourself. Ask whether another reader can trace one reported ratio back to raw counters and one timing back to a correct trial. Include failed runs, the warmup policy and the restart check. Separate weaker promises before summarizing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reproducible runbook, capacity and meaningful measurement** — Publish exact Rust/Cargo/target/FS assumptions, commands and finite memory/disk/fd budgets, with privacy-safe logs and separate durability modes. Reuse same-guarantee read/write/scan/compaction trials with raw data, checked recovered state, amplification and carefully bounded performance claims, not a misleading no-sync speedup."
+          },
+          "outcomeIds": [
+            "SYS5-O11"
+          ],
+          "assessmentIds": [
+            "SYS5-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}

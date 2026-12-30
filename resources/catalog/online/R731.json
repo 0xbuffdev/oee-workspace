@@ -1,0 +1,15 @@
+{
+  "id": "R731",
+  "kind": "course-material",
+  "title": "Mini-LSM, Watermark and Garbage Collection",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week3-04-watermark.html",
+    "notes": "Use sequence numbers on paper in place of timestamps."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates the oldest reader to version and tombstone retention.",
+    "checkedOn": "2026-12-30"
+  }
+}

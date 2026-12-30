@@ -1,0 +1,15 @@
+{
+  "id": "R712",
+  "kind": "documentation",
+  "title": "PostgreSQL manual, Write-Ahead Logging",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+    "notes": "Read the opening explanation and group commit discussion only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why a redo log can defer changes to other files.",
+    "checkedOn": "2026-12-30"
+  }
+}

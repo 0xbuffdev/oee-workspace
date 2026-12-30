@@ -1,0 +1,15 @@
+{
+  "id": "R711",
+  "kind": "documentation",
+  "title": "PostgreSQL manual, Asynchronous Commit",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/current/wal-async-commit.html",
+    "notes": "Use the introductory timing discussion. No SQL setup needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a success response can precede persistence.",
+    "checkedOn": "2026-12-30"
+  }
+}

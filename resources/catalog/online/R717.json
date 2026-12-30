@@ -1,0 +1,15 @@
+{
+  "id": "R717",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 186, B+Trees",
+  "access": {
+    "mode": "free",
+    "url": "https://cs186berkeley.net/notes/note4/",
+    "notes": "Follow one insertion. The deletion shortcut omits rebalancing."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Works through a leaf split and the resulting parent change.",
+    "checkedOn": "2026-12-30"
+  }
+}

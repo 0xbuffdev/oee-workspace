@@ -1,0 +1,15 @@
+{
+  "id": "R722",
+  "kind": "course-material",
+  "title": "Mini-LSM, Block",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-03-block.html",
+    "notes": "Read the layout diagram as a list of fields. No build needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Works through offsets and per-entry costs.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R719",
+  "kind": "course-material",
+  "title": "Mini-LSM, course overview",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/00-overview.html",
+    "notes": "Read the index comparison only. Skip environment setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Contrasts hash offsets with ordered runs for scans.",
+    "checkedOn": "2026-12-30"
+  }
+}

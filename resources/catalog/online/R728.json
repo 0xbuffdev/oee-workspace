@@ -1,0 +1,15 @@
+{
+  "id": "R728",
+  "kind": "course-material",
+  "title": "Mini-LSM, Manifest",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week2-05-manifest.html",
+    "notes": "Follow the ordering example. The chapter uses an append-only manifest."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to recover the live files after interrupted installation.",
+    "checkedOn": "2026-12-30"
+  }
+}

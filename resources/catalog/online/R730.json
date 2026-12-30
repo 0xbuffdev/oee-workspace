@@ -1,0 +1,15 @@
+{
+  "id": "R730",
+  "kind": "course-material",
+  "title": "Mini-LSM, Batch Write and Checksums",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week2-07-snacks.html",
+    "notes": "Use the byte diagrams only. No external test suite required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows separate checksum boundaries for blocks, log entries and manifest records.",
+    "checkedOn": "2026-12-30"
+  }
+}
