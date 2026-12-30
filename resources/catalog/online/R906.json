@@ -1,0 +1,15 @@
+{
+  "id": "R906",
+  "kind": "documentation",
+  "title": "MDN, Content negotiation",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The header examples show how a single URL can offer several representations.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R882",
+  "kind": "documentation",
+  "title": "MDN, What is a Domain Name?",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Registration and renewal explain how a name can fail separately from hosting.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R897",
+  "kind": "documentation",
+  "title": "MDN, URL: hostname property",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/hostname",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The hostname examples show domain conversion separately from path encoding.",
+    "checkedOn": "2026-12-30"
+  }
+}

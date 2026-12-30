@@ -1,0 +1,15 @@
+{
+  "id": "R945",
+  "kind": "documentation",
+  "title": "MDN, Cross-Origin Resource Sharing (CORS)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The two request sequences distinguish an unreadable response from a stopped request.",
+    "checkedOn": "2026-12-30"
+  }
+}

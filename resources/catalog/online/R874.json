@@ -1,0 +1,15 @@
+{
+  "id": "R874",
+  "kind": "course-material",
+  "title": "High Performance Browser Networking, Building Blocks of TCP",
+  "access": {
+    "mode": "free",
+    "url": "https://hpbn.co/building-blocks-of-tcp/",
+    "notes": "Use the named section of the free online book. Leave older tuning advice aside."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The handshake sequence separates establishing a stream from exchanging page data.",
+    "checkedOn": "2026-12-30"
+  }
+}

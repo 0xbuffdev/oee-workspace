@@ -1,0 +1,15 @@
+{
+  "id": "R884",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, DNS records",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/dns/dns-records/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The record list links each type to the question it can answer.",
+    "checkedOn": "2026-12-30"
+  }
+}

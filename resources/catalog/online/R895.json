@@ -1,0 +1,15 @@
+{
+  "id": "R895",
+  "kind": "documentation",
+  "title": "MDN, Resolving relative references to a URL",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Worked base paths explain how a reference becomes a full address.",
+    "checkedOn": "2026-12-30"
+  }
+}

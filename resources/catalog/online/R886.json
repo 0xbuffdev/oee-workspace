@@ -1,0 +1,15 @@
+{
+  "id": "R886",
+  "kind": "documentation",
+  "title": "Cloudflare, DNS over HTTPS",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+    "notes": "Use the opening paragraphs only. Skip requests and configuration."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The opening explanation identifies the protected part of a DNS query.",
+    "checkedOn": "2026-12-30"
+  }
+}

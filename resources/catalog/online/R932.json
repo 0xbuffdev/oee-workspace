@@ -1,0 +1,15 @@
+{
+  "id": "R932",
+  "kind": "documentation",
+  "title": "MDN, Debugging HTML",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML",
+    "notes": "Use a disposable local page. Skip public demos, data exports and external validation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The inspection example compares incomplete markup with the tree a browser builds.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R912",
+  "kind": "documentation",
+  "title": "MDN, Transport Layer Security (TLS)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The handshake and authentication explanations define what protected delivery establishes.",
+    "checkedOn": "2026-12-30"
+  }
+}

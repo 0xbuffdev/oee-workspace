@@ -1,8 +1,8 @@
-# Choosing resources for Foundations and Systems Engineering
+# Choosing resources for Foundations, Systems Engineering and Application Engineering
 
 Before recommending a reading, video or tool, try its first example. Can a beginner follow each step using only what the course has taught so far? Record the first step that needs another explanation.
 
-Track Foundations reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) and Systems Engineering reviews in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91). OEE sets the course requirements. Every Workspace recommendation is optional.
+Track Foundations reviews in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18), Systems Engineering reviews in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91) and Application Engineering reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102). OEE sets the course requirements. Every Workspace recommendation is optional.
 
 ## Start with the learner
 
@@ -12,6 +12,7 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 - At SEF2 entry, a learner can have traced a teaching computer without ever writing Python. Check that the introduction explains how to run its first example.
 - SYS1 follows assessed SEF completion through SEF10. Build on C and POSIX practice. Explain the first machine trace without assuming prior assembly language, Rust or APP coursework. SYS2 introduces Rust.
 - In SYS, try each exercise on one Linux computer or VM as a regular user. Use disposable local data. A first example must work without privileged counters, a cluster, a paid service or a public network experiment. Name the target and distinguish predictions on paper from measurements.
+- APP1 follows SEF10. Trace one page with a browser and disposable static files on loopback. Label synthetic network evidence. Leave HTML and CSS authoring for APP17 and JavaScript programming for APP18. Check each later course against its own prerequisites.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route
@@ -74,7 +75,7 @@ Copy this table into the course's editorial review. Repeat the lesson rows as ne
 
 Reconcile the review with the exported lesson list. Count each lesson once under free start, course alone or gap. Count a lesson with only supplementary material as a gap unless the course itself suffices. List remaining limitations even where the first step works. A link count cannot establish coverage.
 
-A reviewer can approve a partial map with explicit later gaps. Verify each catalogue record and its lesson reference before publishing. Remove unchecked recommendations from the candidate and record what is missing. Keep the working draft available for review. For every SEF or SYS course the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
+A reviewer can approve a partial map with explicit later gaps. Verify each catalogue record and its lesson reference before publishing. Remove unchecked recommendations from the candidate and record what is missing. Keep the working draft available for review. For every SEF, SYS or APP course the first topic must include a free reading that a newcomer can open and follow. Hold activation if the first topic lacks a verified, accessible free starting point that works without an account, an included recommendation remains unverified, or the map and signed source disagree. A gap never prevents studying the course or recording evidence.
 
 ### Calibrate the review
 

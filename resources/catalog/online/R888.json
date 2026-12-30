@@ -1,0 +1,15 @@
+{
+  "id": "R888",
+  "kind": "documentation",
+  "title": "AWS, What is web hosting?",
+  "access": {
+    "mode": "free",
+    "url": "https://aws.amazon.com/what-is/web-hosting/",
+    "notes": "Read the hosting comparisons. Skip sign-up and product links."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shared hosting and virtual servers illustrate who manages the underlying machine.",
+    "checkedOn": "2026-12-30"
+  }
+}

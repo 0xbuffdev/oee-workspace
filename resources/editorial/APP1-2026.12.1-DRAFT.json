@@ -1,0 +1,4836 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "080d99cc5f1c5a3424e1674737eff40ba88e6b413f7bc03e2cd93bc47a9b357e",
+    "specification": "v0.2.0",
+    "course": "APP1",
+    "path": "curriculum/APP/APP1.md"
+  },
+  "notes": "Optional APP1 readings for #102. Treat network examples as synthetic. Use the course alone for the defense in 14.4.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Internet and Web",
+      "coverage": "partial",
+      "gap": "Start with SEF10. Sketch a timetable request. You can follow the Web examples without writing code.",
+      "resources": [
+        {
+          "resource": "R859",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Internet and the web"
+            ]
+          },
+          "purpose": "Start here. Read this paragraph first. A network can carry email as well as a request for a page. Which of those uses the Web when you open mail in a browser?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Internet, Web and Historical Context** — Distinguish packet networking from the Web built on top of it; relate open protocol development to their distinct roles."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R860",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Brief history of the web"
+            ]
+          },
+          "purpose": "See it work. Draw the network first. Add a browser, a document and a link years later. The link gives a reader a way to move between documents over the existing network.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Internet, Web and Historical Context** — Distinguish packet networking from the Web built on top of it; relate open protocol development to their distinct roles."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R860",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Web standards key principles"
+            ]
+          },
+          "purpose": "Try it yourself. Compare webmail with a mail program sending mail directly over SMTP. Both use networking. Circle the browser exchange and name one reason public rules help two browsers follow the same link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Internet, Web and Historical Context** — Distinguish packet networking from the Web built on top of it; relate open protocol development to their distinct roles."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R861",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Web page through Website"
+            ]
+          },
+          "purpose": "Start here. Imagine a bus timetable with a map image and a link to fares. Separate the current document, the image file and the collection of pages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Resources, Documents and Websites** — Classify a document, its assets, a website and an application from an unfamiliar navigation without conflating their identities."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R862",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Components of a URL"
+            ]
+          },
+          "purpose": "Try it yourself. A route planner computes a trip and shows the same map. Count the map once as a resource. Which behavior makes the planner an application even if the address stays still?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Resources, Documents and Websites** — Classify a document, its assets, a website and an application from an unfamiliar navigation without conflating their identities."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R862",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clients and servers"
+            ]
+          },
+          "purpose": "Start here. Follow one request for the timetable. Put the browser at the asking end and the machine serving the file at the answering end.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Clients, Servers and Interoperability** — Identify requester, origin, intermediary and standards responsibilities in an exchange, noting browser differences."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Components of HTTP-based systems"
+            ]
+          },
+          "purpose": "Try it yourself. Insert a proxy that answers from a stored copy. Which machine spoke to the browser? Check why two browsers can agree on the reply yet draw different controls.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Clients, Servers and Interoperability** — Identify requester, origin, intermediary and standards responsibilities in an exchange, noting browser differences."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R862",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "So what happens, exactly?"
+            ]
+          },
+          "purpose": "Start here. Sketch a first visit with an empty cache. Put a name lookup before the request and leave a space between the arriving document and the visible timetable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**A First Network-to-Pixels Trace** — Sketch the provisional device-to-visible-page journey and mark unobserved steps rather than guessing."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview"
+            ]
+          },
+          "purpose": "Try it yourself. Fill that space with parsing and drawing. If all you saw was the heading, mark the lookup and network path as assumptions. Keep this sketch for lesson 14.1.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**A First Network-to-Pixels Trace** — Sketch the provisional device-to-visible-page journey and mark unobserved steps rather than guessing."
+          },
+          "outcomeIds": [
+            "APP1-O1"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Connectivity and Routing",
+      "coverage": "partial",
+      "gap": "Work on paper with the synthetic routes and delays. Keep your computer’s network settings as they are.",
+      "resources": [
+        {
+          "resource": "R859",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A simple network"
+            ]
+          },
+          "purpose": "Start here. Draw a laptop with a Wi-Fi interface and a cabled printer. An access point joins the wireless device to the local network. A switch passes traffic between local links.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Interfaces, Local Networks and Gateways** — Locate wireless/Ethernet interfaces, switches, local peers and gateways; distinguish link reachability from Internet reachability."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R865",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does a router work?"
+            ]
+          },
+          "purpose": "Try it yourself. Add the gateway that forwards traffic off this network. Cover its upstream cable. Explain why a local print job could still work while a distant page fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Interfaces, Local Networks and Gateways** — Locate wireless/Ethernet interfaces, switches, local peers and gateways; distinguish link reachability from Internet reachability."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R866",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why use DHCP?"
+            ]
+          },
+          "purpose": "Start here. Find the list of settings a client can receive. A lease lends an address for a time. Mark 192.0.2.8 as the host and 192.0.2.1 as the supplied gateway. Skip server setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Host Address Configuration** — Interpret DHCP, host addresses, default gateways and possible NAT without assuming all networks use NAT."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4.1 Private (Or Disconnected) Networks"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the addresses seen inside and outside the example. Translation can change the apparent source address. Does the lease alone establish that translation occurred?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Host Address Configuration** — Interpret DHCP, host addresses, default gateways and possible NAT without assuming all networks use NAT."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R859",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A network of networks"
+            ]
+          },
+          "purpose": "Start here. Follow the link from a home router to the Internet service provider. Stop where the provider connects to other networks.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Internet Access and Upstream Networks** — Trace access-network and ISP responsibilities, stating what a local observation cannot establish."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R867",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Last-Mile Latency"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch two homes with the same local Wi-Fi speed and different access links. Does a strong signal identify the faster path to a remote site? Mark the missing measurements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Internet Access and Upstream Networks** — Trace access-network and ISP responsibilities, stating what a local observation cannot establish."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Low level Nonsense and Network Theory"
+            ]
+          },
+          "purpose": "Start here. Picture a link frame as the wrapper used for one leg of a trip. Inside it sits the IP packet. Stop before the next chapter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Frames and Packets** — Distinguish link-layer framing from IP datagrams and explain what changes across a routed hop."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R868",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Where do packet headers come from?"
+            ]
+          },
+          "purpose": "See it work. On two Ethernet links, a router removes the first frame, reduces the IPv4 time to live and sends the packet in another frame for the next link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Frames and Packets** — Distinguish link-layer framing from IP datagrams and explain what changes across a routed hop."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R667",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does routing work?"
+            ]
+          },
+          "purpose": "Try it yourself. Label the first frame for the gateway and the second for the next neighbor. Without translation, check that both packets still name the remote IP destination.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Frames and Packets** — Distinguish link-layer framing from IP datagrams and explain what changes across a routed hop."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R869",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a subnet mask?"
+            ]
+          },
+          "purpose": "Start here. In this synthetic table the only local route is 192.0.2.0/24. The first 24 bits are three whole address groups. Everything else uses the default gateway.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**IPv4 Addressing and Prefix Decisions** — Use a supplied address and route prefix to predict local versus next-hop delivery."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R870",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Default gateways"
+            ]
+          },
+          "purpose": "See it work. From 192.0.2.8, compare 192.0.2.20 with 192.0.3.20. Only the first destination matches those three groups. Send the second through 192.0.2.1.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**IPv4 Addressing and Prefix Decisions** — Use a supplied address and route prefix to predict local versus next-hop delivery."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1.1 Subnets"
+            ]
+          },
+          "purpose": "Try it yourself. Predict delivery to 192.0.2.90 and 198.51.100.7. Check the prefix before choosing a neighbor. The three-group shortcut works here because the prefix is exactly 24 bits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**IPv4 Addressing and Prefix Decisions** — Use a supplied address and route prefix to predict local versus next-hop delivery."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 IP Addresses, versions 4 and 6"
+            ]
+          },
+          "purpose": "Start here. Expand 2001:db8:2:1::9 on paper. Each written group stands for 16 bits. The double colon fills the missing groups with zeros.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**IPv6 Addressing and Prefix Decisions** — Interpret IPv6 addresses/prefixes and compare forwarding without copying IPv4 NAT assumptions."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1.1 Subnets"
+            ]
+          },
+          "purpose": "Try it yourself. With only 2001:db8:2:1::/64 on link and a default route, compare 2001:db8:2:1::7 and 2001:db8:2:2::7. Only the first shares four groups. Leave translation unspecified.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**IPv6 Addressing and Prefix Decisions** — Interpret IPv6 addresses/prefixes and compare forwarding without copying IPv4 NAT assumptions."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R667",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does routing work?"
+            ]
+          },
+          "purpose": "Start here. Follow the destination through a routing table. Given a matching /24 and a default /0, the longer matching prefix decides the next hop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Routing and Hop Limits** — Trace route selection and next hops; separate forwarding evidence from application success."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R871",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is ICMP used for?"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic packet expires at a router. Record the hop that reported expiry. A later silent hop could suppress replies, so leave delivery to the web server unresolved. Skip live tests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Routing and Hop Limits** — Trace route selection and next hops; separate forwarding evidence from application success."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R867",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Many Components of Latency"
+            ]
+          },
+          "purpose": "Start here. Separate time spent travelling from time spent waiting in a queue. Bandwidth describes capacity. Throughput counts what actually arrived per unit of time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Network Measurements and Their Limits** — Distinguish latency, throughput, bandwidth, jitter and loss without making unsupported causal claims."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R872",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Jitter"
+            ]
+          },
+          "purpose": "See it work. Three synthetic delays are 10, 10 and 40 ms. Compare them with 20, 20 and 20 ms. Both average 20 ms, but only the first set varies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Network Measurements and Their Limits** — Distinguish latency, throughput, bandwidth, jitter and loss without making unsupported causal claims."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R867",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Primer on Latency and Bandwidth"
+            ]
+          },
+          "purpose": "Try it yourself. Eight of ten 1,000-byte packets arrive in two seconds. Check 4,000 received bytes per second and 20 percent loss in this sample. Can either figure tell you the link capacity?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Network Measurements and Their Limits** — Distinguish latency, throughput, bandwidth, jitter and loss without making unsupported causal claims."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R870",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Troubleshooting"
+            ]
+          },
+          "purpose": "Start here. Compare incorrect masks and gateways. Use the supplied cases only. Leave your own settings alone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Connectivity Failure Investigation** — Classify link, gateway, routing, ICMP and upstream symptoms; select a safe next observation when evidence is inconclusive."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R871",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does ICMP work?"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic trace shows a local peer answering, the gateway forwarding a packet and no distant echo reply. Cross out a completely disconnected link. What would an upstream forwarding record add?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Connectivity Failure Investigation** — Classify link, gateway, routing, ICMP and upstream symptoms; select a safe next observation when evidence is inconclusive."
+          },
+          "outcomeIds": [
+            "APP1-O2"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Transport and Connections",
+      "coverage": "partial",
+      "gap": "Use the supplied endpoint pairs and message sequences. No live probes or socket programming needed.",
+      "resources": [
+        {
+          "resource": "R873",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a port number?"
+            ]
+          },
+          "purpose": "Start here. Mark the address and port separately in 127.0.0.1:8000. A listener waits for requests at an endpoint. The number alone cannot establish what program is there.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Ports and Sockets** — Relate transport endpoints and listeners to IP addressing."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Two Types of Internet Sockets"
+            ]
+          },
+          "purpose": "Try it yourself. Give a browser a temporary TCP port 51000 and a server TCP port 8000. Reverse their source and destination roles for a reply. Would a UDP listener receive that TCP stream?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Ports and Sockets** — Relate transport endpoints and listeners to IP addressing."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R874",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Three-Way Handshake"
+            ]
+          },
+          "purpose": "Start here. Read the first exchange only. SYN starts the conversation, SYN with ACK acknowledges and answers, then ACK confirms. Leave timing optimizations for later.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TCP Handshakes** — Trace a connection attempt at a conceptual level."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TCP handshake"
+            ]
+          },
+          "purpose": "See it work. In a synthetic exchange the first two messages arrive at 0 and 30 ms at the client side, counting its outgoing SYN first. The return trip took about 30 ms. No page bytes have arrived.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TCP Handshakes** — Trace a connection attempt at a conceptual level."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R862",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP basics"
+            ]
+          },
+          "purpose": "Try it yourself. Cover the last acknowledgement in your sketch. Which stage remains unconfirmed? Even a completed connection cannot tell you the response status.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TCP Handshakes** — Trace a connection attempt at a conceptual level."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Two Types of Internet Sockets"
+            ]
+          },
+          "purpose": "Start here. A reliable byte stream restores order and handles lost data while the connection works. It carries no markers for the sender’s separate writes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**TCP Streams** — Explain ordering, retransmission, and why an application must define message boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anatomy of an HTTP message"
+            ]
+          },
+          "purpose": "Try it yourself. Split BUS and STOP into reads BU and SSTOP. Join them and check the byte order. What length or delimiter could tell a reader where one message ends?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**TCP Streams** — Explain ordering, retransmission, and why an application must define message boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R876",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Common system errors"
+            ]
+          },
+          "purpose": "Start here. Search within the page for ECONNREFUSED, ECONNRESET and ETIMEDOUT. Use the descriptions as a glossary. Skip the code and installation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Connection Failures** — Distinguish refusal, reset, timeout, and the limitations of each observation."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R877",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Connection Reset by Peer"
+            ]
+          },
+          "purpose": "Try it yourself. Match a rejected attempt, an established connection cut short and a wait past a deadline to the three terms. None identifies a particular faulty machine on its own.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Connection Failures** — Distinguish refusal, reset, timeout, and the limitations of each observation."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Two Types of Internet Sockets"
+            ]
+          },
+          "purpose": "Start here. Compare a datagram with a stream. A datagram keeps a message boundary. UDP alone supplies no promise that the next message arrives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**UDP Datagrams** — Compare datagram delivery with TCP's reliable stream semantics."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R878",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Null Protocol Services"
+            ]
+          },
+          "purpose": "Try it yourself. Send paper messages A, B and C. If C arrives before A and B never arrives, mark the missing guarantees. Which extra work would the receiver need to show A through C in order?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**UDP Datagrams** — Compare datagram delivery with TCP's reliable stream semantics."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R879",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "QUIC"
+            ]
+          },
+          "purpose": "Start here. Find what QUIC adds above UDP. It tracks delivery for separate streams and integrates a secure handshake. HTTP/3 uses these streams.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**QUIC and HTTP/3** — Explain why QUIC uses UDP while providing transport features to HTTP/3."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R880",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP/3 - HTTP over QUIC"
+            ]
+          },
+          "purpose": "Try it yourself. Two responses occupy separate streams. One has a gap. Explain why the other can still make progress and why a shared slow link can still delay both.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**QUIC and HTTP/3** — Explain why QUIC uses UDP while providing transport features to HTTP/3."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R881",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Persistent connections"
+            ]
+          },
+          "purpose": "Start here. Compare opening a fresh connection for each file with sending a later request on one already open. Count the connection setups saved.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Connection Reuse** — Relate latency, multiplexing, and protocol choices without treating them as identical."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP/2 messages"
+            ]
+          },
+          "purpose": "Try it yourself. Draw two overlapping response streams on one connection. Reusing one connection for two consecutive requests also saves setup. Which drawing shows multiplexing?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Connection Reuse** — Relate latency, multiplexing, and protocol choices without treating them as identical."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 IP Addresses, versions 4 and 6"
+            ]
+          },
+          "purpose": "Start here. Find the loopback addresses 127.0.0.1 and ::1. Both stay on this machine. They belong to different address families.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Loopback and Dual Stack** — Explain local listener tests and IPv4/IPv6 address-family differences."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R876",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Common system errors, ECONNREFUSED"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic listener accepts only IPv4 at 127.0.0.1:8000. An attempt to ::1:8000 is refused. Check the address family before blaming the Internet provider.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Loopback and Dual Stack** — Explain local listener tests and IPv4/IPv6 address-family differences."
+          },
+          "outcomeIds": [
+            "APP1-O3"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Domain Names and DNS",
+      "coverage": "partial",
+      "gap": "Treat bus.example and every lookup as fictional. Skip domain registration and resolver settings.",
+      "resources": [
+        {
+          "resource": "R882",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Structure of domain names"
+            ]
+          },
+          "purpose": "Start here. Read times.bus.example from right to left. Mark the implied root, the example top-level label and the names beneath it. Use paper names throughout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**DNS Names and Hierarchy** — Explain labels, subdomains, the root, TLDs and delegated zones as a namespace rather than a hosting directory."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "There are 4 DNS servers involved in loading a webpage"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a parent referring a resolver to the servers responsible for a child zone. A dot separates labels. Which extra record would show a delegation?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**DNS Names and Hierarchy** — Explain labels, subdomains, the root, TLDs and delegated zones as a namespace rather than a hosting directory."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R883",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is the difference between a registrar and a registry?"
+            ]
+          },
+          "purpose": "Start here. Give the registrant the registration, the registrar the customer relationship and the registry the top-level registration database. Find who sets the delegation through the registrar.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Registration and Delegated Authority** — Trace registrant, registrar, registry and nameserver responsibilities, including expiry; separate ownership from hosting."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R882",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Who owns a domain name?"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose registration expires while the host keeps every file. Explain how delegation could stop working while the files survive. Skip buying or searching for names.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Registration and Delegated Authority** — Trace registrant, registrar, registry and nameserver responsibilities, including expiry; separate ownership from hosting."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R884",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What are the most common types of DNS record?"
+            ]
+          },
+          "purpose": "Start here. Read just A, AAAA, CNAME, NS and MX. Sort them into addresses, an alias, name service and mail routing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Records and Authorities** — Interpret A, AAAA, CNAME, NS and MX roles, distinguishing authoritative information from cached answers."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Authoritative DNS server"
+            ]
+          },
+          "purpose": "Try it yourself. A cached A record and a fresh answer list the same address. Which label tells you who answered? Explain why an MX record alone cannot locate the timetable page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Records and Authorities** — Interpret A, AAAA, CNAME, NS and MX roles, distinguishing authoritative information from cached answers."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The 8 steps in a DNS lookup"
+            ]
+          },
+          "purpose": "Start here. The small client that asks for help is the stub. Follow its recursive resolver through root and parent referrals to the authoritative answer. Stop before HTTP.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**From Stub to Recursive Resolution** — Trace stub, recursive and authoritative roles, referrals and answers; identify an already-cached response."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R882",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does a DNS request work?"
+            ]
+          },
+          "purpose": "See it work. Synthetic cold lookup. The stub asks once. The recursive resolver follows referrals for it. On a warm repeat the resolver has a usable answer and can skip those referrals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**From Stub to Recursive Resolution** — Trace stub, recursive and authoritative roles, referrals and answers; identify an already-cached response."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Browser DNS caching"
+            ]
+          },
+          "purpose": "Try it yourself. Add a valid browser entry to the repeat visit. Cross out calls that can disappear even before the recursive resolver is asked. A blank timing row cannot locate that cache by itself.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**From Stub to Recursive Resolution** — Trace stub, recursive and authoritative roles, referrals and answers; identify an already-cached response."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R882",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DNS refreshing"
+            ]
+          },
+          "purpose": "Start here. Start a synthetic clock when the resolver stores an address for 60 seconds. If the owner changes it at second 10, an ordinary fresh hit at second 40 may still return the old address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Positive, Negative and Local Caching** — Interpret TTLs, negative caches, stale observations and hosts-file overrides through a supplied timeline."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R885",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Background"
+            ]
+          },
+          "purpose": "See it work. For a different name, cache a missing-name answer for 30 seconds. Add the name at second 5. At second 20 the negative entry can still stand. At second 31 its lifetime has ended.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Positive, Negative and Local Caching** — Interpret TTLs, negative caches, stale observations and hosts-file overrides through a supplied timeline."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R672",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 2, Negative Responses"
+            ]
+          },
+          "purpose": "Try it yourself. Distinguish an absent name from a name without an AAAA record. Now put a local override first in the fictional lookup order. Which answer can appear without any DNS request?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Positive, Negative and Local Caching** — Interpret TTLs, negative caches, stale observations and hosts-file overrides through a supplied timeline."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R885",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Background"
+            ]
+          },
+          "purpose": "Start here. Read only the explanation of NXDOMAIN. The resolver returned a negative answer about a name. Ignore the provider setup instructions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Failure Evidence and Classification** — Distinguish NXDOMAIN, SERVFAIL and timeouts without inventing hidden resolver behavior."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R673",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sections 2.1 and 2.3"
+            ]
+          },
+          "purpose": "Try it yourself. Compare SERVFAIL with getting no reply before a deadline. Only the former returned a failure code. Sort these and NXDOMAIN by what arrived, leaving the underlying cause open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Failure Evidence and Classification** — Distinguish NXDOMAIN, SERVFAIL and timeouts without inventing hidden resolver behavior."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R886",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DNS over HTTPS"
+            ]
+          },
+          "purpose": "Start here. Stop before configuration. Draw the encrypted segment from the client to its chosen resolver. The resolver still needs to read the name to answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**DNS Observation and Privacy Limits** — Explain what local/browser resolution, encrypted DNS and synthetic traces do and do not establish."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Operating system (OS) level DNS caching"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic browser uses its own encrypted resolver. A system diagnostic consults a local cache. Explain how they could disagree without claiming either trace describes the other.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**DNS Observation and Privacy Limits** — Explain what local/browser resolution, encrypted DNS and synthetic traces do and do not establish."
+          },
+          "outcomeIds": [
+            "APP1-O4"
+          ],
+          "assessmentIds": [
+            "APP1-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Hosting and Delivery",
+      "coverage": "partial",
+      "gap": "Sketch the two delivery paths. No hosting account or public site is needed.",
+      "resources": [
+        {
+          "resource": "R887",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static vs. dynamic content"
+            ]
+          },
+          "purpose": "Start here. Compare a saved timetable file with a page assembled for one trip. Each needs a host. Registering a name alone produces neither page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Hosting Responsibilities and Content Models** — Compare static/dynamic delivery across shared, VM, managed and serverless hosting; distinguish hosting from naming."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R888",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shared hosting"
+            ]
+          },
+          "purpose": "Try it yourself. Compare sharing a server with renting a virtual machine. Now imagine a provider running the platform or invoking a function on demand. In each case name who updates the timetable and who maintains the machine. Skip the products.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Hosting Responsibilities and Content Models** — Compare static/dynamic delivery across shared, VM, managed and serverless hosting; distinguish hosting from naming."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R887",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Communicating through HTTP"
+            ]
+          },
+          "purpose": "Start here. Follow a path from the listening server to a file. If the requested file is absent, a reply can still travel back.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Origin Servers** — Trace a listening HTTP origin to the resource it serves without assuming a web framework."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Web server"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic browser receives 404 for /old.css. Identify evidence of an HTTP responder. What server log would tell you whether that particular origin handled the path?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Origin Servers** — Trace a listening HTTP origin to the resource it serves without assuming a web framework."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R889",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How is a reverse proxy different?"
+            ]
+          },
+          "purpose": "Start here. Draw the browser contacting a front server. That server may make a separate request to a private origin.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Reverse Proxies and Visibility** — Locate a proxy on the request path and identify which origin details browser inspection cannot prove."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Proxies"
+            ]
+          },
+          "purpose": "Try it yourself. In a synthetic trace the browser sees only the front server address. Add two possible origins behind it. Which one served the request? Leave it unknown until you have a matching upstream record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Reverse Proxies and Visibility** — Locate a proxy on the request path and identify which origin details browser inspection cannot prove."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R890",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does a CDN work?"
+            ]
+          },
+          "purpose": "Start here. Locate a copy near the reader and the source that supplied it. A nearby edge can answer without a new origin request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CDN Edges and Caching** — Explain geographically distributed delivery and when a response may not reach the origin."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Managed caches"
+            ]
+          },
+          "purpose": "Try it yourself. Trace a fresh edge hit followed by a miss for a different image. How many upstream requests are necessary if the edge can fetch only from that origin? Check for one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CDN Edges and Caching** — Explain geographically distributed delivery and when a response may not reach the origin."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R892",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does load balancing work?"
+            ]
+          },
+          "purpose": "Start here. Put two instances behind one address. The balancer chooses where each request goes. Circle the component making the choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Load Balancing** — Trace instance selection and identify what load balancing alone cannot guarantee about correctness or availability."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R892",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static load balancing algorithms"
+            ]
+          },
+          "purpose": "Try it yourself. Start a simple round robin at A. Trace three requests across A and B. A, B, A distributes turns. If B holds yesterday’s schedule, which reply could still be wrong?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Load Balancing** — Trace instance selection and identify what load balancing alone cannot guarantee about correctness or availability."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R890",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Is a CDN the same as a web host?"
+            ]
+          },
+          "purpose": "Start here. Separate a site’s name from the server that stores the original files. Draw a direct path and one through an edge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Delivery Path Comparison** — Compare two supplied paths and distinguish DNS answer, origin identity, intermediary response and actual serving location."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R889",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a reverse proxy?"
+            ]
+          },
+          "purpose": "See it work. Synthetic path A goes straight to the origin. Path B ends at an edge with a fresh copy. Both show 200 and the same timetable. Only A needs a new origin entry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Delivery Path Comparison** — Compare two supplied paths and distinguish DNS answer, origin identity, intermediary response and actual serving location."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does DNS work?"
+            ]
+          },
+          "purpose": "Try it yourself. Add an address answer to each path. Decide whether an IP address alone establishes a physical city or a specific backend. Ask for the serving node’s record before naming either.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Delivery Path Comparison** — Compare two supplied paths and distinguish DNS answer, origin identity, intermediary response and actual serving location."
+          },
+          "outcomeIds": [
+            "APP1-O5"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "URLs and Origins",
+      "coverage": "partial",
+      "gap": "Compare the example addresses on paper. Do not visit them or run the code snippets.",
+      "resources": [
+        {
+          "resource": "R893",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basics: anatomy of a URL"
+            ]
+          },
+          "purpose": "Start here. On paper divide https://bus.example:8443/stops/list?day=sat#times into scheme, authority, path, query and fragment. Stop before credentials.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**URL Identity and Components** — Parse scheme, authority, host, port, path, query and fragment and explain why a URL does not guarantee availability."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R894",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. Split the authority into bus.example and 8443. Replace the path with /closed. A well-formed address still needs a responder and an available resource.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**URL Identity and Components** — Parse scheme, authority, host, port, path, query and fragment and explain why a URL does not guarantee availability."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R895",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Current directory relative"
+            ]
+          },
+          "purpose": "Start here. Use https://bus.example/stops/list.html as the base. Drop the final file name before joining a plain relative file name. Read the results without running code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relative Reference Resolution** — Resolve references against a declared base; correct a mistaken path-only interpretation."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R895",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parent-directory relative"
+            ]
+          },
+          "purpose": "See it work. Joining ../map.svg first moves from /stops/ to /. The result is https://bus.example/map.svg. A bare map.svg would stay in /stops/.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relative Reference Resolution** — Resolve references against a declared base; correct a mistaken path-only interpretation."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R895",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Root relative"
+            ]
+          },
+          "purpose": "Try it yourself. Try /map.svg after changing the base directory to /routes/east/. The leading slash keeps the answer at the root of the same host. Check which part never depended on the directory.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relative Reference Resolution** — Resolve references against a declared base; correct a mistaken path-only interpretation."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R896",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Percent-encoding"
+            ]
+          },
+          "purpose": "Start here. Find the entry for #. Compare /stop%23a with /stop#a. In the first address the encoded sign is path data. In the second it starts a fragment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Encoding and Internationalized Names** — Identify percent-encoding and Unicode-name interpretation hazards."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R897",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Read the displayed conversion of a domain label to its ASCII form. Keep hostname conversion separate from path escapes. For a name that looks familiar, compare the complete normalized host before trusting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Encoding and Internationalized Names** — Identify percent-encoding and Unicode-name interpretation hazards."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R898",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definition of an origin"
+            ]
+          },
+          "purpose": "Start here. Copy the scheme, host and effective port for https://bus.example/stops. Change only the path. All three entries remain the same.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tuple Origins** — Compare scheme/host/port origin tuples, changing one component at a time."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R894",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Compare explicit port 443 with an omitted port for HTTPS, then try 8443. Which change creates a different origin? Repeat with HTTP and explain the scheme difference.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tuple Origins** — Compare scheme/host/port origin tuples, changing one component at a time."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R899",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Site"
+            ]
+          },
+          "purpose": "Start here. Start with the scheme and registrable domain. Read how public suffixes affect where that domain begins. Stop before the older schemeless model.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sites versus Origins** — Distinguish registrable-site relationships, subdomains and same-origin comparisons."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R899",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same-origin and cross-origin"
+            ]
+          },
+          "purpose": "Try it yourself. Compare https://a.bus.example with https://b.bus.example. Their hosts differ but both share the HTTPS site bus.example. Change only the second scheme and classify again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sites versus Origins** — Distinguish registrable-site relationships, subdomains and same-origin comparisons."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R900",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Follow the part after # into the current document. The browser uses that part locally. Leave it out of the HTTP target.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Navigation and Fragment Targets** — Predict request consequences of path, query, redirects and fragments; identify fragment-only nonfetches."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R893",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anchor"
+            ]
+          },
+          "purpose": "See it work. With /stops?day=sat already displayed, following #times normally keeps the document. Changing day to sun changes the query and can require another retrieval.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Navigation and Fragment Targets** — Predict request consequences of path, query, redirects and fragments; identify fragment-only nonfetches."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R901",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Principle"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic response directs the browser to /today. Identify the Location field that triggers the next navigation. Which of these changes can happen with no redirect response at all?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Navigation and Fragment Targets** — Predict request consequences of path, query, redirects and fragments; identify fragment-only nonfetches."
+          },
+          "outcomeIds": [
+            "APP1-O6"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "HTTP Semantics, Redirects and Caching",
+      "coverage": "partial",
+      "gap": "Treat the headers, times and responses as synthetic. Use fictional requests only.",
+      "resources": [
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anatomy of an HTTP message"
+            ]
+          },
+          "purpose": "Start here. Pair a GET for /stop.css with a 200 response. Mark the request target, the response status and the fields preceding any body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTP Exchanges and Message Anatomy** — Interpret request targets, fields, bodies and representation metadata in a supplied exchange."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R902",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serving assets with correct content type"
+            ]
+          },
+          "purpose": "Try it yourself. Give the sheet the type text/css. If the response instead describes text/html, what should you inspect before blaming the selector? Compare the declared type with the returned text.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTP Exchanges and Message Anatomy** — Interpret request targets, fields, bodies and representation metadata in a supplied exchange."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R903",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Safe, idempotent, and cacheable request methods"
+            ]
+          },
+          "purpose": "Start here. Use the table to sort GET, HEAD, POST, PUT, PATCH and DELETE. Safe describes requested effects. Idempotent asks what repeating the same request intends to change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Methods, Safety and Idempotence** — Predict GET, HEAD, POST, PUT, PATCH and DELETE intent; distinguish protocol properties from retry guarantees."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R904",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "See it work. Imagine deleting the same saved route twice. The first reply might report success and the next might say it is missing. The final absence is the same.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Methods, Safety and Idempotence** — Predict GET, HEAD, POST, PUT, PATCH and DELETE intent; distinguish protocol properties from retry guarantees."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R903",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP request methods"
+            ]
+          },
+          "purpose": "Try it yourself. Compare replacing a whole timetable with appending one trip. Identify PUT and POST. A lost reply leaves uncertainty about execution. Do not promise that retrying an append is harmless.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Methods, Safety and Idempotence** — Predict GET, HEAD, POST, PUT, PATCH and DELETE intent; distinguish protocol properties from retry guarantees."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R905",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Redirection messages"
+            ]
+          },
+          "purpose": "Start here. Find 303 and 307. Locate the destination in Location. Compare these with 200, 404 and 503 before inferring a cause.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Response Status and Redirect Semantics** — Interpret success, errors and Location redirects, including possible method changes."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R901",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Temporary redirections"
+            ]
+          },
+          "purpose": "Try it yourself. After an ordinary form POST, follow 303 with a retrieval and 307 with the same method and body. Check why an automatic repeat across these two codes could change the operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Response Status and Redirect Semantics** — Interpret success, errors and Location redirects, including possible method changes."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R906",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Principles of content negotiation"
+            ]
+          },
+          "purpose": "Start here. One address offers a timetable as HTML or plain text. Mark what the browser asks for with Accept and what the server selects with Content-Type.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Representations and Negotiation** — Compare Content-Type, negotiation, compression and body constraints for differing representations."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R906",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Accept-Encoding header"
+            ]
+          },
+          "purpose": "Try it yourself. Now allow gzip. Explain why compressed HTML can still have type text/html. Predict what a HEAD response omits even if it describes the same representation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Representations and Negotiation** — Compare Content-Type, negotiation, compression and body constraints for differing representations."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R907",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Directives"
+            ]
+          },
+          "purpose": "Start here. For an HTTP/1.1 request to https://bus.example:8443/today, copy the host and explicit port into Host. Separate this destination from the client address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Target Authority and Intermediary Fields** — Distinguish request authority from untrusted forwarded claims."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R908",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Security and privacy concerns"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic request claims a client address in a forwarding field. Without a trusted proxy record, mark its origin unknown. Omit real addresses from your notes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Target Authority and Intermediary Fields** — Distinguish request authority from untrusted forwarded claims."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R880",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP/2 – A protocol for greater performance"
+            ]
+          },
+          "purpose": "Start here. Compare the older textual message format with HTTP/2 frames. Locate the stream that identifies which exchange a frame belongs to.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**HTTP Versions and Transport** — Compare shared semantics with HTTP/1.1, HTTP/2 and HTTP/3 framing and multiplexing."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP/2 messages"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a GET and 200 over HTTP/1.1, HTTP/2 and HTTP/3. Preserve their meaning. Label the first two TCP and the last QUIC. Which details change when streams are interleaved?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**HTTP Versions and Transport** — Compare shared semantics with HTTP/1.1, HTTP/2 and HTTP/3 framing and multiplexing."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of caches"
+            ]
+          },
+          "purpose": "Start here. Draw a browser cache for one user and a shared cache in front of an origin. Mark who could reuse each stored response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Caches and Storage Scopes** — Separate browser/private and shared HTTP caches from application storage."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R909",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "private"
+            ]
+          },
+          "purpose": "Try it yourself. A personalized response allows private storage only. Cross out the shared copy. Can this directive tell you whether a separate application preference was saved? Keep that question open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Caches and Storage Scopes** — Separate browser/private and shared HTTP caches from application storage."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fresh and stale based on age"
+            ]
+          },
+          "purpose": "Start here. In this synthetic example, a response has max-age=60. Compare its current age with 60 before considering ordinary fresh reuse.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Freshness and Reuse** — Apply Cache-Control, freshness lifetime, no-store and private to a trace."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R909",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "max-age"
+            ]
+          },
+          "purpose": "See it work. At age 45 seconds there are 15 seconds of freshness left. At age 60 the response is stale. That does not by itself delete the stored bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Freshness and Reuse** — Apply Cache-Control, freshness lifetime, no-store and private to a trace."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R909",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "no-store"
+            ]
+          },
+          "purpose": "Try it yourself. Compare private, no-store and no-cache. Match each to restricting shared storage, forbidding storage of this exchange or requiring validation before reuse. Check the three definitions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Freshness and Reuse** — Apply Cache-Control, freshness lifetime, no-store and private to a trace."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation"
+            ]
+          },
+          "purpose": "Start here. A stale stored timetable has a tag and a last modification date. Find the conditional request fields associated with both validators.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Validators and Revalidation** — Trace ETag, Last-Modified, conditional requests and 304 without inventing a response body."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R910",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Caching of unchanged resources"
+            ]
+          },
+          "purpose": "See it work. Synthetic trace. A 200 supplies a timetable and the tag \"sat\". Later If-None-Match carries \"sat\". A 304 lets the cache use its stored body. No replacement timetable travels in the 304.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Validators and Revalidation** — Trace ETag, Last-Modified, conditional requests and 304 without inventing a response body."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "If-Modified-Since"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the tag check with a date check. If a changed timetable comes back in a 200, point to the new body. Compare the source of the displayed bytes in the two runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Validators and Revalidation** — Trace ETag, Last-Modified, conditional requests and 304 without inventing a response body."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Vary"
+            ]
+          },
+          "purpose": "Start here. Two requests have the same URL but carry different language preferences. Vary names the request fields that a cache compares when selecting a stored response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Variants and Cache Keys** — Interpret Vary and representation selection for requests to one URL."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R906",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Vary response header"
+            ]
+          },
+          "purpose": "Try it yourself. Store English with Vary on Accept-Language. Try a French request, then the original English request with the same field value. Which can reuse that fresh English entry under this rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Variants and Cache Keys** — Interpret Vary and representation selection for requests to one URL."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View a log of requests"
+            ]
+          },
+          "purpose": "Start here. Read the request table description. Use synthetic rows for a memory-cache hit and a 200 transferred from an edge. Ignore tools that export or repeat requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**What a Waterfall Proves** — Distinguish cache hits, forwarded requests and origin observation; correct an unsupported origin-contact claim."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shared cache"
+            ]
+          },
+          "purpose": "Try it yourself. A network transfer proves more than a memory hit, yet either can leave the origin untouched. Name the matching upstream and origin records needed to support a claim of origin contact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**What a Waterfall Proves** — Distinguish cache hits, forwarded requests and origin observation; correct an unsupported origin-contact claim."
+          },
+          "outcomeIds": [
+            "APP1-O7"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "HTTPS and TLS",
+      "coverage": "partial",
+      "gap": "Use supplied trust decisions on paper. Stop at warnings and keep all browser checks enabled.",
+      "resources": [
+        {
+          "resource": "R912",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transport Layer Security (TLS)"
+            ]
+          },
+          "purpose": "Start here. Read the three protections above the handshake. Consider a timetable altered in transit and a timetable already wrong at its source. Which problem can protected transport address?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTPS Guarantees** — Explain protected transport and the risks of plaintext HTTP."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Proxies"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a protected browser-to-proxy link. The proxy terminates that connection. Mark the proxy-to-origin link unknown until the synthetic record describes it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTPS Guarantees** — Explain protected transport and the risks of plaintext HTTP."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R913",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a TLS handshake?"
+            ]
+          },
+          "purpose": "Start here. Start with the introductory description. The peers agree on protection and establish shared keys. For browser HTTPS, the browser also checks the server’s identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TLS Handshake** — Describe negotiated cryptography and authenticated key establishment conceptually."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R912",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TLS handshake"
+            ]
+          },
+          "purpose": "Try it yourself. On paper label a client offer, a server selection and a completed protected exchange. Which step needs identity evidence? Skip server configuration and avoid assuming one packet sequence for every version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**TLS Handshake** — Describe negotiated cryptography and authenticated key establishment conceptually."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R675",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is an SSL certificate?"
+            ]
+          },
+          "purpose": "Start here. Find the domain name and issuer. The historical name SSL appears in the article. Use TLS for modern HTTPS. Skip certificate purchase and installation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Certificate Chains and Hostname Identity** — Explain trust anchors, issuers, and certificate validation; relate requested host identity to a certificate without equating it to content honesty."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R914",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Certificate Compatibility"
+            ]
+          },
+          "purpose": "See it work. In a synthetic chain the leaf names bus.example, an intermediate signs it and a trusted root anchors the path. A missing intermediate can prevent a client from building that path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Certificate Chains and Hostname Identity** — Explain trust anchors, issuers, and certificate validation; relate requested host identity to a certificate without equating it to content honesty."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R877",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TLS name mismatch error"
+            ]
+          },
+          "purpose": "Try it yourself. Change the requested name to map.example while keeping a certificate valid only for bus.example. Even a trusted chain cannot fix that mismatch. Read only the cause and stop at the warning.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Certificate Chains and Hostname Identity** — Explain trust anchors, issuers, and certificate validation; relate requested host identity to a certificate without equating it to content honesty."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R915",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What does the TLS SNI extension do?"
+            ]
+          },
+          "purpose": "Start here. Two sites share one IP address. Identify the server name the client indicates so the server can select a suitable certificate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Protocol Negotiation** — Explain SNI and ALPN at an appropriate introductory level."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R916",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Application Layer Protocol Negotiation (ALPN)"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine an offer of h2 and http/1.1 with h2 selected. Label the server name and the chosen protocol separately. Which one identifies an application protocol? Skip historical setup advice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Protocol Negotiation** — Explain SNI and ALPN at an appropriate introductory level."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R879",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "QUIC"
+            ]
+          },
+          "purpose": "Start here. Trace where the TLS handshake fits into QUIC setup. Compare with the separate TCP and TLS stages in a typical new HTTP/2 connection over HTTPS.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**TLS and QUIC** — Distinguish TLS use with TCP-based HTTPS and HTTP/3 over QUIC."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R880",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP/3 - HTTP over QUIC"
+            ]
+          },
+          "purpose": "Try it yourself. Draw HTTPS over TCP and HTTP/3 over QUIC over UDP. Check why the UDP label alone says nothing about whether the page is protected.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**TLS and QUIC** — Distinguish TLS use with TCP-based HTTPS and HTTP/3 over QUIC."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R917",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of mixed content"
+            ]
+          },
+          "purpose": "Start here. A protected document refers to a sheet over ordinary HTTP on a remote host. Find stylesheets in the blockable category. Use the example on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mixed Content** — Explain security warnings, downgrade risks, and secure-context boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R917",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Developer console"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a mixed-content warning with an HTTP 404. Which observation needs an HTTP response? Leave browser protections on and record only the synthetic labels.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mixed Content** — Explain security warnings, downgrade risks, and secure-context boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R877",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TLS untrusted certificate error"
+            ]
+          },
+          "purpose": "Start here. Compare the two certificate error causes. Use them as sample labels only. Skip solutions and settings. A trust path and a matching name require different checks.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Trust Failures** — Classify supplied certificate/hostname errors without bypassing browser validation."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        },
+        {
+          "resource": "R912",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Server authentication"
+            ]
+          },
+          "purpose": "Try it yourself. An issuer is trusted but the name differs. In a second case the name matches but no trusted path is available. Record the failed check for each, stop before application data and leave trust settings untouched.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Trust Failures** — Classify supplied certificate/hostname errors without bypassing browser validation."
+          },
+          "outcomeIds": [
+            "APP1-O8"
+          ],
+          "assessmentIds": [
+            "APP1-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Browser Architecture",
+      "coverage": "partial",
+      "gap": "Read the diagrams as examples of one browser. Leave the process and security settings alone.",
+      "resources": [
+        {
+          "resource": "R918",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Browser architecture"
+            ]
+          },
+          "purpose": "Start here. Follow one click in the Chrome example. Separate the address bar, network work, the document renderer and the work of putting pixels on screen.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Browser Responsibilities** — Identify UI, navigation, networking, rendering, and device interaction roles."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R918",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Which process controls what?"
+            ]
+          },
+          "purpose": "Try it yourself. Assign a new tab, a request for a timetable and drawing its heading to the roles described. Label the diagram as one implementation. A role need not have a process to itself.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Browser Responsibilities** — Identify UI, navigation, networking, rendering, and device interaction roles."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R918",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Execute program on Process and Thread"
+            ]
+          },
+          "purpose": "Start here. Put two threads inside one process. Mark what they share. Draw another process with a separate memory space and a message crossing the boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Browser Processes** — Explain conceptual process separation, threads, and sandbox boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R918",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The benefit of multi-process architecture in Chrome"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose one tab stops responding but the address bar still works. Explain how separation can help. A sandbox limits what a process may access. Can this symptom tell you the exact process count?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Browser Processes** — Explain conceptual process separation, threads, and sandbox boundaries."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R919",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering engine"
+            ]
+          },
+          "purpose": "Start here. Read the opening definition and find Blink, Gecko and WebKit. Label their common job using HTML, style rules and the resulting page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rendering Engines** — Distinguish Blink, Gecko, and WebKit as engine implementations."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Renderer processes handle web contents"
+            ]
+          },
+          "purpose": "Try it yourself. Find the role responsible for layout in the Chrome example. Which part of your answer could you carry to another engine without assuming the same threads?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rendering Engines** — Distinguish Blink, Gecko, and WebKit as engine implementations."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R921",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JavaScript engine"
+            ]
+          },
+          "purpose": "Start here. Find V8, SpiderMonkey and JavaScriptCore. These execute scripts. The rendering engine handles how the document looks. Skip compilation details.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**JavaScript Engines** — Distinguish V8, SpiderMonkey, and JavaScriptCore from layout/rendering engines."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JavaScript compilation"
+            ]
+          },
+          "purpose": "Try it yourself. Pair V8 with Blink, SpiderMonkey with Gecko and JavaScriptCore with WebKit. Cross out script execution for a plain heading with no scripts. Which work still remains?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**JavaScript Engines** — Distinguish V8, SpiderMonkey, and JavaScriptCore from layout/rendering engines."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R860",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Accessible and interoperable"
+            ]
+          },
+          "purpose": "Start here. Pick one shared behavior, such as following a link to a heading. Identify what a standard lets the document author expect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Engine Variations** — Explain how shared standards coexist with implementation differences."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R922",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why do cross-browser issues occur?"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine two browsers showing the same link with different default fonts. Separate a visual difference from failure to reach the target. Name the version, viewport and input needed for a fair comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Engine Variations** — Explain how shared standards coexist with implementation differences."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R923",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview"
+            ]
+          },
+          "purpose": "Start here. Read the motivation and stop before configuration. A renderer handles content from sites you might not trust. Process boundaries can limit what one renderer can read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Site Isolation** — Explain why browsers isolate potentially untrusted content."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R918",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Per-frame renderer processes - Site Isolation"
+            ]
+          },
+          "purpose": "Try it yourself. Draw an embedded map from another site inside the timetable. Mark a possible process boundary around the map. Why is seeing both on screen insufficient evidence of shared memory?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Site Isolation** — Explain why browsers isolate potentially untrusted content."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R924",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How to open the devtools in your browser"
+            ]
+          },
+          "purpose": "Start here. On a blank tab, open the inspector through the menu. Locate the area for document nodes and the Network panel. Avoid personal tabs and the console.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Browser Inspection** — Relate developer-tool observations to engine behavior without unsupported generalization."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R925",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When to use the Network panel"
+            ]
+          },
+          "purpose": "Try it yourself. Match a missing file question to Network and a missing style question to the inspector. Which panel could establish the browser’s exact internal thread schedule? Leave that claim open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Browser Inspection** — Relate developer-tool observations to engine behavior without unsupported generalization."
+          },
+          "outcomeIds": [
+            "APP1-O9"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Navigation and Resource Loading",
+      "coverage": "partial",
+      "gap": "Use the timing examples and diagrams. You can skip scripts and online performance tests.",
+      "resources": [
+        {
+          "resource": "R926",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A simple navigation"
+            ]
+          },
+          "purpose": "Start here. Follow one new navigation through response handling to commitment, when the renderer starts using the new document. Mark a redirect before that point.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Navigation and Connection Reuse** — Trace history decisions, redirects and reused connections; distinguish navigation commitment from prior network steps."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R881",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Persistent connections"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a new visit using an existing connection with a history traversal that restores an existing document. Which still sends a request? A missing connection setup alone cannot distinguish them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Navigation and Connection Reuse** — Trace history decisions, redirects and reused connections; distinguish navigation commitment from prior network steps."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parsing"
+            ]
+          },
+          "purpose": "Start here. A browser can begin building the document before the final bytes arrive. Use a synthetic first piece containing a complete heading and a later piece containing a list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Incremental Document Streaming** — Explain how arriving bytes can lead to progressive parsing before full response completion."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Construction of a DOM"
+            ]
+          },
+          "purpose": "Try it yourself. Pause after the first piece. Draw only the nodes the parser can know about. Explain why early construction need not mean the heading is already visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Incremental Document Streaming** — Explain how arriving bytes can lead to progressive parsing before full response completion."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Subresource loading"
+            ]
+          },
+          "purpose": "Start here. On paper, the document names a sheet, an image and a script. The sheet names a font used by the heading. Draw arrows from each source to what it reveals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Discovery** — Trace stylesheet, script, image and font requests through a supplied document."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View initiators and dependencies"
+            ]
+          },
+          "purpose": "Try it yourself. In a synthetic waterfall the font follows the sheet. Check the initiator before assuming a dependency from that order. Which three files could the document reveal directly?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Resource Discovery** — Trace stylesheet, script, image and font requests through a supplied document."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R927",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What's a preload scanner?"
+            ]
+          },
+          "purpose": "Start here. Imagine a parser waiting on a script. A scanner can still notice an image address later in the received markup. Stop before the implementation examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Preload and Priority** — Contrast speculative discovery and observed resource scheduling without presuming one browser algorithm."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preload scanner"
+            ]
+          },
+          "purpose": "Try it yourself. Separate finding the image from deciding when to fetch it and when it finishes. If a smaller, later image finishes first, is that enough to infer a priority rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Preload and Priority** — Contrast speculative discovery and observed resource scheduling without presuming one browser algorithm."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JavaScript can block the parsing"
+            ]
+          },
+          "purpose": "Start here. Trace a classic external script without special attributes. The parser can wait for it. A relevant stylesheet can delay display even while the document tree grows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Blocking Behavior** — Distinguish parser-blocking scripts, async/deferred execution and render-blocking styles with a fixture."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R928",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "async and defer"
+            ]
+          },
+          "purpose": "See it work. Compare two external classic scripts. An async script can run as soon as it is ready. A deferred one runs after parsing and before DOMContentLoaded. Read the descriptions only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Blocking Behavior** — Distinguish parser-blocking scripts, async/deferred execution and render-blocking styles with a fixture."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R929",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CSS Object Model"
+            ]
+          },
+          "purpose": "Try it yourself. Place a slow, applicable sheet before a heading. Mark when the text could exist in the document and why its final appearance can still be waiting. Keep script timing and style readiness separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Blocking Behavior** — Distinguish parser-blocking scripts, async/deferred execution and render-blocking styles with a fixture."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R930",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DOMContentLoaded event"
+            ]
+          },
+          "purpose": "Start here. Stop at Syntax. Separate completion of parsing and deferred script work from the later load event, which can still be waiting for an image.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Readiness Milestones** — Compare load events, first paint and interactive readiness without equating them."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Interactivity"
+            ]
+          },
+          "purpose": "See it work. Synthetic observations in milliseconds. First paint 80, DOMContentLoaded 120, load 300, first successful interaction test 390. At 150 the parser is done. The interaction has not been checked.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Readiness Milestones** — Compare load events, first paint and interactive readiness without equating them."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View load events"
+            ]
+          },
+          "purpose": "Try it yourself. Mark which two event lines the tool supplies. Does the first successful test establish the earliest possible interaction? Record the interval you actually observed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Readiness Milestones** — Compare load events, first paint and interactive readiness without equating them."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timing breakdown phases explained"
+            ]
+          },
+          "purpose": "Start here. Find waiting for the first byte and receiving the body. Check for a cached response or a reused connection before interpreting a missing setup phase.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Waterfall Investigation** — Interpret timing, cache, reuse and failure indicators; identify evidence missing from a delay diagnosis."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R931",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is TTFB?"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic request waits 400 ms and downloads in 5 ms. Mark the long phase. Name two possible contributors and ask for server timing before assigning the full wait to application code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Waterfall Investigation** — Interpret timing, cache, reuse and failure indicators; identify evidence missing from a delay diagnosis."
+          },
+          "outcomeIds": [
+            "APP1-O10"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "HTML and CSS Parsing",
+      "coverage": "partial",
+      "gap": "Inspect supplied markup and rules. Leave full document authoring for APP17.",
+      "resources": [
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Building the DOM tree"
+            ]
+          },
+          "purpose": "Start here. Follow bytes through character decoding and tokens to document nodes. Sketch one heading as an element with a text child.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTML Decoding and Tree Building** — Trace bytes, tokens and DOM construction, including a recoverable malformed-markup case."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R932",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using the DOM inspector"
+            ]
+          },
+          "purpose": "See it work. On paper parse two paragraph starts in a row, each followed by text. The second start closes the first paragraph even with no written end tag. Draw siblings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTML Decoding and Tree Building** — Trace bytes, tokens and DOM construction, including a recoverable malformed-markup case."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The DOM versus view source"
+            ]
+          },
+          "purpose": "Try it yourself. Compare source and inspected nodes in the example. Which change could the parser make without altering the file? Keep the original text as evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTML Decoding and Tree Building** — Trace bytes, tokens and DOM construction, including a recoverable malformed-markup case."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R934",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Accessibility tree"
+            ]
+          },
+          "purpose": "Start here. Find the role and accessible name a browser can expose for a link. Compare the link text with the address it points to.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source, DOM and Accessibility Models** — Compare source bytes, document nodes and accessibility representations without authoring a full interface."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Building the accessibility tree"
+            ]
+          },
+          "purpose": "Try it yourself. For the link Jump to times, draw the source, the link node and a possible role and name. Can this sketch prove what a particular screen reader announces? Record that as untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source, DOM and Accessibility Models** — Compare source bytes, document nodes and accessibility representations without authoring a full interface."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R935",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Errors within CSS declaration blocks"
+            ]
+          },
+          "purpose": "Start here. In a rule for a heading, give color the invalid value 12px and keep a valid border declaration. Predict which declaration survives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSS Parsing and Selector Matching** — Trace a rule through parser recovery and element matching."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspecting the applied CSS"
+            ]
+          },
+          "purpose": "Try it yourself. Now leave the declarations valid and change the selector to a different heading ID. Check why a valid rule might never apply. Which case lets the original border survive?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**CSS Parsing and Selector Matching** — Trace a rule through parser recovery and element matching."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conflicting rules"
+            ]
+          },
+          "purpose": "Start here. Start with ordinary rules in one stylesheet and layer. At equal specificity a later rule can win. A more specific matching rule can beat that later rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cascade and Inheritance** — Resolve competing declarations and inheritance to predict displayed values."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R936",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inheritance"
+            ]
+          },
+          "purpose": "See it work. A parent sets text to navy. Its child has no color rule and inherits navy. Now give the child a direct green color. Green replaces the inherited result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cascade and Inheritance** — Resolve competing declarations and inheritance to predict displayed values."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solving specificity issues"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the winning color when an ID rule says navy and a later element rule says green for the same heading. Under the stated conditions, find why the ID wins.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cascade and Inheritance** — Resolve competing declarations and inheritance to predict displayed values."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspecting the applied CSS"
+            ]
+          },
+          "purpose": "Start here. Compare the rules panel with Computed. A rule can appear among matching declarations even when another value wins. Look for crossed-out values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Computed Styles and CSSOM** — Inspect computed values versus authored rules and document nodes."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R937",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CSS Object Model (CSSOM)"
+            ]
+          },
+          "purpose": "Try it yourself. Label a document heading, a style rule and the resulting color separately. The document tree holds the heading. Which model represents the rule? Skip the interface list.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Computed Styles and CSSOM** — Inspect computed values versus authored rules and document nodes."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging problems in CSS"
+            ]
+          },
+          "purpose": "Start here. A heading exists but its left border is gone. Start by checking the delivered file and then the matching rules. Reduce the example to just that heading.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Parser and Style Failure Investigation** — Contrast an invalid declaration, unmatched selector and HTML recovery; select a discriminating observation."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R935",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Errors within CSS declaration blocks"
+            ]
+          },
+          "purpose": "See it work. An invalid width can be discarded inside a matching rule. A valid width under the wrong ID has no matching rule on this heading. Both can leave the same bare edge.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Parser and Style Failure Investigation** — Contrast an invalid declaration, unmatched selector and HTML recovery; select a discriminating observation."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R932",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTML and debugging"
+            ]
+          },
+          "purpose": "Try it yourself. Add a third possibility, a repaired document tree with different nesting. Choose one observation for each possibility from the source, the inspected tree and the matched rules.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Parser and Style Failure Investigation** — Contrast an invalid declaration, unmatched selector and HTML recovery; select a discriminating observation."
+          },
+          "outcomeIds": [
+            "APP1-O11"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Layout to Pixels",
+      "coverage": "partial",
+      "gap": "Use the box dimensions and paint order in the examples. Browser optimizations can vary.",
+      "resources": [
+        {
+          "resource": "R938",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Box generation"
+            ]
+          },
+          "purpose": "Start here. Compare a document node with the box it generates. Mark a heading with display set to none. Its node remains even though it creates no layout box.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rendered Boxes** — Distinguish the box/render representation from DOM nodes."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R929",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Render Tree"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a visible link and the hidden heading. Which appears in the document tree only? Check why counting nodes cannot give an exact box count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rendered Boxes** — Distinguish the box/render representation from DOM nodes."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R939",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Identifying the containing block"
+            ]
+          },
+          "purpose": "Start here. For an ordinary block in normal flow, find the ancestor whose content area supplies the width reference. Leave positioned elements for later.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layout Constraints** — Explain geometry, containing blocks, and basic formatting context."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R939",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Calculating percentage values from the containing block"
+            ]
+          },
+          "purpose": "See it work. A 400 CSS pixel content area gives a normal child at 50 percent a content width of 200 pixels. Assume no padding, borders or other constraints.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layout Constraints** — Explain geometry, containing blocks, and basic formatting context."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R938",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Normal flow"
+            ]
+          },
+          "purpose": "Try it yourself. Shrink the parent to 240 pixels. Check for 120. If text wraps onto another line, predict which following box moves down in the same flow.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layout Constraints** — Explain geometry, containing blocks, and basic formatting context."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R940",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Viewport sizes are mutable"
+            ]
+          },
+          "purpose": "Start here. Start with one line of text. Narrow the available width until it wraps. Explain why a smaller viewport can change height without changing any words.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Text and Viewports** — Relate font metrics and viewport changes to layout results."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R941",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The default behavior"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the width fixed and substitute a wider font. Count how many words fit on the first line in your sketch. What measurement would distinguish a font change from a resize?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Text and Viewports** — Relate font metrics and viewport changes to layout results."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Paint"
+            ]
+          },
+          "purpose": "Start here. Draw two overlapping opaque rectangles. Keep both positions fixed. Reverse the order in which they are painted and predict the visible color at the overlap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Paint Order** — Explain painting instructions, stacking, and visible order."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R942",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nested stacking contexts"
+            ]
+          },
+          "purpose": "Try it yourself. Put a child inside the lower group. Explain why its high local stack level need not put it above the other group. Compare the parents before comparing their children.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Paint Order** — Explain painting instructions, stacking, and visible order."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How would you draw a page?"
+            ]
+          },
+          "purpose": "Start here. Separate instructions to draw a navy border from the colored pixels that result. Rasterization turns drawing instructions into pixel data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Rasterization** — Explain conversion of paint operations into pixels."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Raster and composite off of the main thread"
+            ]
+          },
+          "purpose": "Try it yourself. Divide a page into four tiles. Mark the tiles crossing the border. Why might the browser prepare visible tiles first? Label this as the article’s implementation model.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Rasterization** — Explain conversion of paint operations into pixels."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is compositing"
+            ]
+          },
+          "purpose": "Start here. Trace how prepared layers can be combined into a frame. Locate which work is coordinated by a compositor and where the GPU can help.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compositing** — Explain compositing layers and conceptual GPU responsibilities."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R864",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Compositing"
+            ]
+          },
+          "purpose": "Try it yourself. Move an already prepared layer over a background in your drawing. Identify which pixels might be reused. Does each document element need a dedicated layer?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compositing** — Explain compositing layers and conceptual GPU responsibilities."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R943",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The pixel pipeline"
+            ]
+          },
+          "purpose": "Start here. Follow the longest path from a style change through geometry, paint and composition. Find the shorter paths where work can be skipped.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Incremental Rendering** — Describe what changes can require style, layout, paint, or compositing work."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R920",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating rendering pipeline is costly"
+            ]
+          },
+          "purpose": "See it work. Changing heading width can rewrap text and move the next line. Changing only its color can preserve geometry while repainting. Compare the earliest work each needs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Incremental Rendering** — Describe what changes can require style, layout, paint, or compositing work."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R943",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The pixel pipeline, composite only"
+            ]
+          },
+          "purpose": "Try it yourself. Consider moving an already composited layer with a transform. Mark possible reuse and state what a browser performance trace would need to confirm. Avoid promising that every transform skips paint.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Incremental Rendering** — Describe what changes can require style, layout, paint, or compositing work."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R944",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Images without dimensions"
+            ]
+          },
+          "purpose": "Start here. Compare two pages while an image arrives late. One reserves its final dimensions and one leaves no room. Predict where the timetable will move.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Visual Diagnostics** — Identify layout shifts, missing styles, and delayed paint using controlled comparisons."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging problems in CSS"
+            ]
+          },
+          "purpose": "Try it yourself. A shifted heading, an unstyled heading and a heading that first appears late need different evidence. Match them to two geometry observations, a rule check and a paint timeline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Visual Diagnostics** — Identify layout shifts, missing styles, and delayed paint using controlled comparisons."
+          },
+          "outcomeIds": [
+            "APP1-O12"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Security, State and Privacy",
+      "coverage": "partial",
+      "gap": "Use synthetic state and permissions. Keep real browsing records and credentials out of your notes.",
+      "resources": [
+        {
+          "resource": "R898",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cross-origin network access"
+            ]
+          },
+          "purpose": "Start here. Separate navigating to another site from letting a script read its reply. Mark which operation asks for access to response data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Same-Origin and CORS Decisions** — Classify browser read boundaries without confusing them with transport delivery or bypasses."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R945",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functional overview"
+            ]
+          },
+          "purpose": "See it work. Synthetic simple cross-origin read. The server returns 200 without an allowance for the requesting origin. Network shows a response while the browser withholds it from the script.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Same-Origin and CORS Decisions** — Classify browser read boundaries without confusing them with transport delivery or bypasses."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R945",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preflighted requests"
+            ]
+          },
+          "purpose": "Try it yourself. A different synthetic attempt stops at a failed permission check before the intended request. Which request reached the server in each case? Use the diagrams only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Same-Origin and CORS Decisions** — Classify browser read boundaries without confusing them with transport delivery or bypasses."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R946",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What cookies are used for"
+            ]
+          },
+          "purpose": "Start here. Imagine a made-up session label sent back with matching requests. The label can refer to state at the server. Keep real cookie values out of notes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cookies and Session Identifiers** — Explain cookie scope, transport and conceptual session state without backend implementation."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R946",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define where cookies are sent"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a host-only cookie scoped to /trips with requests for /trips/today and /fares on the same HTTPS host. Hold all other conditions equal. Which path matches? What does Secure restrict?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cookies and Session Identifiers** — Explain cookie scope, transport and conceptual session state without backend implementation."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R947",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concepts and usage"
+            ]
+          },
+          "purpose": "Start here. Put a saved language choice in local storage. Compare that key and value with an HTTP cache entry holding a stylesheet. Which one follows HTTP freshness rules?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Storage versus HTTP Caching** — Contrast local storage, HTTP caches and service-worker-controlled resources."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R948",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Service worker concepts and usage"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a worker responding with a stored file. A network trip can be absent even when ordinary HTTP caching is disabled. What evidence would distinguish this from a normal memory-cache hit? Skip registration.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Storage versus HTTP Caching** — Contrast local storage, HTTP caches and service-worker-controlled resources."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R949",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Potentially trustworthy origins"
+            ]
+          },
+          "purpose": "Start here. Find the special treatment of loopback. A local HTTP origin can qualify for some protected features even though the network exchange used no TLS.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Trustworthy Contexts and Permissions** — Apply earlier TLS and mixed-content understanding to secure-context and permission scenarios without repeating TLS."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R950",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concepts and usage"
+            ]
+          },
+          "purpose": "Try it yourself. A synthetic feature requires a secure context and user permission. The context qualifies but permission is denied. Explain why HTTPS alone would not grant it. Leave device settings unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Trustworthy Contexts and Permissions** — Apply earlier TLS and mixed-content understanding to secure-context and permission scenarios without repeating TLS."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R951",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Personal and private information"
+            ]
+          },
+          "purpose": "Start here. Identify personal details in an invented request containing a name, a location and a session label. Retain only the path pattern and status needed for the exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Threat and Privacy Boundaries** — Recognize CSRF, untrusted content, credential exposure and sensitive observation data at a foundation level."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R952",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview"
+            ]
+          },
+          "purpose": "Try it yourself. Read the definition only. An unwanted action can carry an existing session even when another site cannot read the reply. Separate evidence of a sent request from evidence of the user’s intent. Treat unfamiliar content as untrusted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Threat and Privacy Boundaries** — Recognize CSRF, untrusted content, credential exposure and sensitive observation data at a foundation level."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R945",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simple requests"
+            ]
+          },
+          "purpose": "Start here. Classify two synthetic observations. A certificate warning stops setup before HTTP. A 200 with a cross-origin read warning reaches HTTP. Identify the earliest supported boundary for each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Security Symptom Diagnosis** — Distinguish TLS, CORS, HTTP, storage and permission failures using labeled evidence."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        },
+        {
+          "resource": "R950",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Requesting permission"
+            ]
+          },
+          "purpose": "Try it yourself. Add a missing file with 404, a blocked storage operation and a denied device request. Match each to HTTP, site data policy or feature permission. Which could changing a file path fix?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Security Symptom Diagnosis** — Distinguish TLS, CORS, HTTP, storage and permission failures using labeled evidence."
+          },
+          "outcomeIds": [
+            "APP1-O13"
+          ],
+          "assessmentIds": [
+            "APP1-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "End-to-End Diagnosis",
+      "coverage": "partial",
+      "gap": "Use a disposable page on loopback. The final defense in 14.4 uses your own course evidence alone.",
+      "resources": [
+        {
+          "resource": "R953",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Running a local HTTP server"
+            ]
+          },
+          "purpose": "Start here. Use two small practice files in an empty directory. Follow the course’s loopback command in Shared environment and observation rules. Skip extensions, installs and default all-interface commands.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Healthy Navigation and Controls** — Reproduce a static local site and fragment-only navigation; separate loopback evidence from public DNS/TLS claims."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R954",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Command line option --bind"
+            ]
+          },
+          "purpose": "See it work. From the disposable folder use python3 -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/index.html. On Windows use py -3.11 instead of python3. Stop with Ctrl+C.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Healthy Navigation and Controls** — Reproduce a static local site and fragment-only navigation; separate loopback evidence from public DNS/TLS claims."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R900",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Follow a #times link to an existing heading on the same static page. Check for a changed address with no second document request. List the public DNS and TLS steps this run leaves untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Healthy Navigation and Controls** — Reproduce a static local site and fragment-only navigation; separate loopback evidence from public DNS/TLS claims."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R925",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspect a resource's details"
+            ]
+          },
+          "purpose": "Start here. A heading lost its left border. Check the sheet row first. Separate a missing response from an HTTP error and a successful transfer. Use your own loopback files instead of the demo.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layered Fault Investigation** — Classify controlled connection, missing-resource, visual and labeled synthetic failures with evidence provenance."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspecting the applied CSS"
+            ]
+          },
+          "purpose": "See it work. In the bus example both faults remove the line. A missing sheet returns 404. A sheet with #time instead of #times returns 200 but misses the heading. Both yield a computed left border width of 0px.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layered Fault Investigation** — Classify controlled connection, missing-resource, visual and labeled synthetic failures with evidence provenance."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View HTTP headers"
+            ]
+          },
+          "purpose": "Try it yourself. Compare those rows with a refused connection and a labeled synthetic name failure. Which cases have HTTP status evidence? Keep only the file name, status and relevant computed value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Layered Fault Investigation** — Classify controlled connection, missing-resource, visual and labeled synthetic failures with evidence provenance."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R933",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Make a reduced test case of the problem"
+            ]
+          },
+          "purpose": "Start here. Hold the browser, viewport and cache setting fixed. Restore the selector’s missing s and reload. Compare the matching rule and computed width against the healthy run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repair and Re-observation** — Repair bounded local faults and verify changed behavior using the same observation conditions."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        },
+        {
+          "resource": "R911",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Emulate a first-time visitor by disabling the browser cache"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with the original files while the tools are open. In the practice pair expect a 200 sheet and an 8px border. Restore the cache setting. Why would a 200 alone be a weak repair check?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Repair and Re-observation** — Repair bounded local faults and verify changed behavior using the same observation conditions."
+          },
+          "outcomeIds": [
+            "APP1-O14"
+          ],
+          "assessmentIds": [
+            "APP1-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}

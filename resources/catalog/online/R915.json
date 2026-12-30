@@ -1,0 +1,15 @@
+{
+  "id": "R915",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is SNI?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/ssl/what-is-sni/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The shared-address example explains how a TLS client indicates a server name.",
+    "checkedOn": "2026-12-30"
+  }
+}

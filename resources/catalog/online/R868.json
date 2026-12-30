@@ -1,0 +1,15 @@
+{
+  "id": "R868",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is a packet?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-packet/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Layer headers explain how one packet travels in successive frames.",
+    "checkedOn": "2026-12-30"
+  }
+}

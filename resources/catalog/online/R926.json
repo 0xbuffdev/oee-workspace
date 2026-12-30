@@ -1,0 +1,15 @@
+{
+  "id": "R926",
+  "kind": "article",
+  "title": "Chrome for Developers, Inside look at modern web browser (part 2)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/blog/inside-browser-part2",
+    "notes": "Use Chrome as one worked example. Browser implementations and process boundaries vary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A navigation timeline distinguishes receiving a response from committing a document.",
+    "checkedOn": "2026-12-30"
+  }
+}

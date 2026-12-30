@@ -1,0 +1,15 @@
+{
+  "id": "R859",
+  "kind": "documentation",
+  "title": "MDN, How does the Internet work?",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Local links and routers explain what carries a browser request.",
+    "checkedOn": "2026-12-30"
+  }
+}

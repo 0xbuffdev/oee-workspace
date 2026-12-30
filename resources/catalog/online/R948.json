@@ -1,0 +1,15 @@
+{
+  "id": "R948",
+  "kind": "documentation",
+  "title": "MDN, Service Worker API",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The request lifecycle shows where a worker can supply a stored response.",
+    "checkedOn": "2026-12-30"
+  }
+}

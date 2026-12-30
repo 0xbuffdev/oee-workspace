@@ -1,0 +1,15 @@
+{
+  "id": "R920",
+  "kind": "article",
+  "title": "Chrome for Developers, Inside look at modern web browser (part 3)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/blog/inside-browser-part3",
+    "notes": "Use Chrome as one worked example. Browser implementations and process boundaries vary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The renderer walkthrough links parsing and style work to the final frame.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R883",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is a domain name registrar?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/dns/glossary/what-is-a-domain-name-registrar/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The roles distinguish the registration service from the registry.",
+    "checkedOn": "2026-12-30"
+  }
+}

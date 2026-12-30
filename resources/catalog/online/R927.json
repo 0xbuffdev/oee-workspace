@@ -1,0 +1,15 @@
+{
+  "id": "R927",
+  "kind": "article",
+  "title": "web.dev, Don't fight the browser preload scanner",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/preload-scanner",
+    "notes": "Read the text beside the diagrams. Skip live measurements and code changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The scanner example explains how discovery can continue while parsing pauses.",
+    "checkedOn": "2026-12-30"
+  }
+}

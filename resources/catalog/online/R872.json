@@ -1,0 +1,15 @@
+{
+  "id": "R872",
+  "kind": "documentation",
+  "title": "MDN, Jitter",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Jitter",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Variable arrival timing explains why equal averages can hide different experiences.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R871",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is ICMP?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/ddos/glossary/internet-control-message-protocol-icmp/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The message examples show what a router can report and where inference must stop.",
+    "checkedOn": "2026-12-30"
+  }
+}

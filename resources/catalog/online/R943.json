@@ -1,0 +1,15 @@
+{
+  "id": "R943",
+  "kind": "article",
+  "title": "web.dev, Rendering performance",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/rendering-performance",
+    "notes": "Read the text beside the diagrams. Skip live measurements and code changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The alternative rendering paths identify work that a change can avoid.",
+    "checkedOn": "2026-12-30"
+  }
+}

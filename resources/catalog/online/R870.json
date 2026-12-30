@@ -1,0 +1,15 @@
+{
+  "id": "R870",
+  "kind": "documentation",
+  "title": "Microsoft Learn, TCP/IP addressing and subnetting",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting",
+    "notes": "Use the gateway example on paper. Leave network settings alone."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The gateway example connects prefix comparison to local delivery.",
+    "checkedOn": "2026-12-30"
+  }
+}

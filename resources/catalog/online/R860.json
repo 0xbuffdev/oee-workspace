@@ -1,0 +1,15 @@
+{
+  "id": "R860",
+  "kind": "documentation",
+  "title": "MDN, The web standards model",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The history connects open specifications to consistent behavior across browsers.",
+    "checkedOn": "2026-12-30"
+  }
+}

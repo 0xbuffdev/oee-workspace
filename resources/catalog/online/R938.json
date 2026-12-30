@@ -1,0 +1,15 @@
+{
+  "id": "R938",
+  "kind": "documentation",
+  "title": "MDN, Visual formatting model",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Visual_formatting_model",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The box examples distinguish document nodes from rendered geometry.",
+    "checkedOn": "2026-12-30"
+  }
+}

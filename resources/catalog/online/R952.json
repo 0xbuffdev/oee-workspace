@@ -1,0 +1,15 @@
+{
+  "id": "R952",
+  "kind": "documentation",
+  "title": "MDN, Cross-site request forgery (CSRF)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+    "notes": "Read the definition only. Use fictional examples on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The definition distinguishes an authenticated request from an intended action.",
+    "checkedOn": "2026-12-30"
+  }
+}

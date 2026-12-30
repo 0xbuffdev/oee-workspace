@@ -1,0 +1,15 @@
+{
+  "id": "R890",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is a CDN?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+    "notes": "Read the illustrated explanation. Skip product offers and live checks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The edge example separates an accessible copy from origin contact.",
+    "checkedOn": "2026-12-30"
+  }
+}

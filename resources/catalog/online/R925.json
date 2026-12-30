@@ -1,0 +1,15 @@
+{
+  "id": "R925",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Inspect network activity",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/network",
+    "notes": "Use a disposable local page. Skip public demos, data exports and external validation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The request details example connects a file name with its response status.",
+    "checkedOn": "2026-12-30"
+  }
+}

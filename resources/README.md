@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-Open any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+Open APP1 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -20,6 +20,8 @@ A **Partly free** source may offer one chapter or a companion site. Check the ac
 
 ## Reading plans and review status
 
+The [Application Engineering index](editorial/APP-2026.12.1.md) starts with [APP1](editorial/APP1-2026.12.1-REVIEW.md). In lesson 14.2, two faults leave a heading without its border. Check the stylesheet response to tell them apart. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
+
 The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and continue with [SYS2](editorial/SYS2-2026.12.1-REVIEW.md), then [SYS10](editorial/SYS10-2026.12.1-REVIEW.md), [SYS3](editorial/SYS3-2026.12.1-REVIEW.md), [SYS4](editorial/SYS4-2026.12.1-REVIEW.md), [SYS5](editorial/SYS5-2026.12.1-REVIEW.md), [SYS6](editorial/SYS6-2026.12.1-REVIEW.md), [SYS7](editorial/SYS7-2026.12.1-REVIEW.md) and [SYS8](editorial/SYS8-2026.12.1-REVIEW.md). The [SYS9 capstone](editorial/SYS9-2026.12.1-REVIEW.md) comes last. Record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
 
 The [SEF review index](editorial/SEF-2026.12.1.md) lists draft readings, course passages and gaps for all eleven courses. Start with the [SEF1 proposal](editorial/SEF1-2026.12.1-REVIEW.md). Each course needs independent review in [issue #18](https://github.com/0xbuffdev/oee-workspace/issues/18) before a separate activation change. No reading plan is active for this release. You can still study and record evidence without one.
@@ -32,7 +34,7 @@ For SEF1, *Nand to Tetris* teaches a 16-bit Hack computer while the OEE referenc
 
 ## Reviewing a resource map
 
-For Foundations and Systems Engineering, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
+For Foundations, Systems Engineering and Application Engineering, use the [beginner resource standard](editorial/SEF-BEGINNER-REVIEW.md). Check what a learner already knows, where to begin for free and which example they can follow. Record a gap if you cannot find a suitable introduction.
 
 Every entry needs a [reading cue](editorial/SEF-BEGINNER-REVIEW.md#choose-the-shortest-useful-route) and an instruction, even in a draft. For example, write `Reference. Look up the two input columns in the truth table.` Workspace rejects an entry that leaves the reader to guess how to use it. Choose the cue when you review the passage.
 

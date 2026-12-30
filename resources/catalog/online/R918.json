@@ -1,0 +1,15 @@
+{
+  "id": "R918",
+  "kind": "article",
+  "title": "Chrome for Developers, Inside look at modern web browser (part 1)",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/blog/inside-browser-part1",
+    "notes": "Use Chrome as one worked example. Browser implementations and process boundaries vary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The browser process diagrams illustrate task separation in one implementation.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R896",
+  "kind": "documentation",
+  "title": "MDN, Percent-encoding",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The escape table distinguishes path data from a fragment delimiter.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R900",
+  "kind": "documentation",
+  "title": "MDN, URI fragment",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment",
+    "notes": "Use the linked text and examples. No account or paid tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The anchor example locates a target within a retrieved document.",
+    "checkedOn": "2026-12-30"
+  }
+}

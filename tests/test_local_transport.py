@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/APP1", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/AI1", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_app1_preview_keeps_observations_separate_from_study(self):
+        self.assertIn('reading-review/APP1"', self.get("course/APP1")[2])
+        topic = self.get("topic/APP1/14/2")[2]
+        self.assertIn('reading-review/APP1/14/2"', topic)
+        self.assertNotIn("both faults remove the line", topic)
+        status, _, page = self.get("reading-review/APP1/14/2")
+        self.assertEqual(status, 200)
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/APP1/14/2"', page)
+        self.assertLess(page.index("Check the sheet row"), page.index("both faults remove"))
+        self.assertLess(page.index("both faults remove"), page.index("refused connection"))
+        status, _, defense = self.get("reading-review/APP1/14/4")
+        self.assertEqual(status, 200)
+        self.assertIn("Use the course text for this lesson", defense)
+        self.assertNotIn("Open reading:", defense)
+        self.assertEqual(self.get("readings/APP1")[0], 404)
 
     def test_sys9_preview_separates_admission_from_the_independent_defense(self):
         self.assertIn('reading-review/SYS9"', self.get("course/SYS9")[2])

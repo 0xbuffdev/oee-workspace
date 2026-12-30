@@ -1,0 +1,41 @@
+"""Check APP preview boundaries and the loopback diagnosis exercise."""
+from copy import deepcopy
+import unittest
+
+from oee_workspace import operations
+from reading_proposals import ProposalChecks
+
+
+class APPReadingProposals(ProposalChecks, unittest.TestCase):
+    program = "APP"
+    totals = {"Start": 95, "Course": 1}
+    expected = {"APP1": (103, {"14.4"}, {1, 2, 3, 4})}
+    outcome_counts = {"APP1": 14}
+    unregistered = ("APP17", "APP01", "../APP1", "APP1/1")
+
+    def test_review_requires_a_free_first_lesson(self):
+        path, draft, _ = self.proposals["APP1"]
+        candidate = deepcopy(draft)
+        candidate["status"] = "reviewed"
+        candidate["modules"][0]["resources"].pop(0)
+        check = self.reader.Check()
+        self.assertFalse(self.reader.validate_map_shape(
+            candidate, self.reader.validate_catalog(check), check, path.name))
+        self.assertTrue(any("first APP lesson needs a free start" in e for e in check.errors))
+
+    def test_guide_distinguishes_delivery_from_selector_matching(self):
+        _, draft, _ = self.proposals["APP1"]
+        renderer = operations.guide_renderer()
+        catalog = renderer.load_catalog()
+        readings = renderer.readings(draft["modules"][13], catalog, lesson=2)
+        self.assertEqual([row["cue"] for row in readings],
+                         ["Start here", "See it work", "Try it yourself"])
+        example = readings[1]["instruction"]
+        for observation in ("404", "#time instead of #times", "200", "0px"):
+            self.assertIn(observation, example)
+        guide = renderer.render(draft, catalog, {"originCommit": "0" * 40})
+        lesson = guide.split("### 14.2 ", 1)[1].split("### 14.3 ", 1)[0]
+        for row in readings:
+            card = f'**{row["cue"]}.** {row["instruction"]}'
+            self.assertIn(card, lesson)
+            lesson = lesson.split(card, 1)[1]

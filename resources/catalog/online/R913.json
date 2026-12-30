@@ -1,0 +1,15 @@
+{
+  "id": "R913",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What happens in a TLS handshake?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/",
+    "notes": "Use the introductory text only. No certificate setup needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The introductory exchange identifies agreement and authentication before page delivery.",
+    "checkedOn": "2026-12-30"
+  }
+}

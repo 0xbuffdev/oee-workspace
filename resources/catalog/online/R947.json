@@ -1,0 +1,15 @@
+{
+  "id": "R947",
+  "kind": "documentation",
+  "title": "MDN, Web Storage API",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
+    "notes": "Use the explanations and displayed results. No programming or installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Origin-scoped storage examples distinguish application values from HTTP responses.",
+    "checkedOn": "2026-12-30"
+  }
+}

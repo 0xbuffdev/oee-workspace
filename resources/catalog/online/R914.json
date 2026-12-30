@@ -1,0 +1,15 @@
+{
+  "id": "R914",
+  "kind": "documentation",
+  "title": "Let’s Encrypt, Certificate compatibility",
+  "access": {
+    "mode": "free",
+    "url": "https://letsencrypt.org/docs/certificate-compatibility/",
+    "notes": "Stop before the platform lists. No trust changes needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "The trust root example separates client trust from the server’s choice of chain.",
+    "checkedOn": "2026-12-30"
+  }
+}
