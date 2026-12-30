@@ -1,0 +1,15 @@
+{
+  "id": "R1128",
+  "kind": "documentation",
+  "title": "Node.js, Using Node.js's test runner",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/test-runner/using-test-runner",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Simple example” and “Dynamically generating test cases” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

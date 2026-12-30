@@ -1,0 +1,15 @@
+{
+  "id": "R1030",
+  "kind": "documentation",
+  "title": "MDN, What went wrong? Troubleshooting JavaScript",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Types of error” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

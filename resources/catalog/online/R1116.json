@@ -1,0 +1,15 @@
+{
+  "id": "R1116",
+  "kind": "documentation",
+  "title": "Node.js, Discover Promises in Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/asynchronous-work/discover-promises-in-nodejs",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Promise States” and “Promise.withResolvers” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

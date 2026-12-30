@@ -1,0 +1,15 @@
+{
+  "id": "R1025",
+  "kind": "documentation",
+  "title": "MDN, JavaScript execution model",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The engine and the host” and “Stack and execution contexts” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

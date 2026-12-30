@@ -1,0 +1,15 @@
+{
+  "id": "R1074",
+  "kind": "book",
+  "title": "Eloquent JavaScript, The Secret Life of Objects",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/06_object.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Classes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

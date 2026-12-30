@@ -1,0 +1,15 @@
+{
+  "id": "R1083",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Map and Set",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/map-set",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Map” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

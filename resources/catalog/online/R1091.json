@@ -1,0 +1,15 @@
+{
+  "id": "R1091",
+  "kind": "documentation",
+  "title": "Understanding JSON Schema, object",
+  "access": {
+    "mode": "free",
+    "url": "https://json-schema.org/understanding-json-schema/reference/object",
+    "notes": "Use the examples to design hand-written checks. No schema validator is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Properties” and “Additional Properties” and “Required Properties” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

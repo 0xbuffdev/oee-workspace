@@ -1,0 +1,15 @@
+{
+  "id": "R1085",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Generators",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/generators",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Generator functions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

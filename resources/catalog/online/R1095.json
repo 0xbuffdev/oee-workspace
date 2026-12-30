@@ -1,0 +1,15 @@
+{
+  "id": "R1095",
+  "kind": "documentation",
+  "title": "MDN, Error: cause",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rethrowing an error with a cause” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

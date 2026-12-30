@@ -1,0 +1,15 @@
+{
+  "id": "R1110",
+  "kind": "documentation",
+  "title": "npm CLI 11, Scripts",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/using-npm/scripts/",
+    "notes": "Use the npm 11 documentation. Inspect the scripts on paper and skip package downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Pre & Post Scripts” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

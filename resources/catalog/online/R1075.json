@@ -1,0 +1,15 @@
+{
+  "id": "R1075",
+  "kind": "documentation",
+  "title": "MDN, Using classes",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Private fields” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

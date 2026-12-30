@@ -1,0 +1,15 @@
+{
+  "id": "R1052",
+  "kind": "documentation",
+  "title": "MDN, Default parameters",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Passing undefined vs. other falsy values” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

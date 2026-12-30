@@ -1,0 +1,15 @@
+{
+  "id": "R1056",
+  "kind": "documentation",
+  "title": "MDN, Indexed collections",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Array transformations” and “Sparse arrays” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

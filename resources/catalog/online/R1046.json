@@ -1,0 +1,15 @@
+{
+  "id": "R1046",
+  "kind": "documentation",
+  "title": "MDN, Number.isSafeInteger()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

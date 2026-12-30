@@ -1,0 +1,15 @@
+{
+  "id": "R1059",
+  "kind": "documentation",
+  "title": "MDN, let",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “TDZ combined with lexical scoping” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

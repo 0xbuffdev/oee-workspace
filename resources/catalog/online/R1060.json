@@ -1,0 +1,15 @@
+{
+  "id": "R1060",
+  "kind": "documentation",
+  "title": "MDN, Grammar and types",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Variable hoisting” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

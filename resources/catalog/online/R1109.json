@@ -1,0 +1,15 @@
+{
+  "id": "R1109",
+  "kind": "documentation",
+  "title": "npm CLI 11, package-lock.json",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+    "notes": "Use the npm 11 documentation. Inspect the scripts on paper and skip package downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” and “packages” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

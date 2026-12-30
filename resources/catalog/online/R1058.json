@@ -1,0 +1,15 @@
+{
+  "id": "R1058",
+  "kind": "book",
+  "title": "Mostly Adequate Guide, Chapter 03: Pure Happiness with Pure Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://mostly-adequate.gitbook.io/mostly-adequate-guide/ch03",
+    "notes": "Read the testing example only. Use the built-in Node tools for the local exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Testable” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

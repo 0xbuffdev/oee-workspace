@@ -1,0 +1,15 @@
+{
+  "id": "R1111",
+  "kind": "documentation",
+  "title": "Node.js, How to read environment variables from Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/command-line/how-to-read-environment-variables-from-nodejs",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How to read environment variables from Node.js” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

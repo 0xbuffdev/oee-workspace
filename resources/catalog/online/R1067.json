@@ -1,0 +1,15 @@
+{
+  "id": "R1067",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Bugs and Errors",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/08_error.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Debugging” and “Selective catching” and “Error propagation” and “Testing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

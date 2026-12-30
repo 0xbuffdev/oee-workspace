@@ -1,0 +1,15 @@
+{
+  "id": "R1024",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, An Introduction to JavaScript",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/intro",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What is JavaScript?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

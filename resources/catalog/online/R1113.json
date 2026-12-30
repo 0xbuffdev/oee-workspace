@@ -1,0 +1,15 @@
+{
+  "id": "R1113",
+  "kind": "documentation",
+  "title": "npm CLI 11, npm-test",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-test/",
+    "notes": "Use the npm 11 documentation. Inspect the scripts on paper and skip package downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

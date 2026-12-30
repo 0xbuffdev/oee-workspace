@@ -1,0 +1,15 @@
+{
+  "id": "R1026",
+  "kind": "documentation",
+  "title": "Node.js 24, Process",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/process.html",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “process.version” and “process.exitCode” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

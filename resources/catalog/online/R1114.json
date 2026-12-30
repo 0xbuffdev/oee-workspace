@@ -1,0 +1,15 @@
+{
+  "id": "R1114",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Microtasks",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/microtask-queue",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Microtasks queue” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

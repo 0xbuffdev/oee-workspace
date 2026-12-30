@@ -1,0 +1,15 @@
+{
+  "id": "R1077",
+  "kind": "documentation",
+  "title": "MDN, Object.getOwnPropertyDescriptor()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using Object.getOwnPropertyDescriptor()” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

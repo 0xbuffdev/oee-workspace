@@ -1,0 +1,15 @@
+{
+  "id": "R1103",
+  "kind": "documentation",
+  "title": "MDN, JavaScript modules",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Importing a module for its side effects” and “Named imports” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

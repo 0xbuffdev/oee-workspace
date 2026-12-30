@@ -1,0 +1,15 @@
+{
+  "id": "R1048",
+  "kind": "documentation",
+  "title": "MDN, Control flow and error handling",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “if...else statement” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

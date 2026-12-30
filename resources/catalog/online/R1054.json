@@ -1,0 +1,15 @@
+{
+  "id": "R1054",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Higher-Order Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/05_higher_order.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Higher-order functions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
