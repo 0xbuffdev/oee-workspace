@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS6", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS7", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys6_preview_keeps_retry_example_and_defense_separate(self):
+        self.assertIn('reading-review/SYS6"', self.get("course/SYS6")[2])
+        self.assertIn("Rust raft 0.7.0", self.get("reading-review/SYS6")[2])
+        page = self.get("reading-review/SYS6/2/3")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS6/2/3"', page)
+        self.assertLess(page.index("Tag its next increment"), page.index("The counter stays at 6"))
+        self.assertLess(page.index("The counter stays at 6"), page.index("different increment amount"))
+        self.assertNotIn("Tag its next increment", self.get("reading-review/SYS6/2/4")[2])
+        for lesson in (2, 3, 5):
+            status, _, page = self.get(f"reading-review/SYS6/10/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertIn("Open reading:", self.get("reading-review/SYS6/10/4")[2])
+        self.assertEqual(self.get("readings/SYS6")[0], 404)
 
     def test_sys5_preview_keeps_tombstone_example_and_defense_separate(self):
         self.assertIn('reading-review/SYS5"', self.get("course/SYS5")[2])

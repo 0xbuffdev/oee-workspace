@@ -1,0 +1,15 @@
+{
+  "id": "R746",
+  "kind": "documentation",
+  "title": "Rust raft 0.7.0, Storage trait",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/raft/0.7.0/raft/storage/trait.Storage.html",
+    "notes": "Use the method contracts. The in-memory implementation does not demonstrate durability."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains the retained boundary term, available log range and storage failures.",
+    "checkedOn": "2026-12-30"
+  }
+}

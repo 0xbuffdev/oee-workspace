@@ -1,0 +1,15 @@
+{
+  "id": "R750",
+  "kind": "article",
+  "title": "Jon Gjengset, Raft Q&A",
+  "access": {
+    "mode": "free",
+    "url": "https://thesquareplanet.com/blog/raft-qa/",
+    "notes": "Find the question by field name. Use the paper traces without writing Go."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Works through reordered appends, persistence timing and recovery.",
+    "checkedOn": "2026-12-30"
+  }
+}

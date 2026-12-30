@@ -1,0 +1,15 @@
+{
+  "id": "R749",
+  "kind": "article",
+  "title": "Jon Gjengset, Students’ Guide to Raft",
+  "access": {
+    "mode": "free",
+    "url": "https://thesquareplanet.com/blog/students-guide-to-raft/",
+    "notes": "Use the named explanation. Skip Go-specific concurrency advice."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains common incorrect transitions and how to test them.",
+    "checkedOn": "2026-12-30"
+  }
+}

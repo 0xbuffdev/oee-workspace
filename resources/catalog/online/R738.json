@@ -1,0 +1,15 @@
+{
+  "id": "R738",
+  "kind": "course-material",
+  "title": "Distributed systems for fun and profit, Replication",
+  "access": {
+    "mode": "free",
+    "url": "https://book.mixu.net/distsys/replication.html",
+    "notes": "Use the small message examples. No software required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows which replies can arrive in a partition and what majorities share.",
+    "checkedOn": "2026-12-30"
+  }
+}

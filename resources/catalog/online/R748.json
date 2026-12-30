@@ -1,0 +1,15 @@
+{
+  "id": "R748",
+  "kind": "documentation",
+  "title": "gRPC, Status Codes",
+  "access": {
+    "mode": "free",
+    "url": "https://grpc.io/docs/guides/status-codes/",
+    "notes": "Read only the named rows in the status table."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Provides examples of ambiguous completion and refusal categories.",
+    "checkedOn": "2026-12-30"
+  }
+}

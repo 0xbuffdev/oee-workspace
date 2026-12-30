@@ -1,0 +1,15 @@
+{
+  "id": "R761",
+  "kind": "documentation",
+  "title": "etcd 3.6, Maintenance",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/op-guide/maintenance/",
+    "notes": "Use the retention and quota explanations only. Skip cluster maintenance commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains retained log entries and why space pressure needs explicit handling.",
+    "checkedOn": "2026-12-30"
+  }
+}

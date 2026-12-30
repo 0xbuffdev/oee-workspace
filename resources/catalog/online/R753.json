@@ -1,0 +1,15 @@
+{
+  "id": "R753",
+  "kind": "article",
+  "title": "Eli Bendersky, Implementing Raft, Part 0, Introduction",
+  "access": {
+    "mode": "free",
+    "url": "https://eli.thegreenplace.net/2020/implementing-raft-part-0-introduction/",
+    "notes": "Use the diagrams and prose. Skip the language discussion."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Traces a command through a replicated state machine.",
+    "checkedOn": "2026-12-30"
+  }
+}

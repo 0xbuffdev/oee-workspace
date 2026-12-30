@@ -1,0 +1,15 @@
+{
+  "id": "R752",
+  "kind": "article",
+  "title": "Eli Bendersky, Implementing Raft, Part 1, Elections",
+  "access": {
+    "mode": "free",
+    "url": "https://eli.thegreenplace.net/2020/implementing-raft-part-1-elections/",
+    "notes": "Stop before implementation code. Trace roles on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects election timers to terms and candidate transitions.",
+    "checkedOn": "2026-12-30"
+  }
+}

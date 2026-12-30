@@ -1,0 +1,15 @@
+{
+  "id": "R735",
+  "kind": "documentation",
+  "title": "Raft, The Raft Consensus Algorithm",
+  "access": {
+    "mode": "free",
+    "url": "https://raft.github.io/",
+    "notes": "Use the introductory text. The interactive visualization is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Introduces agreement on a sequence of commands.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R762",
+  "kind": "documentation",
+  "title": "etcd 3.6, Tuning",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/tuning/",
+    "notes": "Read the timing trade-off only. Keep system settings unchanged."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates heartbeat intervals and election timing to variable delays.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R740",
+  "kind": "documentation",
+  "title": "Jepsen, Sequential Consistency",
+  "access": {
+    "mode": "free",
+    "url": "https://jepsen.io/consistency/models/sequential",
+    "notes": "Read the opening definition alongside a two-client history."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates process order from real-time precedence across clients.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R742",
+  "kind": "article",
+  "title": "Martin Kleppmann, How to do distributed locking",
+  "access": {
+    "mode": "free",
+    "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    "notes": "Read the fencing example only. No lock service needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why a recipient must reject stale operations itself.",
+    "checkedOn": "2026-12-30"
+  }
+}

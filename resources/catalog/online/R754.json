@@ -1,0 +1,15 @@
+{
+  "id": "R754",
+  "kind": "article",
+  "title": "Eli Bendersky, Implementing Raft, Part 3, Persistence and Optimizations",
+  "access": {
+    "mode": "free",
+    "url": "https://eli.thegreenplace.net/2020/implementing-raft-part-3-persistence-and-optimizations/",
+    "notes": "Read the opening persistence discussion only. Skip Go interfaces."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates the information a server must restore from what peers can supply.",
+    "checkedOn": "2026-12-30"
+  }
+}

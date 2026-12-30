@@ -1,0 +1,15 @@
+{
+  "id": "R736",
+  "kind": "article",
+  "title": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm, extended version",
+  "access": {
+    "mode": "free",
+    "url": "https://raft.github.io/raft.pdf",
+    "notes": "PDF. Use the named figure or subsection with the text trace on the card."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Primary account of election, log matching, term restrictions, snapshots and clients.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R756",
+  "kind": "article",
+  "title": "Eli Bendersky, Implementing Raft, Part 4, Key/Value Database",
+  "access": {
+    "mode": "free",
+    "url": "https://eli.thegreenplace.net/2024/implementing-raft-part-4-keyvalue-database/",
+    "notes": "Jump to the request timeline or read-only discussion. Skip Go code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how an isolated leader can answer a read with obsolete data.",
+    "checkedOn": "2026-12-30"
+  }
+}

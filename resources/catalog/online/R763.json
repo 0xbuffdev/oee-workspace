@@ -1,0 +1,15 @@
+{
+  "id": "R763",
+  "kind": "course-material",
+  "title": "NIST Engineering Statistics Handbook, Measures of Location",
+  "access": {
+    "mode": "free",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+    "notes": "Use the median definition only. No statistics package needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to select the middle value in a sorted sample.",
+    "checkedOn": "2026-12-30"
+  }
+}
