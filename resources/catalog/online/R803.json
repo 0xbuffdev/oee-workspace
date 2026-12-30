@@ -1,0 +1,15 @@
+{
+  "id": "R803",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Implementing SLOs",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/implementing-slos/",
+    "notes": "Follow the worked example through the choice of window."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a user action becomes a measurable fraction and a decision.",
+    "checkedOn": "2026-12-30"
+  }
+}

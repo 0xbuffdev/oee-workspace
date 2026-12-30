@@ -1,0 +1,15 @@
+{
+  "id": "R836",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Example SLO Document",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/slo-document/",
+    "notes": "Inspect the API rows and adapt the measurement point to the fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Illustrates how an indicator and its target depend on the stated window.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R825",
+  "kind": "course-material",
+  "title": "Google SRE, The Evolving SRE Engagement Model",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/evolving-sre-engagement-model/",
+    "notes": "Focus on a single review and handoff. Skip the staffing model."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects readiness findings to repairs and operator preparation.",
+    "checkedOn": "2026-12-30"
+  }
+}

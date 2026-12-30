@@ -1,0 +1,15 @@
+{
+  "id": "R814",
+  "kind": "course-material",
+  "title": "Google SRE, Data Integrity: What You Read Is What You Wrote",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/data-integrity/",
+    "notes": "Use the named recovery passages with a disposable copy."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how an independent check can reveal missing data after restore.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R818",
+  "kind": "article",
+  "title": "Martin Fowler, Blue Green Deployment",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+    "notes": "Use the routing description and the database example below it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows where a switch back can fail after a data change.",
+    "checkedOn": "2026-12-30"
+  }
+}

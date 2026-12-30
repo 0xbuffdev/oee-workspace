@@ -1,0 +1,15 @@
+{
+  "id": "R844",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Enhance security with the principle of least privilege",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/secure-least-privileged-access",
+    "notes": "Read the opening definition. Skip account and application setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects each permission to a specific operation the application needs.",
+    "checkedOn": "2026-12-30"
+  }
+}

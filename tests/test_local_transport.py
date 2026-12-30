@@ -707,7 +707,7 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("Use the course text for this lesson", lesson)
         self.assertNotIn("Open reading:", lesson)
-        for route in ("readings/SYS1", "reading-review/SYS8", "reading-review/SYS1/1/5"):
+        for route in ("readings/SYS1", "reading-review/SYS9", "reading-review/SYS1/1/5"):
             self.assertEqual(self.get(route)[0], 404)
         self.assertEqual(snapshot(), before)
 
@@ -752,6 +752,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         after = {p.relative_to(self.root): p.read_bytes()
                  for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_sys8_preview_keeps_the_client_denominator_and_reserves_the_defense(self):
+        self.assertIn('reading-review/SYS8"', self.get("course/SYS8")[2])
+        self.assertIn("Implementing SLOs", self.get("reading-review/SYS8")[2])
+        page = self.get("reading-review/SYS8/1/3")[2]
+        self.assertIn("Preview only", page)
+        self.assertIn('topic/SYS8/1/3"', page)
+        self.assertLess(page.index("Keep all 200 reads"), page.index("197 good reads"))
+        self.assertLess(page.index("197 good reads"), page.index("196 known good"))
+        self.assertNotIn("196 known good", self.get("reading-review/SYS8/1/4")[2])
+        for lesson in (3, 4, 5):
+            status, _, page = self.get(f"reading-review/SYS8/9/{lesson}")
+            self.assertEqual(status, 200)
+            self.assertIn("Use the course text for this lesson", page)
+            self.assertNotIn("Open reading:", page)
+        self.assertIn("Open reading:", self.get("reading-review/SYS8/9/6")[2])
+        self.assertEqual(self.get("readings/SYS8")[0], 404)
 
     def test_sys7_preview_separates_scheduled_work_from_integration(self):
         self.assertIn('reading-review/SYS7"', self.get("course/SYS7")[2])

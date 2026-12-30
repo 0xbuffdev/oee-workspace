@@ -1,0 +1,15 @@
+{
+  "id": "R816",
+  "kind": "documentation",
+  "title": "SLSA v1.1, Provenance",
+  "access": {
+    "mode": "free",
+    "url": "https://slsa.dev/spec/v1.1/provenance",
+    "notes": "Use the purpose and field descriptions. Skip schema implementation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects artifacts with their inputs and the process that built them.",
+    "checkedOn": "2026-12-30"
+  }
+}

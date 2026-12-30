@@ -1,0 +1,15 @@
+{
+  "id": "R829",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Configuration Design and Best Practices",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/configuration-design/",
+    "notes": "Read about validation before implementing any parser."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a well-formed setting can still cause a service failure.",
+    "checkedOn": "2026-12-30"
+  }
+}

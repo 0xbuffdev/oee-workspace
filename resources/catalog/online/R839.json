@@ -1,0 +1,15 @@
+{
+  "id": "R839",
+  "kind": "article",
+  "title": "Danilo Sato, Parallel Change",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/ParallelChange.html",
+    "notes": "Follow the grid example in prose. No additional language setup is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to separate introducing an interface from removing the old one.",
+    "checkedOn": "2026-12-30"
+  }
+}

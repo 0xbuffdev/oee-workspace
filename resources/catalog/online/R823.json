@@ -1,0 +1,15 @@
+{
+  "id": "R823",
+  "kind": "course-material",
+  "title": "Google SRE, Example Postmortem",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/example-postmortem/",
+    "notes": "Compare the timeline with the resulting actions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Gives a concrete record of impact, contributing conditions and follow-up.",
+    "checkedOn": "2026-12-30"
+  }
+}

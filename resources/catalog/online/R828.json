@@ -1,0 +1,15 @@
+{
+  "id": "R828",
+  "kind": "article",
+  "title": "Martin Fowler, Microservice Trade-Offs",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/microservice-trade-offs.html",
+    "notes": "Compare the benefits and costs of one extra process."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a network boundary changes failure and maintenance work.",
+    "checkedOn": "2026-12-30"
+  }
+}

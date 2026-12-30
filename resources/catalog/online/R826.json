@@ -1,0 +1,15 @@
+{
+  "id": "R826",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Introducing Non-Abstract Large System Design",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/non-abstract-design/",
+    "notes": "Use the questions and the first estimate. Substitute local workload figures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Demonstrates how arithmetic can rule out an apparently feasible design.",
+    "checkedOn": "2026-12-30"
+  }
+}

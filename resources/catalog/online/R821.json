@@ -1,0 +1,15 @@
+{
+  "id": "R821",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Alerting on SLOs",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/alerting-on-slos/",
+    "notes": "Use the table and low-traffic example. No query language is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates error rate to budget use and explains sparse observations.",
+    "checkedOn": "2026-12-30"
+  }
+}

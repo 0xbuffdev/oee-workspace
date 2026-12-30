@@ -1,0 +1,15 @@
+{
+  "id": "R810",
+  "kind": "documentation",
+  "title": "C4 model, Deployment diagram",
+  "access": {
+    "mode": "free",
+    "url": "https://c4model.com/diagrams/deployment",
+    "notes": "Read the description above the diagrams. A list of hosts works too."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Places running instances on nodes to expose shared dependencies.",
+    "checkedOn": "2026-12-30"
+  }
+}

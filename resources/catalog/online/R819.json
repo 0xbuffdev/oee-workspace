@@ -1,0 +1,15 @@
+{
+  "id": "R819",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Canarying Releases",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "notes": "Compare a baseline with one local candidate. Skip live traffic."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to choose a useful comparison and decide whether to continue.",
+    "checkedOn": "2026-12-30"
+  }
+}

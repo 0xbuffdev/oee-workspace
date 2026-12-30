@@ -1,0 +1,15 @@
+{
+  "id": "R830",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Managing Load",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/managing-load/",
+    "notes": "Go straight to Autoscaling and read the startup caveats."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains the delay between requesting capacity and serving traffic.",
+    "checkedOn": "2026-12-30"
+  }
+}

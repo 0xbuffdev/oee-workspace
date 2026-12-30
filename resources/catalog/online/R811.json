@@ -1,0 +1,15 @@
+{
+  "id": "R811",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Circuit Breaker pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+    "notes": "Use the written state descriptions. Skip the implementation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how an open circuit limits calls and how a trial can restore traffic.",
+    "checkedOn": "2026-12-30"
+  }
+}

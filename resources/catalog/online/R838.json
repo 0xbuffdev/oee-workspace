@@ -1,0 +1,15 @@
+{
+  "id": "R838",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Identifying and Recovering from Overload",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/overload/",
+    "notes": "Read the first staffing case as a scheduling example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how reduced staffing can change the work a team can support.",
+    "checkedOn": "2026-12-30"
+  }
+}

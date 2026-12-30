@@ -1,0 +1,15 @@
+{
+  "id": "R837",
+  "kind": "documentation",
+  "title": "Rust standard library, Unix OpenOptionsExt",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/os/unix/fs/trait.OpenOptionsExt.html",
+    "notes": "Read the mode method on Linux and use a new disposable file."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains the creation mode and the effect of the process mask.",
+    "checkedOn": "2026-12-30"
+  }
+}
