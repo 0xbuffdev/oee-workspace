@@ -1,0 +1,15 @@
+{
+  "id": "R705",
+  "kind": "documentation",
+  "title": "LevelDB 1.23, user guide",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/google/leveldb/blob/99b3c03b3284f5886f9ef9a4ef703d57373e61be/doc/index.md",
+    "notes": "Follow the examples on paper. No C++ build or database required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Compares separate edits, grouped writes, sync choices and stable views.",
+    "checkedOn": "2026-12-30"
+  }
+}

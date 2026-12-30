@@ -1,0 +1,15 @@
+{
+  "id": "R726",
+  "kind": "course-material",
+  "title": "Mini-LSM, SST Optimizations",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-07-sst-optimizations.html",
+    "notes": "Use the seven-bit worked example only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Demonstrates a definite miss and a possible hit.",
+    "checkedOn": "2026-12-30"
+  }
+}

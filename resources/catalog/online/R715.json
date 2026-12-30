@@ -1,0 +1,15 @@
+{
+  "id": "R715",
+  "kind": "documentation",
+  "title": "Python standard library, zlib.crc32",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.python.org/3/library/zlib.html",
+    "notes": "Read the short CRC entry only. No compression exercise required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes incremental calculation and the limits of accidental error detection.",
+    "checkedOn": "2026-12-30"
+  }
+}

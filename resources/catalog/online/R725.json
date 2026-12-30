@@ -1,0 +1,15 @@
+{
+  "id": "R725",
+  "kind": "course-material",
+  "title": "Mini-LSM, Write Path",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-06-write-path.html",
+    "notes": "Read the flush example only. Persistence comes later in the book."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows when an immutable memory run can become a sorted file.",
+    "checkedOn": "2026-12-30"
+  }
+}

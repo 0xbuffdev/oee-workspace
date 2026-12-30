@@ -1,0 +1,15 @@
+{
+  "id": "R723",
+  "kind": "course-material",
+  "title": "Mini-LSM, Sorted String Table",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-04-sst.html",
+    "notes": "Use the builder and iterator explanations. Skip implementation tasks."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects a sorted key range with the block containing it.",
+    "checkedOn": "2026-12-30"
+  }
+}

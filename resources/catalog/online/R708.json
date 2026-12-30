@@ -1,0 +1,15 @@
+{
+  "id": "R708",
+  "kind": "documentation",
+  "title": "LevelDB 1.23, log format",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/google/leveldb/blob/99b3c03b3284f5886f9ef9a4ef703d57373e61be/doc/log_format.md",
+    "notes": "Use the header and fragment example only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows which fields the record length and checksum cover.",
+    "checkedOn": "2026-12-30"
+  }
+}

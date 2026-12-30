@@ -1,0 +1,15 @@
+{
+  "id": "R716",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 186, Disks and Files",
+  "access": {
+    "mode": "free",
+    "url": "https://cs186berkeley.net/notes/note3/",
+    "notes": "Use the variable record page diagram and adjacent text."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a slot identifies a movable record.",
+    "checkedOn": "2026-12-30"
+  }
+}

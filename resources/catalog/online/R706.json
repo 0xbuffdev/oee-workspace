@@ -1,0 +1,15 @@
+{
+  "id": "R706",
+  "kind": "documentation",
+  "title": "LevelDB 1.23, file organization",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/google/leveldb/blob/99b3c03b3284f5886f9ef9a4ef703d57373e61be/doc/impl.md",
+    "notes": "Read the named subsections. The historical sizes are examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes log, sorted table, live file list and current pointer.",
+    "checkedOn": "2026-12-30"
+  }
+}

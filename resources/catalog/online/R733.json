@@ -1,0 +1,15 @@
+{
+  "id": "R733",
+  "kind": "course-material",
+  "title": "Mini-LSM, Compaction and Persistence overview",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week2-overview.html",
+    "notes": "Read the comparison and answer criteria without running a simulator."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects a workload to the definition and limits of each amplification ratio.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R721",
+  "kind": "course-material",
+  "title": "Mini-LSM, Merge Iterator",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week1-02-merge-iterator.html",
+    "notes": "Use the input streams only. Skip the starter repository."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how advancing duplicate keys affects ordered output.",
+    "checkedOn": "2026-12-30"
+  }
+}

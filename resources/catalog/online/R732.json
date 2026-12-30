@@ -1,0 +1,15 @@
+{
+  "id": "R732",
+  "kind": "course-material",
+  "title": "Mini-LSM, Transaction Workspace and Atomic Commit",
+  "access": {
+    "mode": "free",
+    "url": "https://skyzh.github.io/mini-lsm/week3-05-txn-occ.html",
+    "notes": "Read the commit and log examples only. Transactions are optional in SYS5."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates publishing a batch in memory from recovering the complete group.",
+    "checkedOn": "2026-12-30"
+  }
+}

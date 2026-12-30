@@ -1,0 +1,15 @@
+{
+  "id": "R718",
+  "kind": "course-material",
+  "title": "University of Crete, B+ Tree Deletion, Tutorial 3",
+  "access": {
+    "mode": "free",
+    "url": "https://opencourses.uoc.gr/pluginfile.php/13679/mod_resource/content/1/Tutorial3.pdf#page=42",
+    "notes": "PDF with diagrams. Use the text trace on the card if the viewer skips the page."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Contrasts borrowing from a sibling with merging two leaves.",
+    "checkedOn": "2026-12-30"
+  }
+}

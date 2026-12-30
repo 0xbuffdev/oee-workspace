@@ -1,0 +1,15 @@
+{
+  "id": "R714",
+  "kind": "documentation",
+  "title": "SQLite, Database File Format",
+  "access": {
+    "mode": "free",
+    "url": "https://www.sqlite.org/fileformat.html",
+    "notes": "Start at section 1.3. Skip the SQL and page implementation details."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A byte table separates file identity from read and write compatibility.",
+    "checkedOn": "2026-12-30"
+  }
+}

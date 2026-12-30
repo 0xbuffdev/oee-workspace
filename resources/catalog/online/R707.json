@@ -1,0 +1,15 @@
+{
+  "id": "R707",
+  "kind": "documentation",
+  "title": "LevelDB 1.23, table format",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/google/leveldb/blob/99b3c03b3284f5886f9ef9a4ef703d57373e61be/doc/table_format.md",
+    "notes": "Read the text layout before the filter section."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a footer leads to an index and a data block.",
+    "checkedOn": "2026-12-30"
+  }
+}

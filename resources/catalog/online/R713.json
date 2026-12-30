@@ -1,0 +1,15 @@
+{
+  "id": "R713",
+  "kind": "documentation",
+  "title": "SQLite, Write-Ahead Logging",
+  "access": {
+    "mode": "free",
+    "url": "https://www.sqlite.org/wal.html",
+    "notes": "Use the text on readers and checkpoints. No database setup required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes the end mark that fixes a reader’s view of a changing log.",
+    "checkedOn": "2026-12-30"
+  }
+}
