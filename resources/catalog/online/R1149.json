@@ -1,0 +1,15 @@
+{
+  "id": "R1149",
+  "kind": "book",
+  "title": "Total TypeScript Essentials, Annotations and Assertions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.totaltypescript.com/books/total-typescript-essentials/annotations-and-assertions",
+    "notes": "Read the free web chapter. Try the example locally before looking at the solution. Skip sign-up and downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The Limits of as” and “@ts-expect-error” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

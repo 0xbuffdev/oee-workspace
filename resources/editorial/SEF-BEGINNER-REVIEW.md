@@ -14,7 +14,8 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 - In SYS, try each exercise on one Linux computer or VM as a regular user. Use disposable local data. A first example must work without privileged counters, a cluster, a paid service or a public network experiment. Name the target and distinguish predictions on paper from measurements.
 - APP1 follows SEF10. Trace one page with a browser and disposable static files on loopback. Label synthetic network evidence. Leave HTML and CSS authoring for APP17 and JavaScript programming for APP18.
 - APP17 builds on APP1. Start with a local document and check each change in the browser. Keep the site static, use fictional form values and verify that practice sends nothing. Test narrow layout separately from text enlargement.
-- APP18 follows SEF10 directly. Build on prior Python programming. Choose local ES modules and synthetic inputs that run offline after setup. Separate JavaScript guarantees from Node behavior and test promises without timing guesses. Check later courses against their own prerequisites.
+- APP18 follows SEF10 directly. Build on prior Python programming. Choose local ES modules and synthetic inputs that run offline after setup. Separate JavaScript guarantees from Node behavior and test promises without timing guesses.
+- APP19 follows APP18. Start with a JavaScript function the learner can already test. Use a strict local TypeScript project and compare the diagnostics with a separate run of the emitted JavaScript. Include a bad input that reaches the running code. Check later courses against their own prerequisites.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route

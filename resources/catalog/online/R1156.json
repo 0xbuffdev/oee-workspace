@@ -1,0 +1,15 @@
+{
+  "id": "R1156",
+  "kind": "documentation",
+  "title": "TypeScript, More on Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Optional Parameters” and “Declaring this in a Function” and “Writing Good Overloads” and “Overload Signatures and the Implementation Signature” and “Generic Functions” and “Inference” and “Constraints” and “Guidelines for Writing Good Generic Functions” and “unknown” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

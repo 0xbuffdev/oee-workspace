@@ -1,0 +1,15 @@
+{
+  "id": "R1139",
+  "kind": "documentation",
+  "title": "TypeScript, What is a tsconfig.json",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples” and “Using tsconfig.json or jsconfig.json” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1167",
+  "kind": "documentation",
+  "title": "TypeScript, Template Literal Types",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “String Unions in Types” and “Inference with Template Literals” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

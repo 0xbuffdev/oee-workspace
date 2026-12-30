@@ -1,0 +1,15 @@
+{
+  "id": "R1158",
+  "kind": "documentation",
+  "title": "TypeScript 2.6",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html",
+    "notes": "Read only the listed feature example. Use the compiler already in your project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Strict function types” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1143",
+  "kind": "documentation",
+  "title": "TypeScript, Type Inference",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Contextual Typing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

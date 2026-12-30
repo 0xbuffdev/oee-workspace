@@ -1,0 +1,15 @@
+{
+  "id": "R1178",
+  "kind": "documentation",
+  "title": "TypeScript, JSDoc Reference",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “@param and @returns” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

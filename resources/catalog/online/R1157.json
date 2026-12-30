@@ -1,0 +1,15 @@
+{
+  "id": "R1157",
+  "kind": "documentation",
+  "title": "TypeScript, strictFunctionTypes (TSConfig)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/tsconfig/strictFunctionTypes.html",
+    "notes": "Check the option in a disposable project. Run the local compiler with the project setting."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “strictFunctionTypes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

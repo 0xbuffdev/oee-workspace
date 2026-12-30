@@ -1,0 +1,15 @@
+{
+  "id": "R1136",
+  "kind": "documentation",
+  "title": "TypeScript, Everyday Types",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Type Assertions” and “Return Type Annotations” and “The primitives: string , number , and boolean” and “Literal Inference” and “null and undefined” and “Functions Which Return Promises” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
