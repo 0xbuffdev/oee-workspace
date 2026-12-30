@@ -1,0 +1,15 @@
+{
+  "id": "R797",
+  "kind": "documentation",
+  "title": "Microsoft Learn, percentile() and percentiles()",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function",
+    "notes": "Jump to Nearest-rank percentile. Skip the database commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Defines the ordering rule and discusses estimation error.",
+    "checkedOn": "2026-12-30"
+  }
+}

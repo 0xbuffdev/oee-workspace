@@ -1,0 +1,15 @@
+{
+  "id": "R775",
+  "kind": "documentation",
+  "title": "The Rust Performance Book, Inlining",
+  "access": {
+    "mode": "free",
+    "url": "https://nnethercote.github.io/perf-book/inlining.html",
+    "notes": "Read the opening explanation and small examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a function body can become part of a caller.",
+    "checkedOn": "2026-12-30"
+  }
+}

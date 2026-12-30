@@ -25,6 +25,7 @@ PROPOSALS = {
     "SYS4": (60, {"9.2", "9.3", "9.4"}, {2, 3, 4, 5, 6}),
     "SYS5": (49, {"10.2", "10.3", "10.5"}, {1, 2, 3, 4}),
     "SYS6": (47, {"10.2", "10.3", "10.5"}, {1, 2, 3, 4, 5}),
+    "SYS7": (58, {"9.2", "9.3", "9.4"}, {1, 2, 3, 4}),
 }
 
 
@@ -41,9 +42,9 @@ class SYSReadingProposals(unittest.TestCase):
     def test_only_registered_release_and_course_are_visible(self):
         for code, (path, _, _) in self.proposals.items():
             self.assertEqual(operations.reading_preview_path(code, RELEASE), path)
-        self.assertNotIn("SYS7", self.reader.preview_paths(RELEASE))
+        self.assertNotIn("SYS8", self.reader.preview_paths(RELEASE))
         self.assertEqual(self.reader.preview_paths("2026.11.1"), {})
-        for code in ("SYS7", "SYS010", "SYS01", "../SYS1", "APP1"):
+        for code in ("SYS8", "SYS010", "SYS01", "../SYS1", "APP1"):
             self.assertIsNone(operations.reading_preview_path(code, RELEASE))
 
     def test_review_and_index_reconcile_every_lesson(self):
@@ -106,8 +107,25 @@ class SYSReadingProposals(unittest.TestCase):
                 self.assertIn(path.name, line)
                 self.assertEqual([int(v) for v in line.strip("|").split("|")[2:]],
                                  [len(rows), starts, len(course_only), 0, 0, len(links)])
-        self.assertEqual(counts, {"Start": 365, "Course": 22})
+        self.assertEqual(counts, {"Start": 423, "Course": 25})
         self.assertFalse(check.errors)
+
+    def test_sys7_guide_preserves_the_arrival_example(self):
+        _, draft, _ = self.proposals["SYS7"]
+        renderer = operations.guide_renderer()
+        catalog = renderer.load_catalog()
+        rows = renderer.readings(draft["modules"][1], catalog, lesson=3)
+        self.assertEqual([row["cue"] for row in rows],
+                         ["Start here", "See it work", "Try it yourself"])
+        self.assertIn("0, 4, 8, 12, 16 and 20 ms", rows[0]["instruction"])
+        self.assertIn("12, 14, 16, 18, 20 and 22 ms", rows[1]["instruction"])
+        self.assertIn("0, 12, 14, 16, 18 and 20 ms", rows[2]["instruction"])
+        guide = renderer.render(draft, catalog, {"originCommit": "0" * 40})
+        lesson = guide.split("### 2.3 ", 1)[1].split("### 2.4 ", 1)[0]
+        for row in rows:
+            card = f'**{row["cue"]}.** {row["instruction"]}'
+            self.assertIn(card, lesson)
+            lesson = lesson.split(card, 1)[1]
 
     def test_sys6_guide_keeps_the_current_term_example_in_order(self):
         _, draft, _ = self.proposals["SYS6"]

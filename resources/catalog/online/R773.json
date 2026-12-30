@@ -1,0 +1,15 @@
+{
+  "id": "R773",
+  "kind": "documentation",
+  "title": "The Rust Performance Book, Profiling",
+  "access": {
+    "mode": "free",
+    "url": "https://nnethercote.github.io/perf-book/profiling.html",
+    "notes": "Read the overview and symbol guidance. Use the supplied text stacks if sampling is restricted."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Introduces profilers and the consequences of missing debug information.",
+    "checkedOn": "2026-12-30"
+  }
+}

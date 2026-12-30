@@ -1,0 +1,15 @@
+{
+  "id": "R765",
+  "kind": "documentation",
+  "title": "The Rust Performance Book, Benchmarking",
+  "access": {
+    "mode": "free",
+    "url": "https://nnethercote.github.io/perf-book/benchmarking.html",
+    "notes": "Start with the comparison advice. No benchmark package is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why the input and amount of work must remain comparable.",
+    "checkedOn": "2026-12-30"
+  }
+}

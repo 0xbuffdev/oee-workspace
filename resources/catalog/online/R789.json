@@ -1,0 +1,15 @@
+{
+  "id": "R789",
+  "kind": "documentation",
+  "title": "OpenTelemetry, Traces",
+  "access": {
+    "mode": "free",
+    "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+    "notes": "Use the text definitions and example fields. No trace viewer is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes timed operations, their context and links between spans.",
+    "checkedOn": "2026-12-30"
+  }
+}

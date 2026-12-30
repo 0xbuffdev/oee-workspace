@@ -1,0 +1,15 @@
+{
+  "id": "R801",
+  "kind": "documentation",
+  "title": "Rust tempfile, TempDir",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/tempfile/latest/tempfile/struct.TempDir.html",
+    "notes": "Read close and the cleanup notes. Use your existing private fixture directory."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to observe errors during explicit cleanup.",
+    "checkedOn": "2026-12-30"
+  }
+}

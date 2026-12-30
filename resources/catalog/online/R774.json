@@ -1,0 +1,15 @@
+{
+  "id": "R774",
+  "kind": "documentation",
+  "title": "Rust tracing 0.1.45, Core Concepts",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/tracing/0.1.45/tracing/",
+    "notes": "Read the span and event definitions without adding a dependency."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes a period of execution from an event at a point in time.",
+    "checkedOn": "2026-12-30"
+  }
+}

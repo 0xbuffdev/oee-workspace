@@ -1,0 +1,15 @@
+{
+  "id": "R781",
+  "kind": "documentation",
+  "title": "Linux kernel documentation, Scheduler Statistics",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.kernel.org/scheduler/sched-stats.html",
+    "notes": "Find the three per-task schedstat fields near the end. Use the card data if unavailable."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Defines CPU time, time waiting to run and time slices.",
+    "checkedOn": "2026-12-30"
+  }
+}

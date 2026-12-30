@@ -1,0 +1,15 @@
+{
+  "id": "R770",
+  "kind": "documentation",
+  "title": "Grafana k6, Arrival-rate VU allocation",
+  "access": {
+    "mode": "free",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/arrival-rate-vu-allocation/",
+    "notes": "Read VU as virtual user. Work through the timeline without running a load test."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how iteration length affects the number of clients needed.",
+    "checkedOn": "2026-12-30"
+  }
+}

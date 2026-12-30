@@ -1,0 +1,15 @@
+{
+  "id": "R779",
+  "kind": "documentation",
+  "title": "The Rust Performance Book, Heap Allocations",
+  "access": {
+    "mode": "free",
+    "url": "https://nnethercote.github.io/perf-book/heap-allocations.html",
+    "notes": "Read the vector and reuse examples. Skip profiler installation."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates vector growth and retained capacity to allocation frequency.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R788",
+  "kind": "documentation",
+  "title": "OpenTelemetry, Logs",
+  "access": {
+    "mode": "free",
+    "url": "https://opentelemetry.io/docs/concepts/signals/logs/",
+    "notes": "Read the structured example as a set of named fields."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Introduces event records with predictable field names.",
+    "checkedOn": "2026-12-30"
+  }
+}

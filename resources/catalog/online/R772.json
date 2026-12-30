@@ -1,0 +1,15 @@
+{
+  "id": "R772",
+  "kind": "documentation",
+  "title": "Rust hdrhistogram 7.6.0, Histogram",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/hdrhistogram/7.6.0/hdrhistogram/struct.Histogram.html",
+    "notes": "Find record_correct and read its example. No crate installation is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Specifies the assumed interval used to generate additional observations.",
+    "checkedOn": "2026-12-30"
+  }
+}

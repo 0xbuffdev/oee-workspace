@@ -1,0 +1,15 @@
+{
+  "id": "R802",
+  "kind": "documentation",
+  "title": "Rust Criterion 0.8.2, Criterion",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/criterion/0.8.2/criterion/struct.Criterion.html",
+    "notes": "Read the two threshold descriptions. No framework setup is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes a noise threshold from a statistical significance setting.",
+    "checkedOn": "2026-12-30"
+  }
+}

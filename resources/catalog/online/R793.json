@@ -1,0 +1,15 @@
+{
+  "id": "R793",
+  "kind": "course-material",
+  "title": "Lazowska and colleagues, Quantitative System Performance, Chapter 3",
+  "access": {
+    "mode": "free",
+    "url": "https://homes.cs.washington.edu/~lazowska/qsp/Images/Chap_03.pdf",
+    "notes": "PDF. Use sections 3.2 and 3.3 with the numerical examples on the cards."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Introduces utilization and Little’s Law at different system boundaries.",
+    "checkedOn": "2026-12-30"
+  }
+}

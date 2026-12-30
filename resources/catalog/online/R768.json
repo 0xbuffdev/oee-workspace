@@ -1,0 +1,15 @@
+{
+  "id": "R768",
+  "kind": "documentation",
+  "title": "OpenTelemetry, Handling sensitive data",
+  "access": {
+    "mode": "free",
+    "url": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+    "notes": "Read the data minimization guidance. No collector is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how to limit information before collecting telemetry.",
+    "checkedOn": "2026-12-30"
+  }
+}

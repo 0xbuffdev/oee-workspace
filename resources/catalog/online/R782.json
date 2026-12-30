@@ -1,0 +1,15 @@
+{
+  "id": "R782",
+  "kind": "documentation",
+  "title": "Linux manual, getrusage(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+    "notes": "Find the named fields in DESCRIPTION. Skip the C declarations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Defines peak memory, fault counts and voluntary and involuntary context switches on Linux.",
+    "checkedOn": "2026-12-30"
+  }
+}

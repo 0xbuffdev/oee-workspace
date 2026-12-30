@@ -1,0 +1,15 @@
+{
+  "id": "R778",
+  "kind": "article",
+  "title": "Brendan Gregg, perf sched for Linux CPU scheduler analysis",
+  "access": {
+    "mode": "free",
+    "url": "https://www.brendangregg.com/blog/2017-03-16/perf-sched.html",
+    "notes": "Use the printed timehist example. No tracing permissions are needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows separate columns for scheduling delay and execution time.",
+    "checkedOn": "2026-12-30"
+  }
+}

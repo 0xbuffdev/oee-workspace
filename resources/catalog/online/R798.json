@@ -1,0 +1,15 @@
+{
+  "id": "R798",
+  "kind": "documentation",
+  "title": "NIST Engineering Statistics Handbook, Percentiles",
+  "access": {
+    "mode": "free",
+    "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+    "notes": "Read the comparison of percentile rules. No software is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why definitions differ on small samples.",
+    "checkedOn": "2026-12-30"
+  }
+}

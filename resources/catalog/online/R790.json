@@ -1,0 +1,15 @@
+{
+  "id": "R790",
+  "kind": "documentation",
+  "title": "OpenTelemetry, Context propagation",
+  "access": {
+    "mode": "free",
+    "url": "https://opentelemetry.io/docs/concepts/context-propagation/",
+    "notes": "Follow the example message between two services. Skip instrumentation setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a receiving process identifies the originating trace.",
+    "checkedOn": "2026-12-30"
+  }
+}

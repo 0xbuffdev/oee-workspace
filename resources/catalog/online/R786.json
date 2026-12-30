@@ -1,0 +1,15 @@
+{
+  "id": "R786",
+  "kind": "documentation",
+  "title": "Prometheus, Metric and label naming",
+  "access": {
+    "mode": "free",
+    "url": "https://prometheus.io/docs/practices/naming/",
+    "notes": "Go to Labels and read the warning about distinct values."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how label combinations create time series.",
+    "checkedOn": "2026-12-30"
+  }
+}

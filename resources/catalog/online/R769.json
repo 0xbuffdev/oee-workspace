@@ -1,0 +1,15 @@
+{
+  "id": "R769",
+  "kind": "documentation",
+  "title": "Grafana k6, Constant arrival rate",
+  "access": {
+    "mode": "free",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/",
+    "notes": "Use the explanation and spacing example on paper. Skip scripts and example destinations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how to schedule starts independently of response completion.",
+    "checkedOn": "2026-12-30"
+  }
+}

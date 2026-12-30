@@ -1,0 +1,15 @@
+{
+  "id": "R785",
+  "kind": "documentation",
+  "title": "Prometheus, Metric types",
+  "access": {
+    "mode": "free",
+    "url": "https://prometheus.io/docs/concepts/metric_types/",
+    "notes": "Read the first three definitions. No server is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes counters, gauges and bucketed observations.",
+    "checkedOn": "2026-12-30"
+  }
+}

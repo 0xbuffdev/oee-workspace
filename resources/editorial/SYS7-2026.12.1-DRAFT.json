@@ -1,0 +1,2816 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "f4511d58a3719eb62d4c5002ebfef7730d3402f2c34b9ebc6be196cc03b8c733",
+    "specification": "v0.2.0",
+    "course": "SYS7",
+    "path": "curriculum/SYS/SYS7.md"
+  },
+  "notes": "Optional SYS7 readings for #91. Use the loopback exercises with synthetic requests. Follow the course for 9.2 through 9.4.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Performance Science, Service Contracts and Causal Questions",
+      "coverage": "partial",
+      "gap": "Use a synthetic client with independent expected answers and limits set before timing.",
+      "resources": [
+        {
+          "resource": "R765",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking, opening discussion of comparable work"
+            ]
+          },
+          "purpose": "Start here. Reuse a SYS4 loopback service. Make a client send ten known frames and compare each reply with expected bytes prepared separately. If nine correct replies arrive in half the time, check the tenth. Was it refused, still pending, missing or wrong?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Service performance and correctness contract** — Extend SYS1 CPU/cache, SYS3 contention and SYS4 multi-client competence to an end-to-end service measurement question. Set client-visible request/output oracles, accepted/completed/error counts, identical useful work and numerical resource budgets before taking timings; expose why a faster incorrect response or success-only throughput is not an improvement."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "See it work. Draw four columns for delay, incoming work, failures and full resources. Put the missing reply under an explicit deadline rule. Keep the number still waiting visible until the deadline passes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Service performance and correctness contract** — Extend SYS1 CPU/cache, SYS3 contention and SYS4 multi-client competence to an end-to-end service measurement question. Set client-visible request/output oracles, accepted/completed/error counts, identical useful work and numerical resource budgets before taking timings; expose why a faster incorrect response or success-only throughput is not an improvement."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking Results with the assert_eq! and assert_ne! Macros"
+            ]
+          },
+          "purpose": "Try it yourself. Change one expected byte in a copy of the fixture. Verify the client reports that mismatch even if the service counts ten successes. Restore the byte before timing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Service performance and correctness contract** — Extend SYS1 CPU/cache, SYS3 contention and SYS4 multi-client competence to an end-to-end service measurement question. Set client-visible request/output oracles, accepted/completed/error counts, identical useful work and numerical resource budgets before taking timings; expose why a faster incorrect response or success-only throughput is not an improvement."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scientific Method"
+            ]
+          },
+          "purpose": "Start here. Why did the last client wait? Predict what you would see if parsing used more CPU, then what you would see if the worker waited for a lock. Name a measurement that could prove each prediction wrong.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Competing causes and falsifiable interventions** — Separate a measured tail-latency symptom from at least two candidate CPU, scheduling, locking, allocation, queue or I/O mechanisms. Before testing, predict the divergent evidence and a bounded intervention that would reject each hypothesis; do not retrofit causality to a favorable chart."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simplify and reduce"
+            ]
+          },
+          "purpose": "See it work. Keep the same frames. Move a short, artificial delay outside the shared lock without changing total work. If lock waits shrink but the last reply still arrives late, which part of your explanation survives?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Competing causes and falsifiable interventions** — Separate a measured tail-latency symptom from at least two candidate CPU, scheduling, locking, allocation, queue or I/O mechanisms. Before testing, predict the divergent evidence and a bounded intervention that would reject each hypothesis; do not retrofit causality to a favorable chart."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Instant, elapsed"
+            ]
+          },
+          "purpose": "Start here. Start the client timer when a request is due and stop it after the last response byte. A send at tick 7 and finish at 12 take five ticks from send, but a request due at 3 waited nine. Label the unit and both boundaries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Measurement boundaries and clocks** — Use a monotonic clock for local durations and distinguish wall time, task CPU time, cumulative CPU time across threads and process uptime; reject comparing unsynchronized multi-process timestamps as proof of one causal order."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R208",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CLOCK_MONOTONIC, CLOCK_THREAD_CPUTIME_ID and CLOCK_PROCESS_CPUTIME_ID"
+            ]
+          },
+          "purpose": "See it work. Two workers each execute for 8 ms during the same 10 ms on separate cores. Their CPU times sum to 16 ms. A client can still see 10 ms. Mark where its clock lives and keep process age separate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Measurement boundaries and clocks** — Use a monotonic clock for local durations and distinguish wall time, task CPU time, cumulative CPU time across threads and process uptime; reject comparing unsynchronized multi-process timestamps as proof of one causal order."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R403",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2.1 Principles of experimental design"
+            ]
+          },
+          "purpose": "Start here. Test one change, such as reserving a response buffer. Keep input order, build, cores and cache preparation fixed. Alternate which version runs first. Record other activity and heat drift. What could a warm second run hide?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Controlled comparisons and confounding** — Name the independent variable, controls and response metric before testing; account for build profile, core count, data set, background processes, temperature and cache state rather than attributing every fluctuation to code."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R767",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profile settings, opt-level and debug"
+            ]
+          },
+          "purpose": "Try it yourself. Check whether both binaries used the same optimization and debug settings. If only one was a release build, rerun the pair before crediting a buffer change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Controlled comparisons and confounding** — Name the independent variable, controls and response metric before testing; account for build profile, core count, data set, background processes, temperature and cache state rather than attributing every fluctuation to code."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R766",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Active Benchmarking"
+            ]
+          },
+          "purpose": "Start here. Suppose a worker looks idle during the fastest trial. Check how many requests the client actually issued. If it fell behind, keep the trial as evidence about the generator. Explain why this laptop result cannot set a production target.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Validity, transfer and negative results** — Distinguish internal validity for one lab from generalization to other machines and production traffic. Require a preserved negative or inconclusive result where a plausible first hypothesis is contradicted by measurement."
+          },
+          "outcomeIds": [
+            "SYS7-O11"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Random Change Anti-Method"
+            ]
+          },
+          "purpose": "Try it yourself. Your predicted queue reduction never appears in five runs. Write down the failed prediction, one rival explanation and a measurement that would distinguish them. Keep the original files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Validity, transfer and negative results** — Distinguish internal validity for one lab from generalization to other machines and production traffic. Require a preserved negative or inconclusive result where a plausible first hypothesis is contradicted by measurement."
+          },
+          "outcomeIds": [
+            "SYS7-O11"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TcpListener, bind and local_addr"
+            ]
+          },
+          "purpose": "Start here. Use 127.0.0.1 with port zero and read back the assigned address. Reject any non-loopback destination. As a practice limit use two processes with two threads each, 50 synthetic frames of at most 1 KiB, four pending frames and a two-second stop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Ethics and resource budget** — Limit loops, threads, processes, fixture files, load duration, CPU and buffer allocations; collect no production customer payload or unconsented trace data and ensure tests cannot accidentally overwhelm a public listener."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Try it yourself. Allow only invented identifiers. Limit the run to one private 64 KiB trace file and a fixed 16 KiB event buffer. Stop on the first budget breach. Check a mock secret is absent and remove the temporary file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Ethics and resource budget** — Limit loops, threads, processes, fixture files, load duration, CPU and buffer allocations; collect no production customer payload or unconsented trace data and ensure tests cannot accidentally overwhelm a public listener."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Benchmark Design, Offered Load and Statistical Evidence",
+      "coverage": "partial",
+      "gap": "Keep the due times even when no request leaves the client. Use the k6 timelines on paper.",
+      "resources": [
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Pitfalls of Queries per Second"
+            ]
+          },
+          "purpose": "Start here. Compare 80 small reads and 20 large writes with 100 small reads. Equal request counts can cost different amounts. Pick fixed sizes, a repeatable key mix and a client count. Predict which resource each operation will use.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Target workload and operation mix** — Specify synthetic request sizes, key distributions, CPU/I/O mix, concurrency, arrival patterns, success/error policy and workload seed; reject results from a workload that changed data or did less intended work."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R765",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking, realistic workloads"
+            ]
+          },
+          "purpose": "Try it yourself. Save a seed and the resulting ordered request list with independent expected answers. Replay the list twice. Compare counts by type, bytes and errors before comparing durations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Target workload and operation mix** — Specify synthetic request sizes, key distributions, CPU/I/O mix, concurrency, arrival patterns, success/error policy and workload seed; reject results from a workload that changed data or did less intended work."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R764",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Warmup and Measurement"
+            ]
+          },
+          "purpose": "Start here. Draw separate windows for setup, startup, warmup, timed work, overload and drain. Declare when each ends before collecting data. Keep the first cold request in its own row. What would averaging all six windows hide?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Warmup and experimental phases** — Separate tool setup, startup, warmup, steady-state observation, overload and cooldown. Define windows and explain why a single averaged whole-run number hides transients or drift."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Slow Startup and Cold Caching"
+            ]
+          },
+          "purpose": "See it work. Imagine a first lookup taking 30 ms and nine warm lookups taking 2 ms each. Their mean is 4.8 ms. Which value describes the first user? Repeat with a fresh cache to check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Warmup and experimental phases** — Separate tool setup, startup, warmup, steady-state observation, overload and cooldown. Define windows and explain why a single averaged whole-run number hides transients or drift."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R769",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When to use and Observations"
+            ]
+          },
+          "purpose": "Start here. Work on paper. In an open loop, schedule six requests at 0, 4, 8, 12, 16 and 20 ms regardless of replies. One worker serves in arrival order, needs 2 ms per request and cannot start before 10 ms. Let a completion free the worker immediately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Open-loop and closed-loop arrivals** — Compare completion-dependent client request issuance with scheduled independent arrivals. Predict and check the arrival histories for the same workload during a server pause, distinguishing the two load-generation models."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R770",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pre-allocation in arrival-rate executors"
+            ]
+          },
+          "purpose": "See it work. The first reply arrives at 12 ms. Two more requests have already arrived at 4 and 8. If capacity allows them all, the six replies arrive at 12, 14, 16, 18, 20 and 22 ms. Subtract each due time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Open-loop and closed-loop arrivals** — Compare completion-dependent client request issuance with scheduled independent arrivals. Predict and check the arrival histories for the same workload during a server pause, distinguishing the two load-generation models."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuration-related iteration drops"
+            ]
+          },
+          "purpose": "Try it yourself. In a closed loop, let one client send again only after a reply. It sends at 0, 12, 14, 16, 18 and 20 ms. It never asks at 4 or 8. Which model fits arrivals from independent users? Which fits one person waiting for each answer?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Open-loop and closed-loop arrivals** — Compare completion-dependent client request issuance with scheduled independent arrivals. Predict and check the arrival histories for the same workload during a server pause, distinguishing the two load-generation models."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dropped iterations, opening explanation"
+            ]
+          },
+          "purpose": "Start here. Return to the six planned arrivals in 2.3. Record due, sent, admitted and done separately. Leave absent events blank. Coordinated omission occurs when waiting for a response prevents probes during the very slowdown you want to measure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Coordinated omission and delayed observations** — Continue the same server-pause example using original planned arrival, actual send, admission and completion times, including late/unsent work; explain what coordinated omission hides and why a corrective histogram depends on assumptions rather than recovering unobserved requests. Check which observations are absent against the planned schedule."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R769",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Observations, spacing of starts"
+            ]
+          },
+          "purpose": "See it work. Delay the second send from 4 to 11 ms. Hold the third until just after it so order stays fixed. Admit each on arrival. The second finishes at 14 ms. A send timer shows 3 ms while the schedule shows 10 ms. The other 7 ms were spent before send.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Coordinated omission and delayed observations** — Continue the same server-pause example using original planned arrival, actual send, admission and completion times, including late/unsent work; explain what coordinated omission hides and why a corrective histogram depends on assumptions rather than recovering unobserved requests. Check which observations are absent against the planned schedule."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R772",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Histogram, record_correct"
+            ]
+          },
+          "purpose": "Try it yourself. Find the assumed interval used to add synthetic values. Try two different intervals for a 12 ms observation. Explain why neither reconstruction can tell you whether a missing request would have succeeded. Keep the raw record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Coordinated omission and delayed observations** — Continue the same server-pause example using original planned arrival, actual send, admission and completion times, including late/unsent work; explain what coordinated omission hides and why a corrective histogram depends on assumptions rather than recovering unobserved requests. Check which observations are absent against the planned schedule."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R770",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iteration duration affects the necessary allocation"
+            ]
+          },
+          "purpose": "Start here. Return to the original pause without the send delay. Keep the 4 ms schedule and allow only one outstanding request. Process completions before simultaneous sends. Skip a start if busy. You send at 0, 12, 16 and 20 ms. The missing two never reached the server.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Useful-work accounting and load-generator saturation** — Log attempted/scheduled, sent, admitted, completed, rejected, timed-out and pending requests, with both generator CPU and scheduling drift. Distinguish true service capacity from an outstanding-request cap or client scheduler that silently reduces offered load; retain missing/unfinished requests in the result population."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R766",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Active Benchmarking"
+            ]
+          },
+          "purpose": "Try it yourself. Compare generator CPU and send lateness with server idle time. Of six due, suppose five are sent, one refused and four admitted. If three finish correctly, one remains pending. Mark a client timeout separately if the server still has that job.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Useful-work accounting and load-generator saturation** — Log attempted/scheduled, sent, admitted, completed, rejected, timed-out and pending requests, with both generator CPU and scheduling drift. Distinguish true service capacity from an outstanding-request cap or client scheduler that silently reduces offered load; retain missing/unfinished requests in the result population."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R403",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2.1 Principles of experimental design"
+            ]
+          },
+          "purpose": "Start here. Run at least five independent trials per setting. Reset state between trials. Use five pairs with order AB, BA, AB, BA, AB or randomize and record the order. Keep a row for every run with its units, seed and outcomes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Raw trials and randomization** — Record at least five independent timed trials for each comparable configuration, randomized or alternated variant order where possible, actual units, run-level summaries and complete raw artifacts rather than the best single run."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock, dependency versions"
+            ]
+          },
+          "purpose": "Try it yourself. Archive the code revision, lockfile, compiler, profile and machine details alongside raw results. Ask someone to identify exactly which binary produced the fourth row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Raw trials and randomization** — Record at least five independent timed trials for each comparable configuration, randomized or alternated variant order where possible, actual units, run-level summaries and complete raw artifacts rather than the best single run."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R763",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Median"
+            ]
+          },
+          "purpose": "Start here. Sort five run times per variant in ms. A gives 9, 10, 10, 11, 12 and B gives 8, 9, 9, 11, 13. The middle falls by 1 ms but the range grows from 3 to 5 ms. Can you promise every run will improve?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Effect, spread and sample size** — Compare effect magnitude against run-to-run spread using a stated descriptive or inferential method; do not treat observations from the same busy second as independent replications or infer stable p99 from a tiny sample."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R402",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.2 Dot plots and the mean"
+            ]
+          },
+          "purpose": "Try it yourself. Plot one dot per trial and stack repeats. Keep the 13. A thousand requests within one trial share a machine and a queue. How many separate restarts did you actually measure?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Effect, spread and sample size** — Compare effect magnitude against run-to-run spread using a stated descriptive or inferential method; do not treat observations from the same busy second as independent replications or infer stable p99 from a tiny sample."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inner loops"
+            ]
+          },
+          "purpose": "Start here. Compare the same work with detailed tracing off and on. Time the driver separately. If matched run times rise from 100 to 108 ms, the extra 8% exceeds a practice allowance of 5%. Check for changed scheduling too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Correctness and overhead budget** — Check each run's outputs against an independent oracle and record benchmark harness/instrumentation overhead; a profiler that changes the workload or scheduling invalidates naïve apples-to-apples timing."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking Results with the assert_eq! and assert_ne! Macros"
+            ]
+          },
+          "purpose": "Try it yourself. Compare every answer, refusal and timeout against the client fixture in both runs. A trace with fewer completed replies fails the comparison even if its measured overhead appears small.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Correctness and overhead budget** — Check each run's outputs against an independent oracle and record benchmark harness/instrumentation overhead; a profiler that changes the workload or scheduling invalidates naïve apples-to-apples timing."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "On-CPU Profiling, Call Stacks and Attribution Limits",
+      "coverage": "partial",
+      "gap": "Use the ten illustrative samples if profiling is restricted. Collect CPU and elapsed times separately.",
+      "resources": [
+        {
+          "resource": "R773",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profilers"
+            ]
+          },
+          "purpose": "Start here. Think of sampling as asking where a worker is at selected instants. A counter can count all instrumented calls. A span records a start and finish. Which observation could miss a very short function entirely?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Statistical sampling versus event tracing** — Contrast sampled call stacks, exact-instrumented function spans and event counters, explaining overhead and why a sample percentage is not a count of every instruction or a complete execution trace."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R774",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Core Concepts, Spans and Events"
+            ]
+          },
+          "purpose": "See it work. Draw two nested spans and mark one event inside the inner span. Add three sampling ticks outside it. The event can be real even though none of those samples captured its call path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Statistical sampling versus event tracing** — Contrast sampled call stacks, exact-instrumented function spans and event counters, explaining overhead and why a sample percentage is not a count of every instruction or a complete execution trace."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R767",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profile settings, opt-level and debug"
+            ]
+          },
+          "purpose": "Start here. Record optimization and symbol settings separately. Keep optimization fixed when adding source information. Compare the names you can resolve in the resulting stacks before comparing costs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build symbols, inlining and optimization** — Compile a bounded Rust service with recorded build flags, debug symbol settings and optimization profile. Explain missing frames, inlined functions and tail calls without concluding that an omitted frame consumed no time."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R775",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inlining and Simple Cases"
+            ]
+          },
+          "purpose": "See it work. Sketch a parser calling a tiny length check. If the compiler places the check inside the caller, a separate frame can disappear. Tail calls and missing symbols also change what you see. Can you infer zero cost?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build symbols, inlining and optimization** — Compile a bounded Rust service with recorded build flags, debug symbol settings and optimization profile. Explain missing frames, inlined functions and tail calls without concluding that an omitted frame consumed no time."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R776",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2. The Flame Graph and 3. Description"
+            ]
+          },
+          "purpose": "Start here. Read this text fixture from caller to leaf. Four samples end at service → parse, three at service → parse → decode, two at service → write and one at service. Count each path that passes through parse, then those that stop there.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Inclusive and exclusive cost** — Interpret inclusive stack width, exclusive leaf cost, recursive stacks and call-path aggregation; distinguish percentages of sampled CPU time from wall-clock request latency and do not sum overlapping inclusive costs as disjoint."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R773",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profilers, sampled stacks"
+            ]
+          },
+          "purpose": "See it work. Parse appears in seven of ten samples but ends only four. Its inclusive share is 70% and its own share is 40%. Adding the three decode samples to seven counts them twice. These ten samples tell you nothing about the client’s full wait.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Inclusive and exclusive cost** — Interpret inclusive stack width, exclusive leaf cost, recursive stacks and call-path aggregation; distinguish percentages of sampled CPU time from wall-clock request latency and do not sum overlapping inclusive costs as disjoint."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R775",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inlining, opening explanation"
+            ]
+          },
+          "purpose": "Try it yourself. Replace one path with service → parse → parse. Count that sample once for presence anywhere on the path. Draw both depths separately. Explain how merging by function name could hide the recursion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Inclusive and exclusive cost** — Interpret inclusive stack width, exclusive leaf cost, recursive stacks and call-path aggregation; distinguish percentages of sampled CPU time from wall-clock request latency and do not sum overlapping inclusive costs as disjoint."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R776",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3. Description, width and ordering"
+            ]
+          },
+          "purpose": "Start here. Redraw the ten samples from 3.3 as a ten-cell base. Above it give parse seven cells and write two. Put decode above three of parse’s cells. The unused cell above the base belongs to service itself.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CPU flame graph reading** — Use a supplied or generated flame graph/call-stack histogram to find hot branches. Explain why rectangle color and horizontal placement do not directly encode event time, thread scheduling or exact cost."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Time Division Method"
+            ]
+          },
+          "purpose": "Try it yourself. Swap the display order of the branches and change their colors. Which sample totals changed? To find what ran first, ask for a time-ordered event record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CPU flame graph reading** — Use a supplied or generated flame graph/call-stack histogram to find hot branches. Explain why rectangle color and horizontal placement do not directly encode event time, thread scheduling or exact cost."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R777",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1. CPU Sampling and 2. Application Tracing"
+            ]
+          },
+          "purpose": "Start here. Place a sampling tick every 10 ms and a one-millisecond task halfway between ticks. Shift the first tick by 5 ms. Compare what disappears, then compare run duration and lost records at two collection rates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sampling frequency, observer effect and safe fallback** — Compare sample frequency, lost/aliased stacks and tooling overhead with per-thread CPU timers and bounded instrumented spans. When perf_event permissions do not allow direct sampling, label a publicly supplied call-stack fixture as illustrative and report the attribution limits; do not require root, CAP_PERFMON, privileged tracing or paid tooling."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R773",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profilers and Debug Info"
+            ]
+          },
+          "purpose": "Try it yourself. If sampling is restricted, leave permissions alone. Label the ten stacks in 3.3 as a teaching fixture. Collect local thread CPU and elapsed spans separately and explain which live call paths you still cannot identify.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sampling frequency, observer effect and safe fallback** — Compare sample frequency, lost/aliased stacks and tooling overhead with per-thread CPU timers and bounded instrumented spans. When perf_event permissions do not allow direct sampling, label a publicly supplied call-stack fixture as illustrative and report the attribution limits; do not require root, CAP_PERFMON, privileged tracing or paid tooling."
+          },
+          "outcomeIds": [
+            "SYS7-O3"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R778",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "perf sched timehist, wait time, sch delay and run time"
+            ]
+          },
+          "purpose": "Start here. Use the printed example. A worker wakes at tick 2, reaches a core at 9 and runs until 12. It spent seven ticks ready and three running. A blocked worker would still be waiting for its wakeup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**CPU execution versus run-queue waiting** — Distinguish a runnable-but-unscheduled thread from a thread executing instructions. Use process/task CPU and wall-clock measurements to reject a simplistic '100% CPU' interpretation on multicore hardware."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R208",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CLOCK_THREAD_CPUTIME_ID and CLOCK_PROCESS_CPUTIME_ID"
+            ]
+          },
+          "purpose": "Try it yourself. Compare one busy worker with two workers sharing a core. Check CPU per thread, total CPU and elapsed time. What does one full core tell you about spare capacity on three other cores?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**CPU execution versus run-queue waiting** — Distinguish a runnable-but-unscheduled thread from a thread executing instructions. Use process/task CPU and wall-clock measurements to reject a simplistic '100% CPU' interpretation on multicore hardware."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R779",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Profiling and Vec Growth"
+            ]
+          },
+          "purpose": "Start here. A wide parser frame could hide repeated buffer growth. Record allocations per frame and CPU per correct reply. Predict what reserving a bounded buffer would change if growth really dominated.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cache/allocator hypotheses and independent CPU attribution** — Use call paths, recorded build flags and supported counters to contrast branch/cache, allocator or instruction-work hypotheses with queue/wait alternatives. Predict an independent CPU-versus-wait observation rather than optimizing a broad inclusive flame block as if it necessarily caused client tail latency."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R780",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What really is CPU Utilization?"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the prediction with a larger working set and unchanged allocations. A busy core can stall on memory. Without supporting counters, leave cache misses as a possibility. Check queue time independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cache/allocator hypotheses and independent CPU attribution** — Use call paths, recorded build flags and supported counters to contrast branch/cache, allocator or instruction-work hypotheses with queue/wait alternatives. Predict an independent CPU-versus-wait observation rather than optimizing a broad inclusive flame block as if it necessarily caused client tail latency."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Off-CPU Time, Locks, Scheduling and I/O Wait",
+      "coverage": "partial",
+      "gap": "Record observed intervals and leave unsupported explanations open. Use private files and local sockets.",
+      "resources": [
+        {
+          "resource": "R777",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2. Application Tracing and Scheduler Latency"
+            ]
+          },
+          "purpose": "Start here. On one clock mark 0 to 3 ms queued, 3 to 5 ready, 5 to 7 running, 7 to 11 blocked and 11 to 12 writing. The request spent only two known milliseconds executing before the write. What further events would split the final millisecond?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**State model for request time** — Break one service request into queue wait, runnable-but-not-running, active CPU, sleeping on a lock, disk or network, response queue and client network time; label which periods can overlap across threads."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Time Division Method"
+            ]
+          },
+          "purpose": "Try it yourself. Add a second worker running from 7 to 10. Its three milliseconds overlap the first request’s blocked interval. Keep a separate row per worker and check the client’s elapsed time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**State model for request time** — Break one service request into queue wait, runnable-but-not-running, active CPU, sleeping on a lock, disk or network, response queue and client network time; label which periods can overlap across threads."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R778",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "perf sched timehist, scheduling delay"
+            ]
+          },
+          "purpose": "Start here. Compare two invented 10 ms windows. A runs for 9 ms and waits ready for 1. B runs for 2 and waits ready for 8. Which one would you investigate for competition? Check when a ready event loop actually ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runnable pressure and context switches** — Compare a CPU-bound worker, oversubscribed thread pool and deliberately starved reactor using run queue/runnable counters or deterministic trace fixtures; do not mistake high wall time for high CPU usage."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R781",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading the three values in schedstat for one task"
+            ]
+          },
+          "purpose": "See it work. If available, subtract two readings for the same thread. Keep CPU nanoseconds, ready-queue nanoseconds and time slices separate. Otherwise use the window above. A process total can hide a single delayed worker.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runnable pressure and context switches** — Compare a CPU-bound worker, oversubscribed thread pool and deliberately starved reactor using run queue/runnable counters or deterministic trace fixtures; do not mistake high wall time for high CPU usage."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R782",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, ru_nvcsw and ru_nivcsw"
+            ]
+          },
+          "purpose": "Try it yourself. Compare voluntary and involuntary switch counts. Can either count alone give the duration of one request’s wait? Find a wakeup and a dispatch event before attributing the gap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runnable pressure and context switches** — Compare a CPU-bound worker, oversubscribed thread pool and deliberately starved reactor using run queue/runnable counters or deterministic trace fixtures; do not mistake high wall time for high CPU usage."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R642",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, explicitly dropping a MutexGuard"
+            ]
+          },
+          "purpose": "Start here. Mark the attempt at tick 2, acquisition at 7 and release at 10. Waiting took five ticks. Holding took three. Place a marker just after each boundary and consider how much the markers themselves cost.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Mutex hold versus wait costs** — Apply SYS3's lock invariants to separately measure guard hold time, acquisition wait and work completed; show why reducing lock time could be irrelevant if another resource remains saturated."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R783",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Restructure your code to not hold the lock across an .await"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the smallest region that preserves the shared invariant. Move unrelated waiting outside it. Check completed replies as well as lock wait. A full output queue can still set the pace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Mutex hold versus wait costs** — Apply SYS3's lock invariants to separately measure guard hold time, acquisition wait and work completed; show why reducing lock time could be irrelevant if another resource remains saturated."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R784",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TcpStream, writable and try_write"
+            ]
+          },
+          "purpose": "Start here. Your queue holds 100 bytes. A writable notification leads to a 30-byte write, then WouldBlock. Keep 70 bytes and wait for readiness again. The kernel accepted 30 bytes. How many has the peer actually read?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reactor blocking, I/O readiness and slow receivers** — Correlate ready/read/parse/execute/queue/write states for a blocking handler and a slow-reading client. Separate CPU time, application output backlog, Linux socket buffering and actual remote progress; diagnose client waiting without re-teaching epoll construction or assuming writable readiness equals completed response."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Online-serving systems"
+            ]
+          },
+          "purpose": "Try it yourself. Trace read, parse, handler, enqueue, write and client receipt for two sockets. If only the slow reader’s queue grows, compare that with both sockets going quiet while a blocking handler runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reactor blocking, I/O readiness and slow receivers** — Correlate ready/read/parse/execute/queue/write states for a blocking handler and a slow-reading client. Separate CPU time, application output backlog, Linux socket buffering and actual remote progress; diagnose client waiting without re-teaching epoll construction or assuming writable readiness equals completed response."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File, sync_all"
+            ]
+          },
+          "purpose": "Start here. Put separate timers around writing a small private file and synchronizing it. A 1 ms write followed by a 9 ms sync costs 10 ms in sequence. Keep any earlier background writeback outside that sum.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Storage flush and filesystem delays** — Distinguish the duration of a local file sync call, buffered write and background writeback. A slow sync fixture is evidence of measured waiting, not a proof that every storage device has the same persistence behavior."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION and ERRORS"
+            ]
+          },
+          "purpose": "Try it yourself. Record the result of each call. Mark an injected sleep as a fixture. Can a fast failed sync or a simulated long wait establish what survived a power cut?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Storage flush and filesystem delays** — Distinguish the duration of a local file sync call, buffered write and background writeback. A slow sync fixture is evidence of measured waiting, not a proof that every storage device has the same persistence behavior."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R779",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Vec Growth and Reusing Collections"
+            ]
+          },
+          "purpose": "Start here. Count new buffers separately from bytes still held. Clear a bounded vector and record length and capacity. If length falls to zero while capacity stays high, what could the next request reuse?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Memory pressure, allocation and page faults** — Use bounded allocations, process RSS or application counters and known synthetic pressure to distinguish allocator contention, page fault latency and process memory growth; avoid destructive host OOM tests."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R782",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, ru_maxrss, ru_minflt and ru_majflt"
+            ]
+          },
+          "purpose": "Try it yourself. Compare fault-count changes for a small fixed input. Linux peak resident size is a high-water mark in KiB. It can stay high after memory is released. A fault count gives neither stall duration nor allocator lock time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Memory pressure, allocation and page faults** — Use bounded allocations, process RSS or application counters and known synthetic pressure to distinguish allocator contention, page fault latency and process memory growth; avoid destructive host OOM tests."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R777",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Caveats, Scheduler Latency and Involuntary Context Switching"
+            ]
+          },
+          "purpose": "Start here. Label each observation with the thread, source, clock, unit and any lost events. A 10 ms call with 1 ms of thread CPU leaves 9 ms unexplained. A timer alone cannot assign those 9 ms to disk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Wait-state source provenance** — Correlate timers and trace events to code or supplied OS traces and classify exact observable versus inferred wait cause. State when a tool lacks privilege or fidelity to distinguish scheduler delay from an I/O event."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Instant, elapsed"
+            ]
+          },
+          "purpose": "Try it yourself. Write one row for measured time and another for your explanation. Ask whether a wakeup record, lock marker or I/O completion would distinguish it. Mark unavailable observations explicitly.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Wait-state source provenance** — Correlate timers and trace events to code or supplied OS traces and classify exact observable versus inferred wait cause. State when a tool lacks privilege or fidelity to distinguish scheduler delay from an I/O event."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Service Metrics, Logs, Traces and Telemetry Budgeting",
+      "coverage": "partial",
+      "gap": "Use synthetic identifiers, bounded buffers and explicit loss counts. No external exporter is needed.",
+      "resources": [
+        {
+          "resource": "R785",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Counter, Gauge and Histogram"
+            ]
+          },
+          "purpose": "Start here. For a question about slow replies, count completions since start, read the queue depth now and group durations in seconds. Which quantity can fall during normal work? Label process restarts before taking counter differences.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Decision-led counters, gauges and histogram semantics** — Choose a minimal set of counters, queue/in-flight gauges and latency histograms for a specific throughput, wait or error question, declaring units, temporality and scope. Identify a misleading reset or double-counted result and justify why unused instrumentation adds cost without supporting decisions."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Online-serving systems"
+            ]
+          },
+          "purpose": "See it work. Suppose cumulative buckets through 5 ms and 10 ms contain three and five replies. Only two landed above 5 and through 10. Adding the bucket counts would count three replies twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Decision-led counters, gauges and histogram semantics** — Choose a minimal set of counters, queue/in-flight gauges and latency histograms for a specific throughput, wait or error question, declaring units, temporality and scope. Identify a misleading reset or double-counted result and justify why unused instrumentation adds cost without supporting decisions."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R786",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Labels"
+            ]
+          },
+          "purpose": "Start here. Use four route templates, three result classes and two methods. One counter can create 24 series per instance. Adding 1,000 request IDs could increase that bound to 24,000. Keep IDs out of labels and raw paths out of the record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cardinality, sensitive identifiers and telemetry cost** — Compute label-combination growth and show why request IDs, user IDs, unrestricted routes or raw payloads cannot safely become metric dimensions. Bound series, trace/log memory, data retention, emission frequency and per-request CPU; disclose exporter overflow/exemplar behavior rather than assuming SDK cardinality controls automatically remove every sensitive field."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R787",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cardinality limits and Overflow attribute"
+            ]
+          },
+          "purpose": "See it work. Find what happens when new combinations exceed the limit. Keep a count of overflow. Inspect any example observations attached to metrics separately for identifying fields. A cap on series cannot redact their values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cardinality, sensitive identifiers and telemetry cost** — Compute label-combination growth and show why request IDs, user IDs, unrestricted routes or raw payloads cannot safely become metric dimensions. Bound series, trace/log memory, data retention, emission frequency and per-request CPU; disclose exporter overflow/exemplar behavior rather than assuming SDK cardinality controls automatically remove every sensitive field."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Try it yourself. Try a shared ring of 64 fixed 128-byte records. That allows 8 KiB of record storage plus bookkeeping. Count drops, flush at most once per second and erase after the run. Measure extra CPU per request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cardinality, sensitive identifiers and telemetry cost** — Compute label-combination growth and show why request IDs, user IDs, unrestricted routes or raw payloads cannot safely become metric dimensions. Bound series, trace/log memory, data retention, emission frequency and per-request CPU; disclose exporter overflow/exemplar behavior rather than assuming SDK cardinality controls automatically remove every sensitive field."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R788",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Structured logs"
+            ]
+          },
+          "purpose": "Start here. Make a fixed record with an event type, stage, synthetic run-local number and error category. For a failed write use reply, write, 17 and timeout. Can you join it to the matching client row without storing its payload?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe structured log events** — Record bounded event type, stage, request correlation ID and error category, redacting keys, payload bytes, credentials and personal addresses; reject newline/log injection and unlimited debug dumps."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude and Event collection"
+            ]
+          },
+          "purpose": "Try it yourself. Try a fake token and a newline in an unexpected field. Reject the field, emit only one bounded record and check the fake value is absent. Repeat with an oversized input before keeping the logger.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe structured log events** — Record bounded event type, stage, request correlation ID and error category, redacting keys, payload bytes, credentials and personal addresses; reject newline/log injection and unlimited debug dumps."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Spans and Span Context"
+            ]
+          },
+          "purpose": "Start here. Draw a request lasting 12 ms. Inside it mark queue 0 to 5, handler 5 to 9 and response 9 to 12. Nest an I/O wait from 6 to 8 inside the handler. Why would adding all four durations give 14 ms?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Spans and causality in one service** — Construct a request timeline from local client schedule, accept, queue, execute, I/O and response spans, relating parent/child and correlated identifiers without confusing span duration with sampled CPU cost."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R774",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Core Concepts, Spans and Events"
+            ]
+          },
+          "purpose": "Try it yourself. Put one synthetic ID on the request. Mark admission and completion as events. Compare handler elapsed time with thread CPU. Which two milliseconds already have a different explanation?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Spans and causality in one service** — Construct a request timeline from local client schedule, accept, queue, execute, I/O and response spans, relating parent/child and correlated identifiers without confusing span duration with sampled CPU cost."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R790",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example, Traces"
+            ]
+          },
+          "purpose": "Start here. Pass an invented trace context with a message. Client ticks 100 to 115 and server ticks 40 to 46 give local lengths of 15 and 6 ticks at the same tick rate. Link send to receive by the message. Subtracting 100 from 40 gives no network delay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Across processes and clock skew** — Explain message-causal context propagation, clock offset and missing spans; when joining client/server or multiple processes, use monotonic local durations and logical links rather than subtracting unsynchronized wall clocks as an exact latency breakdown."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Span Links"
+            ]
+          },
+          "purpose": "Try it yourself. Remove the server span. Keep the client duration and any known message relationship. List what the remaining evidence says about the missing handler time and what remains unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Across processes and clock skew** — Explain message-causal context propagation, clock offset and missing spans; when joining client/server or multiple processes, use monotonic local durations and logical links rather than subtracting unsynchronized wall clocks as an exact latency breakdown."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R791",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Head Sampling and Tail Sampling"
+            ]
+          },
+          "purpose": "Start here. A start-time decision may miss a late error. Waiting for the outcome costs buffer space and time. For 100 requests select ten traces at entry and lose two of those to a full buffer. Only eight arrive.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Sampling and missing data** — Compare head-based, tail-based or deterministic sampling at a conceptual level, state event/drop percentages and explain why an unsampled long-running error could alter reported tail behavior."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Failures"
+            ]
+          },
+          "purpose": "Try it yourself. Report 10% selected, 20% of selected traces dropped and 8% of all requests visible. Compare an independent total of failed requests with failed traces. Could the slowest error be absent?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Sampling and missing data** — Compare head-based, tail-based or deterministic sampling at a conceptual level, state event/drop percentages and explain why an unsampled long-running error could alter reported tail behavior."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R792",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Count and sum of observations and Bucketing"
+            ]
+          },
+          "purpose": "Start here. One worker sees 99 replies at 1 ms. Another sees one at 101 ms. Pool all 100 and count through rank 95. The answer is 1 ms. Averaging the two worker p95 values would give 51 ms.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Metrics/histogram aggregation caution** — Distinguish aggregating raw latency observations or compatible histograms from averaging per-instance percentiles; explicitly preserve units, bucket schemes and population weighting when merging summaries."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R785",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Histogram"
+            ]
+          },
+          "purpose": "Try it yourself. Merge counts only for matching units, boundaries, windows and disjoint request populations. If a bucket spans 5 to 20 ms, explain what detail you lost about any observation inside it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Metrics/histogram aggregation caution** — Distinguish aggregating raw latency observations or compatible histograms from averaging per-instance percentiles; explicitly preserve units, bucket schemes and population weighting when merging summaries."
+          },
+          "outcomeIds": [
+            "SYS7-O5"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Queueing Models, Tail Latency and Sustainable Capacity",
+      "coverage": "partial",
+      "gap": "Keep population boundaries and units visible. The numerical cases describe a single worker.",
+      "resources": [
+        {
+          "resource": "R793",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.3 Little’s Law, Figure 3.3"
+            ]
+          },
+          "purpose": "Start here. Draw a boundary around the whole service. In a stable window 50 requests per second are offered, ten refused immediately and 40 admitted and completed each second. An admitted request spends 0.05 seconds inside. The mean number inside is 40 times 0.05, or two.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arrival/departure rates and defensible Little's Law** — Define offered, admitted and completed rates and queue-only versus total-in-system populations. Calculate L = λW or Lq = λWq for consistent stable windows and an admitted/effective flow, while rejecting a calculation that uses offered load with a growing backlog or mismatched time/population boundaries."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R794",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backlogs"
+            ]
+          },
+          "purpose": "Try it yourself. Move the boundary to the waiting line. At the same flow and 0.02 seconds waiting, the mean queue holds 0.8 requests. Explain why a snapshot can still show zero. Stop using this steady estimate if the line keeps growing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arrival/departure rates and defensible Little's Law** — Define offered, admitted and completed rates and queue-only versus total-in-system populations. Calculate L = λW or Lq = λWq for consistent stable windows and an admitted/effective flow, while rejecting a calculation that uses offered load with a growing backlog or mismatched time/population boundaries."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R793",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Basic Quantities, utilization law"
+            ]
+          },
+          "purpose": "Start here. One worker needs 0.02 seconds of its time per job. At 40 jobs per second it is busy 80% of the time. At 50 it would have no slack. List what the calculation assumes about other work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Utilization and bottleneck saturation** — Analyze a one-server or worker-pool queue with service demands and bounded concurrency. Explain why high utilization can correspond to rapidly growing wait time even when useful CPU work per request is unchanged."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Does Low Utilization Mean No Saturation?"
+            ]
+          },
+          "purpose": "Try it yourself. Put ten arrivals together at the start of one second. Even with only 200 ms of work, the last waits 180 ms. What information about bursts did the one-second average lose?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Utilization and bottleneck saturation** — Analyze a one-server or worker-pool queue with service demands and bounded concurrency. Explain why high utilization can correspond to rapidly growing wait time even when useful CPU work per request is unchanged."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R796",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module mpsc, bounded and unbounded channels"
+            ]
+          },
+          "purpose": "Start here. One worker is busy and two waiting slots are full. Have a fourth sender wait for space, then try immediate refusal instead. Record where the fourth job waits and which caller learns that it failed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Finite buffers and overload policy** — Model fixed queue depth, blocking clients, timeout, fast rejection and slow-reader backpressure under fixed offered load. State which strategy bounds memory and which moves waiting into the client."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management"
+            ]
+          },
+          "purpose": "Try it yourself. Cap message size and waiting senders too. Give a queued job a deadline and state whether it can still execute after timeout. Trace a slow reader until you find the first buffer that fills.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Finite buffers and overload policy** — Model fixed queue depth, blocking clients, timeout, fast rejection and slow-reader backpressure under fixed offered load. State which strategy bounds memory and which moves waiting into the client."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R797",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nearest-rank percentile"
+            ]
+          },
+          "purpose": "Start here. Sort 20 observations in ms. Eighteen are 1, one is 5 and one is 40. Round the fraction times 20 up to a whole rank, starting at one. Rank 19 gives p95 of 5 ms. Rank 20 gives p99 of 40 ms, the maximum.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Latency mean, median and quantiles** — Compute a hand-ranked small dataset's median and a declared nearest-rank p95 with units; explain why p99 from a very small sample is poorly resolved, and why percentiles cannot be added across stages or averaged without care."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R763",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Median"
+            ]
+          },
+          "purpose": "See it work. The two middle observations both equal 1 ms. The mean is 63 divided by 20, or 3.15 ms. Replace 40 with 400. Which values move? How much evidence supports the extreme tail?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Latency mean, median and quantiles** — Compute a hand-ranked small dataset's median and a declared nearest-rank p95 with units; explain why p99 from a very small sample is poorly resolved, and why percentiles cannot be added across stages or averaged without care."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R798",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Percentiles, alternative calculation methods"
+            ]
+          },
+          "purpose": "Try it yourself. Declare the rank rule. Give each of two stages nineteen 1 ms times and one 10 ms time on different requests. Both stage p95s are 1 ms. The two slow totals are 11 ms each, so the end-to-end p95 is 11 ms.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Latency mean, median and quantiles** — Compute a hand-ranked small dataset's median and a declared nearest-rank p95 with units; explain why p99 from a very small sample is poorly resolved, and why percentiles cannot be added across stages or averaged without care."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R794",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The duplicitous nature of queues"
+            ]
+          },
+          "purpose": "Start here. Replay 2.3 in arrival order. For each job start at the later of arrival and worker availability. From a 10 ms pause and 2 ms service, arrivals at 0, 4, 8, 12, 16 and 20 ms see delays of 12, 10, 8, 6, 4 and 2 ms.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tail amplification versus coordinated omission** — Hand-solve a finite FIFO pause and subsequent wait cascade using a specified scheduled-arrival table, including timeouts, missed arrivals and unserved work. Distinguish an actual long tail from response-dependent suppression of observations; state when latency histogram correction cannot justify a claim about all intended arrivals."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SUT-related iteration drops"
+            ]
+          },
+          "purpose": "See it work. Set a 9 ms deadline from each due time. Let late work finish. Two clients time out and four finish in budget. In a separate run with one outstanding slot and skipped starts, jobs due at 4 and 8 never enter. Keep those rows distinct from late replies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tail amplification versus coordinated omission** — Hand-solve a finite FIFO pause and subsequent wait cascade using a specified scheduled-arrival table, including timeouts, missed arrivals and unserved work. Distinguish an actual long tail from response-dependent suppression of observations; state when latency histogram correction cannot justify a claim about all intended arrivals."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R772",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Histogram, record_correct"
+            ]
+          },
+          "purpose": "Try it yourself. A client that immediately resubmits on completion instead sees 12, 2, 2, 2, 2 and 2 ms. Compare its mean with the scheduled mean of 7 ms. Which requests did you change? A corrected histogram cannot recreate the missing queue history.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Tail amplification versus coordinated omission** — Hand-solve a finite FIFO pause and subsequent wait cascade using a specified scheduled-arrival table, including timeouts, missed arrivals and unserved work. Distinguish an actual long tail from response-dependent suppression of observations; state when latency histogram correction cannot justify a claim about all intended arrivals."
+          },
+          "outcomeIds": [
+            "SYS7-O7"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R794",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backlogs"
+            ]
+          },
+          "purpose": "Start here. Allow 60 arrivals and 50 completions per second for three seconds from empty. With no refusals or abandonment, 30 jobs remain. The line grows by ten per second even though completed throughput looks flat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Open-loop stability and collapse** — Use finite synthetic arrivals to show throughput plateau, queue growth, refusal and timeouts at overload. Mark the offered-load region where the system no longer achieves steady state; refuse to extrapolate that region using Little's Law as if stationary."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load Shedding and Graceful Degradation and Retries"
+            ]
+          },
+          "purpose": "Try it yourself. Now cap total unfinished work at 20. If 150 still finish, at least ten of 180 must be refused. Record timeouts separately. How could a retry storm reduce useful completions? Mark the first growing interval as unstable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Open-loop stability and collapse** — Use finite synthetic arrivals to show throughput plateau, queue growth, refusal and timeouts at overload. Mark the offered-load region where the system no longer achieves steady state; refuse to extrapolate that region using Little's Law as if stationary."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing Targets"
+            ]
+          },
+          "purpose": "Start here. Try 30, 40 and 50 requests per second in repeated runs. Suppose 40 always meets the declared delay and error limits and 50 fails. Report 40 as the highest tested pass. A test at 45 could narrow the gap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Capacity estimation and headroom** — Derive a cautious service capacity range from repeated tests and confidence limitations, including error and tail-latency budgets rather than highest one-minute successes; no global SLA or production instance count follows automatically."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Summary"
+            ]
+          },
+          "purpose": "Try it yourself. At a planned 30 per second, ten of the 40 tested slots per second remain unused, a 25% margin against that reference. Report queue growth and trial spread. Which burst pattern could use that margin immediately?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Capacity estimation and headroom** — Derive a cautious service capacity range from repeated tests and confidence limitations, including error and tail-latency budgets rather than highest one-minute successes; no global SLA or production instance count follows automatically."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R800",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load shedding plus fairness"
+            ]
+          },
+          "purpose": "Start here. Queue four 1 ms jobs and a 6 ms job together. Run the long one first, then last. Its completion moves from 6 to 10 ms while the mean falls from 8 to 4 ms. Which class paid for the lower mean?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Queue policy and fairness limits** — Compare FIFO, limited priority and bounded fair service under small synthetic job classes, including how an optimization for average response can harm a minority tail or reject rate."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management"
+            ]
+          },
+          "purpose": "Try it yourself. Let at most two short jobs go before a waiting long one. The long job now finishes at 8 ms. Compare per-class waiting, completions and refusals under the same finite queue cap. Could a stream of short jobs starve it without this rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Queue policy and fairness limits** — Compare FIFO, limited priority and bounded fair service under small synthetic job classes, including how an optimization for average response can harm a minority tail or reject rate."
+          },
+          "outcomeIds": [
+            "SYS7-O6"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Cross-Layer Fault Experiments and Causal Attribution",
+      "coverage": "partial",
+      "gap": "Apply one bounded change at a time on loopback. Preserve a negative result and verify cleanup.",
+      "resources": [
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scientific Method and Problem Statement Method"
+            ]
+          },
+          "purpose": "Start here. Before testing, write the symptom and one expected signal each for CPU work, lock wait, scheduling, memory, storage, socket backlog and late sends. Pick two explanations that predict different outcomes. Name a result that would rule out your favorite.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pre-registered cross-layer causal experiments** — List competing CPU, lock, scheduler, memory, disk, network and load-generator hypotheses with predicted traces and a bounded discriminating perturbation. Register a falsifier and independently checked output before injecting faults, then retain both negative/inconclusive results and unexpected data."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat"
+            ]
+          },
+          "purpose": "Try it yourself. Set a short stop time and a client answer check. Change one factor, repeat with the fault disabled and keep an unexpected result. What would you conclude if both trials showed the same delay?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Pre-registered cross-layer causal experiments** — List competing CPU, lock, scheduler, memory, disk, network and load-generator hypotheses with predicted traces and a bounded discriminating perturbation. Register a falsifier and independently checked output before injecting faults, then retain both negative/inconclusive results and unexpected data."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R795",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Summary and Metrics"
+            ]
+          },
+          "purpose": "Start here. Compare a fixed extra calculation in one worker with a separate run using one short-lived competing thread. Bound both by iterations and time. Track worker CPU, elapsed time, queue depth and correct replies. Predict which run should increase worker CPU per reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**CPU-busy versus worker-starved contrast** — Inject bounded extra CPU work and, separately, run-queue pressure with a capped thread count, then compare CPU time, wall time, queue depth and completed work under the same correctness oracle."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R781",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Per-task schedstat fields"
+            ]
+          },
+          "purpose": "Try it yourself. Look for increased time ready to run. Two threads may get separate cores. If you see no extra delay, record that you failed to induce starvation. Do not call a sleep a scheduler experiment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**CPU-busy versus worker-starved contrast** — Inject bounded extra CPU work and, separately, run-queue pressure with a capped thread count, then compare CPU time, wall time, queue depth and completed work under the same correctness oracle."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R783",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tasks, threads, and contention"
+            ]
+          },
+          "purpose": "Start here. In a two-worker fixture hold the guard for one extra millisecond on at most ten requests. Repeat with the same delay outside the guard. Measure the time each worker waits and the time it holds the guard separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Lock contention versus lock hold** — Introduce a bounded critical-section delay or false-sharing fixture and measure acquisition wait, per-worker progress and application throughput; avoid inferring deadlock merely from a finite stalled sample."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R642",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, releasing the guard"
+            ]
+          },
+          "purpose": "Try it yourself. Compare per-worker progress and total replies after the delay ends. A worker that resumes has spent time waiting. What additional evidence would you need to claim deadlock?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Lock contention versus lock hold** — Introduce a bounded critical-section delay or false-sharing fixture and measure acquisition wait, per-worker progress and application throughput; avoid inferring deadlock merely from a finite stalled sample."
+          },
+          "outcomeIds": [
+            "SYS7-O4"
+          ],
+          "assessmentIds": [
+            "SYS7-AS2"
+          ]
+        },
+        {
+          "resource": "R779",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reusing Collections"
+            ]
+          },
+          "purpose": "Start here. Use the same 64 small inputs twice. Compare allocating a fresh 1 KiB buffer per input with reusing one bounded buffer. Check the returned bytes for stale content. Measure allocation counts, CPU and latency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Memory and allocator interference** — Use limited synthetic object allocation or working-set change and observe RSS, fault count where available and latency; preserve safety bounds and state which measurements cannot identify cache miss or allocator internals exactly."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R782",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, resource usage fields"
+            ]
+          },
+          "purpose": "Try it yourself. Compare fresh processes for peak resident memory and fault counts. If allocations fall while faults and delay stay flat, what remains of the pressure hypothesis? Keep the fixture size fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Memory and allocator interference** — Use limited synthetic object allocation or working-set change and observe RSS, fault count where available and latency; preserve safety bounds and state which measurements cannot identify cache miss or allocator internals exactly."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File, sync_all"
+            ]
+          },
+          "purpose": "Start here. Put a switch in a private test adapter. Delay one sync by 5 ms, then call the same sync either way. Record the artificial wait and real call separately. Keep the output check and error policy unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Disk latency and recovery effects** — Inject local synthetic file-sync delay through a controlled adapter or temporary fixture, distinguishing it from real device persistence, and check whether server queue latency or client retry policies amplify the delay."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retries"
+            ]
+          },
+          "purpose": "Try it yourself. Run once with retries disabled and once with one bounded retry on a safe read. Separate attempts from logical requests and time the drain after the delay stops. Why might the queue outlast the injected delay?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Disk latency and recovery effects** — Inject local synthetic file-sync delay through a controlled adapter or temporary fixture, distinguishing it from real device persistence, and check whether server queue latency or client retry policies amplify the delay."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R784",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TcpStream, try_write"
+            ]
+          },
+          "purpose": "Start here. Use two loopback clients. Pause one reader briefly while the other reads normally. Bound each output queue and stop on deadline. Record writable notifications, accepted bytes, queued bytes and client receipts for each socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Network and slow-peer backpressure** — Run two or more loopback clients with a deliberately slow reader or fragmented writes and contrast application write-queue backlog with CPU samples, read-ready signals and end-to-end response completion."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R796",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module mpsc, channel capacity"
+            ]
+          },
+          "purpose": "Try it yourself. Compare handler CPU and sender waiting with the unpaused case. If the kernel buffers every reply, record that you never saw application backpressure. Keep the original memory cap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Network and slow-peer backpressure** — Run two or more loopback clients with a deliberately slow reader or fragmented writes and contrast application write-queue backlog with CPU samples, read-ready signals and end-to-end response completion."
+          },
+          "outcomeIds": [
+            "SYS7-O8"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R766",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passive Benchmarking and Active Benchmarking"
+            ]
+          },
+          "purpose": "Start here. Run a baseline, then slow the event writer, then restore it and delay the request generator instead. Keep the same due times and expected replies. Compare scheduled, sent and completed counts before you rank the runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Observer and load-generator faults** — Insert logging overhead, lost trace samples or saturated client scheduler as adversarial measurement conditions; identify how apparently favorable throughput/latency can result from missing work or changed offered traffic."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuration-related iteration drops and SUT-related iteration drops"
+            ]
+          },
+          "purpose": "Try it yourself. Hide every fifth event in a copy of a 20-event log. The independent client still has 20 outcomes. Recover the four missing positions by sequence number. Can a faster chart with only 16 observations justify a change?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Observer and load-generator faults** — Insert logging overhead, lost trace samples or saturated client scheduler as adversarial measurement conditions; identify how apparently favorable throughput/latency can result from missing work or changed offered traffic."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R700",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Telling things to shut down and Waiting for things to finish shutting down"
+            ]
+          },
+          "purpose": "Start here. Set a deadline outside the worker loop. Stop admission, signal cancellation, bound the drain and account for unfinished work. Join workers and confirm the original listener is closed. Repeat after a deliberate early error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Failure and safe cleanup** — Cap all local CPU/memory/network/file experiments, restore fixture state and confirm process/port/temporary-file cleanup; no public endpoint, root, synthetic kernel fault or real customer data is used."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        },
+        {
+          "resource": "R801",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TempDir, close"
+            ]
+          },
+          "purpose": "Try it yourself. Close handles before explicit cleanup. Check the result and verify the private path is gone. Keep only the intended, sanitized evidence outside it. What cleanup would an abrupt exit skip?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Failure and safe cleanup** — Cap all local CPU/memory/network/file experiments, restore fixture state and confirm process/port/temporary-file cleanup; no public endpoint, root, synthetic kernel fault or real customer data is used."
+          },
+          "outcomeIds": [
+            "SYS7-O9"
+          ],
+          "assessmentIds": [
+            "SYS7-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Optimization, Regression and Decision Quality",
+      "coverage": "partial",
+      "gap": "Keep admission and response checks fixed. A justified decision to keep the original code is valid.",
+      "resources": [
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking Results with the assert_eq! and assert_ne! Macros"
+            ]
+          },
+          "purpose": "Start here. Freeze the expected bytes, permitted refusals, deadlines and size limits. Break one byte and require the test to fail. A faster variant that rejects a valid request must also fail.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Protect correctness and user-visible contracts** — State byte/protocol outputs, admission/refusal policies, deadline meaning and resource budgets that must not change before optimization. A faster result that omits requests or weaker durability is not a like-for-like speedup."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File, sync_all"
+            ]
+          },
+          "purpose": "Try it yourself. If the service promises a sync before reply, check event order and inject a failed sync. Would a version that acknowledges first meet the same contract?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Protect correctness and user-visible contracts** — State byte/protocol outputs, admission/refusal policies, deadline meaning and resource budgets that must not change before optimization. A faster result that omits requests or weaker durability is not a like-for-like speedup."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scientific Method and Random Change Anti-Method"
+            ]
+          },
+          "purpose": "Start here. Compare two ideas, reusing a response buffer and shortening a lock hold. Rank the measured cost each could remove, the code involved and the risk. If wait is flat and allocations rise with delay, which would you test first?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Choose one evidence-grounded intervention** — Rank at least two possible changes by mechanism, expected effect, complexity and risks; select only a targeted change whose predicted observations distinguish it from simpler alternatives."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R779",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reusing Collections"
+            ]
+          },
+          "purpose": "Try it yourself. Try only the buffer change. Predict fewer allocations and unchanged lock wait. Check that peak memory stays bounded and short replies contain no bytes from earlier long replies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Choose one evidence-grounded intervention** — Rank at least two possible changes by mechanism, expected effect, complexity and risks; select only a targeted change whose predicted observations distinguish it from simpler alternatives."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R765",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking, repeated measurements"
+            ]
+          },
+          "purpose": "Start here. Record both revisions and identical build settings. Use the same input, oracle and timing boundaries in at least five independent runs each. Alternate the order, keep the raw rows and annotate any interruption.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Matched code variants, raw trial dispersion and bias** — Keep the same workload seed, useful-work oracle, build profile, resource limits and timing definitions while comparing recorded source versions in randomized/alternating order. Preserve at least five raw independent trials per condition, center and spread, and a realistic environmental confounder; reject a precision claim unsupported by sample size."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R764",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Outlier Classification and Comparison"
+            ]
+          },
+          "purpose": "Try it yourself. Sort the runs, compare medians and ranges and inspect the most unusual pair. Report how a warm cache or a background task might change the comparison. Keep the inconvenient trial visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Matched code variants, raw trial dispersion and bias** — Keep the same workload seed, useful-work oracle, build profile, resource limits and timing definitions while comparing recorded source versions in randomized/alternating order. Preserve at least five raw independent trials per condition, center and spread, and a realistic environmental confounder; reject a precision claim unsupported by sample size."
+          },
+          "outcomeIds": [
+            "SYS7-O2"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "Start here. Suppose worker CPU falls by 10% but client p95 doubles. Compare total bytes, I/O wait, errors, memory and the response queue before and after. Which resource now holds the work?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Observe regressions and displacement** — Check the intended primary metric plus client errors, p95/tail, memory, I/O, CPU and queue pressure to detect a change that merely moves work to another resource or worsens important edge cases."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R800",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Local admission control"
+            ]
+          },
+          "purpose": "Try it yourself. Split outcomes by request class. A small group can lose every reply without moving the overall median. Check its rejection rate and its oldest unfinished request before accepting the optimization.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Observe regressions and displacement** — Check the intended primary metric plus client errors, p95/tail, memory, I/O, CPU and queue pressure to detect a change that merely moves work to another resource or worsens important edge cases."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat"
+            ]
+          },
+          "purpose": "Start here. A reused buffer cuts allocations, leaves client delay within the old spread and doubles retained memory. Write a decision for this machine. Name the maintenance cost and the evidence that could change your mind.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Engineering trade-off and legitimate no-change decision** — Compare potential performance gain with code complexity, resource displacement, portability, test maintenance and regression risks. Preserve a plausible but falsified, noisy or unsafe optimization and justify retain, revert, more measurement or no change without manufacturing a positive result."
+          },
+          "outcomeIds": [
+            "SYS7-O11"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmarking Checklist"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the unsuccessful variant with its inputs. Explain whether to revert it, retain it or gather more data. If another host might behave differently, describe the missing comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Engineering trade-off and legitimate no-change decision** — Compare potential performance gain with code complexity, resource displacement, portability, test maintenance and regression risks. Preserve a plausible but falsified, noisy or unsafe optimization and justify retain, revert, more measurement or no change without manufacturing a positive result."
+          },
+          "outcomeIds": [
+            "SYS7-O11"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R802",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "noise_threshold and significance_level"
+            ]
+          },
+          "purpose": "Start here. Separate an effect worth investigating from the chance of a false alert. If repeated unchanged builds vary by 4%, a 1% alarm deserves scrutiny. Choose a local tolerance from control runs and document when to repeat a warning.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Regression guard with limitations** — Add a small reproducible benchmark regression fixture and behavior test with declared tolerance, machine variation and false-alarm risk; preserve failed raw runs rather than enforcing a flaky universal latency gate."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking Results with the assert_eq! and assert_ne! Macros"
+            ]
+          },
+          "purpose": "Try it yourself. Pair a short repeatable timing check with a strict response test. Confirm a deliberately wrong output always fails. Keep raw timings from a noisy warning and rerun before blaming the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Regression guard with limitations** — Add a small reproducible benchmark regression fixture and behavior test with declared tolerance, machine variation and false-alarm risk; preserve failed raw runs rather than enforcing a flaky universal latency gate."
+          },
+          "outcomeIds": [
+            "SYS7-O10"
+          ],
+          "assessmentIds": [
+            "SYS7-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Integrated Performance Investigation and Independent Technical Defense",
+      "coverage": "partial",
+      "gap": "Reuse one checked SYS4-style service. Follow the course for the measurements, decision and independent defense in 9.2 through 9.4.",
+      "resources": [
+        {
+          "resource": "R522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problem Statement Method and Benchmarking Checklist"
+            ]
+          },
+          "purpose": "Start here. Choose one checked SYS4 loopback service. Before measuring, save a request list, independent expected replies, scheduled times, two causes and the event that separates them. Set limits for time, CPU, memory, threads, files and queued work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One prior bounded service and an independently falsifiable plan** — Reuse one already checked SYS4-style local service or documented freely supplied equivalent, with no hidden SYS6 dependency. Publish independent client response oracles, scheduled offered work, two competing causes, numerical resource caps, expected discriminator and test conditions before observation."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TcpListener, local_addr"
+            ]
+          },
+          "purpose": "Try it yourself. Review the bound address and deny external targets. Rehearse one correct request and one controlled refusal. Can someone else reproduce both from your plan alone? A replicated service is optional.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One prior bounded service and an independently falsifiable plan** — Reuse one already checked SYS4-style local service or documented freely supplied equivalent, with no hidden SYS6 dependency. Publish independent client response oracles, scheduled offered work, two competing causes, numerical resource caps, expected discriminator and test conditions before observation."
+          },
+          "outcomeIds": [
+            "SYS7-O1"
+          ],
+          "assessmentIds": [
+            "SYS7-AS1"
+          ]
+        }
+      ]
+    }
+  ]
+}
