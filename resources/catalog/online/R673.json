@@ -1,0 +1,15 @@
+{
+  "id": "R673",
+  "kind": "documentation",
+  "title": "RFC 9520, Negative Caching of DNS Resolution Failures",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc9520.html",
+    "notes": "Use section 2 with fictional results. No resolver setup required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates failure to resolve from receiving a usable negative answer.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R699",
+  "kind": "documentation",
+  "title": "Linux manual, tcp(7)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+    "notes": "Read only the opening stream and buffer descriptions. Leave system settings unchanged."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes Linux socket buffer accounting from the application’s own storage.",
+    "checkedOn": "2026-12-30"
+  }
+}

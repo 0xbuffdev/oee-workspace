@@ -1,0 +1,15 @@
+{
+  "id": "R671",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, DNS AAAA record",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/dns/dns-records/dns-aaaa-record/",
+    "notes": "Use the comparison with A records only. No DNS tools needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects the two record types to the corresponding address families.",
+    "checkedOn": "2026-12-30"
+  }
+}

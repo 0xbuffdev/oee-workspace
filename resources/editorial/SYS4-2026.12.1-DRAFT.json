@@ -1,0 +1,3124 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "ba58f7e89b95b7312304bc5c6682e204e1c959b7e5f0edb83e11c688cba9bcbf",
+    "specification": "v0.2.0",
+    "course": "SYS4",
+    "path": "curriculum/SYS/SYS4.md"
+  },
+  "notes": "Optional SYS4 readings for #91. Use bounded paper examples and owned loopback sockets. Keep integration, handoff and the unseen case in 9.2 to 9.4 with the course.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Linux Network Boundaries, Addressing and Transport Contracts",
+      "coverage": "partial",
+      "gap": "Use invented names and explicit routes. Keep DNS and TLS records separate from the plain loopback exercise.",
+      "resources": [
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 stream sockets and 2.2 encapsulation"
+            ]
+          },
+          "purpose": "Start here. Start with the single connection from SEF7. Write OK on a card. An application gives the two bytes to a socket, its handle for communication. TCP puts bytes in order and IP carries packets toward an address. Who decides that OK is a complete reply? The application needs a rule for that.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Network layers, prerequisite boundary and evidence provenance** — Extend the assessed SEF7 single-peer socket path and O17/AS10 forwarding and TCP/UDP preparation using SYS2 resource ownership and SYS3 progress invariants. Trace application bytes across TCP, IP and Linux socket buffers, explicitly separating protocol promises, Rust abstractions, source-backed kernel observations and simulated fixtures. Show why transport delivery does not establish complete application processing."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R663",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Key TCP Concepts, first two paragraphs"
+            ]
+          },
+          "purpose": "See it work. Follow the two bytes from a sender buffer through a TCP segment to the receiver buffer. A transport acknowledgment can arrive before the receiving program reads anything. Mark the acknowledgment as transport evidence. What observation could establish that a particular request was processed?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Network layers, prerequisite boundary and evidence provenance** — Extend the assessed SEF7 single-peer socket path and O17/AS10 forwarding and TCP/UDP preparation using SYS2 resource ownership and SYS3 progress invariants. Trace application bytes across TCP, IP and Linux socket buffers, explicitly separating protocol promises, Rust abstractions, source-backed kernel observations and simulated fixtures. Show why transport delivery does not establish complete application processing."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads, opening diagrams before the code"
+            ]
+          },
+          "purpose": "Start here. Imagine two messages, AB and CD. A single stream read could give A and a second could give BCD. The receiver still needs a rule to split those bytes. Draw the two application messages above the reads. Can the read lengths tell you where IP packets ended?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**What a network-layer packet does not promise** — Trace one localhost request across application bytes, TCP segments, IP routing and kernel socket buffers; distinguish segment boundaries, delivery acknowledgments and application processing without treating packets as protocol messages."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R209",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE and the description of waiting for data"
+            ]
+          },
+          "purpose": "Try it yourself. Ask a stream socket for eight bytes with two available. A return of two is possible. Record only the two bytes. Repeat with four bytes arriving together. Neither return count reveals how many writes the sender made.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**What a network-layer packet does not promise** — Trace one localhost request across application bytes, TCP segments, IP routing and kernel socket buffers; distinguish segment boundaries, delivery acknowledgments and application processing without treating packets as protocol messages."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1 IPv4 and IPv6, loopback addresses and 3.1.2 Port Numbers"
+            ]
+          },
+          "purpose": "Start here. An IP address tells the network where to send a packet. A port helps select a service. Put 127.0.0.1 and ::1 on separate lines for IPv4 and IPv6 loopback. A wildcard such as 0.0.0.0 can include interfaces reachable from outside this machine. Keep the practice listener on one explicit loopback address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**IPv4, IPv6, ports and socket identity** — Interpret endpoint tuples, loopback v4/v6 addresses, listener versus accepted socket and ephemeral port selection. Explain why binding only 127.0.0.1 is different from binding 0.0.0.0 or an IPv6 wildcard, including dual-stack variation."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bind, port zero example, local_addr and accept"
+            ]
+          },
+          "purpose": "See it work. Binding to 127.0.0.1 with port zero asks the OS for a port. Suppose local_addr reports 41000. A client uses local port 42000. Write both address and port pairs on the accepted stream. The listener keeps 41000 and can accept a different peer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**IPv4, IPv6, ports and socket identity** — Interpret endpoint tuples, loopback v4/v6 addresses, listener versus accepted socket and ephemeral port selection. Explain why binding only 127.0.0.1 is different from binding 0.0.0.0 or an IPv6 wildcard, including dual-stack variation."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R664",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.3 bind and 5.6 accept, returned descriptor"
+            ]
+          },
+          "purpose": "Try it yourself. Draw a second client using port 42001. Which field now separates the two streams at the server? The peer port differs. Try an IPv6-only listener instead. Without a matching address family or an explicit dual-stack policy, do not assume an IPv4 connection will work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**IPv4, IPv6, ports and socket identity** — Interpret endpoint tuples, loopback v4/v6 addresses, listener versus accepted socket and ephemeral port selection. Explain why binding only 127.0.0.1 is different from binding 0.0.0.0 or an IPv6 wildcard, including dual-stack variation."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R667",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How does routing work, forwarding decision"
+            ]
+          },
+          "purpose": "Start here. A route picks the next step toward a destination. On paper use a table with only 192.0.2.0/24 directly on link A and 198.51.100.0/24 via 192.0.2.1 on A. Each /24 fixes the first three numbers. Where does a packet for 198.51.100.7 go first? To 192.0.2.1 on A.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Routes, interfaces and namespaces** — Trace a packet through a local route and network namespace using nonprivileged observation or a supplied fixture; distinguish route selection, neighbor discovery and an unreachable or refused destination from a malformed application request. Work a destination, route table, interface/namespace and expected listener example; predict the route and next hop independently, then check a changed route or absent route using local observation or a supplied explicit route table. A route does not prove delivery."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R669",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, opening list of isolated resources"
+            ]
+          },
+          "purpose": "See it work. Give namespace Blue the two routes and a loopback listener. Give Green only its own loopback and no listener. Each namespace has its own view of network resources. Would reaching Green’s loopback reach Blue’s listener? No. Keep these as drawings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Routes, interfaces and namespaces** — Trace a packet through a local route and network namespace using nonprivileged observation or a supplied fixture; distinguish route selection, neighbor discovery and an unreachable or refused destination from a malformed application request. Work a destination, route table, interface/namespace and expected listener example; predict the route and next hop independently, then check a changed route or absent route using local observation or a supplied explicit route table. A route does not prove delivery."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R668",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Route types, then dev and via in the route description"
+            ]
+          },
+          "purpose": "Try it yourself. Remove the second route from Blue with no default. The remote destination now has no match. Restore it. The next hop still needs a usable link address on an Ethernet network. A route alone says nothing about a listening program. Leave the host table unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Routes, interfaces and namespaces** — Trace a packet through a local route and network namespace using nonprivileged observation or a supplied fixture; distinguish route selection, neighbor discovery and an unreachable or refused destination from a malformed application request. Work a destination, route table, interface/namespace and expected listener example; predict the route and next hop independently, then check a changed route or absent route using local observation or a supplied explicit route table. A route does not prove delivery."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What are the steps in a DNS lookup and What is DNS caching"
+            ]
+          },
+          "purpose": "Start here. A program asks a local resolver for an address. A cached answer may save a new lookup. Give a fictional record for lab.test a lifetime of 30 seconds at time zero. At 12 seconds it has 18 left in this simple model. At 31, check again before reusing it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**DNS resolution, address selection and caching** — Trace the stub/resolver result through connection selection. Explain multiple A/AAAA answers, positive and negative responses, TTL/cache state and connection identity. Predict which address a declared selection policy chooses, then check against a supplied trace or an owned local resolver fixture. A hostname lookup neither authenticates the peer nor guarantees which endpoint stays reachable."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R671",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DNS AAAA record, comparison with A"
+            ]
+          },
+          "purpose": "See it work. Give lab.test an A answer of 127.0.0.1 and an AAAA answer of ::1. Assume a client that tries IPv6 first, then IPv4 after refusal. Only IPv4 listens. Predict the first attempt, then the connected address. An answer list alone cannot tell you the selected peer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**DNS resolution, address selection and caching** — Trace the stub/resolver result through connection selection. Explain multiple A/AAAA answers, positive and negative responses, TTL/cache state and connection identity. Predict which address a declared selection policy chooses, then check against a supplied trace or an owned local resolver fixture. A hostname lookup neither authenticates the peer nor guarantees which endpoint stays reachable."
+          },
+          "outcomeIds": [
+            "SYS4-O8"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R672",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definitions of NXDOMAIN and NODATA, then 2.1 and 2.2"
+            ]
+          },
+          "purpose": "Start here. Ask for an IPv6 address. In record A the name does not exist. In record B it exists with only an IPv4 address. A is NXDOMAIN. B is NODATA for that type. Which case could still yield a useful IPv4 answer? B. Neither result has tested a socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Diagnose name-resolution failures** — Using synthetic names and supplied diagnostic records or the same owned local resolver fixture, distinguish nonexistent name, absent record, unavailable resolver, other resolution failure, stale cached answer and unreachable endpoint. Predict the first failed boundary, compare with the observed result and correct the explanation; none alone proves an application failure."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R673",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 SERVFAIL and 2.3 Timeouts and Unreachable Servers"
+            ]
+          },
+          "purpose": "See it work. A resolver replies that it failed. A second one never answers within the budget. A third returns an address but the connection fails. Mark the last successful step in each row. Only the third row has an address to try. A silence cannot establish a missing name.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Diagnose name-resolution failures** — Using synthetic names and supplied diagnostic records or the same owned local resolver fixture, distinguish nonexistent name, absent record, unavailable resolver, other resolution failure, stale cached answer and unreachable endpoint. Predict the first failed boundary, compare with the observed result and correct the explanation; none alone proves an application failure."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R670",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is DNS caching, remaining lifetime"
+            ]
+          },
+          "purpose": "Try it yourself. A client holds an old address with five seconds left. The current record points elsewhere. Compare before and after the entry expires under the simple cache policy. If both lookups return the new address but connection still fails, which explanation loses support?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Diagnose name-resolution failures** — Using synthetic names and supplied diagnostic records or the same owned local resolver fixture, distinguish nonexistent name, absent record, unavailable resolver, other resolution failure, stale cached answer and unreachable endpoint. Predict the first failed boundary, compare with the observed result and correct the explanation; none alone proves an application failure."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R664",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.3 through 5.6, bind, connect, listen and accept"
+            ]
+          },
+          "purpose": "Start here. On the server put bind before listen. On the client put connect. During a normal handshake a request, reply and confirmation establish TCP state. The server can then accept a separate stream. Why keep the listener? The next caller needs it. Write the accepted stream on its own row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**TCP establishment and connection phases** — Explain listen/bind/accept, the handshake, established state, half-close, reset and TIME_WAIT with a short state/timeline. Separate listener backlog, active application admission and established-socket counts."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R663",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.3.2 state machine overview, 3.5 opening exchange and 3.6.1 half-close"
+            ]
+          },
+          "purpose": "See it work. Track SYN, SYN with ACK, then ACK in the ordinary opening exchange. A FIN ends one sending direction. A reset aborts the connection. Locate TIME-WAIT on the normal active close path. It can outlast the application handle so delayed segments do not immediately contaminate a new exchange.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**TCP establishment and connection phases** — Explain listen/bind/accept, the handshake, established state, half-close, reset and TIME_WAIT with a short state/timeline. Separate listener backlog, active application admission and established-socket counts."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R674",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NOTES, backlog on Linux since 2.2"
+            ]
+          },
+          "purpose": "Reference. Mark established connections waiting for accept separately from incomplete handshakes and clients already in application state. A backlog of four cannot enforce a limit of four active handlers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**TCP establishment and connection phases** — Explain listen/bind/accept, the handshake, established state, half-close, reset and TIME_WAIT with a short state/timeline. Separate listener backlog, active application admission and established-socket counts."
+          },
+          "outcomeIds": [
+            "SYS4-O1"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1 Two Types of Internet Sockets, stream and datagram comparison"
+            ]
+          },
+          "purpose": "Start here. Send two notes on paper. UDP keeps datagram boundaries but they can be lost or arrive out of order. TCP supplies bytes in order without the note boundaries. In either case a local sender still needs permission for the operation it requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Transport alternatives and local authority** — Contrast UDP datagram boundaries with ordered TCP byte streams, and locate where TLS confidentiality/integrity and peer authentication would be added. Declare a learner-owned loopback-only, bounded, unauthenticated service and refuse untrusted command/path effects or exposed public listeners; a reachable TCP peer is not automatically authorized."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R469",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, one packet per receive"
+            ]
+          },
+          "purpose": "Try it yourself. Assume a six-byte datagram reaches a receiver with room for four. The tail is discarded on a short receive. Contrast a TCP read of four from six queued bytes. Two remain for the next read. Neither transport authenticates the person using the socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Transport alternatives and local authority** — Contrast UDP datagram boundaries with ordered TCP byte streams, and locate where TLS confidentiality/integrity and peer authentication would be added. Declare a learner-owned loopback-only, bounded, unauthenticated service and refuse untrusted command/path effects or exposed public listeners; a reachable TCP peer is not automatically authorized."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R675",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is SSL and How do SSL certificates work"
+            ]
+          },
+          "purpose": "See it work. Place TLS between a TCP stream and the application. A correctly verified connection can protect the bytes and authenticate a server. A plain loopback exercise has no such check. Let it handle only fixed harmless messages. A path or command in a message grants no authority.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Transport alternatives and local authority** — Contrast UDP datagram boundaries with ordered TCP byte streams, and locate where TLS confidentiality/integrity and peer authentication would be added. Declare a learner-owned loopback-only, bounded, unauthenticated service and refuse untrusted command/path effects or exposed public listeners; a reachable TCP peer is not automatically authorized."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification, stop before the next heading"
+            ]
+          },
+          "purpose": "Start here. On paper the intended name is lab.test. The client trusts teaching root A. With an otherwise valid chain to A and a matching DNS name, the two checks pass. Keep the chain and change the presented name to other.test. A reachable server now fails the name check. Keep verification enabled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Authenticated transport and identity diagnosis** — Trace the intended service reference identity, presented identity, certificate chain and trust anchor separately from application authority. Compare successful verification with a reachable endpoint rejected for wrong identity or untrusted issuer, using a small local TLS fixture with explicitly trusted test certificate material or genuine supplied diagnostic records with declared inputs. Never disable validation or change the system trust store."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R677",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6 and 6.1, constructing reference identifiers"
+            ]
+          },
+          "purpose": "See it work. Write the expected name before looking at the certificate. The certificate supplies the presented name. Restore lab.test but give it a chain ending only at untrusted B. A matching name cannot repair the trust failure. Reject both failed cases. Successful verification still leaves application permissions undecided.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Authenticated transport and identity diagnosis** — Trace the intended service reference identity, presented identity, certificate chain and trust anchor separately from application authority. Compare successful verification with a reachable endpoint rejected for wrong identity or untrusted issuer, using a small local TLS fixture with explicitly trusted test certificate material or genuine supplied diagnostic records with declared inputs. Never disable validation or change the system trust store."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose, Simplify and reduce, then Test and Treat"
+            ]
+          },
+          "purpose": "Start here. Follow one fictional lookup, chosen address, matching route, connected socket, verified identity and parsed reply. Predict the first failure if a listener is absent. Now keep the socket connected and change only the presented name. Which evidence separates the two cases? The second reaches identity checking.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Diagnose the complete service path** — Begin with the intended service name and expected response. Predict resolver/address selection, next-hop/interface choice under the declared route table, socket state, peer identity validation and protocol result. Use a real owned loopback TCP listener with known byte exchange and connection refusal or bounded timeout; compare with supplied or local DNS, route and TLS evidence. Change one condition at a time, locate the first failed boundary, choose a correction or safe refusal, and check that the expected successful path and negative case remain distinct. Label actual socket observations, supplied diagnostic records and model predictions separately; neither loopback nor a supplied trace proves physical forwarding or deployed TLS."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bind with port zero, local_addr and accept"
+            ]
+          },
+          "purpose": "See it work. For a separate plain local trace, label the listener’s actual address, a completed connection, two known bytes and a reply. Refusal before any exchange rules out a parser rejection. Limit all waits. Mark the DNS, route and certificate rows as supplied or modeled unless separately observed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Diagnose the complete service path** — Begin with the intended service name and expected response. Predict resolver/address selection, next-hop/interface choice under the declared route table, socket state, peer identity validation and protocol result. Use a real owned loopback TCP listener with known byte exchange and connection refusal or bounded timeout; compare with supplied or local DNS, route and TLS evidence. Change one condition at a time, locate the first failed boundary, choose a correction or safe refusal, and check that the expected successful path and negative case remain distinct. Label actual socket observations, supplied diagnostic records and model predictions separately; neither loopback nor a supplied trace proves physical forwarding or deployed TLS."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification, trust and server name"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a known good record with one wrong name, then with one unknown issuer. Refuse the invalid connections. Check the corrected record against the original intended identity and trust rules. Do not count a paper prediction or a plain TCP exchange as observed TLS verification.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Diagnose the complete service path** — Begin with the intended service name and expected response. Predict resolver/address selection, next-hop/interface choice under the declared route table, socket state, peer identity validation and protocol result. Use a real owned loopback TCP listener with known byte exchange and connection refusal or bounded timeout; compare with supplied or local DNS, route and TLS evidence. Change one condition at a time, locate the first failed boundary, choose a correction or safe refusal, and check that the expected successful path and negative case remain distinct. Label actual socket observations, supplied diagnostic records and model predictions separately; neither loopback nor a supplied trace proves physical forwarding or deployed TLS."
+          },
+          "outcomeIds": [
+            "SYS4-O14"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Versioned Wire Protocols, Stream Parsing and Completion Semantics",
+      "coverage": "partial",
+      "gap": "The short AB frame is for practice. Publish a separate contract and derive expected bytes before testing.",
+      "resources": [
+        {
+          "resource": "R464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 Byte Order, two-byte quantities"
+            ]
+          },
+          "purpose": "Start here. A wire format tells both programs how to read the same bytes. Try a practice header with version 01, kind 02 and two length bytes in big-endian order. Big-endian puts the most significant byte first. Length 00 02 means zero times 256 plus two. Append 41 42 for AB.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned wire contract and independent golden fixtures** — Publish a versioned bounded request/response byte grammar with header, endianness, length, opcode, errors, connection reuse and maximum in-flight requests. Independently hand-derive valid and invalid hex/byte fixtures, including truncated, coalesced, invalid-version, oversized, unknown-opcode and trailing-data cases, before testing an implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Framing introduction and Parsing, check before parse"
+            ]
+          },
+          "purpose": "See it work. For this paper rule accept only version 1, kind 2 and one to four body bytes. The six bytes 01 02 00 02 41 42 give one complete frame. Change only the version to 03. Predict rejection from the rule before looking at a decoder.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned wire contract and independent golden fixtures** — Publish a versioned bounded request/response byte grammar with header, endianness, length, opcode, errors, connection reuse and maximum in-flight requests. Independently hand-derive valid and invalid hex/byte fixtures, including truncated, coalesced, invalid-version, oversized, unknown-opcode and trailing-data cases, before testing an implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Equality with assert_eq! and assert_ne!"
+            ]
+          },
+          "purpose": "Try it yourself. Write the expected bytes for a one-byte body 43. Check for 01 02 00 01 43. Then decide whether an extra byte begins the next header or breaks a single-frame rule. State the reuse policy first. Your own protocol still needs its own response and error rules.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned wire contract and independent golden fixtures** — Publish a versioned bounded request/response byte grammar with header, endianness, length, opcode, errors, connection reuse and maximum in-flight requests. Independently hand-derive valid and invalid hex/byte fixtures, including truncated, coalesced, invalid-version, oversized, unknown-opcode and trailing-data cases, before testing an implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads, then Parsing through buffer.advance"
+            ]
+          },
+          "purpose": "Start here. Use the six-byte AB frame from 2.1. Read 01 02 first. Save two header bytes. Next read 00 02 41. The header is complete and one body byte is missing. Read 42 01. Emit AB, consume six bytes and keep 01 for the next header.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Framing versus TCP writes and incremental parse states** — Derive an incremental header/body/complete parser over a byte stream when writes split frames or multiple frames arrive in one read. Track header, body and leftover offsets across partial reads without confusing one sender write with one application message; verify exact state against independently solved fixtures."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cursor, opening explanation of an in-memory buffer"
+            ]
+          },
+          "purpose": "Try it yourself. Place two complete copies back to back. Move a paper cursor past the first six bytes. Six remain, so parse again before requesting more input. Now stop at byte five. That prefix still needs data. A cursor can demonstrate offsets without simulating network timing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Framing versus TCP writes and incremental parse states** — Derive an incremental header/body/complete parser over a byte stream when writes split frames or multiple frames arrive in one read. Track header, body and leftover offsets across partial reads without confusing one sender write with one application message; verify exact state against independently solved fixtures."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, successful sum and overflow"
+            ]
+          },
+          "purpose": "Start here. Keep the four-byte header and a four-byte body cap. A declaration of five fails before any allocation. For an eight-bit paper counter, 4 plus 252 exceeds 255. A checked addition reports failure. Rust uses the target’s actual integer width. Check the policy limit even when addition succeeds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Length arithmetic and allocation caps** — Reject overflowed, inconsistent, oversized and impossible lengths before buffer growth; specify whether empty payloads are valid and how length fields and total per-connection memory budgets interact."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads, growing the buffer"
+            ]
+          },
+          "purpose": "Try it yourself. A valid total of eight fits a fresh eight-byte allowance. If three bytes are already held for other work under the same allowance, only five remain. Decide whether to defer or reject before reserving more. Try a length of zero against the rule in 2.1. It fails the lower bound.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Length arithmetic and allocation caps** — Reject overflowed, inconsistent, oversized and impossible lengths before buffer growth; specify whether empty payloads are valid and how length fields and total per-connection memory budgets interact."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R680",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, valid and invalid byte slices"
+            ]
+          },
+          "purpose": "Start here. A frame length counts bytes. The UTF-8 character é occupies C3 A9, two bytes. Wait for the whole body before deciding whether it is valid text. A lone C3 at the end of a complete text frame fails. A binary field may still hold that byte.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Text encoding and raw bytes** — Distinguish UTF-8 validation from arbitrary binary payload acceptance, never use lossy conversion to define a wire oracle, and document when byte comparisons, canonical encodings or text normalization matter."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R680",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, conversion returning an error"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the bytes C3 A9 with 65 CC 81. Both can display as é but the second sequence has three bytes. Does a byte-for-byte protocol consider them equal? No. Declare any normalization separately and keep the original bytes for comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Text encoding and raw bytes** — Distinguish UTF-8 validation from arbitrary binary payload acceptance, never use lossy conversion to define a wire oracle, and document when byte comparisons, canonical encodings or text normalization matter."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Write, write method, return count and errors"
+            ]
+          },
+          "purpose": "Start here. A response ABCDE starts at offset zero. A successful write of two accepts AB. Keep CDE at offset two. WouldBlock means the socket cannot take more now. Wait for another chance. Interrupted means retry within the budget. Neither advances the offset. Treat zero on a nonempty remainder as a stop or error under a finite policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Partial sends and application write queues** — Maintain a pending-response buffer and an output offset under nonblocking writes. Correctly handle zero progress, Interrupted, WouldBlock, peer close and multiple response frames without duplicating or dropping accepted bytes."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "handle_connection_event, lines 113 to 127"
+            ]
+          },
+          "purpose": "See it work. The example returns an error on a short write. For a resumable response, keep the suffix instead. After writing two of five bytes, try one and then two. The offsets are 2, 3 and 5. Restarting at zero repeats AB. Jumping to five drops CDE.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Partial sends and application write queues** — Maintain a pending-response buffer and an output offset under nonblocking writes. Correctly handle zero progress, Interrupted, WouldBlock, peer close and multiple response frames without duplicating or dropping accepted bytes."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "WouldBlock and Interrupted"
+            ]
+          },
+          "purpose": "Try it yourself. Append a second response XY. After the first two bytes of ABCDE, record an interruption and a wait for space. Predict the exact unsent bytes CDE followed by XY. A terminal error ends this path. Never count unsent bytes as received.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Partial sends and application write queues** — Maintain a pending-response buffer and an output offset under nonblocking writes. Correctly handle zero progress, Interrupted, WouldBlock, peer close and multiple response frames without duplicating or dropping accepted bytes."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R664",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.9 close and shutdown, one direction at a time"
+            ]
+          },
+          "purpose": "Start here. Draw a request arrow and a reply arrow. After a complete request, the client stops writing. The server can read the queued request, then see end of stream, and still send a reply. This is a half-close. Leave the reply arrow in place.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**EOF, FIN, half-close and RST** — Differentiate clean EOF at a frame boundary, EOF with a truncated frame, a client shutdown of its write direction, and reset/error; explain why a server may still have a response to flush after receiving FIN."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads, zero-byte branch in read_frame"
+            ]
+          },
+          "purpose": "See it work. With a nonempty read buffer, compare end of stream after six bytes of the AB frame with end after five. The first frame is complete. The second lacks B. A reset is a separate failure. It gives no clean end marker for deciding that the missing byte was optional.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**EOF, FIN, half-close and RST** — Differentiate clean EOF at a frame boundary, EOF with a truncated frame, a client shutdown of its write direction, and reset/error; explain why a server may still have a response to flush after receiving FIN."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R663",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5.2 Reset Generation and 3.6.1 Half-Closed Connections"
+            ]
+          },
+          "purpose": "Reference. Find which event aborts a connection and which permits further traffic in the other direction. The application must still decide how long to keep a pending reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**EOF, FIN, half-close and RST** — Differentiate clean EOF at a frame boundary, EOF with a truncated frame, a client shutdown of its write direction, and reset/error; explain why a server may still have a response to flush after receiving FIN."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Instant, elapsed and checked_duration_since"
+            ]
+          },
+          "purpose": "Start here. Start a frame at time 0 with a ten-second assembly budget and a four-second idle limit. More bytes arrive at 3, 6 and 9. The idle timer keeps moving. The frame still expires at 10 if incomplete. Use elapsed time from a monotonic clock for each budget.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Time and sequencing** — Specify maximum request-frame assembly time, idle time, response-drain time and request count; distinguish absolute deadlines from continuously refreshed idle timeouts that allow slow trickle attacks."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R681",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timeouts, what the timeout covers"
+            ]
+          },
+          "purpose": "Try it yourself. Give a connection a total limit of 15 seconds. A response begins at 12 with a five-second drain allowance. The earlier deadline is 15. Repeat with a two-request limit. A fast third request can exceed the count even when time remains.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Time and sequencing** — Specify maximum request-frame assembly time, idle time, response-drain time and request count; distinguish absolute deadlines from continuously refreshed idle timeouts that allow slow trickle attacks."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrying and side effects, lost response example"
+            ]
+          },
+          "purpose": "Start here. A counter starts at 8. A server increments it to 9 but the reply disappears. The caller sees silence. It would see the same silence if the request never arrived. Retry once in both histories. The first can end at 10 and the second at 9.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Request identity, ambiguous completion and retry** — Separate bytes written, TCP acknowledgement, server acceptance and application result. Model a disconnect after effect but before response and explain why retrying a state-changing request can duplicate effects unless a separate operation-identity protocol is designed."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reducing client complexity with idempotent API design, request identifier"
+            ]
+          },
+          "purpose": "Try it yourself. Give the operation a stable ID. Sketch a record of the completed effect and response. What if a crash occurs between applying the change and keeping that record? Reconnecting alone cannot settle the outcome. Mark the request uncertain unless the protocol handles that gap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Request identity, ambiguous completion and retry** — Separate bytes written, TCP acknowledgement, server acceptance and application result. Model a disconnect after effect but before response and explain why retrying a state-changing request can duplicate effects unless a separate operation-identity protocol is designed."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Rust Nonblocking Socket State Machines and Readiness Correctness",
+      "coverage": "partial",
+      "gap": "Read the pinned Mio example alongside the Rust contracts. It omits the course’s bounded buffering and partial write policy.",
+      "resources": [
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "accept, return value and example"
+            ]
+          },
+          "purpose": "Start here. Reuse SYS2’s ownership diagram. Draw one listener and a new stream for each accepted client. Give each stream its own input bytes, output position and state. Which object stays alive when one client disconnects? The listener can keep accepting other clients.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rust socket ownership and typed connection states** — Define ownership of Rust TcpListener/TcpStream, registration token and per-client buffers using a safe nonblocking API. Represent accepting, reading, pending response, flushing, half-closed, draining and closed states with valid transitions; diagnose a duplicated owner or stale closed-state registration."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 20 to 36 and 73 to 92, registration and lookup"
+            ]
+          },
+          "purpose": "See it work. A token is the label a poller returns with an event. Follow the listener label into accept, then the fresh client label into the connection table. Add a paper state beside each stream. Reading can become a pending reply, then draining and closed. A closed entry cannot accept more input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rust socket ownership and typed connection states** — Define ownership of Rust TcpListener/TcpStream, registration token and per-client buffers using a safe nonblocking API. Represent accepting, reading, pending response, flushing, half-closed, draining and closed states with valid transitions; diagnose a duplicated owner or stale closed-state registration."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R666",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "try_clone, shared connection description"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose two handles refer to one connection and each has a separate parser. If one takes the first header byte, what does the other see? It can start partway through the frame. Keep one owner for the parsing state even when handles can be cloned.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rust socket ownership and typed connection states** — Define ownership of Rust TcpListener/TcpStream, registration token and per-client buffers using a safe nonblocking API. Represent accepting, reading, pending response, flushing, half-closed, draining and closed states with valid transitions; diagnose a duplicated owner or stale closed-state registration."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "accept test, lines 52 to 95"
+            ]
+          },
+          "purpose": "Start here. Follow the port-zero listener and the one connecting worker. A readable listener gets a chance to accept. The first accept succeeds. The next returns WouldBlock because no client is queued. Stop at the assertion. Give your own exercise a finite wait.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded accepting, reading and EOF interpretation** — Accept and read under finite per-iteration and global admission limits, updating incremental parser offsets only from actual nonblocking results. Distinguish short read, WouldBlock, Interrupted, zero-byte EOF, error and accepted complete frames; a readiness event is not a completed request."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "read, return values for a nonempty buffer"
+            ]
+          },
+          "purpose": "See it work. Ask for six bytes and receive two. Advance the input position by two. An interruption consumes none. WouldBlock suspends this attempt. On a TCP stream, zero with space still available signals end of input. Check the saved prefix before deciding whether a complete frame exists.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded accepting, reading and EOF interpretation** — Accept and read under finite per-iteration and global admission limits, updating incremental parser offsets only from actual nonblocking results. Distinguish short read, WouldBlock, Interrupted, zero-byte EOF, error and accepted complete frames; a readiness event is not a completed request."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 52 to 80, SERVER loop"
+            ]
+          },
+          "purpose": "Try it yourself. Try a quota of one accept per turn with two clients already queued and two free slots. After one accept, retain the listener for another turn. When all slots are taken, enforce the admission policy. The example’s loop alone supplies neither budget.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded accepting, reading and EOF interpretation** — Accept and read under finite per-iteration and global admission limits, updating incremental parser offsets only from actual nonblocking results. Distinguish short read, WouldBlock, Interrupted, zero-byte EOF, error and accepted complete frames; a readiness event is not a completed request."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "write, partial success and the returned byte count"
+            ]
+          },
+          "purpose": "Start here. With ABCDE queued, write AB and hit WouldBlock. Keep offset 2 and ask to hear when writing may help. If the next write takes CDE, the queue is empty. Stop asking for writable events. An idle writable socket can otherwise keep a level-triggered loop busy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Partial writes and conditional writable interest** — Advance pending output only by successfully written bytes, retaining unwritten suffixes through short writes and WouldBlock. Arm writable interest only for nonempty output and update it on drain; show both a duplicate/drop error from incorrect offsets and a writable-event spin from unconditional monitoring."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R684",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Registry::reregister comments, lines 589 to 600"
+            ]
+          },
+          "purpose": "See it work. A new interest set replaces the old one. Start with reads enabled and a response waiting. Request both directions while reads remain allowed. After the last byte leaves the queue, request only reads. What goes missing if the intermediate set contains only writes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Partial writes and conditional writable interest** — Advance pending output only by successfully written bytes, retaining unwritten suffixes through short writes and WouldBlock. Arm writable interest only for nonempty output and update it on drain; show both a duplicate/drop error from incorrect offsets and a writable-event spin from unconditional monitoring."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 113 to 127, writable branch"
+            ]
+          },
+          "purpose": "Try it yourself. Give the greeting a short successful write. Locate the early error. For the lesson’s resumable policy keep the suffix and its offset until the next opportunity. Check what happens to readable interest on the complete path. This source is a comparison with a simpler policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Partial writes and conditional writable interest** — Advance pending output only by successfully written bytes, retaining unwritten suffixes through short writes and WouldBlock. Arm writable interest only for nonempty output and update it on drain; show both a duplicate/drop error from incorrect offsets and a writable-event spin from unconditional monitoring."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R666",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "shutdown, directional close"
+            ]
+          },
+          "purpose": "Start here. A client finishes sending and still wants a reply. Put input at EOF with two output bytes remaining. Under a drain policy, keep the stream until both are accepted locally or the deadline wins. A local write count cannot certify that the client used the reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Half-close and tear-down transitions** — Distinguish receiving EOF from an outright reset, preserve legitimate final response behavior under a published policy and close only after flushing or a declared finite drain deadline."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "connection_reset_by_peer, final read assertion at lines 549 to 560"
+            ]
+          },
+          "purpose": "Try it yourself. Check which observations this test accepts after a peer disappears. It permits zero or an error. Record the actual result separately from the fixture’s intent. Do not label every zero-byte result a reset. Trace a pending response on each branch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Half-close and tear-down transitions** — Distinguish receiving EOF from an outright reset, preserve legitimate final response behavior under a published policy and close only after flushing or a declared finite drain deadline."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Possible pitfalls, If using an event cache"
+            ]
+          },
+          "purpose": "Start here. An event batch is a list already handed to the program. Imagine the first event closes connection A on descriptor 7. B later gets number 7. A cached event for A still exists. Why could lookup by number alone now change B’s state?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Connection identity and readiness races** — Explain how an event referring to a closed/reused numeric file descriptor may refer to a different connection unless registration tokens/generations are managed; reject handling stale events as current state."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 73 to 104, next token and table lookup"
+            ]
+          },
+          "purpose": "See it work. Use table slot 7 with generation 2 for A and generation 3 for B. An old event carrying 7 and 2 fails the current match. The example allocates fresh tokens. A generation is an added model rule for reuse. Decide what happens before a finite counter wraps.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Connection identity and readiness races** — Explain how an event referring to a closed/reused numeric file descriptor may refer to a different connection unless registration tokens/generations are managed; reject handling stale events as current state."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R684",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Spurious events and Draining readiness, lines 97 to 116"
+            ]
+          },
+          "purpose": "Start here. Readiness says an operation is worth trying. It can be spurious. Suppose the loop hears readable but the read returns WouldBlock. The buffer stays unchanged. Wait for a new opportunity. A positive short read is different. Try again while the turn budget allows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Readiness is a hint, not completion** — Compare poll/epoll readiness with the actual socket read/write result and account for spurious or changing readiness. A ready event cannot promise a full frame or guarantee that an immediate nonblocking call makes progress."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R689",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "is_error and is_read_closed, lines 46 to 99"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the next state for readable followed by two bytes, then for readable followed by zero with room left. One advances the parser and one ends input. Which flag guarantees a complete request? None. Treat extra close and error flags as hints.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Readiness is a hint, not completion** — Compare poll/epoll readiness with the actual socket read/write result and account for spurious or changing readiness. A ready event cannot promise a full frame or guarantee that an immediate nonblocking call makes progress."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "main, Poll::new through listener registration"
+            ]
+          },
+          "purpose": "Start here. Find the event list, listener and registration in order. This loop is called a reactor. It asks Poll for ready work and uses a token to choose the stream. Compare the ordinary Rust listener in 3.1. Setting it nonblocking changes a call’s behavior, but supplies no event dispatcher.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Safe implementation boundary** — Use a pinned, public, freely available safe readiness wrapper such as Mio or a documented equivalent. Standard Rust networking alone does not expose Linux epoll; a teaching event-state simulator may accompany, but not substitute for, the required actual multi-client nonblocking implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R687",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Package version, features and tcp_server example"
+            ]
+          },
+          "purpose": "See it work. Check version 1.2.2 and find os-poll and net. One supplies polling support and the other network types. Both are needed for this example. Record your chosen backend and actual resolved version. Skip the example’s indefinite wait and fixed port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Safe implementation boundary** — Use a pinned, public, freely available safe readiness wrapper such as Mio or a documented equivalent. Standard Rust networking alone does not expose Linux epoll; a teaching event-state simulator may accompany, but not substitute for, the required actual multi-client nonblocking implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R685",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "interests_to_epoll, lines 129 to 143"
+            ]
+          },
+          "purpose": "Reference. The Linux backend starts with EPOLLET, the edge-triggered flag. It adds read or write flags according to the chosen interests. Use public safe Rust calls. A paper event list can test reasoning but cannot demonstrate a running multi-client service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Safe implementation boundary** — Use a pinned, public, freely available safe readiness wrapper such as Mio or a documented equivalent. Standard Rust networking alone does not expose Linux epoll; a teaching event-state simulator may accompany, but not substitute for, the required actual multi-client nonblocking implementation."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Linux poll/epoll Reactor Semantics and Scheduling Fairness",
+      "coverage": "partial",
+      "gap": "Keep Linux API comparisons separate from the selected Mio backend. A turn limit can leave work ready.",
+      "resources": [
+        {
+          "resource": "R692",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, events and revents, then first example output"
+            ]
+          },
+          "purpose": "Start here. A poll call takes a list of descriptors. Mark what you want in events and what the OS reports in revents. Ask for readable input from two peers. If only the second has data, which original entry should the loop inspect? Find the reported bit before reading.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Readiness API contracts** — Compare poll and Linux epoll registration, interest, wakeup and error reporting while distinguishing edge-, level- and one-shot semantics. Select one actual safe API for the executable Rust service."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, interest list and ready list"
+            ]
+          },
+          "purpose": "See it work. With epoll the kernel keeps a set of registrations. A wait reports a batch from the ready set. Draw the same two peers. One is ready. A level report can repeat while data remains. An edge reports a change in readiness. One-shot adds a separate need to rearm.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Readiness API contracts** — Compare poll and Linux epoll registration, interest, wakeup and error reporting while distinguishing edge-, level- and one-shot semantics. Select one actual safe API for the executable Rust service."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R685",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "interests_to_epoll, initial flags"
+            ]
+          },
+          "purpose": "Try it yourself. Find the edge flag in the Linux selector used here. Look for one-shot in that conversion function. It is absent. Keep the one-shot exercise separate from the behavior of this Mio revision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Readiness API contracts** — Compare poll and Linux epoll registration, interest, wakeup and error reporting while distinguishing edge-, level- and one-shot semantics. Select one actual safe API for the executable Rust service."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Level-triggered and edge-triggered, pipe example and default behavior"
+            ]
+          },
+          "purpose": "Start here. The example writes two units and reads one. Under level triggering the remaining readable unit can be reported again. Put peers A and B in the ready set with two units and one unit. Allow one unit per turn. What remains after serving A?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Level-triggered iteration** — Analyze a level-triggered readable connection that remains ready until its receive buffer is drained; show a bounded per-iteration service quota and how pending work will be revisited fairly."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R650",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "push_back and pop_front, queue examples"
+            ]
+          },
+          "purpose": "Try it yourself. As an application policy, place A behind B if A still has work. The order becomes A, B, A. Count how many turns B waits. This queue gives the policy its order. A repeated readiness flag alone never chooses a fair client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Level-triggered iteration** — Analyze a level-triggered readable connection that remains ready until its receive buffer is drained; show a bounded per-iteration service quota and how pending work will be revisited fairly."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Level-triggered and edge-triggered, first five pipe steps"
+            ]
+          },
+          "purpose": "Start here. Assume A has two units ready and only one is read on the first edge. A remains readable, so there may be no further change to announce. If the loop waits now, one unit can sit untouched. Which fact must the loop remember before giving B a turn?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Edge-triggered draining, ready worklists and fairness** — Derive why EPOLLET or edge-style readiness can strand bytes when a fair per-turn quota stops before WouldBlock. Specify drain-until-WouldBlock or an explicit retained ready-worklist continuation and show how fairness budgets avoid starving other peers without relying on an unwarranted future edge."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R684",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Draining readiness, lines 109 to 116"
+            ]
+          },
+          "purpose": "See it work. A quota is a voluntary stop. It limits work in one turn. WouldBlock means this attempt cannot continue now. Keep A on a local ready list after a quota stop, let B run and resume A before sleeping. Continue over turns until WouldBlock, EOF or a terminal error. Avoid adding A twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Edge-triggered draining, ready worklists and fairness** — Derive why EPOLLET or edge-style readiness can strand bytes when a fair per-turn quota stops before WouldBlock. Specify drain-until-WouldBlock or an explicit retained ready-worklist continuation and show how fairness budgets avoid starving other peers without relying on an unwarranted future edge."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Possible pitfalls, Starvation with edge triggering"
+            ]
+          },
+          "purpose": "Try it yourself. Give A three chunks and B one. Service one chunk per turn, starting at A. Predict A, B, A, A before the final empty checks. Now drop A’s continuation after the first turn. With no new edge, which two chunks can be stranded?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Edge-triggered draining, ready worklists and fairness** — Derive why EPOLLET or edge-style readiness can strand bytes when a fair per-turn quota stops before WouldBlock. Specify drain-until-WouldBlock or an explicit retained ready-worklist continuation and show how fairness budgets avoid starving other peers without relying on an unwarranted future edge."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R691",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EPOLLONESHOT and EPOLL_CTL_MOD"
+            ]
+          },
+          "purpose": "Start here. On paper give a descriptor a one-shot read registration. A delivered event disables that registration. Process the event and use MOD to rearm if more input is wanted. Without that step even a later arrival may go unnoticed. This is a Linux API exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**One-shot and registration transitions** — Trace EPOLLONESHOT disable/rearm and interest modification after processing; explain consequences of forgetting rearm or registering the wrong writable/readable interest."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R684",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Registry::reregister, replacement of earlier interests"
+            ]
+          },
+          "purpose": "Try it yourself. Contrast changing Mio interests with rearming Linux one-shot. Suppose you still need input and have queued output. Replacing both with write alone drops the request for read events. Which interest should remain when the output drains? Read, if admission still permits input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**One-shot and registration transitions** — Trace EPOLLONESHOT disable/rearm and interest modification after processing; explain consequences of forgetting rearm or registering the wrong writable/readable interest."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R692",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EXAMPLES, output with POLLIN and POLLHUP"
+            ]
+          },
+          "purpose": "Start here. The pipe example reports readable data together with a hangup. Follow the remaining bytes until the report changes. A hangup can coexist with unread bytes. For a stream with a final frame, what would immediate disposal lose?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**HUP, ERR and peer half-close** — Handle EPOLLERR, EPOLLHUP and optional EPOLLRDHUP in accordance with actual read/write outcomes. Explain why a hangup report is not by itself evidence that no buffered bytes remain."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R689",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "is_error and is_read_closed, notes on each flag"
+            ]
+          },
+          "purpose": "See it work. On paper receive a close hint, three bytes and then EOF. Feed the three bytes into the parser before classifying the ending. Repeat with an error instead of EOF. Preserve the failure cause and whatever uncertainty remains about the response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**HUP, ERR and peer half-close** — Handle EPOLLERR, EPOLLHUP and optional EPOLLRDHUP in accordance with actual read/write outcomes. Explain why a hangup report is not by itself evidence that no buffered bytes remain."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R691",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "EPOLLERR, EPOLLHUP and EPOLLRDHUP"
+            ]
+          },
+          "purpose": "Reference. Check which flags can appear even when they were not requested. RDHUP can indicate the peer closed its sending half. An error or hangup indication by itself gives no count of remaining bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**HUP, ERR and peer half-close** — Handle EPOLLERR, EPOLLHUP and optional EPOLLRDHUP in accordance with actual read/write outcomes. Explain why a hangup report is not by itself evidence that no buffered bytes remain."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 81 to 96, missing entry and deregistration"
+            ]
+          },
+          "purpose": "Start here. Trace the branch that removes a finished stream from the table. The local variable still owns it while deregistration runs. Afterward it can be dropped. A later event for an absent token has no live target. What if the table immediately reuses the token?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Fd reuse and deregistration lifecycle** — Order deregistration, removal from per-connection state and close safely; use generation-aware opaque tokens when readiness backend may report events retained from an older connection."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R684",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Registry::deregister, lines 655 to 671"
+            ]
+          },
+          "purpose": "Try it yourself. Separate a future poll from a batch already in your hands. Cross out the old generation in that batch. Reuse the slot with a different generation and reject the previous label. Check that cleanup occurs once even if another event repeats the close.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Fd reuse and deregistration lifecycle** — Order deregistration, removal from per-connection state and close safely; use generation-aware opaque tokens when readiness backend may report events retained from an older connection."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R693",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simulating a Slow Request through Creating a Finite Number of Threads"
+            ]
+          },
+          "purpose": "Start here. Put a five-unit job before a one-unit job. With one blocking handler the second cannot start until time five. With two available workers it could start earlier. What limits the number of simultaneous jobs in a finite pool? Also count the waiting jobs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Blocking/thread-per-client trade-offs and reactor work isolation** — Compare blocking thread-per-client, bounded workers and one readiness reactor under the same wire contract and workload, identifying resource and fairness trade-offs. Show how a slow handler or blocking file I/O stalls other clients on an event loop; justify a finite work quota or bounded handler offload."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R694",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What does this mean for application design, before the long examples"
+            ]
+          },
+          "purpose": "See it work. Transfer the scheduling idea to a Rust loop. If a callback blocks on file input, the loop cannot serve another ready socket during that wait. Keep independent work small or hand it to bounded workers. The Node.js runtime itself is outside this exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Blocking/thread-per-client trade-offs and reactor work isolation** — Compare blocking thread-per-client, bounded workers and one readiness reactor under the same wire contract and workload, identifying resource and fairness trade-offs. Show how a slow handler or blocking file I/O stalls other clients on an event loop; justify a finite work quota or bounded handler offload."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R697",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backpressure and bounded channels"
+            ]
+          },
+          "purpose": "Try it yourself. A two-job worker queue is full. If the only event loop waits inside a blocking send, it can stop draining other clients. Predict a nonblocking refusal or a pause with a retained continuation. Count the paused job in the resource budget.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Blocking/thread-per-client trade-offs and reactor work isolation** — Compare blocking thread-per-client, bounded workers and one readiness reactor under the same wire contract and workload, identifying resource and fairness trade-offs. Show how a slow handler or blocking file I/O stalls other clients on an event loop; justify a finite work quota or bounded handler offload."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking using AsyncRead and AsyncWrite, reader and writer setup"
+            ]
+          },
+          "purpose": "Start here. A mock gives the program a sequence you choose in advance. Write a paper script with two readable notices for A, a read of two bytes, then WouldBlock. B has one complete frame. Predict the input offset and which client can reply. Only A’s first read adds bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Deterministic reactor schedule tests** — Supply synthetic event sequences including duplicate readiness, unready-after-notification, stale registration, partial I/O and simultaneous clients; check against a separately written state/interest oracle and then run equivalent real loopback cases."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "accept and read tests, first assertions in each"
+            ]
+          },
+          "purpose": "Try it yourself. Replace one notice with an old generation and one write with a short count. Record the expected state before checking the result. Compare with the local socket tests. Which exact sequence can a live run promise to reproduce? Call order can be controlled, but event grouping can vary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Deterministic reactor schedule tests** — Supply synthetic event sequences including duplicate readiness, unready-after-notification, stale registration, partial I/O and simultaneous clients; check against a separately written state/interest oracle and then run equivalent real loopback cases."
+          },
+          "outcomeIds": [
+            "SYS4-O3"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Multi-Client Service Architecture, Budgets and Backpressure",
+      "coverage": "partial",
+      "gap": "Count the resources still held by paused callers. Kernel buffers and application caps describe different quantities.",
+      "resources": [
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resource Exhaustion, Memory and File descriptors"
+            ]
+          },
+          "purpose": "Start here. Build a ledger for three peers. Allow each eight input bytes, eight output bytes and four bytes of toy bookkeeping. Three times twenty is sixty. Two staged jobs at six bytes each bring the modeled maximum to seventy-two. Which reservation breaks a global limit of seventy? The second job.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Per-client and aggregate service resource ledger** — Compute numeric per-client and global limits for connections, partial input frames, queued/pending output, parser metadata, staged/in-flight handler tasks and CPU work. Trace every reservation and release during success, cancellation and disconnect, rejecting a case where individually bounded buffers still exceed aggregate application memory."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R697",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Backpressure and bounded channels, queued work"
+            ]
+          },
+          "purpose": "Try it yourself. Cancel one staged job and reclaim its six bytes once. Now reserve room for a pending reply. Include copies held outside the queue. This exercise counts chosen fields only. Real allocator overhead, socket buffers and worker stacks need separate estimates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Per-client and aggregate service resource ledger** — Compute numeric per-client and global limits for connections, partial input frames, queued/pending output, parser metadata, staged/in-flight handler tasks and CPU work. Trace every reservation and release during success, cancellation and disconnect, rejecting a case where individually bounded buffers still exceed aggregate application memory."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R664",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5 listen and 5.6 accept, queue and new socket"
+            ]
+          },
+          "purpose": "Start here. Set an application limit of two active peers. Both slots are occupied. A third client finishes its handshake. Can it wait for accept without owning a handler? Yes. The application still needs a decision when it accepts that stream.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Admission is not listener backlog** — Separate SYN/accept backlog and kernel receive buffers from the number of connections application code accepts. Enforce own caps, explicitly drop/refuse excess connections and report what those policies can and cannot guarantee."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R674",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "NOTES, completely established sockets"
+            ]
+          },
+          "purpose": "See it work. Draw one column for the kernel queue and another for active clients. Accept the third stream into a temporary slot, refuse it under policy and close it. Count that temporary descriptor too. A successful client connect never promised admission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Admission is not listener backlog** — Separate SYN/accept backlog and kernel receive buffers from the number of connections application code accepts. Enforce own caps, explicitly drop/refuse excess connections and report what those policies can and cannot guarantee."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R696",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Callbacks and watermarks, read high-water mark"
+            ]
+          },
+          "purpose": "Start here. A high-water mark is a level at which you pause work. Suppose eight bytes fill the input allowance. Reading more cannot help until the parser frees space. Now imagine the output queue is full instead. The application must also decide when to stop admitting requests that create replies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Input-side backpressure** — Limit unread/partial-frame memory, stop or restrict reading when application output backlog reaches its high-water mark, and specify timeouts for slow senders rather than accepting infinite trickled headers."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads, buffer growth and incomplete data"
+            ]
+          },
+          "purpose": "Try it yourself. Track three peers holding one incomplete header byte each. How much input remains under a shared four-byte budget? One byte. Reserve it before a read and release it when consumed. Keep an assembly deadline even when the parser has only a prefix.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Input-side backpressure** — Limit unread/partial-frame memory, stop or restrict reading when application output backlog reaches its high-water mark, and specify timeouts for slow senders rather than accepting infinite trickled headers."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R696",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Callbacks and watermarks, write low and high marks"
+            ]
+          },
+          "purpose": "Start here. A low mark can signal that a queue has drained enough to resume work. Try pausing new replies at eight pending bytes and resuming at three or fewer. With four pending, stay paused. At three, reconsider. The library’s write high mark is not a general hard output cap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Output-side slow-reader policy** — Use per-connection and global high/low-water marks or explicit hard caps. Choose backpressure, deadline-driven rejection or bounded close; avoid accumulating unlimited responses for clients that do not drain."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management, waiting work"
+            ]
+          },
+          "purpose": "Try it yourself. Peer A holds eight bytes and B holds three. The global limit is twelve. B asks for another two-byte response. Even though B fits its own cap, thirteen exceeds twelve. Defer or refuse before appending. When A drains two bytes, check both limits again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Output-side slow-reader policy** — Use per-connection and global high/low-water marks or explicit hard caps. Choose backpressure, deadline-driven rejection or bounded close; avoid accumulating unlimited responses for clients that do not drain."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Possible pitfalls, Starvation"
+            ]
+          },
+          "purpose": "Start here. Recall the SYS3 bounded queue. Give each ready client one complete frame or four bytes per turn, whichever comes first. Keep a separate accept budget. A has three small frames and B has one. If A always starts again immediately, whose wait can keep growing?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fair scheduling and bounded handler offload** — Limit accepts, read/write bytes, completed frames and CPU work per loop turn while retaining ready clients for fair revisits. If handlers are offloaded, apply SYS3's proven bounded worker queue and propagate full-queue backpressure to the reactor without hidden unbounded staging."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R649",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "try_send, full queue case"
+            ]
+          },
+          "purpose": "See it work. Give the worker queue one occupied slot. A submission fails immediately because the slot is taken. The caller gets the job back. Pause that peer with a counted reservation or reject it. Returning to the event loop leaves B a chance to drain output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fair scheduling and bounded handler offload** — Limit accepts, read/write bytes, completed frames and CPU work per loop turn while retaining ready clients for fair revisits. If handlers are offloaded, apply SYS3's proven bounded worker queue and propagate full-queue backpressure to the reactor without hidden unbounded staging."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R650",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "push_back and pop_front"
+            ]
+          },
+          "purpose": "Try it yourself. List A, B, C. A reaches its turn limit with work remaining. Put A once at the back. After B runs, insert a duplicate readiness event for A. If A is already queued and B finished, the list should still read C, A. Which extra bit of bookkeeping would tell you that?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fair scheduling and bounded handler offload** — Limit accepts, read/write bytes, completed frames and CPU work per loop turn while retaining ready clients for fair revisits. If handlers are offloaded, apply SYS3's proven bounded worker queue and propagate full-queue backpressure to the reactor without hidden unbounded staging."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load Shedding and Graceful Degradation"
+            ]
+          },
+          "purpose": "Start here. A full service can refuse new work, wait under a limit or offer a cheaper valid result if the protocol permits one. Give a caller two possible outcomes, rejected before acceptance and disconnected after acceptance. Which one rules out a completed effect? Only the explicit early rejection under this contract.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Overload and retry etiquette** — Differentiate immediate rejection, limited deferral, idle timeout and graceful degradation. Publish stable error categories and where a retry is safe, but do not claim that simple TCP reconnection creates distributed at-most-once effects."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deciding to Retry"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine three callers each make a second attempt after a refusal. Count six attempts for three intended operations. Fix a retry budget and a stopping condition. A missing reply to a state change needs the identity policy from 2.8 before a repeat can be considered safe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Overload and retry etiquette** — Differentiate immediate rejection, limited deferral, idle timeout and graceful degradation. Publish stable error categories and where a retry is safe, but do not claim that simple TCP reconnection creates distributed at-most-once effects."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R699",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, send and receive buffers and TCP windows"
+            ]
+          },
+          "purpose": "Start here. A receiver advertises how much transport data it can accept. The kernel can hold bytes before your program reads them. Put kernel bytes, parser bytes and outstanding responses on three lines. Does an eight-byte parser limit bound the other lines? No. Leave the host settings unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Hostile-load fixtures versus kernel TCP flow control** — Challenge partial-header floods, slow readers, idle clients and oversized declarations with finite local fixtures, checking refusal, backpressure and later reclamation. Distinguish Linux TCP window/kernel buffers from the application's declared capacity; a bounded Rust Vec alone cannot establish host-wide memory bounds."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking using AsyncRead and AsyncWrite, example inputs"
+            ]
+          },
+          "purpose": "Try it yourself. Use three local paper clients. One holds a prefix, one stops reading and one sends a length above the practice limit. Predict which reservation is refused and which waits need deadlines. Release each held amount once. Verify a fresh valid request can fit after cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Hostile-load fixtures versus kernel TCP flow control** — Challenge partial-header floods, slow readers, idle clients and oversized declarations with finite local fixtures, checking refusal, backpressure and later reclamation. Distinguish Linux TCP window/kernel buffers from the application's declared capacity; a bounded Rust Vec alone cannot establish host-wide memory bounds."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Trust, Timeouts, Shutdown and Connection Failure Semantics",
+      "coverage": "partial",
+      "gap": "Use a finite drain budget. Treat a missing reply as uncertain when the effect may already have happened.",
+      "resources": [
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification, client trust and server name"
+            ]
+          },
+          "purpose": "Start here. Write three separate questions. Can I connect? Did I verify the server I intended? May this caller perform this operation? An unauthenticated loopback service answers only the first by connecting. Keep its handler limited to a small set of harmless operations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Loopback trust, authentication and TLS boundaries** — Document a loopback-only unauthenticated teaching service, distinguishing transport reachability from TLS integrity/confidentiality, authenticated identity and operation authorization. Refuse arbitrary filesystem access, shell construction or public exposure from client bytes; no live TLS or privileged deployment is a hidden prerequisite."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bind, explicit loopback and port zero"
+            ]
+          },
+          "purpose": "Try it yourself. For practice choose only 127.0.0.1 with an OS-assigned port. Another local process can still try to connect. Treat a client-supplied filename or command as an unsupported request. Reject it without opening anything or starting another program.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Loopback trust, authentication and TLS boundaries** — Document a loopback-only unauthenticated teaching service, distinguishing transport reachability from TLS integrity/confidentiality, authenticated identity and operation authorization. Refuse arbitrary filesystem access, shell construction or public exposure from client bytes; no live TLS or privileged deployment is a hidden prerequisite."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ConnectionRefused, ConnectionReset, TimedOut and WouldBlock"
+            ]
+          },
+          "purpose": "Start here. Sort four reports by stage. No connection was established. An established connection was reset. A deadline expired. A nonblocking call has no data yet. Match each to the named Rust cases. A resolver failure occurs earlier. Keep the observed error because systems can report different details.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Socket failure taxonomy and bounded error reporting** — Classify DNS/connect refusal, EOF, reset, partial frame, timeout and overload by actual observable socket/protocol state rather than universal errno assumptions. Define when a bounded error frame may be attempted and when output limits or a disconnected peer require a documented close/drop instead of promising error delivery."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R209",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RETURN VALUE, stream shutdown and errors"
+            ]
+          },
+          "purpose": "Try it yourself. Compare EOF after only half a header with a complete invalid header. Under a sample policy only the latter gets a small error reply if output space remains. If the peer has gone or no space remains, close under policy. Queueing an error never guarantees delivery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Socket failure taxonomy and bounded error reporting** — Classify DNS/connect refusal, EOF, reset, partial frame, timeout and overload by actual observable socket/protocol state rather than universal errno assumptions. Define when a bounded error frame may be attempted and when output limits or a disconnected peer require a documented close/drop instead of promising error delivery."
+          },
+          "outcomeIds": [
+            "SYS4-O2"
+          ],
+          "assessmentIds": [
+            "SYS4-AS2"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "elapsed, comparing intervals from separate start points"
+            ]
+          },
+          "purpose": "Start here. A connection opens at 0 seconds. A frame begins at 2. The last byte arrives at 7 and leaves the frame incomplete. Use an idle allowance of four, a frame allowance of eight and a connection allowance of twelve. The deadlines are 11, 10 and 12. Which comes first?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Idle, frame and total connection deadlines** — Use monotonic elapsed time for idle, absolute frame-assembly and response-drain policies; prove a slow trickle cannot indefinitely extend an absolute frame budget by sending one byte before each idle timeout."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pausing and resuming time in tests"
+            ]
+          },
+          "purpose": "Try it yourself. Advance an invented clock to 9 and add one more byte without completing the frame. The idle deadline moves to 13. The frame deadline stays 10. Check just before and at 10 with a rule that expires at the boundary. No real sleep is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Idle, frame and total connection deadlines** — Use monotonic elapsed time for idle, absolute frame-assembly and response-drain policies; prove a slow trickle cannot indefinitely extend an absolute frame budget by sending one byte before each idle timeout."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R700",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figuring out when, telling tasks and waiting for shutdown"
+            ]
+          },
+          "purpose": "Start here. Write the stop decision in shared state. Stop admitting clients, wake the loop, then finish or cancel accepted work by a fixed deadline. List who owns each remaining reply and who joins each worker. A wake alone cannot state what should stop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Graceful shutdown, signal-safe cancellation and resource ownership** — Specify stop-accepting, notification/wakeup, owned response drain or cancellation and connection close under a finite shutdown budget. Use a safe loop-driven cancellation mechanism rather than doing async-signal-unsafe work inside OS signal handlers, and trace each accepted request's final ownership state."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R686",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening notes and cross-thread example, lines 5 to 77"
+            ]
+          },
+          "purpose": "See it work. In normal thread code give a controller its own wake token. The loop recognizes that token and checks the stop state. Keep the Waker alive through delivery. If another wake arrives, repeat the check without releasing resources twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Graceful shutdown, signal-safe cancellation and resource ownership** — Specify stop-accepting, notification/wakeup, owned response drain or cancellation and connection close under a finite shutdown budget. Use a safe loop-driven cancellation mechanism rather than doing async-signal-unsafe work inside OS signal handlers, and trace each accepted request's final ownership state."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R457",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION, opening stdio example"
+            ]
+          },
+          "purpose": "Reference. An OS signal can interrupt library code midway through a change. Look at why printing again there is unsafe. Use a safe signal integration or an ordinary control thread. Leave allocation, logging, draining and the Waker call outside a raw handler.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Graceful shutdown, signal-safe cancellation and resource ownership** — Specify stop-accepting, notification/wakeup, owned response drain or cancellation and connection close under a finite shutdown budget. Use a safe loop-driven cancellation mechanism rather than doing async-signal-unsafe work inside OS signal handlers, and trace each accepted request's final ownership state."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R638",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signaling to the Threads to Stop Listening for Jobs, sender and join order"
+            ]
+          },
+          "purpose": "Start here. Revisit the SYS3 pool shutdown. Stop new submissions while retaining a list of accepted jobs. Give one job a completed result, one a queued reply and one an unfinished effect. Which outcomes can you establish if the process stops now? Separate the server record from what the caller saw.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Forced versus graceful termination** — Distinguish an orderly server drain from forcibly closing sockets or the process. Prove which accepted operations have completed by application contract and which remain ambiguous after partial or aborted response."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrying and side effects, response lost after success"
+            ]
+          },
+          "purpose": "Try it yourself. Let a server complete a change, queue a reply and then stop with half the reply sent. A client cannot reconstruct the result from a prefix. Compare with a normal drain and a verified complete reply. Record uncertainty wherever the evidence ends.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Forced versus graceful termination** — Distinguish an orderly server drain from forcibly closing sockets or the process. Prove which accepted operations have completed by application contract and which remain ambiguous after partial or aborted response."
+          },
+          "outcomeIds": [
+            "SYS4-O7"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude, then Event collection"
+            ]
+          },
+          "purpose": "Start here. A synthetic request contains a line break and something that looks like a second log entry. Predict how raw printing could turn one event into two lines. Replace the input with a fixed reason such as invalid_text and a bounded byte count. Leave payloads, credentials and addresses out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Input and log sanitization** — Prevent allocation bombs, payload injections into log lines, lossily decoded wire identities and secret-bearing diagnostics. Use fixed label sets or bounded fields and disclose when peer addresses or raw bytes could be personal information."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R683",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lines 71 and 165 to 171, diagnostic output"
+            ]
+          },
+          "purpose": "Try it yourself. Find where the example prints a peer address and received content. For a practice failure keep only a short local token, stage and reason. Check that an invalid UTF-8 sequence never becomes a replacement character used as identity. Retain no real peer data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Input and log sanitization** — Prevent allocation bombs, payload injections into log lines, lossily decoded wire identities and secret-bearing diagnostics. Use fixed label sets or bounded fields and disclose when peer addresses or raw bytes could be personal information."
+          },
+          "outcomeIds": [
+            "SYS4-O11"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Protocol Verification, Hostile Clients and Deterministic Fault Injection",
+      "coverage": "partial",
+      "gap": "Script failures on paper before using owned loopback clients. Do not infer network loss from a short read.",
+      "resources": [
+        {
+          "resource": "R560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing Equality, expected value and actual result"
+            ]
+          },
+          "purpose": "Start here. Write a table from the rule in 2.1 before consulting the parser. Start with 01 02 00 01 43. Expect one body byte 43. Change the kind to 03. Expect rejection without a body allocation. Remove the final byte instead. That prefix needs input until EOF makes it incomplete.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent parser oracles and malformed frame corpus** — Derive independent parser/response oracles from the published byte grammar for normal, version/opcode invalid, truncated, overflowed, repeated and trailing-data cases. Verify exact rejection, resource caps and connection policy without using server-generated responses as the expected result."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, boundary examples"
+            ]
+          },
+          "purpose": "Try it yourself. Check body lengths zero, one, four and five against the practice rule. Only one and four fit. Add a header declaring FF FF. The declared size already fails policy. A separate test of arithmetic overflow needs a width where the sum actually overflows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent parser oracles and malformed frame corpus** — Derive independent parser/response oracles from the published byte grammar for normal, version/opcode invalid, truncated, overflowed, repeated and trailing-data cases. Verify exact rejection, resource caps and connection policy without using server-generated responses as the expected result."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parsing, checking a frame and advancing the buffer"
+            ]
+          },
+          "purpose": "Try it yourself. Append a second valid frame. Under reuse, expect two outputs in order. Under a single-frame policy, account for trailing data explicitly. Check both expected byte positions before reviewing any output from the implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent parser oracles and malformed frame corpus** — Derive independent parser/response oracles from the published byte grammar for normal, version/opcode invalid, truncated, overflowed, repeated and trailing-data cases. Verify exact rejection, resource caps and connection policy without using server-generated responses as the expected result."
+          },
+          "outcomeIds": [
+            "SYS4-O5"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking using AsyncRead and AsyncWrite, reader and writer builders"
+            ]
+          },
+          "purpose": "Start here. Give a scripted reader the AB frame from 2.1. Return the first two bytes, then the remaining four. Set an independent expectation for one AB result. Repeat with all six at once. The same result must survive either division. These are application read schedules. They provide no evidence of packet loss.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fragmented streams, short I/O and deterministic fault seams** — Use controlled adapters and bounded loopback clients to split/coalesce writes, force partial read/write, WouldBlock and interrupted I/O, then verify response offsets. Explain which observed cases are deterministic synthetic faults and why application write fragmentation is not actual packet-loss injection."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "write, errors and successful prefixes"
+            ]
+          },
+          "purpose": "See it work. Script a five-byte reply with counts 2, Interrupted, WouldBlock, 1, 2. Write down the offset after each step. It should read 2, 2, 2, 3, 5. Keep the blocked step separate from a successful zero count. Stop the script after its last result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fragmented streams, short I/O and deterministic fault seams** — Use controlled adapters and bounded loopback clients to split/coalesce writes, force partial read/write, WouldBlock and interrupted I/O, then verify response offsets. Explain which observed cases are deterministic synthetic faults and why application write fragmentation is not actual packet-loss injection."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "read test, lines 180 to 231, accumulated byte count"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the test’s running total with your six-byte example. Count only returned bytes. Give a real local trial a deadline and a much smaller message. If two writes arrive in one read, which check should still pass? The verified message and final offset.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fragmented streams, short I/O and deterministic fault seams** — Use controlled adapters and bounded loopback clients to split/coalesce writes, force partial read/write, WouldBlock and interrupted I/O, then verify response offsets. Explain which observed cases are deterministic synthetic faults and why application write fragmentation is not actual packet-loss injection."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management and Load Shedding"
+            ]
+          },
+          "purpose": "Start here. Give A a partial header, B an undrained reply and C a complete request. Reserve a turn and enough response space for C in this model. With one turn each in A, B, C order, C gets its first chance by turn three. A chance to run is different from a verified reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Slow/fast clients and overload recovery** — Coordinate at least three clients including a slow sender, slow receiver and healthy peer, checking the healthy request under a declared finite fairness budget. Exhaust admission, per-peer and global caps, then verify independently expected refusal/backpressure and recovery after a peer closes or queues drain."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load from Connections"
+            ]
+          },
+          "purpose": "Try it yourself. Use three active slots. Predict the response to a fourth arrival, then retire A and return its reservation. Retry with a fresh ID. Check the active count and pending bytes separately. A newly free connection slot does not guarantee spare response capacity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Slow/fast clients and overload recovery** — Coordinate at least three clients including a slow sender, slow receiver and healthy peer, checking the healthy request under a declared finite fairness budget. Exhaust admission, per-peer and global caps, then verify independently expected refusal/backpressure and recovery after a peer closes or queues drain."
+          },
+          "outcomeIds": [
+            "SYS4-O6"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R664",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.9 shutdown, stopping just one direction"
+            ]
+          },
+          "purpose": "Start here. Close the sending side after five bytes of the six-byte practice frame. A reader sees a prefix followed by EOF. Repeat after byte six. Only the second case has a complete request that can still earn a reply. Write the two expected states before the comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Half-close, reset and interrupted shutdown** — Exercise FIN before a full request, FIN after complete request, abrupt reset, interrupted output and server cancellation. Identify where application outcome is observable versus necessarily uncertain."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "connection_reset_by_peer, final result check"
+            ]
+          },
+          "purpose": "Try it yourself. Replace clean end of input with a scripted error. Then interrupt a pending reply by stopping the server. For each case mark bytes accepted, effect known and reply verified in different columns. A reset or cancellation alone cannot tell you whether an earlier effect happened.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Half-close, reset and interrupted shutdown** — Exercise FIN before a full request, FIN after complete request, abrupt reset, interrupted output and server cancellation. Identify where application outcome is observable versus necessarily uncertain."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose, then Test and Treat"
+            ]
+          },
+          "purpose": "Start here. A familiar practice client waits without a reply. Hypothesis one says the parser still needs a byte. Hypothesis two says a complete reply is waiting for space. Predict a parser offset and pending output count for each. Which single observation would exclude an unfinished frame in this one-request model?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Distinct causal hypotheses** — For a newly supplied hang, consider at least two hypotheses such as lost edge notification, incomplete framing, slow-reader output cap or blocked reactor handler; identify a discriminating trace rather than blame TCP generically."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R690",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Possible pitfalls, Starvation and event cache"
+            ]
+          },
+          "purpose": "Try it yourself. Add a third possibility. A turn ended before WouldBlock and the loop forgot the continuation. Compare the recorded stop reason with the ready list. Restore a single pending turn in the paper model. A changed outcome supports that explanation only within this schedule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Distinct causal hypotheses** — For a newly supplied hang, consider at least two hypotheses such as lost edge notification, incomplete framing, slow-reader output cap or blocked reactor handler; identify a discriminating trace rather than blame TCP generically."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS3"
+          ]
+        },
+        {
+          "resource": "R688",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "accept test, ephemeral listener and final assertion"
+            ]
+          },
+          "purpose": "Start here. Mark the actual address chosen by the OS separately from the worker’s expected connection. The source describes a test. Reading it gives a prediction. A local result needs a run with a deadline, a fixed peer count and cleanup. Use owned loopback only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Model limits and safe isolation** — Use deterministic logical event fixtures as a first layer and finite real loopback trials as a second. Record resource ceiling, event backend and synthetic-vs-observed provenance; never require network administration or public packet interception."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking using AsyncRead and AsyncWrite, final expectations"
+            ]
+          },
+          "purpose": "Try it yourself. For a scripted interruption label the error injected. For a local two-byte exchange label the returned count observed. Record backend, byte limit and stop condition. Which experiment can force a precise split? Only the controlled adapter specifies that exact sequence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Model limits and safe isolation** — Use deterministic logical event fixtures as a first layer and finite real loopback trials as a second. Record resource ceiling, event backend and synthetic-vs-observed provenance; never require network administration or public packet interception."
+          },
+          "outcomeIds": [
+            "SYS4-O10"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Service Instrumentation, Measurement and Diagnostic Inference",
+      "coverage": "partial",
+      "gap": "The sample rates and times are invented. Compare actual runs only after checking equivalent useful work.",
+      "resources": [
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Online-serving systems, then Counter vs. gauge"
+            ]
+          },
+          "purpose": "Start here. Start with zero active peers. Accept two and close one. The total accepted stays two. The active count drops to one. A counter records events over time. A gauge shows a current quantity. Which one fits pending bytes as writes drain them?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded transition observability, correlation and privacy** — Instrument accepted/refused/active peers, parsed frames, pending bytes, deadlines, short I/O and cleanup as bounded counters with safe synthetic correlation tokens. Separate application observations from packet facts, keep labels cardinality-limited and redact raw payloads, peer identity and secrets."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Do not overuse labels"
+            ]
+          },
+          "purpose": "See it work. Two outcomes and three stages give at most six combinations for one metric. Add a different label for every request and the number can grow without bound. Use a few fixed labels. Keep short synthetic correlation tokens in a bounded local event record instead.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded transition observability, correlation and privacy** — Instrument accepted/refused/active peers, parsed frames, pending bytes, deadlines, short I/O and cleanup as bounded counters with safe synthetic correlation tokens. Separate application observations from packet facts, keep labels cardinality-limited and redact raw payloads, peer identity and secrets."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes and Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Join a parse event and its reply by a made-up local token. Remove raw bytes and network addresses. Can the remaining record show that the client read the reply? Add a separate client check if that claim matters. A server log supplies only the server’s observation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bounded transition observability, correlation and privacy** — Instrument accepted/refused/active peers, parsed frames, pending bytes, deadlines, short I/O and cleanup as bounded counters with safe synthetic correlation tokens. Separate application observations from packet facts, keep labels cardinality-limited and redact raw payloads, peer identity and secrets."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R693",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simulating a Slow Request and Spawning a Thread for Each Request"
+            ]
+          },
+          "purpose": "Start here. Give a blocking worker and a readiness loop the same three requests, sizes, limits and arrival order. One client delays its final byte. Predict who can progress while that connection waits. Then replace waiting for bytes with a long computation. Does the same prediction still hold?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compare models under one contract** — Run a bounded blocking/thread-per-client reference and the event-driven service under the same frame spec and offered workload; state which differences are architectural and which arise from implementation choices."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R694",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What code runs on the Event Loop and What does this mean for application design"
+            ]
+          },
+          "purpose": "Try it yourself. Move only the computation to a bounded worker. Keep admission and outputs unchanged. Compare the time until the healthy client is served. If the wire results changed too, can you attribute the timing difference solely to the architecture? Recheck the contract first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compare models under one contract** — Run a bounded blocking/thread-per-client reference and the event-driven service under the same frame spec and offered workload; state which differences are architectural and which arise from implementation choices."
+          },
+          "outcomeIds": [
+            "SYS4-O4"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals, latency, traffic and errors"
+            ]
+          },
+          "purpose": "Start here. Ten requests arrive in two seconds. Eight enter the service, seven finish there and six replies pass client checks. Divide each count by two. The rates are 5, 4, 3.5 and 3 per second. Only the last measures verified useful replies here. State the denominator beside each rate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Offered/admitted/completed load and observed latency** — Distinguish attempted, admitted, completed-on-server and client-verified results before calculating goodput, errors, response time and tail latency. Disclose the denominator and sample count, refusing a tail-percentile or success claim unsupported by actual observations or masked refusal counts."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Worrying About Your Tail, distribution of latency"
+            ]
+          },
+          "purpose": "Try it yourself. Take six successful times of 2, 2, 3, 3, 4 and 20 milliseconds. The middle pair gives a median of 3. Report the maximum of 20 and the four unverified attempts separately. Six successful samples give little information about a population’s slowest one percent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Offered/admitted/completed load and observed latency** — Distinguish attempted, admitted, completed-on-server and client-verified results before calculating goodput, errors, response time and tail latency. Disclose the denominator and sample count, refusing a tail-percentile or success claim unsupported by actual observations or masked refusal counts."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timing and Repetition Control, warmup and repetitions"
+            ]
+          },
+          "purpose": "Start here. Use equal verified workloads. After warmup, variant A takes 11, 9, 10, 14 and 10 ms. Sorted, these are 9, 10, 10, 11, 14. The median is 10 and the range is 5 ms. Keep every value. These are practice numbers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Competing hypotheses and repeated controlled trials** — Compare competing bottleneck explanations under repeated controlled useful work, with at least five raw timings per variant and CPU/OS/toolchain, queue, thread and buffer context. Report center/spread and background scheduling or allocator confounders rather than assert a single Linux kernel cause from one local timing."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Extra Context and random interleaving option"
+            ]
+          },
+          "purpose": "Try it yourself. Try B at 10, 9, 12, 9 and 10 ms. The median is also 10 and the range is 3. Record the OS, CPU, compiler, flags, threads, queues and buffer limits. Vary trial order to check for drift. What could distinguish CPU scheduling from a queue bottleneck?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Competing hypotheses and repeated controlled trials** — Compare competing bottleneck explanations under repeated controlled useful work, with at least five raw timings per variant and CPU/OS/toolchain, queue, thread and buffer context. Report center/spread and background scheduling or allocator confounders rather than assert a single Linux kernel cause from one local timing."
+          },
+          "outcomeIds": [
+            "SYS4-O9"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat, Negative Results Are Magic"
+            ]
+          },
+          "purpose": "Start here. Practise on an already familiar queue delay. Predict two explanations, waiting for a worker or waiting for a writable socket. Collect both times. Change only the worker limit, then compare the trace with the prediction. An unchanged result can weaken a hypothesis without identifying the cause.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Regressions and postmortem evidence** — Make one targeted intervention, compare against an independent failure/regression corpus and preserve before/after event traces; describe a plausible unexcluded explanation or limitation."
+          },
+          "outcomeIds": [
+            "SYS4-O13"
+          ],
+          "assessmentIds": [
+            "SYS4-AS5"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy and review of the postmortem"
+            ]
+          },
+          "purpose": "Try it yourself. Write the symptom, effect on callers, ordered observations and the one change tried. Include a previously successful request and the failing case. Record what still has no explanation. Leave the separate unfamiliar defense for the reviewer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Regressions and postmortem evidence** — Make one targeted intervention, compare against an independent failure/regression corpus and preserve before/after event traces; describe a plausible unexcluded explanation or limitation."
+          },
+          "outcomeIds": [
+            "SYS4-O13"
+          ],
+          "assessmentIds": [
+            "SYS4-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Integrated Nonblocking Multi-Client Rust Service and Unseen Defense",
+      "coverage": "partial",
+      "gap": "Use the course for 9.2 to 9.4. Keep the same service and leave the unfamiliar case to the reviewer.",
+      "resources": [
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock, example of dependency resolution"
+            ]
+          },
+          "purpose": "Start here. Open the manifest and lockfile of the same service you have been building. Match the requested dependency with its resolved version. In the runbook identify the command that starts the loopback server and reports its chosen port. A dependency list alone cannot show that three clients were served.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One real nonblocking Rust service from a public contract** — Implement one real nonblocking Rust loopback service using AS2's safe readiness backend, M2's versioned framing and explicit generation-aware connection tokens, output offsets and typed lifecycle states. Publish the small handler authority and real build instructions; do not replace actual multi-client execution with a toy simulator or second project."
+          },
+          "outcomeIds": [
+            "SYS4-O12"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        },
+        {
+          "resource": "R687",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Package version and tcp_server required features"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the actual backend with the example’s net and os-poll features. If you used a different wrapper, cite its corresponding safe operations. Check that a fresh run uses the same framing and capacity policy. No additional demonstration server is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One real nonblocking Rust service from a public contract** — Implement one real nonblocking Rust loopback service using AS2's safe readiness backend, M2's versioned framing and explicit generation-aware connection tokens, output offsets and typed lifecycle states. Publish the small handler authority and real build instructions; do not replace actual multi-client execution with a toy simulator or second project."
+          },
+          "outcomeIds": [
+            "SYS4-O12"
+          ],
+          "assessmentIds": [
+            "SYS4-AS4"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R678",
+  "kind": "course-material",
+  "title": "Google SRE, Effective Troubleshooting",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/effective-troubleshooting/",
+    "notes": "Use the reasoning examples on paper. No production access needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects alternative explanations to observations that distinguish them.",
+    "checkedOn": "2026-12-30"
+  }
+}

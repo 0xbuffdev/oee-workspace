@@ -1,0 +1,15 @@
+{
+  "id": "R672",
+  "kind": "documentation",
+  "title": "RFC 2308, Negative Caching of DNS Queries",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc2308.html",
+    "notes": "Read the definitions and two response categories. Skip the message dumps."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes a missing name from a missing record type.",
+    "checkedOn": "2026-12-30"
+  }
+}

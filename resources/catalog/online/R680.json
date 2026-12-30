@@ -1,0 +1,15 @@
+{
+  "id": "R680",
+  "kind": "documentation",
+  "title": "Rust standard library, str::from_utf8",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/str/fn.from_utf8.html",
+    "notes": "Use the small byte slice examples only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how validated text differs from an arbitrary byte sequence.",
+    "checkedOn": "2026-12-30"
+  }
+}

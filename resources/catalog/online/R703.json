@@ -1,0 +1,15 @@
+{
+  "id": "R703",
+  "kind": "course-material",
+  "title": "Google SRE, Monitoring Distributed Systems",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "notes": "Use the latency and error examples with synthetic counts."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates client-visible failures from the internal measurements used to explain them.",
+    "checkedOn": "2026-12-30"
+  }
+}

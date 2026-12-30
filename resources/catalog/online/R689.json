@@ -1,0 +1,15 @@
+{
+  "id": "R689",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, Event documentation",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/src/event/event.rs",
+    "notes": "Read the flag descriptions and portability notes only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates readiness hints from the result of an attempted operation.",
+    "checkedOn": "2026-12-30"
+  }
+}

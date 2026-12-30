@@ -1,0 +1,15 @@
+{
+  "id": "R666",
+  "kind": "documentation",
+  "title": "Rust standard library, TcpStream",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/net/struct.TcpStream.html",
+    "notes": "Trace a single owned connection. Leave external examples on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains shared socket handles and independent shutdown directions.",
+    "checkedOn": "2026-12-30"
+  }
+}

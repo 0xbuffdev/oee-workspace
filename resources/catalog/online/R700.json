@@ -1,0 +1,15 @@
+{
+  "id": "R700",
+  "kind": "course-material",
+  "title": "Tokio, Graceful Shutdown",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/tokio/topics/shutdown",
+    "notes": "Read the three phases as design steps. Skip signal delivery and runtime setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates deciding to stop, notifying workers and waiting for their completion.",
+    "checkedOn": "2026-12-30"
+  }
+}

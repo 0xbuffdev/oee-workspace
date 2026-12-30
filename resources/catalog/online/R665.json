@@ -1,0 +1,15 @@
+{
+  "id": "R665",
+  "kind": "documentation",
+  "title": "Rust standard library, TcpListener",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/std/net/struct.TcpListener.html",
+    "notes": "Use the local port zero example. Skip the indefinite incoming loop."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Connects address selection with the listener and accepted stream.",
+    "checkedOn": "2026-12-30"
+  }
+}

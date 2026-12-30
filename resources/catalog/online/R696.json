@@ -1,0 +1,15 @@
+{
+  "id": "R696",
+  "kind": "documentation",
+  "title": "Libevent, Bufferevents, concepts and basics",
+  "access": {
+    "mode": "free",
+    "url": "https://libevent.org/libevent-book/Ref6_bufferevent.html",
+    "notes": "Read the watermark definitions. Use the behavior as a comparison only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes the input threshold that pauses reads from output buffer behavior.",
+    "checkedOn": "2026-12-30"
+  }
+}

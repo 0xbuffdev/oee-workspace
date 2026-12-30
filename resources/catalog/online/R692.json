@@ -1,0 +1,15 @@
+{
+  "id": "R692",
+  "kind": "documentation",
+  "title": "Linux manual, poll(2)",
+  "access": {
+    "mode": "free",
+    "url": "https://man7.org/linux/man-pages/man2/poll.2.html",
+    "notes": "Use the ready list and pipe output as a trace. Skip shell commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows readable bytes and a hangup appearing together before the buffer empties.",
+    "checkedOn": "2026-12-30"
+  }
+}

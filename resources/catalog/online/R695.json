@@ -1,0 +1,15 @@
+{
+  "id": "R695",
+  "kind": "course-material",
+  "title": "Google SRE, Addressing Cascading Failures",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+    "notes": "Use the queue and resource examples with small invented counts. Skip deployment advice."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Relates queued work, resource consumption, rejection and deadlines.",
+    "checkedOn": "2026-12-30"
+  }
+}

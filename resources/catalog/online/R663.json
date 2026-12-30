@@ -1,0 +1,15 @@
+{
+  "id": "R663",
+  "kind": "documentation",
+  "title": "RFC 9293, Transmission Control Protocol",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "notes": "Read only the numbered sections. Use two columns for the connection diagrams."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates ordered bytes, transport acknowledgments, half-close and reset.",
+    "checkedOn": "2026-12-30"
+  }
+}

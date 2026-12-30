@@ -1,0 +1,15 @@
+{
+  "id": "R675",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is an SSL certificate?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/ssl/what-is-an-ssl-certificate/",
+    "notes": "Read the certificate overview using the modern term TLS. Skip purchasing instructions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why a client examines certificate information during connection setup.",
+    "checkedOn": "2026-12-30"
+  }
+}

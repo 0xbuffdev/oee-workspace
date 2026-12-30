@@ -1,0 +1,15 @@
+{
+  "id": "R676",
+  "kind": "documentation",
+  "title": "curl documentation, TLS Certificate Verification",
+  "access": {
+    "mode": "free",
+    "url": "https://curl.se/docs/sslcerts.html",
+    "notes": "Read Verification only. Keep verification enabled and leave system trust unchanged."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates certificate trust from matching the intended server name.",
+    "checkedOn": "2026-12-30"
+  }
+}

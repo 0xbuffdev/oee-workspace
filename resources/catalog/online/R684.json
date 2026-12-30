@@ -1,0 +1,15 @@
+{
+  "id": "R684",
+  "kind": "documentation",
+  "title": "Mio 1.2.2, Poll and Registry documentation",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/tokio-rs/mio/blob/50ee78de7497f10b941772a94625b9b6b61facba/src/poll.rs",
+    "notes": "Use the documentation comments at the specified lines. No build needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains spurious events, draining and what re-registration replaces.",
+    "checkedOn": "2026-12-30"
+  }
+}

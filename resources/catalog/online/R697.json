@@ -1,0 +1,15 @@
+{
+  "id": "R697",
+  "kind": "course-material",
+  "title": "Tokio tutorial, Channels",
+  "access": {
+    "mode": "free",
+    "url": "https://tokio.rs/tokio/tutorial/channels",
+    "notes": "Use the final backpressure section without running a service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains why pending work can exceed a bounded channel’s capacity.",
+    "checkedOn": "2026-12-30"
+  }
+}

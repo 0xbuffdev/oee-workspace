@@ -1,0 +1,15 @@
+{
+  "id": "R694",
+  "kind": "article",
+  "title": "Node.js, Don’t Block the Event Loop",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop",
+    "notes": "Use the opening scheduling discussion only. No JavaScript installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how a long callback affects other ready clients on the same loop.",
+    "checkedOn": "2026-12-30"
+  }
+}

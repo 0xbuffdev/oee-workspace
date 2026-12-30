@@ -1,0 +1,15 @@
+{
+  "id": "R693",
+  "kind": "course-material",
+  "title": "The Rust Programming Language, From a Single-Threaded to a Multithreaded Server",
+  "access": {
+    "mode": "free",
+    "url": "https://doc.rust-lang.org/book/ch21-02-multithreaded.html",
+    "notes": "Use the slow request and finite pool sections on paper. Skip running the server."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a long handler delays an independent request.",
+    "checkedOn": "2026-12-30"
+  }
+}

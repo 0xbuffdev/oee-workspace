@@ -1,0 +1,15 @@
+{
+  "id": "R667",
+  "kind": "article",
+  "title": "Cloudflare Learning Center, What is routing?",
+  "access": {
+    "mode": "free",
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-routing/",
+    "notes": "Use the opening explanation only. Skip products and configuration."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "A forwarding decision provides a next step without predicting the application result.",
+    "checkedOn": "2026-12-30"
+  }
+}

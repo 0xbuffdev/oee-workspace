@@ -1,0 +1,15 @@
+{
+  "id": "R702",
+  "kind": "documentation",
+  "title": "Prometheus, Instrumentation",
+  "access": {
+    "mode": "free",
+    "url": "https://prometheus.io/docs/practices/instrumentation/",
+    "notes": "Use the online service and label examples. No monitoring server needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains how each distinct label set contributes to the number of stored series.",
+    "checkedOn": "2026-12-30"
+  }
+}
