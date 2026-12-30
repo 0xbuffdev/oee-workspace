@@ -1,0 +1,15 @@
+{
+  "id": "R751",
+  "kind": "documentation",
+  "title": "Proptest, Shrinking Basics",
+  "access": {
+    "mode": "free",
+    "url": "https://proptest-rs.github.io/proptest/proptest/tutorial/shrinking-basics.html",
+    "notes": "Read the small Rust counterexample without adding a dependency."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows how a smaller failing input can preserve the original observation.",
+    "checkedOn": "2026-12-30"
+  }
+}

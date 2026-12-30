@@ -1,0 +1,15 @@
+{
+  "id": "R737",
+  "kind": "course-material",
+  "title": "Distributed systems for fun and profit, Up and down the level of abstraction",
+  "access": {
+    "mode": "free",
+    "url": "https://book.mixu.net/distsys/abstractions.html",
+    "notes": "Read the named passage in chapter 2. Skip the comments."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates node failures, communication assumptions and observed consistency.",
+    "checkedOn": "2026-12-30"
+  }
+}

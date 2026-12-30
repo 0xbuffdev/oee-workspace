@@ -1,0 +1,15 @@
+{
+  "id": "R743",
+  "kind": "course-material",
+  "title": "MIT 6.5840, Fault-tolerant Key/Value Service, Spring 2026",
+  "access": {
+    "mode": "free",
+    "url": "https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html",
+    "notes": "Use only the specified prose. Skip Go setup, submissions and grading requirements."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Describes logging reads and coordinating the application with a replicated log.",
+    "checkedOn": "2026-12-30"
+  }
+}

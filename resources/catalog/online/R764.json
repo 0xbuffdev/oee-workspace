@@ -1,0 +1,15 @@
+{
+  "id": "R764",
+  "kind": "documentation",
+  "title": "Criterion.rs, Analysis Process",
+  "access": {
+    "mode": "free",
+    "url": "https://bheisler.github.io/criterion.rs/book/analysis.html",
+    "notes": "Read Warmup and Measurement. Skip setup and statistical modeling."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes one elapsed sample from the many iterations it can contain.",
+    "checkedOn": "2026-12-30"
+  }
+}

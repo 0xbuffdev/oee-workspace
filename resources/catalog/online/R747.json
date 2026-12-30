@@ -1,0 +1,15 @@
+{
+  "id": "R747",
+  "kind": "documentation",
+  "title": "gRPC, Deadlines",
+  "access": {
+    "mode": "free",
+    "url": "https://grpc.io/docs/guides/deadlines/",
+    "notes": "Read the client and server descriptions. No gRPC installation required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes how long a caller waits from stopping work at the server.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R744",
+  "kind": "documentation",
+  "title": "Turmoil 0.7.2, simulated hosts and network control",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/turmoil/0.7.2/turmoil/",
+    "notes": "Read the Rust descriptions without installing the simulator."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Separates delayed delivery, isolation and link repair in a controlled model.",
+    "checkedOn": "2026-12-30"
+  }
+}

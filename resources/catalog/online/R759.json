@@ -1,0 +1,15 @@
+{
+  "id": "R759",
+  "kind": "documentation",
+  "title": "etcd 3.6, Failure modes",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/op-guide/failures/",
+    "notes": "Use the recovery descriptions only. Keep all scenarios on paper."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Contrasts follower loss, leader loss, quorum loss and partitions.",
+    "checkedOn": "2026-12-30"
+  }
+}

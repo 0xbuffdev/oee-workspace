@@ -1,0 +1,2846 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "2f817e4203347cabf01a888c2573113ba5f1fe6dcbe92803d5eb2225c35acd79",
+    "specification": "v0.2.0",
+    "course": "SYS6",
+    "path": "curriculum/SYS/SYS6.md"
+  },
+  "notes": "Optional SYS6 readings for #91. Use bounded paper histories and private fixtures. The course supplies integration in 10.2 and 10.3 and the independent defense in 10.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Distributed Execution, Failure Models and Impossibility Boundaries",
+      "coverage": "partial",
+      "gap": "Use three logical replicas. The host shares hardware, time sources and storage. A timeout leaves execution uncertain.",
+      "resources": [
+        {
+          "resource": "R753",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Replicated State Machines through Consensus module and Raft log"
+            ]
+          },
+          "purpose": "Start here. Start three paper copies of a counter at 4. Give each the same ordered instructions, add one and then double. All finish at 10. Reverse the order on C and it gets 9. A state machine is the rule that turns each state and instruction into the next state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Distributed operation and honest shared-host evidence** — Move beyond SYS4 transport and SYS5 local WAL: trace client response, remote delivery, state-machine execution and durable replica state separately. Use three independently identified local processes only as a *logical* fault experiment—same Linux host, CPU, power, clock and storage do not establish independent physical failure domains."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R756",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Life of a PUT request to the service"
+            ]
+          },
+          "purpose": "See it work. Trace one request from the client to the leader and back. Mark delivery, local storage, group agreement, execution and reply separately. Reuse SYS4’s message boundary and SYS5’s file sync. Neither alone tells you whether the group agreed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Distributed operation and honest shared-host evidence** — Move beyond SYS4 transport and SYS5 local WAL: trace client response, remote delivery, state-machine execution and durable replica state separately. Use three independently identified local processes only as a *logical* fault experiment—same Linux host, CPU, power, clock and storage do not establish independent physical failure domains."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R735",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hold on, what is consensus"
+            ]
+          },
+          "purpose": "Try it yourself. Put A, B and C on one laptop. List which copies a single process exit can stop, then cross out everything that needs power from that laptop. Which of these failures can three local processes really isolate?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Distributed operation and honest shared-host evidence** — Move beyond SYS4 transport and SYS5 local WAL: trace client response, remote delivery, state-machine execution and durable replica state separately. Use three independently identified local processes only as a *logical* fault experiment—same Linux host, CPU, power, clock and storage do not establish independent physical failure domains."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R737",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Communication links and Timing / ordering assumptions"
+            ]
+          },
+          "purpose": "Start here. Draw two timelines ending at the same deadline. In one, B stops before receiving a message. In the other, B replies but its answer waits in a queue. A has seen silence in both. What can A conclude about B?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Asynchrony, delay ambiguity and local timers** — Construct a schedule with unbounded message delay, duplication, reordering or omission and show why timeout cannot distinguish a slow leader from a crashed leader. Use monotonic elapsed timers for retry/election *liveness*, never wall-clock timestamps or timeout alone as a safety/fencing authority."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R747",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deadlines on the Client and Deadlines on the Server"
+            ]
+          },
+          "purpose": "See it work. Mark the caller giving up, then mark when the server learns about cancellation. Work may finish between them. A deadline bounds waiting. It cannot undo an effect that already happened.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Asynchrony, delay ambiguity and local timers** — Construct a schedule with unbounded message delay, duplication, reordering or omission and show why timeout cannot distinguish a slow leader from a crashed leader. Use monotonic elapsed timers for retry/election *liveness*, never wall-clock timestamps or timeout alone as a safety/fencing authority."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R748",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DEADLINE_EXCEEDED, status 4"
+            ]
+          },
+          "purpose": "Reference. Find the warning about state changes. A caller can run out of time even when an operation succeeds. Carry this distinction into the retry exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Asynchrony, delay ambiguity and local timers** — Construct a schedule with unbounded message delay, duplication, reordering or omission and show why timeout cannot distinguish a slow leader from a crashed leader. Use monotonic elapsed timers for retry/election *liveness*, never wall-clock timestamps or timeout alone as a safety/fencing authority."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples, elapsed time"
+            ]
+          },
+          "purpose": "Try it yourself. Use local ticks 10 and 43 with a waiting budget of 30. The elapsed 33 ticks justify ending this wait. Delay the reply until tick 44. Explain why the timer cannot authorize another leader to commit alone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Asynchrony, delay ambiguity and local timers** — Construct a schedule with unbounded message delay, duplication, reordering or omission and show why timeout cannot distinguish a slow leader from a crashed leader. Use monotonic elapsed timers for retry/election *liveness*, never wall-clock timestamps or timeout alone as a safety/fencing authority."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R737",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nodes in our system model"
+            ]
+          },
+          "purpose": "Start here. Remove B permanently for a crash-stop experiment. For crash-recovery put B back with only the files it had safely stored. List what must be rebuilt. A node inventing replies falls outside both models.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Crash-stop, crash-recovery and storage faults** — State which nodes may halt and recover, what stable storage survives and which volatile fields are reconstructed. Distinguish corruption, process termination and Byzantine behavior, which the reference protocol explicitly excludes."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R754",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Persistence, opening discussion"
+            ]
+          },
+          "purpose": "Try it yourself. Give B a stored vote and a timer in memory. After restart keep the vote and rebuild the timer. Now make the stored bytes unreadable. Quarantine the copy instead of treating damage as permission to vote again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Crash-stop, crash-recovery and storage faults** — State which nodes may halt and recover, what stable storage survives and which volatile fields are reconstructed. Distinguish corruption, process termination and Byzantine behavior, which the reference protocol explicitly excludes."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R738",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a network partition"
+            ]
+          },
+          "purpose": "Start here. Draw six arrows between three nodes, one in each direction for every pair. Remove only the arrow from B to A. A request from A may reach B while its reply cannot return. Count the five arrows left.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reachability graphs and network partitions** — Draw a three-node connectivity graph for healthy, isolated leader and minority/majority partitions, tracking directional message links rather than treating partition as permanent node death."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R744",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network Manipulation and partition_oneway"
+            ]
+          },
+          "purpose": "Try it yourself. Remove all four arrows touching A. Check that B and C can still exchange replies. Restore only A to B. Does A yet have a round trip with anyone? Compare holding a message with discarding it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reachability graphs and network partitions** — Draw a three-node connectivity graph for healthy, isolated leader and minority/majority partitions, tracking directional message links rather than treating partition as permanent node death."
+          },
+          "outcomeIds": [
+            "SYS6-O1"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Majority failure and Network partition"
+            ]
+          },
+          "purpose": "Start here. Separate A from B and C. The pair can make progress after electing a suitable leader if messages and storage work again. A can remain responsive to clients yet lack the authority to promise a new value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safety, availability and conditional progress under partition** — Specify never-commit-conflicting-results as safety and eventual service only under restored majority connectivity and fairness as liveness. Compare a minority refusal with an unsafe available response using an explicit failure model; qualify CAP vocabulary rather than treating packet availability, linearizability and durability as one slogan."
+          },
+          "outcomeIds": [
+            "SYS6-O3"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R737",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The CAP theorem, definitions of consistency and availability"
+            ]
+          },
+          "purpose": "Try it yourself. Suppose A and the pair both promise different first decisions for the same slot. No later repair can make both promises true. Refusing on A protects safety. List the stable links, fair scheduling and timely responses needed for eventual progress on the pair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safety, availability and conditional progress under partition** — Specify never-commit-conflicting-results as safety and eventual service only under restored majority connectivity and fairness as liveness. Compare a minority refusal with an unsafe available response using an explicit failure model; qualify CAP vocabulary rather than treating packet availability, linearizability and durability as one slogan."
+          },
+          "outcomeIds": [
+            "SYS6-O3"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "RPC Identity, Retries, Fencing and Durable Duplicate Handling",
+      "coverage": "partial",
+      "gap": "Separate an operation from each attempt. Limit replay to explicitly supported sessions and retained identities.",
+      "resources": [
+        {
+          "resource": "R679",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffered reads and Parsing"
+            ]
+          },
+          "purpose": "Start here. An RPC asks another process to do work. Split one request after the version byte. Keep the prefix until you know the message kind and length. Reject unsupported versions or oversized lengths before allocating the body or queuing the work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned and bounded RPC envelopes** — Define operation kind, protocol version, client/session ID, monotonic request sequence, payload length, term/leader hint and response status; reject malformed/oversized frames before scheduling or allocation."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, overflow example"
+            ]
+          },
+          "purpose": "Try it yourself. Give a practice envelope 24 header bytes and a total cap of 40. Test body lengths 16 and 17, then the largest machine length. Only 16 fits. Label separate slots for session, sequence and a term hint. A hint can be stale.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned and bounded RPC envelopes** — Define operation kind, protocol version, client/session ID, monotonic request sequence, payload length, term/leader hint and response status; reject malformed/oversized frames before scheduling or allocation."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries, APPEND example"
+            ]
+          },
+          "purpose": "Start here. Follow the request to B and cover its reply. If B applied an append before stopping, repeating it on C can append the same bytes twice. Now drop the first request instead. The client sees the same silence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Retry attempts and unknown client outcomes** — Contrast lost request, lost reply after an applied effect, and delayed execution beyond deadline. Separate transport attempt count, definite success/refusal and **unknown** result: no-retry or repeated-RPC delivery alone implies neither exactly-once execution nor automatic rollback."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R748",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DEADLINE_EXCEEDED and UNAVAILABLE rows"
+            ]
+          },
+          "purpose": "Try it yourself. Write one logical increment and two delivery attempts. Mark a timeout as unknown. Compare it with an explicit refusal before admission. If the original message was delayed, it might still run after the caller stops waiting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Retry attempts and unknown client outcomes** — Contrast lost request, lost reply after an applied effect, and delayed execution beyond deadline. Separate transport attempt count, definite success/refusal and **unknown** result: no-retry or repeated-RPC delivery alone implies neither exactly-once execution nor automatic rollback."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Duplicate detection"
+            ]
+          },
+          "purpose": "Start here. Give session S one outstanding command at a time. Tag its next increment S7. When applying it, record the identity, command and result together with the new counter. Each replica needs that information after a change of leader.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable replicated operation identity and dedup effects** — Define session ID plus monotonic request sequence and command fingerprint, with a replayable *result*. Make dedup part of deterministic replicated applied state, persisting or snapshotting it across leader replacement; refuse reuse of the same identity with conflicting payload instead of silently executing another effect."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 8, unique serial numbers and cached responses"
+            ]
+          },
+          "purpose": "See it work. Increment 4 to 5 with S7. Another client then raises the counter to 6. Retry S7 on the new leader. The correct response is the saved 5. The counter stays at 6. Merely returning the current value would change the original answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable replicated operation identity and dedup effects** — Define session ID plus monotonic request sequence and command fingerprint, with a replayable *result*. Make dedup part of deterministic replicated applied state, persisting or snapshotting it across leader replacement; refuse reuse of the same identity with conflicting payload instead of silently executing another effect."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same client request ID, different intent"
+            ]
+          },
+          "purpose": "Try it yourself. Reuse S7 with a different increment amount. Compare its command with the stored command before returning the old response. Expect a conflict and no new effect. Repeat after rebuilding the table from the committed log.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable replicated operation identity and dedup effects** — Define session ID plus monotonic request sequence and command fingerprint, with a replayable *result*. Make dedup part of deterministic replicated applied state, persisting or snapshotting it across leader replacement; refuse reuse of the same identity with conflicting payload instead of silently executing another effect."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R682",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Late arriving requests"
+            ]
+          },
+          "purpose": "Start here. Imagine a delayed retry arriving after its result has been evicted. If the server treats every unfamiliar ID as new, the same increment can run again. Draw the interval during which the caller can still recover its result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic retention horizons and side-effect limits** — Bound session/dedup memory through replicated, deterministic expiration or an explicit generation/horizon protocol, preserving snapshot state and refusing stale retries outside supported retention. Distinguish scoped deduplicated key-value effects from nontransactional email, payments and other external side effects; ordinary wall-clock cache eviction is not a consensus-safe dedup rule."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Duplicate detection, sequence numbers"
+            ]
+          },
+          "purpose": "Try it yourself. For one ordered session keep results 8 and 9 plus a replicated lower bound of 8. Refuse 7 as too old. Restore the bound with the snapshot. Advance it by an agreed command, never by each machine’s local clock. Explain why this table alone cannot stop a separate mail service sending a message twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic retention horizons and side-effect limits** — Bound session/dedup memory through replicated, deterministic expiration or an explicit generation/horizon protocol, preserving snapshot state and refusing stale retries outside supported retention. Distinguish scoped deduplicated key-value effects from nontransactional email, payments and other external side effects; ordinary wall-clock cache eviction is not a consensus-safe dedup rule."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 8, first paragraph on client routing"
+            ]
+          },
+          "purpose": "Start here. A follower last heard from leader A. Give the client A as a suggestion. Elect B before the next attempt. A’s address is still correct for contacting A, but says nothing about its authority. Keep S7 unchanged across redirects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Client redirection and stale leader hints** — Represent not-leader, unknown-leader, overloaded and quorum-unavailable outcomes distinctly; treat a redirect as advice to retry with the same operation identity, not authority to execute twice."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R748",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "RESOURCE_EXHAUSTED and UNAVAILABLE rows"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch separate responses for a known alternative leader, no known leader, a full queue and a lost quorum. Say whether the request entered the log. If you cannot establish that it stayed out, preserve an unknown result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Client redirection and stale leader hints** — Represent not-leader, unknown-leader, overloaded and quorum-unavailable outcomes distinctly; treat a redirect as advice to retry with the same operation identity, not authority to execute twice."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R681",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retries and backoff through Jitter"
+            ]
+          },
+          "purpose": "Start here. Suppose three callers all retry at the same instant after a timeout. Space their next attempts apart with bounded variation. Count the first attempt in the budget. Backoff changes the traffic pattern while operation identity stays fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Retry backoff and admission limits** — Bound attempts, outstanding requests, message bytes and elapsed time; show how unbounded retries worsen a partition and how backoff/cancellation affects availability without altering the correctness rule."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Pitfalls of Queries per Second"
+            ]
+          },
+          "purpose": "Try it yourself. Allow three attempts of at most 64 bytes each per operation and two concurrent operations. At most 384 request bytes can be sent for that pair, excluding transport overhead. Stop earlier at the deadline. Count queued work separately from attempts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Retry backoff and admission limits** — Bound attempts, outstanding requests, message bytes and elapsed time; show how unbounded retries worsen a partition and how backoff/cancellation affects availability without altering the correctness rule."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Consistency Models, Client Histories and Quorum Mathematics",
+      "coverage": "partial",
+      "gap": "Check real-time order and pending effects separately. The course requires a fresh logged command or barrier for each strong read.",
+      "resources": [
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sequential Specifications and Linearizability, first histories"
+            ]
+          },
+          "purpose": "Start here. Start x at 0. Draw a put of 1 from tick 1 to 4 and a get from 2 to 3. A legal order can place the overlapping get before or after the put. Move the get to ticks 5 and 6. Only 1 remains possible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Client intervals, linearizability and pending operations** — Record invocation, response, per-client order and pending/unknown outcomes, then hand-search legal sequential key-value histories respecting nonoverlapping real-time precedence. Exhibit a stale-read counterexample rather than trusting sorted node log timestamps or only comparing final maps."
+          },
+          "outcomeIds": [
+            "SYS6-O4"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R739",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening real-time ordering rule"
+            ]
+          },
+          "purpose": "Try it yourself. Remove the reply to the put. Try omitting the pending operation, then completing it before the read. A read of 1 needs the second explanation. A read of 2 has no explanation in this history. Keep eventual timeout separate from definite rejection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Client intervals, linearizability and pending operations** — Record invocation, response, per-client order and pending/unknown outcomes, then hand-search legal sequential key-value histories respecting nonoverlapping real-time precedence. Exhibit a stale-read counterexample rather than trusting sorted node log timestamps or only comparing final maps."
+          },
+          "outcomeIds": [
+            "SYS6-O4"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R740",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening definition, process order"
+            ]
+          },
+          "purpose": "Start here. Client P finishes writing 1. Only then does Q begin a read that returns the initial 0. Each client has one operation. Ordering Q before P preserves both clients’ own orders. It breaks the real-time constraint from 3.1.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Sequential consistency versus eventual convergence** — Construct a per-client-order-preserving sequentially consistent history that violates real-time linearizability, and an eventually convergent replica execution that temporarily violates monotonic reads. State actual delivery and no-new-write assumptions instead of promising strong consistency from eventual convergence."
+          },
+          "outcomeIds": [
+            "SYS6-O4"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R737",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Client-centric consistency models and Eventual consistency"
+            ]
+          },
+          "purpose": "Try it yourself. Have Q see 1 on B and then 0 on lagging C. Later C receives the update. The replicas can converge after writes cease and delivery resumes even though Q went backwards. Name the missing monotonic-read guarantee.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Sequential consistency versus eventual convergence** — Construct a per-client-order-preserving sequentially consistent history that violates real-time linearizability, and an eventually convergent replica execution that temporarily violates monotonic reads. State actual delivery and no-new-write assumptions instead of promising strong consistency from eventual convergence."
+          },
+          "outcomeIds": [
+            "SYS6-O4"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R756",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Plumbing read-only operations through the Raft log"
+            ]
+          },
+          "purpose": "Start here. Follow the isolated leader that still answers clients. Let B and C finish a newer write. A’s local state can now be stale even if A still calls itself leader. Find the observation A is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safety versus stale-read policy** — Distinguish follower-local stale read, leader-local read without a quorum check and a separately justified linearizable read. Require the public API to name which one is exposed."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R757",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "KV APIs, Linearizability"
+            ]
+          },
+          "purpose": "Try it yourself. Label a local follower response with its applied index. Offer it only to clients accepting stale data. For a strong read demand fresh group evidence and local application. Use the product’s consistency modes as a comparison, without copying its implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safety versus stale-read policy** — Distinguish follower-local stale read, leader-local read without a quorum check and a separately justified linearizable read. Require the public API to name which one is exposed."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R758",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is failure tolerance, cluster size table"
+            ]
+          },
+          "purpose": "Start here. A majority is the smallest integer above half. For three, four and five voters that gives two, three and three. List the pairs AB, AC and BC. Any two pairs share at least one voter. Two receipts from B still identify just one voter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Majority intersection is necessary, not sufficient to commit** — Calculate majority thresholds/intersections for N=3,4,5 and distinguish independent voting replicas from duplicate RPC acknowledgments. Explain why a majority *holding* an old-term entry is not itself Raft commitment: matching log, durable acknowledgments and current-term commit restrictions must also hold before client success."
+          },
+          "outcomeIds": [
+            "SYS6-O5"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R738",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Majority decisions"
+            ]
+          },
+          "purpose": "See it work. For two groups of size q drawn from N voters, at least 2q minus N must overlap. Check the three cases. The minimum overlaps are one, two and one. Identify which physical machine the voters share in the local exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Majority intersection is necessary, not sufficient to commit** — Calculate majority thresholds/intersections for N=3,4,5 and distinguish independent voting replicas from duplicate RPC acknowledgments. Explain why a majority *holding* an old-term entry is not itself Raft commitment: matching log, durable acknowledgments and current-term commit restrictions must also hold before client success."
+          },
+          "outcomeIds": [
+            "SYS6-O5"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about Figure 8 and the old entry"
+            ]
+          },
+          "purpose": "Try it yourself. Imagine two replicas storing the same older-term entry. That tells you where the bytes are. It does not say which election and commitment rules protected them. Save this distinction for 5.4.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Majority intersection is necessary, not sufficient to commit** — Calculate majority thresholds/intersections for N=3,4,5 and distinguish independent voting replicas from duplicate RPC acknowledgments. Explain why a majority *holding* an old-term entry is not itself Raft commitment: matching log, durable acknowledgments and current-term commit restrictions must also hold before client success."
+          },
+          "outcomeIds": [
+            "SYS6-O5"
+          ],
+          "assessmentIds": [
+            "SYS6-AS1"
+          ]
+        },
+        {
+          "resource": "R743",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Part B, paragraph on completing a Get"
+            ]
+          },
+          "purpose": "Start here. Use the prose only. Put each strong read in the log like a write. If a read enters slot 9 in the current term, wait for durable majority agreement and ordered application through 9. Capture the answer at that position.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Read from a committed log position** — Analyze the conservative reference strategy of appending a read barrier/no-op or read command in the **current leader term**, waiting for durable majority commitment and local apply before serving a claimed linearizable read; distinguish optimized ReadIndex/lease approaches requiring their own proofs."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R756",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Plumbing read-only operations through the Raft log, stale answer example"
+            ]
+          },
+          "purpose": "Try it yourself. Disconnect the leader after its first read. A second strong read needs its own fresh entry. Can yesterday’s successful entry authorize it? Refuse or preserve uncertainty without a fresh quorum. Exclude leases and optimized read paths.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Read from a committed log position** — Analyze the conservative reference strategy of appending a read barrier/no-op or read command in the **current leader term**, waiting for durable majority commitment and local apply before serving a claimed linearizable read; distinguish optimized ReadIndex/lease approaches requiring their own proofs."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing, Linearizability Checking"
+            ]
+          },
+          "purpose": "Start here. Write a separate map with ordinary put and get. For three operations try each of the six orders, discarding those that reverse a completed-before-started pair. Run the remaining orders against the map and compare every returned value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent history checking** — Write a tiny sequential key-value oracle and explore legal orders for bounded concurrent histories including pending operations; do not infer consistency solely by sorting response timestamps."
+          },
+          "outcomeIds": [
+            "SYS6-O12"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R739",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Real-time constraint in the opening example"
+            ]
+          },
+          "purpose": "Try it yourself. Put 1 during ticks 1 to 6. Two ordered reads run at 2 to 3 and 4 to 5. Try results 0 then 1, then 1 then 0. Only the first pair works. Both runs could end at 1, so a final map comparison misses the failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent history checking** — Write a tiny sequential key-value oracle and explore legal orders for bounded concurrent histories including pending operations; do not infer consistency solely by sorting response timestamps."
+          },
+          "outcomeIds": [
+            "SYS6-O12"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Replica State, Fixed Membership and Leader Authority",
+      "coverage": "partial",
+      "gap": "Keep exactly three voters. Follow the election prose on paper and use the Rust interfaces for implementation context.",
+      "resources": [
+        {
+          "resource": "R758",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is failure tolerance, three-member row"
+            ]
+          },
+          "purpose": "Start here. Give A, B and C permanent IDs and three separate private directories. Cross out C. A and B can still form a majority. Cross out B too. A alone cannot elect a leader or commit a new strong request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fixed configuration and fault budget** — Choose exactly three configured voting members for baseline, stable IDs and independent on-disk directories. Explain the one-node crash tolerance and why changing peers dynamically is outside this course."
+          },
+          "outcomeIds": [
+            "SYS6-O5"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Minor followers failure and Majority failure"
+            ]
+          },
+          "purpose": "Try it yourself. Restart C using its original ID and files. Count distinct voters again. Why would starting a second copy of A under A’s identity fail to restore a quorum? Leave membership changes outside the exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fixed configuration and fault budget** — Choose exactly three configured voting members for baseline, stable IDs and independent on-disk directories. Explain the one-node crash tolerance and why changing peers dynamically is outside this course."
+          },
+          "outcomeIds": [
+            "SYS6-O5"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R752",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Raft server states through Election timer"
+            ]
+          },
+          "purpose": "Start here. Use a term as a numbered election round. Draw follower, candidate and leader. A follower starts an election when its wait expires. A candidate needs a majority to lead. Seeing a higher term forces even a leader back to follower.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Follower, candidate and leader transitions** — Define the transition table for current term, known leader, vote, election timeout, heartbeat and step-down on a higher term; identify which observations are stale or unauthoritative."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figures 4 and 5, role and term diagrams"
+            ]
+          },
+          "purpose": "See it work. Begin at term 3. Split the votes three ways in term 4. Let B secure two votes in term 5. Write the term beside each transition. The unsuccessful round still used a term number.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Follower, candidate and leader transitions** — Define the transition table for current term, known leader, vote, election timeout, heartbeat and step-down on a higher term; identify which observations are stale or unauthoritative."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ticking the Raft node"
+            ]
+          },
+          "purpose": "Try it yourself. Give the Rust node a local tick, then an incoming message. Which input advances local waiting and which can carry evidence of a newer term? Keep those causes distinct in the transition log.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Follower, candidate and leader transitions** — Define the transition table for current term, known leader, vote, election timeout, heartbeat and step-down on a higher term; identify which observations are stale or unauthoritative."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about saving persistent state before responding"
+            ]
+          },
+          "purpose": "Start here. In term 6 let B promise its vote to A. Stop B just after it sends yes but before recording the vote. If B restarts empty it may promise C the same vote. Draw AB and BC as rival majorities.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Persisted votes, election intersection and crash safety** — Trace term/votedFor persistence before an affirmative election response, then crash/restart during voting. Combine one-vote-per-term with overlapping majorities to rule out two leaders in one term, and independently expose a bug where an unsynced vote is forgotten."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 2, persistent state and RequestVote receiver rules"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with term and choice safely stored before yes. After restart B must refuse C in term 6. It may repeat its answer to A without adding a voter. Identify where the two proposed majorities intersect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Persisted votes, election intersection and crash safety** — Trace term/votedFor persistence before an affirmative election response, then crash/restart during voting. Combine one-vote-per-term with overlapping majorities to rule out two leaders in one term, and independently expose a bug where an unsynced vote is forgotten."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 5.4.1, election restriction"
+            ]
+          },
+          "purpose": "Start here. Compare the term of the last entry first. A candidate ending at term 5, index 7 is more up to date than a voter ending at term 4, index 12. For equal last terms, compare indices. Keep the election term separate from the log’s last term.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Up-to-date log voting rule** — Compare candidate versus voter lastLogTerm and then lastLogIndex; construct a trace where voting for a log with the wrong suffix would threaten an already committed entry."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question comparing RequestVote and AppendEntries arguments"
+            ]
+          },
+          "purpose": "Try it yourself. A and B have committed through index 7 in term 5. C ends at index 6 in term 5. Start a later election with C asking B for a vote. B must decline. Which committed command would C lack if B ignored the index?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Up-to-date log voting rule** — Compare candidate versus voter lastLogTerm and then lastLogIndex; construct a trace where voting for a log with the wrong suffix would threaten an already committed entry."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network partition and Leader failure"
+            ]
+          },
+          "purpose": "Start here. Isolate A while B and C elect B. Allow a delayed reply from the old round to reach A. It cannot establish a new majority for an unrelated operation. Deliver a newer term to A and mark its step down.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Stale leadership, fencing and asymmetric partitions** — Model an isolated old leader that can still serve local reads or receive obsolete replies, but cannot validate a current quorum. Require step-down on higher term, safe refusal of strong reads/writes without current authority and an explicit external fencing contract if a non-replicated service is contacted; a term label alone does not fence external effects."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R742",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Making the lock safe with fencing"
+            ]
+          },
+          "purpose": "See it work. Imagine an external store that has accepted token 9. Deliver a delayed write with token 8. Only a recipient that remembers and enforces the order can reject it. Merely attaching a Raft term gives no such promise outside the service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Stale leadership, fencing and asymmetric partitions** — Model an isolated old leader that can still serve local reads or receive obsolete replies, but cannot validate a current quorum. Require step-down on higher term, safe refusal of strong reads/writes without current authority and an explicit external fencing contract if a non-replicated service is contacted; a term label alone does not fence external effects."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R762",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Time parameters, heartbeats and elections"
+            ]
+          },
+          "purpose": "Start here. Use a heartbeat every two ticks and election waits of seven, nine and eleven. Pause delivery for eight ticks. The first timeout can occur while the leader is alive. Treat these as invented values, separate from product defaults.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Heartbeat behavior and timer fairness** — Use randomized/deterministically seeded election timeouts and bounded heartbeats as liveness techniques, not as safety proofs or guaranteed fixed completion latency."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Livelocks, election timer resets"
+            ]
+          },
+          "purpose": "Try it yourself. Send repeated stale vote requests to a follower. Would resetting on every message prevent a useful election? Check which events legitimately renew the wait. Record a seed and retry with tied timeouts. Neither schedule proves a deadline for progress.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Heartbeat behavior and timer fairness** — Use randomized/deterministically seeded election timeouts and bounded heartbeats as liveness techniques, not as safety proofs or guaranteed fixed completion latency."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Log Matching, Durable Replication and Safe Commitment",
+      "coverage": "partial",
+      "gap": "Use five members only for the published counterexample. Apply the current-term restriction to the three-node exercises.",
+      "resources": [
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 6 and section 5.3, consistency check"
+            ]
+          },
+          "purpose": "Start here. Number log positions from one. Give a follower terms 1, 1, 3. A request to append at 4 says the previous position was 3 in term 2. Reject it. Correct that term to 3 and check the proposed entry before persisting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Log identity, matching-prefix append and checks** — Define index, term, command, integrity and snapshot-boundary metadata, then trace prevLogIndex/prevLogTerm matching and follower append/rejection. Reject responses that falsely claim success before the corresponding record is valid and durably stored."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The importance of details, heartbeat example"
+            ]
+          },
+          "purpose": "Try it yourself. Try the same bad previous term with an empty list of new entries. A heartbeat still asserts a shared prefix. Reject the mismatch. What false fact could the leader infer from a casual success?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Log identity, matching-prefix append and checks** — Define index, term, command, integrity and snapshot-boundary metadata, then trace prevLogIndex/prevLogTerm matching and follower append/rejection. Reject responses that falsely claim success before the corresponding record is valid and durably stored."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about AppendEntries arriving out of order"
+            ]
+          },
+          "purpose": "Start here. Deliver a request matching through 5, then an older shorter request matching through 3. Equal entries at 2 and 3 give no reason to remove 4 and 5. Follow the example until the apparent rollback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Conflict resolution and committed-prefix preservation** — Trace competing uncommitted suffixes and how a legitimate new leader repairs them; establish why a follower must not overwrite entries already known committed under a safe leader-election/log-matching protocol."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 2, AppendEntries receiver steps 2 through 4"
+            ]
+          },
+          "purpose": "Try it yourself. Now let an authorized leader send a genuinely different term at uncommitted 4 after matching 3. Replace the conflicting suffix from 4. If 4 is already known committed, stop and investigate the violated invariant. A safe leader cannot require that repair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Conflict resolution and committed-prefix preservation** — Trace competing uncommitted suffixes and how a legitimate new leader repairs them; establish why a follower must not overwrite entries already known committed under a safe leader-election/log-matching protocol."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Failure to follow The Rules, nextIndex and matchIndex"
+            ]
+          },
+          "purpose": "Start here. Write two columns for B. One records the next position to try. The other records the highest position known to match. If a probe fails at 9, try an earlier prefix. A guess about where to try next cannot certify position 8.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable follower acknowledgment and real replication progress** — Count follower matchIndex only for safely persisted matching entries and update nextIndex on actual conflict/rejection. Derive retransmission after loss, duplicate response or disk failure, showing why multiple replies from one node never increase the voting-quorum count and why unsynced followers cannot establish durable write success."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Processing the Ready State, persisted messages"
+            ]
+          },
+          "purpose": "See it work. In the Rust example locate the replies held until storage succeeds. If B writes an entry but sync fails, withhold its success. Count the leader’s matching durable copy once. The third member must now supply a second durable copy for a majority.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable follower acknowledgment and real replication progress** — Count follower matchIndex only for safely persisted matching entries and update nextIndex on actual conflict/rejection. Derive retransmission after loss, duplicate response or disk failure, showing why multiple replies from one node never increase the voting-quorum count and why unsynced followers cannot establish durable write success."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 2, leader replication rules"
+            ]
+          },
+          "purpose": "Try it yourself. Start with A durable at 8. Receive two matching successes from B for 8 and a delayed success for 7. Count two distinct voters at 8 including A. Do not move B’s confirmed position backwards or use the replies as evidence for 9.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable follower acknowledgment and real replication progress** — Count follower matchIndex only for safely persisted matching entries and update nextIndex on actual conflict/rejection. Derive retransmission after loss, duplicate response or disk failure, showing why multiple replies from one node never increase the voting-quorum count and why unsynced followers cannot establish durable write success."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about Figure 8 panel d and the question on log terms"
+            ]
+          },
+          "purpose": "Start here. A new leader can inherit an entry from a previous term. Copying that entry to a majority today does not, by itself, let this leader declare it committed. First mark which term created the entry and which term the leader now holds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Current-term commit restriction** — Apply the Raft rule: a leader directly advances commitIndex by counting a majority only for an entry from its **current term**. An older-term entry becomes committed indirectly when a current-term entry at or beyond it commits; demonstrate the classic prior-term counterexample."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 5.4.2, Figure 8 panels c through e"
+            ]
+          },
+          "purpose": "See it work. In panel c the term 2 entry sits on three of five servers. A rival with a later last term can still win. Follow branch d to see the overwrite. In branch e the current leader instead commits its own term’s entry on a majority. The earlier prefix becomes committed with it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Current-term commit restriction** — Apply the Raft rule: a leader directly advances commitIndex by counting a majority only for an entry from its **current term**. An older-term entry becomes committed indirectly when a current-term entry at or beyond it commits; demonstrate the classic prior-term counterexample."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Failure to follow The Rules, currentTerm test"
+            ]
+          },
+          "purpose": "Try it yourself. Give a term 4 leader the log terms 1, 2, 4. The durable matching positions for A, B and C are 3, 2 and 1 respectively, with A leading. Index 2 has two copies but is old. Advance B to 3. Now commit through 3. Which step also protects 2?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Current-term commit restriction** — Apply the Raft rule: a leader directly advances commitIndex by counting a majority only for an entry from its **current term**. An older-term entry becomes committed indirectly when a current-term entry at or beyond it commits; demonstrate the classic prior-term counterexample."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question on applied versus committed"
+            ]
+          },
+          "purpose": "Start here. Mark a log committed through 9 with local execution through 7. The next command to run is 8. Apply 8 then 9, updating the result table in the same order. The client waiting for 9 still needs the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Commit, ordered deterministic apply and reply authority** — Distinguish a majority-committed log index from lastApplied and a client-visible reply. Replay commands in the identical deterministic order on every node, including dedup effects and explicit errors; do not acknowledge a strong operation until the declared commit, application and durable-result requirements are satisfied."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Processing the Ready State, committed entries and advance_apply"
+            ]
+          },
+          "purpose": "Try it yourself. Separate the Rust application’s storage work from its notification of completed execution. If entry 9 repeats S7, move the applied position to 9 but return the stored answer. Check the declared recovery path before sending success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Commit, ordered deterministic apply and reply authority** — Distinguish a majority-committed log index from lastApplied and a client-visible reply. Replay commands in the identical deterministic order on every node, including dedup effects and explicit errors; do not acknowledge a strong operation until the declared commit, application and durable-result requirements are satisfied."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about volatile state after a crash"
+            ]
+          },
+          "purpose": "Start here. A follower reopens with entries through 10 and a trustworthy applied snapshot through 6. The local tail may be uncommitted. Let a valid leader confirm a matching prefix and commitment through 8. Only 7 and 8 need execution now.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Replica replay and catch-up** — Use committed index, last applied index and leader-announced bounds to replay safely without applying an entry twice after restart; model slow follower catch-up without clearing already committed prefix."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Incorrect RPC handlers, limit on follower commit"
+            ]
+          },
+          "purpose": "Try it yourself. The leader reports commit 12 but this request proves agreement only through 9. Starting from 8, advance through 9 at most. Leave a possibly divergent 10 untouched until there is matching evidence. Never reduce a known commit position.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Replica replay and catch-up** — Use committed index, last applied index and leader-announced bounds to replay safely without applying an entry twice after restart; model slow follower catch-up without clearing already committed prefix."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figure 3, five safety properties"
+            ]
+          },
+          "purpose": "Start here. Write one forbidden observation under each property. Start with two leaders in the same term, a leader rewriting its own log, or equal term and index with different prefixes. Add a later leader missing a committed entry and conflicting applications at one index.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Safety invariants and negative histories** — Check election safety, log matching, leader completeness, monotonic commit/apply and state-machine safety with hand-derived adversarial traces rather than treating a green leader election as proof."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Opening three-server partition question"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the two rivals’ suffixes. Label each slot as stored, known committed or applied. Find the first point where a mistaken commit would produce two applied values. Keep a control run in which only uncommitted entries change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Safety invariants and negative histories** — Check election safety, log matching, leader completeness, monotonic commit/apply and state-machine safety with hand-derived adversarial traces rather than treating a green leader election as proof."
+          },
+          "outcomeIds": [
+            "SYS6-O7"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Persistent Term, Log, Vote and Crash-Recovery State",
+      "coverage": "partial",
+      "gap": "Model crash points separately from power loss. Keep the SYS5 durability assumptions visible at every response.",
+      "resources": [
+        {
+          "resource": "R754",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Persistence, fields retained across a crash"
+            ]
+          },
+          "purpose": "Start here. Make a restart sheet for current term, vote and log. Keep role, timers and per-peer progress on a separate sheet to reconstruct. Document whether commit and applied positions survive with a durable application snapshot.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Replica hard state and crash-safe persistence boundaries** — Separate stable term/vote/log records from volatile role, election timer, nextIndex and matchIndex, while stating any durable commit/applied marker policy. Reuse SYS5's checksummed WAL/sync protocol to prevent sending votes, append acks or client success dependent on unpersisted state."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Processing the Ready State, HardState and persisted_messages"
+            ]
+          },
+          "purpose": "See it work. Find the changed vote in the Rust storage handoff. A reply relying on it waits for durable completion. Trace a failure between writing the bytes and receiving sync success. The reply must stay withheld.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Replica hard state and crash-safe persistence boundaries** — Separate stable term/vote/log records from volatile role, election timer, nextIndex and matchIndex, while stating any durable commit/applied marker policy. Reuse SYS5's checksummed WAL/sync protocol to prevent sending votes, append acks or client success dependent on unpersisted state."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Question about saving state before a response"
+            ]
+          },
+          "purpose": "Start here. Vote for B in term 8. Stop once before sync and once after sync but before sending yes. In the first case the new vote may or may not survive, and no yes escaped. In the second it must survive under the stated storage assumptions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Recover after term or vote write** — Inject a stop before sync, after successful sync and before reply; verify that restarted voters do not cast an incompatible second vote in the same persisted term."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sync_all, returned result"
+            ]
+          },
+          "purpose": "Try it yourself. Write the expected restart row before simulating the stop. If the durable choice is B, refuse C in term 8 even when B never got the answer. A repeated request from B is compatible with that choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Recover after term or vote write** — Inject a stop before sync, after successful sync and before reply; verify that restarted voters do not cast an incompatible second vote in the same persisted term."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 4, WAL Checksum"
+            ]
+          },
+          "purpose": "Start here. Use SYS5’s byte checks on a copy of one replica’s log. Compare a final record missing its last two bytes with a complete entry whose stored bytes fail validation. Neither permits reporting a new successful append.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Recover a partial or corrupt log record** — Reject invalid interior records and apply an explicit conservative final-tail policy without silently truncating acknowledged entries; distinguish a node's local corruption from quorum-wide committed data loss."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R746",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Storage errors and initial_state"
+            ]
+          },
+          "purpose": "Try it yourself. Move the bad record inside the required prefix. Refuse participation pending recovery. Inspect the other replicas independently. One unreadable copy alone cannot tell you that a committed command was lost everywhere. Only apply an incomplete-tail rule that protects promised entries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Recover a partial or corrupt log record** — Reject invalid interior records and apply an explicit conservative final-tail policy without silently truncating acknowledged entries; distinguish a node's local corruption from quorum-wide committed data loss."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Volatile state, commitIndex and lastApplied"
+            ]
+          },
+          "purpose": "Start here. Restore a checked snapshot through 5 with counter 4. The log has increments at 6 and 7 but commitment is known only through 6. Apply 6 once, keeping its result and ID. Leave 7 pending until the protocol resolves it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Restart, commit knowledge and exactly-once-within-scope apply** — Show that a restarted follower's log can include **uncommitted** entries and may only apply a safely known committed prefix. Reconstruct deterministic key-value and replicated dedup state to a declared lastApplied/commit boundary so a retried non-idempotent increment is not silently applied twice after recovery."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Duplicate detection"
+            ]
+          },
+          "purpose": "Try it yourself. Restart from the updated snapshot through 6. Deliver the same client ID and sequence again. Expect counter 5 and the original answer 5. Record how the result, value and applied position survive together.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Restart, commit knowledge and exactly-once-within-scope apply** — Show that a restarted follower's log can include **uncommitted** entries and may only apply a safely known committed prefix. Reconstruct deterministic key-value and replicated dedup state to a declared lastApplied/commit boundary so a retried non-idempotent increment is not silently applied twice after recovery."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R761",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Space quota, opening and closing warning"
+            ]
+          },
+          "purpose": "Start here. Read how a space warning can coexist with an applied change. Separate refusal before admission from failure after work starts. A late error cannot by itself prove that the effect disappeared. Skip the maintenance commands.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Disk-full, sync failure and read-only safety** — Treat failed persistence as refusal or safe step-down; never count an unsynced append as quorum durability and avoid silently serving strong results after local irrecoverable storage errors."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ERRORS, EIO and ENOSPC"
+            ]
+          },
+          "purpose": "Try it yourself. Script failed sync at B and silence at C. Even with A’s durable copy there is only one confirmed voter. Withhold success. If the local leader’s own storage fails, stop its participation and block strong reads until a supported recovery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Disk-full, sync failure and read-only safety** — Treat failed persistence as refusal or safe step-down; never count an unsynced append as quorum durability and avoid silently serving strong results after local irrecoverable storage errors."
+          },
+          "outcomeIds": [
+            "SYS6-O8"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing and 3.3 Crash Testing"
+            ]
+          },
+          "purpose": "Start here. Prepare rows for before write, after write, after sync and after reply. Fill in term, vote, log end, known commit, applied position and permitted replies before each run. Use an independent table instead of deriving expected state from a replay log.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent hard-state fault oracles and record versions** — Hand-derive expected durable term, votedFor, log, commit/apply, version and response states for bounded crash/sync points, and reject incompatible persistence formats. Separate process-kill/injected errors from actual power-loss durability and identify a restart scenario where a corrupted schema must fail closed."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R714",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.3.1 to 1.3.3, file identity and versions"
+            ]
+          },
+          "purpose": "Try it yourself. Change a supported version byte on a practice copy while retaining its file signature. Reject the unfamiliar layout before interpreting the vote. Label a parser test, a stopped process and a simulated write error separately. None recreates a site power failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent hard-state fault oracles and record versions** — Hand-derive expected durable term, votedFor, log, commit/apply, version and response states for bounded crash/sync points, and reject incompatible persistence formats. Separate process-kill/injected errors from actual power-loss durability and identify a restart scenario where a corrupted schema must fail closed."
+          },
+          "outcomeIds": [
+            "SYS6-O6"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Read Safety, Deduplication, Snapshots and State Transfer",
+      "coverage": "partial",
+      "gap": "Preserve the snapshot boundary and result table. Enforce a finite log cap if installation remains a paper exercise.",
+      "resources": [
+        {
+          "resource": "R756",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Plumbing read-only operations through the Raft log"
+            ]
+          },
+          "purpose": "Start here. Let B finish a write while A is isolated. Ask A for a strong read. The old local value is easy to fetch, but A cannot commit this new read with a majority. Return no strong value from A.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Strong read barriers versus explicitly stale reads** — For **each strong read**, establish current-term leader authority with a fresh ordered read-command/barrier whose required entry is durably quorum-committed and locally applied before returning the result; otherwise refuse or report unknown under lost majority. A previously committed entry or merely identifying as leader is not a current quorum check. Label optional follower-local reads explicitly stale, with the observed applied index/term."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R743",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Part B, paragraph on logging Get"
+            ]
+          },
+          "purpose": "See it work. On B append this read as a current-term command at index 12. Wait for durable confirmation by B and C and apply through 12. Capture the value there. Repeat with a new entry for the next strong read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Strong read barriers versus explicitly stale reads** — For **each strong read**, establish current-term leader authority with a fresh ordered read-command/barrier whose required entry is durably quorum-committed and locally applied before returning the result; otherwise refuse or report unknown under lost majority. A previously committed entry or merely identifying as leader is not a current quorum check. Label optional follower-local reads explicitly stale, with the observed applied index/term."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R757",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "KV APIs, Linearizability, stale access option"
+            ]
+          },
+          "purpose": "Try it yourself. Add an explicitly stale path returning the locally applied index and term with the result. A follower at 10 can report that view only under the weaker contract. Keep its timings apart from the strong path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Strong read barriers versus explicitly stale reads** — For **each strong read**, establish current-term leader authority with a fresh ordered read-command/barrier whose required entry is durably quorum-committed and locally applied before returning the result; otherwise refuse or report unknown under lost majority. A previously committed entry or merely identifying as leader is not a current quorum check. Label optional follower-local reads explicitly stale, with the observed applied index/term."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS2"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solving the retry problem with command de-duplication"
+            ]
+          },
+          "purpose": "Start here. Follow a lost reply across leaders. Let S7 add one to 4. Record 5 with S7 when applying it. Choose a successor that has the committed entry. It must rebuild and apply the needed prefix before answering the retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Durable request identity across leadership** — Place client-session dedup results in deterministic applied replicated state and any supported snapshot; on a new leader, identical retries return the prior recorded result rather than apply an increment twice."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 8, serial numbers and responses"
+            ]
+          },
+          "purpose": "Try it yourself. Snapshot after S7, then commit a later change to 6. Restore the snapshot, replay the later change and retry S7. The saved reply remains 5 while the counter remains 6. Reject a changed command under that identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Durable request identity across leadership** — Place client-session dedup results in deterministic applied replicated state and any supported snapshot; on a new leader, identical retries return the prior recorded result rather than apply an increment twice."
+          },
+          "outcomeIds": [
+            "SYS6-O2"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 7, Figure 12"
+            ]
+          },
+          "purpose": "Start here. A snapshot is a saved application view through a known log position. With commit at 10 and application at 8, freeze the view through 8. Label it with index 8 and the term at that index. Include the same view of request results and retention limits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Snapshot boundary and metadata** — Define lastIncludedIndex/lastIncludedTerm, application state and dedup/session state for an optional snapshot; distinguish a snapshot of *applied committed prefix* from copying a random incomplete memtable."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R746",
+          "role": "reference",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "term and first_index"
+            ]
+          },
+          "purpose": "Reference. After discarding entries through 8, the first ordinary entry is 9. Which term must still be available to test the predecessor of 9? Keep the term at 8 even when its command bytes are gone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Snapshot boundary and metadata** — Define lastIncludedIndex/lastIncludedTerm, application state and dedup/session state for an optional snapshot; distinguish a snapshot of *applied committed prefix* from copying a random incomplete memtable."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "An aside on optimizations, snapshot and outdated log example"
+            ]
+          },
+          "purpose": "Start here. Imagine the new snapshot reaches disk before the old log is shortened. A restart sees both. Use the snapshot’s last included index and the log’s real starting position to skip already covered effects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Durable snapshot publication and log retention** — Under SYS5's file/manifest ordering, persist snapshot before compacting covered log entries; keep the boundary term and any remaining suffix required for follower replication and safe restart."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How it works and fsync"
+            ]
+          },
+          "purpose": "Try it yourself. On a private Linux filesystem model, sync the complete temporary snapshot, replace its name and sync its directory. Durably publish any metadata selecting it before retiring covered entries. Retain the boundary term and later suffix. What would be lost if the only log disappeared first?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Durable snapshot publication and log retention** — Under SYS5's file/manifest ordering, persist snapshot before compacting covered log entries; keep the boundary term and any remaining suffix required for follower replication and safe restart."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R736",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Section 7, Figure 13, InstallSnapshot fields"
+            ]
+          },
+          "purpose": "Start here. Draw a transfer with offsets 0 and 4, four bytes each. Keep the old state visible while staging both chunks. Check transfer identity, version, size, offsets and integrity. A final flag on a lone second chunk cannot make an eight-byte snapshot complete.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Snapshot installation, stale-transfer rejection and atomic boundaries** — Model a lagging follower receiving a versioned bounded InstallSnapshot-like transfer with checksums, lastIncludedIndex/Term, applied key-value state and dedup horizon. Reject truncated/stale chunks and publish all-or-nothing durable installation under named SYS5 file/manifest assumptions; do not expose half-installed state or reapply earlier committed effects."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R746",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "snapshot, requested index"
+            ]
+          },
+          "purpose": "See it work. A peer needs at least index 12. A snapshot ending at 10 fails that requirement. Also reject a transfer that rolls back a more advanced applied state. Check the saved term before preserving any following entries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Snapshot installation, stale-transfer rejection and atomic boundaries** — Model a lagging follower receiving a versioned bounded InstallSnapshot-like transfer with checksums, lastIncludedIndex/Term, applied key-value state and dedup horizon. Reject truncated/stale chunks and publish all-or-nothing durable installation under named SYS5 file/manifest assumptions; do not expose half-installed state or reapply earlier committed effects."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R730",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Task 5, Manifest Checksum"
+            ]
+          },
+          "purpose": "Try it yourself. Damage one length field in a model transfer and repeat with the last byte missing. Keep the old view in both cases. A valid installation changes the map, request history and application boundary together only after durable publication.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Snapshot installation, stale-transfer rejection and atomic boundaries** — Model a lagging follower receiving a versioned bounded InstallSnapshot-like transfer with checksums, lastIncludedIndex/Term, applied key-value state and dedup horizon. Reject truncated/stale chunks and publish all-or-nothing durable installation under named SYS5 file/manifest assumptions; do not expose half-installed state or reapply earlier committed effects."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R761",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Raft log retention"
+            ]
+          },
+          "purpose": "Start here. Trace the follower that falls too far behind retained entries. If your service cannot install snapshots, it needs an executable limit on log growth. Keep needed entries and refuse new work before exceeding that limit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Log growth without mandatory snapshot implementation** — Require an *executable bounded log limit and safe refusal* if snapshot installation is only modeled/analysed, and explicitly publish that limitation. Implementing production-grade compaction/state transfer is optional only if all SYS6-O10 reasoning and AS3/AS5 inspection criteria are still met."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "checked_add, representable sum and overflow"
+            ]
+          },
+          "purpose": "Try it yourself. Set a practice log cap of 128 bytes. At 112, an entire framed record of 16 fits and one of 17 fails. Repeat for a logged read. Account for pending reservations too. Keep a safe refusal path when no space remains.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Log growth without mandatory snapshot implementation** — Require an *executable bounded log limit and safe refusal* if snapshot installation is only modeled/analysed, and explicitly publish that limitation. Implementing production-grade compaction/state transfer is optional only if all SYS6-O10 reasoning and AS3/AS5 inspection criteria are still met."
+          },
+          "outcomeIds": [
+            "SYS6-O10"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Three-Replica Integration and Deterministic Adversarial Schedules",
+      "coverage": "partial",
+      "gap": "The simulator supplies scheduling ideas. Run the separate three-process Rust service in private directories on loopback.",
+      "resources": [
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating a Raft node and Ticking the Raft node"
+            ]
+          },
+          "purpose": "Start here. Make a launch sheet for A, B and C. Give each Rust process its own stable ID, private storage directory, listening address and budget. Record the fixed peer list. The crate illustrates an interface. Implement the behavior required by the course in your own service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One real bounded three-replica Rust service and resource ledger** — Run exactly three fixed-member local Rust processes with stable IDs, independent disposable paths and loopback ports. Reuse one source tree for all summatives, bounding queues, RPC bytes, client sessions, log/snapshot growth, disk, event count and test time; a deterministic model cannot replace the actually running three-process service."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R665",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bind with port zero and local_addr"
+            ]
+          },
+          "purpose": "See it work. Bind each listener to 127.0.0.1 with port zero, then read its assigned port while keeping the listener open. Share the resulting address table before enabling traffic. A restart can change a port without changing a voter’s identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One real bounded three-replica Rust service and resource ledger** — Run exactly three fixed-member local Rust processes with stable IDs, independent disposable paths and loopback ports. Reuse one source tree for all summatives, bounding queues, RPC bytes, client sessions, log/snapshot growth, disk, event count and test time; a deterministic model cannot replace the actually running three-process service."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R698",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Pitfalls of Queries per Second"
+            ]
+          },
+          "purpose": "Try it yourself. Give each replica eight queued frames of at most 64 bytes. That bounds queued frame bytes across three replicas at 1,536. Add separate limits for open connections, in-flight buffers, sessions, files, log bytes, scheduler events and elapsed time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One real bounded three-replica Rust service and resource ledger** — Run exactly three fixed-member local Rust processes with stable IDs, independent disposable paths and loopback ports. Reuse one source tree for all summatives, bounding queues, RPC bytes, client sessions, log/snapshot growth, disk, event count and test time; a deterministic model cannot replace the actually running three-process service."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R744",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hosts and Software through Network Manipulation"
+            ]
+          },
+          "purpose": "Start here. Give each message a number and an ordered pair of endpoints. Hold message 1, deliver 2, duplicate 2 and then release 1. Predict the receiver order before looking. Record all choices as well as the seed for a repeatable schedule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fault-controlled transport adapter** — Expose message deliver, drop, delay, duplicate, reorder and asymmetric partition decisions through a deterministic seeded scheduler or proxy while preserving a separate mode that runs real local processes."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R701",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking using AsyncRead and AsyncWrite"
+            ]
+          },
+          "purpose": "Try it yourself. Write an expected input script for the receiver. It should see 2, 2, 1. Drop the reverse reply only and repeat. Keep the scripted adapter separate from a run with three actual processes on loopback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fault-controlled transport adapter** — Expose message deliver, drop, delay, duplicate, reorder and asymmetric partition decisions through a deterministic seeded scheduler or proxy while preserving a separate mode that runs real local processes."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R750",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "First partition question, competing leaders"
+            ]
+          },
+          "purpose": "Start here. Give A one uncommitted extra entry. Isolate A, then let B and C elect B in a later term and agree on a different command in that slot. Mark the first command as unconfirmed. Only the pair can report strong success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minority refusal, stale leader and conflicting suffix schedules** — Inject a 2+1 partition, leader isolation, old-term AppendEntries, delayed acknowledgments and conflicting uncommitted suffixes. Independently predict durable vote/log/commit states and refuse minority strong success; verify no two different commands can become committed at one index under declared fault assumptions."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Term confusion, delayed RPC replies"
+            ]
+          },
+          "purpose": "Try it yourself. Deliver a stale success after A has learned the new term. Reject the old result as evidence for the new round. On healing, compare predecessor terms and repair only the uncommitted suffix. Save the durable rows before and after.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minority refusal, stale leader and conflicting suffix schedules** — Inject a 2+1 partition, leader isolation, old-term AppendEntries, delayed acknowledgments and conflicting uncommitted suffixes. Independently predict durable vote/log/commit states and refuse minority strong success; verify no two different commands can become committed at one index under declared fault assumptions."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R755",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with client retries, change of leader"
+            ]
+          },
+          "purpose": "Start here. Start at 4. A and B persist S7 in A’s current term. A sees the majority, commits and applies it. Drop the reply. Mark the client outcome unknown. Stop A and let B win with C. Establish commitment in B’s term and apply the required prefix.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lost reply, retry and dedup replay** — Commit an increment, suppress its reply, change leaders and retry with the same client-session sequence; verify one logical effect and explicitly unknown client outcome before a successful later response."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R749",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Duplicate detection"
+            ]
+          },
+          "purpose": "Try it yourself. Retry S7 unchanged through B. Require one effect and the recorded 5. Repeat with a different payload under S7 and require a conflict. A genuinely new S8 increment should advance to 6. Count attempts and effects separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Lost reply, retry and dedup replay** — Commit an increment, suppress its reply, change leaders and retry with the same client-session sequence; verify one logical effect and explicitly unknown client outcome before a successful later response."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.2 I/O Error Testing and 3.4 Compound failure tests"
+            ]
+          },
+          "purpose": "Start here. Choose one named stop per run. Begin with a vote sync, then a follower append, successful sync, commitment, application and response. Predict the observable reply and required durable fields before stopping an owned process or simulating a failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Crash recovery at durable cut points** — Stop and restart voters/leaders after term/vote sync, log append, follower sync, commit/apply and reply boundaries, comparing recovered state with independent expected or allowed histories."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Processing the Ready State, persisted messages and application progress"
+            ]
+          },
+          "purpose": "Try it yourself. Interrupt the restart itself before application finishes. Compare the next clean reopen with an independently computed prefix and result table. Record which stages were simulated. A process exit cannot stand in for a power cut.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Crash recovery at durable cut points** — Stop and restart voters/leaders after term/vote sync, log append, follower sync, commit/apply and reply boundaries, comparing recovered state with independent expected or allowed histories."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R751",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shrinking Basics, first failing input and smaller case"
+            ]
+          },
+          "purpose": "Start here. Treat a schedule as an ordered list. Remove one event and replay from a clean fixture. Keep the shorter list only if it remains feasible and violates the same rule. Preserve dependencies such as sending a message before delivering it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Partition recovery, counterexample shrinking and proof limits** — Restore an asymmetric link or lost leader and inspect leader-correct catch-up and committed-prefix convergence under conditional fairness. Shrink a failing deterministic seed to a minimal state/event trace and label shared-host/proxy scheduling assumptions; finite successful seeds do not prove all asynchronous executions."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R744",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network Manipulation, repair and release"
+            ]
+          },
+          "purpose": "Try it yourself. Restore the missing direction, allow timely heartbeats and deliver the messages needed for catch-up. Check committed prefixes once the follower applies them. Record the event limit. Hitting it leaves progress unresolved and cannot establish a universal failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Partition recovery, counterexample shrinking and proof limits** — Restore an asymmetric link or lost leader and inspect leader-correct catch-up and committed-prefix convergence under conditional fairness. Shrink a failing deterministic seed to a minimal state/event trace and label shared-host/proxy scheduling assumptions; finite successful seeds do not prove all asynchronous executions."
+          },
+          "outcomeIds": [
+            "SYS6-O11"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R741",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sequential Specifications through Linearizability Checking"
+            ]
+          },
+          "purpose": "Start here. Build a second map that records both values and operation results. Give the checker invocation and completion events from a common harness. Enumerate valid orders and optional pending completions within a small bound. Report exhaustion separately from a completed search with no legal order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent history and state checker** — Compare observed client-operation intervals with a separately implemented sequential map plus dedup semantics and a bounded linearizability search; inspect log/term invariants in addition to final key-value equality."
+          },
+          "outcomeIds": [
+            "SYS6-O12"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        },
+        {
+          "resource": "R740",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Process order in the opening definition"
+            ]
+          },
+          "purpose": "Try it yourself. Test one client’s ordered reads of 1 then 0 after a single change from 0 to 1. Even with an overlapping write this fails. Check election votes and conflicting log entries separately. A legal client trace alone cannot establish internal safety.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Independent history and state checker** — Compare observed client-operation intervals with a separately implemented sequential map plus dedup semantics and a bounded linearizability search; inspect log/term invariants in addition to final key-value equality."
+          },
+          "outcomeIds": [
+            "SYS6-O12"
+          ],
+          "assessmentIds": [
+            "SYS6-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Replication Cost, Availability Limits and Operational Evidence",
+      "coverage": "partial",
+      "gap": "Use the invented times for arithmetic practice only. Keep refusals and unknown replies in the data.",
+      "resources": [
+        {
+          "resource": "R760",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding performance, disk and network constraints"
+            ]
+          },
+          "purpose": "Start here. Draw a practice timeline in milliseconds. Client transit and queueing take 2. The leader then syncs locally in 4 while the first durable follower round trip takes 6. If those paths overlap fully and application plus reply take 3 more, the total is 2 plus 6 plus 3, or 11.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Cost of a durable majority commit** — Break response time into client transport, leader queue, local/follower sync, quorum receipt, apply and response. Show which components may overlap and which gate durable success."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R745",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Processing the Ready State, persistence dependencies"
+            ]
+          },
+          "purpose": "Try it yourself. Change the schedule so the leader finishes its sync before sending to a follower. The example becomes 2 plus 4 plus 6 plus 3, or 15 ms. Use your actual dependency order before interpreting a measurement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Cost of a durable majority commit** — Break response time into client transport, leader queue, local/follower sync, quorum receipt, apply and response. Show which components may overlap and which gate durable success."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals, latency and errors"
+            ]
+          },
+          "purpose": "Start here. Replay one operation list with both followers healthy, one slow, then neither reachable. Keep the same durability policy. Count attempted deliveries, unique requests, admissions, commits, applications and client outcomes separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Comparable healthy, degraded and unavailable workloads** — Run identical acknowledged-durability command streams in a healthy three-member cluster, one slowed follower with majority intact and a no-majority partition. Count offered/admitted/committed/applied, duplicate, unknown and refused operations separately so lost-quorum unavailability is not concealed by successful-only denominators."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Minor followers failure and Majority failure"
+            ]
+          },
+          "purpose": "Try it yourself. For ten unique requests suppose six return success, two are refused and two time out. The client success fraction is six of ten. If one timeout hid a commit and the other never ran, seven committed. Explain why retries should not enlarge the unique request count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Comparable healthy, degraded and unavailable workloads** — Run identical acknowledged-durability command streams in a healthy three-member cluster, one slowed follower with majority intact and a no-majority partition. Count offered/admitted/committed/applied, duplicate, unknown and refused operations separately so lost-quorum unavailability is not concealed by successful-only denominators."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R757",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "KV APIs, Linearizability"
+            ]
+          },
+          "purpose": "Start here. Compare one read of the same key from a local follower and through a current-term log command. Mark network, persistence and application work on the second path. State which view each result promises before comparing times.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Read and write asymmetry** — Compare safe log-barrier strong reads against clearly labeled stale reads using consistent client conditions, explaining the safety cost and which lease/ReadIndex optimizations are not implemented."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R743",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Part B, Get through the log"
+            ]
+          },
+          "purpose": "Try it yourself. Remove quorum after a successful strong read. A stale local read may still answer. Count the next strong read as unavailable if it cannot commit. Do not present the local response as a faster equivalent or assume a lease.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Read and write asymmetry** — Compare safe log-barrier strong reads against clearly labeled stale reads using consistent client conditions, explaining the safety cost and which lease/ReadIndex optimizations are not implemented."
+          },
+          "outcomeIds": [
+            "SYS6-O9"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R758",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is failure tolerance, rows for three to five members"
+            ]
+          },
+          "purpose": "Start here. Keep the executable service at three. On paper expand to five voters. Its threshold rises from two to three and its crash budget from one to two. Count peers the leader contacts separately from replies it needs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Replication factor and quorum arithmetic** — Reason with a three-node baseline and bounded thought models for N=5, tracking majority, failure budget, replication overhead and why independent physical failures cannot be demonstrated by loopback nodes."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R738",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Majority decisions"
+            ]
+          },
+          "purpose": "Try it yourself. For a single 40-byte entry sent once to every follower, compare 80 bytes for two followers with 160 for four. Exclude headers, replies and retries explicitly. Five processes on one host would still share its power supply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Replication factor and quorum arithmetic** — Reason with a three-node baseline and bounded thought models for N=5, tracking majority, failure budget, replication overhead and why independent physical failures cannot be demonstrated by loopback nodes."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R764",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Warmup and Measurement"
+            ]
+          },
+          "purpose": "Start here. Keep five invented trial durations of 10, 11, 12, 14 and 18 ms. The median is 12 and the range spans 8. A trial can contain many requests. Report the number of trials and the number of individual latencies separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Repeated measurement, shared-host confounders and honest claims** — Retain at least five raw trial values per comparable configuration with center/spread, units, sample counts, CPU/disk/toolchain/OS and shared-host interference. Distinguish model-proven safety, observed process-level service and untested independent-power or cross-region availability; never derive an SLA from one laptop."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R760",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding performance, throughput and latency"
+            ]
+          },
+          "purpose": "Try it yourself. Record CPU, kernel, storage, build, placement and background activity for both workloads. Repeat with a deliberately slower follower. What shares the same disk? Local contention limits any claim about independent sites.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Repeated measurement, shared-host confounders and honest claims** — Retain at least five raw trial values per comparable configuration with center/spread, units, sample counts, CPU/disk/toolchain/OS and shared-host interference. Distinguish model-proven safety, observed process-level service and untested independent-power or cross-region availability; never derive an SLA from one laptop."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R759",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Leader failure through Network partition"
+            ]
+          },
+          "purpose": "Start here. Write a recovery checklist for a private fixture. Confirm membership, inspect the last durable term and known commit, then restore controlled links. Wait for a legitimate election and matching committed state before resuming strong requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Failure operations and safe recovery runbook** — Document leader/no-quorum responses, node restart, log inspection, disk-full quarantine, partition healing and fixture cleanup with commands that cannot touch a live external service."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triage and Examine, logging"
+            ]
+          },
+          "purpose": "Try it yourself. Use synthetic IDs to distinguish a delayed heartbeat from a disk error. Keep damaged storage quarantined, stop only the processes launched for the run and verify the private directory before cleanup. Retain the seed and redacted evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Failure operations and safe recovery runbook** — Document leader/no-quorum responses, node restart, log inspection, disk-full quarantine, partition healing and fixture cleanup with commands that cannot touch a live external service."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Integrated Replicated Service and Unfamiliar Failure Defense",
+      "coverage": "partial",
+      "gap": "Use the course for project reuse in 10.2 and 10.3 and the unfamiliar failure in 10.5.",
+      "resources": [
+        {
+          "resource": "R704",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cargo.toml vs Cargo.lock, dependency resolution example"
+            ]
+          },
+          "purpose": "Start here. Build a handoff for the same three-process project. Record toolchain and locked dependencies, the launch order, private paths and resource caps. Pair every promised behavior with a test and every unsupported mode with a visible refusal or limit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One guarantee matrix and reproducible three-node handoff** — Publish fixed-member non-Byzantine crash-recovery scope, durable term/log state, majority-write rule, per-read quorum barrier, dedup/session retention and optional snapshot/install omissions. Provide exact Rust/Cargo/lockfile commands, three independent storage paths, bounded fixture inputs and safe cleanup for the **same AS3 implementation**, not another cluster."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R735",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hold on, what is consensus"
+            ]
+          },
+          "purpose": "Try it yourself. Ask a reader to follow one committed command from the handoff. Can they identify the voting members, the durable evidence and the exact applied result? Add any missing link. Keep shared-host limitations visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One guarantee matrix and reproducible three-node handoff** — Publish fixed-member non-Byzantine crash-recovery scope, durable term/log state, majority-write rule, per-read quorum barrier, dedup/session retention and optional snapshot/install omissions. Provide exact Rust/Cargo/lockfile commands, three independent storage paths, bounded fixture inputs and safe cleanup for the **same AS3 implementation**, not another cluster."
+          },
+          "outcomeIds": [
+            "SYS6-O14"
+          ],
+          "assessmentIds": [
+            "SYS6-AS3"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "Start here. Publish one raw row per run. Include workload, mode, offered operations, outcomes and timing units. Add the shared-host conditions, fault schedule and checker limits. Keep actual observations separate from predictions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Publish benchmark and limitation record** — Supply raw steady/degraded trials, accepted/committed/unknown counts, safe redacted traces, model-search bounds and the limitations of sharing one kernel, physical disk and local network."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        },
+        {
+          "resource": "R763",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Median definition"
+            ]
+          },
+          "purpose": "Try it yourself. Pick one claimed difference between healthy and degraded conditions. Recompute both medians from raw trials and check the refusals and unknown outcomes. Withdraw the comparison if one configuration quietly weakened the guarantee.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Publish benchmark and limitation record** — Supply raw steady/degraded trials, accepted/committed/unknown counts, safe redacted traces, model-search bounds and the limitations of sharing one kernel, physical disk and local network."
+          },
+          "outcomeIds": [
+            "SYS6-O13"
+          ],
+          "assessmentIds": [
+            "SYS6-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

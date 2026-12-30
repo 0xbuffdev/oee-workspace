@@ -1,0 +1,15 @@
+{
+  "id": "R755",
+  "kind": "article",
+  "title": "Eli Bendersky, Implementing Raft, Part 5, Exactly-once delivery",
+  "access": {
+    "mode": "free",
+    "url": "https://eli.thegreenplace.net/2024/implementing-raft-part-5-exactly-once-delivery/",
+    "notes": "Use the lost-reply story before the implementation. Keep effects local to the replicated map."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Shows why retrying an append can change the answer twice.",
+    "checkedOn": "2026-12-30"
+  }
+}

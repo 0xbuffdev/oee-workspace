@@ -15,8 +15,13 @@ RELEASE = "2026.12.1"
 
 
 def decisions(path):
+    in_decisions = False
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("| ") and line[2:3].isdigit():
+        if line.startswith("| Lesson | Topic | Decision |"):
+            in_decisions = True
+        elif not line.startswith("|"):
+            in_decisions = False
+        elif in_decisions and not line.startswith("| ---"):
             yield [field.strip() for field in line.strip("|").split("|")]
 
 

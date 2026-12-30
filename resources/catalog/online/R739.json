@@ -1,0 +1,15 @@
+{
+  "id": "R739",
+  "kind": "documentation",
+  "title": "Jepsen, Linearizability",
+  "access": {
+    "mode": "free",
+    "url": "https://jepsen.io/consistency/models/linearizable",
+    "notes": "Use the single-object opening example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Explains the constraint imposed by completed operations in real time.",
+    "checkedOn": "2026-12-30"
+  }
+}

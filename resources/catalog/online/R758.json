@@ -1,0 +1,15 @@
+{
+  "id": "R758",
+  "kind": "documentation",
+  "title": "etcd 3.6, Frequently asked questions",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/faq/",
+    "notes": "Read the majority table. Skip operational commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Lists cluster sizes, voting thresholds and failure budgets.",
+    "checkedOn": "2026-12-30"
+  }
+}

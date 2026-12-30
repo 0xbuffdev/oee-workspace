@@ -1,0 +1,15 @@
+{
+  "id": "R760",
+  "kind": "documentation",
+  "title": "etcd 3.6, Performance",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/op-guide/performance/",
+    "notes": "Use the latency explanation before the benchmarks. Skip shell commands."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Identifies network, disk and batching contributions to response time.",
+    "checkedOn": "2026-12-30"
+  }
+}

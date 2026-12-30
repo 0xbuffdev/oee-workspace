@@ -1,0 +1,15 @@
+{
+  "id": "R757",
+  "kind": "documentation",
+  "title": "etcd 3.6, API guarantees",
+  "access": {
+    "mode": "free",
+    "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+    "notes": "Use the definitions for comparison only. No etcd service required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Compares consistency choices and their visibility costs.",
+    "checkedOn": "2026-12-30"
+  }
+}

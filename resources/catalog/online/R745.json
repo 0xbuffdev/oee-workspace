@@ -1,0 +1,15 @@
+{
+  "id": "R745",
+  "kind": "documentation",
+  "title": "Rust raft 0.7.0, node integration",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.rs/raft/0.7.0/raft/",
+    "notes": "Trace the selected functions only. No third-party Raft implementation is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Distinguishes proposing, persisting, sending dependent messages and applying.",
+    "checkedOn": "2026-12-30"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R741",
+  "kind": "article",
+  "title": "Anish Athalye, Testing Distributed Systems for Linearizability",
+  "access": {
+    "mode": "free",
+    "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
+    "notes": "Read the register histories and text explanations. No checker installation needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Walks through legal orders and independent sequential specifications.",
+    "checkedOn": "2026-12-30"
+  }
+}
