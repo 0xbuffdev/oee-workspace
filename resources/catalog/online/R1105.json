@@ -1,0 +1,15 @@
+{
+  "id": "R1105",
+  "kind": "documentation",
+  "title": "Node.js 24, Modules: Packages",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/packages.html",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Package entry points” and “package.json and file extensions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

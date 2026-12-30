@@ -1,0 +1,15 @@
+{
+  "id": "R1102",
+  "kind": "documentation",
+  "title": "MDN, ReferenceError: can't access lexical declaration 'X' before initialization",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_access_lexical_declaration_before_init",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Invalid cases” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

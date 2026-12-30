@@ -1,0 +1,15 @@
+{
+  "id": "R1066",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Data Structures: Objects and Arrays",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/04_data.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Mutability” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

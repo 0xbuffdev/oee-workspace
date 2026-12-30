@@ -1,0 +1,15 @@
+{
+  "id": "R1072",
+  "kind": "documentation",
+  "title": "MDN, Inheritance and the prototype chain",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Inheriting properties” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

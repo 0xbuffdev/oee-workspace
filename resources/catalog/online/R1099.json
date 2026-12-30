@@ -1,0 +1,15 @@
+{
+  "id": "R1099",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Modules",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/10_modules.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “ES modules” and “Circular dependencies” and “Module design” and “Modular programs” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1121",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Promise API",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/promise-api",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Promise.all” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

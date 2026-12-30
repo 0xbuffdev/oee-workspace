@@ -1,0 +1,15 @@
+{
+  "id": "R1023",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Program Structure",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/02_program_structure.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The console.log function” and “while and do loops” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

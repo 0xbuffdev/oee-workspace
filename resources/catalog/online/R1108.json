@@ -1,0 +1,15 @@
+{
+  "id": "R1108",
+  "kind": "documentation",
+  "title": "npm CLI 11, package.json",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+    "notes": "Use the npm 11 documentation. Inspect the scripts on paper and skip package downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “scripts” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1094",
+  "kind": "documentation",
+  "title": "MDN, Object.assign()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

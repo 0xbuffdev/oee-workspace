@@ -1,0 +1,15 @@
+{
+  "id": "R1101",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Modules, introduction",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/modules-intro",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Always “use strict”” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

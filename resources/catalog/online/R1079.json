@@ -1,0 +1,15 @@
+{
+  "id": "R1079",
+  "kind": "documentation",
+  "title": "MDN, Array",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Iterative methods” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

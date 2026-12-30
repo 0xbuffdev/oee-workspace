@@ -1,0 +1,15 @@
+{
+  "id": "R1107",
+  "kind": "documentation",
+  "title": "Node.js Releases",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/en/about/previous-releases",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Looking for the latest release of a version branch?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

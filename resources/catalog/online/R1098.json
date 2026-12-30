@@ -1,0 +1,15 @@
+{
+  "id": "R1098",
+  "kind": "documentation",
+  "title": "Semantic Versioning 2.0.0",
+  "access": {
+    "mode": "free",
+    "url": "https://semver.org/",
+    "notes": "Use the text only. No account, publication or external report is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Summary” and “Semantic Versioning Specification (SemVer)” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

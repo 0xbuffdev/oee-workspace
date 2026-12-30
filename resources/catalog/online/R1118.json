@@ -1,0 +1,15 @@
+{
+  "id": "R1118",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Async/await",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/async-await",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Async functions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

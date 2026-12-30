@@ -1,0 +1,3725 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "ff4de4fcdabd8722fd422749dd641dc6db8ab78d55a58613f52a105a5d74eba3",
+    "specification": "v0.2.0",
+    "course": "APP18",
+    "path": "curriculum/APP/APP18.md"
+  },
+  "notes": "Optional APP18 readings for #102. Run small ES modules locally using Node.js and synthetic records. Lesson 12.5 uses the course alone.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "ECMAScript, Hosts and First Language Experiments",
+      "coverage": "partial",
+      "gap": "Start from SEF10. Use a supported Node.js release, a plain editor and disposable .mjs files. Run them in your terminal.",
+      "resources": [
+        {
+          "resource": "R1022",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The node command"
+            ]
+          },
+          "purpose": "Start here. Use a maintained Node release such as 24.x. In a terminal run node --version. Record the result. Read only the first file example. The .mjs ending tells Node to treat your file as an ES module.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**JavaScript's Place and First Local Program** — From prior SEF programming, inspect a short ES module with a supported local Node runtime; place JavaScript's browser origins and present-day uses in context while explaining why APP18 is neither browser DOM nor backend engineering."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1023",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The console.log function"
+            ]
+          },
+          "purpose": "See it work. In an empty folder save console.log(2 + 3) as count.mjs. From that folder run node count.mjs. The expression gives 5 and the host prints it. Keep this file for short experiments.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**JavaScript's Place and First Local Program** — From prior SEF programming, inspect a short ES module with a supported local Node runtime; place JavaScript's browser origins and present-day uses in context while explaining why APP18 is neither browser DOM nor backend engineering."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1024",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is JavaScript?"
+            ]
+          },
+          "purpose": "Try it yourself. Replace 2 with 12, save and run the file again. Check for 15. JavaScript first ran in browsers. Which program found and executed your file here? Stop before the browser examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**JavaScript's Place and First Local Program** — From prior SEF programming, inspect a short ES module with a supported local Node runtime; place JavaScript's browser origins and present-day uses in context while explaining why APP18 is neither browser DOM nor backend engineering."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1025",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The engine and the host"
+            ]
+          },
+          "purpose": "Start here. Read the first comparison. Separate the language rules for addition from the engine that executes them and the host that supplies access to your machine.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Language, Engine and Host Boundaries** — Classify syntax, ECMAScript semantics, engine execution and Node-provided process/filesystem/timer interfaces; contrast a portable expression with a host-only API using actual or supplied evidence."
+          },
+          "outcomeIds": [
+            "APP18-O1"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.version"
+            ]
+          },
+          "purpose": "Try it yourself. Print process.version beside 2 + 3. Compare the version with your terminal result. Which value could a different JavaScript host calculate without providing process?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Language, Engine and Host Boundaries** — Classify syntax, ECMAScript semantics, engine execution and Node-provided process/filesystem/timer interfaces; contrast a portable expression with a host-only API using actual or supplied evidence."
+          },
+          "outcomeIds": [
+            "APP18-O1"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1027",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Automatic type conversion"
+            ]
+          },
+          "purpose": "Start here. Translate a Python sum of two counts. Predict 2 + 3 and \"2\" + 3 in JavaScript before logging them. Track the type of each result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**From Python Reasoning to JavaScript Semantics** — Translate a bounded, already-understood SEF computation; predict effects of nullish values, truthiness, equality, object aliasing and function binding before running examples rather than relearning general programming from zero."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1028",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Boolean Conversion"
+            ]
+          },
+          "purpose": "See it work. In Python an empty list is falsy. In JavaScript Boolean([]) gives true. A check on the array itself can therefore miss an empty batch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**From Python Reasoning to JavaScript Semantics** — Translate a bounded, already-understood SEF computation; predict effects of nullish values, truthiness, equality, object aliasing and function binding before running examples rather than relearning general programming from zero."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1029",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Comparing objects"
+            ]
+          },
+          "purpose": "Try it yourself. Set const a = [] and const b = a on separate lines. Compare a === b with a === []. Push one count through b. Inspect a.length to check which names share an array.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**From Python Reasoning to JavaScript Semantics** — Translate a bounded, already-understood SEF computation; predict effects of nullish values, truthiness, equality, object aliasing and function binding before running examples rather than relearning general programming from zero."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1030",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of error"
+            ]
+          },
+          "purpose": "Start here. Read the error categories only. Put a log of \"start\" before a second log with a missing closing parenthesis. Predict whether either message appears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Diagnostics and Reproduction** — Distinguish parse-time syntax errors from executed failures using a stack trace; record runtime/command and minimal fabricated inputs without installing remote packages or exposing secrets."
+          },
+          "outcomeIds": [
+            "APP18-O1"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1031",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "--check"
+            ]
+          },
+          "purpose": "See it work. Run node --check count.mjs. The syntax check fails before execution. Restore the parenthesis and use an undeclared name inside the second log. The check now passes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Diagnostics and Reproduction** — Distinguish parse-time syntax errors from executed failures using a stack trace; record runtime/command and minimal fabricated inputs without installing remote packages or exposing secrets."
+          },
+          "outcomeIds": [
+            "APP18-O1"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1032",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "error.stack"
+            ]
+          },
+          "purpose": "Try it yourself. Run the file normally. Look for start before the ReferenceError. Find the first frame in your file and fix that name. Record the command and line number without sharing personal paths.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Diagnostics and Reproduction** — Distinguish parse-time syntax errors from executed failures using a stack trace; record runtime/command and minimal fabricated inputs without installing remote packages or exposing secrets."
+          },
+          "outcomeIds": [
+            "APP18-O1"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Values, Equality, Precision and Text",
+      "coverage": "partial",
+      "gap": "Predict both the type and the value. Keep digit strings intact when they identify records.",
+      "resources": [
+        {
+          "resource": "R1033",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Number"
+            ]
+          },
+          "purpose": "Start here. Read through the typeof example. Make a table of primitive values. Include undefined, null, a symbol and 2n. Skip browser prompts and use console.log.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Primitive Values and Bindings** — Distinguish undefined, null, Boolean, Number, BigInt, String and Symbol; inspect typeof's historical null behavior, let/const rebinding and mutation without treating typeof as complete validation."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1034",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "typeof null"
+            ]
+          },
+          "purpose": "See it work. The result for null is the string \"object\". Compare the value directly with null before treating anything as a record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Primitive Values and Bindings** — Distinguish undefined, null, Boolean, Number, BigInt, String and Symbol; inspect typeof's historical null behavior, let/const rebinding and mutation without treating typeof as complete validation."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1035",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "const in objects and arrays"
+            ]
+          },
+          "purpose": "Try it yourself. Declare a constant array and append one value. In a separate run try assigning a new array to the same name. Which action fails? Repeat with let to isolate rebinding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Primitive Values and Bindings** — Distinguish undefined, null, Boolean, Number, BigInt, String and Symbol; inspect typeof's historical null behavior, let/const rebinding and mutation without treating typeof as complete validation."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1036",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Strict equality using ==="
+            ]
+          },
+          "purpose": "Start here. Compare 0 with \"0\" using === and then ==. Read the loose equality example next. Write down which comparison converts an operand.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Equality, Truthiness and Missing Data** — Predict strict/abstract equality, falsy cases, optional chaining and nullish coalescing; explain where 0, false and empty text are legitimate rather than missing."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1037",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Assigning a default value to a variable"
+            ]
+          },
+          "purpose": "See it work. For an optional count, 0 ?? 7 keeps zero while null ?? 7 chooses seven. A truthiness test would replace a legitimate zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Equality, Truthiness and Missing Data** — Predict strict/abstract equality, falsy cases, optional chaining and nullish coalescing; explain where 0, false and empty text are legitimate rather than missing."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1038",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Combining with the nullish coalescing operator"
+            ]
+          },
+          "purpose": "Try it yourself. Try row?.count ?? 7 with a missing row, an empty object and counts of 0, false and empty text. Record what survives. Which surviving values still need type checks?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Equality, Truthiness and Missing Data** — Predict strict/abstract equality, falsy cases, optional chaining and nullish coalescing; explain where 0, false and empty text are legitimate rather than missing."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1039",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Imprecise calculations"
+            ]
+          },
+          "purpose": "Start here. Compare 0.1 + 0.2 with 0.3. For whole cents try 10 + 20. Explain which representation avoids this fraction error and where a safe integer check is still necessary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Numeric Representation and Correctness** — Investigate binary floating-point precision, NaN, infinities, signed zero, safe-integer bounds and BigInt compatibility; choose explicit constraints instead of silently rounding identifiers or money."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1040",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integer range for Number"
+            ]
+          },
+          "purpose": "See it work. Add one and then two to Number.MAX_SAFE_INTEGER in separate expressions. The results compare equal. The original integers would be different, so two identifiers can collapse into one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Numeric Representation and Correctness** — Investigate binary floating-point precision, NaN, infinities, signed zero, safe-integer bounds and BigInt compatibility; choose explicit constraints instead of silently rounding identifiers or money."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1041",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Operators"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with 9007199254740991n, 1n and 2n. Try adding a Number to a BigInt separately. Check for a TypeError and explain why converting an already rounded Number cannot recover the digits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Numeric Representation and Correctness** — Investigate binary floating-point precision, NaN, infinities, signed zero, safe-integer bounds and BigInt compatibility; choose explicit constraints instead of silently rounding identifiers or money."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1042",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "UTF-16 characters, Unicode code points, and grapheme clusters"
+            ]
+          },
+          "purpose": "Start here. Read the three ways to count text. Predict the length of \"🚲\" and the length of a letter e followed by a combining acute accent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Text, UTF-16 and User-Visible Characters** — Compare UTF-16 code units, Unicode code points and grapheme clusters; show how naive string length/indexing can misinterpret user-visible text."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1043",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Strings with length not equal to the number of characters"
+            ]
+          },
+          "purpose": "See it work. The bicycle takes two UTF-16 units. Spreading the string into an array produces one code point. The decomposed accented e occupies two code points but looks like one letter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Text, UTF-16 and User-Visible Characters** — Compare UTF-16 code units, Unicode code points and grapheme clusters; show how naive string length/indexing can misinterpret user-visible text."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1044",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic usage and difference from String.prototype.split()"
+            ]
+          },
+          "purpose": "Try it yourself. Use granularity \"grapheme\" with Intl.Segmenter and spread the result of segment(text) before counting. Compare both examples with text.length. Record your runtime if segmentation differs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Text, UTF-16 and User-Visible Characters** — Compare UTF-16 code units, Unicode code points and grapheme clusters; show how naive string length/indexing can misinterpret user-visible text."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1028",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Numeric Conversion"
+            ]
+          },
+          "purpose": "Start here. Work through the conversion table. Compare Number(\"\") with Number(\"2x\"). Decide whether an empty field should ever count as zero before converting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Parsing and Conversion Boundaries** — Contrast explicit parsing and range checks with implicit numeric/string conversions, relational comparisons and accidental concatenation on realistic malformed input."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1039",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "parseInt and parseFloat"
+            ]
+          },
+          "purpose": "See it work. Compare parseInt(\"12kg\", 10) with Number(\"12kg\"). Mark which accepts only a prefix. Check \"12\" and a whitespace-only string as well.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Parsing and Conversion Boundaries** — Contrast explicit parsing and range checks with implicit numeric/string conversions, relational comparisons and accidental concatenation on realistic malformed input."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1045",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Difference between Number.isFinite() and global isFinite()"
+            ]
+          },
+          "purpose": "Try it yourself. Try Number.isFinite on 0, \"0\", NaN and Infinity. For whole counts also require a safe integer in your allowed range. Check that a blank string cannot slip through as zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Parsing and Conversion Boundaries** — Contrast explicit parsing and range checks with implicit numeric/string conversions, relational comparisons and accidental concatenation on realistic malformed input."
+          },
+          "outcomeIds": [
+            "APP18-O2"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1046",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Design a counterexample for an importer that turns every identifier into a Number. Start with two adjacent digit strings near the safe limit and predict whether they stay distinct.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Value-Model Investigation** — Given unseen value fixtures, predict, run, explain and repair at least one precision, coercion or Unicode defect; use version-specific host functionality only when disclosed."
+          },
+          "outcomeIds": [
+            "APP18-O2",
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1047",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Object.is()"
+            ]
+          },
+          "purpose": "Try it yourself. Preserve identifiers as text and rerun the pair. For numeric fields separately compare NaN with itself and compare 0 with -0 using Object.is and ===. Which differences matter to your contract?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Value-Model Investigation** — Given unseen value fixtures, predict, run, explain and repair at least one precision, coercion or Unicode defect; use version-specific host functionality only when disclosed."
+          },
+          "outcomeIds": [
+            "APP18-O2",
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Control Flow, Abstraction and Functional Reasoning",
+      "coverage": "partial",
+      "gap": "Start with a loop you can trace. Compare returned values, side effects and boundary cases.",
+      "resources": [
+        {
+          "resource": "R1048",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "if...else statement"
+            ]
+          },
+          "purpose": "Start here. Write the cases for an empty batch, a usable batch and an invalid count before translating them into branches. Check the invalid case first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Decisions and Unexpected Cases** — Use if, conditional expressions and switch with intentional fall-through and a published invalid-case policy; connect branches to acceptance criteria instead of syntax memorization."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1049",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Breaking and fall-through"
+            ]
+          },
+          "purpose": "Try it yourself. Give two accepted labels the same result using adjacent case labels. Add a distinct default for unknown labels. Temporarily omit a break and trace which second branch runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Decisions and Unexpected Cases** — Use if, conditional expressions and switch with intentional fall-through and a published invalid-case policy; connect branches to acceptance criteria instead of syntax memorization."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1023",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "while and do loops"
+            ]
+          },
+          "purpose": "Start here. Start a total at zero. After each iteration it should equal the sum of the counts already visited. Mark what advances the loop toward its end.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Iteration and Termination** — Choose bounded for, while and for-of loops; state termination/loop invariants and diagnose off-by-one behavior."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1050",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iterating over an Array"
+            ]
+          },
+          "purpose": "Try it yourself. Sum the counts in [2, 0, 3] by value, then by index. Check 5, repeat with one item and no items, and explain why the array length itself is never a valid last index.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Iteration and Termination** — Choose bounded for, while and for-of loops; state termination/loop invariants and diagnose off-by-one behavior."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1051",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Defining a function"
+            ]
+          },
+          "purpose": "Start here. Read the first function and its call. Make a function that returns twice a count. Compare the returned value with what you see when it only prints the answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functions, Parameters and Result Contracts** — Use declarations, expressions and arrow functions with explicit returns, defaults, rest/destructured parameters as justified; test empty and invalid inputs."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1052",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passing undefined vs. other falsy values"
+            ]
+          },
+          "purpose": "See it work. Give the parameter a default of 1. An omitted argument and explicit undefined take that default. Zero and null both reach the function unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functions, Parameters and Result Contracts** — Use declarations, expressions and arrow functions with explicit returns, defaults, rest/destructured parameters as justified; test empty and invalid inputs."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1053",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Function body"
+            ]
+          },
+          "purpose": "Try it yourself. Rewrite the function as an arrow with braces. Omit return once, then restore it. Check a zero input and decide how to reject null before arithmetic can turn it into zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functions, Parameters and Result Contracts** — Use declarations, expressions and arrow functions with explicit returns, defaults, rest/destructured parameters as justified; test empty and invalid inputs."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1054",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Higher-order functions"
+            ]
+          },
+          "purpose": "Start here. Read the function argument example. Follow the filtering and mapping sections with [0, 2, 3]. Keep positive counts, then double each one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Higher-Order Transformations** — Pass functions as values; compare map/filter/reduce with a clear loop on the same dataset and defend behavior/readability rather than fashionable chaining."
+          },
+          "outcomeIds": [
+            "APP18-O3",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1055",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How reduce() works with an initial value"
+            ]
+          },
+          "purpose": "See it work. Starting at zero, adding 4 gives 4 and adding 6 gives 10. With no items the initial zero becomes the result. Without an initial value an empty reduction throws.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Higher-Order Transformations** — Pass functions as values; compare map/filter/reduce with a clear loop on the same dataset and defend behavior/readability rather than fashionable chaining."
+          },
+          "outcomeIds": [
+            "APP18-O3",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1056",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Array transformations"
+            ]
+          },
+          "purpose": "Try it yourself. Write one loop for the same calculation. Compare both versions on an empty array and an all-zero array. Check the original array and count the intermediate arrays you allocated.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Higher-Order Transformations** — Pass functions as values; compare map/filter/reduce with a clear loop on the same dataset and defend behavior/readability rather than fashionable chaining."
+          },
+          "outcomeIds": [
+            "APP18-O3",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1057",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Two ways of thinking"
+            ]
+          },
+          "purpose": "Start here. Follow the two power functions only. For a small positive exponent mark the argument that shrinks and circle the call that returns without another call.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Recursion, Stack Depth and Alternatives** — Trace a recursive base case and failure boundary; select iteration when input depth or stack limits make recursion unsuitable."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1051",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The call stack"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the waiting calls for a depth of three. Rewrite the calculation as a loop and compare results. Explain why unbounded depth is risky without deliberately exhausting the stack.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Recursion, Stack Depth and Alternatives** — Trace a recursive base case and failure boundary; select iteration when input depth or stack limits make recursion unsuitable."
+          },
+          "outcomeIds": [
+            "APP18-O3"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1051",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functions and side effects"
+            ]
+          },
+          "purpose": "Start here. Split a total that prints its answer into a function returning the number and one line that prints it. Keep reading input and checking the time outside the calculation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Decomposition and Pure Computation** — Separate deterministic domain transformations from logging, input and time; refactor an existing routine and check its unchanged behavior on a new case."
+          },
+          "outcomeIds": [
+            "APP18-O3",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1058",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testable"
+            ]
+          },
+          "purpose": "Try it yourself. Call the calculation twice with the same array. Check that both results match and the original array is unchanged. Give one reason this test alone cannot prove purity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Decomposition and Pure Computation** — Separate deterministic domain transformations from logging, input and time; refactor an existing routine and check its unchanged behavior on a new case."
+          },
+          "outcomeIds": [
+            "APP18-O3",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Scope, Closures and Function Receivers",
+      "coverage": "partial",
+      "gap": "Run examples as ES modules so the rules for detached methods stay consistent.",
+      "resources": [
+        {
+          "resource": "R1051",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Bindings and scopes"
+            ]
+          },
+          "purpose": "Start here. Trace a name declared outside a block and another with the same spelling inside it. Draw the nearest enclosing declaration for each use.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Lexical Binding and Initialization** — Trace block/function/module scope, shadowing and lexical declaration initialization, including the temporal dead zone and historical var behavior in a controlled example."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1059",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TDZ combined with lexical scoping"
+            ]
+          },
+          "purpose": "See it work. An inner let shadows the outer binding from the start of its block. Reading it before initialization throws even when the outer variable already has a value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Lexical Binding and Initialization** — Trace block/function/module scope, shadowing and lexical declaration initialization, including the temporal dead zone and historical var behavior in a controlled example."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1060",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Variable hoisting"
+            ]
+          },
+          "purpose": "Try it yourself. Move the inner read after initialization. Compare with a separate function that logs a var before assignment. Identify the run that prints undefined and explain why.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Lexical Binding and Initialization** — Trace block/function/module scope, shadowing and lexical declaration initialization, including the temporal dead zone and historical var behavior in a controlled example."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1051",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Closure"
+            ]
+          },
+          "purpose": "Start here. Follow the returned function. Mark the binding it can still read after the outer call has finished. Make two counters by calling the factory twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Closures and Captured State** — Explain capturing bindings rather than value snapshots; build independent closures and reproduce a shared-state or loop-capture bug with observable feedback."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1061",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Closure"
+            ]
+          },
+          "purpose": "See it work. Call the first counter twice and the second once. With a start of zero and an increment before return, expect 1, 2, 1. Each factory call supplies its own binding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Closures and Captured State** — Explain capturing bindings rather than value snapshots; build independent closures and reproduce a shared-state or loop-capture bug with observable feedback."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1061",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating closures in loops: A common mistake"
+            ]
+          },
+          "purpose": "Try it yourself. Ignore the page controls. Store three functions returning a loop index and call them after the loop ends. Compare var with let. For indices 0 through 2, expect 3, 3, 3 with var and 0, 1, 2 with let.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Closures and Captured State** — Explain capturing bindings rather than value snapshots; build independent closures and reproduce a shared-state or loop-capture bug with observable feedback."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1062",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "“this” in methods"
+            ]
+          },
+          "purpose": "Start here. Read through the unbound method example. Use an ordinary method reading this.count on a record whose count is 2. Call it first through the record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Function Calls and this Binding** — Contrast method receiver binding, detached calls, call/apply/bind and arrow lexical this; predict a receiver failure before inspecting actual output."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1063",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Losing “this”"
+            ]
+          },
+          "purpose": "See it work. Save the method alone and call it inside an ES module. The detached call has no receiver. Reading count from undefined throws before you can print 2.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Function Calls and this Binding** — Contrast method receiver binding, detached calls, call/apply/bind and arrow lexical this; predict a receiver failure before inspecting actual output."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1064",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating a bound function"
+            ]
+          },
+          "purpose": "Try it yourself. Bind the function to the original record and call it again. Compare with call on a second record. Explain why an arrow capturing the surrounding this would change the experiment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Function Calls and this Binding** — Contrast method receiver binding, detached calls, call/apply/bind and arrow lexical this; predict a receiver failure before inspecting actual output."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1065",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passing arguments"
+            ]
+          },
+          "purpose": "Start here. Trace the parameter and caller as separate bindings. Draw both pointing at one record at the start of a call.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**References, Parameters and Mutation** — Trace object identity, passed reference values and alias-visible mutation; avoid the incorrect claim that JavaScript arguments are passed by reference."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1066",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mutability"
+            ]
+          },
+          "purpose": "Try it yourself. Change the count through the parameter, then reassign the parameter to a fresh record. Inspect the caller after each operation. Which change is visible, and what value did the function receive?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**References, Parameters and Mutation** — Trace object identity, passed reference values and alias-visible mutation; avoid the incorrect claim that JavaScript arguments are passed by reference."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging"
+            ]
+          },
+          "purpose": "Start here. Take the detached call from 4.3. Predict whether the receiver or the count itself is missing. State what observation would disprove your guess.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Trace-Driven Scope Repair** — Use breakpoints or stacks to identify a closure/receiver/alias error, distinguish observation from speculation, and verify a minimal correction with independent tests."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        },
+        {
+          "resource": "R1032",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "error.stack"
+            ]
+          },
+          "purpose": "Try it yourself. Read the first application frame. Inspect this immediately before the property read, then bind the method. Test with two independent receivers so a hard-coded return cannot pass.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Trace-Driven Scope Repair** — Use breakpoints or stacks to identify a closure/receiver/alias error, distinguish observation from speculation, and verify a minimal correction with independent tests."
+          },
+          "outcomeIds": [
+            "APP18-O4"
+          ],
+          "assessmentIds": [
+            "APP18-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Objects, Prototypes, Copies and Classes",
+      "coverage": "partial",
+      "gap": "Use plain synthetic records. Draw each shared object before testing a copy.",
+      "resources": [
+        {
+          "resource": "R1068",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Accessing properties"
+            ]
+          },
+          "purpose": "Start here. Build a record with a computed key. Read its count using brackets and by destructuring. Repeat with a record that has no such property.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Object Properties and Absence** — Use literals, computed keys, destructuring and property lookup; distinguish absent own keys from inherited or present-with-undefined values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1069",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Object.hasOwn() to test for a property's existence"
+            ]
+          },
+          "purpose": "See it work. A missing count and an own count set to undefined can both read as undefined. Object.hasOwn(row, \"count\") distinguishes them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Object Properties and Absence** — Use literals, computed keys, destructuring and property lookup; distinguish absent own keys from inherited or present-with-undefined values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1069",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Direct vs. inherited properties"
+            ]
+          },
+          "purpose": "Try it yourself. Create a record that inherits a count. Compare property access with the own-key check. Decide which records may contribute to a total.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Object Properties and Absence** — Use literals, computed keys, destructuring and property lookup; distinguish absent own keys from inherited or present-with-undefined values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1070",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nested cloning"
+            ]
+          },
+          "purpose": "Start here. Put one quantity inside a nested detail object. Draw the outer and inner identities before making a copy with object spread.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity, Mutation and Copy Semantics** — Compare aliases, object spread/shallow copying and a justified independent structured copy; detect nested-reference surprises using before/after observations."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1071",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Copying and merging objects"
+            ]
+          },
+          "purpose": "See it work. The spread produces a fresh outer object. Increasing copy.detail.count still changes the original nested count because both outer records point at the same detail.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity, Mutation and Copy Semantics** — Compare aliases, object spread/shallow copying and a justified independent structured copy; detect nested-reference surprises using before/after observations."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1070",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "structuredClone"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with structuredClone on this plain data. Check outer and inner identity and the original count. Limit the conclusion to these cloneable fields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity, Mutation and Copy Semantics** — Compare aliases, object spread/shallow copying and a justified independent structured copy; detect nested-reference surprises using before/after observations."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1072",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inheriting properties"
+            ]
+          },
+          "purpose": "Start here. Trace a missing field up one prototype. Give the child its own value and locate the earlier value again after deleting that field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prototype Lookup and Enumerability** — Trace own/inherited properties with Object.hasOwn, Object.keys and prototype chains; explain why enumeration and inherited mutable fields affect correct data handling."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1073",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Traversing object properties"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the keys returned by Object.keys and by a for-in loop for a record with an inherited enumerable label. Check the difference and repeat with an own non-enumerable label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prototype Lookup and Enumerability** — Trace own/inherited properties with Object.hasOwn, Object.keys and prototype chains; explain why enumeration and inherited mutable fields affect correct data handling."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1074",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Classes"
+            ]
+          },
+          "purpose": "Start here. Read the constructor and method example. Build two counters. Compare their own fields and check whether the two instances share the same method function.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Classes and Delegation** — Explain class constructor/method/private-field mechanics as syntax over prototype-based behavior; compare a small class with composition without insisting on OOP for every task."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1075",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Private fields"
+            ]
+          },
+          "purpose": "Try it yourself. Make the count private and expose one increment method. Compare with the closure from 4.2. Which public operations can a caller use in either version?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Classes and Delegation** — Explain class constructor/method/private-field mechanics as syntax over prototype-based behavior; compare a small class with composition without insisting on OOP for every task."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1076",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Getters and setters"
+            ]
+          },
+          "purpose": "Start here. Add a getter that increments a separate read counter before returning a value. Predict the counter after two property reads.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Descriptors, Accessors and Trust** — Observe getter/setter side effects and property descriptors where they change iteration or data access; demonstrate that parsed data and inherited keys cannot be trusted without safe boundary rules."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1077",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Object.getOwnPropertyDescriptor()"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect the getter descriptor without invoking the getter. Compare its enumerable flag with Object.keys and the read counter. Explain why blindly reading a supplied object can run code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Descriptors, Accessors and Trust** — Observe getter/setter side effects and property descriptors where they change iteration or data access; demonstrate that parsed data and inherited keys cannot be trusted without safe boundary rules."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Collections, Iteration and Data Transformation",
+      "coverage": "partial",
+      "gap": "Choose a duplicate policy and preserve input order where the contract requires it.",
+      "resources": [
+        {
+          "resource": "R1056",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sparse arrays"
+            ]
+          },
+          "purpose": "Start here. Compare [1, , 3] with [1, undefined, 3]. Both have length three. Use Object.hasOwn at index 1 before predicting how many times a callback runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arrays and Mutation Invariants** — Distinguish holes from explicit undefined elements, correct indexing and accumulation, and the effect of changing an array during traversal."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1078",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using map() on sparse arrays"
+            ]
+          },
+          "purpose": "See it work. Trace map on both arrays. The hole skips a callback and stays a hole. Explicit undefined reaches the callback. Compare with the values produced by for-of.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arrays and Mutation Invariants** — Distinguish holes from explicit undefined elements, correct indexing and accumulation, and the effect of changing an array during traversal."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1079",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iterative methods"
+            ]
+          },
+          "purpose": "Try it yourself. Append one element during the first map callback on a disposable array. Compare the final input length with the callback count. Rewrite the transformation without mutating its input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Arrays and Mutation Invariants** — Distinguish holes from explicit undefined elements, correct indexing and accumulation, and the effect of changing an array during traversal."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1080",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "sort(fn)"
+            ]
+          },
+          "purpose": "Start here. Predict the default sort of [2, 10, 2]. Compare with a numeric comparator returning the first value minus the second. Inspect the original array after each run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Ordering, Search and Sorting** — Compare default string sort with explicit comparators, in-place versus copy-producing operations and deterministic handling of equal/duplicate values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1081",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sort stability"
+            ]
+          },
+          "purpose": "See it work. Label the two equal counts A and B. Sort by count alone and follow their original relative order. Decide whether a separate tie-break rule is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Ordering, Search and Sorting** — Compare default string sort with explicit comparators, in-place versus copy-producing operations and deterministic handling of equal/duplicate values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1082",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sorting an array"
+            ]
+          },
+          "purpose": "Try it yourself. Sort a fresh input with toSorted and locate the first 2. Check both the result and original order. Include a search for an absent count and handle the missing position.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Ordering, Search and Sorting** — Compare default string sort with explicit comparators, in-place versus copy-producing operations and deterministic handling of equal/duplicate values."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1083",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Map"
+            ]
+          },
+          "purpose": "Start here. Give one record a count in a Map. Try to retrieve it with a newly constructed record containing identical fields. Compare with using the same record again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Maps, Sets and Key Identity** — Choose arrays, plain records, Map or Set by required equality, iteration and uniqueness semantics; validate a surprising key-identity case."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1084",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Key and value equality of Map and Set"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the size of a Set containing two NaN values, two different objects and both signs of zero. Check for four entries and explain each pair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Maps, Sets and Key Identity** — Choose arrays, plain records, Map or Set by required equality, iteration and uniqueness semantics; validate a surprising key-identity case."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1085",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Generator functions"
+            ]
+          },
+          "purpose": "Start here. Trace the first two next calls in the example. Mark where execution pauses and when the iterator first reports that it is done.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Iterables and Lazy Production** — Explain iterable/iterator protocols using for-of and a simple supplied generator; use lazy production only where its memory or sequencing effect matters."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1050",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iterating over a generator"
+            ]
+          },
+          "purpose": "Try it yourself. Yield three labels and log each just before yielding. Break after the first label. Check which log lines never appear. Compare with constructing all three values in an array first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Iterables and Lazy Production** — Explain iterable/iterator protocols using for-of and a simple supplied generator; use lazy production only where its memory or sequencing effect matters."
+          },
+          "outcomeIds": [
+            "APP18-O5"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1086",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JSON.stringify"
+            ]
+          },
+          "purpose": "Start here. Read the serialization example and the list of skipped values. Predict what survives when a record contains undefined and a nested array contains the same value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**JSON Representation and Limits** — Explain parsing/serialization of structured records, including malformed JSON, unsupported values, cycles, surprising null/missing behavior and date/number representation constraints."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1087",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. The record loses that property. The array keeps the position as null. A date usually becomes text, and a circular reference can make serialization fail.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**JSON Representation and Limits** — Explain parsing/serialization of structured records, including malformed JSON, unsupported values, cycles, surprising null/missing behavior and date/number representation constraints."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1088",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Illegal JSON"
+            ]
+          },
+          "purpose": "Try it yourself. Round-trip a small valid record. Add a trailing comma to the input text and catch the parse error. Check the resulting types after a successful parse before trusting a count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**JSON Representation and Limits** — Explain parsing/serialization of structured records, including malformed JSON, unsupported values, cycles, surprising null/missing behavior and date/number representation constraints."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1089",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating a regular expression"
+            ]
+          },
+          "purpose": "Start here. Read the literal syntax. For a two-letter uppercase route code, first require a string of length two and then test it against /^[A-Z]{2}$/. Use JSON.parse for the surrounding record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Parsing and Aggregation** — Use a safe bounded regular expression only for suitable text and structured parsing for structured data; implement filtering/grouping or aggregation with a published deterministic result and boundary tests."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1090",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iterating Map with for...of"
+            ]
+          },
+          "purpose": "Try it yourself. Group counts by valid code in first-seen order. Try AB twice with 0 and 3, then CD with 2. Expect AB 3 followed by CD 2. Check an invalid label separately before counting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Parsing and Aggregation** — Use a safe bounded regular expression only for suitable text and structured parsing for structured data; implement filtering/grouping or aggregation with a published deterministic result and boundary tests."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Trust Boundaries, Runtime Contracts and Failures",
+      "coverage": "partial",
+      "gap": "Use local JSON data only. Never run data as code or put private inputs into a diagnostic.",
+      "resources": [
+        {
+          "resource": "R1091",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Properties"
+            ]
+          },
+          "purpose": "Start here. Read the object examples and compare with Required Properties. Sketch a record with just code and count. Listing allowed fields alone does not make them mandatory. No schema library is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Untrusted Data to Valid Domain State** — Design shape, allowed-key, type, range and relationship checks; distinguish absent, null, invalid and out-of-range values before trusting a parsed record."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1092",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Array.isArray()"
+            ]
+          },
+          "purpose": "See it work. An array passes a simple object type test. So does null. Reject null, arrays and other non-record values before looking at keys.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Untrusted Data to Valid Domain State** — Design shape, allowed-key, type, range and relationship checks; distinguish absent, null, invalid and out-of-range values before trusting a parsed record."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1093",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Range"
+            ]
+          },
+          "purpose": "Try it yourself. Choose a maximum count. Try zero, a missing count, null, one above the limit and a numeric string. State which rule rejects each bad case and test one relationship between fields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Untrusted Data to Valid Domain State** — Design shape, allowed-key, type, range and relationship checks; distinguish absent, null, invalid and out-of-range values before trusting a parsed record."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1091",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Additional Properties"
+            ]
+          },
+          "purpose": "Start here. Read the closed object example. Accept only the expected own keys in parsed records. Reject extra keys before copying any fields into application state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Prototype and Dynamic-Execution Hazards** — Show that JSON parsing alone does not cause prototype mutation, but unsafe merging/assignment can; protect domain keys with explicit allowlists or appropriate data structures, and reject eval or executable input."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1094",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. Parsing JSON produces data. A later general assignment can invoke a setter on its target. Build a fresh record from checked fields instead and keep user labels as data in a Map.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Prototype and Dynamic-Execution Hazards** — Show that JSON parsing alone does not cause prototype mutation, but unsafe merging/assignment can; protect domain keys with explicit allowlists or appropriate data structures, and reject eval or executable input."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1069",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Direct vs. inherited properties"
+            ]
+          },
+          "purpose": "Try it yourself. Try an inherited count and an unexpected note key. Verify both are rejected and a prior valid record is unchanged. Keep note text inert and never evaluate it as code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Prototype and Dynamic-Execution Hazards** — Show that JSON parsing alone does not cause prototype mutation, but unsafe merging/assignment can; protect domain keys with explicit allowlists or appropriate data structures, and reject eval or executable input."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Selective catching"
+            ]
+          },
+          "purpose": "Start here. Compare a malformed document with a coding mistake in the reader. Catch the error you can explain and let an unexpected fault reach the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Error Classification and Diagnostic Context** — Use throw, try/catch/finally and error causes to separate malformed input, recoverable domain failure and programming defects; redact sensitive details from public diagnostics."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1095",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rethrowing an error with a cause"
+            ]
+          },
+          "purpose": "See it work. Keep the original parse error as the cause when adding a row number. Show only a stable category and row number to the caller. Leave raw input and stack paths out of public messages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Error Classification and Diagnostic Context** — Use throw, try/catch/finally and error causes to separate malformed input, recoverable domain failure and programming defects; redact sensitive details from public diagnostics."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1096",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "try…catch…finally"
+            ]
+          },
+          "purpose": "Try it yourself. Trigger a malformed row, then a valid one. Count cleanup calls on both paths. Check that returning from finally would hide an earlier error before you remove that return.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Error Classification and Diagnostic Context** — Use throw, try/catch/finally and error causes to separate malformed input, recoverable domain failure and programming defects; redact sensitive details from public diagnostics."
+          },
+          "outcomeIds": [
+            "APP18-O6"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Error propagation"
+            ]
+          },
+          "purpose": "Start here. Follow the unwinding example. Suppose row two fails after row one changed a running total. Which changes have already happened when the caller catches the error?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Partial Batch Policy and Atomic Results** — Choose reject-all, collected errors or declared partial success for a data operation; test which valid state survives a failed member and avoid unsupported transactional claims."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1078",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using map to reformat objects in an array"
+            ]
+          },
+          "purpose": "See it work. For a small reject-all batch, validate into temporary records with no external writes. Publish only after every row passes. An exception stops the transformation but cannot undo earlier side effects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Partial Batch Policy and Atomic Results** — Choose reject-all, collected errors or declared partial success for a data operation; test which valid state survives a failed member and avoid unsupported transactional claims."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual"
+            ]
+          },
+          "purpose": "Try it yourself. Put a bad row first, middle and last. Compare prior state before and after every attempt. Specify which results would survive instead if the contract allowed partial success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Partial Batch Policy and Atomic Results** — Choose reject-all, collected errors or declared partial success for a data operation; test which valid state survives a failed member and avoid unsupported transactional claims."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1098",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Summary"
+            ]
+          },
+          "purpose": "Start here. Identify what current callers rely on before revising the accepted fields. Contrast adding an optional field with making it mandatory. Stop before the formal grammar.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Contract-Preserving Revision** — Modify an input contract or implementation and verify existing successful and invalid cases, documenting any intentional incompatible change rather than swallowing exceptions."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing"
+            ]
+          },
+          "purpose": "Try it yourself. Add one allowed optional label. Rerun an old valid row, a row with the label, a malformed label and a still-unknown key. Which outputs and error categories should remain unchanged?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Contract-Preserving Revision** — Modify an input contract or implementation and verify existing successful and invalid cases, documenting any intentional incompatible change rather than swallowing exceptions."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "ES Modules, Interfaces and Cohesive Design",
+      "coverage": "partial",
+      "gap": "Keep every file local and include the extension in relative Node imports.",
+      "resources": [
+        {
+          "resource": "R1099",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ES modules"
+            ]
+          },
+          "purpose": "Start here. Read the first export and import pair. In state.mjs export a let binding called count and a function that increments it. Import both in run.mjs using ./state.mjs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**ES Modules and Live Bindings** — Build an export/import pair, explain strict semantics and module scope, and trace why an imported live binding is not an assignable local variable."
+          },
+          "outcomeIds": [
+            "APP18-O7"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1100",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Imported values can only be modified by the exporter"
+            ]
+          },
+          "purpose": "See it work. Print count before and after calling the exported function. With an initial zero the caller sees 0 then 1. The import follows the exporting module’s binding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**ES Modules and Live Bindings** — Build an export/import pair, explain strict semantics and module scope, and trace why an imported live binding is not an assignable local variable."
+          },
+          "outcomeIds": [
+            "APP18-O7"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1101",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Always “use strict”"
+            ]
+          },
+          "purpose": "Try it yourself. Try assigning directly to the imported count in a separate run. Check the error, remove the assignment and verify that the exported function still works. Skip browser setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**ES Modules and Live Bindings** — Build an export/import pair, explain strict semantics and module scope, and trace why an imported live binding is not an assignable local variable."
+          },
+          "outcomeIds": [
+            "APP18-O7"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1102",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Invalid cases"
+            ]
+          },
+          "purpose": "Start here. Find the two-module example. Draw arrows for imports, then mark the first read of a binding whose initializer has not run. Keep both local file extensions explicit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Module Graphs and Initialization** — Inspect module evaluation and one cyclic dependency/early-access failure; remove an unnecessary cycle while preserving the public result."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1099",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Circular dependencies"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch the cycle on paper. Move the shared value into a third file with no imports. Run the revised pair from the same entry point and check the value. Explain why the early read mattered.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Module Graphs and Initialization** — Inspect module evaluation and one cyclic dependency/early-access failure; remove an unnecessary cycle while preserving the public result."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1099",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module design"
+            ]
+          },
+          "purpose": "Start here. Draw a boundary around the count calculation. Give it data as an argument and return the result. Identify the one file that should read a local fixture and print the answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Public Interfaces and Side-Effect Ownership** — Choose minimal cohesive exports, place validation/domain logic behind a predictable API and isolate host-dependent I/O so consumers and tests can run independently."
+          },
+          "outcomeIds": [
+            "APP18-O7"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1103",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Importing a module for its side effects"
+            ]
+          },
+          "purpose": "Try it yourself. Import the calculation from an empty test module. Watch for unexpected output or file reads. Move those actions to the command entry point and repeat from a folder without the fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Public Interfaces and Side-Effect Ownership** — Choose minimal cohesive exports, place validation/domain logic behind a predictable API and isolate host-dependent I/O so consumers and tests can run independently."
+          },
+          "outcomeIds": [
+            "APP18-O7"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1104",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mandatory file extensions"
+            ]
+          },
+          "purpose": "Start here. Compare a relative import ending in .mjs with the same path missing its extension. Run both on your recorded Node version. Separate the host’s resolution rule from the import syntax.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resolution and CommonJS Boundaries** — Investigate Node ESM relative paths, package exports and a limited CommonJS interoperability case; distinguish runtime resolution from ECMAScript-defined module semantics."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1105",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Package entry points"
+            ]
+          },
+          "purpose": "See it work. A package can expose a public entry while keeping other files outside its declared package paths. Compare that decision with resolving a relative file beside the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resolution and CommonJS Boundaries** — Investigate Node ESM relative paths, package exports and a limited CommonJS interoperability case; distinguish runtime resolution from ECMAScript-defined module semantics."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1104",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Interoperability with CommonJS"
+            ]
+          },
+          "purpose": "Try it yourself. Set module.exports to a number in sample.cjs. Import the default from ./sample.cjs in run.mjs and print it. Limit your conclusion to this case. Named export detection has separate rules.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Resolution and CommonJS Boundaries** — Investigate Node ESM relative paths, package exports and a limited CommonJS interoperability case; distinguish runtime resolution from ECMAScript-defined module semantics."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1099",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modular programs"
+            ]
+          },
+          "purpose": "Start here. Identify which lines of a local program validate rows, compute totals or talk to Node. Record one public call and its result before moving any code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Modular Refactor and Contract Tests** — Split one bounded monolithic program into domain, validation and host-adapter modules; compare observable behavior and consumer tests before and after, with a deliberate misuse case."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1106",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Export before declarations"
+            ]
+          },
+          "purpose": "Try it yourself. Split those jobs into files and retain the same outward function. Run the original success case and one malformed call through the public import. Check the error category as well as the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Modular Refactor and Contract Tests** — Split one bounded monolithic program into domain, validation and host-adapter modules; compare observable behavior and consumer tests before and after, with a deliberate misuse case."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Node Project Tooling and Offline Reproduction",
+      "coverage": "partial",
+      "gap": "Read every script before running it. Use built-ins only for practice. No registry or package install is needed after setup.",
+      "resources": [
+        {
+          "resource": "R1107",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Looking for the latest release of a version branch?"
+            ]
+          },
+          "purpose": "Start here. Check the status of your installed major version and record node --version and npm --version. Use a maintained release. The practice examples were checked on Node 24.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Supported Runtime and Package Manifest** — Choose and document a maintained Node baseline, ESM package identity, entry points and safe scripts; distinguish Node-host APIs from ECMAScript semantics."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1105",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "package.json and file extensions"
+            ]
+          },
+          "purpose": "See it work. A package with type set to module treats local .js files as ES modules. Files ending in .mjs already signal that choice. Read only the extension cases.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Supported Runtime and Package Manifest** — Choose and document a maintained Node baseline, ESM package identity, entry points and safe scripts; distinguish Node-host APIs from ECMAScript semantics."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1108",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "scripts"
+            ]
+          },
+          "purpose": "Try it yourself. Write a private package.json with a test script that runs node --test. Read the script before running it. Compare npm test with the direct command on the same local test file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Supported Runtime and Package Manifest** — Choose and document a maintained Node baseline, ESM package identity, entry points and safe scripts; distinguish Node-host APIs from ECMAScript semantics."
+          },
+          "outcomeIds": [
+            "APP18-O1",
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1022",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Versions"
+            ]
+          },
+          "purpose": "Start here. Read the version range example without installing anything. Mark the versions a range allows and decide which features the built-in Node libraries already supply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dependency and Lockfile Decisions** — Explain zero-dependency built-in facilities versus reviewed local dependencies, version ranges, resolved lockfile behavior and the limits of offline reproducibility."
+          },
+          "outcomeIds": [
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1109",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. A manifest can allow several versions. A lock records a specific dependency tree. A missing archive can still prevent an offline installation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dependency and Lockfile Decisions** — Explain zero-dependency built-in facilities versus reviewed local dependencies, version ranges, resolved lockfile behavior and the limits of offline reproducibility."
+          },
+          "outcomeIds": [
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1109",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "packages"
+            ]
+          },
+          "purpose": "Try it yourself. On paper list what would have to be present to reconstruct a local dependency. Compare with a project using built-ins only. Explain why the latter needs no registry step to run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dependency and Lockfile Decisions** — Explain zero-dependency built-in facilities versus reviewed local dependencies, version ranges, resolved lockfile behavior and the limits of offline reproducibility."
+          },
+          "outcomeIds": [
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1110",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pre & Post Scripts"
+            ]
+          },
+          "purpose": "Start here. Inspect a fictional manifest on paper. Trace pretest, test and posttest in order. Read the install lifecycle before trusting a dependency. Leave unfamiliar hooks unexecuted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Install-Script and Configuration Safety** — Inspect scripts/dependency provenance, synthetic configuration and environment variables; recognize untrusted installation hooks, avoid real secrets and do not require network on assessed execution."
+          },
+          "outcomeIds": [
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1111",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How to read environment variables from Node.js"
+            ]
+          },
+          "purpose": "Try it yourself. Read only the opening property lookup. Simulate a setting with a plain object holding the text \"0\". Check the missing case separately. Never print your environment or use a real secret.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Install-Script and Configuration Safety** — Inspect scripts/dependency provenance, synthetic configuration and environment variables; recognize untrusted installation hooks, avoid real secrets and do not require network on assessed execution."
+          },
+          "outcomeIds": [
+            "APP18-O9"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test runner"
+            ]
+          },
+          "purpose": "Start here. Read the first synchronous test example. Create a local file named count.test.mjs. Use node:test with node:assert/strict for a small sum. Run node --test from that folder and identify the test by name.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CLI Execution and Local Tests** — Run an ordinary-user Node module with a defined fixture and built-in test/assertion tools; compare documented exit behavior and command failure modes."
+          },
+          "outcomeIds": [
+            "APP18-O9",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Strict assertion mode"
+            ]
+          },
+          "purpose": "See it work. Deliberately assert that 2 + 3 equals 4 once. The failure shows both the expected result and the actual 5. Confirm your arithmetic before correcting the expectation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CLI Execution and Local Tests** — Run an ordinary-user Node module with a defined fixture and built-in test/assertion tools; compare documented exit behavior and command failure modes."
+          },
+          "outcomeIds": [
+            "APP18-O9",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.exitCode"
+            ]
+          },
+          "purpose": "Try it yourself. Run the failing and corrected test separately. Check the exit status immediately after each command using your shell. Compare a failed assertion with a missing entry file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CLI Execution and Local Tests** — Run an ordinary-user Node module with a defined fixture and built-in test/assertion tools; compare documented exit behavior and command failure modes."
+          },
+          "outcomeIds": [
+            "APP18-O9",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1113",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Copy just your reviewed source, manifest, local data and tests to a fresh folder. Inspect the scripts there. Run npm --offline test without installing packages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent Clean-State Reproduction** — Recreate setup, scripts and tests from a fresh local copy, record versions and diagnostic evidence, and identify an intentionally missing export or configuration defect."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O9",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1103",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Named imports"
+            ]
+          },
+          "purpose": "Try it yourself. Change one imported name to an absent export and save the diagnostic. Restore the public name. Have another reader follow the written commands and compare results without copying any old output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent Clean-State Reproduction** — Recreate setup, scripts and tests from a fresh local copy, record versions and diagnostic evidence, and identify an intentionally missing export or configuration defect."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O9",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Promises, Scheduling and Bounded Asynchrony",
+      "coverage": "partial",
+      "gap": "Use manually settled promises. Record what the language guarantees separately from what this Node version does.",
+      "resources": [
+        {
+          "resource": "R1025",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Stack and execution contexts"
+            ]
+          },
+          "purpose": "Start here. Trace a call that logs A, registers a promise reaction to log B and immediately logs C. Draw which frames still occupy the stack when the reaction is registered.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Call Stacks and Language versus Host Scheduling** — Predict synchronous execution and distinguish ECMAScript promise reaction jobs from browser/Node timer, I/O and task scheduling; avoid asserting universal event-loop phase ordering."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1114",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Microtasks queue"
+            ]
+          },
+          "purpose": "See it work. Even a fulfilled promise defers its reaction. The synchronous code prints A then C. Once that work finishes the reaction prints B.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Call Stacks and Language versus Host Scheduling** — Predict synchronous execution and distinguish ECMAScript promise reaction jobs from browser/Node timer, I/O and task scheduling; avoid asserting universal event-loop phase ordering."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1115",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Guarantees"
+            ]
+          },
+          "purpose": "Try it yourself. Add a host timer to a separate run. Record the order you see on your Node version. Underline the order guaranteed by the promise example and label the timer observation separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Call Stacks and Language versus Host Scheduling** — Predict synchronous execution and distinguish ECMAScript promise reaction jobs from browser/Node timer, I/O and task scheduling; avoid asserting universal event-loop phase ordering."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1116",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise States"
+            ]
+          },
+          "purpose": "Start here. Trace pending, fulfilled and rejected states. Predict the result of a handler that doubles 3 and returns the product to the next handler.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Promise Settlement and Chains** — Trace pending, fulfilled and rejected promise states, then/catch/finally and propagated results; investigate a returned-versus-forgotten promise bug."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1117",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Returning promises"
+            ]
+          },
+          "purpose": "See it work. A handler that starts work but returns nothing supplies undefined to the next step. Returning the inner promise lets the next step wait for its result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Promise Settlement and Chains** — Trace pending, fulfilled and rejected promise states, then/catch/finally and propagated results; investigate a returned-versus-forgotten promise bug."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1115",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Chaining"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce both versions with local resolved promises. Replace the inner result with a rejection in the returned version. Attach a catch and check that cleanup runs once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Promise Settlement and Chains** — Trace pending, fulfilled and rejected promise states, then/catch/finally and propagated results; investigate a returned-versus-forgotten promise bug."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1118",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Async functions"
+            ]
+          },
+          "purpose": "Start here. Read through the first await example. Return 3 from an async function. Inspect the call result and the awaited result separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Async and Await as Structured Promise Use** — Rewrite a chain with async/await while keeping errors and cleanup visible; explain that async functions yield promises rather than synchronous values."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1119",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rewriting a Promise chain with an async function"
+            ]
+          },
+          "purpose": "Try it yourself. Rewrite a two-step chain with await inside try and cleanup in finally. Compare the successful value and rejected path. Use local promises and leave network examples out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Async and Await as Structured Promise Use** — Rewrite a chain with async/await while keeping errors and cleanup visible; explain that async functions yield promises rather than synchronous values."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1119",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "await and concurrency"
+            ]
+          },
+          "purpose": "Start here. Sketch two local tasks. In one run start the second after the first settles. In another start both before awaiting their combined result. Mark the start and finish events separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sequential, Overlapping and CPU Work** — Compare repeated sequential awaits, controlled overlap and CPU parallelism; promises do not create threads or guarantee completion order."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1120",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blocking"
+            ]
+          },
+          "purpose": "Try it yourself. Insert a short synchronous calculation before the first await. Check which other statements must wait for it. Explain why overlapping promises alone cannot establish CPU parallelism.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sequential, Overlapping and CPU Work** — Compare repeated sequential awaits, controlled overlap and CPU parallelism; promises do not create threads or guarantee completion order."
+          },
+          "outcomeIds": [
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1121",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise.all"
+            ]
+          },
+          "purpose": "Start here. Compare the first two combinators. Create first and second with Promise.withResolvers(). Use each .promise in both lists. Attach both observers before settling either promise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Composition, Early Failure and Noncancellation** — Choose Promise.all or allSettled by policy, show that Promise.all rejects early without canceling outstanding work, and distinguish settled-result order from completion order."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1122",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise.all fail-fast behavior"
+            ]
+          },
+          "purpose": "See it work. Reject second while first stays pending. The combined promise rejects. The first job is still pending and can finish later. Catch the combined rejection before continuing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Composition, Early Failure and Noncancellation** — Choose Promise.all or allSettled by policy, show that Promise.all rejects early without canceling outstanding work, and distinguish settled-result order from completion order."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1123",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Promise.allSettled()"
+            ]
+          },
+          "purpose": "Try it yourself. Fulfil first after observing the rejection. Read the two status entries in input order. Compare with the recorded settlement order and check that the first result was retained.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Composition, Early Failure and Noncancellation** — Choose Promise.all or allSettled by policy, show that Promise.all rejects early without canceling outstanding work, and distinguish settled-result order from completion order."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1115",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cancellation"
+            ]
+          },
+          "purpose": "Start here. Read the cancellation paragraph. Identify the operation that owns the work. A promise can report its result without gaining the power to stop it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Cancellation, Timeouts and Ownership** — Demonstrate a supported host cancellation signal with a cooperative local fixture; distinguish a timer/race from actual operation cancellation and locate detailed Node I/O cancellation in APP21."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1124",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. Settle a deadline promise first. The race is over, yet the other task can still append a completion marker. Use a manually released task instead of a real delay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Cancellation, Timeouts and Ownership** — Demonstrate a supported host cancellation signal with a cooperative local fixture; distinguish a timer/race from actual operation cancellation and locate detailed Node I/O cancellation in APP21."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1125",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "abortSignal.throwIfAborted()"
+            ]
+          },
+          "purpose": "Try it yourself. Pass a fresh signal into a local task. Abort before releasing it and check the signal just before writing the marker. Compare the marker and cleanup with the uncancelled run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Cancellation, Timeouts and Ownership** — Demonstrate a supported host cancellation signal with a cooperative local fixture; distinguish a timer/race from actual operation cancellation and locate detailed Node I/O cancellation in APP21."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O8"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1116",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise.withResolvers"
+            ]
+          },
+          "purpose": "Start here. Create a pair of manually controlled promises. Give each a start and finish marker. Test by resolving or rejecting from the caller without waiting for a timer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Deterministic Failure and Scheduling Repair** — Use manually controlled deferred promises to expose swallowed rejections, lost cleanup and unbounded concurrent work; repair with a bounded in-flight policy and deterministic tests rather than sleeps."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1126",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rethrowing"
+            ]
+          },
+          "purpose": "See it work. A catch that returns normally turns the next step into a success. Rethrow an unexpected error after recording its category and verify the caller sees it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Deterministic Failure and Scheduling Repair** — Use manually controlled deferred promises to expose swallowed rejections, lost cleanup and unbounded concurrent work; repair with a bounded in-flight policy and deterministic tests rather than sleeps."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1115",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Composition"
+            ]
+          },
+          "purpose": "Try it yourself. Queue three jobs with two available slots. Hold the first two and check the third has not started. Release one and check that exactly one job starts. Repeat on rejection with your stated policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Deterministic Failure and Scheduling Repair** — Use manually controlled deferred promises to expose swallowed rejections, lost cleanup and unbounded concurrent work; repair with a bounded in-flight policy and deterministic tests rather than sleeps."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Testing, Debugging and Change Reasoning",
+      "coverage": "partial",
+      "gap": "Choose a failing counterexample before changing the implementation. Keep host-specific details in the reproduction notes.",
+      "resources": [
+        {
+          "resource": "R1127",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When and not to mock"
+            ]
+          },
+          "purpose": "Start here. Choose an ordinary exported calculation to test directly. Replace only a data reader with a function returning two known rows. Compare the result with the real local fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Behavioral Tests and Test Doubles** — Use built-in Node test/assertion facilities to inspect exported functions; choose test cases from required behavior, not source-line counts."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1128",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simple example"
+            ]
+          },
+          "purpose": "Try it yourself. Give each input and expected result a test name. Change the reader to throw and assert the agreed failure. Identify a file-handling behavior the substitute cannot exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Behavioral Tests and Test Doubles** — Use built-in Node test/assertion facilities to inspect exported functions; choose test cases from required behavior, not source-line counts."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing"
+            ]
+          },
+          "purpose": "Start here. Build a small test table for zero, absence, duplicates, malformed JSON and a combining character. For each write down the expected value or specific failure before running it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Boundary, Invalid and Invariant Evidence** — Design empty, missing, duplicate, Unicode, numeric, nested-copy and malformed cases and check what an invariant can actually establish."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a nested input with an independent copy after aggregation. Verify the sum of output counts equals the input total. Swap two route labels on paper to show what the sum alone misses.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Boundary, Invalid and Invariant Evidence** — Design empty, missing, duplicate, Unicode, numeric, nested-copy and malformed cases and check what an invariant can actually establish."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O6",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1129",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Give the test control of two results. Start both jobs and settle them backwards. Compare the observed output order with the declared policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Deterministic Async Verification** — Test fulfilled, rejected, out-of-order and abandoned work by controlled promise settlement without relying on arbitrary timing sleeps."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.rejects"
+            ]
+          },
+          "purpose": "Try it yourself. Await the rejection assertion itself. Release any remaining task and check its cleanup marker. Intentionally change the expected error type once to make sure the test fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Deterministic Async Verification** — Test fulfilled, rejected, out-of-order and abandoned work by controlled promise settlement without relying on arbitrary timing sleeps."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS3"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging"
+            ]
+          },
+          "purpose": "Start here. Predict the first line where a string count would change a sum into text. Save one failing example and state which value you expect to find there.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Debugger-Guided Root Cause Analysis** — Inspect stack traces and variables, form a falsifiable hypothesis, reproduce a seeded defect, repair it and retain failing-before/passing-after evidence."
+          },
+          "outcomeIds": [
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1130",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Interactive mode"
+            ]
+          },
+          "purpose": "See it work. In a disposable local file pause before addition using a debugger statement. Run node inspect count.mjs locally, continue to the pause and inspect the operands. Exit the debugger after the check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Debugger-Guided Root Cause Analysis** — Inspect stack traces and variables, form a falsifiable hypothesis, reproduce a seeded defect, repair it and retain failing-before/passing-after evidence."
+          },
+          "outcomeIds": [
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1130",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Stepping"
+            ]
+          },
+          "purpose": "Try it yourself. Step over the addition. Record the first unexpected type, correct the input check and rerun the exact test. Keep the original failure and the passing result together.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Debugger-Guided Root Cause Analysis** — Inspect stack traces and variables, form a falsifiable hypothesis, reproduce a seeded defect, repair it and retain failing-before/passing-after evidence."
+          },
+          "outcomeIds": [
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1131",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Performance"
+            ]
+          },
+          "purpose": "Start here. Compare checking each new label against a growing list with keeping a Set of seen labels. Describe the extra storage in terms of distinct labels. Read the average performance qualification carefully.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Complexity and Measurement Limits** — Use established SEF algorithmic reasoning to justify representative time/space costs; qualify noisy local measurements rather than claiming production benchmarks."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1132",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "performance.now()"
+            ]
+          },
+          "purpose": "Try it yourself. Measure repeated local runs with performance.now() around just the computation. Keep data generation and printing outside the interval. Compare two sizes and explain why a few timings cannot prove complexity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Complexity and Measurement Limits** — Use established SEF algorithmic reasoning to justify representative time/space costs; qualify noisy local measurements rather than claiming production benchmarks."
+          },
+          "outcomeIds": [
+            "APP18-O5",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS2"
+          ]
+        },
+        {
+          "resource": "R1098",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Semantic Versioning Specification (SemVer)"
+            ]
+          },
+          "purpose": "Start here. Read the rules for an established public API. Compare adding an optional parameter with changing the return shape. Write one old caller that would expose a breaking change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compatible Evolution** — Change a module contract for an unfamiliar bounded requirement; distinguish compatible changes from breaking ones and re-run the independently relevant regression cases."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        },
+        {
+          "resource": "R1128",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dynamically generating test cases"
+            ]
+          },
+          "purpose": "Try it yourself. Run the old case alongside a new requirement and one invalid input. Change only the expected behavior you deliberately revised. Document any caller that must now change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Compatible Evolution** — Change a module contract for an unfamiliar bounded requirement; distinguish compatible changes from breaking ones and re-run the independently relevant regression cases."
+          },
+          "outcomeIds": [
+            "APP18-O7",
+            "APP18-O10"
+          ],
+          "assessmentIds": [
+            "APP18-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "One Modular JavaScript Utility and Technical Defense",
+      "coverage": "partial",
+      "gap": "Work on a disposable example. Keep the unfamiliar change and the defense in 12.5 for your own utility.",
+      "resources": [
+        {
+          "resource": "R236",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "\"Show me how to show myself.\""
+            ]
+          },
+          "purpose": "Start here. Read the reproducibility example. Turn a vague complaint about incorrect totals into a tiny fictional input, a command and an expected result. Keep all private data out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Public Problem and Acceptance Contract** — Choose a bounded synthetic-record utility or equivalent; publish expected outputs, invalid/duplicate policies, resource limits and acceptance cases before altering code."
+          },
+          "outcomeIds": [
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing"
+            ]
+          },
+          "purpose": "Try it yourself. For a practice utility decide how to handle duplicate labels and an oversized batch. Write the smallest passing and failing examples for each rule before coding.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Public Problem and Acceptance Contract** — Choose a bounded synthetic-record utility or equivalent; publish expected outputs, invalid/duplicate policies, resource limits and acceptance cases before altering code."
+          },
+          "outcomeIds": [
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1099",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Module design"
+            ]
+          },
+          "purpose": "Start here. Trace one record from parsing to a public result. Name the module responsible for each check and identify a check that would be duplicated if placed in the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cohesive Modules and Verified Data Rules** — Integrate language-model corrections, validated transformations, objects and explicit error policies into the **same** evolving program assessed in APP18-AS1–AS4, referencing accepted evidence instead of rebuilding independent projects."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O7",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1091",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Required Properties"
+            ]
+          },
+          "purpose": "Try it yourself. Remove a required field from the practice record. Verify the calculation never receives that row. Restore it and reference the earlier test that still covers the valid path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cohesive Modules and Verified Data Rules** — Integrate language-model corrections, validated transformations, objects and explicit error policies into the **same** evolving program assessed in APP18-AS1–AS4, referencing accepted evidence instead of rebuilding independent projects."
+          },
+          "outcomeIds": [
+            "APP18-O6",
+            "APP18-O7",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1115",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Composition"
+            ]
+          },
+          "purpose": "Start here. Choose a small local asynchronous step for the practice utility. Declare the limit on active jobs, the result order and what happens to queued work on failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Controlled Asynchronous Work** — Add a small local, bounded asynchronous feature with defined order, rejection and cleanup behavior; explain language versus host guarantees."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1133",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using finally()"
+            ]
+          },
+          "purpose": "Try it yourself. Hold one operation open, reject another and settle the remaining one. Check each cleanup count and the public result. Compare with the prediction you recorded before running.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Controlled Asynchronous Work** — Add a small local, bounded asynchronous feature with defined order, rejection and cleanup behavior; explain language versus host guarantees."
+          },
+          "outcomeIds": [
+            "APP18-O8",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging"
+            ]
+          },
+          "purpose": "Start here. Practise on a disposable variant. Predict which check will fail when a repeated label arrives with a zero count. Keep the assessment change unfamiliar until review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Adversarial Change and Repair** — Take an unfamiliar bounded requirement or counterexample, predict effects, reproduce a failure, make a narrow correction and verify existing invariants."
+          },
+          "outcomeIds": [
+            "APP18-O10",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "\"Works for me. So what goes wrong?\""
+            ]
+          },
+          "purpose": "Try it yourself. Write the expected and actual results side by side. Narrow the failing input, fix one cause and rerun the original and neighbouring cases. Keep the command and runtime version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Adversarial Change and Repair** — Take an unfamiliar bounded requirement or counterexample, predict effects, reproduce a failure, make a narrow correction and verify existing invariants."
+          },
+          "outcomeIds": [
+            "APP18-O10",
+            "APP18-O11"
+          ],
+          "assessmentIds": [
+            "APP18-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

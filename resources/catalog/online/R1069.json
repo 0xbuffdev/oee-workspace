@@ -1,0 +1,15 @@
+{
+  "id": "R1069",
+  "kind": "documentation",
+  "title": "MDN, Object.hasOwn()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using Object.hasOwn() to test for a property's existence” and “Direct vs. inherited properties” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1022",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/20_node.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The node command” and “Versions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1050",
+  "kind": "documentation",
+  "title": "MDN, for...of",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Iterating over an Array” and “Iterating over a generator” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

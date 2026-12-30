@@ -1,0 +1,15 @@
+{
+  "id": "R1088",
+  "kind": "documentation",
+  "title": "MDN, JSON.parse()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Illegal JSON” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

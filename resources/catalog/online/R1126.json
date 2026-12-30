@@ -1,0 +1,15 @@
+{
+  "id": "R1126",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Error handling with promises",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/promise-error-handling",
+    "notes": "Use the free online chapter. Replace alert with console.log in local files and skip the browser demos."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rethrowing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

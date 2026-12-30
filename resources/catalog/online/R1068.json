@@ -1,0 +1,15 @@
+{
+  "id": "R1068",
+  "kind": "documentation",
+  "title": "MDN, Working with objects",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Accessing properties” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

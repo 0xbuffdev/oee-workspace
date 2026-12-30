@@ -1,0 +1,15 @@
+{
+  "id": "R1045",
+  "kind": "documentation",
+  "title": "MDN, Number.isFinite()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Difference between Number.isFinite() and global isFinite()” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

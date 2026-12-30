@@ -1,0 +1,15 @@
+{
+  "id": "R1061",
+  "kind": "documentation",
+  "title": "MDN, Closures",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Closure” and “Creating closures in loops: A common mistake” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

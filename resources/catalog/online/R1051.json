@@ -1,0 +1,15 @@
+{
+  "id": "R1051",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Functions",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/03_functions.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Defining a function” and “The call stack” and “Functions and side effects” and “Bindings and scopes” and “Closure” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

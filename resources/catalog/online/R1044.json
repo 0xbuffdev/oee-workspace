@@ -1,0 +1,15 @@
+{
+  "id": "R1044",
+  "kind": "documentation",
+  "title": "MDN, Intl.Segmenter",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter",
+    "notes": "Read the named section. Use local ES modules and console.log for output. Skip browser and network demonstrations."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Basic usage and difference from String.prototype.split()” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

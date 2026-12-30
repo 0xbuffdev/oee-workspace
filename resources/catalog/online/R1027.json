@@ -1,0 +1,15 @@
+{
+  "id": "R1027",
+  "kind": "book",
+  "title": "Eloquent JavaScript, Values, Types, and Operators",
+  "access": {
+    "mode": "free",
+    "url": "https://eloquentjavascript.net/01_values.html",
+    "notes": "Use the free online fourth edition. Work locally with your own data and skip the interactive editor."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Automatic type conversion” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
