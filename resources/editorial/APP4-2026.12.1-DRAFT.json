@@ -1,0 +1,3505 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "2cf67e0a23270626f554f2a7576ba493d916c14c79807a345c9d0d7d5e1e6d65",
+    "specification": "v0.2.0",
+    "course": "APP4",
+    "path": "curriculum/APP/APP4.md"
+  },
+  "notes": "Optional APP4 readings for #102. Use a private PostgreSQL lab and synthetic data. Lesson 12.5 uses the course alone.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Relational Purpose, Local SQL and Domain Questions",
+      "coverage": "partial",
+      "gap": "Start from SEF10. Use only a disposable PostgreSQL cluster and fictional data. No web service or driver is needed.",
+      "resources": [
+        {
+          "resource": "R1181",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Disadvantages of the file-based approach"
+            ]
+          },
+          "purpose": "Start here. Start with the repeated data in separate files. Imagine two tool desks recording the same drill under different names. Which desk can correct the name? Which facts about past loans must survive?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Relational Domain Purpose and Requirements** — Use a fictional lending or inventory problem to identify durable facts, derived/cache state, entity ownership, relevant data-access questions and preservation needs. Situate relational systems historically in one concrete authoring task, not a separate orientation lesson; record data assumptions and constraints."
+          },
+          "outcomeIds": [
+            "APP4-O1"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1182",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fundamental Concepts in the Relational Data Model"
+            ]
+          },
+          "purpose": "See it work. Read the opening on Codd and the first relation. Store one row per loan. From two loans with one return you can calculate the number still out. Storing another total gives you a second value to keep in sync.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Relational Domain Purpose and Requirements** — Use a fictional lending or inventory problem to identify durable facts, derived/cache state, entity ownership, relevant data-access questions and preservation needs. Situate relational systems historically in one concrete authoring task, not a separate orientation lesson; record data assumptions and constraints."
+          },
+          "outcomeIds": [
+            "APP4-O1"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1183",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Requirements Gathering"
+            ]
+          },
+          "purpose": "Try it yourself. Ask who can borrow a tool and which questions the desk must answer at closing. For each answer list the facts you need, who owns them and when to keep or discard them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Relational Domain Purpose and Requirements** — Use a fictional lending or inventory problem to identify durable facts, derived/cache state, entity ownership, relevant data-access questions and preservation needs. Situate relational systems historically in one concrete authoring task, not a separate orientation lesson; record data assumptions and constraints."
+          },
+          "outcomeIds": [
+            "APP4-O1"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1182",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Relation"
+            ]
+          },
+          "purpose": "Start here. Read through Domain. Translate one loan into a tuple and name the allowed values of each attribute. Write the statement a row asserts about a borrower and a tool.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relations, Tuples, Attributes, and Domains** — Relate mathematical sets and predicates to practical SQL tables, rows and columns; explain how SQL bags, NULLs and ordering differ from the idealized relational model."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1184",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2. Concepts"
+            ]
+          },
+          "purpose": "See it work. Compare the table example with a mathematical set. Predict whether a SQL query could show the same borrower twice and whether the first row is guaranteed to stay first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relations, Tuples, Attributes, and Domains** — Relate mathematical sets and predicates to practical SQL tables, rows and columns; explain how SQL bags, NULLs and ordering differ from the idealized relational model."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1185",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.3.3. DISTINCT"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch two different loans to one borrower. Predict the names returned with and without DISTINCT. Check after 1.3 using a column of names. What information did the shorter list lose?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Relations, Tuples, Attributes, and Domains** — Relate mathematical sets and predicates to practical SQL tables, rows and columns; explain how SQL bags, NULLs and ordering differ from the idealized relational model."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1186",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.2. Architectural Fundamentals"
+            ]
+          },
+          "purpose": "Start here. Follow one request from psql to a local server. Identify the database holding your tables and the session that owns a temporary table. Use a private practice cluster only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Database, Session and Safe Local Fixture** — Identify server, database, schema, connection and SQL client roles while setting up a disposable local PostgreSQL environment with synthetic data, recorded versions and reliable teardown; distinguish engine behavior from SQL standard guarantees."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1187",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "1.4. Accessing a Database"
+            ]
+          },
+          "purpose": "See it work. Connect to a new disposable database. Run SELECT current_database(), current_schema(), current_user, version() and end the statement with a semicolon. Check the database before writing anything.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Database, Session and Safe Local Fixture** — Identify server, database, schema, connection and SQL client roles while setting up a disposable local PostgreSQL environment with synthetic data, recorded versions and reliable teardown; distinguish engine behavior from SQL standard guarantees."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1188",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Connecting to a Database"
+            ]
+          },
+          "purpose": "Try it yourself. Record the client version with psql --version outside the prompt. Connect twice to the same database and compare pg_backend_pid() in each. Close both sessions and check how to stop your local practice server.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Database, Session and Safe Local Fixture** — Identify server, database, schema, connection and SQL client roles while setting up a disposable local PostgreSQL environment with synthetic data, recorded versions and reliable teardown; distinguish engine behavior from SQL standard guarantees."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1189",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.3. Creating a New Table"
+            ]
+          },
+          "purpose": "Start here. Read the first table definition. Make a temporary table with two integer columns named tool and borrower. What would one row mean if it described a current loan?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Query and Model Counterexample** — Create a minimal relation, execute a small SELECT and compare with independently expected rows; use an impossible or duplicated business fact to expose a modeling assumption that the schema cannot yet enforce."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1190",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.4. Populating a Table With Rows"
+            ]
+          },
+          "purpose": "See it work. Insert (1, 7) twice. An integer column checks the kind of value. It has no rule saying a tool may be out only once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Query and Model Counterexample** — Create a minimal relation, execute a small SELECT and compare with independently expected rows; use an impossible or duplicated business fact to expose a modeling assumption that the schema cannot yet enforce."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1191",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.5. Querying a Table"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the rows before selecting tool and borrower. Add (1, 8). Compare the results with the desk rule. Explain why hiding duplicate rows cannot resolve the competing claims.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**First Query and Model Counterexample** — Create a minimal relation, execute a small SELECT and compare with independently expected rows; use an impossible or duplicated business fact to expose a modeling assumption that the schema cannot yet enforce."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Entities, Keys, Dependencies and Normalization",
+      "coverage": "partial",
+      "gap": "Draw a tool lending desk on paper first. Keep the same questions when comparing other ways to store its records.",
+      "resources": [
+        {
+          "resource": "R1192",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of Relationships"
+            ]
+          },
+          "purpose": "Start here. Trace the relationship examples through many-to-many. Draw a tool and its unique tag, a desk with many tools and borrowers using many tools over time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Entity Identity and Relationships** — Model one-to-one, one-to-many and many-to-many relationships using explicit keys and referential constraints; explain junction tables and optional participation."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1193",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Optional relationships"
+            ]
+          },
+          "purpose": "Try it yourself. Include a tool with no loans. Add a loan table between borrower and tool. Decide which keys must exist for a loan and how the same borrower can borrow the same tool twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Entity Identity and Relationships** — Model one-to-one, one-to-many and many-to-many relationships using explicit keys and referential constraints; explain junction tables and optional participation."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1192",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Candidate key"
+            ]
+          },
+          "purpose": "Start here. Read through Foreign key. Which smallest set of fields identifies a tool if each desk issues its own tag numbers?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Candidate, Primary, and Foreign Keys** — Derive identity from domain facts, compare natural and surrogate identifiers, and distinguish uniqueness from a policy of stable external identifiers."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.4. Primary Keys"
+            ]
+          },
+          "purpose": "See it work. A generated tool ID identifies a row. Without a separate uniqueness rule, two IDs can still describe tag 7 at the same desk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Candidate, Primary, and Foreign Keys** — Derive identity from domain facts, compare natural and surrogate identifiers, and distinguish uniqueness from a policy of stable external identifiers."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.5. Foreign Keys"
+            ]
+          },
+          "purpose": "Try it yourself. Require a unique desk and tag pair as well as the ID. Insert tag 7 at two desks, repeat it at one desk and try a loan for an absent tool. Check each prediction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Candidate, Primary, and Foreign Keys** — Derive identity from domain facts, compare natural and surrogate identifiers, and distinguish uniqueness from a policy of stable external identifiers."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1195",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rules of Functional Dependencies"
+            ]
+          },
+          "purpose": "Start here. Begin with the definition above the rules. Say what it means for one tool ID to determine one desk. Could every borrower currently using just one tool establish a permanent rule?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functional Dependencies** — Infer supported dependencies from stated business rules; separate accidental sample-data correlation from a genuine constraint."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1196",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "FDs and Normalization"
+            ]
+          },
+          "purpose": "Try it yourself. Write two legal loans that disprove borrower determining tool. Now try to disprove tool determining desk. Name the assumption about moving tools that your answer relies on.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Functional Dependencies** — Infer supported dependencies from stated business rules; separate accidental sample-data correlation from a genuine constraint."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1197",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example: employee project table and anomalies"
+            ]
+          },
+          "purpose": "Start here. Follow the repeated project facts through one update and one deletion. Substitute tool details repeated across loans. What disappears if you delete the last loan?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Normalization, Lossless Change and Denormalization** — Diagnose insert/update/delete anomalies, derive a justified 1NF–3NF decomposition and a bounded BCNF exception, and check meaningful lossless joins and dependency-enforcement trade-offs rather than treating higher forms as a score."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Normal Forms"
+            ]
+          },
+          "purpose": "See it work. Follow the examples from first through third normal form. Separate repeating items, then facts depending on part of a key, then facts reached through another non-key field. Rejoin by key and compare with the input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Normalization, Lossless Change and Denormalization** — Diagnose insert/update/delete anomalies, derive a justified 1NF–3NF decomposition and a bounded BCNF exception, and check meaningful lossless joins and dependency-enforcement trade-offs rather than treating higher forms as a score."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1196",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lossless Decomposition"
+            ]
+          },
+          "purpose": "Try it yourself. Read through dependency preservation. Try a split where two legal rows share a non-key value. Check for invented pairs on rejoin. For the BCNF example identify a rule that now needs a join to check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Normalization, Lossless Change and Denormalization** — Diagnose insert/update/delete anomalies, derive a justified 1NF–3NF decomposition and a bounded BCNF exception, and check meaningful lossless joins and dependency-enforcement trade-offs rather than treating higher forms as a score."
+          },
+          "outcomeIds": [
+            "APP4-O2"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1192",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nulls"
+            ]
+          },
+          "purpose": "Start here. Compare a loan still out with a loan whose return date was lost. Can a single null distinguish them? Define meaning, units, owner and update rules for each field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Missingness, Lifecycle and Domain Meaning** — Explain nullable/optional relationships with a data dictionary of units, field meaning, ownership and lifecycle, and test PostgreSQL NULL effects on uniqueness, predicates and referential links against actual domain rules."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "Try it yourself. Try two absent values under UNIQUE and then NULLS NOT DISTINCT. Test an absent optional reference separately from a reference to a missing row. Decide where a required value needs NOT NULL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Missingness, Lifecycle and Domain Meaning** — Explain nullable/optional relationships with a data dictionary of units, field meaning, ownership and lifecycle, and test PostgreSQL NULL effects on uniqueness, predicates and referential links against actual domain rules."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1199",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Classification overview"
+            ]
+          },
+          "purpose": "Start here. Read the relational, document, key-value, graph and time-series descriptions. Skip the service lists. Fix one question about overdue tools and one change of borrower address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Represent one workload in different data models** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Predict identity, relationship/query shape and update behavior independently, including relevant duplication."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O13"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1200",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.14.2. Designing JSON Documents"
+            ]
+          },
+          "purpose": "See it work. If two embedded loan documents each hold the address, one correction can leave two versions. A separate borrower record gives both loans one address unless you need historical snapshots.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Represent one workload in different data models** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Predict identity, relationship/query shape and update behavior independently, including relevant duplication."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O13"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1199",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Time-series data stores"
+            ]
+          },
+          "purpose": "Try it yourself. Draw all five representations for the same two loans. Mark the lookup key, edge or time range used by the question. Count the records touched by the correction in each drawing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Represent one workload in different data models** — Represent the same small domain as relations, documents, key-value entries, nodes/edges and timestamped events or measurements. Predict identity, relationship/query shape and update behavior independently, including relevant duplication."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O13"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1201",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functional requirements"
+            ]
+          },
+          "purpose": "Start here. Write the correct overdue list and the result of a partial update before choosing storage. Which reads must agree immediately? Who may see each desk?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Choose a data model from the workload** — Compare the representations against the predicted results, update boundaries, constraint enforcement, consistency and recovery needs. Distinguish a logical representation from an engine's actual guarantees; explain when a relational design remains sufficient and when another model might help. No alternative server installation or separate application is required."
+          },
+          "outcomeIds": [
+            "APP4-O13"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1199",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choose among models (heuristics)"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two designs against those answers. Trace one interrupted write and a restore. Label paper predictions separately from SQL results. Explain a workload change that could reverse your choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Choose a data model from the workload** — Compare the representations against the predicted results, update boundaries, constraint enforcement, consistency and recovery needs. Distinguish a logical representation from an engine's actual guarantees; explain when a relational design remains sufficient and when another model might help. No alternative server installation or separate application is required."
+          },
+          "outcomeIds": [
+            "APP4-O13"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "SQL Queries, Results and Bounded Data Changes",
+      "coverage": "partial",
+      "gap": "Predict the rows before you run the query. Use a transaction for every practice change and inspect the result before rolling back.",
+      "resources": [
+        {
+          "resource": "R1202",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.1.2. Arbitrary Precision Numbers"
+            ]
+          },
+          "purpose": "Start here. Compare exact and approximate values. Choose a type for a fee with two decimal places. Keep tag codes with leading zeros as text and record the time zone of each loan instant.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typed Values and SQL's Three-Valued Predicates** — Choose safe storage types for IDs, money and timestamps, then predict filtered query results with TRUE/FALSE/UNKNOWN including NULL edge cases; do not repeat schema normalization."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1203",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.2. Comparison Functions and Operators"
+            ]
+          },
+          "purpose": "See it work. Compare a known fee, a zero fee and an unknown fee to zero. Ordinary equality can produce an unknown result. WHERE keeps only rows whose condition is true.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typed Values and SQL's Three-Valued Predicates** — Choose safe storage types for IDs, money and timestamps, then predict filtered query results with TRUE/FALSE/UNKNOWN including NULL edge cases; do not repeat schema normalization."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1204",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2.2. The WHERE Clause"
+            ]
+          },
+          "purpose": "Try it yourself. Try fee = 0, NOT (fee = 0) and fee IS NULL on the three rows. Account for each row and explain why the first two result counts need not add up to three.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Typed Values and SQL's Three-Valued Predicates** — Choose safe storage types for IDs, money and timestamps, then predict filtered query results with TRUE/FALSE/UNKNOWN including NULL edge cases; do not repeat schema normalization."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1205",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.6. Joins Between Tables"
+            ]
+          },
+          "purpose": "Start here. Follow the first equality join through the unmatched row example. Sketch two tools with two loans on the first and none on the second.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Joins and Cardinality** — Implement INNER, LEFT and selected other joins; predict row multiplication and distinguish missing matches from duplicate matches."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1204",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2.1.1. Joined Tables"
+            ]
+          },
+          "purpose": "Try it yourself. Compare an inner join with a left join. Expect two matches and one extra row in the left join. Move a condition on the loan ID from ON to WHERE and explain any missing tool.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Joins and Cardinality** — Implement INNER, LEFT and selected other joins; predict row multiplication and distinguish missing matches from duplicate matches."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1206",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.7. Aggregate Functions"
+            ]
+          },
+          "purpose": "Start here. Follow the example that groups before filtering groups. Decide whether you need one row per loan or one per tool. Mark the rows counted before computing any totals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Grouping and Aggregate Meaning** — Use COUNT variants, SUM, MIN/MAX, GROUP BY and HAVING with explicit group grain and null-handling policy."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1207",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.21. Aggregate Functions"
+            ]
+          },
+          "purpose": "Try it yourself. On the left join compare count(*), count(loan.id), sum, min and max for a tool with no loans. Use HAVING to retain only tools with at least two loans. Check against your sketch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Grouping and Aggregate Meaning** — Use COUNT variants, SUM, MIN/MAX, GROUP BY and HAVING with explicit group grain and null-handling policy."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1208",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.24.1. EXISTS"
+            ]
+          },
+          "purpose": "Start here. Read through NOT IN. Ask which tools never appear in a list. Trace what happens when one entry in that list is unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Subqueries, EXISTS, and Set Semantics** — Compare EXISTS, NOT EXISTS and IN/NOT IN behaviors, especially with NULLs; use tests to confirm expected matches."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1209",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.25.2. NOT IN"
+            ]
+          },
+          "purpose": "See it work. For tool 2 and the list (1, NULL), the first comparison rules out a match with 1. The second comparison is unknown. NOT IN cannot establish that 2 is absent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Subqueries, EXISTS, and Set Semantics** — Compare EXISTS, NOT EXISTS and IN/NOT IN behaviors, especially with NULLs; use tests to confirm expected matches."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1210",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Make the list with VALUES. Compare NOT IN with a correlated NOT EXISTS using equality. Repeat after removing NULL and then after duplicating 1. Account for the returned IDs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Subqueries, EXISTS, and Set Semantics** — Compare EXISTS, NOT EXISTS and IN/NOT IN behaviors, especially with NULLs; use tests to confirm expected matches."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1211",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4. Returning Data from Modified Rows"
+            ]
+          },
+          "purpose": "Start here. Follow a generated ID from INSERT to its returned row. Identify the key you would use to change just that loan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**INSERT, UPDATE, DELETE, and RETURNING** — Write bounded data modifications with clear predicates, affected-row checks and transaction boundaries; inspect unintended unqualified updates before execution."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1212",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.3. Deleting Data"
+            ]
+          },
+          "purpose": "Try it yourself. In a transaction insert a scratch loan, update it and delete it by key. Use RETURNING at each step. Preview each predicate with SELECT and roll back. Predict the effect of omitting WHERE without running that change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**INSERT, UPDATE, DELETE, and RETURNING** — Write bounded data modifications with clear predicates, affected-row checks and transaction boundaries; inspect unintended unqualified updates before execution."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1213",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.5. Sorting Rows ( ORDER BY )"
+            ]
+          },
+          "purpose": "Start here. Sort loans by due date. Put two loans on the same date. Add the unique loan ID to break ties and decide where missing dates belong.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Ordering, Pagination, and Determinism** — Explain why tables and query results lack guaranteed row order without ORDER BY; use stable tie-breakers and describe offset/keyset trade-offs."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1214",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6. LIMIT and OFFSET"
+            ]
+          },
+          "purpose": "Try it yourself. Fetch two pages of two rows. Insert an earlier loan between reads. Which row appears twice with an offset? Repeat from the last date and ID on page one using non-null dates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Ordering, Pagination, and Determinism** — Explain why tables and query results lack guaranteed row order without ORDER BY; use stable tie-breakers and describe offset/keyset trade-offs."
+          },
+          "outcomeIds": [
+            "APP4-O3"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Analytical Queries and Independent Reporting",
+      "coverage": "partial",
+      "gap": "Write one sentence describing what a single output row represents. Check ties, missing loans and repeated amounts.",
+      "resources": [
+        {
+          "resource": "R1204",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2.1.1. Joined Tables"
+            ]
+          },
+          "purpose": "Start here. Draw one row per matching pair. Begin with a single tool, two loans and three repairs. Write down each loan and repair ID side by side before joining.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Aggregation Grain and Double Counting** — Identify the grain of each fact table and explain why joining multiple one-to-many relations can inflate totals."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1206",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.7. Aggregate Functions"
+            ]
+          },
+          "purpose": "See it work. The join produces six pairs. A fee of 4 on the first loan and 6 on the second adds to 30 after the join. The desk collected 10. Each fee was repeated three times.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Aggregation Grain and Double Counting** — Identify the grain of each fact table and explain why joining multiple one-to-many relations can inflate totals."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1204",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.2.3. The GROUP BY and HAVING Clauses"
+            ]
+          },
+          "purpose": "Try it yourself. Sum fees once per tool before joining a separate repair count per tool. Compare with your paper total. Make both fees 4 and explain why summing distinct amounts would lose a real loan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Aggregation Grain and Double Counting** — Identify the grain of each fact table and explain why joining multiple one-to-many relations can inflate totals."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1215",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.8.1. SELECT in WITH"
+            ]
+          },
+          "purpose": "Start here. Follow the regional totals example. Name the two intermediate results for loan fees and repair counts. Write down the key each produces.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Common Table Expressions** — Use CTEs to structure a readable multi-step query while recognizing that optimizer behavior is version- and query-dependent."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1215",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.8.3. Common Table Expression Materialization"
+            ]
+          },
+          "purpose": "Try it yourself. Run the summaries separately before combining them with WITH. Verify one row per tool. Compare the plan with an inline version on your PostgreSQL version before making any claim about temporary storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Common Table Expressions** — Use CTEs to structure a readable multi-step query while recognizing that optimizer behavior is version- and query-dependent."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1216",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.5. Window Functions"
+            ]
+          },
+          "purpose": "Start here. Stop after the running sum example. Compare how many rows survive a window calculation and a grouped calculation over the same loans.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Window Results, Rankings and Ties** — Compute ranks, running totals and row numbers using PARTITION BY and explicit ORDER BY; distinguish row-preserving window calculations from GROUP BY and record ties and NULL ordering so outputs can be reproduced."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1217",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.22. Window Functions"
+            ]
+          },
+          "purpose": "See it work. With fees 6, 6 and 4 in descending order, rank gives 1, 1 and 3. Keep the fee alone for ties in rank. Use the unique ID as well for deterministic row numbers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Window Results, Rankings and Ties** — Compute ranks, running totals and row numbers using PARTITION BY and explicit ORDER BY; distinguish row-preserving window calculations from GROUP BY and record ties and NULL ordering so outputs can be reproduced."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1218",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "WINDOW Clause"
+            ]
+          },
+          "purpose": "Try it yourself. Partition by desk. Test a running sum with an explicit ROWS frame from the first row through the current row. Compare with the default frame on ties. Declare null ordering and sort the final result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Window Results, Rankings and Ties** — Compute ranks, running totals and row numbers using PARTITION BY and explicit ORDER BY; distinguish row-preserving window calculations from GROUP BY and record ties and NULL ordering so outputs can be reproduced."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1206",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.7. Aggregate Functions"
+            ]
+          },
+          "purpose": "Start here. Read the FILTER example at the end. Compare counting all loans with counting only returned ones while keeping a row for every tool.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional Aggregates and Missing Records** — Test filters, CASE expressions and empty groups; distinguish missing rows from zero results and null results."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1219",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.18.1. CASE"
+            ]
+          },
+          "purpose": "Try it yourself. Use CASE to distinguish no loans, loans with unknown fees and a known total of zero. Check the counts before applying COALESCE. Which distinction would an early default erase?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional Aggregates and Missing Records** — Test filters, CASE expressions and empty groups; distinguish missing rows from zero results and null results."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1220",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "8.5.3. Time Zones"
+            ]
+          },
+          "purpose": "Start here. Follow how a timestamp with time zone is displayed. Choose a reporting day in Africa/Lagos and write its start and the next midnight as instants.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Date Buckets and Time Interpretation** — Represent reporting intervals, time zones and inclusive/exclusive time bounds explicitly rather than assume timestamp strings encode local time."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1221",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.9.2. date_trunc"
+            ]
+          },
+          "purpose": "Try it yourself. Put a loan exactly at the next midnight. Use an inclusive start and exclusive end. Compare a UTC bucket with a Lagos bucket using date_trunc. Check that adjacent days count the loan once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Date Buckets and Time Interpretation** — Represent reporting intervals, time zones and inclusive/exclusive time bounds explicitly rather than assume timestamp strings encode local time."
+          },
+          "outcomeIds": [
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Structure"
+            ]
+          },
+          "purpose": "Start here. Read the three stages of a test. List inputs and expected totals by hand first. Include a tool with no loans and two equal fees.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent Reporting Oracle and Repair** — Calculate a small expected report from source rows without copying the SQL logic, then reproduce and repair a wrong grain, inflated join total, nullable filter or unstable tie. Discuss a bounded recursive CTE only where the domain actually requires hierarchical traversal."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        },
+        {
+          "resource": "R1223",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.4. Combining Queries ( UNION , INTERSECT , EXCEPT )"
+            ]
+          },
+          "purpose": "Try it yourself. Make an expected table with VALUES. Compare it with the report using EXCEPT ALL in both directions. Introduce a duplicate result and check that one direction exposes it. Repair the join and compare again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent Reporting Oracle and Repair** — Calculate a small expected report from source rows without copying the SQL logic, then reproduce and repair a wrong grain, inflated join total, nullable filter or unstable tie. Discuss a bounded recursive CTE only where the domain actually requires hierarchical traversal."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4"
+          ],
+          "assessmentIds": [
+            "APP4-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Database-Enforced Invariants and Safe Writes",
+      "coverage": "partial",
+      "gap": "Use a fresh transaction for each expected rejection. Compare the committed rows afterward.",
+      "resources": [
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.1. Check Constraints"
+            ]
+          },
+          "purpose": "Start here. Follow the price check and the null caveat. Identify a rule about one row, a rule about two keys and one about all outstanding loans.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Declarative Constraints and Enforcement Timing** — Implement appropriate NOT NULL, CHECK, PK, FK and UNIQUE rules, explain cross-row limits, and contrast immediate and deliberately deferred constraint evaluation without mistaking constraints for authorization."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1224",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. A deferrable foreign key can let a child precede its parent within a transaction. Setting the constraint to immediate checks outstanding rows at that point.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Declarative Constraints and Enforcement Timing** — Implement appropriate NOT NULL, CHECK, PK, FK and UNIQUE rules, explain cross-row limits, and contrast immediate and deliberately deferred constraint evaluation without mistaking constraints for authorization."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1225",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Try the child first under immediate and deferred checking. In the deferred case supply the parent before commit, then repeat without it. Check committed rows from a separate session.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Declarative Constraints and Enforcement Timing** — Implement appropriate NOT NULL, CHECK, PK, FK and UNIQUE rules, explain cross-row limits, and contrast immediate and deliberately deferred constraint evaluation without mistaking constraints for authorization."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1226",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.3. Identity Columns"
+            ]
+          },
+          "purpose": "Start here. Read how default identity values are generated. Compare a generated ID with a unique request reference supplied by the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity Generation, Conflict Handling and Retry Meaning** — Explain sequence/default generation including nonrollback sequence consumption, and select a justified INSERT ON CONFLICT policy without equating upsert with exactly-once distributed execution."
+          },
+          "outcomeIds": [
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1227",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.17. Sequence Manipulation Functions"
+            ]
+          },
+          "purpose": "See it work. Allocate an ID inside a transaction and roll back. The next insert can leave a gap. Counting up to the last ID would overstate the number of loans.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity Generation, Conflict Handling and Retry Meaning** — Explain sequence/default generation including nonrollback sequence consumption, and select a justified INSERT ON CONFLICT policy without equating upsert with exactly-once distributed execution."
+          },
+          "outcomeIds": [
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1228",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ON CONFLICT Clause"
+            ]
+          },
+          "purpose": "Try it yourself. Try the same request twice under ON CONFLICT DO NOTHING with RETURNING. Compare a true replay with a reused reference carrying a different fee. Decide how the caller can distinguish them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Identity Generation, Conflict Handling and Retry Meaning** — Explain sequence/default generation including nonrollback sequence consumption, and select a justified INSERT ON CONFLICT policy without equating upsert with exactly-once distributed execution."
+          },
+          "outcomeIds": [
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Start here. Follow the transfer through both updates. Write an invariant for moving two spare parts between desks. Record both quantities and their sum.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Transaction-Scoped Multi-Row Operations** — Apply related writes in one transaction and prove a declared invariant survives a failed intermediate statement."
+          },
+          "outcomeIds": [
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1230",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Decrease the first balance and deliberately violate a check on the second. Roll back and inspect both balances from a second session. Repeat with a valid change and verify the total again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Transaction-Scoped Multi-Row Operations** — Apply related writes in one transaction and prove a declared invariant survives a failed intermediate statement."
+          },
+          "outcomeIds": [
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1231",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "37.1. Overview of Trigger Behavior"
+            ]
+          },
+          "purpose": "Start here. Compare a trigger fired for each row with one fired for the statement. If two sessions both count active loans, what might each miss?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cross-Row Invariants and Trigger Limits** — Compare transactional application SQL with a narrowly justified trigger or database procedure for a cross-row rule; state concurrency and readability costs instead of assuming a trigger by itself prevents races."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1232",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.8. Partial Indexes"
+            ]
+          },
+          "purpose": "Try it yourself. Try enforcing one open loan per tool with a unique index restricted to unreturned rows. Test two closed loans and two open ones. Explain what a more general capacity limit would still need.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cross-Row Invariants and Trigger Limits** — Compare transactional application SQL with a narrowly justified trigger or database procedure for a cross-row rule; state concurrency and readability costs instead of assuming a trigger by itself prevents races."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1193",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Referential integrity"
+            ]
+          },
+          "purpose": "Start here. List one missing reference, one duplicate claim and one negative quantity. Predict which rule should reject each before running any SQL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative-Path Integrity Tests** — Attempt invalid references, double claims, impossible quantities and failed multi-row updates in disposable sessions; inspect rejection versus silent acceptance."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1233",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Appendix A. PostgreSQL Error Codes"
+            ]
+          },
+          "purpose": "Try it yourself. Find the integrity constraint class. Run each case in a fresh transaction, record its SQLSTATE and roll back. Check the stored rows after each attempt. Include one valid control to catch an overstrict rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative-Path Integrity Tests** — Attempt invalid references, double claims, impossible quantities and failed multi-row updates in disposable sessions; inspect rejection versus silent acceptance."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Execution Plans, Index Selection and Measured Trade-offs",
+      "coverage": "partial",
+      "gap": "Compare on the same data. Record the engine version, row counts, plans and costs of maintaining each index.",
+      "resources": [
+        {
+          "resource": "R1234",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.1.1. EXPLAIN Basics"
+            ]
+          },
+          "purpose": "Start here. Start with the first scan. Read the estimated rows separately from the cost. Follow a filter through the plan and identify the rows it discards.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Execution Paths, Statistics and Selectivity** — Explain scan and join choices as physical implementation of an unchanged SQL result, comparing planner estimates, statistics and actual row counts, including stale-statistics counterexamples."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1235",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.2.1. Single-Column Statistics"
+            ]
+          },
+          "purpose": "See it work. A desk with almost all the loans and a desk with only a few need different estimates. Inspect the common values and their frequencies in pg_stats before predicting which filter is selective.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Execution Paths, Statistics and Selectivity** — Explain scan and join choices as physical implementation of an unchanged SQL result, comparing planner estimates, statistics and actual row counts, including stale-statistics counterexamples."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1236",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. Change the balance of the fixture. Compare estimated and actual rows for both desks before and after ANALYZE. Check whether automatic maintenance already refreshed the statistics.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Execution Paths, Statistics and Selectivity** — Explain scan and join choices as physical implementation of an unchanged SQL result, comparing planner estimates, statistics and actual row counts, including stale-statistics counterexamples."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1237",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.2.1. B-Tree"
+            ]
+          },
+          "purpose": "Start here. Stop after B-tree. Mark which part of a query fixes a desk, which sets a date range and which breaks ties.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**B-Tree Indexes and Composite Ordering** — Explain search keys, leading columns, range predicates and sort support with concrete index layouts."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1238",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.3. Multicolumn Indexes"
+            ]
+          },
+          "purpose": "See it work. On paper order the keys by desk, due date and loan ID. A fixed desk puts its dates together. A date shared by multiple desks can occur in several places.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**B-Tree Indexes and Composite Ordering** — Explain search keys, leading columns, range predicates and sort support with concrete index layouts."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1239",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.4. Indexes and ORDER BY"
+            ]
+          },
+          "purpose": "Try it yourself. Test a fixed desk and date range with ORDER BY due date and ID. Drop the desk filter from the query and compare plans. Which plan needs an explicit sort?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**B-Tree Indexes and Composite Ordering** — Explain search keys, leading columns, range predicates and sort support with concrete index layouts."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1234",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.1.2. EXPLAIN ANALYZE"
+            ]
+          },
+          "purpose": "Start here. Read the first actual plan. Separate estimated cost from elapsed time and check the loops count. Begin with a read in your disposable database.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe EXPLAIN and Statement Effects** — Interpret plans and timed EXPLAIN ANALYZE results, remembering that ANALYZE executes writes. Run only with disposable fixtures: ROLLBACK may not reverse sequence increments or external side effects, so inspect final state."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1240",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Important"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the difference between EXPLAIN and EXPLAIN ANALYZE on an update to a scratch table. Use only a plain column with no triggers. Roll back and inspect stored values. Explain why a sequence would need a separate check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe EXPLAIN and Statement Effects** — Interpret plans and timed EXPLAIN ANALYZE results, remembering that ANALYZE executes writes. Run only with disposable fixtures: ROLLBACK may not reverse sequence increments or external side effects, so inspect final state."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.12. Examining Index Usage"
+            ]
+          },
+          "purpose": "Start here. Read the advice on realistic data and statistics. Write a hypothesis for a rare desk before creating the index. Choose a second query that returns most loans.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Designing a Controlled Query Experiment** — Use synthetic data at appropriate scale, record warmup, plan, row count and run conditions, and compare repeated trials without manufacturing performance conclusions."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.26. Set Returning Functions"
+            ]
+          },
+          "purpose": "See it work. Use generate_series to create a repeatable skewed fixture. Record its size, version and distribution. Analyze it and save the expected counts for each query.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Designing a Controlled Query Experiment** — Use synthetic data at appropriate scale, record warmup, plan, row count and run conditions, and compare repeated trials without manufacturing performance conclusions."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1234",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.1.3. Caveats"
+            ]
+          },
+          "purpose": "Try it yourself. Warm up each query and keep several trials with the same inputs on each side of the change. Compare plans, buffers and row counts. Report variation and any effect of collecting timings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Designing a Controlled Query Experiment** — Use synthetic data at appropriate scale, record warmup, plan, row count and run conditions, and compare repeated trials without manufacturing performance conclusions."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1243",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.1. Introduction"
+            ]
+          },
+          "purpose": "Start here. Follow the lookup example to the maintenance discussion. Which writes now have to update the index? Name the read that might pay for that cost.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Index Decisions, Maintenance and Measurement Limits** — Compare a query rewrite/index with write and storage costs, autovacuum, cache warmth and environment effects; reject universal speedup claims based on a single synthetic plan."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.28.7. Database Object Management Functions"
+            ]
+          },
+          "purpose": "Try it yourself. Compare pg_indexes_size and pg_total_relation_size on otherwise equal tables. Time the same insert batch in each. Report the storage increase alongside read results and note cache state and any background maintenance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Index Decisions, Maintenance and Measurement Limits** — Compare a query rewrite/index with write and storage costs, autovacuum, cache warmth and environment effects; reject universal speedup claims based on a single synthetic plan."
+          },
+          "outcomeIds": [
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1245",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Limit-Offset"
+            ]
+          },
+          "purpose": "Start here. Read the large offset example. Count how many earlier rows a plan may have to pass over even though the requested page size stays small.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pagination and Bounded Work** — Analyze OFFSET growth, deterministic keyset pagination, limit/ordering correctness and input bounds on potentially expensive queries."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1245",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyset Pagination"
+            ]
+          },
+          "purpose": "See it work. With a last ID of 40, the next ascending page starts strictly after 40. When dates repeat, carry the last date and ID together to avoid losing a tied row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pagination and Bounded Work** — Analyze OFFSET growth, deterministic keyset pagination, limit/ordering correctness and input bounds on potentially expensive queries."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        },
+        {
+          "resource": "R1209",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.25.5. Row Constructor Comparison"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a late offset page with a row comparison on (due_date, id) over the same non-null keys. Hold the data fixed. Check identical IDs before comparing work and cap the requested page size.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Pagination and Bounded Work** — Analyze OFFSET growth, deterministic keyset pagination, limit/ordering correctness and input bounds on potentially expensive queries."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Transactions, MVCC, Isolation and Conflict Recovery",
+      "coverage": "partial",
+      "gap": "Use two psql sessions connected to the same private database. Record each read, wait, commit and retry in order.",
+      "resources": [
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Start here. Trace the bank transfer. Match all-or-nothing changes to atomicity and partial visibility to isolation. Write the invariant the statements must preserve for consistency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Atomicity, Consistency, Isolation, Durability** — Relate ACID terms to concrete application invariants, failure boundaries and storage guarantees; avoid treating a transaction as a substitute for a correct schema."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1246",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "28.3. Write-Ahead Logging ( WAL )"
+            ]
+          },
+          "purpose": "Try it yourself. Read the first explanation of writing a log before data pages. Commit one transfer and roll another back. Reconnect to check the result. Explain why reconnecting alone cannot establish crash durability.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Atomicity, Consistency, Isolation, Durability** — Relate ACID terms to concrete application invariants, failure boundaries and storage guarantees; avoid treating a transaction as a substitute for a correct schema."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1247",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.1. Introduction"
+            ]
+          },
+          "purpose": "Start here. Draw the version of a row visible to each session while a change is uncommitted. Separate what the writer can see from what a second reader can see.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**MVCC and Snapshot Visibility** — Trace committed and uncommitted versions across two SQL sessions and distinguish a snapshot from a physical database copy."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Try it yourself. At Read Committed run the same ordinary SELECT twice in one transaction, with another session committing between reads. Repeat at Repeatable Read. Record exactly when each snapshot began.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**MVCC and Snapshot Visibility** — Trace committed and uncommitted versions across two SQL sessions and distinguish a snapshot from a physical database copy."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2. Transaction Isolation"
+            ]
+          },
+          "purpose": "Start here. Read the isolation table and PostgreSQL qualifications. Check which level Read Uncommitted actually uses and why a new matching row will not appear in a repeated snapshot at Repeatable Read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Isolation Semantics and a Reproducible Two-Session Anomaly** — Trace a real stale-read/read-modify-write failure under Read Committed or write skew under Repeatable Read with exact interleaving and final invariant. PostgreSQL treats READ UNCOMMITTED as READ COMMITTED and prevents Repeatable Read phantoms; do not claim a conflict that the engine disallows."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "See it work. Two clerks both read 5. Each computes a replacement of 4. If the second writes its stale 4 after the first commits, two checkouts leave 4 instead of 3.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Isolation Semantics and a Reproducible Two-Session Anomaly** — Trace a real stale-read/read-modify-write failure under Read Committed or write skew under Repeatable Read with exact interleaving and final invariant. PostgreSQL treats READ UNCOMMITTED as READ COMMITTED and prevents Repeatable Read phantoms; do not claim a conflict that the engine disallows."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1249",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce that schedule at Read Committed in two local sessions. Reset to 5. Use a guarded relative decrement in each session and inspect RETURNING and the final quantity. Repeat from 1 to test refusal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Isolation Semantics and a Reproducible Two-Session Anomaly** — Trace a real stale-read/read-modify-write failure under Read Committed or write skew under Repeatable Read with exact interleaving and final invariant. PostgreSQL treats READ UNCOMMITTED as READ COMMITTED and prevents Repeatable Read phantoms; do not claim a conflict that the engine disallows."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.3. Serializable Isolation Level"
+            ]
+          },
+          "purpose": "Start here. Trace the two transactions that read totals and insert new rows. Mark the dependency each makes on the other. Keep both sessions open until each has read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Serializable Failures and Whole-Transaction Retry** — Reproduce a serialization conflict under a stated test fixture, then defend bounded retries of the complete transaction with fresh reads, avoiding duplicated external side effects."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1250",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.5. Serialization Failure Handling"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce a conflicting update at Serializable. Record SQLSTATE 40001 wherever it occurs. Roll back and rerun the complete decision once with fresh reads. Stop and report a second failure. Keep external effects outside the retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Serializable Failures and Whole-Transaction Retry** — Reproduce a serialization conflict under a stated test fixture, then defend bounded retries of the complete transaction with fresh reads, avoiding duplicated external side effects."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "Start here. Follow FOR UPDATE until the first wait. In two local terminals let A hold one tool while B requests it. Set a short local lock timeout for B and release A promptly.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Explicit Locks and Deadlocks** — Use row-level locking or a documented alternative to protect a stated invariant; explain deadlock detection and why lock order and short transactions matter."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.4. Deadlocks"
+            ]
+          },
+          "purpose": "Try it yourself. Trace a cycle on paper with each clerk holding a different tool and requesting the other. Repeat the work in ascending tool order. Identify the remaining wait and explain why it no longer forms a cycle.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Explicit Locks and Deadlocks** — Use row-level locking or a documented alternative to protect a stated invariant; explain deadlock detection and why lock order and short transactions matter."
+          },
+          "outcomeIds": [
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Follow the diagram only as far as recording an event with a committed loan. Simulate the sender on paper. What if a message goes out before the loan fails?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Commit Failure and External Side Effects** — Separate database atomicity from sending an email or calling another service; introduce the need for outbox/idempotency strategies without teaching the full APP3 service course."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Give every event a stable ID. Replay a local event twice against a unique receipt table. Check that only one business change commits. Which external delivery guarantees remain untested?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Commit Failure and External Side Effects** — Separate database atomicity from sending an email or calling another service; introduce the need for outbox/idempotency strategies without teaching the full APP3 service course."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Versioned Migrations, Data Backfills and Compatibility",
+      "coverage": "partial",
+      "gap": "Work on a disposable copy. Keep an old consumer available while the new one takes over.",
+      "resources": [
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "All database changes are migrations"
+            ]
+          },
+          "purpose": "Start here. Read the first migration example. Label the starting schema, the change and the expected ending schema. Keep numbered SQL files beside a record of applied versions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned Schema Ownership** — Maintain ordered SQL migration files with a migration ledger or equivalent reviewable procedure; explain one-time application and schema history."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1255",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. Apply one transactional change with its version record. Try applying the same version again in a new transaction. Verify a duplicate version cannot leave a second change behind.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned Schema Ownership** — Maintain ordered SQL migration files with a migration ledger or equivalent reviewable procedure; explain one-time application and schema history."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Follow the three phases. List which old reads and writes have to keep working while a new field is introduced.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Non-Destructive Expand-and-Contract** — Add optional structure, backfill safely, coordinate old/new consumers, enforce the new constraint and remove obsolete structure only after compatibility is verified."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.7.1. Adding a Column"
+            ]
+          },
+          "purpose": "See it work. Add a nullable label beside the old name. The old writer still fills only name. A new reader using COALESCE(label, name) can see that row while the label is missing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Non-Destructive Expand-and-Contract** — Add optional structure, backfill safely, coordinate old/new consumers, enforce the new constraint and remove obsolete structure only after compatibility is verified."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transition phase"
+            ]
+          },
+          "purpose": "Try it yourself. Try an old update after copying the label. Look for stale data in the new reader. Choose how to keep the values aligned and when you can retire the old path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Non-Destructive Expand-and-Contract** — Add optional structure, backfill safely, coordinate old/new consumers, enforce the new constraint and remove obsolete structure only after compatibility is verified."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.7.3. Adding a Constraint"
+            ]
+          },
+          "purpose": "Start here. Start with an existing row that would fail the proposed rule. Count the violations first. Identify which operations need to wait for other sessions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Existing-Data Validation and DDL Lock Safety** — Inspect real existing rows before tightening CHECK/NOT NULL/UNIQUE rules, choose staged validation where appropriate and identify PostgreSQL-specific DDL transaction and locking constraints."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1257",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Find the NOT VALID example for a check or foreign key. Verify a new invalid row fails while an older one remains. Repair the older row and validate. Check lock requirements separately for each step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Existing-Data Validation and DDL Lock Safety** — Inspect real existing rows before tightening CHECK/NOT NULL/UNIQUE rules, choose staged validation where appropriate and identify PostgreSQL-specific DDL transaction and locking constraints."
+          },
+          "outcomeIds": [
+            "APP4-O2",
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1249",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Read the batch example near the end. Pick a stable key order and identify which rows still need a value. Limit one batch to two rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Data Backfills and Migration Verification** — Choose bounded batches, checkpointing and repeat-safe transformations that do not duplicate or lose rows; check row counts, integrity invariants, existing query consumers and version compatibility before and after a change; preserve the migration artifact."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1211",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4. Returning Data from Modified Rows"
+            ]
+          },
+          "purpose": "Try it yourself. Record the keys updated in each committed batch. Stop after one batch and restart. Rerun the completed change. Expect no more keys, unchanged row counts and matching old and new reader results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Data Backfills and Migration Verification** — Choose bounded batches, checkpointing and repeat-safe transformations that do not duplicate or lose rows; check row counts, integrity invariants, existing query consumers and version compatibility before and after a change; preserve the migration artifact."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.7.2. Removing a Column"
+            ]
+          },
+          "purpose": "Start here. Contrast removing a new unused column with removing the only copy of a label. What would recreating the column bring back?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Reversal versus Restore versus Forward Repair** — Distinguish changes that are safely reversible from destructive data transformations requiring backup restoration or a separately justified forward correction."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.1. Restoring the Dump"
+            ]
+          },
+          "purpose": "Try it yourself. In a disposable copy compare reversing a rename with recovering lost values into a separate database. Identify any later writes a restore would miss and when a forward correction would preserve them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Reversal versus Restore versus Forward Repair** — Distinguish changes that are safely reversible from destructive data transformations requiring backup restoration or a separately justified forward correction."
+          },
+          "outcomeIds": [
+            "APP4-O8"
+          ],
+          "assessmentIds": [
+            "APP4-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Least-Privilege Access, Tenant Isolation and Injection Safety",
+      "coverage": "partial",
+      "gap": "Use separate restricted logins for the desks. Reserve the setup account for provisioning and independent verification. Keep credentials private.",
+      "resources": [
+        {
+          "resource": "R1259",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "21.2. Role Attributes"
+            ]
+          },
+          "purpose": "Start here. Identify which role owns the table and which two ordinary logins represent the desks. Record sensitive fields and who can read exports, logs and backups. Keep these fixtures fictional.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat Model, Restricted Roles and Sensitive Data** — Define actual tenant principals, sensitive data and authorized actions; use GRANT/REVOKE with non-owner/non-superuser/non-BYPASSRLS test roles and distinguish role setup from tested access. Include log, retention and backup exposure limits."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1260",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.8. Privileges"
+            ]
+          },
+          "purpose": "Try it yourself. Grant only the required actions in your private lab. Connect as each non-owner. Record current_user and session_user, verify both lack superuser and BYPASSRLS privileges and check that an ungranted action fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat Model, Restricted Roles and Sensitive Data** — Define actual tenant principals, sensitive data and authorized actions; use GRANT/REVOKE with non-owner/non-superuser/non-BYPASSRLS test roles and distinguish role setup from tested access. Include log, retention and backup exposure limits."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1261",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parameterized Queries"
+            ]
+          },
+          "purpose": "Start here. Read how a bound value stays separate from the statement. Trace an apostrophe in a fictional label through a hand-built string on paper. Identify where the data could change the parse.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Safe Bound Values and Identifiers** — Demonstrate SQL injection from unsafe interpolation and correct server PREPARE/EXECUTE or checked driver value binding; explain why dynamic identifiers require explicit allowlists and naive psql variable substitution does not count as binding."
+          },
+          "outcomeIds": [
+            "APP4-O9",
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1262",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "See it work. PREPARE fixes a query with a typed placeholder. EXECUTE supplies the value. A label such as O'Brien belongs in that value. A table or sort column needs a fixed choice in the query itself.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Safe Bound Values and Identifiers** — Demonstrate SQL injection from unsafe interpolation and correct server PREPARE/EXECUTE or checked driver value binding; explain why dynamic identifiers require explicit allowlists and naive psql variable substitution does not count as binding."
+          },
+          "outcomeIds": [
+            "APP4-O9",
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1261",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Allow-List Input Validation"
+            ]
+          },
+          "purpose": "Try it yourself. Test an ordinary name and one with an apostrophe using the local prepared statement. Map two permitted sort names to fixed queries and reject a third. Check that an unexpected choice never becomes SQL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Safe Bound Values and Identifiers** — Demonstrate SQL injection from unsafe interpolation and correct server PREPARE/EXECUTE or checked driver value binding; explain why dynamic identifiers require explicit allowlists and naive psql variable substitution does not count as binding."
+          },
+          "outcomeIds": [
+            "APP4-O9",
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1263",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.9. Row Security Policies"
+            ]
+          },
+          "purpose": "Start here. Follow the manager example. Enable row security on a practice table and compare the view from each ordinary login. Check owner, FORCE and privileged-role exceptions before interpreting results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**RLS Read and Write Policies with Bypass Cases** — Test both USING and WITH CHECK semantics and distinguish policy and privilege decisions, FORCE RLS, table-owner exemptions and superuser/BYPASSRLS privileges under the actual session roles."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1264",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Per-Command Policies"
+            ]
+          },
+          "purpose": "See it work. USING determines whether an existing row is eligible. WITH CHECK inspects the proposed row. Updating a hidden row may affect zero rows while moving your own row to another desk can raise an error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**RLS Read and Write Policies with Bypass Cases** — Test both USING and WITH CHECK semantics and distinguish policy and privilege decisions, FORCE RLS, table-owner exemptions and superuser/BYPASSRLS privileges under the actual session roles."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1265",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.27.1. Session Information Functions"
+            ]
+          },
+          "purpose": "Try it yourself. Record the two role names for every run. With the needed grants in place, test a visible update, a hidden update and a forbidden reassignment. Recheck stored values through the fixture owner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**RLS Read and Write Policies with Bypass Cases** — Test both USING and WITH CHECK semantics and distinguish policy and privilege decisions, FORCE RLS, table-owner exemptions and superuser/BYPASSRLS privileges under the actual session roles."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1266",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Compare SET and SET LOCAL. In a disposable session assign a harmless desk label for one transaction. Read it before and after commit. Repeat with a session setting.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tenant Scoping in Pooled Connections** — Investigate the hazard of a session- or transaction-context tenant identifier surviving a pooled connection; explain why client-controlled context alone is not a trusted identity boundary."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1267",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SQL feature map for pooling modes"
+            ]
+          },
+          "purpose": "Try it yourself. Model two borrowers of the same connection. Inspect which settings persist and compare with the pooling modes. Verify the login-based policy ignores a caller-supplied label. No pool installation is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Tenant Scoping in Pooled Connections** — Investigate the hazard of a session- or transaction-context tenant identifier surviving a pooled connection; explain why client-controlled context alone is not a trusted identity boundary."
+          },
+          "outcomeIds": [
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1264",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Per-Command Policies"
+            ]
+          },
+          "purpose": "Start here. Make a grid with one row per real login and target desk. Predict visible rows, permitted inserts, affected updates and deletes, and which rows RETURNING can reveal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Authenticated Tenant Matrix and Negative Paths** — Exercise cross-tenant SELECT, INSERT, UPDATE, DELETE and RETURNING with real effective-role records, try spoofed or pooled tenant-context data, and verify unauthorized rows remain unchanged; a caller-set session variable is not trusted identity."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1268",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "GRANT on Database Objects"
+            ]
+          },
+          "purpose": "Try it yourself. Confirm each command has the necessary table privileges. Test both desks in both directions with rollback between cases. Include a false desk label. Check unchanged foreign rows from a separate owner session.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Authenticated Tenant Matrix and Negative Paths** — Exercise cross-tenant SELECT, INSERT, UPDATE, DELETE and RETURNING with real effective-role records, try spoofed or pooled tenant-context data, and verify unauthorized rows remain unchanged; a caller-set session variable is not trusted identity."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O9"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Consistent Logical Backup and Independently Tested Restore",
+      "coverage": "partial",
+      "gap": "Restore only your own synthetic archive into a new empty database. Check the target name and permissions first.",
+      "resources": [
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1. SQL Dump"
+            ]
+          },
+          "purpose": "Start here. Read through the description of a consistent export. Mark the data visible at the snapshot and a later committed loan. Identify who could read the resulting file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Backup Scope, Global Dependencies and Confidentiality** — Compare pg_dump logical snapshots with physical/WAL recovery only to establish scope; identify omitted cluster roles/configuration, table access and protections for exported synthetic data."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.2. Using pg_dumpall"
+            ]
+          },
+          "purpose": "See it work. A single database dump can refer to roles without recreating them. Inventory owners, grants and configuration separately. Never include a real credential in a fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Backup Scope, Global Dependencies and Confidentiality** — Compare pg_dump logical snapshots with physical/WAL recovery only to establish scope; identify omitted cluster roles/configuration, table access and protections for exported synthetic data."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1269",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.3. Continuous Archiving and Point-in-Time Recovery (PITR)"
+            ]
+          },
+          "purpose": "Try it yourself. Read the opening comparison with logical dumps. Sketch which recovery path could replay changes after the copy. State what your local dump omits. Stop before configuring archiving.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Backup Scope, Global Dependencies and Confidentiality** — Compare pg_dump logical snapshots with physical/WAL recovery only to establish scope; identify omitted cluster roles/configuration, table access and protections for exported synthetic data."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1270",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Read what pg_dump sees during concurrent writes. Identify the database, schemas, exporting role and expected table set before creating a file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dump Scope and Consistency** — Create a consistent disposable-database logical backup, record the exact database/schema scope, versions, permissions and inclusion/exclusion assumptions."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1270",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Choose the custom format example for a private disposable database. Save tool versions and list the archive contents. Make a known later change and predict whether the restored copy will include it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Dump Scope and Consistency** — Create a consistent disposable-database logical backup, record the exact database/schema scope, versions, permissions and inclusion/exclusion assumptions."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.1. Restoring the Dump"
+            ]
+          },
+          "purpose": "Start here. Read the section on an empty target and required owners. Mark the differences between a plain SQL script and a custom archive.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Restore into a Clean Target** — Use a separate locally controlled target database to rehearse restoration, including schema ordering, role dependencies and failure handling."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1271",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "22.3. Template Databases"
+            ]
+          },
+          "purpose": "See it work. Create a different local database from template0 in the same lab cluster. Existing cluster roles remain available. Verify the target name before restoring anything.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Restore into a Clean Target** — Use a separate locally controlled target database to rehearse restoration, including schema ordering, role dependencies and failure handling."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Restore only your own custom archive with exit on error into that new target. Record any missing prerequisite. If restoration fails, investigate and repeat in a fresh empty target.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Restore into a Clean Target** — Use a separate locally controlled target database to rehearse restoration, including schema ordering, role dependencies and failure handling."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Database Integration"
+            ]
+          },
+          "purpose": "Start here. Read the database test example for what goes in and what is checked. Skip the framework setup. Write a small expected inventory from the original fixture before opening the target.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Integrity Verification after Restore** — Compare independently defined row/constraint checks, reproducible queries and a bounded checksum or manifest where appropriate; avoid declaring recovery successful from tool exit status alone."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1223",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.4. Combining Queries ( UNION , INTERSECT , EXCEPT )"
+            ]
+          },
+          "purpose": "Try it yourself. Compare expected and restored rows in both directions with EXCEPT ALL. Recheck a unique violation, a denied tenant write and an ordered report. Which defect could a matching row count hide?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Integrity Verification after Restore** — Compare independently defined row/constraint checks, reproducible queries and a bounded checksum or manifest where appropriate; avoid declaring recovery successful from tool exit status alone."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1273",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define recovery metrics"
+            ]
+          },
+          "purpose": "Start here. Separate the tolerated amount of lost history from the tolerated time without service. Choose both limits for a fictional desk before starting the drill.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**A Bounded Recovery-Point and Recovery-Time Decision** — Compare a real failed-change local restoration with a stated scenario's RPO/RTO goals, record restore timing and possible loss, and explicitly reject extrapolating a single drill to production reliability."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Options"
+            ]
+          },
+          "purpose": "Try it yourself. Time a fresh restore through the last verification. Compare the snapshot and last committed loan with your limits. Report missing rows, elapsed time and the uncertainty of one local trial.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**A Bounded Recovery-Point and Recovery-Time Decision** — Compare a real failed-change local restoration with a stated scenario's RPO/RTO goals, record restore timing and possible loss, and explicitly reject extrapolating a single drill to production reliability."
+          },
+          "outcomeIds": [
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "SQL Data-Access Interfaces and Independent Contract Tests",
+      "coverage": "partial",
+      "gap": "Keep the client small. Use SQL scripts and server parameters. Record expected results independently of the query.",
+      "resources": [
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clearly separate all database access code"
+            ]
+          },
+          "purpose": "Start here. Identify the SQL a checkout caller depends on. Specify input types, result columns, affected rows and who can commit. Distinguish a missing row from a failed statement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Public SQL Contract and Invariant Ownership** — Define input shape, results, affected rows, error policies and transaction boundaries, separating SQL facts from domain authorization and server service responsibilities."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1233",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Appendix A. PostgreSQL Error Codes"
+            ]
+          },
+          "purpose": "Try it yourself. Make a small response table for zero matches, a duplicate key, a permission error and a serialization failure. Which cases can a caller retry safely and which require a different request?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Public SQL Contract and Invariant Ownership** — Define input shape, results, affected rows, error policies and transaction boundaries, separating SQL facts from domain authorization and server service responsibilities."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1262",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Trace a typed placeholder from a statement definition to a value in the same session. Write the expected result for a valid name and a missing one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Local SQL, Prepared Statements and Optional Clients** — Package executable SQL scripts and psql commands with safe value parameters using server PREPARE/EXECUTE or a pre-provisioned free driver; state why psql textual substitution is not an injection defense."
+          },
+          "outcomeIds": [
+            "APP4-O9",
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1188",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "SQL Interpolation"
+            ]
+          },
+          "purpose": "Try it yourself. Compare psql text substitution with server parameters. Keep the SQL fixed in a file and execute a prepared query twice with different literal values. Reconnect and check whether the statement still exists.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Local SQL, Prepared Statements and Optional Clients** — Package executable SQL scripts and psql commands with safe value parameters using server PREPARE/EXECUTE or a pre-provisioned free driver; state why psql textual substitution is not an injection defense."
+          },
+          "outcomeIds": [
+            "APP4-O9",
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Everybody gets their own database instance"
+            ]
+          },
+          "purpose": "Start here. Read why a private database helps isolate changes. Make a list of local prerequisites, role names, seed order and expected IDs. Keep secrets out of the setup file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Deterministic Fixture Setup and Teardown** — Initialize synthetic tenants and records in a fresh disposable database and cleanly reset state without requiring root OS access or cloud services."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1188",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exit Status"
+            ]
+          },
+          "purpose": "Try it yourself. Run the seed file with -X and ON_ERROR_STOP enabled in two separate clean databases. Compare the ordered results and test a deliberate failure. Close sessions and retire only your own practice targets.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Deterministic Fixture Setup and Teardown** — Initialize synthetic tenants and records in a fresh disposable database and cleanly reset state without requiring root OS access or cloud services."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Structure"
+            ]
+          },
+          "purpose": "Start here. Write an input, one action and an expected observation for each case. Calculate results from the fixture by hand. Include a missing reference, a duplicate and a rejected transfer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent Verification Oracles** — Write expected result tables and contract tests for joins, duplicates, invalid writes, tenant boundaries and transaction outcomes; do not test only with self-referential query copies."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R1210",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Encode expected rows with VALUES. Compare as a restricted user, then inspect committed effects as the owner. Remove a join condition in a scratch query and check that the expected result catches the error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent Verification Oracles** — Write expected result tables and contract tests for joins, duplicates, invalid writes, tenant boundaries and transaction outcomes; do not test only with self-referential query copies."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O5"
+          ],
+          "assessmentIds": [
+            "APP4-AS7"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Draw a grid for old and revised consumers before, during and after the transition. Mark exactly when a formerly valid call should stop working.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Schema/Client Compatibility Regression** — Execute an old consumer and revised consumer against a staged schema and verify intended compatibility and explicitly rejected obsolete behavior."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Keep each consumer query in its own SQL file. Run both against each supported schema stage. Verify fields and meaning as well as success. Save one expected rejection for a retired call.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Schema/Client Compatibility Regression** — Execute an old consumer and revised consumer against a staged schema and verify intended compatibility and explicitly rejected obsolete behavior."
+          },
+          "outcomeIds": [
+            "APP4-O11"
+          ],
+          "assessmentIds": [
+            "APP4-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "One Integrated Relational Component and Technical Defense",
+      "coverage": "partial",
+      "gap": "Reuse evidence from one component. The final change and defense in 12.5 require your own work.",
+      "resources": [
+        {
+          "resource": "R1183",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Logical Design"
+            ]
+          },
+          "purpose": "Start here. Return to the logical model. Choose one desk operation and trace it from the requirement to a field, an invariant and the test that could disprove it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain, Schema and Accepted Evidence** — Choose a bounded two-tenant domain and meaningful data invariants, publish a coherent model and reuse one evolving schema, SQL source and previously reviewed APP4-AS7 and APP4-AS2–AS5 evidence rather than require six unrelated databases."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O12"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "All database artifacts are version controlled with application code"
+            ]
+          },
+          "purpose": "Try it yourself. Collect the existing schema, migrations, fixtures and earlier evidence by version. Point out which checks still apply to this revision and which need to run again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain, Schema and Accepted Evidence** — Choose a bounded two-tenant domain and meaningful data invariants, publish a coherent model and reuse one evolving schema, SQL source and previously reviewed APP4-AS7 and APP4-AS2–AS5 evidence rather than require six unrelated databases."
+          },
+          "outcomeIds": [
+            "APP4-O1",
+            "APP4-O12"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1241",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "11.12. Examining Index Usage"
+            ]
+          },
+          "purpose": "Start here. Choose a real read from your component. Write the expected rows, tie policy and workload distribution before looking at the plan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Queries, Reports and Measured Access Paths** — Integrate independently expected operational/analytical results and one honest index decision with data-integrity tests; refer to already accepted evidence where it evaluates the same capability."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1234",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.1.3. Caveats"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the operational and reporting results before and after one index decision. Preserve the repeated measurements and storage cost. Explain why a different data distribution might change your recommendation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Queries, Reports and Measured Access Paths** — Integrate independently expected operational/analytical results and one honest index decision with data-integrity tests; refer to already accepted evidence where it evaluates the same capability."
+          },
+          "outcomeIds": [
+            "APP4-O3",
+            "APP4-O4",
+            "APP4-O6"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1274",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.4.1. Enforcing Consistency with Serializable Transactions"
+            ]
+          },
+          "purpose": "Start here. Choose one rule involving more than one row. Draw two individually plausible transactions and mark the point at which the combined result could violate it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prove Integrity and Concurrency Behavior** — Record invalid-write rejections and a two-session isolation or locking scenario, then demonstrate mitigation without hidden application-server behavior."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1250",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.5. Serialization Failure Handling"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce the schedule in separate sessions. Check committed state after an invalid write and after the mitigation. Keep an ordered trace including any complete retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prove Integrity and Concurrency Behavior** — Record invalid-write rejections and a two-session isolation or locking scenario, then demonstrate mitigation without hidden application-server behavior."
+          },
+          "outcomeIds": [
+            "APP4-O5",
+            "APP4-O7"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1254",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Transition phase"
+            ]
+          },
+          "purpose": "Start here. Pick a transition point where both consumer versions must work. List the allowed actions for each restricted login and the stored values you expect to recover.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Restrict, Migrate, and Recover** — Run a non-owner tenant authorization matrix, a staged schema migration with old/new consumers, and a separate clean restore with verified invariants."
+          },
+          "outcomeIds": [
+            "APP4-O8",
+            "APP4-O9",
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Restore your own migrated copy into a clean target. Replay both consumers and the two desk checks there. Verify one forbidden write and compare the resulting data with the saved expectations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Restrict, Migrate, and Recover** — Run a non-owner tenant authorization matrix, a staged schema migration with old/new consumers, and a separate clean restore with verified invariants."
+          },
+          "outcomeIds": [
+            "APP4-O8",
+            "APP4-O9",
+            "APP4-O10"
+          ],
+          "assessmentIds": [
+            "APP4-AS6"
+          ]
+        }
+      ]
+    }
+  ]
+}

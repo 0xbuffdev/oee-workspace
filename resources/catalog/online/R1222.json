@@ -1,0 +1,15 @@
+{
+  "id": "R1222",
+  "kind": "article",
+  "title": "The Practical Test Pyramid",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+    "notes": "Read the named section for the design decision. Use local SQL and skip application framework setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Test Structure” and “Database Integration” and “Contract Tests” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1268",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, GRANT",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/sql-grant.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “GRANT on Database Objects” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

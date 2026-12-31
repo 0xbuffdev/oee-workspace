@@ -1,0 +1,15 @@
+{
+  "id": "R1253",
+  "kind": "article",
+  "title": "Chris Richardson, Idempotent Consumer",
+  "access": {
+    "mode": "free",
+    "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+    "notes": "Trace the example on paper. Skip external services, books and workshops."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Solution” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

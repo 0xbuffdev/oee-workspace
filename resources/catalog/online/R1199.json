@@ -1,0 +1,15 @@
+{
+  "id": "R1199",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Understand data models",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "notes": "Use the concepts and tables only. Skip cloud services, accounts and deployments."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Classification overview” and “Time-series data stores” and “Choose among models (heuristics)” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

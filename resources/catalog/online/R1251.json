@@ -1,0 +1,15 @@
+{
+  "id": "R1251",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 13.3. Explicit Locking",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “13.3.2. Row-Level Locks” and “13.3.4. Deadlocks” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

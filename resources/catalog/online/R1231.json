@@ -1,0 +1,15 @@
+{
+  "id": "R1231",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 37.1. Overview of Trigger Behavior",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/trigger-definition.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “37.1. Overview of Trigger Behavior” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

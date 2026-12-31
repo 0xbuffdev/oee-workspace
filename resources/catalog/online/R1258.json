@@ -1,0 +1,15 @@
+{
+  "id": "R1258",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 25.1. SQL Dump",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/backup-dump.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “25.1.1. Restoring the Dump” and “25.1. SQL Dump” and “25.1.2. Using pg_dumpall” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

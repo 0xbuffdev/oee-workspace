@@ -1,0 +1,15 @@
+{
+  "id": "R1248",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 13.2. Transaction Isolation",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “13.2.1. Read Committed Isolation Level” and “13.2. Transaction Isolation” and “13.2.3. Serializable Isolation Level” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

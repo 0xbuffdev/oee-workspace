@@ -1,0 +1,15 @@
+{
+  "id": "R1245",
+  "kind": "article",
+  "title": "Citus, Paginating Arbitrary Queries",
+  "access": {
+    "mode": "free",
+    "url": "https://www.citusdata.com/blog/2016/03/30/five-ways-to-paginate/",
+    "notes": "Read the pagination example. Use a small local table and skip extensions and hosted tools."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Limit-Offset” and “Keyset Pagination” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

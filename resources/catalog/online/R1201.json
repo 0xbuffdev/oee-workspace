@@ -1,0 +1,15 @@
+{
+  "id": "R1201",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Choose a data store for your Azure workload",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-stores-getting-started",
+    "notes": "Use the concepts and tables only. Skip cloud services, accounts and deployments."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Functional requirements” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

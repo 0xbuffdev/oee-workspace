@@ -1,0 +1,15 @@
+{
+  "id": "R1252",
+  "kind": "article",
+  "title": "Chris Richardson, Transactional outbox",
+  "access": {
+    "mode": "free",
+    "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+    "notes": "Trace the example on paper. Skip external services, books and workshops."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Solution” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

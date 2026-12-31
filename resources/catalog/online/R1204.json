@@ -1,0 +1,15 @@
+{
+  "id": "R1204",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 7.2. Table Expressions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “7.2.2. The WHERE Clause” and “7.2.1.1. Joined Tables” and “7.2.3. The GROUP BY and HAVING Clauses” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
