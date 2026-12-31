@@ -1,0 +1,15 @@
+{
+  "id": "R1647",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for optimizing scaling and partitioning",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Choose a scaling strategy” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

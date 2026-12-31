@@ -1,0 +1,15 @@
+{
+  "id": "R1633",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Service Bus Dead-Letter Queues",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Maximum delivery count” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

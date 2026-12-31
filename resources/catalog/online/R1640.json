@@ -1,0 +1,15 @@
+{
+  "id": "R1640",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 39.3. Materialized Views",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/rules-materializedviews.html",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “39.3. Materialized Views” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

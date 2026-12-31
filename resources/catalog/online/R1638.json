@@ -1,0 +1,15 @@
+{
+  "id": "R1638",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 26.2. Log-Shipping Standby Servers",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/warm-standby.html",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “26.2.5. Streaming Replication” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

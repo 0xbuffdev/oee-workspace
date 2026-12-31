@@ -1,0 +1,15 @@
+{
+  "id": "R1621",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Busy Database antipattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examine the work performed by the database” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

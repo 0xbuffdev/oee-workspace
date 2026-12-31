@@ -1,0 +1,15 @@
+{
+  "id": "R1623",
+  "kind": "documentation",
+  "title": "node-postgres, Pool sizing",
+  "access": {
+    "mode": "free",
+    "url": "https://node-postgres.com/guides/pool-sizing",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Simple apps, dev mode, fixed instance counts, etc.” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

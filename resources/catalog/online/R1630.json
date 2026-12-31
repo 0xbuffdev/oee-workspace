@@ -1,0 +1,15 @@
+{
+  "id": "R1630",
+  "kind": "documentation",
+  "title": "MDN, Retry-After header",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Syntax” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

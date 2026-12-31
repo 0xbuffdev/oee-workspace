@@ -1,0 +1,15 @@
+{
+  "id": "R1644",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture Strategies for Performance Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Validate changes with hypothesis-driven experiments” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

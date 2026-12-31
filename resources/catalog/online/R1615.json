@@ -1,0 +1,15 @@
+{
+  "id": "R1615",
+  "kind": "documentation",
+  "title": "NIST, Measures of Scale",
+  "access": {
+    "mode": "free",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+    "notes": "Work through the example on paper, keeping the units and sample size visible."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Measures of Scale” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

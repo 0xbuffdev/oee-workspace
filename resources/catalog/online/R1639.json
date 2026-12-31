@@ -1,0 +1,15 @@
+{
+  "id": "R1639",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 26.4. Hot Standby",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/hot-standby.html",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “26.4.1. User's Overview” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

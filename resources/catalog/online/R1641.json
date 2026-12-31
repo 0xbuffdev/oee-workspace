@@ -1,0 +1,15 @@
+{
+  "id": "R1641",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Sequential Convoy Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Context and problem” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

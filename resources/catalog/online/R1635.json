@@ -1,0 +1,15 @@
+{
+  "id": "R1635",
+  "kind": "article",
+  "title": "Cloudflare, Sometimes I cache",
+  "access": {
+    "mode": "free",
+    "url": "https://blog.cloudflare.com/sometimes-i-cache/",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Expectation about cache revalidation” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

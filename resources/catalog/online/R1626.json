@@ -1,0 +1,15 @@
+{
+  "id": "R1626",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Throttling Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Solution” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

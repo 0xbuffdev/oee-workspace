@@ -1,0 +1,15 @@
+{
+  "id": "R1634",
+  "kind": "documentation",
+  "title": "Redis, Key eviction",
+  "access": {
+    "mode": "free",
+    "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Eviction policies” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

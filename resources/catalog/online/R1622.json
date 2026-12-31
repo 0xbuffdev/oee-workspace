@@ -1,0 +1,15 @@
+{
+  "id": "R1622",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 19.3. Connections and Authentication",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html",
+    "notes": "Read the named passage. Use synthetic records and a bounded local workload."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “19.3.1. Connection Settings” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
