@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-Open APP1, APP17, APP18, APP19, APP4 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+Open APP1, APP17, APP18, APP19, APP4, APP2 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -28,7 +28,9 @@ In [APP17, HTML & CSS Engineering](editorial/APP17-2026.12.1-REVIEW.md), write y
 
 [APP19, TypeScript Programming](editorial/APP19-2026.12.1-REVIEW.md) builds on APP18. In lesson 8.1, a count passes the compiler check and still gives the wrong answer. Run the same input through a checked reader to see where the mistake belongs.
 
-[APP4, Databases & Data Modeling](editorial/APP4-2026.12.1-REVIEW.md) starts from SEF10. In lesson 4.1, two loan fees add up to 10 but a report shows 30. Trace the extra rows in a private PostgreSQL database and check the corrected report. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
+[APP4, Databases & Data Modeling](editorial/APP4-2026.12.1-REVIEW.md) starts from SEF10. In lesson 4.1, two loan fees add up to 10 but a report shows 30. Trace the extra rows in a private PostgreSQL database and check the corrected report.
+
+[APP2, Browser & Frontend Engineering](editorial/APP2-2026.12.1-REVIEW.md) brings APP17 and APP19 together. In lesson 8.2, finish two searches in reverse order and check which result stays on screen. Use a local browser and compiled TypeScript. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
 
 The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and continue with [SYS2](editorial/SYS2-2026.12.1-REVIEW.md), then [SYS10](editorial/SYS10-2026.12.1-REVIEW.md), [SYS3](editorial/SYS3-2026.12.1-REVIEW.md), [SYS4](editorial/SYS4-2026.12.1-REVIEW.md), [SYS5](editorial/SYS5-2026.12.1-REVIEW.md), [SYS6](editorial/SYS6-2026.12.1-REVIEW.md), [SYS7](editorial/SYS7-2026.12.1-REVIEW.md) and [SYS8](editorial/SYS8-2026.12.1-REVIEW.md). The [SYS9 capstone](editorial/SYS9-2026.12.1-REVIEW.md) comes last. Record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
 

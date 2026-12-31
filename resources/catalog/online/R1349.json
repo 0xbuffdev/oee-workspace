@@ -1,0 +1,15 @@
+{
+  "id": "R1349",
+  "kind": "article",
+  "title": "web.dev, Back/forward cache",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/bfcache",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Update stale or sensitive data after bfcache restore” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

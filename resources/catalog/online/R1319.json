@@ -1,0 +1,15 @@
+{
+  "id": "R1319",
+  "kind": "documentation",
+  "title": "MDN, Making network requests with JavaScript",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Network_requests",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Serving your example from a server” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

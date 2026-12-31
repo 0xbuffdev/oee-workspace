@@ -1,0 +1,15 @@
+{
+  "id": "R1301",
+  "kind": "documentation",
+  "title": "MDN, Using microtasks in JavaScript with queueMicrotask()",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Tasks vs. microtasks” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

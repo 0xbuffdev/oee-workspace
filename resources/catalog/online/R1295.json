@@ -1,0 +1,15 @@
+{
+  "id": "R1295",
+  "kind": "documentation",
+  "title": "W3C, Developing a Keyboard Interface",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Discernible and Predictable Keyboard Focus” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

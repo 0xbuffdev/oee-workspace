@@ -1,0 +1,15 @@
+{
+  "id": "R1347",
+  "kind": "documentation",
+  "title": "OWASP, HTML5 Security Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+    "notes": "Read the defensive recommendations. Use fictional data and local responses only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Local Storage” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

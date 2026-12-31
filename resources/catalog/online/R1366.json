@@ -1,0 +1,15 @@
+{
+  "id": "R1366",
+  "kind": "documentation",
+  "title": "Testing Library, Guiding Principles",
+  "access": {
+    "mode": "free",
+    "url": "https://testing-library.com/docs/guiding-principles/",
+    "notes": "Read the principles only. Use existing browser tools without installing a library."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Guiding Principles” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

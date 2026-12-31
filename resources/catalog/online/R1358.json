@@ -1,0 +1,15 @@
+{
+  "id": "R1358",
+  "kind": "documentation",
+  "title": "W3C, Declaring language in HTML",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/International/questions/qa-html-language-declarations",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Quick answer” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

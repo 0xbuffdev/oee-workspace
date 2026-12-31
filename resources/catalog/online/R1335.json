@@ -1,0 +1,15 @@
+{
+  "id": "R1335",
+  "kind": "documentation",
+  "title": "GitHub Docs, Using pagination in the REST API",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
+    "notes": "Read the pagination example on paper. Simulate the pages locally without an account or API request."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “About pagination” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

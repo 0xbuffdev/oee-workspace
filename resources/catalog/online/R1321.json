@@ -1,0 +1,15 @@
+{
+  "id": "R1321",
+  "kind": "book",
+  "title": "The Elm Architecture",
+  "access": {
+    "mode": "free",
+    "url": "https://guide.elm-lang.org/architecture/",
+    "notes": "Use the diagram only. Apply the ideas in TypeScript without installing Elm."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The Basic Pattern” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

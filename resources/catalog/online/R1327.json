@@ -1,0 +1,15 @@
+{
+  "id": "R1327",
+  "kind": "article",
+  "title": "web.dev, Implement error handling when using the Fetch API",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/fetch-api-error-handling",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “When the network status code represents an error” and “When the Fetch API throws errors” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

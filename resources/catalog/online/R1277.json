@@ -1,0 +1,15 @@
+{
+  "id": "R1277",
+  "kind": "documentation",
+  "title": "W3C, Understanding SC 4.1.3 Status Messages (Level AA)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Status message examples” and “Intent” and “Modification of status text” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1365",
+  "kind": "documentation",
+  "title": "W3C, Understanding SC 2.4.7 Focus Visible (Level AA)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Intent” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

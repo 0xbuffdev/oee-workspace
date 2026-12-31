@@ -1,0 +1,15 @@
+{
+  "id": "R1334",
+  "kind": "documentation",
+  "title": "MDN, 429 Too Many Requests",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Response containing Retry-After header” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
