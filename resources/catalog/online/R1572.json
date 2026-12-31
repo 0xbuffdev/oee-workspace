@@ -1,0 +1,15 @@
+{
+  "id": "R1572",
+  "kind": "documentation",
+  "title": "Grafana k6, Thresholds",
+  "access": {
+    "mode": "free",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+    "notes": "Read the model only. Use paper or your own loopback fixture with a small preset limit. Skip remote example targets."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A percentile of requests finishes in a specified duration”, “Multiple thresholds on a single metric”, “Thresholds” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

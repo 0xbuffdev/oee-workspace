@@ -1,0 +1,15 @@
+{
+  "id": "R1565",
+  "kind": "documentation",
+  "title": "SLSA v1.2, Provenance",
+  "access": {
+    "mode": "free",
+    "url": "https://slsa.dev/spec/v1.2/provenance",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Provenance” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

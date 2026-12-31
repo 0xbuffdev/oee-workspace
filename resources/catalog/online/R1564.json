@@ -1,0 +1,15 @@
+{
+  "id": "R1564",
+  "kind": "documentation",
+  "title": "Reproducible Builds, Timestamps",
+  "access": {
+    "mode": "free",
+    "url": "https://reproducible-builds.org/docs/timestamps/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Timestamps are best avoided” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1567",
+  "kind": "documentation",
+  "title": "npm, npm sbom",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-sbom/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Example CycloneDX SBOM”, “Package lock only mode” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1555",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 27.2. The Cumulative Statistics System",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/monitoring-stats.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “27.2.3. pg_stat_activity” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

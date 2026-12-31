@@ -1,0 +1,15 @@
+{
+  "id": "R1550",
+  "kind": "documentation",
+  "title": "fast-check, Model based testing",
+  "access": {
+    "mode": "free",
+    "url": "https://fast-check.dev/docs/advanced/model-based-testing/",
+    "notes": "Read the example and try the idea in a local Node fixture. No online editor or extra package is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Define the commands”, “Replay model-based tests” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

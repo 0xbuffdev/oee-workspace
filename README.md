@@ -78,7 +78,7 @@ Open **Curriculum**, choose **SEF1** and look for **Course resources** above the
 
 Already in a lesson? Under **Optional study resources**, choose **Preview draft readings for this lesson**. Use **Open lesson** to return.
 
-Curriculum 2026.12.1 has draft readings for all eleven Foundations courses, all ten [Systems Engineering courses](resources/editorial/SYS-2026.12.1.md) and [the first ten Application Engineering courses](resources/editorial/APP-2026.12.1.md). The [reading plans](resources/README.md) still need independent review. Opening a preview leaves your files and progress alone. You can skip the readings and finish the course without buying a book.
+Curriculum 2026.12.1 has draft readings for all eleven Foundations courses, all ten [Systems Engineering courses](resources/editorial/SYS-2026.12.1.md) and [the first eleven Application Engineering courses](resources/editorial/APP-2026.12.1.md). The [reading plans](resources/README.md) still need independent review. Opening a preview leaves your files and progress alone. You can skip the readings and finish the course without buying a book.
 
 ## Stop and come back later
 
