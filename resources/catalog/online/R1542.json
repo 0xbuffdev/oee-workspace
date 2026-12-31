@@ -1,0 +1,15 @@
+{
+  "id": "R1542",
+  "kind": "documentation",
+  "title": "MDN, 202 Accepted",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Begin automated task” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

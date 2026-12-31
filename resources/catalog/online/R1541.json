@@ -1,0 +1,15 @@
+{
+  "id": "R1541",
+  "kind": "documentation",
+  "title": "MDN, Content-Disposition header",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Triggering download prompt for a resource” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

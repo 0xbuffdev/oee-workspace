@@ -1,0 +1,15 @@
+{
+  "id": "R1545",
+  "kind": "documentation",
+  "title": "MDN, Using server-sent events",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Fields”, “Closing event streams”, “Listening for custom events” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

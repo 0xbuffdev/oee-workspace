@@ -1,0 +1,15 @@
+{
+  "id": "R1535",
+  "kind": "article",
+  "title": "Martin Fowler, Monolith First",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Monolith First” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

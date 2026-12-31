@@ -1,0 +1,15 @@
+{
+  "id": "R1532",
+  "kind": "documentation",
+  "title": "MDN, Introduction to the server side",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Dynamic sites” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

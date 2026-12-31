@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-Open APP1, APP17, APP18, APP19, APP4, APP2, APP21, APP20, APP3 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+Open APP1, APP17, APP18, APP19, APP4, APP2, APP21, APP20, APP3, APP5 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -36,7 +36,9 @@ In [APP17, HTML & CSS Engineering](editorial/APP17-2026.12.1-REVIEW.md), write y
 
 [APP20, React Application Engineering](editorial/APP20-2026.12.1-REVIEW.md) follows APP2. Type a note next to Fern and reverse the rows in lesson 3.3. If the note moves to Oak, check which key the row uses. The same local project lets you finish two requests in reverse order and compare three ways to deliver a page.
 
-[APP3, Backend Framework Engineering](editorial/APP3-2026.12.1-REVIEW.md) follows APP19, APP21 and APP4. In lesson 8.5, two requests compete for the last seat. Compare what each client receives with the rows that PostgreSQL keeps. The practice project runs on your computer with fictional accounts. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
+[APP3, Backend Framework Engineering](editorial/APP3-2026.12.1-REVIEW.md) follows APP19, APP21 and APP4. In lesson 8.5, two requests compete for the last seat. Compare what each client receives with the rows that PostgreSQL keeps. The practice project runs on your computer with fictional accounts.
+
+[APP5, Full-Stack Application Architecture](editorial/APP5-2026.12.1-REVIEW.md) builds on APP20 and APP3. In lesson 5.5, a reservation succeeds but the reply never reaches the browser. Check the saved result before deciding what to do next. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
 
 The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and continue with [SYS2](editorial/SYS2-2026.12.1-REVIEW.md), then [SYS10](editorial/SYS10-2026.12.1-REVIEW.md), [SYS3](editorial/SYS3-2026.12.1-REVIEW.md), [SYS4](editorial/SYS4-2026.12.1-REVIEW.md), [SYS5](editorial/SYS5-2026.12.1-REVIEW.md), [SYS6](editorial/SYS6-2026.12.1-REVIEW.md), [SYS7](editorial/SYS7-2026.12.1-REVIEW.md) and [SYS8](editorial/SYS8-2026.12.1-REVIEW.md). The [SYS9 capstone](editorial/SYS9-2026.12.1-REVIEW.md) comes last. Record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
 

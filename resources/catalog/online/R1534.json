@@ -1,0 +1,15 @@
+{
+  "id": "R1534",
+  "kind": "documentation",
+  "title": "C4 model, System context diagram",
+  "access": {
+    "mode": "free",
+    "url": "https://c4model.com/diagrams/system-context",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “System context diagram” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
