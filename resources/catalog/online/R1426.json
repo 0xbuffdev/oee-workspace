@@ -1,0 +1,15 @@
+{
+  "id": "R1426",
+  "kind": "documentation",
+  "title": "React, Conditional Rendering",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/conditional-rendering",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Logical AND operator (&&)”, “Conditional (ternary) operator (? :)” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

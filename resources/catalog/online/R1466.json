@@ -1,0 +1,15 @@
+{
+  "id": "R1466",
+  "kind": "documentation",
+  "title": "TanStack Query, Query Invalidation",
+  "access": {
+    "mode": "free",
+    "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation",
+    "notes": "Trace the keys on paper with fictional records. Installing the library is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Query Matching with invalidateQueries” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

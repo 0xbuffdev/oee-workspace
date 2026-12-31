@@ -18,7 +18,8 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 - APP19 follows APP18. Start with a JavaScript function the learner can already test. Use a strict local TypeScript project and compare the diagnostics with a separate run of the emitted JavaScript. Include a bad input that reaches the running code.
 - APP4 follows SEF10 directly. Start on paper and use local PostgreSQL with synthetic records. Calculate the expected rows before running a query. Check concurrency in two sessions, tenant access with separate restricted logins and recovery in a fresh target.
 - APP2 builds on APP17 and APP19. Keep the interaction local and use native controls. Check keyboard focus, late replies and history in a browser. Label simulated responses and distinguish a reviewer walkthrough from a participant session.
-- APP21 builds on APP18. Explain HTTP where the learner first needs it. Use Node built-ins, small disposable fixtures and a loopback listener on an assigned port. Check received bytes, partial failures and resource cleanup. Check later courses against their own prerequisites.
+- APP21 builds on APP18. Explain HTTP where the learner first needs it. Use Node built-ins, small disposable fixtures and a loopback listener on an assigned port. Check received bytes, partial failures and resource cleanup.
+- APP20 builds on APP2. Use a local typed React project with synthetic replies. Trace state by row identity and request lifetime. Compare the HTML sent with the first working interaction. APP21 and a hosted backend are unnecessary.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route

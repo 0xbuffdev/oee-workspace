@@ -1,0 +1,15 @@
+{
+  "id": "R1479",
+  "kind": "documentation",
+  "title": "React, use",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/use",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Reading a Promise with use vs fetching in an Effect”, “Displaying an error with an Error Boundary”, “Reading a Promise with use” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

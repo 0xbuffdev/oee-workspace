@@ -1,0 +1,15 @@
+{
+  "id": "R1468",
+  "kind": "documentation",
+  "title": "React Router, Network Concurrency Management",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/explanation/concurrency",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Potential for Stale Data”, “Link Navigation” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

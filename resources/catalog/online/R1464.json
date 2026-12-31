@@ -1,0 +1,15 @@
+{
+  "id": "R1464",
+  "kind": "documentation",
+  "title": "React Router, Race Conditions",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/explanation/race-conditions",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Practical Benefits”, “Browser Behavior” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,3941 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "19b9168d7843498d0aa32d7b7b3c8a76bab5a1d3f81df935b0e09ed6300bb802",
+    "specification": "v0.2.0",
+    "course": "APP20",
+    "path": "curriculum/APP/APP20.md"
+  },
+  "notes": "Optional APP20 readings for #102. Start from APP2 and use a local React browser project with synthetic data. Use the course alone for 13.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "React as a Browser UI Runtime and Reproducible Toolchain",
+      "coverage": "partial",
+      "gap": "Begin with APP2 DOM behavior. The small local build demonstrates the browser boundary. A production framework remains a separate choice.",
+      "resources": [
+        {
+          "resource": "R1413",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How declarative UI compares to imperative"
+            ]
+          },
+          "purpose": "Start here. Compare the two ways to run the quiz. Stop when you can explain how the form changes after a wrong answer without listing DOM commands.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From DOM Manipulation to Declarative React** — Starting from APP2 browser interaction competence, briefly situate React's component approach historically and explain what it owns versus JavaScript, native HTML/CSS, React DOM, browser event behavior and a backend."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1414",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating the screen"
+            ]
+          },
+          "purpose": "See it work. A click runs JavaScript. The counter describes a new label, React DOM updates the button and the browser paints it. No server stores the count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From DOM Manipulation to Declarative React** — Starting from APP2 browser interaction competence, briefly situate React's component approach historically and explain what it owns versus JavaScript, native HTML/CSS, React DOM, browser event behavior and a backend."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1415",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 3: React commits changes to the DOM"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a native Save button twice, before and after a click. Circle the text React DOM changes. Who gives the button its Enter key behavior?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From DOM Manipulation to Declarative React** — Starting from APP2 browser interaction competence, briefly situate React's component approach historically and explain what it owns versus JavaScript, native HTML/CSS, React DOM, browser event behavior and a backend."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1416",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 1: Install a build tool"
+            ]
+          },
+          "purpose": "Start here. Read just the build tool introduction and first web example. A build tool turns source into browser files. Skip scaffolding if you already have a project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**React, React DOM and Development Tooling** — Choose supported mutually compatible React, React DOM, TypeScript and free local build/test releases; record exact package/lockfile provenance and explain Node's build-time role versus JavaScript executed by the browser."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1417",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding TypeScript to an existing React project"
+            ]
+          },
+          "purpose": "Try it yourself. Match the React type packages to the project. Record node --version and npm ls --depth=0 with the lockfile. Which files does the browser actually request?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**React, React DOM and Development Tooling** — Choose supported mutually compatible React, React DOM, TypeScript and free local build/test releases; record exact package/lockfile provenance and explain Node's build-time role versus JavaScript executed by the browser."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1418",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering an app fully built with React"
+            ]
+          },
+          "purpose": "Start here. Follow the DOM lookup through the first render call. Check where the HTML supplies the container and where the component appears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**A Root, Real Build and Safe Local Fixture** — Mount a typed root in a known DOM element, reproduce a missing-root or mismatched-renderer defect and inspect real browser output from a local served build rather than relying on type checking alone."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1418",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I’m getting an error: “Target container is not a DOM element”"
+            ]
+          },
+          "purpose": "See it work. A lookup for shelf returns null if the page calls it shelves. Compilation can succeed while the browser has nowhere to mount the view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**A Root, Real Build and Safe Local Fixture** — Mount a typed root in a known DOM element, reproduce a missing-root or mismatched-renderer defect and inspect real browser output from a local served build rather than relying on type checking alone."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1418",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I’ve created a root, but nothing is displayed"
+            ]
+          },
+          "purpose": "Try it yourself. Change only the container ID in a local copy, rebuild and open the client view. Record the first error. Restore the ID and verify a button changes the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**A Root, Real Build and Safe Local Fixture** — Mount a typed root in a known DOM element, reproduce a missing-root or mismatched-renderer defect and inspect real browser output from a local served build rather than relying on type checking alone."
+          },
+          "outcomeIds": [
+            "APP20-O1"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1419",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Server-side rendering"
+            ]
+          },
+          "purpose": "Start here. Read through client-side rendering. Sort the three approaches by when the first HTML with actual content becomes available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Library versus Full-Stack Framework Responsibility** — Distinguish HTML generation time, delivery/cache policy and client activation: compare static HTML with native navigation, a client-rendered shell, and build-time or request-time React HTML with hydration. Distinguish React Server Components from SSR and hydration; justify the client-only reference boundary without requiring APP21, APP3, a hosted framework or deprecated Create React App."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1420",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hydrating server-rendered HTML"
+            ]
+          },
+          "purpose": "See it work. A heading can arrive in the response before a React button works. Hydration connects React to matching HTML already on screen.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Library versus Full-Stack Framework Responsibility** — Distinguish HTML generation time, delivery/cache policy and client activation: compare static HTML with native navigation, a client-rendered shell, and build-time or request-time React HTML with hydration. Distinguish React Server Components from SSR and hydration; justify the client-only reference boundary without requiring APP21, APP3, a hosted framework or deprecated Create React App."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1421",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Server Components without a Server"
+            ]
+          },
+          "purpose": "Try it yourself. Draw separate columns for where a component runs, when HTML is made and when a button works. Which choice would still let a native link work without JavaScript?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Library versus Full-Stack Framework Responsibility** — Distinguish HTML generation time, delivery/cache policy and client activation: compare static HTML with native navigation, a client-rendered shell, and build-time or request-time React HTML with hydration. Distinguish React Server Components from SSR and hydration; justify the client-only reference boundary without requiring APP21, APP3, a hosted framework or deprecated Create React App."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "JSX, Typed Components and Intentional Composition",
+      "coverage": "partial",
+      "gap": "Use APP19 types and APP17 native controls. Check actual runtime inputs separately.",
+      "resources": [
+        {
+          "resource": "R1422",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JSX: Putting markup into JavaScript"
+            ]
+          },
+          "purpose": "Start here. Read through the first conversion. Find the JavaScript function that returns markup and the syntax the browser build must transform.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**JSX, React Elements and Executable Browser Output** — Trace a JSX expression into React elements and final DOM output, distinguishing JavaScript expression evaluation, JSX text escaping and HTML string injection."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1423",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using curly braces: A window into the JavaScript world"
+            ]
+          },
+          "purpose": "Try it yourself. Put the expression 2 + 3 in braces in a heading, then put it in quotes inside a JavaScript expression. Predict 5 versus literal text and inspect the DOM.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**JSX, React Elements and Executable Browser Output** — Trace a JSX expression into React elements and final DOM output, distinguishing JavaScript expression evaluation, JSX text escaping and HTML string injection."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1417",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TypeScript with React Components"
+            ]
+          },
+          "purpose": "Start here. Trace the button example through its props type. Mark what the caller must supply and what the function receives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Function Components, Typed Props and One-Way Ownership** — Build correctly invoked typed function components with meaningful required/optional props, event callbacks and readonly parent-owned data; rely on APP19 typing rather than repeat its language course."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1424",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passing event handlers as props"
+            ]
+          },
+          "purpose": "Try it yourself. Give a row a readonly book name and a callback that selects it. Omit the callback to see a type error, restore it and check that only the parent changes selection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Function Components, Typed Props and One-Way Ownership** — Build correctly invoked typed function components with meaningful required/optional props, event callbacks and readonly parent-owned data; rely on APP19 typing rather than repeat its language course."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1425",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Passing JSX as children"
+            ]
+          },
+          "purpose": "Start here. Follow the wrapper example until you see where nested content lands. Identify which component owns the frame and which supplies its contents.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Children, Composition and Semantic HTML** — Use children and cohesive components to share actual structure without overbuilding a configurable UI library; preserve native links, buttons, labels and fieldset behavior from APP17/APP2."
+          },
+          "outcomeIds": [
+            "APP20-O2",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1417",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Children"
+            ]
+          },
+          "purpose": "Try it yourself. Wrap a labeled input and a native button together. Check Tab order and label activation before and after wrapping. Does a children type guarantee a useful name?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Children, Composition and Semantic HTML** — Use children and cohesive components to share actual structure without overbuilding a configurable UI library; preserve native links, buttons, labels and fieldset behavior from APP17/APP2."
+          },
+          "outcomeIds": [
+            "APP20-O2",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1426",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Logical AND operator (&&)"
+            ]
+          },
+          "purpose": "Start here. Read through the warning about numbers on the left of a condition. Find the value returned when the count is zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional UI and Meaningful Empty States** — Render intentionally defined empty, failed, pending and result variants, handling null and falsy values accurately rather than accidentally displaying a count or contradictory text."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1426",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conditional (ternary) operator (? :)"
+            ]
+          },
+          "purpose": "See it work. Zero followed by logical AND returns zero, which React displays. A comparison such as count > 0 returns false for the same input, leaving that branch empty.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional UI and Meaningful Empty States** — Render intentionally defined empty, failed, pending and result variants, handling null and falsy values accurately rather than accidentally displaying a count or contradictory text."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1427",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid contradictions in state"
+            ]
+          },
+          "purpose": "Try it yourself. Render pending, failed, empty and two results one at a time. Check that zero results show an explanation without a stray digit or a second status.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional UI and Meaningful Empty States** — Render intentionally defined empty, failed, pending and result variants, handling null and falsy values accurately rather than accidentally displaying a count or contradictory text."
+          },
+          "outcomeIds": [
+            "APP20-O2"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1428",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dangerously setting the inner HTML"
+            ]
+          },
+          "purpose": "Start here. Compare text insertion with the raw markup example. Stop at the warning. Use only a fixed harmless formatting tag in your own example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safe Text, Attributes and Explicit HTML Trust** — Compare React's default text escaping with dangerouslySetInnerHTML; prove why user-controlled URLs, attributes and rendered trusted markup need separate context-sensitive validation and security decisions."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1429",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage with base URLs"
+            ]
+          },
+          "purpose": "Try it yourself. Display a string containing literal bold tags as a child and inspect the text node. Separately resolve /books and //example.invalid against a local base without visiting them. Which stays on the same origin?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safe Text, Attributes and Explicit HTML Trust** — Compare React's default text escaping with dangerouslySetInnerHTML; prove why user-controlled URLs, attributes and rendered trusted markup need separate context-sensitive validation and security decisions."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Render, Commit, Keys and State Identity",
+      "coverage": "partial",
+      "gap": "Test identity with visible drafts in a browser. Keep development observations separate from production behavior.",
+      "resources": [
+        {
+          "resource": "R1415",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 1: Trigger a render"
+            ]
+          },
+          "purpose": "Start here. Follow the three steps through browser paint. Locate the moment React computes output and the later point when a DOM change could occur.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Render, Commit and Browser Paint** — Predict React's render calculation and commit update without equating either with actual browser paint or assuming a single synchronous render."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1415",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 3: React commits changes to the DOM"
+            ]
+          },
+          "purpose": "Try it yourself. Type in the example input as the clock changes. Explain why an updated time need not overwrite the field. What could a render log alone prove?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Render, Commit and Browser Paint** — Predict React's render calculation and commit update without equating either with actual browser paint or assuming a single synchronous render."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1430",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Side Effects: (un)intended consequences"
+            ]
+          },
+          "purpose": "Start here. Trace the shared guest variable through two calls. Stop at the version that takes the number as input.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Render and React-Owned DOM** — Reproduce a render-time mutation/side effect or manual React-owned DOM change and show the resulting corruption or repeated behavior, then repair it with correct ownership."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1431",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Best practices for DOM manipulation with refs"
+            ]
+          },
+          "purpose": "Try it yourself. Call a helper that appends to a shared array twice. Compare it with one returning a new array. Let React render the result and check that the original list keeps its length.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Render and React-Owned DOM** — Reproduce a render-time mutation/side effect or manual React-owned DOM change and show the resulting corruption or repeated behavior, then repair it with correct ownership."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1432",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keeping list items in order with key"
+            ]
+          },
+          "purpose": "Start here. Follow one item through a reorder. Ask what identifies a row when its index changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Keyed Identity, Reorder and Form Preservation** — Use stable domain keys and type/position identity to reproduce lost/reassigned input state on insert/reorder and demonstrate intentional key-controlled reset, not random or list-index identity."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State is tied to a position in the render tree"
+            ]
+          },
+          "purpose": "See it work. Type blue beside Fern and reverse Fern and Oak. With index keys the first row still owns blue, so Oak now shows it. A book key lets Fern keep its note.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Keyed Identity, Reorder and Form Preservation** — Use stable domain keys and type/position identity to reproduce lost/reassigned input state on insert/reorder and demonstrate intentional key-controlled reset, not random or list-index identity."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1432",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rules of keys"
+            ]
+          },
+          "purpose": "Try it yourself. Start fresh with stable book IDs. Repeat the reversal, then insert a book at the front. Check that blue follows Fern. Change only its key and check for a deliberate reset.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Keyed Identity, Reorder and Form Preservation** — Use stable domain keys and type/position identity to reproduce lost/reassigned input state on insert/reorder and demonstrate intentional key-controlled reset, not random or list-index identity."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Same component at the same position preserves state"
+            ]
+          },
+          "purpose": "Start here. Read through the example that switches component types. Locate the position in the returned tree rather than the line of source code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Layout Changes, Component Position and Controlled Tests** — Move a subtree or change its type/key, predict which state and focus survives, then verify actual DOM behavior without relying on undocumented Fiber internals."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Different components at the same position reset state"
+            ]
+          },
+          "purpose": "Try it yourself. Toggle a class on a wrapper, then replace the wrapper with a different element. Compare the draft and document.activeElement after each change. Which subtree was replaced?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Layout Changes, Component Position and Controlled Tests** — Move a subtree or change its type/key, predict which state and focus survives, then verify actual DOM behavior without relying on undocumented Fiber internals."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1434",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fixing bugs found by double rendering in development"
+            ]
+          },
+          "purpose": "Start here. Follow the story list through the second render. Find which array keeps the extra item and where the copy fixes it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Development Strict Mode Purity versus Production Semantics** — Observe development purity and setup/cleanup probes on a recorded React version, separate them from production guarantees and design an idempotent check that does not depend on a fixed render count."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        },
+        {
+          "resource": "R1430",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Detecting impure calculations with StrictMode"
+            ]
+          },
+          "purpose": "Try it yourself. Compare development Strict Mode and a production build with identical inputs. Assert that exactly one extra row is visible, regardless of how often the function ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Development Strict Mode Purity versus Production Semantics** — Observe development purity and setup/cleanup probes on a recorded React version, separate them from production guarantees and design an idempotent check that does not depend on a fixed render count."
+          },
+          "outcomeIds": [
+            "APP20-O3"
+          ],
+          "assessmentIds": [
+            "APP20-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Render Snapshots, User Events and Correct State Updates",
+      "coverage": "partial",
+      "gap": "Trace one event at a time before combining updates. Confirm the result on screen.",
+      "resources": [
+        {
+          "resource": "R1435",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering takes a snapshot in time"
+            ]
+          },
+          "purpose": "Start here. Follow the three setter calls in one click. Stop before the delayed example and predict which number the handler still sees.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Event Handlers and Snapshot Semantics** — Explain which state each React event handler sees, preserve native event defaults and distinguish an intentional user action from a reactive synchronization process."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1424",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preventing default behavior"
+            ]
+          },
+          "purpose": "Try it yourself. Log a field before and after requesting a change and compare with the next screen. Use preventDefault only on the local form submission. Can Enter still submit it?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Event Handlers and Snapshot Semantics** — Explain which state each React event handler sees, preserve native event defaults and distinguish an intentional user action from a reactive synchronization process."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1436",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating the same state multiple times before the next render"
+            ]
+          },
+          "purpose": "Start here. Read the first updater queue from top to bottom. Write down the value passed to each function.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Queued Updaters, Batching and Immutable Changes** — Diagnose a repeated-increment or array/object mutation defect; repair with functional updaters and immutable structural changes without assuming immediate setter results."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1436",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What happens if you update state after replacing it"
+            ]
+          },
+          "purpose": "See it work. From zero, replacing with five then adding one gives six. Replacing with five again at the end would discard that increment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Queued Updaters, Batching and Immutable Changes** — Diagnose a repeated-increment or array/object mutation defect; repair with functional updaters and immutable structural changes without assuming immediate setter results."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1437",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Replacing items in an array"
+            ]
+          },
+          "purpose": "Try it yourself. Increase one book count twice in a single click with updater functions and map. Check for two extra copies and verify the old array still holds the original count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Queued Updaters, Batching and Immutable Changes** — Diagnose a repeated-increment or array/object mutation defect; repair with functional updaters and immutable structural changes without assuming immediate setter results."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1438",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating state based on props or state"
+            ]
+          },
+          "purpose": "Start here. Compare storing a full name with computing it. Stop when you can name both inputs and the redundant update.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Derived Values Instead of Redundant Effects** — Compute filtered/aggregated displays from props and state during render, correcting an effect-driven duplicate that becomes stale or triggers avoidable updates."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1427",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid redundant state"
+            ]
+          },
+          "purpose": "Try it yourself. Filter two books during render and read the length of that list. Clear the filter. Check that the count and rows agree without another setter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Derived Values Instead of Redundant Effects** — Compute filtered/aggregated displays from props and state during render, correcting an effect-driven duplicate that becomes stale or triggers avoidable updates."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1427",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid contradictions in state"
+            ]
+          },
+          "purpose": "Start here. Trace the message example from editing to sent. Which pair of booleans would permit an impossible screen?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Discriminated Transitions and Invalid States** — Represent actual UI phases with a tagged state model and a tested transition table rather than contradictory loading/success/error booleans."
+          },
+          "outcomeIds": [
+            "APP20-O4",
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1154",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Discriminated unions"
+            ]
+          },
+          "purpose": "Try it yourself. Give a form one phase tag. Allow an error message only in the failed case. Try to read that field before narrowing, then reject a success event received while idle.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Discriminated Transitions and Invalid States** — Represent actual UI phases with a tagged state model and a tested transition table rather than contradictory loading/success/error booleans."
+          },
+          "outcomeIds": [
+            "APP20-O4",
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resetting a form with a key"
+            ]
+          },
+          "purpose": "Start here. Trace the recipient change in the chat example. Identify the smallest part of the tree that should lose a draft.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Ownership, Local Reset and User Intent** — Demonstrate a component identity or route change that intentionally resets one region while preserving unrelated drafts, selection or keyboard focus."
+          },
+          "outcomeIds": [
+            "APP20-O3",
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1439",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A single source of truth for each state"
+            ]
+          },
+          "purpose": "Try it yourself. Keep a search box outside a keyed editor. Switch books after typing in both fields. Check that the search survives and the editor resets. Where did focus land?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Ownership, Local Reset and User Intent** — Demonstrate a component identity or route change that intentionally resets one region while preserving unrelated drafts, selection or keyboard focus."
+          },
+          "outcomeIds": [
+            "APP20-O3",
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1436",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Challenge 1 of 2: Fix a request counter"
+            ]
+          },
+          "purpose": "Start here. Read only the broken counter and first task. Write a line for each click and each completion before looking at a solution.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**State Repair under Unfamiliar Event Order** — Apply an unseen bounded sequence of events, predict the resulting render snapshot, reproduce the failure and verify a minimal correction with a behavior test."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1435",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State over time"
+            ]
+          },
+          "purpose": "Try it yourself. Start two local requests and finish the second first. Check pending counts of 1, 2, 1 and 0. Replace captured counts with updaters and repeat in the other order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**State Repair under Unfamiliar Event Order** — Apply an unseen bounded sequence of events, predict the resulting render snapshot, reproduce the failure and verify a minimal correction with a behavior test."
+          },
+          "outcomeIds": [
+            "APP20-O4"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "React Forms, Submission and Accessible Recovery",
+      "coverage": "partial",
+      "gap": "Use invented values and a local submission stub. A disabled button cannot confirm a remote write.",
+      "resources": [
+        {
+          "resource": "R1440",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Providing an initial value for an input"
+            ]
+          },
+          "purpose": "Start here. Compare an initial value with the controlled example below it. Find which value React supplies on every edit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Form Semantics with Deliberate React Control** — Reuse APP17/APP2 form semantics and compare controlled value/onChange with defaultValue/refs/FormData; justify the source of truth for a real task rather than default to one method."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1440",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Controlling an input with a state variable"
+            ]
+          },
+          "purpose": "See it work. A value bound to an unchanged state variable snaps back after a keystroke. A default value only seeds the field, leaving later edits to the browser.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Form Semantics with Deliberate React Control** — Reuse APP17/APP2 form semantics and compare controlled value/onChange with defaultValue/refs/FormData; justify the source of truth for a real task rather than default to one method."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1440",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading the input values when submitting a form"
+            ]
+          },
+          "purpose": "Try it yourself. Give both fields names. Edit them and submit with Enter into a local handler. Compare FormData with the visible text and explain which field needs an onChange update.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Form Semantics with Deliberate React Control** — Reuse APP17/APP2 form semantics and compare controlled value/onChange with defaultValue/refs/FormData; justify the source of truth for a real task rather than default to one method."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1440",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Displaying inputs of different types"
+            ]
+          },
+          "purpose": "Start here. Trace the text and checkbox examples. Match value to text and checked to the boolean. Compare the selected value of a native menu.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Different Field Kinds and Actual Validation** — Model text, checkbox, select and file inputs without treating FileList as ordinary controlled text. Combine native validity with explicit runtime domain checks; a TypeScript type is not input validation."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1441",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Getting information on selected files"
+            ]
+          },
+          "purpose": "See it work. A file picker supplies a list of files. With no selection its length is zero. A displayed filename alone cannot establish the file contents.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Different Field Kinds and Actual Validation** — Model text, checkbox, select and file inputs without treating FileList as ordinary controlled text. Combine native validity with explicit runtime domain checks; a TypeScript type is not input validation."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1311",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Constraint validation process"
+            ]
+          },
+          "purpose": "Try it yourself. Try spaces in a required text field and an unchecked box. Compare native validity with a trimmed title rule. Use a disposable empty file and inspect only its size locally.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Different Field Kinds and Actual Validation** — Model text, checkbox, select and file inputs without treating FileList as ordinary controlled text. Combine native validity with explicit runtime domain checks; a TypeScript type is not input validation."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1413",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 1: Identify your component’s different visual states"
+            ]
+          },
+          "purpose": "Start here. Sketch the form while it waits and after an error. Stop once you know which actions should remain possible in each state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pending, Duplicate and Uncertain Submission** — Use a bounded submission state machine to avoid accidental duplicate clicks and preserve draft content on recoverable errors; distinguish UI disablement from server idempotency or undoing an uncertain write."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1442",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Display a pending state with an action prop"
+            ]
+          },
+          "purpose": "See it work. A pending indicator can block a second click while a form Action runs. If the reply disappears after a write, the browser still cannot tell whether the write happened.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pending, Duplicate and Uncertain Submission** — Use a bounded submission state machine to avoid accidental duplicate clicks and preserve draft content on recoverable errors; distinguish UI disablement from server idempotency or undoing an uncertain write."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1443",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Handling form submission with an event handler"
+            ]
+          },
+          "purpose": "Try it yourself. Count local handler calls for a quick double submission. Hold the reply, then mark its outcome unknown. Keep the draft and require a status check before another write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pending, Duplicate and Uncertain Submission** — Use a bounded submission state machine to avoid accidental duplicate clicks and preserve draft content on recoverable errors; distinguish UI disablement from server idempotency or undoing an uncertain write."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "In-line feedback"
+            ]
+          },
+          "purpose": "Start here. Read through the after-submit example. Pair each error with the control it explains. Decide where a keyboard user can correct the first problem.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Field Errors, Status and Focus** — Associate labels/error messages/status text with real form controls; test keyboard navigation, appropriate focus movement and nonduplicated live announcements after React rerenders."
+          },
+          "outcomeIds": [
+            "APP20-O5",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1444",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Generating unique IDs for accessibility attributes"
+            ]
+          },
+          "purpose": "Try it yourself. Render two copies of a field with distinct IDs and matching descriptions. Submit empty values, focus the first invalid field and check which error each name and description identifies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Field Errors, Status and Focus** — Associate labels/error messages/status text with real form controls; test keyboard navigation, appropriate focus movement and nonduplicated live announcements after React rerenders."
+          },
+          "outcomeIds": [
+            "APP20-O5",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1443",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Handling form submission with an event handler"
+            ]
+          },
+          "purpose": "Start here. Compare the ordinary handler with the next action example. Stop before Server Functions. Which one gets an event and which gets FormData?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**React Form APIs and Supported-Version Decisions** — Compare standard event submission with installed-release supported action/form helpers when beneficial, without requiring an unverified experimental API or a framework server."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1442",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "status.pending is never true"
+            ]
+          },
+          "purpose": "Try it yourself. Check the installed React DOM version. Place a pending indicator inside the form and compare with reading status in its parent. Keep an ordinary handler if the helper is unavailable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**React Form APIs and Supported-Version Decisions** — Compare standard event submission with installed-release supported action/form helpers when beneficial, without requiring an unverified experimental API or a framework server."
+          },
+          "outcomeIds": [
+            "APP20-O5"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1413",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 5: Connect the event handlers to set state"
+            ]
+          },
+          "purpose": "Start here. Follow the path from a wrong answer back to editing. Locate what unlocks the controls and what keeps the answer available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**An Adversarial Form Recovery** — Inject invalid domain input, late failure, route change or unmounted form and verify that meaningful draft/state and accessible recovery policies remain coherent."
+          },
+          "outcomeIds": [
+            "APP20-O5",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "After submit"
+            ]
+          },
+          "purpose": "Try it yourself. Fail a local submission after navigating away, then return. Check that the old error never steals focus from the new view. Verify the documented draft policy and retry by keyboard.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**An Adversarial Form Recovery** — Inject invalid domain input, late failure, route change or unmounted form and verify that meaningful draft/state and accessible recovery policies remain coherent."
+          },
+          "outcomeIds": [
+            "APP20-O5",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Hooks, Refs and Owned External Synchronization",
+      "coverage": "partial",
+      "gap": "Track live handles through replacement and unmount. Verify focus with an actual keyboard.",
+      "resources": [
+        {
+          "resource": "R1445",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Only call Hooks at the top level"
+            ]
+          },
+          "purpose": "Start here. Follow the examples through the first conditional call. Mark the order of useState and useEffect when a flag changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rules of Hooks, Identity and Negative Cases** — Use state/effect/custom Hooks only at valid React component or custom Hook top levels; demonstrate one conditional-Hook/lint failure and correct rule adherence under changing props."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1446",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Invalid"
+            ]
+          },
+          "purpose": "Try it yourself. Compare an early return above a state Hook with the valid version below it. Move the condition inside an Effect or split the component. Check that each mounted component now calls its Hooks consistently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Rules of Hooks, Identity and Negative Cases** — Use state/effect/custom Hooks only at valid React component or custom Hook top levels; demonstrate one conditional-Hook/lint failure and correct rule adherence under changing props."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What are Effects and how are they different from events?"
+            ]
+          },
+          "purpose": "Start here. Compare a click with keeping a video player in sync. Ask whether a particular user action or the presence of the view requires the work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Render Calculations, Events and True Effects** — Classify pure derivation, user-triggered work and external subscription or DOM integration; replace an unnecessary Effect with render/event logic and justify remaining synchronization."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1438",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sharing logic between event handlers"
+            ]
+          },
+          "purpose": "Try it yourself. Sort a filtered count, a Save click and a window listener into render, handler and Effect. Change the filter. Which operation would be wrong to repeat?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Render Calculations, Events and True Effects** — Classify pure derivation, user-triggered work and external subscription or DOM integration; replace an unnecessary Effect with render/event logic and justify remaining synchronization."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1448",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How React re-synchronizes your Effect"
+            ]
+          },
+          "purpose": "Start here. Follow the change of chat room. Write the old and new room names next to the disconnect and connect calls.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Reactive Dependencies and Strict Mode Setup/Cleanup** — Synchronize a mock external resource with truthful dependencies, demonstrate development setup-cleanup-setup probes and prove that current subscriptions do not leak or duplicate."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1434",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fixing bugs found by re-running Effects in development"
+            ]
+          },
+          "purpose": "See it work. An initial connect, disconnect and reconnect can leave one live connection in development. Counting only starts makes a correct cleanup look like a leak.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Reactive Dependencies and Strict Mode Setup/Cleanup** — Synchronize a mock external resource with truthful dependencies, demonstrate development setup-cleanup-setup probes and prove that current subscriptions do not leak or duplicate."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 3: Add cleanup if needed"
+            ]
+          },
+          "purpose": "Try it yourself. Track active handles in a local set. Switch rooms twice and unmount. Expect one current handle while mounted and none afterward. Repeat without cleanup to expose the leak.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Reactive Dependencies and Strict Mode Setup/Cleanup** — Synchronize a mock external resource with truthful dependencies, demonstrate development setup-cleanup-setup probes and prove that current subscriptions do not leak or duplicate."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1449",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Differences between refs and state"
+            ]
+          },
+          "purpose": "Start here. Compare the counters. Explain why changing a ref alone cannot refresh the label on a button.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Refs versus Render State and Focus Timing** — Use stable mutable refs for appropriate handles or DOM focus instead of UI data, distinguish when useLayoutEffect is justified for pre-paint measurement and qualify blocking/render implications."
+          },
+          "outcomeIds": [
+            "APP20-O7"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1431",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example: Focusing a text input"
+            ]
+          },
+          "purpose": "See it work. After the input commits, the ref points to its DOM node. A button handler can call focus on that node without storing it in render state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Refs versus Render State and Focus Timing** — Use stable mutable refs for appropriate handles or DOM focus instead of UI data, distinguish when useLayoutEffect is justified for pre-paint measurement and qualify blocking/render implications."
+          },
+          "outcomeIds": [
+            "APP20-O7"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1450",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring layout before the browser repaints the screen"
+            ]
+          },
+          "purpose": "Try it yourself. Try normal button-driven focus first. Read the tooltip measurement example and name the visible jump that might justify blocking paint. Does the button need that measurement?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Refs versus Render State and Focus Timing** — Use stable mutable refs for appropriate handles or DOM focus instead of UI data, distinguish when useLayoutEffect is justified for pre-paint measurement and qualify blocking/render implications."
+          },
+          "outcomeIds": [
+            "APP20-O7"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1451",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Controlling a non-React widget"
+            ]
+          },
+          "purpose": "Start here. Trace the map instance from its first construction to a zoom change. Notice why this particular example needs no explicit teardown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Non-React Widget with Create/Update/Destroy** — Integrate a small supplied external widget, prove its instance is not recreated on every render, preserve React-owned DOM and dispose on prop change/unmount."
+          },
+          "outcomeIds": [
+            "APP20-O7"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Controlling non-React widgets"
+            ]
+          },
+          "purpose": "Try it yourself. Give a mock widget a private empty container and a listener. Separate setup from value updates. Count live listeners after three updates and after unmount. Expect one, then zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Non-React Widget with Create/Update/Destroy** — Integrate a small supplied external widget, prove its instance is not recreated on every render, preserve React-owned DOM and dispose on prop change/unmount."
+          },
+          "outcomeIds": [
+            "APP20-O7"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1452",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering to a different part of the DOM"
+            ]
+          },
+          "purpose": "Start here. Find where the portal appears in the DOM and which React ancestor receives a click. Stop at the modal example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Portals, DOM Placement and Interaction Semantics** — Use a justified overlay/portal, inspect React event ancestry versus DOM placement and demonstrate focus/keyboard behavior rather than assuming portal insertion makes a modal accessible."
+          },
+          "outcomeIds": [
+            "APP20-O7",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1296",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyboard Interaction"
+            ]
+          },
+          "purpose": "Try it yourself. Open a local dialog by keyboard. Check Tab in both directions, Escape and return to the opener. Record any escape of focus separately from where the portal was inserted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Portals, DOM Placement and Interaction Semantics** — Use a justified overlay/portal, inspect React event ancestry versus DOM placement and demonstrate focus/keyboard behavior rather than assuming portal insertion makes a modal accessible."
+          },
+          "outcomeIds": [
+            "APP20-O7",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data"
+            ]
+          },
+          "purpose": "Start here. Follow the cleanup flag through two successive user IDs. Locate the exact point where an old response loses permission to update the view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cancellable Work and Stale-Effect Ownership** — Use an Effect only when it actually owns a request/subscription, abort or ignore outdated completions on dependency/identity change and explain why abort does not guarantee server rollback."
+          },
+          "outcomeIds": [
+            "APP20-O6",
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "Try it yourself. Add an abort signal to a local read and also guard the completion. Let the older fixture ignore cancellation. Verify it still cannot replace the new view. What remains unknown for a write?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cancellable Work and Stale-Effect Ownership** — Use an Effect only when it actually owns a request/subscription, abort or ignore outdated completions on dependency/identity change and explain why abort does not guarantee server rollback."
+          },
+          "outcomeIds": [
+            "APP20-O6",
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1453",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom Hooks let you share stateful logic, not state itself"
+            ]
+          },
+          "purpose": "Start here. Follow both form fields. Identify which code is shared and where the two values live.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A Small Custom Hook and Independent Instances** — Extract reusable behavior without sharing accidental global state, preserve dependency correctness, and test two separate component instances and cleanup."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1451",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Wrapping Effects in custom Hooks"
+            ]
+          },
+          "purpose": "Try it yourself. Mount two copies of a local subscription Hook. Remove one. Send an event to the remaining copy and check for one update and no listener for the removed copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A Small Custom Hook and Independent Instances** — Extract reusable behavior without sharing accidental global state, preserve dependency correctness, and test two separate component instances and cleanup."
+          },
+          "outcomeIds": [
+            "APP20-O6"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1454",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why is suppressing the dependency linter so dangerous?"
+            ]
+          },
+          "purpose": "Start here. Trace the timer callback back to the render that created it. Note the first value it keeps reading after the input changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Synchronization Defect and Verified Repair** — Reproduce a stale closure, lingering widget or duplicate subscription; show failing-before/passing-after component behavior under the selected strict/development configuration and honest production limits."
+          },
+          "outcomeIds": [
+            "APP20-O6",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Subscribing to events"
+            ]
+          },
+          "purpose": "Try it yourself. Register a local resize handler and deliberately omit its removal. Change views twice and trigger one resize. Restore cleanup with the same handler and verify one current response, then none after unmount.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Synchronization Defect and Verified Repair** — Reproduce a stale closure, lingering widget or duplicate subscription; show failing-before/passing-after component behavior under the selected strict/development configuration and honest production limits."
+          },
+          "outcomeIds": [
+            "APP20-O6",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Feature Boundaries, Reducers and Shared State",
+      "coverage": "partial",
+      "gap": "Compare two independent features before adding shared state. External store integration is optional.",
+      "resources": [
+        {
+          "resource": "R1439",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lifting state up by example"
+            ]
+          },
+          "purpose": "Start here. Follow the accordion through lifting state. Find the first ancestor that can keep both panels consistent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Local, Lifted and Shared State Responsibility** — Assign a draft, selection and user identity to the nearest justified owners; compare explicit props with lifted state and reject unjustified global mutable state."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1455",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 4: Identify where your state should live"
+            ]
+          },
+          "purpose": "Try it yourself. Place two book editors beside one selection summary. Keep draft typing private and lift only selection. Check that editing one book leaves the other unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Local, Lifted and Shared State Responsibility** — Assign a draft, selection and user identity to the nearest justified owners; compare explicit props with lifted state and reject unjustified global mutable state."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1456",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 1: Move from setting state to dispatching actions"
+            ]
+          },
+          "purpose": "Start here. Follow one task change from an event to the action and reducer. Keep I/O in the caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Feature Components and Pure Reducer Transitions** — Separate one feature's domain, view and transport contracts; use a reducer for a real multi-action transition problem and test illegal transitions independently."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1457",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Writing the reducer function"
+            ]
+          },
+          "purpose": "Try it yourself. Call a reducer directly with idle and a completion event. Require idle to survive. Then send start and completion in order and check the new phase without rendering.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Feature Components and Pure Reducer Transitions** — Separate one feature's domain, view and transport contracts; use a reducer for a real multi-action transition problem and test illegal transitions independently."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1458",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The problem with passing props"
+            ]
+          },
+          "purpose": "Start here. Trace a value through the intermediate components. Compare the nearest provider with passing one explicit prop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Context Scope, Re-Renders and Explicit Dependencies** — Use Context for a real scoped theme/service/identity dependency, diagnose wide-provider invalidation and compare a simpler local prop or smaller provider boundary."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1459",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Optimizing re-renders when passing objects and functions"
+            ]
+          },
+          "purpose": "See it work. A new object can notify consumers even if the user name inside it is unchanged. A sibling outside the provider reads a different source.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Context Scope, Re-Renders and Explicit Dependencies** — Use Context for a real scoped theme/service/identity dependency, diagnose wide-provider invalidation and compare a simpler local prop or smaller provider boundary."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1459",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overriding context for a part of the tree"
+            ]
+          },
+          "purpose": "Try it yourself. Put two sections under different themes. Change only one provider. Check both headings and compare the work with passing a color directly.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Context Scope, Re-Renders and Explicit Dependencies** — Use Context for a real scoped theme/service/identity dependency, diagnose wide-provider invalidation and compare a simpler local prop or smaller provider boundary."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1460",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Subscribing to a browser API"
+            ]
+          },
+          "purpose": "Start here. Trace subscribe and getSnapshot in the browser example. Where does the current value live when all React views disappear?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Custom Hooks and External Store Ownership** — Define one reusable feature Hook or provided external-store adapter, explain useSyncExternalStore only if an actual external source exists and avoid mandatory Redux/Zustand."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1460",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "I’m getting an error: “The result of getSnapshot should be cached”"
+            ]
+          },
+          "purpose": "Try it yourself. Make a mock store return a new object on every read, then return the same snapshot until a change. Compare two reads with Object.is. Would local component state be simpler here?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Custom Hooks and External Store Ownership** — Define one reusable feature Hook or provided external-store adapter, explain useSyncExternalStore only if an actual external source exists and avoid mandatory Redux/Zustand."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1461",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating a nested object"
+            ]
+          },
+          "purpose": "Start here. Follow each copy from the changed field back to the outer object. Stop after the explanation of shared references.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State Immutability and Boundary Validation** — Validate incoming unknown data before trusted feature state, and trace why mutating a shared nested record causes consumer inconsistency despite TypeScript checks."
+          },
+          "outcomeIds": [
+            "APP20-O4",
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1154",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using type predicates"
+            ]
+          },
+          "purpose": "Try it yourself. Pass a record with a numeric title into a guard expecting a string. Reject it before storing it. For a valid edit, check that a second view holding the old object still sees its old title.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**State Immutability and Boundary Validation** — Validate incoming unknown data before trusted feature state, and trace why mutating a shared nested record causes consumer inconsistency despite TypeScript checks."
+          },
+          "outcomeIds": [
+            "APP20-O4",
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS2"
+          ]
+        },
+        {
+          "resource": "R1456",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Comparing useState and useReducer"
+            ]
+          },
+          "purpose": "Start here. Compare the code needed to add a new action with the work needed to test it. Which complexity belongs to the feature?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Change-Cost Comparison and Architecture Defense** — Implement a small unfamiliar requirement twice conceptually or with scoped alternatives; demonstrate the chosen ownership's effect on coupling, testing and independent feature instances."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1462",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 2: Put state and dispatch into context"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch Undo for one of two shelves. Compare a single top-level provider with two local reducers. Count changed consumers and test that Undo on one shelf leaves the other alone.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Change-Cost Comparison and Architecture Defense** — Implement a small unfamiliar requirement twice conceptually or with scoped alternatives; demonstrate the chosen ownership's effect on coupling, testing and independent feature instances."
+          },
+          "outcomeIds": [
+            "APP20-O8"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "React Async Data, Cache and Mutation Correctness",
+      "coverage": "partial",
+      "gap": "Use synthetic responses with explicit completion controls. Cache examples illustrate design choices without installing a library.",
+      "resources": [
+        {
+          "resource": "R1451",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data with Effects"
+            ]
+          },
+          "purpose": "Start here. Trace the request and cleanup in the biography example. Draw a line between the function that returns data and the view that decides when it is useful.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**React Ownership of an APP2 Transport Boundary** — Use APP2's established Fetch/HTTP status and response contracts as an injected local adapter; show what React newly owns about render lifetime, pending state and identity changes."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1463",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Providing Data"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the read with a local function returning a Promise. List what a route loader could own instead. Verify pending and success without adding a router dependency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**React Ownership of an APP2 Transport Boundary** — Use APP2's established Fetch/HTTP status and response contracts as an injected local adapter; show what React newly owns about render lifetime, pending state and identity changes."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking response status"
+            ]
+          },
+          "purpose": "Start here. Read through body handling. Separate a rejected request from a received error response before deciding whether to parse a body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runtime-Validated Responses and Distinct UI Outcomes** — Decode unknown data before typed domain use, including successful no-body, malformed JSON, HTTP errors versus network rejection, forbidden, empty and recoverable states."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1154",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "typeof type guards"
+            ]
+          },
+          "purpose": "See it work. A response containing a number where the title should be a string can parse successfully. Test the field before giving it to a typed row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runtime-Validated Responses and Distinct UI Outcomes** — Decode unknown data before typed domain use, including successful no-body, malformed JSON, HTTP errors versus network rejection, forbidden, empty and recoverable states."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading the response body"
+            ]
+          },
+          "purpose": "Try it yourself. Feed a local decoder a 204 with no body, a 403, broken JSON, an empty list and a rejected request. Check that only the empty list reaches the zero-results view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Runtime-Validated Responses and Distinct UI Outcomes** — Decode unknown data before typed domain use, including successful no-body, malformed JSON, HTTP errors versus network rejection, forbidden, empty and recoverable states."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data"
+            ]
+          },
+          "purpose": "Start here. Trace the two requests and their cleanup. Pause before the second reply and predict what happens if the older one arrives last.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Late Results, Identity Changes and Unmounted Views** — Use controlled promise settlement to reproduce a stale response after prop/route/user change, then prove an obsolete result cannot overwrite current content even when abort is late."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1451",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data with Effects"
+            ]
+          },
+          "purpose": "See it work. Choose Oak, finish Oak and then finish Fern. Both promises settle. Without the guard, the screen says Selected Oak. Reply Fern. Cleanup makes the old callback ignore Fern.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Late Results, Identity Changes and Unmounted Views** — Use controlled promise settlement to reproduce a stale response after prop/route/user change, then prove an obsolete result cannot overwrite current content even when abort is late."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Practical Benefits"
+            ]
+          },
+          "purpose": "Try it yourself. Resolve the same pair in both orders and after unmount. Check the selected name and reply separately. Let the old request complete even when the newer one has finished.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Late Results, Identity Changes and Unmounted Views** — Use controlled promise settlement to reproduce a stale response after prop/route/user change, then prove an obsolete result cannot overwrite current content even when abort is late."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1465",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Array Keys with variables"
+            ]
+          },
+          "purpose": "Start here. Read through the variable dependency rule. A cache key identifies which inputs a stored answer belongs to. Use the examples as sketches only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cache Invalidation and Sensitive Scope** — Define key, freshness, eviction and user-identity partitioning for a bounded local cache, including logout; defend when a compatible declarative library/router loader would be safer than hand-coded Effect caching."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1466",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Query Matching with invalidateQueries"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch keys for two readers requesting book 7. Change one note, mark its entry stale and clear that reader’s entries at logout. Verify the next reader never sees the old note, even briefly.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cache Invalidation and Sensitive Scope** — Define key, freshness, eviction and user-identity partitioning for a bounded local cache, including logout; defend when a compatible declarative library/router loader would be safer than hand-coded Effect caching."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1467",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How optimistic state works"
+            ]
+          },
+          "purpose": "Start here. Compare the temporary display with the confirmed value. Follow one failed update before considering automatic retries.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation, Optimism and Uncertain Commit** — Integrate a local synthetic mutation, explicit pending/rollback or reconciliation behavior, and a no-blind-retry rule for a side effect that may already have completed."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1468",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Potential for Stale Data"
+            ]
+          },
+          "purpose": "See it work. A request can reach its destination before cancellation. A missing reply after Save leaves two possibilities, a committed change or no change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation, Optimism and Uncertain Commit** — Integrate a local synthetic mutation, explicit pending/rollback or reconciliation behavior, and a no-blind-retry rule for a side effect that may already have completed."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1467",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Optimistic delete with error recovery"
+            ]
+          },
+          "purpose": "Try it yourself. Simulate a refused deletion and a lost acknowledgement separately. Restore the refused item. For the uncertain case, read back the fixture before deciding whether to offer another attempt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation, Optimism and Uncertain Commit** — Integrate a local synthetic mutation, explicit pending/rollback or reconciliation behavior, and a no-blind-retry rule for a side effect that may already have completed."
+          },
+          "outcomeIds": [
+            "APP20-O9"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1464",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Browser Behavior"
+            ]
+          },
+          "purpose": "Start here. Follow an interrupted navigation and the next submission. Separate browser behavior from the router policy described below it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**React-Specific Race/Recovery Regression** — Use deterministic injected transport, independent rendered DOM observations and an unfamiliar failure to verify request ownership, state transition and correct focus/status output."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1469",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mock"
+            ]
+          },
+          "purpose": "Try it yourself. Replace elapsed delays with two completion controls. Finish an obsolete error after a newer success. Check the visible name, active element and status text against your own expected values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**React-Specific Race/Recovery Regression** — Use deterministic injected transport, independent rendered DOM observations and an unfamiliar failure to verify request ownership, state transition and correct focus/status output."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "React Navigation, URL Contracts and Route Ownership",
+      "coverage": "partial",
+      "gap": "Use a local host and test real URLs. Router examples illustrate separate modes and require no framework setup for reading.",
+      "resources": [
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Single-page applications and session history"
+            ]
+          },
+          "purpose": "Start here. Follow the browser history problem through pushState. Identify which operation changes the address and which code still has to change the view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Router Choice and Host URL Responsibilities** — Choose a compatible free router or minimal adapter, distinguishing APP2's native URL/History promises from route-composed React components."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1470",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuring Routes"
+            ]
+          },
+          "purpose": "Try it yourself. Match two local paths to two components on paper. Reload each path directly. Who must supply the initial document before a client router can run?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Router Choice and Host URL Responsibilities** — Choose a compatible free router or minimal adapter, distinguishing APP2's native URL/History promises from route-composed React components."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1470",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Nested Routes"
+            ]
+          },
+          "purpose": "Start here. Trace the nested child into its parent layout. Locate the part that can stay mounted as the selected book changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Route Layouts, Identity and Search Parameters** — Use nested layout where justified, parse/validate path/search/hash and decide which provider/form/cache state persists or resets after navigation."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1471",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "URL Search Params"
+            ]
+          },
+          "purpose": "Try it yourself. Put a filter in the query string and a book ID in the path. Reject an invalid ID. Switch books and verify the filter survives while the keyed editor resets.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Route Layouts, Identity and Search Parameters** — Use nested layout where justified, parse/validate path/search/hash and decide which provider/form/cache state persists or resets after navigation."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1472",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Link"
+            ]
+          },
+          "purpose": "Start here. Compare a link with the imperative navigation example that follows. Inspect the resulting href before clicking.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Direct Link, Browser History and Native Link Behavior** — Verify actual direct URL reload under the supplied local static server, Back/Forward navigation and normal anchor/modifier behavior, not just a simulated router click."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using the popstate event"
+            ]
+          },
+          "purpose": "Try it yourself. Open the second view in a new tab, reload it directly, then use Back and Forward in the original tab after navigating. Compare each address with the visible heading.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Direct Link, Browser History and Native Link Behavior** — Verify actual direct URL reload under the supplied local static server, Back/Forward navigation and normal anchor/modifier behavior, not just a simulated router click."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Routing"
+            ]
+          },
+          "purpose": "Start here. Read the focus and announcement questions. Distinguish a new page of results from an edit to the current filter.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus, Title, Scroll and Failure Recovery** — Define intentional keyboard focus, title, scroll restoration and error/empty/forbidden state transitions for a route change without inventing a universal focus-reset law."
+          },
+          "outcomeIds": [
+            "APP20-O10",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using the page title"
+            ]
+          },
+          "purpose": "Try it yourself. Give the failed route a descriptive title and reachable retry. Compare focus and scroll on arrival, retry and Back. Does moving focus during every keystroke interrupt typing?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus, Title, Scroll and Failure Recovery** — Define intentional keyboard focus, title, scroll restoration and error/empty/forbidden state transitions for a route change without inventing a universal focus-reset law."
+          },
+          "outcomeIds": [
+            "APP20-O10",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1468",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Link Navigation"
+            ]
+          },
+          "purpose": "Start here. Follow a slow link followed by a fast link. Identify which result the next screen may use and what may still finish elsewhere.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Navigation, Request Ownership and Authorization Display** — Cancel/ignore stale route loads, clear identity-scoped content on logout and explain why hidden routes or client guards do not enforce backend authorization."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Switch synthetic readers while a route is pending. Finish the old load and verify no old content appears. Describe the permission check a server would still owe on every read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Navigation, Request Ownership and Authorization Display** — Cancel/ignore stale route loads, clear identity-scoped content on logout and explain why hidden routes or client guards do not enforce backend authorization."
+          },
+          "outcomeIds": [
+            "APP20-O9",
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1474",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4. Direct all URLs to index.html"
+            ]
+          },
+          "purpose": "Start here. Read the host rule for a single-page app. Trace a direct request for a nested path before any React code runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A Real Direct-Load or History Defect** — Reproduce and repair a broken deep link, stale loader, lost draft or focus transfer with an actual browser/host observation and targeted regression."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using pushState()"
+            ]
+          },
+          "purpose": "See it work. A click can put /books/7 in the address bar without a document request. Reload asks the host for that exact path and can return 404.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A Real Direct-Load or History Defect** — Reproduce and repair a broken deep link, stale loader, lost draft or focus transfer with an actual browser/host observation and targeted regression."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complete History API example"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce a missing deep link locally. Serve the entry document for known app routes and repeat the reload. Confirm an unknown script path still returns 404 and Back restores the earlier view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A Real Direct-Load or History Defect** — Reproduce and repair a broken deep link, stale loader, lost draft or focus transfer with an actual browser/host observation and targeted regression."
+          },
+          "outcomeIds": [
+            "APP20-O10"
+          ],
+          "assessmentIds": [
+            "APP20-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "React Render Errors, Suspense and Update Priorities",
+      "coverage": "partial",
+      "gap": "Check the installed React version before using optional APIs. Test loading and failure separately.",
+      "resources": [
+        {
+          "resource": "R1475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Catching rendering errors with an Error Boundary"
+            ]
+          },
+          "purpose": "Start here. Read just the fallback component and its placement around a child. Find which part of the tree stays usable when that child fails during render.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Eligible Render Errors and Boundary Scope** — Place a genuine rendering error boundary and fallback/reset around a feature and explain which React rendering-phase failures it can contain."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "static getDerivedStateFromError(error)"
+            ]
+          },
+          "purpose": "Try it yourself. Put a broken book detail inside a boundary and navigation outside. Switch to a healthy book and reset the boundary by key. Verify the navigation works throughout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Eligible Render Errors and Boundary Scope** — Place a genuine rendering error boundary and fallback/reset around a feature and explain which React rendering-phase failures it can contain."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Catching rendering errors with an Error Boundary"
+            ]
+          },
+          "purpose": "Start here. Find the exclusions under the boundary example. Separate a throw while rendering from a rejected Promise started by an ordinary click.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Event, Async and Streaming Failure Distinctions** — Contrast an event-handler throw, rejected event/effect Promise and a supported React transition exception with a render failure; apply appropriate handling instead of promising that one boundary catches everything."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1476",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Displaying an error to users with an error boundary"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a failed Transition Action with a rejected plain button request. Catch the plain request in the handler. Verify its retry message appears without replacing the whole feature.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Event, Async and Streaming Failure Distinctions** — Contrast an event-handler throw, rejected event/effect Promise and a supported React transition exception with a render failure; apply appropriate handling instead of promising that one boundary catches everything."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1477",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lazy-loading components with Suspense"
+            ]
+          },
+          "purpose": "Start here. Trace the lazy declaration and its nearest Suspense fallback. Find when the component code is first requested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Suspense for Supported Resources and Lazy Components** — Exercise a lazy-loaded React component with a real fallback; explain how a supported suspending resource can activate Suspense while arbitrary fetch inside an Effect cannot."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1478",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What activates a Suspense boundary"
+            ]
+          },
+          "purpose": "See it work. A lazy child waiting for its module can show the fallback. An ordinary request begun in an Effect needs its own pending display.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Suspense for Supported Resources and Lazy Components** — Exercise a lazy-loaded React component with a real fallback; explain how a supported suspending resource can activate Suspense while arbitrary fetch inside an Effect cannot."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1479",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading a Promise with use vs fetching in an Effect"
+            ]
+          },
+          "purpose": "Try it yourself. Hold a local lazy import behind a manual release and compare with a held Effect request. Record which shows the boundary fallback and which uses your own pending text.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Suspense for Supported Resources and Lazy Components** — Exercise a lazy-loaded React component with a real fallback; explain how a supported suspending resource can activate Suspense while arbitrary fetch inside an Effect cannot."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1478",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Displaying a fallback while content is loading"
+            ]
+          },
+          "purpose": "Start here. Study the first loading sequence. Mark what replaces the fallback when the child becomes ready.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fallible Loading UI and Independent Error UI** — Keep pending loading, render exception, forbidden HTTP/data error and malformed response visibly distinguishable, including accessible focus/status recovery."
+          },
+          "outcomeIds": [
+            "APP20-O11",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1479",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Displaying an error with an Error Boundary"
+            ]
+          },
+          "purpose": "Try it yourself. Route a pending lazy component, a render failure, a forbidden response and a malformed payload through one view. Check that each offers the right next step and a reachable control.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fallible Loading UI and Independent Error UI** — Keep pending loading, render exception, forbidden HTTP/data error and malformed response visibly distinguishable, including accessible focus/status recovery."
+          },
+          "outcomeIds": [
+            "APP20-O11",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1480",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deferring re-rendering for a part of the UI"
+            ]
+          },
+          "purpose": "Start here. Compare the slow list with the input that drives it. Identify which value must follow each keystroke immediately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Transitions, Deferred Values and Responsiveness** — Use startTransition/useTransition or useDeferredValue for one real nonurgent update where installed React supports it; compare an immediate-input path and reject false claims of CPU threads or automatic network cancellation."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1476",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating an input in a Transition doesn’t work"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the input urgent and defer only the list. Type quickly, check the final list, then count actual requests. What evidence would be needed to claim any were canceled?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Transitions, Deferred Values and Responsiveness** — Use startTransition/useTransition or useDeferredValue for one real nonurgent update where installed React supports it; compare an immediate-input path and reject false claims of CPU threads or automatic network cancellation."
+          },
+          "outcomeIds": [
+            "APP20-O11"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1479",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading a Promise with use"
+            ]
+          },
+          "purpose": "Start here. Read the first supported Promise example. Check your installed release and where the Promise comes from before trying it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Version-Aware Optional Features and Boundary Tests** — Inspect the pinned version's supported actions/optimistic/suspending APIs as optional design alternatives, then test one genuinely unsupported assumption or incorrect catch/fallback pairing."
+          },
+          "outcomeIds": [
+            "APP20-O11",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1478",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What activates a Suspense boundary"
+            ]
+          },
+          "purpose": "Try it yourself. Put an ordinary Effect read under Suspense. Expect no automatic fallback. Contrast it with a lazy child, then reject the lazy load and check for error UI instead of endless loading.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Version-Aware Optional Features and Boundary Tests** — Inspect the pinned version's supported actions/optimistic/suspending APIs as optional design alternatives, then test one genuinely unsupported assumption or incorrect catch/fallback pairing."
+          },
+          "outcomeIds": [
+            "APP20-O11",
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "React-Specific Accessibility, Security and Human Evaluation",
+      "coverage": "partial",
+      "gap": "Record which devices and assistive tools you tried. A walkthrough cannot establish conformance.",
+      "resources": [
+        {
+          "resource": "R1296",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyboard Interaction"
+            ]
+          },
+          "purpose": "Start here. Trace entry, Tab, reverse Tab and Escape. Identify a sensible return target if the original opener disappears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Semantics across Composition and Portals** — Verify native controls, label names, dialog/overlay keyboard behavior and focus return through React component/portal replacement instead of re-teaching APP17 label syntax."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1452",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering a modal dialog with a portal"
+            ]
+          },
+          "purpose": "Try it yourself. Render a local overlay outside its parent DOM subtree. Replace its contents while open. Check the dialog name, focus containment and return path again with the keyboard.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Semantics across Composition and Portals** — Verify native controls, label names, dialog/overlay keyboard behavior and focus return through React component/portal replacement instead of re-teaching APP17 label syntax."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Start here. Compare the search and progress examples. Identify what changed without a focus move and what a listener needs to hear.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pending, Error and Route-Change Announcements** — Apply APP2's observation approach to React state changes. For example, follow one pending-to-error-to-retry journey across a rerender or route transition, comparing visible status, focus and accessible names before and after repair. When assistive technology is available, record the actual announcement and tool/version; otherwise describe the inspection used and what remains unobserved."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overall feedback"
+            ]
+          },
+          "purpose": "Try it yourself. Run pending, failure and retry with one persistent status region. Record text, focus and accessible names at each step. Report speech only if you heard it with a named tool.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pending, Error and Route-Change Announcements** — Apply APP2's observation approach to React state changes. For example, follow one pending-to-error-to-retry journey across a rerender or route transition, comparing visible status, focus and accessible names before and after repair. When assistive technology is available, record the actual announcement and tool/version; otherwise describe the inspection used and what remains unobserved."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1428",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dangerously setting the inner HTML"
+            ]
+          },
+          "purpose": "Start here. Read the warning and identify the point where markup becomes browser instructions. Keep the practice string inert.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rendered Strings, HTML Sinks and User-Controlled URLs** — Prove React escapes text and why dangerouslySetInnerHTML, injected attributes or unvalidated href/src still require context-appropriate review; do not generalize text escaping to arbitrary DOM/script/URL contexts."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1429",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage with base URLs"
+            ]
+          },
+          "purpose": "See it work. A title containing literal italic tags can remain literal text while a relative link resolves to a different host. Text escaping alone cannot choose an allowed destination.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rendered Strings, HTML Sinks and User-Controlled URLs** — Prove React escapes text and why dangerouslySetInnerHTML, injected attributes or unvalidated href/src still require context-appropriate review; do not generalize text escaping to arbitrary DOM/script/URL contexts."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1429",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Error cases"
+            ]
+          },
+          "purpose": "Try it yourself. Test a malformed URL, a local path and an outside origin without opening any of them. Parse against a fixed base and allow only the intended scheme and origin. Render rejected values as plain text.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Rendered Strings, HTML Sinks and User-Controlled URLs** — Prove React escapes text and why dangerouslySetInnerHTML, injected attributes or unvalidated href/src still require context-appropriate review; do not generalize text escaping to arbitrary DOM/script/URL contexts."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Start here. Read through the request check. Draw separate boxes for what the current view displays and what the service must enforce.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Identity Privacy and Browser Security Boundaries** — Test a synthetic user switch for stale cached DOM/network values, sanitize diagnostics, avoid secrets in storage and explain why CORS and client-only guards cannot guarantee server authorization."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1465",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "If your query function depends on a variable, include it in your query key"
+            ]
+          },
+          "purpose": "Try it yourself. Use two invented identities with the same book ID. Log out during a read. Check the DOM, stored entries and local diagnostic messages for the old note. Would a CORS rule decide who owns it?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Identity Privacy and Browser Security Boundaries** — Test a synthetic user switch for stale cached DOM/network values, sanitize diagnostics, avoid secrets in storage and explain why CORS and client-only guards cannot guarantee server authorization."
+          },
+          "outcomeIds": [
+            "APP20-O12"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic text reflow"
+            ]
+          },
+          "purpose": "Start here. Read through the single-column example. Identify which content needs two dimensions and which ordinary controls must still fit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Dynamic Reflow, Focus Visibility and User Preference Checks** — Recheck relevant WCAG 2.2 AA keyboard/focus/Focus Not Obscured, 320 CSS px reflow with exceptions and separate 200% text resizing; stress RTL/long text and reduced motion through real React state changes."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R1004",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Try it yourself. At 320 CSS pixels reveal a long right-to-left error and tab to retry. Separately enlarge text to 200 percent, then enable reduced motion. Check clipping, obscured focus and movement after each update.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Dynamic Reflow, Focus Visibility and User Preference Checks** — Recheck relevant WCAG 2.2 AA keyboard/focus/Focus Not Obscured, 320 CSS px reflow with exceptions and separate 200% text resizing; stress RTL/long text and reduced motion through real React state changes."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R195",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Range of User Evaluation"
+            ]
+          },
+          "purpose": "Start here. Read through the evaluation basics. Identify whose experience an observer can describe and where consent would be necessary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Honest Usability Task and Repair Evidence** — Apply a repeatable task/failure rubric, explicitly distinguish synthetic persona or peer walkthrough from consenting participant evidence, repair one confusing outcome, and disclose untested scenarios without claiming WCAG certification."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        },
+        {
+          "resource": "R195",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Drawing Conclusions and Reporting"
+            ]
+          },
+          "purpose": "Try it yourself. Label a keyboard walkthrough as simulated. Set a success rule for recovering a draft, record the first wrong turn, revise the message and repeat. Name one user need you did not test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Honest Usability Task and Repair Evidence** — Apply a repeatable task/failure rubric, explicitly distinguish synthetic persona or peer walkthrough from consenting participant evidence, repair one confusing outcome, and disclose untested scenarios without claiming WCAG certification."
+          },
+          "outcomeIds": [
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Behavioral Testing, React Profiling and Optimization Limits",
+      "coverage": "partial",
+      "gap": "Use repeated observations of the same task. Local timing cannot predict production latency.",
+      "resources": [
+        {
+          "resource": "R1469",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Quickstart"
+            ]
+          },
+          "purpose": "Start here. Trace the sample from rendering through the click to its visible assertion. Read it as a test plan before choosing any runner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Behavior-First Component, Reducer and Hook Tests** — Test visible component outputs and actual user interactions with a maintained free compatible runner; check reducer transitions and public Hook behavior rather than implementation-specific hook invocation counts."
+          },
+          "outcomeIds": [
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1481",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Priority"
+            ]
+          },
+          "purpose": "Try it yourself. Locate Save by role and name. Check the resulting text instead of a Hook call count. Separately feed the reducer a refused action and compare its output with the original state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Behavior-First Component, Reducer and Hook Tests** — Test visible component outputs and actual user interactions with a maintained free compatible runner; check reducer transitions and public Hook behavior rather than implementation-specific hook invocation counts."
+          },
+          "outcomeIds": [
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1469",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mock"
+            ]
+          },
+          "purpose": "Start here. Read from the mocked response through the assertion. Replace the sample request with one that you can complete on demand.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Controlled Async, Strict Mode and Error Boundary Regressions** — Inject deferred request/race/identity changes, effect setup/teardown and real render/event errors with independent assertions; do not use arbitrary sleeps or development-only duplicate invocation as correctness criteria."
+          },
+          "outcomeIds": [
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1434",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fixing bugs found by re-running Effects in development"
+            ]
+          },
+          "purpose": "Try it yourself. Mount a local listener, switch identity and release the older response last. Assert one live listener and current data. Unmount and check zero listeners. Test a render throw separately from a click rejection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Controlled Async, Strict Mode and Error Boundary Regressions** — Inject deferred request/race/identity changes, effect setup/teardown and real render/event errors with independent assertions; do not use arbitrary sleeps or development-only duplicate invocation as correctness criteria."
+          },
+          "outcomeIds": [
+            "APP20-O14"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complete History API example"
+            ]
+          },
+          "purpose": "Start here. Trace a history entry through restoration. Predict the address and heading before testing a real reload.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Browser Route, Keyboard and Security Observations** — Verify direct-link reload, Back/Forward, focus/dialog status and unsafe-string handling in a local browser as distinct from jsdom/mocked component tests; report any inaccessible AT contexts."
+          },
+          "outcomeIds": [
+            "APP20-O14",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1296",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyboard Interaction"
+            ]
+          },
+          "purpose": "Try it yourself. Reload a deep link, open a dialog containing a literal markup string, then press Escape and Back. Inspect focus, title and text nodes. Which checks needed a real browser?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Browser Route, Keyboard and Security Observations** — Verify direct-link reload, Back/Forward, focus/dialog status and unsafe-string handling in a local browser as distinct from jsdom/mocked component tests; report any inaccessible AT contexts."
+          },
+          "outcomeIds": [
+            "APP20-O14",
+            "APP20-O13"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1482",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring rendering performance programmatically"
+            ]
+          },
+          "purpose": "Start here. Follow the example that wraps part of the tree. Find what the callback measures and what a user must wait for beyond that render.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**React Profiler and a User-Visible Bottleneck** — Record React/React DOM/browser/toolchain/build versions, device, fixture and comparable repeated render/interaction traces; connect a suspected slow update to real user work rather than counting rerenders alone."
+          },
+          "outcomeIds": [
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1482",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onRender callback"
+            ]
+          },
+          "purpose": "See it work. One commit can include an expensive list and a cheap field. The reported render duration alone cannot tell when a typed character became visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**React Profiler and a User-Visible Bottleneck** — Record React/React DOM/browser/toolchain/build versions, device, fixture and comparable repeated render/interaction traces; connect a suspected slow update to real user work rather than counting rerenders alone."
+          },
+          "outcomeIds": [
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1483",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How to tell if a calculation is expensive?"
+            ]
+          },
+          "purpose": "Try it yourself. Record build mode, versions, device and list size. Repeat the same filter three times with profiling enabled. Compare the spread of render costs with the visible input delay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**React Profiler and a User-Visible Bottleneck** — Record React/React DOM/browser/toolchain/build versions, device, fixture and comparable repeated render/interaction traces; connect a suspected slow update to real user work rather than counting rerenders alone."
+          },
+          "outcomeIds": [
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1484",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Skipping re-rendering when props are unchanged"
+            ]
+          },
+          "purpose": "Start here. Follow the unchanged props example. Check how passing a fresh object can defeat that shortcut.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Memoization, React Compiler and Measured Alternatives** — Compare memo/useMemo/useCallback, context splitting and simpler workload reduction only for an observed bottleneck; React Compiler 1.0+ may automatically memoize in configured builds, so verify **whether it actually ran** rather than claiming manual memoization is always necessary."
+          },
+          "outcomeIds": [
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1485",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Check Build Output"
+            ]
+          },
+          "purpose": "Try it yourself. Look for actual compiler output before crediting it for skipped work. Compare a smaller result list with memoizing the original list under the same inputs. Keep the simpler fix if timings overlap.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Memoization, React Compiler and Measured Alternatives** — Compare memo/useMemo/useCallback, context splitting and simpler workload reduction only for an observed bottleneck; React Compiler 1.0+ may automatically memoize in configured builds, so verify **whether it actually ran** rather than claiming manual memoization is always necessary."
+          },
+          "outcomeIds": [
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1484",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Specifying a custom comparison function"
+            ]
+          },
+          "purpose": "Start here. Read the comparison warning. Find why treating two different callback props as equal can leave a handler with old data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Before/After Correctness and Accessibility** — Inspect variation in the measured improvement and test whether it preserves data, focus, navigation and failure recovery."
+          },
+          "outcomeIds": [
+            "APP20-O14",
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1481",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Priority"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat the same timed edit before and after the change. Check the selected book, keyboard focus, Back and retry after a failure. Reject a faster run that saves the previous book.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Before/After Correctness and Accessibility** — Inspect variation in the measured improvement and test whether it preserves data, focus, navigation and failure recovery."
+          },
+          "outcomeIds": [
+            "APP20-O14",
+            "APP20-O15"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1419",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static rendering"
+            ]
+          },
+          "purpose": "Start here. Read through rehydration. Separate when HTML is generated from when JavaScript makes the Save button respond.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rendering Architecture and Activation Trade-offs** — Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1486",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rendering a React tree as HTML to a string"
+            ]
+          },
+          "purpose": "See it work. Rendering a tree to a string at build time produces a reusable file. Running the same call inside each request generates fresh HTML. Both still need matching client code for React handlers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rendering Architecture and Activation Trade-offs** — Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        },
+        {
+          "resource": "R1420",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hydrating server-rendered HTML"
+            ]
+          },
+          "purpose": "Try it yourself. Compare static, client and request views three times each with cache disabled. Inspect response bytes, visible heading and verified Save result. Repeat without scripts. Break one initial title, record recovery and restore it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rendering Architecture and Activation Trade-offs** — Explain CSR/SSR/hydration/RSC ownership. Work through one local view served as static, client-rendered and request-time HTML using the same browser/build conditions; distinguish visible content from usable interaction, compare transfer and repeated timings, and diagnose a hydration mismatch or script delay. Use the small AS7 fixture, not a separate full-stack application or specialist performance laboratory."
+          },
+          "outcomeIds": [
+            "APP20-O17"
+          ],
+          "assessmentIds": [
+            "APP20-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "One Integrated React Application and Independent Defense",
+      "coverage": "partial",
+      "gap": "Use one evolving application. Lesson 13.5 relies on the course and the learner’s own evidence.",
+      "resources": [
+        {
+          "resource": "R1455",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Start with the mockup"
+            ]
+          },
+          "purpose": "Start here. Follow one task from its mockup to the component tree. Mark the smallest view where a user can finish it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Task, Source and Accepted Evidence** — Choose a bounded synthetic multi-view React browser task and integrate the **same evolving project** evaluated in APP20-AS1–AS4 and APP20-AS7; publish acceptance/error/privacy criteria and reference previous accepted evidence rather than build six unrelated apps."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1455",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 3: Find the minimal but complete representation of UI state"
+            ]
+          },
+          "purpose": "Try it yourself. Write the expected result, failure and privacy rule for one task in your existing app. Link each to a prior check. Flag any missing observation before adding features.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Task, Source and Accepted Evidence** — Choose a bounded synthetic multi-view React browser task and integrate the **same evolving project** evaluated in APP20-AS1–AS4 and APP20-AS7; publish acceptance/error/privacy criteria and reference previous accepted evidence rather than build six unrelated apps."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1453",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep your custom Hooks focused on concrete high-level use cases"
+            ]
+          },
+          "purpose": "Start here. Compare a Hook named for a concrete task with one named for a lifecycle step. Identify who owns setup and cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compose State, Effects, Forms, Data and Navigation** — Complete coherent typed component identity, form recovery, properly synchronized external resources, validated async transport, user-safe caching and real route/focus behavior under an explicitly pinned compatible React/browser/toolchain."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resetting a form with a key"
+            ]
+          },
+          "purpose": "Try it yourself. Follow one draft across a failed save and a route change. Predict what persists, release a late reply and verify that only the intended reader can still see the draft.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compose State, Effects, Forms, Data and Navigation** — Complete coherent typed component identity, form recovery, properly synchronized external resources, validated async transport, user-safe caching and real route/focus behavior under an explicitly pinned compatible React/browser/toolchain."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Catching rendering errors with an Error Boundary"
+            ]
+          },
+          "purpose": "Start here. Trace which part of a composed view survives a child rendering error. Note which failures require their own recovery path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Security, Boundary and Performance Regression** — Verify genuine render error versus async/event failure handling, supported Suspense fallback, safe untrusted content/identity changes, accessibility and repeatable measured optimization; link previously accepted AS1–AS4 and AS7 results where still valid."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1469",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Assert"
+            ]
+          },
+          "purpose": "Try it yourself. Recheck the same task with a slow module, an event rejection and a reader switch. Compare keyboard recovery and the previous performance trace. Which evidence became outdated?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Security, Boundary and Performance Regression** — Verify genuine render error versus async/event failure handling, supported Suspense fallback, safe untrusted content/identity changes, accessibility and repeatable measured optimization; link previously accepted AS1–AS4 and AS7 results where still valid."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Challenge 1 of 5: Fix disappearing input text"
+            ]
+          },
+          "purpose": "Start here. Read only the broken behavior and predict the identity change before opening a solution. Use this as rehearsal for a different defect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Feature, Broken Assumption and Repair** — Address one new bounded React-specific feature or defect involving keys, state reset, render/effect cleanup, async navigation or a bad input; reproduce, correct and independently retest earlier contracts."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        },
+        {
+          "resource": "R1481",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Priority"
+            ]
+          },
+          "purpose": "Try it yourself. Have a reviewer change one data or navigation assumption. Capture the failure with a visible assertion, make one repair and repeat the old keyboard and error cases from a clean start.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Feature, Broken Assumption and Repair** — Address one new bounded React-specific feature or defect involving keys, state reset, render/effect cleanup, async navigation or a bad input; reproduce, correct and independently retest earlier contracts."
+          },
+          "outcomeIds": [
+            "APP20-O16"
+          ],
+          "assessmentIds": [
+            "APP20-AS6"
+          ]
+        }
+      ]
+    }
+  ]
+}

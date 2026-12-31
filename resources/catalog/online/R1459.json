@@ -1,0 +1,15 @@
+{
+  "id": "R1459",
+  "kind": "documentation",
+  "title": "React, useContext",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useContext",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Optimizing re-renders when passing objects and functions”, “Overriding context for a part of the tree” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

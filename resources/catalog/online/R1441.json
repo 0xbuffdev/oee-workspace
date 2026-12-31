@@ -1,0 +1,15 @@
+{
+  "id": "R1441",
+  "kind": "documentation",
+  "title": "MDN, File inputs",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file",
+    "notes": "Use the named section with a disposable local example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Getting information on selected files” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1465",
+  "kind": "documentation",
+  "title": "TanStack Query, Query Keys",
+  "access": {
+    "mode": "free",
+    "url": "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys",
+    "notes": "Trace the keys on paper with fictional records. Installing the library is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Array Keys with variables”, “If your query function depends on a variable, include it in your query key” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

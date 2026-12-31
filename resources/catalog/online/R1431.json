@@ -1,0 +1,15 @@
+{
+  "id": "R1431",
+  "kind": "documentation",
+  "title": "React, Manipulating the DOM with Refs",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/manipulating-the-dom-with-refs",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Best practices for DOM manipulation with refs”, “Example: Focusing a text input” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1481",
+  "kind": "documentation",
+  "title": "Testing Library, About Queries",
+  "access": {
+    "mode": "free",
+    "url": "https://testing-library.com/docs/queries/about/",
+    "notes": "Read the test as a worked example. Run your own checks locally with synthetic inputs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Priority” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

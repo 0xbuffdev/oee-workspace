@@ -871,6 +871,23 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Open reading:", defense)
         self.assertEqual(self.get("readings/APP21")[0], 404)
 
+    def test_app20_preview_keeps_late_reply_experiment_out_of_study(self):
+        topic = self.get("topic/APP20/8/3")[2]
+        self.assertIn('reading-review/APP20/8/3"', topic)
+        self.assertNotIn("Choose Oak, finish Oak", topic)
+        status, _, page = self.get("reading-review/APP20/8/3")
+        self.assertEqual(status, 200)
+        self.assertIn("Preview only", page)
+        for step in ("Trace the two requests", "Choose Oak, finish Oak",
+                     "Resolve the same pair"):
+            self.assertIn(step, page)
+            page = page.split(step, 1)[1]
+        status, _, defense = self.get("reading-review/APP20/13/5")
+        self.assertEqual(status, 200)
+        self.assertIn("Use the course text for this lesson", defense)
+        self.assertNotIn("Open reading:", defense)
+        self.assertEqual(self.get("readings/APP20")[0], 404)
+
     def test_sys9_preview_separates_admission_from_the_independent_defense(self):
         self.assertIn('reading-review/SYS9"', self.get("course/SYS9")[2])
         self.assertIn("Creating and Using Rubrics", self.get("reading-review/SYS9")[2])

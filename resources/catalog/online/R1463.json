@@ -1,0 +1,15 @@
+{
+  "id": "R1463",
+  "kind": "documentation",
+  "title": "React Router, Data Loading",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/start/data/data-loading",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Providing Data” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

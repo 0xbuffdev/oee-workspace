@@ -1,0 +1,15 @@
+{
+  "id": "R1435",
+  "kind": "documentation",
+  "title": "React, State as a Snapshot",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/state-as-a-snapshot",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rendering takes a snapshot in time”, “State over time” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

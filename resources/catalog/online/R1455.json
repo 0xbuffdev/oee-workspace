@@ -1,0 +1,15 @@
+{
+  "id": "R1455",
+  "kind": "documentation",
+  "title": "React, Thinking in React",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/thinking-in-react",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Step 4: Identify where your state should live”, “Start with the mockup”, “Step 3: Find the minimal but complete representation of UI state” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

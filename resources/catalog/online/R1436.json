@@ -1,0 +1,15 @@
+{
+  "id": "R1436",
+  "kind": "documentation",
+  "title": "React, Queueing a Series of State Updates",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/queueing-a-series-of-state-updates",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Updating the same state multiple times before the next render”, “What happens if you update state after replacing it”, “Challenge 1 of 2: Fix a request counter” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

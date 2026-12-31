@@ -1,0 +1,15 @@
+{
+  "id": "R1422",
+  "kind": "documentation",
+  "title": "React, Writing Markup with JSX",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/writing-markup-with-jsx",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “JSX: Putting markup into JavaScript” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1470",
+  "kind": "documentation",
+  "title": "React Router, Routing",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/start/declarative/routing",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Configuring Routes”, “Nested Routes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

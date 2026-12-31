@@ -1,0 +1,15 @@
+{
+  "id": "R1449",
+  "kind": "documentation",
+  "title": "React, Referencing Values with Refs",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/referencing-values-with-refs",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Differences between refs and state” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

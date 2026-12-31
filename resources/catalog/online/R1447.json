@@ -1,0 +1,15 @@
+{
+  "id": "R1447",
+  "kind": "documentation",
+  "title": "React, Synchronizing with Effects",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/synchronizing-with-effects",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What are Effects and how are they different from events?”, “Step 3: Add cleanup if needed”, “Controlling non-React widgets”, “Fetching data”, “Subscribing to events” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

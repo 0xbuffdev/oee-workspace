@@ -1,0 +1,15 @@
+{
+  "id": "R1417",
+  "kind": "documentation",
+  "title": "React, Using TypeScript",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/typescript",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Adding TypeScript to an existing React project”, “TypeScript with React Components”, “Children” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

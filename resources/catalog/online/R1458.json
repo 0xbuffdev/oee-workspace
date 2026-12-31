@@ -1,0 +1,15 @@
+{
+  "id": "R1458",
+  "kind": "documentation",
+  "title": "React, Passing Data Deeply with Context",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/passing-data-deeply-with-context",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The problem with passing props” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

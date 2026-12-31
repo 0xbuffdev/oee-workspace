@@ -1,0 +1,15 @@
+{
+  "id": "R1427",
+  "kind": "documentation",
+  "title": "React, Choosing the State Structure",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/choosing-the-state-structure",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Avoid contradictions in state”, “Avoid redundant state” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

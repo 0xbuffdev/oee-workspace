@@ -1,0 +1,15 @@
+{
+  "id": "R1460",
+  "kind": "documentation",
+  "title": "React, useSyncExternalStore",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useSyncExternalStore",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Subscribing to a browser API”, “I’m getting an error: “The result of getSnapshot should be cached”” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
