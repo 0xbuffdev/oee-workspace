@@ -1,0 +1,15 @@
+{
+  "id": "R1394",
+  "kind": "documentation",
+  "title": "Node.js, Backpressuring in Streams",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/modules/backpressuring-in-streams",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How Does Backpressure Resolve These Issues?” and “Rules specific to Writable Streams” and “Too Much Data, Too Quickly” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

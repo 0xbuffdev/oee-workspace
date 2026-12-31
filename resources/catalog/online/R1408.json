@@ -1,0 +1,15 @@
+{
+  "id": "R1408",
+  "kind": "documentation",
+  "title": "Express, Health Checks and Graceful Shutdown",
+  "access": {
+    "mode": "free",
+    "url": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/",
+    "notes": "Read the plain-language health check distinction only. Skip framework code and deployment steps."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Health checks” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

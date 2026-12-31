@@ -1,0 +1,15 @@
+{
+  "id": "R1387",
+  "kind": "documentation",
+  "title": "Node.js, Reading files with Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/manipulating-files/reading-files-with-nodejs",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Reading files with Node.js” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

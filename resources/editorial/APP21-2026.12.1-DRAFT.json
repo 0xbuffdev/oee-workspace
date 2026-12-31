@@ -1,0 +1,3473 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "0822d95967481df27ff9d112c6746c0b6d218ce7343034d27a7f6a2b2aa253e4",
+    "specification": "v0.2.0",
+    "course": "APP21",
+    "path": "curriculum/APP/APP21.md"
+  },
+  "notes": "Optional APP21 readings for #102. Use Node 24 built-ins and synthetic data on loopback. Lesson 11.5 uses the course alone.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Node.js Host Mechanisms and a Safe Local Service Boundary",
+      "coverage": "partial",
+      "gap": "Start from APP18. Run plain JavaScript on Node 24 with built-ins and a disposable loopback listener.",
+      "resources": [
+        {
+          "resource": "R1022",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Background"
+            ]
+          },
+          "purpose": "Start here. Read through the contrast between waiting for a connection and responding to an event. Why did a server with many idle clients make this design attractive?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose, History and Host Responsibilities** — Situate Node's event-driven server-side origins through the actual task of running a local service. Identify what APP18 already proved about ECMAScript/modules and what this course must newly demonstrate about Node I/O, processes and HTTP."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1368",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "An Example Node.js Application"
+            ]
+          },
+          "purpose": "See it work. In the small server, the arrow function is JavaScript. Node holds the listener open and calls the function once a request arrives. Returning from the startup code leaves the listener alive.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose, History and Host Responsibilities** — Situate Node's event-driven server-side origins through the actual task of running a local service. Identify what APP18 already proved about ECMAScript/modules and what this course must newly demonstrate about Node I/O, processes and HTTP."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1369",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Differences between Node.js and the Browser"
+            ]
+          },
+          "purpose": "Try it yourself. Mark the parts you could reuse from APP18. Circle the places where a host supplies the process, network or page. Which would you need to replace in a browser?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Purpose, History and Host Responsibilities** — Situate Node's event-driven server-side origins through the actual task of running a local service. Identify what APP18 already proved about ECMAScript/modules and what this course must newly demonstrate about Node I/O, processes and HTTP."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1370",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The V8 JavaScript Engine"
+            ]
+          },
+          "purpose": "Start here. Stop at the first comparison with browsers. Name what executes the function and what supplies access to files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Language, V8, Node, libuv and Operating Systems** — Trace one module/callback from synchronous JavaScript through Node host facilities to supported OS I/O; classify work by owner instead of claiming every asynchronous call uses a background thread."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1371",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The I/O loop"
+            ]
+          },
+          "purpose": "See it work. A socket can wait for OS readiness while JavaScript handles a previous reply. A regular file read typically uses libuv’s shared pool. The loop runs the JavaScript callback in either case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Language, V8, Node, libuv and Operating Systems** — Trace one module/callback from synchronous JavaScript through Node host facilities to supported OS I/O; classify work by owner instead of claiming every asynchronous call uses a background thread."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What code runs on the Worker Pool?"
+            ]
+          },
+          "purpose": "Try it yourself. Draw separate paths for a socket event and a file read. Label Node, libuv, the OS and the return to V8. Which arrow would be wrong if every call got a new thread?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Language, V8, Node, libuv and Operating Systems** — Trace one module/callback from synchronous JavaScript through Node host facilities to supported OS I/O; classify work by owner instead of claiming every asynchronous call uses a background thread."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1120",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concurrency and Throughput"
+            ]
+          },
+          "purpose": "Start here. Trace two requests waiting on different reads. Identify where their waits can overlap and where the same JavaScript thread takes turns.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency versus CPU Parallelism** — Distinguish overlapped I/O from JS callback execution and from real worker-thread/process parallelism on a bounded supplied task; choose an appropriate model without requiring a production worker pool."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1373",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Worker threads"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two tiny reads with two sums of 10,000 numbers. Sketch where a worker could run a sum in parallel. What would you have to measure before paying for another thread?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Concurrency versus CPU Parallelism** — Distinguish overlapped I/O from JS callback execution and from real worker-thread/process parallelism on a bounded supplied task; choose an appropriate model without requiring a production worker pool."
+          },
+          "outcomeIds": [
+            "APP21-O1"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1368",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "An Example Node.js Application"
+            ]
+          },
+          "purpose": "Start here. Find createServer, listen and end. Use a maintained Node 24 release. Record node --version and process.platform. Keep the host at 127.0.0.1 and change the port to zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Local Reference Runtime and Built-ins** — Record a maintained Node/OS baseline, locate necessary node: built-ins, run a minimal disposable service on 127.0.0.1 with an ephemeral port, and explain why a loopback test is not public service security."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O2"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1374",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.address()"
+            ]
+          },
+          "purpose": "See it work. Zero asks the OS to pick a free port. After listening, server.address() gives the actual port. A client can use that value without guessing a port in advance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Local Reference Runtime and Built-ins** — Record a maintained Node/OS baseline, locate necessary node: built-ins, run a minimal disposable service on 127.0.0.1 with an ephemeral port, and explain why a loopback test is not public service security."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O2"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic GET Usage"
+            ]
+          },
+          "purpose": "Try it yourself. Use node:http and a local GET. Print the bound address and response, close the listener and run twice. Check for a clean exit each time. Who else on this machine could still connect?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Local Reference Runtime and Built-ins** — Record a maintained Node/OS baseline, locate necessary node: built-ins, run a minimal disposable service on 127.0.0.1 with an ephemeral port, and explain why a loopback test is not public service security."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O2"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Process Configuration, Modules and Resource Ownership",
+      "coverage": "partial",
+      "gap": "Keep imports free of startup effects. Declare who opens and closes each resource. Use synthetic configuration only.",
+      "resources": [
+        {
+          "resource": "R1022",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modules"
+            ]
+          },
+          "purpose": "Start here. Find the import with a node: prefix. Separate the runtime facilities from the functions the application supplies. Stop before installing packages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**ESM and Runtime-Specific Exports** — Use APP18's existing ESM knowledge to organize node: imports, public functions and an isolated service entry; identify host-provided interfaces rather than recapping generic JavaScript syntax."
+          },
+          "outcomeIds": [
+            "APP21-O2"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1104",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Built-in modules"
+            ]
+          },
+          "purpose": "Try it yourself. Export a function that builds a server. Call listen only from a separate entry file. Import the builder alone and confirm it neither prints a startup message nor holds the process open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**ESM and Runtime-Specific Exports** — Use APP18's existing ESM knowledge to organize node: imports, public functions and an isolated service entry; identify host-provided interfaces rather than recapping generic JavaScript syntax."
+          },
+          "outcomeIds": [
+            "APP21-O2"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1111",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How to read environment variables from Node.js"
+            ]
+          },
+          "purpose": "Start here. Find the first process.env example. Read only a fictional APP_PORT. Define a decimal range of 0 through 65535 and reject blank or mixed input before converting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Configuration, Paths and Reproducible Startup** — Validate bounded CLI/environment inputs, the declared Node runtime and cwd versus import.meta.url path assumptions before listening; use synthetic rather than real credentials."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1104",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "import.meta.url"
+            ]
+          },
+          "purpose": "See it work. Launching from a parent folder changes the current directory. A new URL with a relative fixture name and import.meta.url still points beside the module.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Configuration, Paths and Reproducible Startup** — Validate bounded CLI/environment inputs, the declared Node runtime and cwd versus import.meta.url path assumptions before listening; use synthetic rather than real credentials."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.argv"
+            ]
+          },
+          "purpose": "Try it yourself. Choose a priority for an argument and the environment. Test missing input, 0, 12x and 65536 from two folders. Check the Node major version, fixture and port before opening a socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Configuration, Paths and Reproducible Startup** — Validate bounded CLI/environment inputs, the declared Node runtime and cwd versus import.meta.url path assumptions before listening; use synthetic rather than real credentials."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.exit"
+            ]
+          },
+          "purpose": "Start here. Follow the warning about pending output. Why might a forced exit lose part of the last message?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Startup Failure and Honest Exit Status** — Reproduce invalid port/fixture/configuration startup and inspect safe failure output, process exit semantics and how a later clean restart differs from swallowing the error."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.exitCode"
+            ]
+          },
+          "purpose": "Try it yourself. Start with a missing fixture, then an invalid port. Set a nonzero exit code and print a short reason without paths. Check the shell status immediately. Repair the input and confirm a clean start and stop returns zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Startup Failure and Honest Exit Status** — Reproduce invalid port/fixture/configuration startup and inspect safe failure output, process exit semantics and how a later clean restart differs from swallowing the error."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Asynchronous vs. synchronous"
+            ]
+          },
+          "purpose": "Start here. Trace the two listeners in registration order. Explain why emit can finish before asynchronous work inside a listener finishes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**EventEmitter, Active Handles and Disposal** — Trace an event listener/error event and an open timer/socket/file handle that keeps the process alive; remove only owned listeners and close resources without assuming every callback is a Promise."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Error events"
+            ]
+          },
+          "purpose": "See it work. An error listener receives the emitted failure. Without one, the same event can end the process. A promise around some other operation cannot catch it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**EventEmitter, Active Handles and Disposal** — Trace an event listener/error event and an open timer/socket/file handle that keeps the process alive; remove only owned listeners and close resources without assuming every callback is a Promise."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "emitter.removeListener(eventName, listener)"
+            ]
+          },
+          "purpose": "Try it yourself. Register two named listeners, remove just yours and emit twice. Count calls. Start a short timer, clear it after the second event and verify the process can exit without removing the other listener.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**EventEmitter, Active Handles and Disposal** — Trace an event listener/error event and an open timer/socket/file handle that keeps the process alive; remove only owned listeners and close resources without assuming every callback is a Promise."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1377",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Run Node.js scripts from the command line"
+            ]
+          },
+          "purpose": "Start here. Write the commands another person needs in an empty folder. Include the runtime, fixture location, start command, node --test and a way to stop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Clean Local Module/Process Handoff** — From a fresh local copy execute the documented start/stop and basic test command, record version/OS and investigate one accidental open handle or environment-coupled startup."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.getActiveResourcesInfo()"
+            ]
+          },
+          "purpose": "Try it yourself. Copy only the listed files to a fresh folder. Compare active resource types before startup and after stop. Leave a two-second timer once, identify the extra resource and repeat with it cleared.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Clean Local Module/Process Handoff** — From a fresh local copy execute the documented start/stop and basic test command, record version/OS and investigate one accidental open handle or environment-coupled startup."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Event Loop Scheduling and Bounded Nonblocking Work",
+      "coverage": "partial",
+      "gap": "Record the runtime and entry context. Cap every scheduling experiment. Compare repeated observations with the documented guarantees.",
+      "resources": [
+        {
+          "resource": "R1120",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Comparing Code"
+            ]
+          },
+          "purpose": "Start here. Trace when the next statement runs in each read example. Where might a second request get a turn?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Blocking JavaScript versus Overlapped I/O** — Contrast a bounded CPU loop and nonblocking file I/O while another local callback awaits service; predict which activity can make progress rather than equating Promise syntax with parallel execution."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O3",
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What code runs on the Event Loop?"
+            ]
+          },
+          "purpose": "See it work. A sum inside an async function still runs on the calling thread until it yields. Wrapping the result in a promise cannot move that calculation to another core.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Blocking JavaScript versus Overlapped I/O** — Contrast a bounded CPU loop and nonblocking file I/O while another local callback awaits service; predict which activity can make progress rather than equating Promise syntax with parallel execution."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O3",
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Partitioning"
+            ]
+          },
+          "purpose": "Try it yourself. Queue an immediate and read a tiny file. Sum 50,000 integers in one pass, then in five batches separated by setImmediate. Compare the sum and where the waiting callback ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Blocking JavaScript versus Overlapped I/O** — Contrast a bounded CPU loop and nonblocking file I/O while another local callback awaits service; predict which activity can make progress rather than equating Promise syntax with parallel execution."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O3",
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1378",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event Loop Explained"
+            ]
+          },
+          "purpose": "Start here. Sketch timers, pending callbacks, poll, check and close. Read the note about libuv 1.45 and Node 20. Which side of poll now runs timers?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**libuv Phases and Versioned Callback Order** — Explain poll/check/timer and other relevant phases conceptually, including the Node 20/libuv timer scheduling change, and mark observations dependent on OS, entry phase and runtime release."
+          },
+          "outcomeIds": [
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1371",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The I/O loop"
+            ]
+          },
+          "purpose": "Try it yourself. Annotate the sketch with process.versions.uv and the OS. Start once at module entry and once in a read callback. Mark the point of entry before explaining any observed order.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**libuv Phases and Versioned Callback Order** — Explain poll/check/timer and other relevant phases conceptually, including the Node 20/libuv timer scheduling change, and mark observations dependent on OS, entry phase and runtime release."
+          },
+          "outcomeIds": [
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1379",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding setImmediate()"
+            ]
+          },
+          "purpose": "Start here. Follow the example through the ESM qualification. At module entry, which work is already running in the microtask queue?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Promise Jobs, nextTick and Starvation** — Compare Node's process.nextTick, queueMicrotask, promises, immediates and timers in controlled CommonJS/ESM or supplied contexts; reproduce an unfair or starving loop with an explicit bound."
+          },
+          "outcomeIds": [
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When to use queueMicrotask() vs. process.nextTick()"
+            ]
+          },
+          "purpose": "See it work. In a normal CommonJS entry the next-tick queue drains first. An ES module already running as a promise job can show the promise callback first. Both traces need their entry context.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Promise Jobs, nextTick and Starvation** — Compare Node's process.nextTick, queueMicrotask, promises, immediates and timers in controlled CommonJS/ESM or supplied contexts; reproduce an unfair or starving loop with an explicit bound."
+          },
+          "outcomeIds": [
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1380",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding process.nextTick()"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a next tick, a promise, queueMicrotask, a zero timer and an immediate in .cjs and .mjs files. Cap a recursive next tick at 100 calls. When does the waiting immediate finally run?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Promise Jobs, nextTick and Starvation** — Compare Node's process.nextTick, queueMicrotask, promises, immediates and timers in controlled CommonJS/ESM or supplied contexts; reproduce an unfair or starving loop with an explicit bound."
+          },
+          "outcomeIds": [
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1378",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "timers"
+            ]
+          },
+          "purpose": "Start here. Walk through the file-read timeline. A timer becomes eligible after its threshold. What could keep it waiting?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Time Thresholds and I/O Ordering Evidence** — Show why timers are scheduling thresholds rather than deadlines; compare a bounded filesystem callback/immediate scenario and separate guaranteed order from incidental observed sequencing."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1378",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "setImmediate() vs setTimeout()"
+            ]
+          },
+          "purpose": "Try it yourself. Schedule an immediate and a zero timer together inside a successful file callback. Repeat five times and compare with module entry. Label which ordering the callback context explains and which observations may vary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Time Thresholds and I/O Ordering Evidence** — Show why timers are scheduling thresholds rather than deadlines; compare a bounded filesystem callback/immediate scenario and separate guaranteed order from incidental observed sequencing."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why should I avoid blocking the Event Loop and the Worker Pool?"
+            ]
+          },
+          "purpose": "Start here. Explain who waits when one callback monopolizes the loop. Choose one fixed calculation and a smaller batch size.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Event-Loop Delay and Causal Repair** — Measure delay under reproducible blocked and corrected local conditions with a declared methodology; explain variance rather than interpreting an isolated timing as production throughput."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1132",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "perf_hooks.monitorEventLoopDelay"
+            ]
+          },
+          "purpose": "Try it yourself. Enable a delay histogram at 10 ms resolution. Allow sampling time before and after the work. Compare three equal runs per variant, converting nanoseconds to milliseconds. Disable the monitor. Report spread and any missing samples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Event-Loop Delay and Causal Repair** — Measure delay under reproducible blocked and corrected local conditions with a declared methodology; explain variance rather than interpreting an isolated timing as production throughput."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Offloading"
+            ]
+          },
+          "purpose": "Start here. Compare splitting work with sending it elsewhere. Count the data that would have to cross a boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Choose Async I/O, Workers or Processes** — Defend when cooperative I/O, a worker thread or independent process would be appropriate for an unfamiliar workload; demonstrate an explicit limitation instead of forcing a parallel implementation."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        },
+        {
+          "resource": "R1381",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "child_process.spawn"
+            ]
+          },
+          "purpose": "Try it yourself. Choose between async reads, a worker for a long calculation and a separate program for an existing command. For each, identify one cost or failure the choice leaves behind. No child process is required.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Choose Async I/O, Workers or Processes** — Defend when cooperative I/O, a worker thread or independent process would be appropriate for an unfamiliar workload; demonstrate an explicit limitation instead of forcing a parallel implementation."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O4"
+          ],
+          "assessmentIds": [
+            "APP21-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Filesystem I/O, Safe Paths and Failure Isolation",
+      "coverage": "partial",
+      "gap": "Use only a trusted disposable fixture tree. Track open handles and partial writes. State what remains unproven on other filesystems.",
+      "resources": [
+        {
+          "resource": "R1382",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Working with file descriptors in Node.js"
+            ]
+          },
+          "purpose": "Start here. Find the promises example. Identify when ownership starts and where a handle should close if writing fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Owned Async File Handles and Blocking Contrast** — Open/read/write/close synthetic local files with fs/promises, trace error and resource ownership, and show why a sync request-handler file operation can block unrelated callbacks."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1383",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Class: FileHandle"
+            ]
+          },
+          "purpose": "Try it yourself. Open a new scratch file, write a line and close in finally. Reopen for reading and check the line. Throw after open on a second run. Verify both paths close and mark where a synchronous read would stall a handler.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Owned Async File Handles and Blocking Contrast** — Open/read/write/close synthetic local files with fs/promises, trace error and resource ownership, and show why a sync request-handler file operation can block unrelated callbacks."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Selective catching"
+            ]
+          },
+          "purpose": "Start here. Follow the example that catches one expected failure and lets other errors propagate. What would a blanket fallback hide?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Missing Files, Permissions and Error Evidence** — Distinguish expected missing paths, permission/path faults, programming errors and late I/O failures; preserve diagnostic causes privately without disclosing real absolute paths or keys to HTTP clients."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1032",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Common system errors"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a missing local fixture with a simulated EACCES and a TypeError. Keep the cause internally. Return a missing-item result only for the expected absence. Check that no public message contains a path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Missing Files, Permissions and Error Evidence** — Distinguish expected missing paths, permission/path faults, programming errors and late I/O failures; preserve diagnostic causes privately without disclosing real absolute paths or keys to HTTP clients."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Allowlist vs Denylist"
+            ]
+          },
+          "purpose": "Start here. Pick two logical names and map each to a trusted fixture. Explain why a path supplied by a caller has no place in that table.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Path Resolution, Symlinks and Trust Limits** — Use an allowlisted logical file ID or tightly constrained trusted fixture tree; show why prefix/path normalization alone fails with traversal, encoded paths, symlinks or TOCTOU, without claiming a robust hostile-filesystem sandbox."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1385",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "path.resolve"
+            ]
+          },
+          "purpose": "See it work. Resolving a path removes dot segments. A sibling named notes-old can still share the prefix notes. A link inside notes can also point elsewhere.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Path Resolution, Symlinks and Trust Limits** — Use an allowlisted logical file ID or tightly constrained trusted fixture tree; show why prefix/path normalization alone fails with traversal, encoded paths, symlinks or TOCTOU, without claiming a robust hostile-filesystem sandbox."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1383",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fsPromises.realpath"
+            ]
+          },
+          "purpose": "Try it yourself. Test an unknown ID, an encoded separator and a sibling prefix against the lookup before any read. In a disposable tree compare a link with its real path where supported. Could the target change between checking and opening?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Path Resolution, Symlinks and Trust Limits** — Use an allowlisted logical file ID or tightly constrained trusted fixture tree; show why prefix/path normalization alone fails with traversal, encoded paths, symlinks or TOCTOU, without claiming a robust hostile-filesystem sandbox."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1386",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example with Promises"
+            ]
+          },
+          "purpose": "Start here. Follow one awaited write. Name the point at which you can inspect the completed temporary file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Write Completion, Rename and Crash Durability** — Investigate temporary output files and rename/write behavior; distinguish successful promise resolution from a durable crash-safe transaction, filesystem-specific atomicity and unsupported guarantees."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1383",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fsPromises.rename(oldPath, newPath)"
+            ]
+          },
+          "purpose": "See it work. Write a new value beside an old fixture. Fail before rename and verify the old value remains. Retry and read the replaced file. Remove leftover temporary files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Write Completion, Rename and Crash Durability** — Investigate temporary output files and rename/write behavior; distinguish successful promise resolution from a durable crash-safe transaction, filesystem-specific atomicity and unsupported guarantees."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DESCRIPTION"
+            ]
+          },
+          "purpose": "Try it yourself. Read the Linux note about the containing directory. List which file and directory changes your test observed, which were synchronized and why a successful read cannot prove survival after a crash.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Write Completion, Rename and Crash Durability** — Investigate temporary output files and rename/write behavior; distinguish successful promise resolution from a durable crash-safe transaction, filesystem-specific atomicity and unsupported guarantees."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1383",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fsPromises.readFile"
+            ]
+          },
+          "purpose": "Start here. Find the signal option and the buffering caveat. Which part of a read can Node stop after an abort?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Abort Semantics and Partial-File Cleanup** — Test a supported AbortSignal boundary; explain that fs.readFile cancellation can stop its buffering without undoing individual underlying OS operations, and define actual partial-file/handle cleanup."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1383",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "fsPromises.writeFile"
+            ]
+          },
+          "purpose": "Try it yourself. Pass an already aborted signal to a small read. Separately interrupt a temporary write after its first chunk. Close owned handles and remove the partial file. Check the published file still has its original bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Abort Semantics and Partial-File Cleanup** — Test a supported AbortSignal boundary; explain that fs.readFile cancellation can stop its buffering without undoing individual underlying OS operations, and define actual partial-file/handle cleanup."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1387",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading files with Node.js"
+            ]
+          },
+          "purpose": "Start here. Stop at the discussion of memory cost. Estimate the space needed for four whole files read together.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Work and Stream Selection** — Limit identifier count, file size, read concurrency and buffered bytes, and select a stream rather than unbounded readFile when the actual data volume requires it."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Variation example: Long-running file system reads"
+            ]
+          },
+          "purpose": "Try it yourself. Allow four IDs, two concurrent reads and 1 KiB per file. Track peak active reads. For a longer fixture, stream and count bytes as they arrive. Check the first byte beyond the limit stops collection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Work and Stream Selection** — Limit identifier count, file size, read concurrency and buffered bytes, and select a stream rather than unbounded readFile when the actual data volume requires it."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Buffers, Encodings and Byte-Safe Data Contracts",
+      "coverage": "partial",
+      "gap": "Count received bytes before decoding. Use one decoder per message and test incomplete input.",
+      "resources": [
+        {
+          "resource": "R1042",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "UTF-16 characters, Unicode code points, and grapheme clusters"
+            ]
+          },
+          "purpose": "Start here. Compare a code unit, a code point and a visible character. Predict the JavaScript length of A€ and of one smiling face emoji.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bytes, Code Units and Serialized Meaning** — Compare Buffer byte sequences, UTF-8 bytes, JS UTF-16 code units and displayed text, using a real Unicode input to expose faulty length/offset assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffers and character encodings"
+            ]
+          },
+          "purpose": "See it work. The letter A takes one UTF-8 byte. The euro sign needs three. Together A€ occupies four bytes even though the string has length two.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bytes, Code Units and Serialized Meaning** — Compare Buffer byte sequences, UTF-8 bytes, JS UTF-16 code units and displayed text, using a real Unicode input to expose faulty length/offset assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static method: Buffer.byteLength"
+            ]
+          },
+          "purpose": "Try it yourself. Print the UTF-8 bytes in hex for both inputs. Compare string length, byte length and the result of cutting after two bytes. Which measure belongs in an HTTP body budget?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Bytes, Code Units and Serialized Meaning** — Compare Buffer byte sequences, UTF-8 bytes, JS UTF-16 code units and displayed text, using a real Unicode input to expose faulty length/offset assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static method: Buffer.alloc"
+            ]
+          },
+          "purpose": "Start here. Allocate four zeroed bytes. Check their initial values before filling them with four different numbers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Allocation, Views and Explicit Copying** — Allocate bounded buffers, measure byteLength and demonstrate when subarray/slice shares backing memory versus an independent copy; avoid leaking uninitialized or stale shared bytes."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "buf.subarray"
+            ]
+          },
+          "purpose": "See it work. A two-byte view starting at index one shares the original storage. Writing 9 at the start of the view changes the second byte of the original.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Allocation, Views and Explicit Copying** — Allocate bounded buffers, measure byteLength and demonstrate when subarray/slice shares backing memory versus an independent copy; avoid leaking uninitialized or stale shared bytes."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static method: Buffer.from(buffer)"
+            ]
+          },
+          "purpose": "Try it yourself. Copy the view before making that edit. Compare all three byte sequences afterward. Which version can you give a caller if you intend to reuse the original storage?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Allocation, Views and Explicit Copying** — Allocate bounded buffers, measure byteLength and demonstrate when subarray/slice shares backing memory versus an independent copy; avoid leaking uninitialized or stale shared bytes."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "String decoder"
+            ]
+          },
+          "purpose": "Start here. Trace the euro sign example. Find the call that receives the final byte and can first emit the complete character.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Chunked Unicode Decode and Representation** — Split a multibyte UTF-8 sequence across chunks, reproduce corrupt per-chunk decoding, then repair it with a streaming TextDecoder/StringDecoder according to documented encoding assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1390",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "textDecoder.decode"
+            ]
+          },
+          "purpose": "See it work. Split A€ after two bytes. Decoding each piece separately loses the euro sign. With stream set to true, the decoder returns A first and saves the unfinished sequence for the next chunk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Chunked Unicode Decode and Representation** — Split a multibyte UTF-8 sequence across chunks, reproduce corrupt per-chunk decoding, then repair it with a streaming TextDecoder/StringDecoder according to documented encoding assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1390",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "new TextDecoder"
+            ]
+          },
+          "purpose": "Try it yourself. Try every split with one UTF-8 decoder per message. Flush at the end and compare with the original. Drop the last byte and use fatal mode. Check which call now fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Chunked Unicode Decode and Representation** — Split a multibyte UTF-8 sequence across chunks, reproduce corrupt per-chunk decoding, then repair it with a streaming TextDecoder/StringDecoder according to documented encoding assumptions."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1391",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content-Length header"
+            ]
+          },
+          "purpose": "Start here. Find the unit of the declared length. Why can a chunked message arrive without that number?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Body-Byte Budget and Parsed Data Contracts** — Count actually received bytes rather than trusting Content-Length or character length, then distinguish bounded JSON syntax failures, correctly parsed but invalid domain shapes and expected response serialization."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parse Safely, Then Validate"
+            ]
+          },
+          "purpose": "Try it yourself. Count incoming bytes before keeping a chunk. With a 32-byte budget, compare a broken JSON string, a number where text is required and valid text. Record the first failing step and the byte length of the serialized success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Body-Byte Budget and Parsed Data Contracts** — Count actually received bytes rather than trusting Content-Length or character length, then distinguish bounded JSON syntax failures, correctly parsed but invalid domain shapes and expected response serialization."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Streams, Backpressure and Error Propagation",
+      "coverage": "partial",
+      "gap": "Slow the destination under a fixed input budget. Check output integrity and cleanup on failure as well as success.",
+      "resources": [
+        {
+          "resource": "R1392",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Stream types"
+            ]
+          },
+          "purpose": "Start here. Match a file source, an uppercase conversion and a destination to readable, transform and writable roles.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Stream Directions, Completion and Ownership** — Use Readable/Writable/Transform interfaces to trace data, end/finish/close/error and explicit ownership; distinguish successful completion from premature destruction."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1393",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "stream.finished"
+            ]
+          },
+          "purpose": "Try it yourself. Trace end on the source, finish on the destination and close on each. Destroy a fresh destination early. Compare the completion promise with the successful run. Which event alone could mislead you?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Stream Directions, Completion and Ownership** — Use Readable/Writable/Transform interfaces to trace data, end/finish/close/error and explicit ownership; distinguish successful completion from premature destruction."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1394",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How Does Backpressure Resolve These Issues?"
+            ]
+          },
+          "purpose": "Start here. Follow the diagram from write returning false to the next drain event. Where must the producer pause?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Backpressure and High-Water Boundaries** — Predict write() false/drain behavior and highWaterMark buffering; show that backpressure limits *flow*, not the total permitted HTTP body or file payload."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1393",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Buffering"
+            ]
+          },
+          "purpose": "See it work. With a four-byte threshold, an empty slow sink can accept a six-byte chunk and return false. Those bytes are queued. Sending the same chunk again after drain would duplicate it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Backpressure and High-Water Boundaries** — Predict write() false/drain behavior and highWaterMark buffering; show that backpressure limits *flow*, not the total permitted HTTP body or file payload."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1394",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rules specific to Writable Streams"
+            ]
+          },
+          "purpose": "Try it yourself. Feed four distinct chunks to a slow writable. Record each return value, queued length and drain. Verify exact output order and explain why a separate rule must limit total bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Backpressure and High-Water Boundaries** — Predict write() false/drain behavior and highWaterMark buffering; show that backpressure limits *flow*, not the total permitted HTTP body or file payload."
+          },
+          "outcomeIds": [
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1392",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "pipeline"
+            ]
+          },
+          "purpose": "Start here. Find where pipeline takes responsibility for forwarding an error. Identify every stream the caller gives it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline, Abort and Failed Stream Cleanup** — Use node:stream/promises pipeline for bounded local input/transformation/output, trigger early termination, and inspect promise rejection and owned resource cleanup without promising rollback."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1393",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "stream.pipeline"
+            ]
+          },
+          "purpose": "Try it yourself. Pump three short records through a transform into a scratch destination. Throw on record two, then repeat with an abort signal. Check rejection, closure and partial output separately. Remove the scratch result after inspection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline, Abort and Failed Stream Cleanup** — Use node:stream/promises pipeline for bounded local input/transformation/output, trigger early termination, and inspect promise rejection and owned resource cleanup without promising rollback."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1392",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Async Iterators"
+            ]
+          },
+          "purpose": "Start here. Follow the loop that awaits the next chunk. Where does processing yield to the producer?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Async Iteration and Bounded Record Processing** — Use for-await and a simple incremental transform without accumulating unbounded data; preserve byte/record boundaries and explain early-exit effects."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1393",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Streams compatibility with async generators and async iterators"
+            ]
+          },
+          "purpose": "Try it yourself. Feed two newline-delimited records split inside a word and a Unicode character. Keep decoder state and at most 32 bytes per record. Emit complete records once. Break early on a fresh run and check whether the input closed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Async Iteration and Bounded Record Processing** — Use for-await and a simple incremental transform without accumulating unbounded data; preserve byte/record boundaries and explain early-exit effects."
+          },
+          "outcomeIds": [
+            "APP21-O3",
+            "APP21-O5"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1394",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Too Much Data, Too Quickly"
+            ]
+          },
+          "purpose": "Start here. Draw a fast source and a destination that releases one chunk per turn. Where does the backlog live?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Slow Consumer and Memory Pressure Diagnosis** — Feed a synthetic slow writable, compare bounded in-flight/buffer behavior with an implementation ignoring backpressure, and explain where producer/consumer work must pause."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1392",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating a Writable"
+            ]
+          },
+          "purpose": "See it work. A writable that saves its callback has accepted the chunk but has yet to finish it. Releasing the callback lets queued work advance. Count the outstanding bytes before that release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Slow Consumer and Memory Pressure Diagnosis** — Feed a synthetic slow writable, compare bounded in-flight/buffer behavior with an implementation ignoring backpressure, and explain where producer/consumer work must pause."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1395",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using process.memoryUsage()"
+            ]
+          },
+          "purpose": "Try it yourself. Compare exactly sixteen small writes with and without waiting for drain. Record peak writableLength, output and memory readings. Which measurement directly describes the queue and which includes unrelated allocations?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Slow Consumer and Memory Pressure Diagnosis** — Feed a synthetic slow writable, compare bounded in-flight/buffer behavior with an implementation ignoring backpressure, and explain where producer/consumer work must pause."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "stringDecoder.end"
+            ]
+          },
+          "purpose": "Start here. Check how a decoder finishes when bytes are missing. Decide whether a replacement character is acceptable for your data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Prove a Corrected Stream Boundary** — Demonstrate output integrity for split Unicode and an injected failure before/after a causal repair; record the stream lifecycle, error policy, partial output disposition and resource state."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.rejects"
+            ]
+          },
+          "purpose": "Try it yourself. Run the same split message through independent decoding and the repaired pipeline. Assert the repaired text. Inject a sink failure and require rejection, disposal of the partial result and a successful fresh run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Prove a Corrected Stream Boundary** — Demonstrate output integrity for split Unicode and an injected failure before/after a causal repair; record the stream lifecycle, error policy, partial output disposition and resource state."
+          },
+          "outcomeIds": [
+            "APP21-O5",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "HTTP/1.1 Protocol and the Framework-Free Service",
+      "coverage": "partial",
+      "gap": "Use a real local client. Make the permitted routes, methods and response bytes observable without a framework.",
+      "resources": [
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Anatomy of an HTTP message"
+            ]
+          },
+          "purpose": "Start here. Follow one request line, its headers and optional body through to the status line and response. Stop before HTTP/2.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTP Host Entry, Message and Local Listener** — Map method, request-target, headers, status and response lifecycle to node:http; implement createServer on 127.0.0.1 ephemeral port and test a real local client. Review protocol concepts only when needed, not APP1's entire Web course."
+          },
+          "outcomeIds": [
+            "APP21-O6"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1396",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create the Server"
+            ]
+          },
+          "purpose": "See it work. A GET to /health causes Node to pass a readable request and a writable response to the listener. Calling end with ok finishes the reply. The server can still accept a second request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTP Host Entry, Message and Local Listener** — Map method, request-target, headers, status and response lifecycle to node:http; implement createServer on 127.0.0.1 ephemeral port and test a real local client. Review protocol concepts only when needed, not APP1's entire Web course."
+          },
+          "outcomeIds": [
+            "APP21-O6"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic GET Usage"
+            ]
+          },
+          "purpose": "Try it yourself. Start your listener on 127.0.0.1 and port zero. Fetch /health twice using its assigned port. Match the method, target, status, header and body at each end. Close the server even if an assertion fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**HTTP Host Entry, Message and Local Listener** — Map method, request-target, headers, status and response lifecycle to node:http; implement createServer on 127.0.0.1 ephemeral port and test a real local client. Review protocol concepts only when needed, not APP1's entire Web course."
+          },
+          "outcomeIds": [
+            "APP21-O6"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R875",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request targets"
+            ]
+          },
+          "purpose": "Start here. Find the origin form of a request target. Define the exact local paths you accept and whether a query is allowed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Exact Routing, Methods and Valid Targets** — Parse requests with a known local URL base, allowlist bounded methods/paths, classify 404 versus 405 and validate route identifiers rather than treat URL parsing as authorization."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1397",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "405 Method Not Allowed"
+            ]
+          },
+          "purpose": "See it work. A missing route gets 404. A POST to an existing read-only route gets 405 with an Allow header listing the permitted methods. A caller can use that distinction to correct a request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Exact Routing, Methods and Valid Targets** — Parse requests with a known local URL base, allowlist bounded methods/paths, classify 404 versus 405 and validate route identifiers rather than treat URL parsing as authorization."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1398",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "URL strings and URL objects"
+            ]
+          },
+          "purpose": "Try it yourself. Reject unsupported target forms before parsing with a fixed local base. Compare the raw target with the permitted spelling. Test a known ID, a trailing slash, an unknown ID and a wrong method. Check the Allow value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Exact Routing, Methods and Valid Targets** — Parse requests with a known local URL base, allowlist bounded methods/paths, classify 404 versus 405 and validate route identifiers rather than treat URL parsing as authorization."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1399",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HEAD request method"
+            ]
+          },
+          "purpose": "Start here. Compare HEAD with GET for the same resource. Which representation headers can still be useful without response bytes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Status, HEAD, No-Body and Response Finality** — Set deliberate status/content-type and finish once; compare GET with HEAD and 204/304-style no-body cases and inspect headersSent/writableEnded behavior before reporting a late failure."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1326",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "204 No Content"
+            ]
+          },
+          "purpose": "See it work. A GET can send two bytes for ok. A matching HEAD can advertise that length and send zero bytes. A 204 must omit both the body and Content-Length.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Status, HEAD, No-Body and Response Finality** — Set deliberate status/content-type and finish once; compare GET with HEAD and 204/304-style no-body cases and inspect headersSent/writableEnded behavior before reporting a late failure."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "response.writableEnded"
+            ]
+          },
+          "purpose": "Try it yourself. Check status, type and received bytes for all three. Record headersSent and writableEnded before and after end. Simulate a late failure and verify there is no second reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Status, HEAD, No-Body and Response Finality** — Set deliberate status/content-type and finish once; compare GET with HEAD and 204/304-style no-body cases and inspect headersSent/writableEnded behavior before reporting a late failure."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1396",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request Body"
+            ]
+          },
+          "purpose": "Start here. Find where the example saves each chunk. Add a byte check before that step and define how to handle a stream error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Incremental Request Bytes and Domain Validation** — Read request chunks against actual byte limits and explicit media-type/JSON-shape rules; distinguish a malformed body, an unacceptable domain value and incomplete/truncated client input."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate Structured Data"
+            ]
+          },
+          "purpose": "See it work. For a tiny JSON route, require a text field and set a byte cap. Try malformed JSON, a wrong field type and valid text split across writes. Record whether parsing and domain validation ran.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Incremental Request Bytes and Domain Validation** — Read request chunks against actual byte limits and explicit media-type/JSON-shape rules; distinguish a malformed body, an unacceptable domain value and incomplete/truncated client input."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "message.complete"
+            ]
+          },
+          "purpose": "Try it yourself. End a local client connection before its promised body is complete. Compare the completion flag and error with a complete but invalid payload. Confirm the incomplete request cannot reach the domain function.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Incremental Request Bytes and Domain Validation** — Read request chunks against actual byte limits and explicit media-type/JSON-shape rules; distinguish a malformed body, an unacceptable domain value and incomplete/truncated client input."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP and connections"
+            ]
+          },
+          "purpose": "Start here. Distinguish a request from its underlying connection. Why might a socket still exist after the first response?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Connections, Disconnections and Late Results** — Investigate HTTP keep-alive, an aborted client or a handler failing after headers were sent; define when a public response can still be sent and when only cleanup/logging is possible."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "response.headersSent"
+            ]
+          },
+          "purpose": "Try it yourself. Delay a reply behind a test gate. Disconnect once before writing and once after sending headers. Record destroyed and headersSent. Release the gate and check that cleanup still runs without an extra response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Connections, Disconnections and Late Results** — Investigate HTTP keep-alive, an aborted client or a handler failing after headers were sent; define when a public response can still be sent and when only cleanup/logging is possible."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1396",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Echo Server Example"
+            ]
+          },
+          "purpose": "Start here. Read the method and path checks. Replace the open-ended echo with one bounded processing operation and a separate read-only route.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Public Contract versus Future Framework Policy** — Publish a minimal read-only and bounded processing route with normal/negative fixtures; explain precisely which richer routing, validation, auth and framework lifecycle competencies are deferred to APP3."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP Return Code"
+            ]
+          },
+          "purpose": "Try it yourself. Publish a table with a success and a failure for each route. Check it against real local replies. Mark what your handler enforces and what still needs APP3 routing, authentication or authorization policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Public Contract versus Future Framework Policy** — Publish a minimal read-only and bounded processing route with normal/negative fixtures; explain precisely which richer routing, validation, auth and framework lifecycle competencies are deferred to APP3."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "HTTP Trust Boundaries and Resource Protection",
+      "coverage": "partial",
+      "gap": "Use isolated synthetic requests against your own loopback listener. Record limits and stop conditions before testing failures.",
+      "resources": [
+        {
+          "resource": "R1402",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Denial of Service of HTTP server (CWE-400)"
+            ]
+          },
+          "purpose": "Start here. List the work a single connection can cause before the handler sees a complete body. Give each resource a small local limit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat Model, Safe Exposure and Bounded Work** — Name untrusted request targets, method/header/body data, concurrent clients and local configuration; make loopback-only binding observable while acknowledging loopback does not prove immunity to hostile local clients or DNS rebinding."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1374",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.listen()"
+            ]
+          },
+          "purpose": "Try it yourself. Check the actual bound host. List the method, target, headers and data a caller can choose. Explain why other local programs and a browser reaching a local address still matter even on loopback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat Model, Safe Exposure and Bounded Work** — Name untrusted request targets, method/header/body data, concurrent clients and local configuration; make loopback-only binding observable while acknowledging loopback does not prove immunity to hostile local clients or DNS rebinding."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1403",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Set request size limits"
+            ]
+          },
+          "purpose": "Start here. Read the reason to count bytes. Ignore framework setup. Set independent limits for bytes per message and concurrent requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Body Limits, Slow Arrival and HTTP Timeouts** — Reject actual excessive bytes and cap in-flight requests; compare headersTimeout, requestTimeout, socket/keep-alive settings with an application body limit. Examine a slow/chunked input and record version-dependent server behavior."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.requestTimeout"
+            ]
+          },
+          "purpose": "See it work. The request timeout limits time to receive a whole request. The header timer covers the initial headers. A keep-alive timer concerns the idle gap after a reply. None counts body bytes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Body Limits, Slow Arrival and HTTP Timeouts** — Reject actual excessive bytes and cap in-flight requests; compare headersTimeout, requestTimeout, socket/keep-alive settings with an application body limit. Examine a slow/chunked input and record version-dependent server behavior."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1404",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "413 Content Too Large"
+            ]
+          },
+          "purpose": "Try it yourself. Send just enough bytes, then one extra across two writes. Separately pause a small local upload. Record actual bytes, status or disconnect, elapsed time and released slots. Keep one client and a short outer deadline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Body Limits, Slow Arrival and HTTP Timeouts** — Reject actual excessive bytes and cap in-flight requests; compare headersTimeout, requestTimeout, socket/keep-alive settings with an application body limit. Examine a slow/chunked input and record version-dependent server behavior."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R902",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content-Type in a REST API using JSON"
+            ]
+          },
+          "purpose": "Start here. Find how a client labels JSON. State which media types and parameters your small route accepts before selecting a parser.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Method, Content-Type and Parser Contracts** — Use explicit accepted methods, media types and runtime JSON/domain validation; ensure failures are consistent and do not continue buffering indefinitely after rejection."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1405",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Missing content type"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a missing type, plain text, malformed JSON and a valid object of the wrong shape. Check method first. Assert that rejected requests stop collecting data and never run the operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Method, Content-Type and Parser Contracts** — Use explicit accepted methods, media types and runtime JSON/domain validation; ensure failures are consistent and do not continue buffering indefinitely after rejection."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Host and Forwarded Headers"
+            ]
+          },
+          "purpose": "Start here. Identify which values describe the caller’s claim about a host or proxy. Where does your service get its trusted base instead?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Path Safety, Host/Proxy Headers and Authorization Limits** — Demonstrate a safe logical identifier/allowlist, reject traversal or untrusted URL paths, and avoid treating Host, X-Forwarded-* or caller-supplied identity as authoritative; APP3 owns authentication/authorization."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R908",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Security and privacy concerns"
+            ]
+          },
+          "purpose": "Try it yourself. Use synthetic headers in a unit test. Vary the claimed client address and Host while requesting a disallowed ID. Assert zero file reads. Explain why an allowed ID still says nothing about user identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Path Safety, Host/Proxy Headers and Authorization Limits** — Demonstrate a safe logical identifier/allowlist, reject traversal or untrusted URL paths, and avoid treating Host, X-Forwarded-* or caller-supplied identity as authoritative; APP3 owns authentication/authorization."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1406",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep Internal Details Out of Responses"
+            ]
+          },
+          "purpose": "Start here. Trace how a detailed internal error can escape through a public response. Choose a stable code for a missing item and another for an internal failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Response Errors, MIME Types and Secret-Free Output** — Map observed client versus internal faults to stable statuses and data, avoid executable or ambiguous output MIME types, and protect stacks, configuration, keys and body contents from public responses/logs."
+          },
+          "outcomeIds": [
+            "APP21-O7",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Send safe response content types"
+            ]
+          },
+          "purpose": "Try it yourself. Trigger a fake file failure containing a marker. Check the status and explicit JSON media type. Search the reply and captured logs for the marker, raw body and path. Fail the test if any appears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Response Errors, MIME Types and Secret-Free Output** — Map observed client versus internal faults to stable statuses and data, avoid executable or ambiguous output MIME types, and protect stacks, configuration, keys and body contents from public responses/logs."
+          },
+          "outcomeIds": [
+            "APP21-O7",
+            "APP21-O8"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Input validation"
+            ]
+          },
+          "purpose": "Start here. Turn the input rules into rows for wrong method or type, malformed data, a denied path and a chunked body over budget. Give each a predicted result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Negative Client and Resource Matrix** — From a local client, test oversized/chunked body, wrong method/type, malformed JSON, disconnected socket, slow client and denied path, recording actual byte count, final resource disposition and tested/untested safeguards."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "request.destroy"
+            ]
+          },
+          "purpose": "Try it yourself. Add a paused client and an early disconnect. Run each case alone on loopback with a deadline. Record observed bytes, reply or connection outcome and remaining resources. Mark any untested safeguard explicitly.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Negative Client and Resource Matrix** — From a local client, test oversized/chunked body, wrong method/type, malformed JSON, disconnected socket, slow client and denied path, recording actual byte count, final resource disposition and tested/untested safeguards."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Service Failure, Cancellation and Graceful Lifecycle",
+      "coverage": "partial",
+      "gap": "Make stop callable from tests. Check partial startup, interrupted work and clean restart on the recorded platform.",
+      "resources": [
+        {
+          "resource": "R1406",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decide What Callers See"
+            ]
+          },
+          "purpose": "Start here. Decide which details callers need to correct a request. Contrast a bad field with an unexpected read failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Boundary-Specific Errors and Stable HTTP Mapping** — Classify programmer errors, runtime I/O/stream failures, invalid client requests, shutdown races and internal faults; send safe HTTP statuses only while a response remains writable."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "response.headersSent"
+            ]
+          },
+          "purpose": "Try it yourself. Map bad input, missing data, a failed stream and shutdown to outcomes. Trigger the stream error before and after the first write. Check whether a reply is still possible and where cleanup belongs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Boundary-Specific Errors and Stable HTTP Mapping** — Classify programmer errors, runtime I/O/stream failures, invalid client requests, shutdown races and internal faults; send safe HTTP statuses only while a response remains writable."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1125",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Static method: AbortSignal.timeout(delay)"
+            ]
+          },
+          "purpose": "Start here. Identify who creates a deadline and who must receive the signal. Find a local operation with documented abort support.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Timeouts, Abort Ownership and Real Cancellation Limits** — Define application deadlines and supported AbortSignal consumers; demonstrate that setting a timer or aborting a Promise does not guarantee reversal of filesystem/server work already completed."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1407",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "timersPromises.setTimeout"
+            ]
+          },
+          "purpose": "Try it yourself. Pass a short signal to a longer promise timer. Verify rejection. Repeat with an independent short task that ignores the signal. Which side effect survives after the caller stops waiting?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Timeouts, Abort Ownership and Real Cancellation Limits** — Define application deadlines and supported AbortSignal consumers; demonstrate that setting a timer or aborting a Promise does not guarantee reversal of filesystem/server work already completed."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cleaning up after exceptions"
+            ]
+          },
+          "purpose": "Start here. Follow the cleanup example through a throw. List acquisitions that can fail before the next resource exists.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Idempotent Cleanup Across Partial Initialization** — Use finally and explicit ownership to dispose file handles, pending timers, connections, pipelines and listeners, including partially initialized and already-closed states; avoid double-send and double-close defects."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1133",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise.prototype.finally()"
+            ]
+          },
+          "purpose": "Try it yourself. Start a timer, acquire a file and simulate failure before listening. Clear the timer and close only acquired resources. Call stop twice while cleanup is pending. Verify both callers observe one cleanup result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Idempotent Cleanup Across Partial Initialization** — Use finally and explicit ownership to dispose file handles, pending timers, connections, pipelines and listeners, including partially initialized and already-closed states; avoid double-send and double-close defects."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Error events"
+            ]
+          },
+          "purpose": "Start here. Compare a handled error event with a listener that throws. Where would a rejected promise need a handler?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fatal/Unrecoverable Failure Policy** — Distinguish a handled request failure from unhandled EventEmitter error, rejection and process-corrupting exception; justify controlled fail/exit policy rather than uncaught-error recovery magic."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event: 'uncaughtException'"
+            ]
+          },
+          "purpose": "Try it yourself. In separate disposable scripts compare a caught request rejection, an unhandled rejection and an uncaught exception. Record exit status and Node flags. Explain why a fresh process is safer than resuming requests in an unknown state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Fatal/Unrecoverable Failure Policy** — Distinguish a handled request failure from unhandled EventEmitter error, rejection and process-corrupting exception; justify controlled fail/exit policy rather than uncaught-error recovery magic."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1408",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Health checks"
+            ]
+          },
+          "purpose": "Start here. Read only the distinction between being alive and being ready. Define one capability a tiny fixture service must have to answer requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Startup, Readiness and Secret-Safe Configuration** — Define starting, ready, draining, stopped and failed; implement a bounded health/readiness status that checks declared service capability without exposing secrets or claiming general availability."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1409",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "503 Service Unavailable"
+            ]
+          },
+          "purpose": "Try it yourself. Model starting, ready, draining, stopped and failed. Probe before and after the fixture opens. Distinguish a 503 while listening from no listener at all. Check the reply omits configuration values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Startup, Readiness and Secret-Safe Configuration** — Define starting, ready, draining, stopped and failed; implement a bounded health/readiness status that checks declared service capability without exposing secrets or claiming general availability."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Signal events"
+            ]
+          },
+          "purpose": "Start here. Read the platform notes and the effect of adding a handler. Record which signals your test environment can actually send.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Signals and Portable Programmatic Shutdown** — Observe SIGINT/SIGTERM behavior only where supported by the recorded Node/OS; provide a direct controlled shutdown function so tests are not platform- or shell-specific."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "emitter.once(eventName, listener)"
+            ]
+          },
+          "purpose": "Try it yourself. Call one stop function from a direct test and from a supported signal handler. Remove owned handlers afterward. Check repeated calls complete safely even on a system where the signal test is skipped.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Signals and Portable Programmatic Shutdown** — Observe SIGINT/SIGTERM behavior only where supported by the recorded Node/OS; provide a direct controlled shutdown function so tests are not platform- or shell-specific."
+          },
+          "outcomeIds": [
+            "APP21-O2",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1410",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Maximize robustness with fast startup and graceful shutdown"
+            ]
+          },
+          "purpose": "Start here. Follow the example of a web process shutting down. Identify when it stops taking new work and what happens to existing requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Graceful Drain, Keep-Alive and Active Requests** — Stop accepting new work, bound existing work/keep-alive handling, verify graceful completion or defined interruption and document exactly what server.close/closeIdleConnections behavior means in the declared Node version."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.close"
+            ]
+          },
+          "purpose": "See it work. In Node 24, close stops accepting new connections and closes idle ones. A reply waiting on a file can still hold shutdown open. Only the application knows how long it will wait.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Graceful Drain, Keep-Alive and Active Requests** — Stop accepting new work, bound existing work/keep-alive handling, verify graceful completion or defined interruption and document exactly what server.close/closeIdleConnections behavior means in the declared Node version."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.closeAllConnections()"
+            ]
+          },
+          "purpose": "Try it yourself. Hold one local request behind a gate. Start closing, try a fresh connection and release the request. Repeat with a short deadline and a forced close after close begins. Distinguish a finished reply from an interrupted socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Graceful Drain, Keep-Alive and Active Requests** — Stop accepting new work, bound existing work/keep-alive handling, verify graceful completion or defined interruption and document exactly what server.close/closeIdleConnections behavior means in the declared Node version."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1400",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "server.closeIdleConnections()"
+            ]
+          },
+          "purpose": "Start here. Compare the version note with your runtime. Which connections could remain after idle ones are gone?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Injected Shutdown, Restart and Resource Leak** — Trigger shutdown during a controlled in-flight request and a late I/O failure, record actual success/rejection/status behavior, bounded forced-stop policy and clean restart with no unexplained open handles."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.getActiveResourcesInfo()"
+            ]
+          },
+          "purpose": "Try it yourself. Begin shutdown with a pending read. Reject it deliberately and release the waiting handler. Record the client outcome and resource types after cleanup. Start a fresh instance, answer once and compare again after stop.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Injected Shutdown, Restart and Resource Leak** — Trigger shutdown during a controlled in-flight request and a late I/O failure, record actual success/rejection/status behavior, bounded forced-stop policy and clean restart with no unexplained open handles."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1406",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification Checklist"
+            ]
+          },
+          "purpose": "Start here. Write one rule that must survive both an early failure and a failure during shutdown. Include a check for information that must stay private.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Lifecycle Invariant and Regression Review** — Trace one request through start/ready/respond/drain/stop, prove no stale response or sensitive log after closure, and recheck failure/cleanup invariants after a bounded lifecycle change."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1376",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "events.once"
+            ]
+          },
+          "purpose": "Try it yourself. Trace ready, request, drain and close with a synthetic ID. Subscribe before triggering each event. Move shutdown one step earlier and check there is no second reply, lingering listener or raw input in the trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Lifecycle Invariant and Regression Review** — Trace one request through start/ready/respond/drain/stop, prove no stale response or sensitive log after closure, and recheck failure/cleanup invariants after a bounded lifecycle change."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O9"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Testing, Observability and Resource Diagnosis",
+      "coverage": "partial",
+      "gap": "Separate deterministic checks from measurements. Use fictional identifiers and keep raw inputs out of traces.",
+      "resources": [
+        {
+          "resource": "R1411",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Running tests with Node.js"
+            ]
+          },
+          "purpose": "Start here. Run a tiny test with node --test. Separate a pure function assertion from a request that actually crosses a socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent Unit and Local HTTP Test Harness** — Use node:test with strict assertions, ephemeral-port server setup/teardown and an independent local client; separate pure domain behavior from actual node:http/stream integration."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "context.after"
+            ]
+          },
+          "purpose": "Try it yourself. Register teardown immediately after starting a server on port zero. Fetch from its assigned address. Break the expected status once, verify the test exits, then restore it and run twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Independent Unit and Local HTTP Test Harness** — Use node:test with strict assertions, ephemeral-port server setup/teardown and an independent local client; separate pure domain behavior from actual node:http/stream integration."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1128",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Simple example"
+            ]
+          },
+          "purpose": "Start here. Use the small generated-test example to give each failure its own name and expected outcome.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Adversarial HTTP, Stream and Shutdown Cases** — Create deterministic normal/negative tests for 204/HEAD, errors, wrong media, chunked/oversize payloads, canceled streams, late I/O, partial responses and in-flight shutdown, not just screenshots or successful localhost GETs."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1127",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Time"
+            ]
+          },
+          "purpose": "See it work. A controlled gate can hold a read until shutdown starts. A fake clock alone cannot tell you whether a live socket delivered a partial body. Observe that at the client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Adversarial HTTP, Stream and Shutdown Cases** — Create deterministic normal/negative tests for 204/HEAD, errors, wrong media, chunked/oversize payloads, canceled streams, late I/O, partial responses and in-flight shutdown, not just screenshots or successful localhost GETs."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual"
+            ]
+          },
+          "purpose": "Try it yourself. Compare actual status, bytes and cleanup for HEAD, 204, wrong type and oversized chunks. Add separate tests for an aborted pipeline, late read failure, partial reply and shutdown in flight. Require a bounded finish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Adversarial HTTP, Stream and Shutdown Cases** — Create deterministic normal/negative tests for 204/HEAD, errors, wrong media, chunked/oversize payloads, canceled streams, late I/O, partial responses and in-flight shutdown, not just screenshots or successful localhost GETs."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O8",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS3"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes"
+            ]
+          },
+          "purpose": "Start here. Follow the interaction identifier through related events. Pick a server-generated ID, a fixed route label, a status, elapsed time and an error code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minimal Structured Logging and Correlation** — Correlate a synthetic request ID with route class, status, duration and error code while omitting secrets, unredacted payloads, complete untrusted URLs and sensitive absolute paths."
+          },
+          "outcomeIds": [
+            "APP21-O7",
+            "APP21-O10"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Interleave two local requests with different fictional markers. Reconstruct each from its ID. Check serialized logs for both markers, headers, full URLs and absolute paths. Keep only the fields you chose.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minimal Structured Logging and Correlation** — Correlate a synthetic request ID with route class, status, duration and error code while omitting secrets, unredacted payloads, complete untrusted URLs and sensitive absolute paths."
+          },
+          "outcomeIds": [
+            "APP21-O7",
+            "APP21-O10"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1395",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using process.memoryUsage()"
+            ]
+          },
+          "purpose": "Start here. Label heap use, resident memory and external allocations. Which figures include more than JavaScript objects?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CPU/Memory/Event-Loop Observability** — Use monotonic timing, a supported loop-delay observation and bounded process memory/CPU readings; distinguish an actual measurement from a universal capacity/security claim."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O10"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.cpuUsage"
+            ]
+          },
+          "purpose": "See it work. A CPU delta counts time doing work on the process’s threads. A monotonic interval also includes waiting. A quiet delay can increase elapsed time with little CPU use.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CPU/Memory/Event-Loop Observability** — Use monotonic timing, a supported loop-delay observation and bounded process memory/CPU readings; distinguish an actual measurement from a universal capacity/security claim."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O10"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1026",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "process.hrtime.bigint()"
+            ]
+          },
+          "purpose": "Try it yourself. Time the same bounded task three times with hrtime.bigint. Pair each interval with CPU deltas, memory readings and a delay histogram. Label every unit and record the sampling window.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CPU/Memory/Event-Loop Observability** — Use monotonic timing, a supported loop-delay observation and bounded process memory/CPU readings; distinguish an actual measurement from a universal capacity/security claim."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O10"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1372",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Partitioning"
+            ]
+          },
+          "purpose": "Start here. Follow where partitioning returns control. Pick a fixed total and vary only how often the calculation yields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Controlled Local Overload/Blocking Experiment** — Compare a constrained baseline to a deliberately blocking or slow-consumer fixture under limits on client concurrency, duration and machine resources; preserve fairness and finish without hanging connections."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O10",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1132",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "perf_hooks.monitorEventLoopDelay"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a baseline with one bounded blocking callback using at most two local clients and a two-second stop. Repeat with batches. Check result equality, delay samples, completed replies and closed clients before interpreting speed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Controlled Local Overload/Blocking Experiment** — Compare a constrained baseline to a deliberately blocking or slow-consumer fixture under limits on client concurrency, duration and machine resources; preserve fairness and finish without hanging connections."
+          },
+          "outcomeIds": [
+            "APP21-O4",
+            "APP21-O10",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R1412",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symptoms"
+            ]
+          },
+          "purpose": "Start here. Pick two explanations for a slow reply, such as a backed-up writer and a busy callback. Which observation would separate them?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unfamiliar Incident and Causal Correction** — Given ambiguous traces for slow disk, a blocked JS callback, stalled client or forgotten handle, state a testable hypothesis, demonstrate a targeted repair and rerun focused functional and resource regressions."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O10",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        },
+        {
+          "resource": "R236",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "\"Show me how to show myself.\""
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce one symptom with small public fixtures. Record steps and expected behavior. Change one cause, rerun the failing case and check a normal reply, memory and shutdown. Report evidence that could still contradict your explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unfamiliar Incident and Causal Correction** — Given ambiguous traces for slow disk, a blocked JS callback, stalled client or forgotten handle, state a testable hypothesis, demonstrate a targeted repair and rerun focused functional and resource regressions."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O10",
+            "APP21-O11"
+          ],
+          "assessmentIds": [
+            "APP21-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "One Reproducible Node HTTP Service and Defense",
+      "coverage": "partial",
+      "gap": "Reuse one service and its earlier evidence. The final change and defense belong to the learner.",
+      "resources": [
+        {
+          "resource": "R863",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP flow"
+            ]
+          },
+          "purpose": "Start here. Follow a single exchange. Choose one fictional task with a read and a bounded processing operation. State what leaves the service on success and failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain, Service Contract and Evidence Plan** — Select a bounded synthetic local task, publish permitted routes, input/output/byte/time policies and failure states, and plan to reuse **the same** evolving source and accepted APP21-AS1–AS4 evidence."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Input validation"
+            ]
+          },
+          "purpose": "Try it yourself. Specify routes, byte and time limits, allowed fields and cleanup. Link each decision to an earlier test or trace from this same project. Mark missing evidence before extending the service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain, Service Contract and Evidence Plan** — Select a bounded synthetic local task, publish permitted routes, input/output/byte/time policies and failure states, and plan to reuse **the same** evolving source and accepted APP21-AS1–AS4 evidence."
+          },
+          "outcomeIds": [
+            "APP21-O6",
+            "APP21-O7",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1022",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Streams"
+            ]
+          },
+          "purpose": "Start here. Identify the stream ends in the example. Draw the path from a validated logical name through a trusted source to a response. Keep the example’s external addresses out of your project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrate Runtime, Streams and Trusted Boundaries** — Build a cohesive framework-free service with separable domain, filesystem/stream, HTTP and lifecycle modules; preserve safe paths and error/cleanup semantics without importing a framework or database."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O3",
+            "APP21-O5",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1393",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Streams Promises API"
+            ]
+          },
+          "purpose": "Try it yourself. Connect your existing modules behind one entry point. Force a transform failure. Verify that the domain function stays independent of HTTP and only the owning layer closes each resource.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrate Runtime, Streams and Trusted Boundaries** — Build a cohesive framework-free service with separable domain, filesystem/stream, HTTP and lifecycle modules; preserve safe paths and error/cleanup semantics without importing a framework or database."
+          },
+          "outcomeIds": [
+            "APP21-O1",
+            "APP21-O3",
+            "APP21-O5",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Running tests from the command line"
+            ]
+          },
+          "purpose": "Start here. Choose the command that runs the whole local suite from a clean copy. List which earlier cases already cover the unchanged behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Acceptance, Performance and Lifecycle Recheck** — Execute normal and negative client/service tests, verified bounded stream pressure, request correlation and graceful in-flight shutdown; link earlier accepted tests/traces instead of replaying all assessments as separate projects."
+          },
+          "outcomeIds": [
+            "APP21-O9",
+            "APP21-O10",
+            "APP21-O11",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification"
+            ]
+          },
+          "purpose": "Try it yourself. Recheck a normal and a rejected request, a slow sink and a drain during work. Correlate the records without raw input. Link the earlier accepted traces and save fresh evidence for changed paths.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Acceptance, Performance and Lifecycle Recheck** — Execute normal and negative client/service tests, verified bounded stream pressure, request correlation and graceful in-flight shutdown; link earlier accepted tests/traces instead of replaying all assessments as separate projects."
+          },
+          "outcomeIds": [
+            "APP21-O9",
+            "APP21-O10",
+            "APP21-O11",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1067",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debugging"
+            ]
+          },
+          "purpose": "Start here. Read the debugging example through the first testable prediction. Write the new condition and the old assumption it challenges before editing code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Bounded Change and Regression Evidence** — Accept a changed route, byte limit, failure policy or cancellation condition from an assessor, reproduce the resulting defect and verify a focused correction and earlier invariants."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O11",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        },
+        {
+          "resource": "R1127",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When and not to mock"
+            ]
+          },
+          "purpose": "Try it yourself. Apply the assessor’s change to your own service. Capture a failing boundary case. Make one focused repair, then rerun that case, an adjacent allowed case and a real client shutdown. Explain what a substitute alone would miss.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Bounded Change and Regression Evidence** — Accept a changed route, byte limit, failure policy or cancellation condition from an assessor, reproduce the resulting defect and verify a focused correction and earlier invariants."
+          },
+          "outcomeIds": [
+            "APP21-O8",
+            "APP21-O11",
+            "APP21-O12"
+          ],
+          "assessmentIds": [
+            "APP21-AS5"
+          ]
+        }
+      ]
+    }
+  ]
+}

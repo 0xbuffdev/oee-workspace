@@ -1,0 +1,15 @@
+{
+  "id": "R1368",
+  "kind": "documentation",
+  "title": "Node.js, Introduction to Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “An Example Node.js Application” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

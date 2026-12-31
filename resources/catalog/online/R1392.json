@@ -1,0 +1,15 @@
+{
+  "id": "R1392",
+  "kind": "documentation",
+  "title": "Node.js, How To Use Streams",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/modules/how-to-use-streams",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Stream types” and “pipeline” and “Async Iterators” and “Creating a Writable” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

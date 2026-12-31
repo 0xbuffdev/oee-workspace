@@ -1,0 +1,15 @@
+{
+  "id": "R1386",
+  "kind": "documentation",
+  "title": "Node.js, Writing files with Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/manipulating-files/writing-files-with-nodejs",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Example with Promises” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

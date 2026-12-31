@@ -1,0 +1,15 @@
+{
+  "id": "R1377",
+  "kind": "documentation",
+  "title": "Node.js, Run Node.js scripts from the command line",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/command-line/run-nodejs-scripts-from-the-command-line",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Run Node.js scripts from the command line” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

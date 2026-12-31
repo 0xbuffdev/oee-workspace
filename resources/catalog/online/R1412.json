@@ -1,0 +1,15 @@
+{
+  "id": "R1412",
+  "kind": "documentation",
+  "title": "Node.js, Poor Performance",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/diagnostics/poor-performance",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Symptoms” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

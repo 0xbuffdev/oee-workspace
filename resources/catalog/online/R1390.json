@@ -1,0 +1,15 @@
+{
+  "id": "R1390",
+  "kind": "documentation",
+  "title": "Node.js 24, Util",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/util.html",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “textDecoder.decode” and “new TextDecoder” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

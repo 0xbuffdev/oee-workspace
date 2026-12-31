@@ -1,0 +1,15 @@
+{
+  "id": "R1410",
+  "kind": "book",
+  "title": "The Twelve-Factor App, Disposability",
+  "access": {
+    "mode": "free",
+    "url": "https://12factor.net/disposability",
+    "notes": "Use the named passage and a small local example. No account or remote service is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Maximize robustness with fast startup and graceful shutdown” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
