@@ -1,0 +1,15 @@
+{
+  "id": "R1521",
+  "kind": "documentation",
+  "title": "OWASP, Server-Side Request Forgery Prevention Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Case 1: Application can send request only to identified and trusted applications” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

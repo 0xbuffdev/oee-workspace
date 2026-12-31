@@ -1,0 +1,15 @@
+{
+  "id": "R1525",
+  "kind": "documentation",
+  "title": "OpenAPI Initiative, API Endpoints",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.openapis.org/specification/paths.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The Operation Object” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

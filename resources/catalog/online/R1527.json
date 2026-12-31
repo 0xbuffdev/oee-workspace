@@ -1,0 +1,15 @@
+{
+  "id": "R1527",
+  "kind": "documentation",
+  "title": "Fastify, @fastify/swagger",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/fastify/fastify-swagger",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Usage”, “Modes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

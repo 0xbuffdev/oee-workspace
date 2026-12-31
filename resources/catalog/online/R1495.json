@@ -1,0 +1,15 @@
+{
+  "id": "R1495",
+  "kind": "documentation",
+  "title": "Fastify, Lifecycle",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Lifecycle/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Lifecycle”, “Shutdown Lifecycle” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

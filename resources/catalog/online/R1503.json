@@ -1,0 +1,15 @@
+{
+  "id": "R1503",
+  "kind": "documentation",
+  "title": "Fastify, Validation and Serialization",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Validation”, “Validator Compiler”, “Serialization”, “Validation and Serialization”, “Error Handling” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

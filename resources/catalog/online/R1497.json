@@ -1,0 +1,15 @@
+{
+  "id": "R1497",
+  "kind": "documentation",
+  "title": "Fastify, The hitchhiker’s guide to plugins",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Guides/Plugins-Guide/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Register” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

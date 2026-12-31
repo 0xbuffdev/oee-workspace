@@ -1,0 +1,15 @@
+{
+  "id": "R1518",
+  "kind": "documentation",
+  "title": "node-postgres, Pool API",
+  "access": {
+    "mode": "free",
+    "url": "https://node-postgres.com/apis/pool",
+    "notes": "Use a private local PostgreSQL cluster and a restricted application role."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “pool.connect”, “pool.end”, “releasing clients” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1511",
+  "kind": "documentation",
+  "title": "OWASP, Cross-Site Request Forgery Prevention Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Built-In Or Existing CSRF Implementations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1524",
+  "kind": "documentation",
+  "title": "MDN, AbortSignal: timeout() static method",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

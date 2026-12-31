@@ -1,0 +1,4277 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "d5805beae37433692f600d7ebf2223cafa52fa6c4b9a373c2bb42c8653d1b9f1",
+    "specification": "v0.2.0",
+    "course": "APP3",
+    "path": "curriculum/APP/APP3.md"
+  },
+  "notes": "Optional APP3 readings for #102. Use a local Fastify service and disposable PostgreSQL data after APP19, APP21 and APP4. Use the course alone for 14.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Service Problem, Trust and Local Reference Environment",
+      "coverage": "partial",
+      "gap": "Use APP19, APP21 and APP4 together. Work with fictional members and two local desks.",
+      "resources": [
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define RESTful web API resource URIs"
+            ]
+          },
+          "purpose": "Start here. Read the first resource examples. Replace an order with a seat reservation. Who may reserve the last seat and what must stay true afterward?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Bounded Framework-Service Problem** — From a fictional two-tenant reservation/inventory brief, identify actors, domain invariants, acceptance/denial, operational failures and client-visible HTTP behavior. Situate modern HTTP frameworks briefly at the point of use; reuse APP19, APP21 and APP4 competence instead of reteaching it."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1488",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concurrent tasks disallowed"
+            ]
+          },
+          "purpose": "See it work. Fern has one seat. Ada reserves it while another request still expects one. The second caller needs a conflict response and the count must stay at zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Bounded Framework-Service Problem** — From a fictional two-tenant reservation/inventory brief, identify actors, domain invariants, acceptance/denial, operational failures and client-visible HTTP behavior. Situate modern HTTP frameworks briefly at the point of use; reuse APP19, APP21 and APP4 competence instead of reteaching it."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance Tests — Do Your Features Work Correctly?"
+            ]
+          },
+          "purpose": "Try it yourself. Write one acceptance example and one denial for Fern and Oak. Predict the status and both seat counts before running either. Mark whose needs you assumed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Bounded Framework-Service Problem** — From a fictional two-tenant reservation/inventory brief, identify actors, domain invariants, acceptance/denial, operational failures and client-visible HTTP behavior. Situate modern HTTP frameworks briefly at the point of use; reuse APP19, APP21 and APP4 competence instead of reteaching it."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1489",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Getting Started"
+            ]
+          },
+          "purpose": "Start here. Trace the first TypeScript server through compilation. Identify the declarations used by the compiler and the packages loaded at runtime.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compatible Fastify/PostgreSQL/TypeScript Toolchain** — Pin and record compatible maintained framework/runtime/driver/schema/session dependencies and a free local reproducible lockfile; distinguish pre-provisioning from offline assessed execution."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1490",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Version compatibility"
+            ]
+          },
+          "purpose": "See it work. Compare the driver’s supported environment with your local versions. Include the database server itself in your record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compatible Fastify/PostgreSQL/TypeScript Toolchain** — Pin and record compatible maintained framework/runtime/driver/schema/session dependencies and a free local reproducible lockfile; distinguish pre-provisioning from offline assessed execution."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1491",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. In an empty practice copy record Node, npm, tsc, Fastify, pg and session versions. Restore from the lockfile with a warm cache offline. Which artifacts still require separate provisioning?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Compatible Fastify/PostgreSQL/TypeScript Toolchain** — Pin and record compatible maintained framework/runtime/driver/schema/session dependencies and a free local reproducible lockfile; distinguish pre-provisioning from offline assessed execution."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Start here. Read the example that starts a server. Find the actual address used by a client outside Fastify. Bind only to 127.0.0.1 on an assigned port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Client and Synthetic Tenants** — Establish disposable database, two tenant fixtures, safe fake identities and a separate real HTTP consumer. Distinguish client assertions from server-held principal and tenant facts."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic POST Usage"
+            ]
+          },
+          "purpose": "Try it yourself. Send one claim using each fictional member’s local session. Keep the request body identical. Verify membership and the two balances through a separate database connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Client and Synthetic Tenants** — Establish disposable database, two tenant fixtures, safe fake identities and a separate real HTTP consumer. Distinguish client assertions from server-held principal and tenant facts."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Start here. Take the four questions one at a time for a reservation. Draw the point where a request first crosses into the service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actual Trust and Threat Boundary** — Map input/body/header/cookie, verified identity, domain state and upstream dependency to the check that owns each; name concrete unsafe assumptions to challenge later."
+          },
+          "outcomeIds": [
+            "APP3-O1",
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request creation"
+            ]
+          },
+          "purpose": "Try it yourself. Write down principal, action and resource. Label which facts come from verified session data, database membership and untrusted JSON. Which one can establish permission?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actual Trust and Threat Boundary** — Map input/body/header/cookie, verified identity, domain state and upstream dependency to the check that owns each; name concrete unsafe assumptions to challenge later."
+          },
+          "outcomeIds": [
+            "APP3-O1",
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance Tests — Do Your Features Work Correctly?"
+            ]
+          },
+          "purpose": "Start here. Read through the first acceptance example. Decide what the client and a database observer would each have to see to call a reservation successful.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Requirements-to-Test Trace** — Map accepted, invalid, forbidden, conflict, replay and partial-failure cases to an endpoint, independent expected state and concrete evidence; explicitly mark synthetic stakeholder assumptions."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Strict assertion mode"
+            ]
+          },
+          "purpose": "Try it yourself. Make a table for success, bad shape, denial, conflict, duplicate and interrupted write. Turn two expected rows into strict comparisons. Make one expectation wrong and confirm the test notices.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Requirements-to-Test Trace** — Map accepted, invalid, forbidden, conflict, replay and partial-failure cases to an endpoint, independent expected state and concrete evidence; explicitly mark synthetic stakeholder assumptions."
+          },
+          "outcomeIds": [
+            "APP3-O1"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Fastify Plugin Encapsulation, Hooks and Service Lifecycle",
+      "coverage": "partial",
+      "gap": "Trace the installed Fastify release. A test without a listener cannot check socket behavior.",
+      "resources": [
+        {
+          "resource": "R1493",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Your first server"
+            ]
+          },
+          "purpose": "Start here. Compare the first server with the first plugin. Circle the work that APP21 handled inside a raw Node listener.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Why Fastify beyond Raw Node HTTP** — Reuse APP21's HTTP runtime knowledge, demonstrate a real framework advantage in route/schema/plugin/lifecycle scope and explain what remains portable."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1493",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate your data"
+            ]
+          },
+          "purpose": "Try it yourself. Attach a small schema to one local route. Compare the handler call count for an invalid body and a valid one. Which business decision remains inside the application?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Why Fastify beyond Raw Node HTTP** — Reuse APP21's HTTP runtime knowledge, demonstrate a real framework advantage in route/schema/plugin/lifecycle scope and explain what remains portable."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separating concerns makes testing easy"
+            ]
+          },
+          "purpose": "Start here. Follow the split between constructing the application and listening. Find which function a test can call without opening a port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Typed Factory, Injector and Resource Ownership** — Create a Fastify app factory separate from listen, wire bounded dependencies, run inject and a real loopback client, and own ready/close/DB pool cleanup."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with HTTP injection"
+            ]
+          },
+          "purpose": "See it work. Injection hands a request to Fastify inside the process. It can exercise route validation before the service has a listening socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Typed Factory, Injector and Resource Ownership** — Create a Fastify app factory separate from listen, wire bounded dependencies, run inject and a real loopback client, and own ready/close/DB pool cleanup."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1494",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shutdown"
+            ]
+          },
+          "purpose": "Try it yourself. Build two instances with separate pools. Close one and send a real request to the other. Close the second and check that the process exits without a forced exit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Typed Factory, Injector and Resource Ownership** — Create a Fastify app factory separate from listen, wire bounded dependencies, run inject and a real loopback client, and own ready/close/DB pool cleanup."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1495",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lifecycle"
+            ]
+          },
+          "purpose": "Start here. Trace one POST from routing to the handler. On paper write parsing before preValidation, then schema validation before preHandler. Continue through sending and completion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Hook Order and Authorization Placement** — Trace installed-version route matching/parsing/schema/preValidation/preHandler/onSend/onResponse behavior and locate principal verification plus per-object authorization without claiming schema shape validation is a security policy."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "preHandler"
+            ]
+          },
+          "purpose": "See it work. A body can reach preValidation and still fail the schema. A preHandler membership check should see only the requests that passed that step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Hook Order and Authorization Placement** — Trace installed-version route matching/parsing/schema/preValidation/preHandler/onSend/onResponse behavior and locate principal verification plus per-object authorization without claiming schema shape validation is a security policy."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onResponse"
+            ]
+          },
+          "purpose": "Try it yourself. Record hook names only for a valid body and a wrong type. Compare preValidation, preHandler, onSend and onResponse. Identify the earliest missing step on the rejected path.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Hook Order and Authorization Placement** — Trace installed-version route matching/parsing/schema/preValidation/preHandler/onSend/onResponse behavior and locate principal verification plus per-object authorization without claiming schema shape validation is a security policy."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1497",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Register"
+            ]
+          },
+          "purpose": "Start here. Follow registration into the first child scope. Draw the parent and two siblings before reading the decorator example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Plugin Encapsulation and Registration Fault** — Demonstrate scoped plugin/decorator dependencies, reproduce a missing or unexpectedly shared capability and verify a corrected hook/plugin trace."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1498",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sharing Between Contexts"
+            ]
+          },
+          "purpose": "Try it yourself. Put a capability in just one child. Check whether the parent and sibling can see it. Move only the shared dependency to their parent and repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Plugin Encapsulation and Registration Fault** — Demonstrate scoped plugin/decorator dependencies, reproduce a missing or unexpectedly shared capability and verify a corrected hook/plugin trace."
+          },
+          "outcomeIds": [
+            "APP3-O2"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Respond to a request from a hook"
+            ]
+          },
+          "purpose": "Start here. Follow the example that ends a request early. Find the return that prevents the normal handler from continuing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Replies, Errors and Double-Send Limits** — Test early reply, thrown/rejected failures and schema serialization errors; prevent second sends after response commitment and preserve safe diagnostic causes."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1499",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Promise resolution"
+            ]
+          },
+          "purpose": "Try it yourself. Let a local handler return data, send early or reject. Count completed responses and domain calls. Check the error path for a second send and private details.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Replies, Errors and Double-Send Limits** — Test early reply, thrown/rejected failures and schema serialization errors; prevent second sends after response commitment and preserve safe diagnostic causes."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onReady"
+            ]
+          },
+          "purpose": "Start here. Read when startup hooks finish relative to accepting traffic. Decide where to reject a missing local setting before exposing a socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Startup, Ready and Test Teardown** — Show invalid configuration before listen, independent repeated test instances and a clean bounded close path with no leaked sockets or database clients."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onClose"
+            ]
+          },
+          "purpose": "Try it yourself. Start and close two instances in sequence. Record ready, listening, close and pool end. Repeat with bad configuration and verify no request can reach the handler.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Startup, Ready and Test Teardown** — Show invalid configuration before listen, independent repeated test instances and a clean bounded close path with no leaked sockets or database clients."
+          },
+          "outcomeIds": [
+            "APP3-O2",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "HTTP Operations, Pagination and Consumer Contracts",
+      "coverage": "partial",
+      "gap": "Compare actual client responses with a contract you wrote before testing.",
+      "resources": [
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define RESTful web API methods"
+            ]
+          },
+          "purpose": "Start here. Compare the resource examples through DELETE. Give one seat a stable address. Which action reads it and which asks to reserve it?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Resource and HTTP Method Contracts** — Use concrete resource actions and stable IDs to distinguish safe/idempotent HTTP method semantics from business deduplication; inspect actual side effects through a separate client."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R903",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Safe, idempotent, and cacheable request methods"
+            ]
+          },
+          "purpose": "Try it yourself. Predict the seat count after two reads and two separate POST requests. Repeat the POST with a stored operation key. Identify which guarantee comes from your service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Resource and HTTP Method Contracts** — Use concrete resource actions and stable IDs to distinguish safe/idempotent HTTP method semantics from business deduplication; inspect actual side effects through a separate client."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R905",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Successful responses"
+            ]
+          },
+          "purpose": "Start here. Read the entries for 201, 202 and 204. Distinguish a new record, work still pending and a reply with no content.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Status, No-Body and Error Meaning** — Verify created/accepted/no-content, bad-input, unauthorized, forbidden, missing, conflict and upstream failures with actual HTTP headers and correct no-body/HEAD behavior."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1326",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Receiving a response after updating with PUT"
+            ]
+          },
+          "purpose": "See it work. After a successful update the server can return a new ETag with 204. The consumer can use the header without trying to decode an empty body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Status, No-Body and Error Meaning** — Verify created/accepted/no-content, bad-input, unauthorized, forbidden, missing, conflict and upstream failures with actual HTTP headers and correct no-body/HEAD behavior."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1500",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.3.2. HEAD"
+            ]
+          },
+          "purpose": "Try it yourself. Compare GET with HEAD using your loopback client. Check actual bytes. Add 400, 401 with a challenge, 403, 404, 409 and 503 to a status table with a reason for each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Status, No-Body and Error Meaning** — Verify created/accepted/no-content, bad-input, unauthorized, forbidden, missing, conflict and upstream failures with actual HTTP headers and correct no-body/HEAD behavior."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate content types"
+            ]
+          },
+          "purpose": "Start here. Follow the request and response media checks. Mark where Content-Type describes a body and where Accept describes the client’s preferences.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Media Types, Public Response and Safe Problem Shapes** — Define JSON Content-Type/Accept, response field and status commitments; if claiming RFC 9457 check required fields and application/problem+json rather than mislabeling any error JSON."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1501",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3. The Problem Details JSON Object"
+            ]
+          },
+          "purpose": "See it work. Compare the worked problem document with ordinary error JSON. Inspect its media type and how the response status relates to the optional status member.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Media Types, Public Response and Safe Problem Shapes** — Define JSON Content-Type/Accept, response field and status commitments; if claiming RFC 9457 check required fields and application/problem+json rather than mislabeling any error JSON."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1501",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5. Security Considerations"
+            ]
+          },
+          "purpose": "Try it yourself. Check one invalid body and one unsupported media type. Inspect status, headers and public fields. Keep stack traces out and label a custom format accurately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Media Types, Public Response and Safe Problem Shapes** — Define JSON Content-Type/Accept, response field and status commitments; if claiming RFC 9457 check required fields and application/problem+json rather than mislabeling any error JSON."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement data pagination and filtering"
+            ]
+          },
+          "purpose": "Start here. Follow the pagination example. Choose one permitted filter, a maximum page size and an order that remains unambiguous when two dates tie.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic Filtering and Pagination** — Validate filter allowlists and bounded pages, stable sort tie-breakers and cursor semantics under changing data; do not repeat APP4 SQL grammar."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1213",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.5. Sorting Rows (ORDER BY)"
+            ]
+          },
+          "purpose": "See it work. Two bookings have the same time. Adding a unique booking ID as the next ordering column makes their order predictable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic Filtering and Pagination** — Validate filter allowlists and bounded pages, stable sort tie-breakers and cursor semantics under changing data; do not repeat APP4 SQL grammar."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1214",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "7.6. LIMIT and OFFSET"
+            ]
+          },
+          "purpose": "Try it yourself. Take two rows at a time. Insert a row before the second page and compare an offset with a cursor holding the last time and ID. Record repeats and omissions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic Filtering and Pagination** — Validate filter allowlists and bounded pages, stable sort tie-breakers and cursor semantics under changing data; do not repeat APP4 SQL grammar."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R910",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoiding mid-air collisions"
+            ]
+          },
+          "purpose": "Start here. Follow two editors sharing an old version. Pause after the first save and identify which validator is now stale.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Optimistic Preconditions and Client Conflicts** — Test one ETag/If-Match or explicit revision-token stale write and distinguish observable precondition policy from actual Postgres transaction protection."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1332",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoiding mid-air collisions"
+            ]
+          },
+          "purpose": "See it work. For a failed If-Match condition, compare 412 with an application that checks an explicit revision and documents a 409 conflict. Predict each before testing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Optimistic Preconditions and Client Conflicts** — Test one ETag/If-Match or explicit revision-token stale write and distinguish observable precondition policy from actual Postgres transaction protection."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1249",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Outputs"
+            ]
+          },
+          "purpose": "Try it yourself. Apply one revision twice against a disposable row. Check how many rows each update changes. Which database condition stops the stale write even when both clients read first?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Optimistic Preconditions and Client Conflicts** — Test one ETag/If-Match or explicit revision-token stale write and distinguish observable precondition policy from actual Postgres transaction protection."
+          },
+          "outcomeIds": [
+            "APP3-O3"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Removing or renaming components"
+            ]
+          },
+          "purpose": "Start here. Read the rename example. Separate the public field name from the variable the server uses internally.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Consumer Compatibility from One Changed Contract** — Exercise independent old/new consumers with valid and malformed requests; identify what changed and carry the decision into later OpenAPI evolution rather than assuming compatibility."
+          },
+          "outcomeIds": [
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Write a tiny reader for remaining and a second for available. Feed both the original, revised and malformed responses. Record which reader breaks before deciding how to publish the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Consumer Compatibility from One Changed Contract** — Exercise independent old/new consumers with valid and malformed requests; identify what changed and carry the decision into later OpenAPI evolution rather than assuming compatibility."
+          },
+          "outcomeIds": [
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Runtime Schemas, Serialization and Safe Failure",
+      "coverage": "partial",
+      "gap": "Use only application-owned schemas. Check the validator options on the running instance.",
+      "resources": [
+        {
+          "resource": "R1136",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Type Assertions"
+            ]
+          },
+          "purpose": "Start here. Find what happens to a type assertion when JavaScript runs. Predict the runtime type of a quoted seat count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Static Types versus Actual Runtime Trust** — Demonstrate one cast accepted by TypeScript but invalid for a real JSON request; separate shape checking, domain invariants, identity and property authorization."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Input Validation Strategies"
+            ]
+          },
+          "purpose": "See it work. A string containing 1 can describe a plausible quantity and still violate a numeric schema. A number can pass the schema while exceeding the seats left.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Static Types versus Actual Runtime Trust** — Demonstrate one cast accepted by TypeScript but invalid for a real JSON request; separate shape checking, domain invariants, identity and property authorization."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1493",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate your data"
+            ]
+          },
+          "purpose": "Try it yourself. Send a string, a valid integer and an impossible quantity to the local route. Record which layer rejects each. Check permission separately from quantity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Static Types versus Actual Runtime Trust** — Demonstrate one cast accepted by TypeScript but invalid for a real JSON request; separate shape checking, domain invariants, identity and property authorization."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation"
+            ]
+          },
+          "purpose": "Start here. Compare the route schemas for body, query, path and headers. Find the setting that can change a received value’s type.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Request Schema, Coercion and Unknown Fields** — Check actual Fastify params/query/body/headers schema behavior under the installed Ajv configuration, including coerced values and additional-property handling."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validator Compiler"
+            ]
+          },
+          "purpose": "See it work. With coercion off, the string 0 remains a string. With removal off and additionalProperties false, an unexpected role field causes rejection instead of disappearing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Request Schema, Coercion and Unknown Fields** — Check actual Fastify params/query/body/headers schema behavior under the installed Ajv configuration, including coerced values and additional-property handling."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate Structured Data"
+            ]
+          },
+          "purpose": "Try it yourself. Record installed options. Compare the same numeric text in a query and a JSON body. Check status and the handler’s observed type, then repeat with one extra property.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Request Schema, Coercion and Unknown Fields** — Check actual Fastify params/query/body/headers schema behavior under the installed Ajv configuration, including coerced values and additional-property handling."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1493",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serialize your data"
+            ]
+          },
+          "purpose": "Start here. Trace the first response schema through serialization. Name the fields the client should receive before looking at the output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Response Serialization and Confidential Property Tests** — Define a deliberately narrow public schema and inspect real serialized fields, comparing route internals with actual client output on normal and error paths."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serialization"
+            ]
+          },
+          "purpose": "Try it yourself. Return remaining and a fictional private member internally. Read the real response with a separate client and assert the exact public keys. Check the failure response too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Response Serialization and Confidential Property Tests** — Define a deliberately narrow public schema and inspect real serialized fields, comparing route internals with actual client output on normal and error paths."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation and Serialization"
+            ]
+          },
+          "purpose": "Start here. Read the opening cautions before the first shared schema. Explain why a schema supplied by the application has a different trust level from an incoming document.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reviewed Schema Compilation and Unsafe Inputs** — Explain that Fastify validation/serialization code generation treats schemas as trusted code; reject attacker-provided schemas and defer DB/async authorization checks to appropriate hooks or service logic."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "preHandler"
+            ]
+          },
+          "purpose": "Try it yourself. Mark which fixed schema is reviewed at startup. Validate a plain body against it, then look up membership. Check that invalid shapes cause no database lookup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reviewed Schema Compilation and Unsafe Inputs** — Explain that Fastify validation/serialization code generation treats schemas as trusted code; reject attacker-provided schemas and defer DB/async authorization checks to appropriate hooks or service logic."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Start here. Follow the request-level permission rule. A valid desk name only identifies a target. Find where a verified member can be checked against that desk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Shape Validation versus Async Authorization** — Place database-backed membership and domain lookups after safe parsing/shape checks; reproduce a counterexample where valid shape passes but forbidden ownership must still fail."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1495",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lifecycle"
+            ]
+          },
+          "purpose": "Try it yourself. Send a correctly shaped Fern request as Ben, who belongs to Oak. Check the denial and both seat counts. Explain why the schema accepted the body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Shape Validation versus Async Authorization** — Place database-backed membership and domain lookups after safe parsing/shape checks; reproduce a counterexample where valid shape passes but forbidden ownership must still fail."
+          },
+          "outcomeIds": [
+            "APP3-O4"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Error Handling"
+            ]
+          },
+          "purpose": "Start here. Follow one validation error to the public response. Mark the information a caller actually needs to correct the request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Real Validation, Serialization and Error Failure Matrix** — Inject malformed, ambiguous/coerced and unknown fields, oversized content, serialization failure and domain errors; show correct status, privacy and once-only reply behavior."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1406",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decide What Callers See"
+            ]
+          },
+          "purpose": "See it work. If an internal exception includes a private note, callers can still receive a stable unavailable message. A diagnostic record needs its own disclosure check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Real Validation, Serialization and Error Failure Matrix** — Inject malformed, ambiguous/coerced and unknown fields, oversized content, serialization failure and domain errors; show correct status, privacy and once-only reply behavior."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bodyLimit"
+            ]
+          },
+          "purpose": "Try it yourself. Test one malformed document, wrong type, extra field, oversized body and missing required response value locally. Record status, response count and stored changes for each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Real Validation, Serialization and Error Failure Matrix** — Inject malformed, ambiguous/coerced and unknown fields, oversized content, serialization failure and domain errors; show correct status, privacy and once-only reply behavior."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Domain Rules and Application Service Boundaries",
+      "coverage": "partial",
+      "gap": "Keep the rule independent of transport and verify persistence separately.",
+      "resources": [
+        {
+          "resource": "R1505",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Domain Model"
+            ]
+          },
+          "purpose": "Start here. Read the opening description of combining data and behavior. Translate it into one rule for a seat count that may reach zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Framework-Free Domain Invariant** — Define a real reservation/inventory invariant and test it with synthetic data without importing Fastify or PostgreSQL."
+          },
+          "outcomeIds": [
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unit tests"
+            ]
+          },
+          "purpose": "Try it yourself. Write a plain function that reserves one seat. Check counts of two, one and zero without imports from Fastify or pg. Confirm rejection leaves the input unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Framework-Free Domain Invariant** — Define a real reservation/inventory invariant and test it with synthetic data without importing Fastify or PostgreSQL."
+          },
+          "outcomeIds": [
+            "APP3-O5"
+          ],
+          "assessmentIds": [
+            "APP3-AS1"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.1. Check Constraints"
+            ]
+          },
+          "purpose": "Start here. Follow the positive price example. Translate the limit into a nonnegative seat rule. Consider what happens to a missing value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Domain Identity, State and Valid Change** — Represent identity and quantities with meaningful constraints and failure cases rather than repeat APP4 normalization; check actual domain state transitions."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1401",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preventing Out-of-Order API Execution"
+            ]
+          },
+          "purpose": "Try it yourself. Draw available, reserved and canceled states for a named seat. Reject a second cancellation and check that it cannot restore an extra seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Domain Identity, State and Valid Change** — Represent identity and quantities with meaningful constraints and failure cases rather than repeat APP4 normalization; check actual domain state transitions."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1506",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Service Layer"
+            ]
+          },
+          "purpose": "Start here. Read through the first description of coordinating a request. Locate the decision that has to cover both recording a claim and changing stock.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Application Authorization and Transaction Orchestration** — Place authoritative permission and domain decisions in a coherent use case and explicitly own the transactional unit, rather than scattering rules among hooks and repositories."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Move the membership lookup and two writes onto one checked-out connection. Pause between writes and force a rollback. Verify the original count from a second connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Application Authorization and Transaction Orchestration** — Place authoritative permission and domain decisions in a coherent use case and explicitly own the transactional unit, rather than scattering rules among hooks and repositories."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1507",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Hexagonal architecture the original 2005 article"
+            ]
+          },
+          "purpose": "Start here. Read the opening goal and first database example. A port here is the operation the application needs, such as saving a claim. The adapter implements it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Adapter Ports, Composition and Trust** — Bind real PostgreSQL/clock/dispatcher interfaces to one app factory; compare a helpful fake with real DB/HTTP tests it cannot replace."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mocking and Stubbing"
+            ]
+          },
+          "purpose": "Try it yourself. Replace only the clock with a fixed time. Check an expiry decision twice. State why a clock fake cannot establish rollback behavior between two database clients.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Adapter Ports, Composition and Trust** — Bind real PostgreSQL/clock/dispatcher interfaces to one app factory; compare a helpful fake with real DB/HTTP tests it cannot replace."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definition Of Refactoring"
+            ]
+          },
+          "purpose": "Start here. Read the definition and find the behavior that must survive moving code. Write the original public status and fields first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Change a Coupled Route without Changing its Contract** — Repair a route with business logic in the wrong layer and prove unchanged role permissions, result status, rollback and public fields with independent tests."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separating concerns makes testing easy"
+            ]
+          },
+          "purpose": "Try it yourself. Move the seat rule out of the handler. Replay the same allowed, forbidden and interrupted cases. Compare responses and both tenant rows before and after the move.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Change a Coupled Route without Changing its Contract** — Repair a route with business logic in the wrong layer and prove unchanged role permissions, result status, rollback and public fields with independent tests."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Real Authentication and Session Lifecycle",
+      "coverage": "partial",
+      "gap": "Use maintained session tooling with disposable data. Local cookies do not establish production transport or browser defenses.",
+      "resources": [
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introduction"
+            ]
+          },
+          "purpose": "Start here. Compare identification and permission in the opening examples. Which question is still unanswered after a service recognizes someone?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Verified Identity Is Not Authorization** — Distinguish a cryptographically or store-verified principal from client-supplied identity or tenant labels and from permission to access particular resources."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O7"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request creation"
+            ]
+          },
+          "purpose": "See it work. A verified session names Ben. Membership places him at Oak. The requested desk is Fern, so a real session can still receive a denial.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Verified Identity Is Not Authorization** — Distinguish a cryptographically or store-verified principal from client-supplied identity or tenant labels and from permission to access particular resources."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O7"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Try it yourself. Use two synthetic principals and the same reservation. Check that the service uses the verified principal for both decisions, even when the body contains a different label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Verified Identity Is Not Authorization** — Distinguish a cryptographically or store-verified principal from client-supplied identity or tenant labels and from permission to access particular resources."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O7"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Built-in Session Management Implementations"
+            ]
+          },
+          "purpose": "Start here. Compare a maintained session mechanism with custom session code. List where state lives and which component can make a session stop working.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Credible Local Credential and Session Policy** — Choose a maintained opaque session or verified token method with expiry, revocation and local test isolation; no made-up user-id header or homemade authentication protocol."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1509",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integrating with other libraries"
+            ]
+          },
+          "purpose": "Try it yourself. Find the plugin’s session creation and encoding calls in the local fixture. Check the five-minute lifetime and per-run key. What additional store would allow revoking one session before expiry?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Credible Local Credential and Session Policy** — Choose a maintained opaque session or verified token method with expiry, revocation and local test isolation; no made-up user-id header or homemade authentication protocol."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1510",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Methods for Enhancing Password Storage"
+            ]
+          },
+          "purpose": "Start here. Read through salts and work factors. Explain why two equal test passwords should not produce identical stored records.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Secret Storage and Verification** — Use a reviewed password KDF and entropy when password sign-in is in scope; verify credentials without plaintext reusable secrets, and document appropriate parameters."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1510",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Argon2id"
+            ]
+          },
+          "purpose": "Try it yourself. For a password-based design only, record a maintained library’s Argon2id settings and compare them with the published minimums. Keep all examples synthetic. The seat fixture uses no user passwords.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Secret Storage and Verification** — Use a reviewed password KDF and entropy when password sign-in is in scope; verify credentials without plaintext reusable secrets, and document appropriate parameters."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cookies"
+            ]
+          },
+          "purpose": "Start here. Read the cookie attributes through SameSite. Identify which constrain transport, script access and cross-site delivery. Mark what plain loopback HTTP cannot establish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cookie/Token, CSRF and Rotation Boundaries** — Inspect bearer versus cookie transport, Secure/HttpOnly/SameSite, fixation/rotation and TLS/CSRF assumptions, without asserting loopback HTTP is deployment-grade."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Renew the Session ID After Any Privilege Level Change"
+            ]
+          },
+          "purpose": "See it work. After a change of privilege a fresh session separates the new authority from the old one. Deleting a browser cookie alone does not invalidate every saved copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cookie/Token, CSRF and Rotation Boundaries** — Inspect bearer versus cookie transport, Secure/HttpOnly/SameSite, fixation/rotation and TLS/CSRF assumptions, without asserting loopback HTTP is deployment-grade."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Built-In Or Existing CSRF Implementations"
+            ]
+          },
+          "purpose": "Try it yourself. Compare automatic cookie delivery with a client attaching a bearer token. Document the framework’s CSRF protection and the local checks still needed before accepting a state change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cookie/Token, CSRF and Rotation Boundaries** — Inspect bearer versus cookie transport, Secure/HttpOnly/SameSite, fixation/rotation and TLS/CSRF assumptions, without asserting loopback HTTP is deployment-grade."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Session Expiration"
+            ]
+          },
+          "purpose": "Start here. Follow the distinction between idle and absolute expiration. Locate the component responsible for refusing an old session.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Expired, Revoked and Forged Credential Evidence** — Attempt forged, expired and revoked logins plus session fixation/replay; keep tokens out of URL/logs and explain whether result demonstrates authentication or merely handler success."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1509",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clearing the session"
+            ]
+          },
+          "purpose": "Try it yourself. Use local test cases for expired, invalid and revoked session states. Assert denial without logging cookie values. Compare clearing a cookie with removing a stored permission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Expired, Revoked and Forged Credential Evidence** — Attempt forged, expired and revoked logins plus session fixation/replay; keep tokens out of URL/logs and explain whether result demonstrates authentication or merely handler success."
+          },
+          "outcomeIds": [
+            "APP3-O6"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1512",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Authentication and Error Messages"
+            ]
+          },
+          "purpose": "Start here. Compare the sample responses through login throttling. Identify what a stranger could learn from different failure messages.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Trusted Principal, Hook Placement and Login Abuse** — Build principal context only after verification, bound login attempts and enumeration, invoke authorization on actual objects and test logout/stale-session denial under a declared local threat model."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O7"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "preHandler"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a verified principal lookup followed by an object permission check. Feed the policy synthetic success, logged-out and rate-limited states. Check that denied cases never call the writer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Trusted Principal, Hook Placement and Login Abuse** — Build principal context only after verification, bound login attempts and enumeration, invoke authorization on actual objects and test logout/stale-session denial under a declared local threat model."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O7"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Action, Object, Property and Tenant Authorization",
+      "coverage": "partial",
+      "gap": "Keep all checks inside the local fixtures. A role name alone cannot establish ownership.",
+      "resources": [
+        {
+          "resource": "R475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request creation"
+            ]
+          },
+          "purpose": "Start here. Read the request parts through the first decision. Assign Ada, reserve and Fern to principal, action and resource.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Actions, Objects, Properties and Principals** — Separate function permission, object ownership and allowed read/write properties, using current OWASP API risk classes only to select concrete attacks."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R1513",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OWASP Top 10 API Security Risks – 2023"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the object, property and function categories. Write separate permission questions for viewing a reservation, changing its owner and administering a desk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Actions, Objects, Properties and Principals** — Separate function permission, object ownership and allowed read/write properties, using current OWASP API risk classes only to select concrete attacks."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Least Privileges"
+            ]
+          },
+          "purpose": "Start here. Follow the least-privilege guidance. Make one column for each action before granting any role access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Two-Tenant Role/Action/Field Matrix** — Publish actual permissions and exceptions for owners, members, guests and elevated roles across methods and resource fields, with denied-write state expectations."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deny by Default"
+            ]
+          },
+          "purpose": "See it work. A guest may see an available count. That grant says nothing about viewing member names or releasing seats. Leave both decisions denied unless a separate rule applies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Two-Tenant Role/Action/Field Matrix** — Publish actual permissions and exceptions for owners, members, guests and elevated roles across methods and resource fields, with denied-write state expectations."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Try it yourself. Fill in owner, member, guest and manager rows for both desks. For each denied change record the old value that must remain in PostgreSQL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Two-Tenant Role/Action/Field Matrix** — Publish actual permissions and exceptions for owners, members, guests and elevated roles across methods and resource fields, with denied-write state expectations."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Prefer Attribute and Relationship Based Access Control over RBAC"
+            ]
+          },
+          "purpose": "Start here. Compare role checks with relationships to a particular resource. Which decision depends on current membership rather than a general job title?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Membership from Authoritative Data** — Derive tenant scope from a verified principal and persisted membership, not a request header/context variable, and identify scoped trusted admin exceptions."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1514",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parameterized query"
+            ]
+          },
+          "purpose": "Try it yourself. Read the member and desk pair with bound values. Remove Ada’s membership using the fixture owner, then replay her previously accepted request. Expect denial before returning a saved result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Membership from Authoritative Data** — Derive tenant scope from a verified principal and persisted membership, not a request header/context variable, and identify scoped trusted admin exceptions."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1263",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.9. Row Security Policies"
+            ]
+          },
+          "purpose": "Start here. Follow the first policy example. Identify which users are subject to it and why the table owner can give a misleading test result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Repository Scope and Defense-in-Depth RLS** — Test scoped queries and application policy with real PostgreSQL rows, while acknowledging APP4 RLS protects an additional boundary but is not sufficient alone."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verify that Authorization Checks are Performed in the Right Location"
+            ]
+          },
+          "purpose": "Try it yourself. In a disposable APP4 database compare the same read as the owner and a restricted role. Keep the service permission check in place. Which protection covers a different layer?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Repository Scope and Defense-in-Depth RLS** — Test scoped queries and application policy with real PostgreSQL rows, while acknowledging APP4 RLS protects an additional boundary but is not sufficient alone."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With"
+            ]
+          },
+          "purpose": "Start here. Read the ownership check example. Identify what a valid record ID establishes and which relationship still needs verification.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**BOLA/IDOR and Function-Level Access Negatives** — Probe guessed and nested IDs, list/detail/bulk enumeration and unauthorized operations using independent requests and inspect unchanged authoritative data."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Try it yourself. Make a local permissions table for list, detail, bulk and management actions. For Ben’s assigned Oak session and a fixed Fern fixture, assert no private rows and no changes to either balance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**BOLA/IDOR and Function-Level Access Negatives** — Probe guessed and nested IDs, list/detail/bulk enumeration and unauthorized operations using independent requests and inspect unchanged authoritative data."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1515",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "General Solutions"
+            ]
+          },
+          "purpose": "Start here. Compare selecting permitted fields with binding the entire body. Decide which properties a member is allowed to change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mass Assignment, Response Projection and Delayed Authority** — Attempt forbidden input updates and leaked output columns, then challenge a queued task with stale authority; keep privileged service accounts out of ordinary tenant paths."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serialization"
+            ]
+          },
+          "purpose": "Try it yourself. Check the local public reply for exactly remaining. Refuse an unexpected role field on input. Before processing a delayed action, repeat any permission check that must still hold.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mass Assignment, Response Projection and Delayed Authority** — Attempt forbidden input updates and leaked output columns, then challenge a queued task with stale authority; keep privileged service accounts out of ordinary tenant paths."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Database Integration, Invariants and Concurrent Requests",
+      "coverage": "partial",
+      "gap": "Use real PostgreSQL sessions and a separate observer. Check final rows regardless of which request wins.",
+      "resources": [
+        {
+          "resource": "R1494",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Why?"
+            ]
+          },
+          "purpose": "Start here. Read the reasons for pooling through the first checkout example. Locate the code responsible for returning a connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Real PostgreSQL Integration, Not Another SQL Introduction** — Reuse APP4's tested schema, constraints and transaction model inside Fastify repositories with documented driver versions and pool ownership."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1516",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Postgres"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the PostgreSQL plugin example with a pool supplied to a Fastify factory. Pick one owner, read one row and verify closing the app releases its pool.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Real PostgreSQL Integration, Not Another SQL Introduction** — Reuse APP4's tested schema, constraints and transaction model inside Fastify repositories with documented driver versions and pool ownership."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1514",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parameterized query"
+            ]
+          },
+          "purpose": "Start here. Follow the placeholders through the values array. Find the limitation on substituting identifiers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bound Values, Connections and Trusted Identifiers** — Exercise a bound query, connection lifecycle and strict dynamic identifier allowlist; distinguish client-generated strings from server-controlled SQL."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1261",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parameterized Queries"
+            ]
+          },
+          "purpose": "Try it yourself. Bind the desk name as a value. Map a sort choice to one of two fixed column names. Check that an unknown option is rejected before a query runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bound Values, Connections and Trusted Identifiers** — Exercise a bound query, connection lifecycle and strict dynamic identifier allowlist; distinguish client-generated strings from server-controlled SQL."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1517",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Read the warning above the example, then trace checkout, BEGIN, both writes, rollback and release. Mark the client used at each line.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**One Transaction Connection across Service Layers** — Deliberately run part of a multi-row operation on the wrong connection, observe an incomplete rollback and repair use-case/transaction scope."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "See it work. One connection holds an uncommitted seat change. A second connection commits an unrelated audit row. Rolling back the first leaves the audit row visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**One Transaction Connection across Service Layers** — Deliberately run part of a multi-row operation on the wrong connection, observe an incomplete rollback and repair use-case/transaction scope."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1518",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "pool.connect"
+            ]
+          },
+          "purpose": "Try it yourself. Use two disposable rows and separate connections to reproduce that split. Put both writes on the first client, fail again and compare both rows from the second client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**One Transaction Connection across Service Layers** — Deliberately run part of a multi-row operation on the wrong connection, observe an incomplete rollback and repair use-case/transaction scope."
+          },
+          "outcomeIds": [
+            "APP3-O8"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.1. Check Constraints"
+            ]
+          },
+          "purpose": "Start here. Follow the examples of database-enforced limits. Predict what a negative seat count would do even if a handler forgot the rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent Database Invariant Checks** — Verify real two-row domain changes before/after an intentional failure, including constraint enforcement and no unauthorized tenant row changes."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Database Integration"
+            ]
+          },
+          "purpose": "Try it yourself. Capture seats, claims and jobs outside the writer. Stop the operation after decrementing and compare all three with the starting snapshot. Verify the other tenant as well.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent Database Invariant Checks** — Verify real two-row domain changes before/after an intentional failure, including constraint enforcement and no unauthorized tenant row changes."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Start here. Read the paragraph about two updates to the same row. Find when PostgreSQL rechecks the condition after one writer waits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two HTTP Requests and Revision Conflict** — Coordinate an actual pair of PostgreSQL-backed requests to reproduce a stale revision/contention result, apply conditional update/constraint/isolation control, inspect final state and HTTP conflict responses."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1211",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4. Returning Data from Modified Rows"
+            ]
+          },
+          "purpose": "See it work. Both requests expect revision zero. One moves it to one and returns the remaining count. The other matches no current row and has no result to return.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two HTTP Requests and Revision Conflict** — Coordinate an actual pair of PostgreSQL-backed requests to reproduce a stale revision/contention result, apply conditional update/constraint/isolation control, inspect final state and HTTP conflict responses."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "Try it yourself. Hold two local claims at the update gate, then release both. Expect one 200 and one 409 in either order. Verify Fern has zero seats and Oak still has one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two HTTP Requests and Revision Conflict** — Coordinate an actual pair of PostgreSQL-backed requests to reproduce a stale revision/contention result, apply conditional update/constraint/isolation control, inspect final state and HTTP conflict responses."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1250",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.5. Serialization Failure Handling"
+            ]
+          },
+          "purpose": "Start here. Find the retryable serialization condition. Trace why repeating only the last SQL statement can keep a decision based on old data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Retry the Whole Safe Transaction** — Handle real retryable serialization/deadlock failure with bounded full-unit retry and fresh state without replaying unrelated external effects; relate migration/cleanup to established APP4 competence."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.3. Serializable Isolation Level"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a fresh read, decision and write for each attempt. Cap attempts and mark the point where an external notification would become unsafe to repeat. Compare with a nonretryable constraint failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Retry the Whole Safe Transaction** — Handle real retryable serialization/deadlock failure with bounded full-unit retry and fresh state without replaying unrelated external effects; relate migration/cleanup to established APP4 competence."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Idempotency, Durable Work and Partial Failure",
+      "coverage": "partial",
+      "gap": "Distinguish a durable job from a delivered message. Use local consumers only.",
+      "resources": [
+        {
+          "resource": "R903",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Safe, idempotent, and cacheable request methods"
+            ]
+          },
+          "purpose": "Start here. Separate the intended effect of repeating a method from the response code it returns. Mark where a reservation POST needs its own rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Business Replay versus HTTP Method Idempotence** — Define why safe/idempotent methods and idempotency keys solve different problems for a real charge/reservation-like local side effect."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1519",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotent requests"
+            ]
+          },
+          "purpose": "Try it yourself. Read only the introductory example. On paper repeat one fictional operation key, then use a fresh key. How many reservations should exist in each case? Skip account setup and live requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Business Replay versus HTTP Method Idempotence** — Define why safe/idempotent methods and idempotency keys solve different problems for a real charge/reservation-like local side effect."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1519",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotent requests"
+            ]
+          },
+          "purpose": "Start here. Look for how a provider compares parameters on reuse. Treat the example as one policy. Stop before the live request controls.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Key Scope, Fingerprints and Conflicting Replays** — Specify tenant/principal/operation scope, request fingerprint, expiry and duplicate-in-flight semantics with synthetic fixture outcomes."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "See it work. The same ticket can belong to different desks. A unique tuple of desk, person and ticket groups retries of one operation. Revision distinguishes changed input within that group.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Key Scope, Fingerprints and Conflicting Replays** — Specify tenant/principal/operation scope, request fingerprint, expiry and duplicate-in-flight semantics with synthetic fixture outcomes."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1228",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ON CONFLICT Clause"
+            ]
+          },
+          "purpose": "Try it yourself. Write outcomes for identical, altered, simultaneous and expired requests. In the local fixture retry the accepted ticket with a new revision. Expect a conflict. Document that the fixture has no expiry cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Key Scope, Fingerprints and Conflicting Replays** — Specify tenant/principal/operation scope, request fingerprint, expiry and duplicate-in-flight semantics with synthetic fixture outcomes."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Start here. Follow the account transfer through rollback. Replace the two balance changes with a ticket record and a seat decrement. Which changes must become visible together?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Atomic Idempotency State with the Domain Write** — Use actual database records to show key reservation, business mutation and replay state commit or roll back together across two concurrent requests."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1228",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ON CONFLICT Clause"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two requests with a shared ticket against two distinct tickets. Check the stored result and job count as well as the replies. Avoid a two-writer barrier after a blocking unique insert.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Atomic Idempotency State with the Domain Write** — Use actual database records to show key reservation, business mutation and replay state commit or roll back together across two concurrent requests."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Start here. Follow the problem through the proposed solution. Underline what can disappear between committing a claim and publishing a notification.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Ephemeral Work versus Restart-Persistent Jobs** — Crash a local in-process queue and contrast it with a durable database record; explain state that can or cannot be recovered on restart."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "See it work. A local Promise disappears when the process exits. A job inserted with the seat change can still be read by a new process after restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Ephemeral Work versus Restart-Persistent Jobs** — Crash a local in-process queue and contrast it with a durable database record; explain state that can or cannot be recovered on restart."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Try it yourself. Restart the disposable database and read back the job. Explain why finding one row is evidence of persistence but cannot establish that anyone received a notification.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Ephemeral Work versus Restart-Persistent Jobs** — Crash a local in-process queue and contrast it with a durable database record; explain state that can or cannot be recovered on restart."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Trace the message relay through the result discussion. Identify where a relay could send a message and stop before recording success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Outbox/Worker at Least Once and Failure Boundaries** — Demonstrate transactionally recorded dispatch intent, bounded retries/poison handling and idempotent consumer processing, explicitly rejecting exactly-once external execution."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Give a local handler the same fictional job twice. Store the processed ID with the effect. Assert one effect, then bound retries for a permanently invalid job and set it aside for review.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Outbox/Worker at Least Once and Failure Boundaries** — Demonstrate transactionally recorded dispatch intent, bounded retries/poison handling and idempotent consumer processing, explicitly rejecting exactly-once external execution."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotency"
+            ]
+          },
+          "purpose": "Start here. Read the discussion of repeating an operation after a failure. Decide what evidence a timeout gives about whether a write committed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Commit then Failure, Uncertain Results and Shutdown** — Inject a failed external call after DB commit, lost response or service stop; inspect persisted work and define safe replay/compensation rather than assuming rollback spans the network."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Result context"
+            ]
+          },
+          "purpose": "Try it yourself. Hide a successful response from the local consumer. Read the claim and job independently, then retry the original ticket. Verify no extra seat or job was consumed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Commit then Failure, Uncertain Results and Shutdown** — Inject a failed external call after DB commit, lost response or service stop; inspect persisted work and define safe replay/compensation rather than assuming rollback spans the network."
+          },
+          "outcomeIds": [
+            "APP3-O9"
+          ],
+          "assessmentIds": [
+            "APP3-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Outbound Dependencies, SSRF and Failure Budgets",
+      "coverage": "partial",
+      "gap": "Keep destinations fixed to controlled local fixtures. Analyze other destinations on paper.",
+      "resources": [
+        {
+          "resource": "R1375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic GET Usage"
+            ]
+          },
+          "purpose": "Start here. Trace a response through the example without sending its external request. Substitute a fixed loopback fixture for the sample address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Untrusted Synthetic Upstream behind an Adapter** — Use a locally controlled external fixture with checked data shape and error classification; avoid real third-party accounts or remote test targets."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking response status"
+            ]
+          },
+          "purpose": "Try it yourself. Return a local 200 with an invalid shape, a 503 and a rejected request. Record how the adapter separates status checks, decoding and transport failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Untrusted Synthetic Upstream behind an Adapter** — Use a locally controlled external fixture with checked data shape and error classification; avoid real third-party accounts or remote test targets."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1521",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Case 1: Application can send request only to identified and trusted applications"
+            ]
+          },
+          "purpose": "Start here. Read the trusted-destination case through its protections. Draw the configured service, name resolution and actual connection as separate decisions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**SSRF and Redirect/DNS Trust Boundaries** — Use an allowlisted scheme/host/target, reject redirects to unapproved destinations, and explain why simple string-prefix checking fails against DNS rebinding, IP changes and internal endpoints."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Disallowing redirects"
+            ]
+          },
+          "purpose": "See it work. A response can report a redirect after the request has already moved. A client configured to reject redirects can stop before following the next destination.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**SSRF and Redirect/DNS Trust Boundaries** — Use an allowlisted scheme/host/target, reject redirects to unapproved destinations, and explain why simple string-prefix checking fails against DNS rebinding, IP changes and internal endpoints."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Allowlist vs Denylist"
+            ]
+          },
+          "purpose": "Try it yourself. Use an offline table of allowed scheme, host and port combinations. Reject an unlisted destination before opening any connection. Explain why resolved addresses also need a network policy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**SSRF and Redirect/DNS Trust Boundaries** — Use an allowlisted scheme/host/target, reject redirects to unapproved destinations, and explain why simple string-prefix checking fails against DNS rebinding, IP changes and internal endpoints."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1523",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Attaching a reader"
+            ]
+          },
+          "purpose": "Start here. Follow the reader through its first chunks. Find how to count actual bytes received even without a declared length.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Body, Time and Concurrency Limits** — Bound actual response bytes, deadline and in-flight resources, distinguishing AbortSignal from the guaranteed cancellation of an already executed remote mutation."
+          },
+          "outcomeIds": [
+            "APP3-O10",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1524",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "See it work. A deadline can stop local waiting while a remote change has already happened. Count active requests separately from the timer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Body, Time and Concurrency Limits** — Bound actual response bytes, deadline and in-flight resources, distinguishing AbortSignal from the guaranteed cancellation of an already executed remote mutation."
+          },
+          "outcomeIds": [
+            "APP3-O10",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Queue Management"
+            ]
+          },
+          "purpose": "Try it yourself. With local fixtures only, admit two requests and hold a third. Compare a 32-byte reply with 33 bytes and a delayed reply. Check the byte limit, deadline and eventual release of both slots.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Body, Time and Concurrency Limits** — Bound actual response bytes, deadline and in-flight resources, distinguishing AbortSignal from the guaranteed cancellation of an already executed remote mutation."
+          },
+          "outcomeIds": [
+            "APP3-O10",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1406",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decide What Callers See"
+            ]
+          },
+          "purpose": "Start here. Follow the distinction between useful public errors and internal causes. Choose which upstream details would be safe for a caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Invalid Dependency Data and Safe Public Errors** — Compare 4xx/5xx, malformed shape, network rejection and secret-bearing upstream error, disclosing only stable safe client codes."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reading the response body"
+            ]
+          },
+          "purpose": "Try it yourself. Use a local error body containing a fictional private marker, invalid JSON and valid JSON with a wrong type. Verify the public code for each and check that the marker never appears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Invalid Dependency Data and Safe Public Errors** — Compare 4xx/5xx, malformed shape, network rejection and secret-bearing upstream error, disclosing only stable safe client codes."
+          },
+          "outcomeIds": [
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retry strategies"
+            ]
+          },
+          "purpose": "Start here. Compare canceling, retrying immediately and retrying after a delay. Start with a read that has a known total deadline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Retry and Overload Choice** — Choose retry/backoff only for justified eligible work with total budget and a small circuit/bulkhead alternative where evidence warrants; reject uncertain write replay."
+          },
+          "outcomeIds": [
+            "APP3-O9",
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Allocate a fixed budget to two local read attempts and the pause between them. Stop if another attempt cannot fit. Contrast this with a write whose result is unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Retry and Overload Choice** — Choose retry/backoff only for justified eligible work with total budget and a small circuit/bulkhead alternative where evidence warrants; reject uncertain write replay."
+          },
+          "outcomeIds": [
+            "APP3-O9",
+            "APP3-O10"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "OpenAPI, Compatibility and Independent Consumers",
+      "coverage": "partial",
+      "gap": "Keep one contract owner and compare it with independent HTTP observations.",
+      "resources": [
+        {
+          "resource": "R1525",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Operation Object"
+            ]
+          },
+          "purpose": "Start here. Follow a single operation through its response map. Identify where the method, input and successful response belong before reading the full game example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Portable Executable OpenAPI Contract** — Generate/maintain a machine-readable operation/response/security/error contract that matches actual Fastify schema and status behavior."
+          },
+          "outcomeIds": [
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1526",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "4.8.17 Response Object"
+            ]
+          },
+          "purpose": "Try it yourself. Describe the local claim response with an integer remaining field. Add the actual denial and conflict bodies. Compare the documented media types with response headers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Portable Executable OpenAPI Contract** — Generate/maintain a machine-readable operation/response/security/error contract that matches actual Fastify schema and status behavior."
+          },
+          "outcomeIds": [
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1527",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage"
+            ]
+          },
+          "purpose": "Start here. Read the registration order and the first schema example. If generating a description from routes, locate when the plugin must see the route.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A Verified Single Contract Authority** — Choose schema-first or generated code-first, expose a discrepancy where TypeScript/schema/OpenAPI disagree and correct it against real consumer evidence."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1527",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modes"
+            ]
+          },
+          "purpose": "See it work. A static file and a generated document have different sources of truth. A route registered too early can work over HTTP but be absent from generated output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A Verified Single Contract Authority** — Choose schema-first or generated code-first, expose a discrepancy where TypeScript/schema/OpenAPI disagree and correct it against real consumer evidence."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1489",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "JSON Schema"
+            ]
+          },
+          "purpose": "Try it yourself. Deliberately label remaining as text in a disposable contract copy. Compare the declared type with the response and correct the owning definition before regenerating.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A Verified Single Contract Authority** — Choose schema-first or generated code-first, expose a discrepancy where TypeScript/schema/OpenAPI disagree and correct it against real consumer evidence."
+          },
+          "outcomeIds": [
+            "APP3-O4",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding components"
+            ]
+          },
+          "purpose": "Start here. Compare a new optional field with a new required input. Identify the assumption an older client makes about fields it does not recognize.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Old/New Consumers and Compatibility Decision** — Run old/revised clients for changed required/optional response fields, pagination/enum expansion and identify a real incompatibility rather than assuming all additions are safe."
+          },
+          "outcomeIds": [
+            "APP3-O11",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Try it yourself. Let one reader expect two status values and another handle an unfamiliar value. Feed both a third value and a paginated response. Record the first incompatible behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Old/New Consumers and Compatibility Decision** — Run old/revised clients for changed required/optional response fields, pagination/enum expansion and identify a real incompatibility rather than assuming all additions are safe."
+          },
+          "outcomeIds": [
+            "APP3-O11",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1528",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "API Keys"
+            ]
+          },
+          "purpose": "Start here. Read how a cookie or header is described as a security scheme. Locate where the operation actually requires the scheme.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Security, Errors and Precondition Compatibility** — Test changed authentication/field exposure, RFC 9457 media/status and an optimistic precondition or deprecation policy under an explicitly bounded support decision."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1501",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1.2. \"status\""
+            ]
+          },
+          "purpose": "See it work. An HTTP conflict and a JSON status member can disagree. A consumer reading only one might miss the mismatch. Check the media type as well.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Security, Errors and Precondition Compatibility** — Test changed authentication/field exposure, RFC 9457 media/status and an optimistic precondition or deprecation policy under an explicitly bounded support decision."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1333",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the old and revised precondition requirements with the same stale request. Document the supported behavior for clients that omit the field or lose permission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Security, Errors and Precondition Compatibility** — Test changed authentication/field exposure, RFC 9457 media/status and an optimistic precondition or deprecation policy under an explicitly bounded support decision."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O11"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Tests"
+            ]
+          },
+          "purpose": "Start here. Follow the consumer and provider roles. Choose an example whose expected fields were written independently of the server implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent HTTP Contract Regression** — Compare documented examples and security schemas against actually sent success/denied/invalid/conflict requests, with a failing-before/passing-after correction."
+          },
+          "outcomeIds": [
+            "APP3-O11",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Send accepted, denied, malformed and conflicting requests over loopback. Compare actual status, headers and exact fields with the portable contract. Fix one wrong expectation at its source and repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent HTTP Contract Regression** — Compare documented examples and security schemas against actually sent success/denied/invalid/conflict requests, with a failing-before/passing-after correction."
+          },
+          "outcomeIds": [
+            "APP3-O11",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Configuration, Readiness, Shutdown and Diagnostics",
+      "coverage": "partial",
+      "gap": "Use disposable processes. Keep request bodies and session data out of diagnostics.",
+      "resources": [
+        {
+          "resource": "R1529",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Health checks"
+            ]
+          },
+          "purpose": "Start here. Compare being alive with being ready to accept work. Transfer the distinction to Fastify and skip the Express setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Validated Startup and Trustworthy Readiness** — Reject missing/untrusted configuration before listen and make health/readiness report actual local dependency conditions without secrets."
+          },
+          "outcomeIds": [
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ready"
+            ]
+          },
+          "purpose": "Try it yourself. Start with a missing local setting and verify the listener stays closed. Then make the disposable dependency unavailable. Check for an unready signal without a connection string.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Validated Startup and Trustworthy Readiness** — Reject missing/untrusted configuration before listen and make health/readiness report actual local dependency conditions without secrets."
+          },
+          "outcomeIds": [
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1495",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shutdown Lifecycle"
+            ]
+          },
+          "purpose": "Start here. Read the shutdown sequence. Decide which component stops accepting work and which releases the last checked-out database connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded In-Flight Shutdown and Pool Ownership** — Close Fastify and DB/dispatcher resources with measured in-flight request behavior and a forced-stop limit; compare planned and observed lifecycle."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1518",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "pool.end"
+            ]
+          },
+          "purpose": "See it work. A pool can wait for an outstanding client to return. Calling end while a handler still owns a client can leave shutdown waiting on that handler.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded In-Flight Shutdown and Pool Ownership** — Close Fastify and DB/dispatcher resources with measured in-flight request behavior and a forced-stop limit; compare planned and observed lifecycle."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onClose"
+            ]
+          },
+          "purpose": "Try it yourself. Hold a single local read, begin shutdown and release it. Record completion and pool closure against a fixed deadline. State what a forced stop would leave uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded In-Flight Shutdown and Pool Ownership** — Close Fastify and DB/dispatcher resources with measured in-flight request behavior and a forced-stop limit; compare planned and observed lifecycle."
+          },
+          "outcomeIds": [
+            "APP3-O8",
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1530",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request ID Tracking"
+            ]
+          },
+          "purpose": "Start here. Find the source of a request ID. Separate a service-issued correlation value from any identity supplied by a caller.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Request/DB/Job Correlation** — Generate scoped bounded request IDs and trace a real HTTP/transaction/dispatch failure without storing tokens, personal payloads or raw SQL secrets."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one fictional failure across a request, transaction and job using short local IDs. Inspect the record for omitted cookies, payloads and connection strings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Request/DB/Job Correlation** — Generate scoped bounded request IDs and trace a real HTTP/transaction/dispatch failure without storing tokens, personal payloads or raw SQL secrets."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1496",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onRequestAbort"
+            ]
+          },
+          "purpose": "Start here. Read the abort hook and its detection limitations. Identify which work might still be running after the client disappears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actual Local Cancellation and Cleanup** — Trigger shutdown/abort during an in-flight DB job and verify a safe policy for remaining work, sockets and connections under the documented Fastify/Node release."
+          },
+          "outcomeIds": [
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R1518",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "releasing clients"
+            ]
+          },
+          "purpose": "Try it yourself. End a local client request while a database action is held. Release the hold, inspect the final row and verify the client returns to the pool. Avoid inferring rollback from a disconnect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Actual Local Cancellation and Cleanup** — Trigger shutdown/abort during an in-flight DB job and verify a safe policy for remaining work, sockets and connections under the documented Fastify/Node release."
+          },
+          "outcomeIds": [
+            "APP3-O12"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lessons Learned"
+            ]
+          },
+          "purpose": "Start here. Read the lessons from the sample incident. Distinguish a measured symptom from a proposed explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Dependency Failure and Evidence-Based Incident** — Inject unavailable DB/upstream or invalid config, observe actual readiness and correlation, identify known missing telemetry and repair a supported cause, not a fabricated production incident."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Try it yourself. Disable one local dependency and record readiness before, during and after repair. State which observation supports your explanation and which timing or correlation data you lack.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Dependency Failure and Evidence-Based Incident** — Inject unavailable DB/upstream or invalid config, observe actual readiness and correlation, identify known missing telemetry and repair a supported cause, not a fabricated production incident."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Adversarial API Verification, Tests and Incident Analysis",
+      "coverage": "partial",
+      "gap": "Choose checks for the actual service. Keep all inputs bounded and local.",
+      "resources": [
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Start here. Apply the four questions to one actual operation. Identify its assets and boundaries before looking at risk lists.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat-to-Test Matrix instead of Repeating Security Theory** — Choose concrete broken object/property/function authorization, authentication, SQL/schema injection, SSRF, unsafe upstream and resource-exhaustion risks based on the actual app; use prior modules' mitigations rather than reteach their introductory examples."
+          },
+          "outcomeIds": [
+            "APP3-O13",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1513",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "OWASP Top 10 API Security Risks – 2023"
+            ]
+          },
+          "purpose": "Try it yourself. Choose one relevant risk at each boundary. Pair it with a local defensive control, expected denial or limit and a way to inspect stored state. Keep the scope to invented fixtures.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Threat-to-Test Matrix instead of Repeating Security Theory** — Choose concrete broken object/property/function authorization, authentication, SQL/schema injection, SSRF, unsafe upstream and resource-exhaustion risks based on the actual app; use prior modules' mitigations rather than reteach their introductory examples."
+          },
+          "outcomeIds": [
+            "APP3-O13",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Test Pyramid"
+            ]
+          },
+          "purpose": "Start here. Compare what a small isolated test can establish with an integration test. Use the diagram as a starting point for choosing evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain, Fastify Inject and Real HTTP Layers** — Test domain invariants and request hook/schema responses separately from an independently issued local HTTP client and explain what mocks cannot verify."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benefits of using fastify.inject()"
+            ]
+          },
+          "purpose": "See it work. A rule test can check zero seats. Injection adds Fastify’s schema and hooks. A separate client can also observe status, headers and bytes on a real socket.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain, Fastify Inject and Real HTTP Layers** — Test domain invariants and request hook/schema responses separately from an independently issued local HTTP client and explain what mocks cannot verify."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Exercise the same invalid quantity at all three layers. Mark which layer rejects the value, whether the handler ran and which test can verify the listener was reachable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain, Fastify Inject and Real HTTP Layers** — Test domain invariants and request hook/schema responses separately from an independently issued local HTTP client and explain what mocks cannot verify."
+          },
+          "outcomeIds": [
+            "APP3-O5",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Database Integration"
+            ]
+          },
+          "purpose": "Start here. Follow the database integration example until you can identify its independent check. Use PostgreSQL from APP4 in place of the example stack.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real DB Tenant, Concurrency and Idempotency Cases** — Inspect disposable PostgreSQL states under two-client conflict, forbidden property update and duplicate replay, with independent expected rows and no fake repository-only conclusion."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8",
+            "APP3-O9",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Try it yourself. Use two local clients for the last seat, then replay the winning ticket. Check both desks and count stored results and jobs. Repeat after a denied field change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real DB Tenant, Concurrency and Idempotency Cases** — Inspect disposable PostgreSQL states under two-client conflict, forbidden property update and duplicate replay, with independent expected rows and no fake repository-only conclusion."
+          },
+          "outcomeIds": [
+            "APP3-O7",
+            "APP3-O8",
+            "APP3-O9",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Built-In Or Existing CSRF Implementations"
+            ]
+          },
+          "purpose": "Start here. Identify the protection built into your chosen framework or middleware and its limits. Separate tests of cookie integrity from tests of request origin.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cookie/CSRF, Input and Response Exposure Regression** — Attempt forged/expired sessions, mass assignment, parser coercion, unsafe response properties and cookie-mode CSRF where the chosen scheme applies; CORS is not server authorization."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1515",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "General Solutions"
+            ]
+          },
+          "purpose": "Try it yourself. Compare an expired local session, a rejected extra field and a valid request. Check state and serialized keys separately. Mark browser CSRF behavior untested if the client supplies cookies manually.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Cookie/CSRF, Input and Response Exposure Regression** — Attempt forged/expired sessions, mass assignment, parser coercion, unsafe response properties and cookie-mode CSRF where the chosen scheme applies; CORS is not server authorization."
+          },
+          "outcomeIds": [
+            "APP3-O6",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1522",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Disallowing redirects"
+            ]
+          },
+          "purpose": "Start here. Read why redirect policy belongs at request time. Keep all responses inside the local fixture and avoid following external links.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**SSRF, Dependency and Resource-Budget Probes** — Challenge outbound URL/redirect policy, actual body/page/worker bounds, dependency timeout and package/plugin compatibility using local bounded synthetic traffic."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1523",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consuming a fetch() using asynchronous iteration"
+            ]
+          },
+          "purpose": "Try it yourself. Use a bounded local stream with two short chunks that together exceed the limit. Check that reading stops, a slot returns and the resulting error omits the body. Repeat with a timeout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**SSRF, Dependency and Resource-Budget Probes** — Challenge outbound URL/redirect policy, actual body/page/worker bounds, dependency timeout and package/plugin compatibility using local bounded synthetic traffic."
+          },
+          "outcomeIds": [
+            "APP3-O12",
+            "APP3-O13"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Consumer Test (our team)"
+            ]
+          },
+          "purpose": "Start here. Read the consumer’s expectations first. Decide what an older reader needs from both successful and failed responses.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent Old/New API and Background-Work Tests** — Check actual contract versions and error media along with committed-before-notified, duplicate delivery and worker restart paths; do not claim passing injection tests prove the public client."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O9",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two local readers across the same response set. Restart the worker and present a job twice. Check the persisted effect independently of either reader’s success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Independent Old/New API and Background-Work Tests** — Check actual contract versions and error media along with committed-before-notified, duplicate delivery and worker restart paths; do not claim passing injection tests prove the public client."
+          },
+          "outcomeIds": [
+            "APP3-O3",
+            "APP3-O9",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shakespeare Sonnet++ Postmortem (incident #465)"
+            ]
+          },
+          "purpose": "Start here. Find the incident timeline and follow one symptom through mitigation. Identify what the observers knew at the time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Request-to-Database Incident Timeline** — Correlate safe synthetic request, principal, DB transaction and job identifiers, reason from observed failure events and state which causal links are uncertain or absent."
+          },
+          "outcomeIds": [
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes"
+            ]
+          },
+          "purpose": "Try it yourself. Build a short timeline from a local request ID, committed claim and pending job. Mark any missing dispatch observation. Can you tell when or whether a receiver acted?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Request-to-Database Incident Timeline** — Correlate safe synthetic request, principal, DB transaction and job identifiers, reason from observed failure events and state which causal links are uncertain or absent."
+          },
+          "outcomeIds": [
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Driven Development"
+            ]
+          },
+          "purpose": "Start here. Follow the first failing test through the smallest correction. Decide what new observation would disprove your diagnosis.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Two New Cross-Layer Defects and Causal Repair** — Seed and repair two distinct failures not identical to prior AS2–AS5 exercises, for example schema evolution leaking a private field and a retry/durable-work race; require failing-before/passing-after HTTP and persisted-state evidence."
+          },
+          "outcomeIds": [
+            "APP3-O14",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Integration Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Select two new local failures that cross different boundaries. For each, keep the same external assertion and database check before and after the repair. Repeat with the other change absent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Two New Cross-Layer Defects and Causal Repair** — Seed and repair two distinct failures not identical to prior AS2–AS5 exercises, for example schema evolution leaking a private field and a retry/durable-work race; require failing-before/passing-after HTTP and persisted-state evidence."
+          },
+          "outcomeIds": [
+            "APP3-O14",
+            "APP3-O15"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Collaborate and Share Knowledge"
+            ]
+          },
+          "purpose": "Start here. Read how an incident review makes future work visible. Separate a correction already checked from a recommendation that still needs evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Risk, Regression and Independent Technical Judgment** — Verify affected auth, consumer, transaction and cleanup cases after repair, disclose untested threats, production limits and actual reviewer-observable results rather than submit a checklist."
+          },
+          "outcomeIds": [
+            "APP3-O13",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid Test Duplication"
+            ]
+          },
+          "purpose": "Try it yourself. Rerun affected permission, client, write and cleanup cases. For each claim name the smallest test supporting it and one condition still untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Risk, Regression and Independent Technical Judgment** — Verify affected auth, consumer, transaction and cleanup cases after repair, disclose untested threats, production limits and actual reviewer-observable results rather than submit a checklist."
+          },
+          "outcomeIds": [
+            "APP3-O13",
+            "APP3-O14"
+          ],
+          "assessmentIds": [
+            "APP3-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "One Integrated Typed Service and Independent Defense",
+      "coverage": "partial",
+      "gap": "Use the same service throughout. Lesson 14.5 requires the learner’s own evidence and independent defense.",
+      "resources": [
+        {
+          "resource": "R1506",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Service Layer"
+            ]
+          },
+          "purpose": "Start here. Identify one operation that coordinates several parts of a service. Keep the same two desks and role policy throughout the exercise.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Cumulative Domain and Evidence Contract** — Use the same bounded two-tenant Fastify/TypeScript/Postgres service from APP3-AS1–AS6, name authentic requirements, role policy and public contracts, and link previously accepted judgments instead of creating seven services."
+          },
+          "outcomeIds": [
+            "APP3-O1",
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance Tests — Do Your Features Work Correctly?"
+            ]
+          },
+          "purpose": "Try it yourself. Match one requirement to a previous accepted check and its evidence location. Flag changed assumptions and link earlier decisions without copying test logs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Cumulative Domain and Evidence Contract** — Use the same bounded two-tenant Fastify/TypeScript/Postgres service from APP3-AS1–AS6, name authentic requirements, role policy and public contracts, and link previously accepted judgments instead of creating seven services."
+          },
+          "outcomeIds": [
+            "APP3-O1",
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Start here. Trace a claim from a database write to notification. Locate the last step that can still be rolled back with the seat change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrate Identity, Transactions and Durable Recovery** — Verify trusted sessions, exact object/property/tenant authorization, scoped domain invariants, replay/outbox and safe outbound dependencies together without weakening layer contracts."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Follow one synthetic session through membership, commit, retry and delayed delivery. Change a permission before processing. State which decisions need current authority and check the stored result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrate Identity, Transactions and Durable Recovery** — Verify trusted sessions, exact object/property/tenant authorization, scoped domain invariants, replay/outbox and safe outbound dependencies together without weakening layer contracts."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R1529",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Graceful shutdown"
+            ]
+          },
+          "purpose": "Start here. Read the shutdown sequence. List which ongoing requests and jobs your integrated service can finish safely.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Clients, Failure and Operating Readiness** — Exercise old/new clients, actual database state, negative security cases, redacted correlation and in-flight shutdown against known local fixtures."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "REST API End-to-End Test"
+            ]
+          },
+          "purpose": "Try it yourself. Use the original and revised clients during one local failure. Compare their responses with database state and redacted events, then check that shutdown releases all resources.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Clients, Failure and Operating Readiness** — Exercise old/new clients, actual database state, negative security cases, redacted correlation and in-flight shutdown against known local fixtures."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Trace the sequence for introducing a contract change. Identify what would let you remove an old assumption safely.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**New Bounded Incident, Permission or Data Change** — Reproduce and repair an assessor-supplied unfamiliar route, field, tenant-rule, transaction or worker failure with explicitly tested impacted consumers and prior acceptance cases."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        },
+        {
+          "resource": "R1531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Driven Development"
+            ]
+          },
+          "purpose": "Try it yourself. Take one unfamiliar reviewer change. Demonstrate the failure with an independent client, repair it and retest unaffected permissions and stored data from the same starting state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**New Bounded Incident, Permission or Data Change** — Reproduce and repair an assessor-supplied unfamiliar route, field, tenant-rule, transaction or worker failure with explicitly tested impacted consumers and prior acceptance cases."
+          },
+          "outcomeIds": [
+            "APP3-O16"
+          ],
+          "assessmentIds": [
+            "APP3-AS7"
+          ]
+        }
+      ]
+    }
+  ]
+}

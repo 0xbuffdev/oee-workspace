@@ -1,0 +1,15 @@
+{
+  "id": "R1519",
+  "kind": "documentation",
+  "title": "Stripe, Idempotent requests",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "notes": "Read the introductory example only. No payment, API key, account or external request is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Idempotent requests” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

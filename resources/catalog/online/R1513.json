@@ -1,0 +1,15 @@
+{
+  "id": "R1513",
+  "kind": "documentation",
+  "title": "OWASP, OWASP Top 10 API Security Risks – 2023",
+  "access": {
+    "mode": "free",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “OWASP Top 10 API Security Risks – 2023” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

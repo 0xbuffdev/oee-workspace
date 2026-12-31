@@ -1,0 +1,15 @@
+{
+  "id": "R1494",
+  "kind": "documentation",
+  "title": "node-postgres, Pooling",
+  "access": {
+    "mode": "free",
+    "url": "https://node-postgres.com/features/pooling",
+    "notes": "Use a private local PostgreSQL cluster and a restricted application role."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Shutdown”, “Why?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1496",
+  "kind": "documentation",
+  "title": "Fastify, Hooks",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Hooks/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “preHandler”, “onResponse”, “Respond to a request from a hook”, “onReady”, “onClose”, “onRequestAbort” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

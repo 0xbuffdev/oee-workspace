@@ -1,0 +1,15 @@
+{
+  "id": "R1528",
+  "kind": "documentation",
+  "title": "OpenAPI Initiative, Describing API Security",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.openapis.org/specification/security.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “API Keys” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

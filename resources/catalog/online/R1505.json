@@ -1,0 +1,15 @@
+{
+  "id": "R1505",
+  "kind": "article",
+  "title": "Martin Fowler, Domain Model",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/eaaCatalog/domainModel.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Domain Model” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
