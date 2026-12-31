@@ -1,0 +1,15 @@
+{
+  "id": "R1648",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for optimizing component costs",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/optimize-component-costs",
+    "notes": "Use the guidance to compare options. Label any local estimates and assumptions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Evaluate application feature cost” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

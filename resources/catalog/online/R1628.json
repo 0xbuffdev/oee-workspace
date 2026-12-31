@@ -1,0 +1,15 @@
+{
+  "id": "R1628",
+  "kind": "documentation",
+  "title": "Redis, Rate limiter",
+  "access": {
+    "mode": "free",
+    "url": "https://redis.io/docs/latest/develop/use-cases/rate-limiter/",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Why the problem is hard” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

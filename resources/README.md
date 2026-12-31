@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-Open APP1, APP17, APP18, APP19, APP4, APP2, APP21, APP20, APP3, APP5, APP6, APP7 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+Open APP1, APP17, APP18, APP19, APP4, APP2, APP21, APP20, APP3, APP5, APP6, APP7, APP8 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -42,7 +42,9 @@ In [APP17, HTML & CSS Engineering](editorial/APP17-2026.12.1-REVIEW.md), write y
 
 [APP6, Software Quality & Engineering Operations](editorial/APP6-2026.12.1-REVIEW.md) follows APP5. In lesson 8.3, a report counts 100 accepted requests. Only 98 receipts were ready on time. Run a small Node exercise to find the mistake and calculate how much of the error budget the two misses used.
 
-[APP7, Deployment, Cloud & DevOps](editorial/APP7-2026.12.1-REVIEW.md) builds on APP5 and APP6. In lesson 8.9, a booking request returns an error. Switch back to the previous service version and check whether the seat is still reserved before trying again. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
+[APP7, Deployment, Cloud & DevOps](editorial/APP7-2026.12.1-REVIEW.md) builds on APP5 and APP6. In lesson 8.9, a booking request returns an error. Switch back to the previous service version and check whether the seat is still reserved before trying again.
+
+[APP8, Production Application Architecture](editorial/APP8-2026.12.1-REVIEW.md) uses the deployed APP5 product and its APP6 checks. In lesson 6.4, Fern fills a shared queue before Oak gets a turn. Compare two admission rules, then change the mix and see what the new rule costs. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
 
 The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and continue with [SYS2](editorial/SYS2-2026.12.1-REVIEW.md), then [SYS10](editorial/SYS10-2026.12.1-REVIEW.md), [SYS3](editorial/SYS3-2026.12.1-REVIEW.md), [SYS4](editorial/SYS4-2026.12.1-REVIEW.md), [SYS5](editorial/SYS5-2026.12.1-REVIEW.md), [SYS6](editorial/SYS6-2026.12.1-REVIEW.md), [SYS7](editorial/SYS7-2026.12.1-REVIEW.md) and [SYS8](editorial/SYS8-2026.12.1-REVIEW.md). The [SYS9 capstone](editorial/SYS9-2026.12.1-REVIEW.md) comes last. Record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
 

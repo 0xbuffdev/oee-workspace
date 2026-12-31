@@ -1,0 +1,15 @@
+{
+  "id": "R1620",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Extraneous Fetching antipattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples of extraneous fetching antipattern” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

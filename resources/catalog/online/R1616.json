@@ -1,0 +1,15 @@
+{
+  "id": "R1616",
+  "kind": "article",
+  "title": "Wikipedia, Little’s law",
+  "access": {
+    "mode": "free",
+    "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+    "notes": "Work through the example on paper, keeping the units and sample size visible."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Customers in the store” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

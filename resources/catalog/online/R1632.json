@@ -1,0 +1,15 @@
+{
+  "id": "R1632",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Message Transfers, Locks, and Settlement",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “PeekLock” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

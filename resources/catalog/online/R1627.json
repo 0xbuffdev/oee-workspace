@@ -1,0 +1,15 @@
+{
+  "id": "R1627",
+  "kind": "documentation",
+  "title": "Redis, Build 5 Rate Limiters",
+  "access": {
+    "mode": "free",
+    "url": "https://redis.io/learn/howtos/ratelimiting",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “1. Fixed window counter” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

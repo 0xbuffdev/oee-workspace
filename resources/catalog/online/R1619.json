@@ -1,0 +1,15 @@
+{
+  "id": "R1619",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Chatty I/O antipattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Reading and writing individual records to a database as distinct requests” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

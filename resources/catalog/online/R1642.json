@@ -1,0 +1,15 @@
+{
+  "id": "R1642",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Azure Service Bus duplicate message detection",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Duplicate detection window size” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

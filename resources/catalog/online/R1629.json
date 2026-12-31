@@ -1,0 +1,15 @@
+{
+  "id": "R1629",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Noisy Neighbor Antipattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Context and problem” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

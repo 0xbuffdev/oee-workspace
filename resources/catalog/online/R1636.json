@@ -1,0 +1,15 @@
+{
+  "id": "R1636",
+  "kind": "documentation",
+  "title": "Go packages, singleflight",
+  "access": {
+    "mode": "free",
+    "url": "https://pkg.go.dev/golang.org/x/sync/singleflight",
+    "notes": "Read the behavior of Do in the package documentation. No Go installation is necessary."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “func (*Group) Do” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1631",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Competing Consumers Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+    "notes": "Use the public explanation and skip hosted setup. Apply the idea to your local fixture."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Problems and considerations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
