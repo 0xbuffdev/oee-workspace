@@ -1,0 +1,15 @@
+{
+  "id": "R1510",
+  "kind": "documentation",
+  "title": "OWASP, Password Storage Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Methods for Enhancing Password Storage”, “Argon2id” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

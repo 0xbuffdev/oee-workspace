@@ -1,0 +1,15 @@
+{
+  "id": "R1531",
+  "kind": "article",
+  "title": "Martin Fowler, Test Driven Development",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Test Driven Development” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1515",
+  "kind": "documentation",
+  "title": "OWASP, Mass Assignment Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “General Solutions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

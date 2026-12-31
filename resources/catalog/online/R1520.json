@@ -1,0 +1,15 @@
+{
+  "id": "R1520",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Retry pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
+    "notes": "Use the public text with your own local examples. No cloud deployment or account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Idempotency”, “Retry strategies” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

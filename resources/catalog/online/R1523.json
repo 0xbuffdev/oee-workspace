@@ -1,0 +1,15 @@
+{
+  "id": "R1523",
+  "kind": "documentation",
+  "title": "MDN, Using readable streams",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Attaching a reader”, “Consuming a fetch() using asynchronous iteration” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

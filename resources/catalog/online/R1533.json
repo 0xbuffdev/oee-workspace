@@ -1,0 +1,15 @@
+{
+  "id": "R1533",
+  "kind": "documentation",
+  "title": "C4 model, Dynamic diagram",
+  "access": {
+    "mode": "free",
+    "url": "https://c4model.com/diagrams/dynamic",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Example (sequence style)” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

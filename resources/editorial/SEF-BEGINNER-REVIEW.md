@@ -20,6 +20,8 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 - APP2 builds on APP17 and APP19. Keep the interaction local and use native controls. Check keyboard focus, late replies and history in a browser. Label simulated responses and distinguish a reviewer walkthrough from a participant session.
 - APP21 builds on APP18. Explain HTTP where the learner first needs it. Use Node built-ins, small disposable fixtures and a loopback listener on an assigned port. Check received bytes, partial failures and resource cleanup.
 - APP20 builds on APP2. Use a local typed React project with synthetic replies. Trace state by row identity and request lifetime. Compare the HTML sent with the first working interaction. APP21 and a hosted backend are unnecessary.
+- APP3 combines APP19, APP21 and APP4. Use a loopback Fastify service, synthetic sessions and a disposable PostgreSQL cluster. Check permissions, conflicts and replay through a separate HTTP client and a database observer. Keep probes local and record what survives restart.
+- APP5 follows APP20 and APP3. Trace a user action through React, Fastify and PostgreSQL. Check a lost reply against a fresh read, distinguish a saved reservation from a queued receipt and repeat with another fictional member.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route

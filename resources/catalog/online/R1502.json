@@ -1,0 +1,15 @@
+{
+  "id": "R1502",
+  "kind": "documentation",
+  "title": "Google AIP, AIP-180, Backwards compatibility",
+  "access": {
+    "mode": "free",
+    "url": "https://google.aip.dev/180",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Removing or renaming components”, “Adding components” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1526",
+  "kind": "documentation",
+  "title": "OpenAPI Initiative, OpenAPI Specification v3.1.1",
+  "access": {
+    "mode": "free",
+    "url": "https://spec.openapis.org/oas/v3.1.1.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “4.8.17 Response Object” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

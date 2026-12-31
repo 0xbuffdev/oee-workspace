@@ -888,6 +888,40 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Open reading:", defense)
         self.assertEqual(self.get("readings/APP20")[0], 404)
 
+    def test_app3_preview_keeps_last_seat_exercise_out_of_study(self):
+        topic = self.get("topic/APP3/8/5")[2]
+        self.assertIn('reading-review/APP3/8/5"', topic)
+        self.assertNotIn("Both requests expect revision zero", topic)
+        status, _, page = self.get("reading-review/APP3/8/5")
+        self.assertEqual(status, 200)
+        self.assertIn("Preview only", page)
+        for step in ("Read the paragraph about two updates", "Both requests expect revision zero",
+                     "Hold two local claims"):
+            self.assertIn(step, page)
+            page = page.split(step, 1)[1]
+        status, _, defense = self.get("reading-review/APP3/14/5")
+        self.assertEqual(status, 200)
+        self.assertIn("Use the course text for this lesson", defense)
+        self.assertNotIn("Open reading:", defense)
+        self.assertEqual(self.get("readings/APP3")[0], 404)
+
+    def test_app5_preview_keeps_lost_reply_exercise_out_of_study(self):
+        topic = self.get("topic/APP5/5/5")[2]
+        self.assertIn('reading-review/APP5/5/5"', topic)
+        self.assertNotIn("The database has revision one", topic)
+        status, _, page = self.get("reading-review/APP5/5/5")
+        self.assertEqual(status, 200)
+        self.assertIn("Preview only", page)
+        for step in ("Locate the commit boundary", "The database has revision one",
+                     "Lose the reply after commit"):
+            self.assertIn(step, page)
+            page = page.split(step, 1)[1]
+        status, _, defense = self.get("reading-review/APP5/13/5")
+        self.assertEqual(status, 200)
+        self.assertIn("Use the course text for this lesson", defense)
+        self.assertNotIn("Open reading:", defense)
+        self.assertEqual(self.get("readings/APP5")[0], 404)
+
     def test_sys9_preview_separates_admission_from_the_independent_defense(self):
         self.assertIn('reading-review/SYS9"', self.get("course/SYS9")[2])
         self.assertIn("Creating and Using Rubrics", self.get("reading-review/SYS9")[2])

@@ -1,0 +1,15 @@
+{
+  "id": "R1530",
+  "kind": "documentation",
+  "title": "Fastify, Logging",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Logging/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Request ID Tracking” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

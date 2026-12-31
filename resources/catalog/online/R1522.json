@@ -1,0 +1,15 @@
+{
+  "id": "R1522",
+  "kind": "documentation",
+  "title": "MDN, Response: redirected property",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/redirected",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Disallowing redirects” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

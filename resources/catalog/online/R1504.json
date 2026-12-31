@@ -1,0 +1,15 @@
+{
+  "id": "R1504",
+  "kind": "documentation",
+  "title": "Fastify, Server",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Server/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “bodyLimit”, “ready” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

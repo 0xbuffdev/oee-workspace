@@ -1,0 +1,15 @@
+{
+  "id": "R1536",
+  "kind": "documentation",
+  "title": "Pact, Consumer Tests",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.pact.io/implementation_guides/javascript/docs/consumer",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Contract Testing Process (HTTP)”, “HTTP example” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

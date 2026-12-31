@@ -1,0 +1,15 @@
+{
+  "id": "R1507",
+  "kind": "article",
+  "title": "Alistair Cockburn, Hexagonal Architecture",
+  "access": {
+    "mode": "free",
+    "url": "https://alistair.cockburn.us/hexagonal-architecture",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Hexagonal architecture the original 2005 article” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

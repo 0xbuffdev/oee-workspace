@@ -1,0 +1,15 @@
+{
+  "id": "R1488",
+  "kind": "documentation",
+  "title": "MDN, 409 Conflict",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Concurrent tasks disallowed” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

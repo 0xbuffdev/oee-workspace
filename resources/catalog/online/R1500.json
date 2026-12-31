@@ -1,0 +1,15 @@
+{
+  "id": "R1500",
+  "kind": "documentation",
+  "title": "RFC Editor, RFC 9110, HTTP Semantics",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “9.3.2. HEAD” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

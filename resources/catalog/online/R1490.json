@@ -1,0 +1,15 @@
+{
+  "id": "R1490",
+  "kind": "documentation",
+  "title": "node-postgres, Introduction",
+  "access": {
+    "mode": "free",
+    "url": "https://node-postgres.com/",
+    "notes": "Use a private local PostgreSQL cluster and a restricted application role."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Version compatibility” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

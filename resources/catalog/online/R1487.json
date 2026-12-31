@@ -1,0 +1,15 @@
+{
+  "id": "R1487",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Best practices for RESTful web API design",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+    "notes": "Use the public text with your own local examples. No cloud deployment or account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Define RESTful web API resource URIs”, “Define RESTful web API methods”, “Implement data pagination and filtering” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

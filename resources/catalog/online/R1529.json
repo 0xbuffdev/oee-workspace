@@ -1,0 +1,15 @@
+{
+  "id": "R1529",
+  "kind": "documentation",
+  "title": "Express, Health Checks and Graceful Shutdown",
+  "access": {
+    "mode": "free",
+    "url": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html",
+    "notes": "Use the health and shutdown concepts. Keep the implementation in Fastify."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Health checks”, “Graceful shutdown” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

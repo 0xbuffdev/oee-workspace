@@ -1,0 +1,15 @@
+{
+  "id": "R1493",
+  "kind": "documentation",
+  "title": "Fastify, Getting Started",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Guides/Getting-Started/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Your first server”, “Validate your data”, “Serialize your data” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

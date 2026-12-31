@@ -1,0 +1,15 @@
+{
+  "id": "R1509",
+  "kind": "documentation",
+  "title": "Fastify, @fastify/secure-session",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/fastify/fastify-secure-session",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Integrating with other libraries”, “Clearing the session” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

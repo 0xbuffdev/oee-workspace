@@ -1,0 +1,15 @@
+{
+  "id": "R1498",
+  "kind": "documentation",
+  "title": "Fastify, Encapsulation",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Encapsulation/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Sharing Between Contexts” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

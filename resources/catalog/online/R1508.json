@@ -1,0 +1,15 @@
+{
+  "id": "R1508",
+  "kind": "documentation",
+  "title": "OWASP, Session Management Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Built-in Session Management Implementations”, “Cookies”, “Renew the Session ID After Any Privilege Level Change”, “Session Expiration” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

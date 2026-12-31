@@ -1,0 +1,15 @@
+{
+  "id": "R1491",
+  "kind": "documentation",
+  "title": "npm, npm ci",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

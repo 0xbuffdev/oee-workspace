@@ -1,0 +1,15 @@
+{
+  "id": "R1492",
+  "kind": "documentation",
+  "title": "Fastify, Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Guides/Testing/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Testing with a running server”, “Separating concerns makes testing easy”, “Testing with HTTP injection”, “Benefits of using fastify.inject()” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

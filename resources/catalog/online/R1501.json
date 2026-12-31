@@ -1,0 +1,15 @@
+{
+  "id": "R1501",
+  "kind": "documentation",
+  "title": "RFC Editor, RFC 9457, Problem Details for HTTP APIs",
+  "access": {
+    "mode": "free",
+    "url": "https://www.rfc-editor.org/rfc/rfc9457.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “3. The Problem Details JSON Object”, “5. Security Considerations”, “3.1.2. \"status\"” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
