@@ -1,0 +1,15 @@
+{
+  "id": "R1267",
+  "kind": "documentation",
+  "title": "PgBouncer, Features",
+  "access": {
+    "mode": "free",
+    "url": "https://www.pgbouncer.org/features.html",
+    "notes": "Read the feature table only. Model connection reuse in a private session without installing a pool."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “SQL feature map for pooling modes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

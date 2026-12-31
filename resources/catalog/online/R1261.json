@@ -1,0 +1,15 @@
+{
+  "id": "R1261",
+  "kind": "documentation",
+  "title": "OWASP, SQL Injection Prevention Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "notes": "Use the defensive guidance on binding and permitted identifiers with local synthetic values."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Parameterized Queries” and “Allow-List Input Validation” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

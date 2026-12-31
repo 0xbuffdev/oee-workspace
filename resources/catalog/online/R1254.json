@@ -1,0 +1,15 @@
+{
+  "id": "R1254",
+  "kind": "article",
+  "title": "Evolutionary Database Design",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/evodb.html",
+    "notes": "Read the named section for the design decision. Use local SQL and skip application framework setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “All database changes are migrations” and “Transition phase” and “Clearly separate all database access code” and “Everybody gets their own database instance” and “All database artifacts are version controlled with application code” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

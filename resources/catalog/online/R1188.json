@@ -1,0 +1,15 @@
+{
+  "id": "R1188",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, psql",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/app-psql.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Connecting to a Database” and “SQL Interpolation” and “Exit Status” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

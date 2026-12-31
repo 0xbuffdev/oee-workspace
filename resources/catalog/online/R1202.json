@@ -1,0 +1,15 @@
+{
+  "id": "R1202",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 8.1. Numeric Types",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/datatype-numeric.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “8.1.2. Arbitrary Precision Numbers” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

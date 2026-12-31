@@ -1,0 +1,15 @@
+{
+  "id": "R1189",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 2.3. Creating a New Table",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/tutorial-table.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “2.3. Creating a New Table” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

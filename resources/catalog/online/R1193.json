@@ -1,0 +1,15 @@
+{
+  "id": "R1193",
+  "kind": "book",
+  "title": "Database Design, 2nd edition, chapter 9, Integrity rules and constraints",
+  "access": {
+    "mode": "free",
+    "url": "https://uen.pressbooks.pub/dbdesign01/chapter/chapter-9-integrity-rules-and-constraints/",
+    "notes": "Use the free web chapter. Sketch the example on paper. Use PostgreSQL for the SQL exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Optional relationships” and “Referential integrity” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

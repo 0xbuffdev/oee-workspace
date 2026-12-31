@@ -1,0 +1,15 @@
+{
+  "id": "R1260",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 5.8. Privileges",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/ddl-priv.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “5.8. Privileges” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

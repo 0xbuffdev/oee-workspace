@@ -1,0 +1,15 @@
+{
+  "id": "R1274",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 13.4. Data Consistency Checks at the Application Level",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/applevel-consistency.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “13.4.1. Enforcing Consistency with Serializable Transactions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

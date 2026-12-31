@@ -1,0 +1,15 @@
+{
+  "id": "R1184",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 2.2. Concepts",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/tutorial-concepts.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “2.2. Concepts” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

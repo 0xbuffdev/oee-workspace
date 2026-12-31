@@ -1,0 +1,15 @@
+{
+  "id": "R1183",
+  "kind": "book",
+  "title": "Database Design, 2nd edition, chapter 13, Database development process",
+  "access": {
+    "mode": "free",
+    "url": "https://uen.pressbooks.pub/dbdesign01/chapter/chapter-13-database-development-process/",
+    "notes": "Use the free web chapter. Sketch the example on paper. Use PostgreSQL for the SQL exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Requirements Gathering” and “Logical Design” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

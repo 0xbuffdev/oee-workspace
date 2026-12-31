@@ -1,0 +1,15 @@
+{
+  "id": "R1190",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 2.4. Populating a Table With Rows",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/tutorial-populate.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “2.4. Populating a Table With Rows” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

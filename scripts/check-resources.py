@@ -36,7 +36,7 @@ def preview_paths(release: str) -> dict[str, str]:
         return {}
     courses = [f"SEF{n}" for n in range(1, 12)]
     courses += ["SYS1", "SYS2", "SYS10", "SYS3", "SYS4", "SYS5", "SYS6", "SYS7", "SYS8", "SYS9"]
-    courses += ["APP1", "APP17", "APP18", "APP19"]
+    courses += ["APP1", "APP17", "APP18", "APP19", "APP4"]
     return {code: f"resources/editorial/{code}-{release}-DRAFT.json" for code in courses}
 
 

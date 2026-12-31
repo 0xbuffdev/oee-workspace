@@ -1,0 +1,15 @@
+{
+  "id": "R1182",
+  "kind": "book",
+  "title": "Database Design, 2nd edition, chapter 7, The relational data model",
+  "access": {
+    "mode": "free",
+    "url": "https://uen.pressbooks.pub/dbdesign01/chapter/chapter-7-the-relational-data-model/",
+    "notes": "Use the free web chapter. Sketch the example on paper. Use PostgreSQL for the SQL exercises."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Fundamental Concepts in the Relational Data Model” and “Relation” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

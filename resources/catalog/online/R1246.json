@@ -1,0 +1,15 @@
+{
+  "id": "R1246",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 28.3. Write-Ahead Logging ( WAL )",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/wal-intro.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “28.3. Write-Ahead Logging ( WAL )” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

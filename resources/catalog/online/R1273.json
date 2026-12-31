@@ -1,0 +1,15 @@
+{
+  "id": "R1273",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Architecture strategies for defining reliability targets",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics",
+    "notes": "Use the concepts and tables only. Skip cloud services, accounts and deployments."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Define recovery metrics” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

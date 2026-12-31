@@ -1,0 +1,15 @@
+{
+  "id": "R1196",
+  "kind": "course-material",
+  "title": "UC Berkeley CS 186, DB Design",
+  "access": {
+    "mode": "free",
+    "url": "https://cs186berkeley.net/notes/note13/",
+    "notes": "Use the course notes through the example. Skip exams and solutions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “FDs and Normalization” and “Lossless Decomposition” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

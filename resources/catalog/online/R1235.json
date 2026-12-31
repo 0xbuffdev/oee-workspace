@@ -1,0 +1,15 @@
+{
+  "id": "R1235",
+  "kind": "documentation",
+  "title": "PostgreSQL 17, 14.2. Statistics Used by the Planner",
+  "access": {
+    "mode": "free",
+    "url": "https://www.postgresql.org/docs/17/planner-stats.html",
+    "notes": "Use the PostgreSQL 17 manual with a private local practice database. Check your version before comparing behavior."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “14.2.1. Single-Column Statistics” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
