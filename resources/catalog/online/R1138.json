@@ -1,0 +1,15 @@
+{
+  "id": "R1138",
+  "kind": "documentation",
+  "title": "TypeScript, Download TypeScript",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/download/",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “TypeScript in Your Project” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

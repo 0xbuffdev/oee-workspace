@@ -1,0 +1,15 @@
+{
+  "id": "R1162",
+  "kind": "documentation",
+  "title": "TypeScript, Generics",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Hello World of Generics” and “Generic Parameter Defaults” and “Using Type Parameters in Generic Constraints” and “Generic Types” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

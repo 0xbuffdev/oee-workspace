@@ -1,0 +1,15 @@
+{
+  "id": "R1160",
+  "kind": "documentation",
+  "title": "TypeScript, Do's and Don'ts",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Optional Parameters in Callbacks” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

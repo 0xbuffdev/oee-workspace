@@ -1,0 +1,15 @@
+{
+  "id": "R1152",
+  "kind": "documentation",
+  "title": "TypeScript, noUncheckedIndexedAccess (TSConfig)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html",
+    "notes": "Check the option in a disposable project. Run the local compiler with the project setting."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “noUncheckedIndexedAccess” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

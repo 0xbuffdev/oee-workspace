@@ -1,0 +1,15 @@
+{
+  "id": "R1148",
+  "kind": "documentation",
+  "title": "TypeScript 4.9",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+    "notes": "Read only the listed feature example. Use the compiler already in your project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The satisfies Operator” and “Unlisted Property Narrowing with the in Operator” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

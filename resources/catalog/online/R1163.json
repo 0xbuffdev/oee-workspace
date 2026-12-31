@@ -1,0 +1,15 @@
+{
+  "id": "R1163",
+  "kind": "documentation",
+  "title": "TypeScript, Keyof Type Operator",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/2/keyof-types.html",
+    "notes": "Use the named section with your local compiler. Skip online editors and unrelated project setup."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The keyof type operator” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1141",
+  "kind": "documentation",
+  "title": "Node.js, Introduction to TypeScript",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/typescript/introduction",
+    "notes": "Check your local Node version. Use only built-in facilities with fictional data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Type Definitions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

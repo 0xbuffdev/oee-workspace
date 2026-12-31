@@ -1,0 +1,15 @@
+{
+  "id": "R1168",
+  "kind": "book",
+  "title": "Total TypeScript Essentials, Configuring TypeScript",
+  "access": {
+    "mode": "free",
+    "url": "https://www.totaltypescript.com/books/total-typescript-essentials/configuring-typescript",
+    "notes": "Read the free web chapter. Try the example locally before looking at the solution. Skip sign-up and downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “noUncheckedIndexedAccess” and “target” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

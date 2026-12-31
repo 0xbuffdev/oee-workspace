@@ -1,0 +1,15 @@
+{
+  "id": "R1145",
+  "kind": "book",
+  "title": "Total TypeScript Essentials, Mutability",
+  "access": {
+    "mode": "free",
+    "url": "https://www.totaltypescript.com/books/total-typescript-essentials/mutability",
+    "notes": "Read the free web chapter. Try the example locally before looking at the solution. Skip sign-up and downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How Read-Only and Mutable Arrays Work Together” and “Object Property Inference” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

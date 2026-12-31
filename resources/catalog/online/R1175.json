@@ -1,0 +1,15 @@
+{
+  "id": "R1175",
+  "kind": "documentation",
+  "title": "TypeScript, traceResolution (TSConfig)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/tsconfig/traceResolution.html",
+    "notes": "Check the option in a disposable project. Run the local compiler with the project setting."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “traceResolution” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

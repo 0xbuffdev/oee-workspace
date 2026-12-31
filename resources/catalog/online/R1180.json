@@ -1,0 +1,15 @@
+{
+  "id": "R1180",
+  "kind": "documentation",
+  "title": "TypeScript 3.9",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html",
+    "notes": "Read only the listed feature example. Use the compiler already in your project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “// @ts-expect-error Comments” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

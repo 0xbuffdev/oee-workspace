@@ -1,0 +1,15 @@
+{
+  "id": "R1147",
+  "kind": "book",
+  "title": "Total TypeScript Essentials, Unions, Literals, and Narrowing",
+  "access": {
+    "mode": "free",
+    "url": "https://www.totaltypescript.com/books/total-typescript-essentials/unions-literals-and-narrowing",
+    "notes": "Read the free web chapter. Try the example locally before looking at the solution. Skip sign-up and downloads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The Widest Type: unknown” and “The Problem: The Bag Of Optionals” and “Exercise 2: Narrowing a Discriminated Union with a Switch Statement” and “The Solution: Discriminated Unions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

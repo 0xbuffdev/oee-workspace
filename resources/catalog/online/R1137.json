@@ -1,0 +1,15 @@
+{
+  "id": "R1137",
+  "kind": "documentation",
+  "title": "TypeScript, noEmitOnError (TSConfig)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/tsconfig/noEmitOnError.html",
+    "notes": "Check the option in a disposable project. Run the local compiler with the project setting."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “noEmitOnError” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

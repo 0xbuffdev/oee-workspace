@@ -1,0 +1,15 @@
+{
+  "id": "R1155",
+  "kind": "documentation",
+  "title": "TypeScript 3.7",
+  "access": {
+    "mode": "free",
+    "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+    "notes": "Read only the listed feature example. Use the compiler already in your project."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Assertion Functions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
