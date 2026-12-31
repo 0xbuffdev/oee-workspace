@@ -1,0 +1,15 @@
+{
+  "id": "R1383",
+  "kind": "documentation",
+  "title": "Node.js 24, File system",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/fs.html",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Class: FileHandle” and “fsPromises.realpath” and “fsPromises.rename(oldPath, newPath)” and “fsPromises.readFile” and “fsPromises.writeFile” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1400",
+  "kind": "documentation",
+  "title": "Node.js 24, HTTP",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/http.html",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “response.writableEnded” and “message.complete” and “response.headersSent” and “server.requestTimeout” and “request.destroy” and “server.close” and “server.closeAllConnections()” and “server.closeIdleConnections()” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

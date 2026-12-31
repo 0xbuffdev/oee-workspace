@@ -1,0 +1,15 @@
+{
+  "id": "R1371",
+  "kind": "documentation",
+  "title": "libuv, Design overview",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.libuv.org/en/v1.x/design.html",
+    "notes": "Use the named passage and a small local example. No account or remote service is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The I/O loop” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

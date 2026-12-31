@@ -1,0 +1,15 @@
+{
+  "id": "R1396",
+  "kind": "documentation",
+  "title": "Node.js, Anatomy of an HTTP Transaction",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/http/anatomy-of-an-http-transaction",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Create the Server” and “Request Body” and “Echo Server Example” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

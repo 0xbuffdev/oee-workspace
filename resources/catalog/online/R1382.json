@@ -1,0 +1,15 @@
+{
+  "id": "R1382",
+  "kind": "documentation",
+  "title": "Node.js, Working with file descriptors in Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/manipulating-files/working-with-file-descriptors-in-nodejs",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Working with file descriptors in Node.js” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1372",
+  "kind": "documentation",
+  "title": "Node.js, Don't Block the Event Loop (or the Worker Pool)",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What code runs on the Worker Pool?” and “What code runs on the Event Loop?” and “Partitioning” and “Why should I avoid blocking the Event Loop and the Worker Pool?” and “Offloading” and “Variation example: Long-running file system reads” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

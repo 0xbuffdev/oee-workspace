@@ -1,0 +1,15 @@
+{
+  "id": "R1375",
+  "kind": "documentation",
+  "title": "Node.js, Using the Fetch API with Undici in Node.js",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/getting-started/fetch",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Basic GET Usage” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1406",
+  "kind": "documentation",
+  "title": "OWASP, Error Handling Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+    "notes": "Read the defensive recommendations. Use fictional data and local responses only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Keep Internal Details Out of Responses” and “Decide What Callers See” and “Verification Checklist” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

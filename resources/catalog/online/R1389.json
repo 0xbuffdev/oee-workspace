@@ -1,0 +1,15 @@
+{
+  "id": "R1389",
+  "kind": "documentation",
+  "title": "Node.js 24, String decoder",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/docs/latest-v24.x/api/string_decoder.html",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “String decoder” and “stringDecoder.end” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

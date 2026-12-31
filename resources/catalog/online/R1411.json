@@ -1,0 +1,15 @@
+{
+  "id": "R1411",
+  "kind": "documentation",
+  "title": "Node.js, Discovering Node.js's test runner",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/test-runner/introduction",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Running tests with Node.js” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

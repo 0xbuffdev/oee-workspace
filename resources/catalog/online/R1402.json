@@ -1,0 +1,15 @@
+{
+  "id": "R1402",
+  "kind": "documentation",
+  "title": "Node.js, Security Best Practices",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/getting-started/security-best-practices",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Denial of Service of HTTP server (CWE-400)” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

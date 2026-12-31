@@ -1,0 +1,15 @@
+{
+  "id": "R1391",
+  "kind": "documentation",
+  "title": "MDN, Content-Length header",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Length",
+    "notes": "Read the named section. Use synthetic values in a local test. Keep HTTP traffic on loopback."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Content-Length header” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

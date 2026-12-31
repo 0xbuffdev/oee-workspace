@@ -1,0 +1,15 @@
+{
+  "id": "R1404",
+  "kind": "documentation",
+  "title": "MDN, 413 Content Too Large",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413",
+    "notes": "Read the named section. Use synthetic values in a local test. Keep HTTP traffic on loopback."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “413 Content Too Large” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

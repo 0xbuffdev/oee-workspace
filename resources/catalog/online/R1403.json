@@ -1,0 +1,15 @@
+{
+  "id": "R1403",
+  "kind": "documentation",
+  "title": "OWASP, NodeJS Security Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html",
+    "notes": "Read the defensive recommendations. Use fictional data and local responses only."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Set request size limits” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

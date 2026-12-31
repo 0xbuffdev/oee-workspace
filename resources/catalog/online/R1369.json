@@ -1,0 +1,15 @@
+{
+  "id": "R1369",
+  "kind": "documentation",
+  "title": "Node.js, Differences between Node.js and the Browser",
+  "access": {
+    "mode": "free",
+    "url": "https://nodejs.org/learn/getting-started/differences-between-nodejs-and-the-browser",
+    "notes": "Use the named section with built-in modules on Node 24. Keep files disposable and network examples on 127.0.0.1."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Differences between Node.js and the Browser” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

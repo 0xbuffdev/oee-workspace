@@ -8,7 +8,7 @@ from reading_proposals import ProposalChecks
 
 class APPReadingProposals(ProposalChecks, unittest.TestCase):
     program = "APP"
-    totals = {"Start": 402, "Course": 6}
+    totals = {"Start": 464, "Course": 7}
     expected = {
         "APP1": (103, {"14.4"}, {1, 2, 3, 4}),
         "APP17": (76, {"10.5"}, {1, 2, 3, 4, 5}),
@@ -16,11 +16,13 @@ class APPReadingProposals(ProposalChecks, unittest.TestCase):
         "APP19": (60, {"10.5"}, {1, 2, 3, 4, 5}),
         "APP4": (95, {"12.5"}, {2, 3, 4, 5, 6, 7}),
         "APP2": (117, {"12.7"}, {1, 2, 3, 5, 6, 7}),
+        "APP21": (68, {"11.5"}, {1, 2, 3, 4, 5}),
     }
     outcome_counts = {
         "APP1": 14, "APP17": 12, "APP18": 11, "APP19": 12, "APP4": 13, "APP2": 15,
+        "APP21": 12,
     }
-    unregistered = ("APP21", "APP01", "../APP1", "APP1/1")
+    unregistered = ("APP20", "APP01", "../APP1", "APP1/1")
 
     def test_review_requires_a_free_first_lesson(self):
         path, draft, _ = self.proposals["APP1"]

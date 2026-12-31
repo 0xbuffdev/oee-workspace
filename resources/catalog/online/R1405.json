@@ -1,0 +1,15 @@
+{
+  "id": "R1405",
+  "kind": "documentation",
+  "title": "MDN, 415 Unsupported Media Type",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/415",
+    "notes": "Read the named section. Use synthetic values in a local test. Keep HTTP traffic on loopback."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Missing content type” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
