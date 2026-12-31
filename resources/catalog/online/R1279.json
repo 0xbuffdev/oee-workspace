@@ -1,0 +1,15 @@
+{
+  "id": "R1279",
+  "kind": "documentation",
+  "title": "GOV.UK, Using moderated usability testing",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+    "notes": "Use the free guidance with a fictional task. No participant recruitment or personal data is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Design the tasks” and “Using dummy data” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

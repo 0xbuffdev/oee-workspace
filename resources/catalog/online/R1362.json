@@ -1,0 +1,15 @@
+{
+  "id": "R1362",
+  "kind": "article",
+  "title": "web.dev, Optimize Interaction to Next Paint",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/optimize-inp",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Diagnose slow interactions in the lab” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

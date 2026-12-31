@@ -1,0 +1,15 @@
+{
+  "id": "R1305",
+  "kind": "documentation",
+  "title": "Chrome DevTools, Performance features reference",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/performance/reference",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Record runtime performance” and “View main thread activity” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

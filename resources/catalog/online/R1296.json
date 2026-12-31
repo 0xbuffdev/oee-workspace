@@ -1,0 +1,15 @@
+{
+  "id": "R1296",
+  "kind": "documentation",
+  "title": "W3C, Dialog (Modal) Pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Keyboard Interaction” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1315",
+  "kind": "documentation",
+  "title": "W3C, Multi-page Forms",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Indicating progress” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1329",
+  "kind": "documentation",
+  "title": "MDN, AbortSignal",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Aborting a fetch operation using an explicit signal” and “Implementing an abortable API” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

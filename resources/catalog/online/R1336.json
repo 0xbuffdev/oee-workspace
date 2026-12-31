@@ -1,0 +1,15 @@
+{
+  "id": "R1336",
+  "kind": "documentation",
+  "title": "MDN, URLSearchParams",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Parsing window.location” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

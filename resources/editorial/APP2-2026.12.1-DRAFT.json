@@ -1,0 +1,3658 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "b9e0ca5ec558c5a43f8f2e38ebb83375b685e1ff04863842bd119a77c3d6f256",
+    "specification": "v0.2.0",
+    "course": "APP2",
+    "path": "curriculum/APP/APP2.md"
+  },
+  "notes": "Optional APP2 readings for #102. Use a local browser, compiled TypeScript and fictional responses. Lesson 12.7 uses the course alone.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "User Tasks, Browser Capabilities and Interaction Contracts",
+      "coverage": "partial",
+      "gap": "Start from APP17 and APP19. Pick a borrower task and label every fictional assumption. No participant or public account is required.",
+      "resources": [
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding user needs"
+            ]
+          },
+          "purpose": "Start here. Imagine a borrower looking for a drill on a library page. Write what they need to discover before choosing a control. Label this as a fictional request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Browser Task and Its Host Boundary** — Given a realistic but fictional user request, distinguish APP17 semantic HTML/CSS and APP18/APP19 JavaScript/TypeScript preparation from browser-owned DOM/events, storage, Fetch and History capabilities. Situate browser interactivity briefly in its historical evolution while defining a concrete user task and the client/server trust boundary."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1275",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The important parts of a web browser"
+            ]
+          },
+          "purpose": "See it work. Start with the APP17 search form. The browser owns its live controls and URL. A TypeScript function can decide which result to show, but the browser must put it on the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Browser Task and Its Host Boundary** — Given a realistic but fictional user request, distinguish APP17 semantic HTML/CSS and APP18/APP19 JavaScript/TypeScript preparation from browser-owned DOM/events, storage, Fetch and History capabilities. Situate browser interactivity briefly in its historical evolution while defining a concrete user task and the client/server trust boundary."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1276",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DOM and JavaScript"
+            ]
+          },
+          "purpose": "Try it yourself. List the steps from pressing Enter to reading a result. Mark where the DOM, events, Fetch and History enter. Which step could run as a plain function with no browser?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Browser Task and Its Host Boundary** — Given a realistic but fictional user request, distinguish APP17 semantic HTML/CSS and APP18/APP19 JavaScript/TypeScript preparation from browser-owned DOM/events, storage, Fetch and History capabilities. Situate browser interactivity briefly in its historical evolution while defining a concrete user task and the client/server trust boundary."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Read the acceptance example. Replace a vague goal like fast search with a result you could observe after submitting a known tool name.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Observable State, Failure and Acceptance Criteria** — Map relevant idle, editing, loading, empty, success, rejected, forbidden, stale and recovery transitions to observable actions and accessible acceptance tests; discard irrelevant template states rather than require every possible label."
+          },
+          "outcomeIds": [
+            "APP2-O1"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch the messages for waiting, no match, a match and a failed search. Give each a trigger and a visible recovery action where needed. Which message would be misleading before the reply arrives?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Observable State, Failure and Acceptance Criteria** — Map relevant idle, editing, loading, empty, success, rejected, forbidden, stale and recovery transitions to observable actions and accessible acceptance tests; discard irrelevant template states rather than require every possible label."
+          },
+          "outcomeIds": [
+            "APP2-O1"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Researching users and their needs"
+            ]
+          },
+          "purpose": "Start here. Separate a supplied requirement from a guess about how a borrower works. Identify what you would have to observe to support that guess.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Assumptions, User Research and Data Provenance** — Distinguish synthetic personas, supplied stakeholder requirements, consenting participant observations and independent research; explain what each can and cannot prove, and minimize any recorded personal data."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1278",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What informed consent is"
+            ]
+          },
+          "purpose": "Try it yourself. Classify a fictional profile, a published finding and your own walkthrough by source. Use invented names and queries. Record only the task and behavior. Never describe a walkthrough as a participant session.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Assumptions, User Research and Data Provenance** — Distinguish synthetic personas, supplied stakeholder requirements, consenting participant observations and independent research; explain what each can and cannot prove, and minimize any recorded personal data."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1279",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design the tasks"
+            ]
+          },
+          "purpose": "Start here. Write a task that gives the borrower a goal without telling them which button to press. Use a supplied local page or an APP17 form. No participant is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**An Initial Task-Based Walkthrough** — Apply a repeatable task/expected-outcome rubric to a supplied interface, expose a misleading happy path, confusing recovery instruction or inaccessible flow, and record honest limitations before implementation."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R967",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Visible Keyboard Focus"
+            ]
+          },
+          "purpose": "Try it yourself. Use the keyboard alone to submit a search with a missing value, correct it and retry. Record expected and actual focus, the first confusing instruction and what this walkthrough cannot establish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**An Initial Task-Based Walkthrough** — Apply a repeatable task/expected-outcome rubric to a supplied interface, expose a misleading happy path, confusing recovery instruction or inaccessible flow, and record honest limitations before implementation."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "DOM Ownership, Safe Rendering and Predictable Updates",
+      "coverage": "partial",
+      "gap": "Keep the search control stable. Put untrusted labels in ordinary text nodes and check link destinations separately.",
+      "resources": [
+        {
+          "resource": "R1275",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Doing some basic DOM manipulation"
+            ]
+          },
+          "purpose": "Start here. Follow the first selection and node creation. Draw a line around the results region the script owns. Keep the heading and search control outside it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From Parsed DOM to Owned Mutations** — Select stable elements with querySelector, construct nodes, append or replaceChildren and handle missing targets; distinguish DOM properties, rendered CSS and application state without repeating APP1 parsing theory."
+          },
+          "outcomeIds": [
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1280",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Finding the first element matching a class"
+            ]
+          },
+          "purpose": "See it work. A selector with no match returns null. Check for the expected element before writing. A TypeScript assertion alone would leave a missing target unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From Parsed DOM to Owned Mutations** — Select stable elements with querySelector, construct nodes, append or replaceChildren and handle missing targets; distinguish DOM properties, rendered CSS and application state without repeating APP1 parsing theory."
+          },
+          "outcomeIds": [
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1281",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic example"
+            ]
+          },
+          "purpose": "Try it yourself. Build a list item with a fictional label and append it to the results. Change the target ID once. Verify the missing target gets an intelligible diagnostic and restore it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**From Parsed DOM to Owned Mutations** — Select stable elements with querySelector, construct nodes, append or replaceChildren and handle missing targets; distinguish DOM properties, rendered CSS and application state without repeating APP1 parsing theory."
+          },
+          "outcomeIds": [
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Differences from innerHTML"
+            ]
+          },
+          "purpose": "Start here. Compare ordinary text with parsed markup. Use a plain paragraph for a tool label. A string that looks like formatting should still be the exact text supplied.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Untrusted Data and Context-Safe Rendering** — Demonstrate why textContent or text nodes are appropriate for untrusted **ordinary text**, not a universal sanitizer for script/style contents or dangerous URL/attribute contexts. Validate URLs and attribute semantics separately and reject unsafe innerHTML interpolation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1283",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Security considerations"
+            ]
+          },
+          "purpose": "See it work. With a harmless bold tag around Drill, parsing produces a child element. Assigning the same label as text leaves the angle brackets visible. Inspect the child nodes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Untrusted Data and Context-Safe Rendering** — Demonstrate why textContent or text nodes are appropriate for untrusted **ordinary text**, not a universal sanitizer for script/style contents or dangerous URL/attribute contexts. Validate URLs and attribute semantics separately and reject unsafe innerHTML interpolation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1284",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Security considerations"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the checks needed for a label and for a destination URL. Accept only known local catalogue destinations and reject an unexpected host. Keep data out of executable and style contexts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Untrusted Data and Context-Safe Rendering** — Demonstrate why textContent or text nodes are appropriate for untrusted **ordinary text**, not a universal sanitizer for script/style contents or dangerous URL/attribute contexts. Validate URLs and attribute semantics separately and reject unsafe innerHTML interpolation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1285",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Property-attribute synchronization"
+            ]
+          },
+          "purpose": "Start here. Follow the input example. Predict what the authored value and the live value will say after editing the field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Properties, Attributes and Live Control State** — Contrast input.value, checked and serialized attributes; inspect when live input state diverges from authored markup and must not be reset by rerenders."
+          },
+          "outcomeIds": [
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1286",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Value"
+            ]
+          },
+          "purpose": "Try it yourself. Toggle a checkbox twice. Compare checked with the presence of the checked attribute. Edit a search input and compare value with defaultValue. Which value should a retry preserve?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Properties, Attributes and Live Control State** — Contrast input.value, checked and serialized attributes; inspect when live input state diverges from authored markup and must not be reset by rerenders."
+          },
+          "outcomeIds": [
+            "APP2-O2"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1275",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Moving and removing elements"
+            ]
+          },
+          "purpose": "Start here. Follow what happens to an existing node when moved or removed. Mark the field, selection and button that must survive a result change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Scoped Rerendering and User-Intent Preservation** — Update only necessary regions, preserve selection, draft values, focus and accessible names, and explain when DOM replacement invalidates owned element references."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1287",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Emptying a node"
+            ]
+          },
+          "purpose": "Try it yourself. Replace only the list children while a word is selected in the input. Compare focus, selection and the saved input reference with a scratch version that replaces the form too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Scoped Rerendering and User-Intent Preservation** — Update only necessary regions, preserve selection, draft values, focus and accessible names, and explain when DOM replacement invalidates owned element references."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Start here. Read when a change should be conveyed without taking focus. Distinguish the full result list from the short message about it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Meaningful Loading, Empty, Failed and Result Content** — Render semantic content for actual request/state outcomes, including appropriate status/focus information, without smuggling component framework lifecycles into simple DOM code."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overall feedback"
+            ]
+          },
+          "purpose": "Try it yourself. Render a loading message, an empty result and a failure with retry. Inspect the heading and status after each transition. Leave the search field in place and remove obsolete results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Meaningful Loading, Empty, Failed and Result Content** — Render semantic content for actual request/state outcomes, including appropriate status/focus information, without smuggling component framework lifecycles into simple DOM code."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Events, Native Interaction and Resource Lifetime",
+      "coverage": "partial",
+      "gap": "Use native controls. Trace keyboard and pointer behavior, then dispose one instance while another stays active.",
+      "resources": [
+        {
+          "resource": "R1289",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Introducing event bubbling"
+            ]
+          },
+          "purpose": "Start here. Follow the nested button example into the capture section. Draw the path between the container, button and its child label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Capture, target and bubble phases** — Trace event propagation with explicit DOM structure and explain capture/bubble ordering without treating every event as bubbling."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1290",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "currentTarget versus target"
+            ]
+          },
+          "purpose": "See it work. Click the label inside the button. The target can stay the label while currentTarget changes with the listener. A capturing parent runs before the button listener.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Capture, target and bubble phases** — Trace event propagation with explicit DOM structure and explain capture/bubble ordering without treating every event as bubbling."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1291",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Value"
+            ]
+          },
+          "purpose": "Try it yourself. Log the phase and both targets inside each handler. Try a click and then a focus event. Which parent handler needs capture to observe focus?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Capture, target and bubble phases** — Trace event propagation with explicit DOM structure and explain capture/bubble ordering without treating every event as bubbling."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1289",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event delegation"
+            ]
+          },
+          "purpose": "Start here. Follow the single parent listener. Add a new result after setup and predict whether it needs its own listener.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Event delegation and dynamic nodes** — Attach delegated handlers to a stable parent, interpret event.target/currentTarget and choose closest/contains checks."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1292",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Click an icon inside a result button. Check that the event target is an Element before using closest. Reject a missing button or one outside the list. Test a click in a blank area too.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Event delegation and dynamic nodes** — Attach delegated handlers to a stable parent, interpret event.target/currentTarget and choose closest/contains checks."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1293",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preventing default behavior"
+            ]
+          },
+          "purpose": "Start here. Follow the form example. Name the browser action the handler replaces. Keep native links and buttons for actions the browser already handles.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Default Actions, Pointer and Keyboard Parity** — Preserve link/form/button native behaviors, Enter/Space and pointer/touch activation; use preventDefault only with an equivalent justified action, not as a blanket interception mechanism."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1294",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Accessibility"
+            ]
+          },
+          "purpose": "Try it yourself. Try the same button with Enter, Space and a pointer. Count actions. Remove any duplicate keyboard handler and confirm one action per activation. Record touch separately if available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Default Actions, Pointer and Keyboard Parity** — Preserve link/form/button native behaviors, Enter/Space and pointer/touch activation; use preventDefault only with an equivalent justified action, not as a blanket interception mechanism."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1295",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Discernible and Predictable Keyboard Focus"
+            ]
+          },
+          "purpose": "Start here. Follow the guidance on persistent focus. Distinguish a result changing under a stationary input from closing a dialog that owns focus.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus Through Dynamic UI Changes** — Trace document.activeElement, focus order, disclosure/dialog activation and the suitable destination for focus after a component is dismissed or replaced; do not impose a universal focus jump on every change."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1296",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyboard Interaction"
+            ]
+          },
+          "purpose": "Try it yourself. Open a local modal using its button. Trace Tab, Shift+Tab and Escape with document.activeElement. Verify focus returns to a meaningful control even if the original opener disappears.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus Through Dynamic UI Changes** — Trace document.activeElement, focus order, disclosure/dialog activation and the suitable destination for focus after a component is dismissed or replaced; do not impose a universal focus jump on every change."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1293",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Removing listeners"
+            ]
+          },
+          "purpose": "Start here. Compare adding the same function twice with adding two new closures. Mount a list twice on one stable parent and count calls from one click.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Listener Ownership, AbortSignal and Stale Nodes** — Reproduce duplicate delegated listeners or a removed-node reference; repair with correctly owned removal/AbortSignal and disposal, and prove two component instances do not share accidental handlers."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1297",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Add an abortable listener"
+            ]
+          },
+          "purpose": "See it work. Give each mounted list its own controller. Aborting the first signal removes its registered listener. The second list still responds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Listener Ownership, AbortSignal and Stale Nodes** — Reproduce duplicate delegated listeners or a removed-node reference; repair with correctly owned removal/AbortSignal and disposal, and prove two component instances do not share accidental handlers."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1298",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Matching event listeners for removal"
+            ]
+          },
+          "purpose": "Try it yourself. Mount, dispose and mount again. Verify one call on the new list and none on the old one. Repeat with a named handler and check that the capture setting matches during removal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Listener Ownership, AbortSignal and Stale Nodes** — Reproduce duplicate delegated listeners or a removed-node reference; repair with correctly owned removal/AbortSignal and disposal, and prove two component instances do not share accidental handlers."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1299",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom events"
+            ]
+          },
+          "purpose": "Start here. Read the detail example. Define the one tool ID a parent needs after selection. Decide whether the event should bubble and which node owns it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Custom Event Contracts Where Justified** — Demonstrate a bounded CustomEvent payload and propagation policy between components, then compare it with a simpler direct callback; do not require a global event bus when local events suffice."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1300",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example"
+            ]
+          },
+          "purpose": "Try it yourself. Dispatch one selection inside a nested component and record the receivers. Compare with passing the same ID to one callback. Keep the simpler route if only one caller needs the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Custom Event Contracts Where Justified** — Demonstrate a bounded CustomEvent payload and propagation policy between components, then compare it with a simpler direct callback; do not require a global event bus when local events suffice."
+          },
+          "outcomeIds": [
+            "APP2-O3"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Main-Thread Scheduling and Lifecycle Constraints",
+      "coverage": "partial",
+      "gap": "Control the order of callbacks in tests. Record actual browser traces separately from timing predictions.",
+      "resources": [
+        {
+          "resource": "R1301",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tasks vs. microtasks"
+            ]
+          },
+          "purpose": "Start here. Follow the distinction between a task and the microtasks drained after it. Predict the order of a synchronous log, a resolved promise callback and a zero-delay timer in a clean page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Tasks, Microtasks and Interaction Delays** — Reproduce a bounded long synchronous task and compare promise jobs, event tasks and host scheduling opportunities using a browser trace. Apply APP18 scheduling knowledge without claiming a universal rendering/frame sequence."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1302",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is the main thread?"
+            ]
+          },
+          "purpose": "Try it yourself. Add a small bounded calculation to a click handler. Compare its trace with the promise callback and a second input. Does moving the whole calculation into one promise callback let the browser handle the input first?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Tasks, Microtasks and Interaction Delays** — Reproduce a bounded long synchronous task and compare promise jobs, event tasks and host scheduling opportunities using a browser trace. Apply APP18 scheduling knowledge without claiming a universal rendering/frame sequence."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1303",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Window: requestAnimationFrame() method"
+            ]
+          },
+          "purpose": "Start here. Read the introduction through the timestamp explanation. Schedule a visual update and record successive callback times. Avoid assuming the same interval on every device.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Animation Frames and Layout Read/Write Effects** — Use requestAnimationFrame for a justified visual update and inspect forced-layout patterns and the effect of grouping reads/writes; recognize that rAF is not a fixed-rate timer."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1304",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid forced synchronous layouts"
+            ]
+          },
+          "purpose": "See it work. Inspect the first layout example. Reading a box size after changing a style may force the browser to compute layout before it can answer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Animation Frames and Layout Read/Write Effects** — Use requestAnimationFrame for a justified visual update and inspect forced-layout patterns and the effect of grouping reads/writes; recognize that rAF is not a fixed-rate timer."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1305",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Record runtime performance"
+            ]
+          },
+          "purpose": "Try it yourself. Record the same list update first with mixed reads and writes, then with all initial measurements grouped together. Compare layout work and verify final sizes and focus.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Animation Frames and Layout Read/Write Effects** — Use requestAnimationFrame for a justified visual update and inspect forced-layout patterns and the effect of grouping reads/writes; recognize that rAF is not a fixed-rate timer."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1306",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Debounce"
+            ]
+          },
+          "purpose": "Start here. Trace three quick edits ending in drill. Which value must survive a trailing debounce? Decide what should happen when Enter arrives before the timeout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Debouncing and Preserving the Last Intent** — Use bounded debounce/throttle semantics for a real search/resize interaction and demonstrate that the final user input is not silently discarded. Correctness tests must not depend on fragile arbitrary sleep durations."
+          },
+          "outcomeIds": [
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1307",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the timer with a local queue you advance by hand. Cancel the earlier jobs, run the last one and check for exactly one search with the final text. Try disposal before release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Debouncing and Preserving the Last Intent** — Use bounded debounce/throttle semantics for a real search/resize interaction and demonstrate that the final user input is not silently discarded. Correctness tests must not depend on fragile arbitrary sleep durations."
+          },
+          "outcomeIds": [
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1308",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Policies in place to aid background page performance"
+            ]
+          },
+          "purpose": "Start here. Read the background scheduling limits. Which part of a visible counter could you reconstruct from elapsed time if callbacks stopped?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Hidden Documents and Scheduled Work** — Explain tab visibility/background timer limitations and check the lifecycle of a hidden/suspended interface; do not treat background timers as durable application jobs."
+          },
+          "outcomeIds": [
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1309",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage notes"
+            ]
+          },
+          "purpose": "Try it yourself. Log visibilityState while switching tabs. Pause a visual update, resume on return and compare elapsed time with tick count. Record the observed browser behavior without assuming a fixed delay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Hidden Documents and Scheduled Work** — Explain tab visibility/background timer limitations and check the lifecycle of a hidden/suspended interface; do not treat background timers as durable application jobs."
+          },
+          "outcomeIds": [
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1297",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Add an abortable listener"
+            ]
+          },
+          "purpose": "Start here. List the listener, timer, pending frame and request that a mounted search owns. Mark which ones actually received the abort signal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cancel and Discard Owned Work** — Cancel owned frames/timers/listeners/requests during teardown, distinguish cancellation signals from already-completed work or server rollback, and reproduce a repeated-mount cleanup failure."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1310",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Cancel a pending frame by its ID, clear the timeout and abort the owned listeners and request. Release an old completion after remount. Confirm no update lands on the new view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cancel and Discard Owned Work** — Cancel owned frames/timers/listeners/requests during teardown, distinguish cancellation signals from already-completed work or server rollback, and reproduce a repeated-mount cleanup failure."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O4"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Dynamic Forms, Domain Validation and Recovery",
+      "coverage": "partial",
+      "gap": "Preserve the draft when input or submission fails. Server decisions in these exercises are simulated.",
+      "resources": [
+        {
+          "resource": "R973",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Constraint Validation API"
+            ]
+          },
+          "purpose": "Start here. Read the validity properties. Give a quantity field a minimum of 1 and maximum of 5. Predict the browser outcome for blank, malformed, zero and valid inputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Forms Meet Validated Domain Input** — Apply APP17 accessible labels, fieldsets and native constraints, then use actual browser validity APIs and JavaScript domain validation for missing, malformed, range and business-rule cases. TypeScript annotations are not runtime checks."
+          },
+          "outcomeIds": [
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1311",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complex constraints using the Constraint Validation API"
+            ]
+          },
+          "purpose": "See it work. A quantity of 4 can pass the native range check when only 2 drills are available. Use a separate domain rule and give a useful correction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Forms Meet Validated Domain Input** — Apply APP17 accessible labels, fieldsets and native constraints, then use actual browser validity APIs and JavaScript domain validation for missing, malformed, range and business-rule cases. TypeScript annotations are not runtime checks."
+          },
+          "outcomeIds": [
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1312",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Try 4, then 2. Clear the custom message when the rule passes. Confirm reportValidity succeeds on the corrected form and check the value before constructing a typed request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Forms Meet Validated Domain Input** — Apply APP17 accessible labels, fieldsets and native constraints, then use actual browser validity APIs and JavaScript domain validation for missing, malformed, range and business-rule cases. TypeScript annotations are not runtime checks."
+          },
+          "outcomeIds": [
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1313",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Follow submission from a button and from Enter. Attach the pending check to the form so the two paths share one decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Submission, Pending and Duplicate-Action Policy** — Transition explicitly between editing, pending, success and failed submission; prevent unsupported duplicate actions without leaving an inaccessible, indefinitely disabled form."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1314",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage notes"
+            ]
+          },
+          "purpose": "Try it yourself. Hold the first simulated completion. Submit twice and count accepted actions. Release a failure and retry. Check that the status explains the wait and that no control stays unusable after failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Submission, Pending and Duplicate-Action Policy** — Transition explicitly between editing, pending, success and failed submission; prevent unsupported duplicate actions without leaving an inaccessible, indefinitely disabled form."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listing errors"
+            ]
+          },
+          "purpose": "Start here. Follow the error summary example to its field. Write a correction that identifies the invalid quantity and the highest available value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessible Field Errors and Clear Status** — Associate per-field guidance and error messages with controls, signal important state transitions proportionately and demonstrate sensible focus/keyboard recovery without overstating guaranteed screen-reader announcements."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R972",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using aria-describedby"
+            ]
+          },
+          "purpose": "Try it yourself. Connect the explanation to its control. Inspect the accessible description, correct the value by keyboard and check that obsolete errors disappear. Record separately whether any announcement was actually heard.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessible Field Errors and Clear Status** — Associate per-field guidance and error messages with controls, signal important state transitions proportionately and demonstrate sensible focus/keyboard recovery without overstating guaranteed screen-reader announcements."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1315",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Indicating progress"
+            ]
+          },
+          "purpose": "Start here. Compare step indicators and headings. Decide which optional pickup details should survive Back and which should be discarded when delivery is selected.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional Steps, Draft Values and User Recovery** — Preserve meaningful input across multi-step forms, validation errors and local retry, and state precisely whether drafts are in memory, deliberately persisted or not retained."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1316",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrieving a FormData object from an HTML form"
+            ]
+          },
+          "purpose": "Try it yourself. Switch branches, trigger a validation failure and return. Inspect the submitted entries for inactive fields. Check what survives a reload and identify the exact lifetime of the draft.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Conditional Steps, Draft Values and User Recovery** — Preserve meaningful input across multi-step forms, validation errors and local retry, and state precisely whether drafts are in memory, deliberately persisted or not retained."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R1317",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Progressive enhancement"
+            ]
+          },
+          "purpose": "Start here. Start from an ordinary GET search that keeps a public query in the URL. Name the usable behavior available before your script loads and the extra behavior it provides.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Progressive Enhancement and the Server Trust Boundary** — Justify any custom client-side form behavior against robust native fallback; explain that client checks, displayed success and a hidden control cannot validate server authorization or guarantee an accepted write."
+          },
+          "outcomeIds": [
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        },
+        {
+          "resource": "R973",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is form validation?"
+            ]
+          },
+          "purpose": "Try it yourself. Turn off JavaScript and submit a valid local query. Compare navigation with the enhanced results. Use a simulated refusal to show why passing client checks cannot establish permission to borrow.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Progressive Enhancement and the Server Trust Boundary** — Justify any custom client-side form behavior against robust native fallback; explain that client checks, displayed success and a hidden control cannot validate server authorization or guarantee an accepted write."
+          },
+          "outcomeIds": [
+            "APP2-O5"
+          ],
+          "assessmentIds": [
+            "APP2-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Framework-Independent Components and Typed State Transitions",
+      "coverage": "partial",
+      "gap": "Compile TypeScript to a browser module. Keep the source and emitted files separate. Use local components without a UI framework.",
+      "resources": [
+        {
+          "resource": "R1318",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic Example"
+            ]
+          },
+          "purpose": "Start here. Trace the query from the TypeScript source to an actual element. Test a missing element and a matching element of the wrong kind. Which checks exist after compilation?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Browser-Executable TypeScript and Component Ownership** — Produce browser-compatible JavaScript from documented APP19 tooling and define a minimal typed render/update/dispose contract; distinguish compiler diagnostics from actual DOM and runtime validation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1142",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "lib"
+            ]
+          },
+          "purpose": "See it work. DOM declarations make document available to the checker. Compile a browser module with a local tsc project targeting ES2022 and including DOM. Inspect the emitted JavaScript for erased types.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Browser-Executable TypeScript and Component Ownership** — Produce browser-compatible JavaScript from documented APP19 tooling and define a minimal typed render/update/dispose contract; distinguish compiler diagnostics from actual DOM and runtime validation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1319",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serving your example from a server"
+            ]
+          },
+          "purpose": "Try it yourself. Serve the emitted module on loopback. Give each search a root element, a render function and a disposal function. Check the script response and invoke the search through its native form.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Browser-Executable TypeScript and Component Ownership** — Produce browser-compatible JavaScript from documented APP19 tooling and define a minimal typed render/update/dispose contract; distinguish compiler diagnostics from actual DOM and runtime validation."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1154",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Discriminated unions"
+            ]
+          },
+          "purpose": "Start here. Follow the variant example. Replace a pair of conflicting flags with states for waiting, empty, ready and failed. Which state is allowed to carry result rows?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Discriminated States from Domain Requirements** — Model only relevant idle/editing/loading/success/empty/error/forbidden variants with state-specific data instead of contradictory flags; align each state with visible/accessible output."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1154",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exhaustiveness checking"
+            ]
+          },
+          "purpose": "Try it yourself. Add a forbidden state to the union. Check that the renderer detects an unhandled case. Give the new state its own message and verify older results disappear.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Discriminated States from Domain Requirements** — Model only relevant idle/editing/loading/success/empty/error/forbidden variants with state-specific data instead of contradictory flags; align each state with visible/accessible output."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1320",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State machine"
+            ]
+          },
+          "purpose": "Start here. Draw the possible states of a submitted search. Label each arrow with a user action or a completion. Mark where a request identifier first becomes known.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Action and Completion Transitions** — Build an explicit transition table for user actions, asynchronous results, cancellations and navigation, with invalid transitions rejected or ignored according to a documented policy."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1321",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Basic Pattern"
+            ]
+          },
+          "purpose": "Try it yourself. Borrow only the model, update and view split. In TypeScript pass a completion for a canceled search to your update function. Compare the state before and after. No new language or framework is required.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Action and Completion Transitions** — Build an explicit transition table for user actions, asynchronous results, cancellations and navigation, with invalid transitions rejected or ignored according to a documented policy."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1316",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retrieving a FormData object from an HTML form"
+            ]
+          },
+          "purpose": "Start here. Read how the form provides current values. Distinguish an edited draft from the submitted search used to select results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Single Source of Truth and Derived DOM** — Identify canonical application state versus temporary DOM-owned control state, and repair a stale duplicate that would overwrite current user intent."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1322",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example"
+            ]
+          },
+          "purpose": "See it work. Submit drill, then type saw before the reply. A render that copies the submitted term back into the field destroys the draft. Keep the confirmed query in the result heading instead.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Single Source of Truth and Derived DOM** — Identify canonical application state versus temporary DOM-owned control state, and repair a stale duplicate that would overwrite current user intent."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1323",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Record focus, selection and the current value before rendering a reply. Refresh the result count twice. Explain which value is derived and verify the browser still owns the unfinished edit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Single Source of Truth and Derived DOM** — Identify canonical application state versus temporary DOM-owned control state, and repair a stale duplicate that would overwrite current user intent."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "unknown"
+            ]
+          },
+          "purpose": "Start here. Treat a parsed fixture as unknown. Write the checks needed before reading a label and using an ID to select a result. Include a blank label and a null record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Untrusted Fixture to Typed View Model** — Validate an unknown JSON-like fixture against the actual domain contract before presentation; demonstrate a malformed counterexample not protected by erased TypeScript types."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1148",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unlisted Property Narrowing with the in Operator"
+            ]
+          },
+          "purpose": "Try it yourself. Narrow to a non-null object and check each required key and value. Compare a numeric label with a valid one. Assert the invalid fixture produces an error state and no row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Untrusted Fixture to Typed View Model** — Validate an unknown JSON-like fixture against the actual domain contract before presentation; demonstrate a malformed counterexample not protected by erased TypeScript types."
+          },
+          "outcomeIds": [
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1324",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom element lifecycle callbacks"
+            ]
+          },
+          "purpose": "Start here. Read the connection and disconnection examples for the ownership problem. Apply the same reasoning to two ordinary search roots with separate local state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two Instances and Independent Teardown** — Exercise multiple component instances to prove isolated state, handlers and caches, including a remount/cancel scenario; avoid hiding accidental singleton behavior."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1297",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Add an abortable listener"
+            ]
+          },
+          "purpose": "Try it yourself. Search in A and B. Dispose A, then complete both searches. Confirm B still works and A stays empty. Recreate A and verify one submit triggers one call.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two Instances and Independent Teardown** — Exercise multiple component instances to prove isolated state, handlers and caches, including a remount/cancel scenario; avoid hiding accidental singleton behavior."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Browser Fetch, Response Contracts and Origin Limits",
+      "coverage": "partial",
+      "gap": "Serve synthetic files on loopback. Use a controlled adapter for failures and label every simulated response.",
+      "resources": [
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking response status"
+            ]
+          },
+          "purpose": "Start here. Compare the returned Response with a rejected operation. Log status and ok before reading a body. Decide which statuses the search treats as a result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fetch Fulfillment and HTTP Status Contracts** — Handle Request/Response and status/ok semantics, explicitly distinguishing a fulfilled 404/500 from network rejection and handling 204/no-body without blindly calling response.json; define domain error cases separately from HTTP status."
+          },
+          "outcomeIds": [
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1326",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "204 No Content"
+            ]
+          },
+          "purpose": "See it work. A 204 is successful and carries no content. Calling json on an absent body can send the application down the wrong error path. Handle that status first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fetch Fulfillment and HTTP Status Contracts** — Handle Request/Response and status/ok semantics, explicitly distinguishing a fulfilled 404/500 from network rejection and handling 204/no-body without blindly calling response.json; define domain error cases separately from HTTP status."
+          },
+          "outcomeIds": [
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1327",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When the network status code represents an error"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a local missing file with a simulated 500 and a rejected request. Record which cases supplied a Response and what the user can do next. Keep a valid empty list distinct.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Fetch Fulfillment and HTTP Status Contracts** — Handle Request/Response and status/ok semantics, explicitly distinguishing a fulfilled 404/500 from network rejection and handling 204/no-body without blindly calling response.json; define domain error cases separately from HTTP status."
+          },
+          "outcomeIds": [
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking headers"
+            ]
+          },
+          "purpose": "Start here. Read through the response body methods. For this exercise accept application/json with optional parameters. Reject missing or wrong media types before attempting to decode.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Decode and Validate Untrusted Bodies** — Check appropriate media type and decode fallibility, reject wrong/missing/invalid JSON shapes as unknown and present errors through safe ordinary-text sinks rather than executable HTML."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1328",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exceptions"
+            ]
+          },
+          "purpose": "Try it yourself. Use one body with broken syntax and another containing valid JSON with the wrong fields. Compare a decoding failure with a failed domain check. Render a short explanation as text without exposing the raw response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Decode and Validate Untrusted Bodies** — Check appropriate media type and decode fallibility, reject wrong/missing/invalid JSON shapes as unknown and present errors through safe ordinary-text sinks rather than executable HTML."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1329",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Aborting a fetch operation using an explicit signal"
+            ]
+          },
+          "purpose": "Start here. Trace the example from supplying a signal to reading the response body. Identify which operation is still pending when cancellation occurs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Abort Controllers, Body Consumption and Side Effects** — Reproduce abort before and after response headers but before a body is consumed; distinguish rejected consumption, stale-result suppression and the fact that an abort cannot be assumed to undo a server mutation."
+          },
+          "outcomeIds": [
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "Try it yourself. In a controlled local fixture abort once before headers and once after headers while the body is still pending. Record which await rejects. Check that an old response is ignored even when cancellation arrives too late.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Abort Controllers, Body Consumption and Side Effects** — Reproduce abort before and after response headers but before a body is consumed; distinguish rejected consumption, stale-result suppression and the fact that an abort cannot be assumed to undo a server mutation."
+          },
+          "outcomeIds": [
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R898",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definition of an origin"
+            ]
+          },
+          "purpose": "Start here. Compare two local URLs with the same scheme and hostname but different ports. Predict the origin test before loading a public fixture from each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Same-Origin, Preflight and CORS's Actual Scope** — Contrast browser origin enforcement, credentialed cross-origin conditions, preflight and response readability with the separate server authorization decision; CORS is not an API access-control system."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R945",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Preflighted requests"
+            ]
+          },
+          "purpose": "See it work. A non-simple cross-origin request may need an OPTIONS check first. An ordinary GET can reach the server even when the browser withholds the response from the script.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Same-Origin, Preflight and CORS's Actual Scope** — Contrast browser origin enforcement, credentialed cross-origin conditions, preflight and response readability with the separate server authorization decision; CORS is not an API access-control system."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Making cross-origin requests"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a same-origin read with a different loopback port. Inspect the Network panel and the script result separately. Identify what the browser observed and what only an authorization check could decide.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Same-Origin, Preflight and CORS's Actual Scope** — Contrast browser origin enforcement, credentialed cross-origin conditions, preflight and response readability with the separate server authorization decision; CORS is not an API access-control system."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Including credentials"
+            ]
+          },
+          "purpose": "Start here. Compare omit, same-origin and include using a public local fixture. Trace the cookie and response-read rules separately. Use no real accounts or credentials.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cookies, Credentials and Cross-Site Request Risks** — Inspect fetch credential modes and relevant cookie/SameSite assumptions with a synthetic fixture; identify why some cross-site requests can still be sent and why CSRF authorization belongs to the server."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R946",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define where cookies are sent"
+            ]
+          },
+          "purpose": "Try it yourself. On paper compare a cross-site form submission with a script reading its reply. Which server-side checks would protect an authenticated change? Explain what SameSite alone leaves uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cookies, Credentials and Cross-Site Request Risks** — Inspect fetch credential modes and relevant cookie/SameSite assumptions with a synthetic fixture; identify why some cross-site requests can still be sent and why CSRF authorization belongs to the server."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1330",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Make a local function that returns a Response for a chosen scenario. Pass it into your search in place of fetch. Give a 204 a null body and make the offline case reject.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Deterministic Local HTTP and Injected Transport Fixtures** — Provide reproducible local success/204/4xx/5xx/malformed/offline responses or a deterministic injected fetch-compatible adapter; require real browser DOM observations separately without forcing a learner-written Node backend."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1331",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Run a success, 204, 403, 404, 500, broken JSON and offline case in a fixed order. Compare status, message and remaining rows. Then load a real local file to check the browser path separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Deterministic Local HTTP and Injected Transport Fixtures** — Provide reproducible local success/204/4xx/5xx/malformed/offline responses or a deterministic injected fetch-compatible adapter; require real browser DOM observations separately without forcing a learner-written Node backend."
+          },
+          "outcomeIds": [
+            "APP2-O6",
+            "APP2-O7"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Async View Consistency, Cache Ownership and Mutation Safety",
+      "coverage": "partial",
+      "gap": "Make the most recent valid request the only one allowed to update the results. Test both completion orders.",
+      "resources": [
+        {
+          "resource": "R1321",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Basic Pattern"
+            ]
+          },
+          "purpose": "Start here. Sketch the view model in TypeScript. Keep the confirmed result set separate from the current selection and an unsubmitted draft. Which values came from the fixture?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Explicit Remote and Local View State** — Separate remote authoritative records from local selection/draft state; represent unrequested, empty, pending, failed, forbidden and resolved results truthfully, not by one overloaded boolean."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Try it yourself. Draw what the borrower sees before the first search, while waiting and after an empty, forbidden or failed reply. Verify the same empty list cannot silently stand for all five states.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Explicit Remote and Local View State** — Separate remote authoritative records from local selection/draft state; represent unrequested, empty, pending, failed, forbidden and resolved results truthfully, not by one overloaded boolean."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O6"
+          ],
+          "assessmentIds": [
+            "APP2-AS1"
+          ]
+        },
+        {
+          "resource": "R1129",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. In a local module create two pending searches whose replies you release by hand. Call the first drill and the second saw. Decide which result owns the view before either finishes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Late Completion and Latest-Intent Protection** — Reproduce out-of-order responses with controlled deferred operations and show an identity/version guard preventing old results from overwriting a newer query or a changed user."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "See it work. Release saw first and drill last. Without a guard the older drill reply can replace saw. Capture the request number when starting each search and compare it again just before updating the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Late Completion and Latest-Intent Protection** — Reproduce out-of-order responses with controlled deferred operations and show an identity/version guard preventing old results from overwriting a newer query or a changed user."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1329",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implementing an abortable API"
+            ]
+          },
+          "purpose": "Try it yourself. Make a test adapter ignore cancellation. Repeat both release orders, then reject the older request after a newer success. Check the displayed term, rows and status every time. No timer is needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Late Completion and Latest-Intent Protection** — Reproduce out-of-order responses with controlled deferred operations and show an identity/version guard preventing old results from overwriting a newer query or a changed user."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fresh and stale based on age"
+            ]
+          },
+          "purpose": "Start here. Compare a fresh and a stale HTTP response. Write a separate policy for the in-memory results your app owns. Decide what should force another request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Cache Keys, Freshness and Identity Isolation** — Define cache key, expiration/invalidation and memory limits; reject permanently valid responses and clear or partition identity-scoped data at sign-out/authorization change."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Vary"
+            ]
+          },
+          "purpose": "See it work. Two users can request the same term. A cache keyed by text alone can show the wrong records. Include the identity and all result-changing filters or clear entries on a change of user.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Cache Keys, Freshness and Identity Isolation** — Define cache key, expiration/invalidation and memory limits; reject permanently valid responses and clear or partition identity-scoped data at sign-out/authorization change."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation"
+            ]
+          },
+          "purpose": "Try it yourself. Limit the practice cache to two entries. Advance a fake clock beyond expiry, change the selected desk and sign out. Check for a miss after each change and verify the old rows disappear.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Cache Keys, Freshness and Identity Isolation** — Define cache key, expiration/invalidation and memory limits; reject permanently valid responses and clear or partition identity-scoped data at sign-out/authorization change."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1332",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoiding mid-air collisions"
+            ]
+          },
+          "purpose": "Start here. Follow the version mismatch example. Decide whether a reservation should appear confirmed before the desk accepts it. Label a local change as pending if the result is uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Optimistic Changes, Conflict and Rollback** — Use optimistic updates only where domain policy supports them; demonstrate a failed mutation, visible rollback/reconciliation and a preserved user draft."
+          },
+          "outcomeIds": [
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1333",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Simulate an older version losing a write. Restore the last confirmed value, keep the draft and offer to reload the current version. Check that a newer edit survives the failed completion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Optimistic Changes, Conflict and Rollback** — Use optimistic updates only where domain policy supports them; demonstrate a failed mutation, visible rollback/reconciliation and a preserved user draft."
+          },
+          "outcomeIds": [
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R904",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotent"
+            ]
+          },
+          "purpose": "Start here. Compare a repeatable catalogue read with placing a reservation. If the connection drops after the desk accepts the reservation, what does the browser actually know?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Retries, Idempotency and Uncertain Results** — Classify retriable reads versus uncertain side-effecting writes, use bounded retry/backoff where justified and avoid automatic replay of a potentially committed mutation."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1334",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Response containing Retry-After header"
+            ]
+          },
+          "purpose": "See it work. For a busy read, a Retry-After value can tell the caller when to try again. Model the wait with a controlled clock. Stop after one retry and show a usable error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Retries, Idempotency and Uncertain Results** — Classify retriable reads versus uncertain side-effecting writes, use bounded retry/backoff where justified and avoid automatic replay of a potentially committed mutation."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1327",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When the Fetch API throws errors"
+            ]
+          },
+          "purpose": "Try it yourself. Simulate a lost response after a write. Verify the interface asks the borrower to check the reservation before trying again. Count the requests to ensure the write was sent only once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Retries, Idempotency and Uncertain Results** — Classify retriable reads versus uncertain side-effecting writes, use bounded retry/backoff where justified and avoid automatic replay of a potentially committed mutation."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1335",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "About pagination"
+            ]
+          },
+          "purpose": "Start here. Read the explanation and first link example on paper. Replace the remote API with local page fixtures. Record the next cursor separately from the visible rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Paginated and Partial Data Recovery** — Represent cursor/offset and partial-success cases with stable IDs and deterministic merging; diagnose duplicates or missing records on a fixture where page contents change."
+          },
+          "outcomeIds": [
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1330",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Return IDs 1 and 2, fail page two, then retry with 2 and 3. Preserve the first page, merge by ID and check order. Explain why deduplication cannot recover an item the server skipped.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Paginated and Partial Data Recovery** — Represent cursor/offset and partial-success cases with stable IDs and deterministic merging; diagnose duplicates or missing records on a fixture where page contents change."
+          },
+          "outcomeIds": [
+            "APP2-O8"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "History, URLs, Deep Links and Accessible Navigation",
+      "coverage": "partial",
+      "gap": "Use public query examples only. Verify direct loads and history traversal on a real local page.",
+      "resources": [
+        {
+          "resource": "R1336",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parsing window.location"
+            ]
+          },
+          "purpose": "Start here. Read a public search term from the query string. Decide how to handle duplicates, blank text and unknown parameters. Keep private drafts out of the URL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Route Inputs and Direct-Link Hosting** — Use URL APIs to validate pathname/search/hash inputs, choose ordinary native navigation where possible, and verify a real direct-link static-host fallback or explicit route strategy instead of assuming every static server rewrites paths."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1319",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serving your example from a server"
+            ]
+          },
+          "purpose": "Try it yourself. Serve only the practice directory on 127.0.0.1. Open index.html?q=saw directly and reload it. Compare with a made-up path on the same static server. Pick a route the server can actually load.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Route Inputs and Direct-Link Hosting** — Use URL APIs to validate pathname/search/hash inputs, choose ordinary native navigation where possible, and verify a real direct-link static-host fallback or explicit route strategy instead of assuming every static server rewrites paths."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using pushState()"
+            ]
+          },
+          "purpose": "Start here. Read through the initial state example. Identify the entry to replace on startup and the entry to add for a new search.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**History Entries, popstate and Initial State** — Use pushState/replaceState and Back/Forward correctly, noting that calling them does **not** fire popstate; include initial/null history state and content restoration in a deterministic route trace."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1338",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When popstate is sent"
+            ]
+          },
+          "purpose": "See it work. Calling pushState changes the address without firing popstate. Render the submitted query immediately. On Back, restore the earlier query from the current URL even if event.state is null.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**History Entries, popstate and Initial State** — Use pushState/replaceState and Back/Forward correctly, noting that calling them does **not** fire popstate; include initial/null history state and content restoration in a deterministic route trace."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1339",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Open a fresh tab, search twice, go Back twice and then Forward. Record title, address, visible results and history events. Check that restoration adds no new entry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**History Entries, popstate and Initial State** — Use pushState/replaceState and Back/Forward correctly, noting that calling them does **not** fire popstate; include initial/null history state and content restoration in a deterministic route trace."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1340",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "onclick events"
+            ]
+          },
+          "purpose": "Start here. Review native link behavior. Try copying a real destination and opening it in another tab. Which actions must remain available after adding a click handler?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native Anchors and Interception Boundaries** — Preserve modifier-click, copying links, context menus and normal anchor defaults, intercepting only safe same-origin navigations that the application actually owns."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1341",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Notes"
+            ]
+          },
+          "purpose": "Try it yourself. Limit interception to an ordinary activation of a supported local link. Test modifier-click, download, a new-tab target and a link outside the owned path. Keep browser defaults whenever the app cannot provide equivalent navigation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Native Anchors and Interception Boundaries** — Preserve modifier-click, copying links, context menus and normal anchor defaults, intercepting only safe same-origin navigations that the application actually owns."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1342",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Start here. Distinguish submitting an inline filter from entering a new view. Choose a title and focus destination for each. Decide whether unfinished input belongs to the old view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus, Title, Scroll and Draft Context** — Define appropriate title/heading/focus/scroll behavior for routes and browser history, protecting relevant drafts and keyboard continuity without moving focus by arbitrary blanket rules."
+          },
+          "outcomeIds": [
+            "APP2-O9",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1343",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Query the current scroll restoration behavior"
+            ]
+          },
+          "purpose": "Try it yourself. Navigate away and return with Back. Inspect scroll position, title, draft and focus. Compare with a normal link before considering manual restoration. Avoid moving focus on every reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Focus, Title, Scroll and Draft Context** — Define appropriate title/heading/focus/scroll behavior for routes and browser history, protecting relevant drafts and keyboard continuity without moving focus by arbitrary blanket rules."
+          },
+          "outcomeIds": [
+            "APP2-O9",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using the popstate event"
+            ]
+          },
+          "purpose": "Start here. Trace what a route must do when the active entry changes. Mark the old listener and request that still refer to the previous view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Route Teardown and Reproducible Navigation Failures** — Demonstrate direct-load, Back/Forward or stale-request failure, dispose route-owned listeners and in-flight work, repair the cause and recheck that restricted data cannot flash on route changes."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1344",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Start a delayed search, go Back and release the old reply. Dispose route-owned work and repeat. Check the URL, heading and results through Forward and reload. Ensure old private rows never reappear.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Route Teardown and Reproducible Navigation Failures** — Demonstrate direct-load, Back/Forward or stale-request failure, dispose route-owned listeners and in-flight work, repair the cause and recheck that restricted data cannot flash on route changes."
+          },
+          "outcomeIds": [
+            "APP2-O9"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Browser Security, Storage and User-Identity Boundaries",
+      "coverage": "partial",
+      "gap": "Use fictional identities and inert data. The browser can hide stale rows. Only a trusted server can authorize a real request.",
+      "resources": [
+        {
+          "resource": "R1345",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Document contexts"
+            ]
+          },
+          "purpose": "Start here. Trace a public query string, a stored preference and a response label to their destinations. Separate plain text from URLs and styles. Use only inert sample data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Trust Model and Context-Sensitive DOM XSS** — Identify attacker-controlled URL, response and stored values, test a safe synthetic injection/unsafe HTML-sink counterexample, and explain why textContent is appropriate only for ordinary text (not executable script/style content or unchecked URL destinations)."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1282",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Display literal formatting characters inside a list item. Verify the text and child count. Separately reject a link to an unapproved destination. Explain why a readable label says nothing about its URL.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Trust Model and Context-Sensitive DOM XSS** — Identify attacker-controlled URL, response and stored values, test a safe synthetic injection/unsafe HTML-sink counterexample, and explain why textContent is appropriate only for ordinary text (not executable script/style content or unchecked URL destinations)."
+          },
+          "outcomeIds": [
+            "APP2-O2",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R898",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cross-origin network access"
+            ]
+          },
+          "purpose": "Start here. Read the categories of cross-origin access. Make separate columns for a request being sent, its response being readable and the requested action being permitted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Same-Origin, CORS, CSRF and Authorization** — Contrast browser read restrictions and cross-site request abilities with authoritative server access control, token/cookie protections and CSRF defenses; never treat a hidden button or CORS header as proof of authorization."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R952",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overview"
+            ]
+          },
+          "purpose": "See it work. Read the definition. Apply your own checklist to a fictional cookie-based reservation. Identify which decision must happen at the server and why hiding a button cannot enforce it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Same-Origin, CORS, CSRF and Authorization** — Contrast browser read restrictions and cross-site request abilities with authoritative server access control, token/cookie protections and CSRF defenses; never treat a hidden button or CORS header as proof of authorization."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Return a simulated 403 even when the local UI offers the action. Verify no success message or private data remains. Record that the fixture tests client recovery only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Same-Origin, CORS, CSRF and Authorization** — Contrast browser read restrictions and cross-site request abilities with authoritative server access control, token/cookie protections and CSRF defenses; never treat a hidden button or CORS header as proof of authorization."
+          },
+          "outcomeIds": [
+            "APP2-O7",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R947",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concepts and usage"
+            ]
+          },
+          "purpose": "Start here. Compare a variable, sessionStorage and localStorage. Use a harmless layout preference to check what survives reload and a newly opened independent tab.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Storage and Credential Lifetime** — Compare in-memory state, sessionStorage, localStorage and IndexedDB by retention and threat properties; avoid persisting secrets or private responses without an explicit justified policy, and understand XSS exposure."
+          },
+          "outcomeIds": [
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1346",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Key concepts and usage"
+            ]
+          },
+          "purpose": "See it work. Sketch when structured offline records might justify IndexedDB. Identify the extra deletion and expiry work. No database setup is needed for this comparison.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Storage and Credential Lifetime** — Compare in-memory state, sessionStorage, localStorage and IndexedDB by retention and threat properties; avoid persisting secrets or private responses without an explicit justified policy, and understand XSS exposure."
+          },
+          "outcomeIds": [
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1347",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Local Storage"
+            ]
+          },
+          "purpose": "Try it yourself. Inventory the practice app after sign-out. Verify that no credentials, private responses or personal queries remain in browser storage. Explain why the same origin can read a saved preference later.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Storage and Credential Lifetime** — Compare in-memory state, sessionStorage, localStorage and IndexedDB by retention and threat properties; avoid persisting secrets or private responses without an explicit justified policy, and understand XSS exposure."
+          },
+          "outcomeIds": [
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1348",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CSP overview"
+            ]
+          },
+          "purpose": "Start here. Read through the resource loading example. List the local scripts and connections your practice page actually needs. Decide which sources should be allowed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CSP as Defense in Depth** — Explain a restrictive Content Security Policy, safe script practices and why CSP does not substitute for correct output handling, runtime data validation or server authorization."
+          },
+          "outcomeIds": [
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1348",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inline JavaScript"
+            ]
+          },
+          "purpose": "Try it yourself. On a disposable page compare an external local module with an inline event handler under a policy allowing only same-origin scripts. Inspect the browser diagnostic. Retest text and data checks with the policy in place.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**CSP as Defense in Depth** — Explain a restrictive Content Security Policy, safe script practices and why CSP does not substitute for correct output handling, runtime data validation or server authorization."
+          },
+          "outcomeIds": [
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1349",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Update stale or sensitive data after bfcache restore"
+            ]
+          },
+          "purpose": "Start here. Trace the risk of restoring an old page after signing out. Mark which parts of the display should be cleared before another identity can see the view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sign-Out, Cache Separation and Negative Authorization Paths** — Test sign-out/forbidden flows and stale memory/storage/cache/rendered content under two synthetic identities; verify that cross-identity data is not exposed after transition."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        },
+        {
+          "resource": "R1350",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deleting data records"
+            ]
+          },
+          "purpose": "Try it yourself. Switch between two fictional users with a delayed reply still pending. Clear owned entries and old rows, invalidate the request and replay Back. Check for the first user's label in every subsequent view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Sign-Out, Cache Separation and Negative Authorization Paths** — Test sign-out/forbidden flows and stale memory/storage/cache/rendered content under two synthetic identities; verify that cross-identity data is not exposed after transition."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O10"
+          ],
+          "assessmentIds": [
+            "APP2-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Inclusive Dynamic Accessibility and User-Task Evaluation",
+      "coverage": "partial",
+      "gap": "Keep original values when formatting messages. Record what you saw separately from participant or screen reader feedback.",
+      "resources": [
+        {
+          "resource": "R1351",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "About This Pattern"
+            ]
+          },
+          "purpose": "Start here. Read the pattern through the keyboard behavior. Choose a disclosure for extra tool details. Compare a native details and summary pair with a custom button.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Semantics and Chosen Interactive Patterns** — Apply APP17's native semantic controls and inspect justified dialog/disclosure or composite behavior from WAI-ARIA APG; do not replace built-in interactions with ARIA role labels that lack keyboard functionality."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1351",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "WAI-ARIA Roles, States, and Properties"
+            ]
+          },
+          "purpose": "Try it yourself. If you use a button, keep aria-expanded synchronized with visibility. Exercise Enter, Space and pointer activation. Compare the announced or inspected state with the visible content and label your evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Native Semantics and Chosen Interactive Patterns** — Apply APP17's native semantic controls and inspect justified dialog/disclosure or composite behavior from WAI-ARIA APG; do not replace built-in interactions with ARIA role labels that lack keyboard functionality."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1296",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keyboard Interaction"
+            ]
+          },
+          "purpose": "Start here. Trace focus from the opener through a modal and back. Compare a disabled control with an inert background and an element that is hidden.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Keyboard Journey, Visibility and Focus Ownership** — Trace Enter/Space/Escape/tab behavior, focus order and restoration after modal/route changes, distinguishing hidden, inert and disabled elements; test WCAG 2.2 Focus Not Obscured (Minimum) where applicable."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R999",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Try it yourself. Tab in both directions with a sticky header present. Open and dismiss the dialog with Escape. Check whether any focused control is completely covered and verify the focus indicator remains easy to find.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Keyboard Journey, Visibility and Focus Ownership** — Trace Enter/Space/Escape/tab behavior, focus order and restoration after modal/route changes, distinguishing hidden, inert and disabled elements; test WCAG 2.2 Focus Not Obscured (Minimum) where applicable."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1352",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rule 2: Prefer Visible Text"
+            ]
+          },
+          "purpose": "Start here. Read the visible text rule. Find the control's name and its separate description in the browser accessibility tree. Add a field error and check what changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessible Names, Field Errors and Async Status** — Inspect real name/description/role/state relationships and appropriate status/live announcements for loading, validation and results; distinguish manual/automated indications from confirmed assistive-technology behavior."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1353",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. Put an empty status region in the document before starting a search. Update its text on completion. Leave focus with the user while ordinary progress changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessible Names, Field Errors and Async Status** — Inspect real name/description/role/state relationships and appropriate status/live announcements for loading, validation and results; distinguish manual/automated indications from confirmed assistive-technology behavior."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modification of status text"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect loading, validation and final counts after two quick submissions. Flag stale messages. Report an announcement only if you actually tested with assistive technology.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Accessible Names, Field Errors and Async Status** — Inspect real name/description/role/state relationships and appropriate status/live announcements for loading, validation and results; distinguish manual/automated indications from confirmed assistive-technology behavior."
+          },
+          "outcomeIds": [
+            "APP2-O5",
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Basic text reflow"
+            ]
+          },
+          "purpose": "Start here. At a width of 320 CSS pixels, open results, an error and a dialog. Find any ordinary text or action that requires horizontal scrolling. Identify any genuine two-dimensional exception.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reflow, Text Zoom and Dynamic State Stress** — Inspect interactive failure/success/dialog states near 320 CSS pixels for reflow (with genuine two-dimensional exceptions), and separately test 200% text resize/zoom, sticky focus obstruction and touch/keyboard operation; do not repeat APP17 introductory CSS instruction."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1004",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Try it yourself. Separately enlarge text to 200 percent. Check the retry action, long label, keyboard focus and sticky controls. Test touch where available and state exactly which input methods you exercised.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reflow, Text Zoom and Dynamic State Stress** — Inspect interactive failure/success/dialog states near 320 CSS pixels for reflow (with genuine two-dimensional exceptions), and separately test 200% text resize/zoom, sticky focus obstruction and touch/keyboard operation; do not repeat APP17 introductory CSS instruction."
+          },
+          "outcomeIds": [
+            "APP2-O11"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1354",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Figuring out the locale"
+            ]
+          },
+          "purpose": "Start here. Pick two supported locales and a documented fallback. Separate the chosen language from the fee currency and the time zone used for pickup dates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Locale choice and canonical values** — Use explicit locale preference and supported-locale fallback. Distinguish language, locale, currency and time zone; format numbers, currency amounts without changing currency codes, and dates with an explicit time-zone policy. Check that canonical typed values remain unchanged when display strings change, and explain why Intl formatting is not a general parser."
+          },
+          "outcomeIds": [
+            "APP2-O12",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1355",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using options"
+            ]
+          },
+          "purpose": "See it work. Format the same amount in NGN for two locales. Separators and symbols may change. The amount and currency stored in the record must stay fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Locale choice and canonical values** — Use explicit locale preference and supported-locale fallback. Distinguish language, locale, currency and time zone; format numbers, currency amounts without changing currency codes, and dates with an explicit time-zone policy. Check that canonical typed values remain unchanged when display strings change, and explain why Intl formatting is not a general parser."
+          },
+          "outcomeIds": [
+            "APP2-O12",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1356",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using options"
+            ]
+          },
+          "purpose": "Try it yourself. Format an instant near midnight with explicit UTC and Africa/Lagos time zones. Change locale, try an unsupported preference and verify the fallback. Compare the untouched timestamp and fee with their original values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Locale choice and canonical values** — Use explicit locale preference and supported-locale fallback. Distinguish language, locale, currency and time zone; format numbers, currency amounts without changing currency codes, and dates with an explicit time-zone policy. Check that canonical typed values remain unchanged when display strings change, and explain why Intl formatting is not a general parser."
+          },
+          "outcomeIds": [
+            "APP2-O12",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1354",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Plural rules"
+            ]
+          },
+          "purpose": "Start here. Read how a language groups counts. Write complete messages for the categories you support. The formatter chooses a category and your catalogue supplies the words.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Plural-aware messages** — Use a small local catalog of complete messages with plural-aware selection. Compare message variants for the same canonical value; check fallback and explain why Intl formatting is not a translator."
+          },
+          "outcomeIds": [
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1357",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Formatting text using the returned tag"
+            ]
+          },
+          "purpose": "Try it yourself. Test zero, one and two with a small local message catalogue. Remove a message to exercise the fallback. Compare categories across two locales and explain why appending a single letter fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Plural-aware messages** — Use a small local catalog of complete messages with plural-aware selection. Compare message variants for the same canonical value; check fallback and explain why Intl formatting is not a translator."
+          },
+          "outcomeIds": [
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1358",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Quick answer"
+            ]
+          },
+          "purpose": "Start here. Set the document language and identify fragments in a different language. Change language and direction explicitly. They need separate decisions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Language, direction and inclusive presentation** — Inspect HTML lang and dir, mixed-direction text isolation and logical layout, long labels and dynamic errors/status. Test keyboard/focus, input preservation and text reflow across locale changes, and retain reduced-motion/contrast preferences and understandable non-animated state changes."
+          },
+          "outcomeIds": [
+            "APP2-O11",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1359",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using bdi with LTR and RTL text"
+            ]
+          },
+          "purpose": "See it work. Place a mixed-direction tool name beside a quantity. Wrap the unknown name in a bidirectional isolate. Compare where the punctuation and count appear before and after.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Language, direction and inclusive presentation** — Inspect HTML lang and dir, mixed-direction text isolation and logical layout, long labels and dynamic errors/status. Test keyboard/focus, input preservation and text reflow across locale changes, and retain reduced-motion/contrast preferences and understandable non-animated state changes."
+          },
+          "outcomeIds": [
+            "APP2-O11",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1360",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using logical properties in CSS"
+            ]
+          },
+          "purpose": "Try it yourself. Switch direction with an unfinished draft, long error and visible status. Test logical spacing, focus order and narrow layout. Recheck contrast and reduced motion without clearing the field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Language, direction and inclusive presentation** — Inspect HTML lang and dir, mixed-direction text isolation and logical layout, long labels and dynamic errors/status. Test keyboard/focus, input preservation and text reflow across locale changes, and retain reduced-motion/contrast preferences and understandable non-animated state changes."
+          },
+          "outcomeIds": [
+            "APP2-O11",
+            "APP2-O15"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1008",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tools"
+            ]
+          },
+          "purpose": "Start here. Read what tools can and cannot determine. Choose relevant WCAG 2.2 checks for keyboard access, focus, errors and status changes. Name the exact view and action for each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A Scoped WCAG and Assistive-Technology Audit** — Select relevant WCAG 2.2 AA checks and WAI-ARIA patterns. Compare automated warnings, keyboard inspection and, where feasible, actual screen-reader observations. A useful observation log identifies the browser, operating system, assistive tool/version when used, task, expected and observed behavior, and any repair/recheck. Where actual assistive use is unavailable, describe the equivalent inspection and its limits; do not label it screen-reader testing or infer site-wide conformance."
+          },
+          "outcomeIds": [
+            "APP2-O11",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R195",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Combine User Evaluation with Standards"
+            ]
+          },
+          "purpose": "Try it yourself. Compare automated findings with the keyboard trace. Log browser, operating system and any assistive technology actually used. Keep untested announcements and participant needs explicitly open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**A Scoped WCAG and Assistive-Technology Audit** — Select relevant WCAG 2.2 AA checks and WAI-ARIA patterns. Compare automated warnings, keyboard inspection and, where feasible, actual screen-reader observations. A useful observation log identifies the browser, operating system, assistive tool/version when used, task, expected and observed behavior, and any repair/recheck. Where actual assistive use is unavailable, describe the equivalent inspection and its limits; do not label it screen-reader testing or infer site-wide conformance."
+          },
+          "outcomeIds": [
+            "APP2-O11",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1279",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using dummy data"
+            ]
+          },
+          "purpose": "Start here. Use a fictional borrower and the same search task as in module 1. Write an objective success condition and a limit on hints. Label the walkthrough with its real source.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Repeatable Usability Task, Guidance and Provenance** — Use a supplied synthetic scenario, a consenting participant or a clearly labeled reviewer walkthrough to evaluate the same defined task and failure recovery. For example, compare a confusing validation message and its repair under keyboard input or a relevant constrained-device or low-connectivity scenario. Record actual observed behavior separately from predicted user comprehension; a synthetic persona is not a participant. Improve one message or transition and limit claims to the evidence collected."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        },
+        {
+          "resource": "R1361",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Be specific"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a vague rejection with a message naming the permitted quantity. Repeat the task by keyboard and record recovery steps. Separate your judgment from any feedback provided with consent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Repeatable Usability Task, Guidance and Provenance** — Use a supplied synthetic scenario, a consenting participant or a clearly labeled reviewer walkthrough to evaluate the same defined task and failure recovery. For example, compare a confusing validation message and its repair under keyboard input or a relevant constrained-device or low-connectivity scenario. Record actual observed behavior separately from predicted user comprehension; a synthetic persona is not a participant. Improve one message or transition and limit claims to the evidence collected."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O12"
+          ],
+          "assessmentIds": [
+            "APP2-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Measured Interaction, Regression Testing and Independent Defense",
+      "coverage": "partial",
+      "gap": "Repeat the same task before and after each change. Use your own application for the final change and defense.",
+      "resources": [
+        {
+          "resource": "R1362",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose slow interactions in the lab"
+            ]
+          },
+          "purpose": "Start here. Choose one slow interaction on your own page. Fix the data size and record the browser, device, cache condition and any throttling. Keep synthetic observations separate from field measurements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reproducible Browser Performance Conditions** — Choose a user-visible slow interaction/load and record browser, device, throttle, warm/cold cache and bounded fixture size; inspect relevant long tasks, layout shifts or load/interaction observations without inventing a universal performance threshold."
+          },
+          "outcomeIds": [
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring duration between markers"
+            ]
+          },
+          "purpose": "Try it yourself. Mark the start and end of the work you control. Repeat after a warmup and record the spread. Identify browser work after the end mark that this timing leaves out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reproducible Browser Performance Conditions** — Choose a user-visible slow interaction/load and record browser, device, throttle, warm/cold cache and bounded fixture size; inspect relevant long tasks, layout shifts or load/interaction observations without inventing a universal performance threshold."
+          },
+          "outcomeIds": [
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1305",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "View main thread activity"
+            ]
+          },
+          "purpose": "Start here. Record one interaction. Follow its handler on the main thread. Check the work that repeats and locate the exact call responsible before changing the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Root-Cause Trace and Bounded Correction** — Use actual DevTools/Performance observation to attribute a DOM update, layout read/write, retained handler or oversized response bottleneck, make a narrow correction and report repeated before/after measurements and variance."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1304",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid layout thrashing"
+            ]
+          },
+          "purpose": "See it work. A loop that reads a width after every style change can force repeated layout. When the needed width is constant, read it once before writing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Root-Cause Trace and Bounded Correction** — Use actual DevTools/Performance observation to attribute a DOM update, layout read/write, retained handler or oversized response bottleneck, make a narrow correction and report repeated before/after measurements and variance."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1364",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring duration between named markers"
+            ]
+          },
+          "purpose": "Try it yourself. Change only the suspected cause. Repeat the same trace and measurements with the same fixture. Report the range and any extra work with no claim that every device will improve.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Root-Cause Trace and Bounded Correction** — Use actual DevTools/Performance observation to attribute a DOM update, layout read/write, retained handler or oversized response bottleneck, make a narrow correction and report repeated before/after measurements and variance."
+          },
+          "outcomeIds": [
+            "APP2-O4",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1365",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Start here. Revisit the optimized list while editing the search field. Trace the visible focus indicator, selection and status through a late reply.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Correctness and Accessibility after Optimization** — Verify that measured improvements do not lose user input, violate async authority, remove focus visibility, break reduced-motion behavior or create confusing status announcements."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1006",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toning down the animation scaling"
+            ]
+          },
+          "purpose": "Try it yourself. Enable reduced motion and recheck the same flow. Verify the final result, keyboard path and error recovery still work. Reject a faster version that drops the last action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Correctness and Accessibility after Optimization** — Verify that measured improvements do not lose user input, violate async authority, remove focus visibility, break reduced-motion behavior or create confusing status announcements."
+          },
+          "outcomeIds": [
+            "APP2-O3",
+            "APP2-O11",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1366",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Guiding Principles"
+            ]
+          },
+          "purpose": "Start here. Read the testing principles for user-visible behavior. Write a pure transition test and a controlled response test. List what still requires a real page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic State, Transport and Real Browser Tests** — Combine pure state transition tests and controlled HTTP responses with at least one real local-browser DOM/keyboard/history integration observation; do not claim a stub alone proves all browser host behavior."
+          },
+          "outcomeIds": [
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1337",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Complete History API example"
+            ]
+          },
+          "purpose": "Try it yourself. Serve the compiled page on loopback. Submit with Enter and use Back and Forward. Check the address, visible content and focus. Compare those findings with the two isolated tests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic State, Transport and Real Browser Tests** — Combine pure state transition tests and controlled HTTP responses with at least one real local-browser DOM/keyboard/history integration observation; do not claim a stub alone proves all browser host behavior."
+          },
+          "outcomeIds": [
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1366",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Guiding Principles"
+            ]
+          },
+          "purpose": "Start here. Give each regression one initial state, a triggering action and an expected observation. Start with invalid input, a missing body, a failed request and a forbidden result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative-Path and Lifetime Regression Matrix** — Inspect invalid forms, HTTP error/204, malformed body, aborted/late response, forbidden identity, Back/Forward restoration, unsafe text and remount cleanup, linking already accepted evidence instead of redoing every full assessment."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R1367",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Discover detached DOM tree memory leaks with Heap Snapshots"
+            ]
+          },
+          "purpose": "Try it yourself. Add stale replies, inert markup, history changes and repeated remounts. Compare callback counts before looking for retained nodes. Link prior passing evidence where the code and conditions are unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative-Path and Lifetime Regression Matrix** — Inspect invalid forms, HTTP error/204, malformed body, aborted/late response, forbidden identity, Back/Forward restoration, unsafe text and remount cleanup, linking already accepted evidence instead of redoing every full assessment."
+          },
+          "outcomeIds": [
+            "APP2-O8",
+            "APP2-O13"
+          ],
+          "assessmentIds": [
+            "APP2-AS5"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Choose one complete task. Trace the same acceptance criteria through the semantic form, typed state, local response, navigation and recovery. Identify where evidence from earlier work still applies.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Cumulative Framework-Neutral User Flow** — Integrate the same semantic APP17 source and APP19-typed components, validation, route, local data adapter, accessible form, measured interaction and secure identity handling into **one** coherent browser app from APP2-AS1–AS3, APP2-AS7 and APP2-AS5."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O14"
+          ],
+          "assessmentIds": [
+            "APP2-AS6"
+          ]
+        },
+        {
+          "resource": "R1279",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design the tasks"
+            ]
+          },
+          "purpose": "Try it yourself. Run the task from a fresh page with the keyboard and one controlled failure. Repeat after a locale or identity change. Record the build, observed behavior, remaining limitation and evidence for the slowest step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Cumulative Framework-Neutral User Flow** — Integrate the same semantic APP17 source and APP19-typed components, validation, route, local data adapter, accessible form, measured interaction and secure identity handling into **one** coherent browser app from APP2-AS1–AS3, APP2-AS7 and APP2-AS5."
+          },
+          "outcomeIds": [
+            "APP2-O1",
+            "APP2-O14"
+          ],
+          "assessmentIds": [
+            "APP2-AS6"
+          ]
+        }
+      ]
+    }
+  ]
+}

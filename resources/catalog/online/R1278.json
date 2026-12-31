@@ -1,0 +1,15 @@
+{
+  "id": "R1278",
+  "kind": "documentation",
+  "title": "GOV.UK, Getting informed consent for user research",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research",
+    "notes": "Use the free guidance with a fictional task. No participant recruitment or personal data is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What informed consent is” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

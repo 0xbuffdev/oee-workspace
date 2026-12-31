@@ -1,0 +1,15 @@
+{
+  "id": "R1302",
+  "kind": "article",
+  "title": "web.dev, Optimize long tasks",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/optimize-long-tasks",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What is the main thread?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1350",
+  "kind": "documentation",
+  "title": "MDN, Using the Web Storage API",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Deleting data records” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

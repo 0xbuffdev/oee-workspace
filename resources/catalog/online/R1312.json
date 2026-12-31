@@ -1,0 +1,15 @@
+{
+  "id": "R1312",
+  "kind": "documentation",
+  "title": "MDN, HTMLInputElement: setCustomValidity() method",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

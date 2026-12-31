@@ -1,0 +1,15 @@
+{
+  "id": "R1342",
+  "kind": "documentation",
+  "title": "W3C, Understanding SC 2.4.3 Focus Order (Level A)",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Intent” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

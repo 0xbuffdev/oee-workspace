@@ -1,0 +1,15 @@
+{
+  "id": "R1299",
+  "kind": "book",
+  "title": "The Modern JavaScript Tutorial, Dispatching custom events",
+  "access": {
+    "mode": "free",
+    "url": "https://javascript.info/dispatch-events",
+    "notes": "Read the free online explanation. Recreate the small interaction locally and skip comment threads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Custom events” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

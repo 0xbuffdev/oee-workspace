@@ -1,0 +1,15 @@
+{
+  "id": "R1361",
+  "kind": "documentation",
+  "title": "GOV.UK, Error message",
+  "access": {
+    "mode": "free",
+    "url": "https://design-system.service.gov.uk/components/error-message/",
+    "notes": "Use the free guidance with a fictional task. No participant recruitment or personal data is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Be specific” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

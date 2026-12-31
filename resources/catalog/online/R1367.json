@@ -1,0 +1,15 @@
+{
+  "id": "R1367",
+  "kind": "documentation",
+  "title": "Chrome DevTools, Fix memory problems",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/memory-problems",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Discover detached DOM tree memory leaks with Heap Snapshots” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

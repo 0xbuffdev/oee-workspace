@@ -1,0 +1,15 @@
+{
+  "id": "R1288",
+  "kind": "documentation",
+  "title": "W3C, User Notification",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+    "notes": "Use the guidance on your own page. Record which browser and input methods you actually checked."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Overall feedback” and “Listing errors” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

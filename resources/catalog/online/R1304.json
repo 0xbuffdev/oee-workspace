@@ -1,0 +1,15 @@
+{
+  "id": "R1304",
+  "kind": "article",
+  "title": "web.dev, Avoid large, complex layouts and layout thrashing",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing",
+    "notes": "Use a local page and built-in developer tools. Skip field data collection and online services."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Avoid forced synchronous layouts” and “Avoid layout thrashing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

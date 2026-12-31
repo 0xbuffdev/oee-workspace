@@ -1,0 +1,15 @@
+{
+  "id": "R1354",
+  "kind": "documentation",
+  "title": "MDN, Internationalization",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Internationalization",
+    "notes": "Read the named section. Use synthetic values on a local page. Replace remote requests with local fixtures."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Figuring out the locale” and “Plural rules” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
