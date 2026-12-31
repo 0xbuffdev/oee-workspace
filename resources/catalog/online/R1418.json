@@ -1,0 +1,15 @@
+{
+  "id": "R1418",
+  "kind": "documentation",
+  "title": "React, createRoot",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react-dom/client/createRoot",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rendering an app fully built with React”, “I’m getting an error: “Target container is not a DOM element””, “I’ve created a root, but nothing is displayed” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1452",
+  "kind": "documentation",
+  "title": "React, createPortal",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react-dom/createPortal",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rendering to a different part of the DOM”, “Rendering a modal dialog with a portal” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

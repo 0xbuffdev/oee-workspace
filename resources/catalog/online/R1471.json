@@ -1,0 +1,15 @@
+{
+  "id": "R1471",
+  "kind": "documentation",
+  "title": "React Router, URL Values",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/start/declarative/url-values",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “URL Search Params” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1432",
+  "kind": "documentation",
+  "title": "React, Rendering Lists",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/rendering-lists",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Keeping list items in order with key”, “Rules of keys” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

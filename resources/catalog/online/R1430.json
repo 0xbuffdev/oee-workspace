@@ -1,0 +1,15 @@
+{
+  "id": "R1430",
+  "kind": "documentation",
+  "title": "React, Keeping Components Pure",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/keeping-components-pure",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Side Effects: (un)intended consequences”, “Detecting impure calculations with StrictMode” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

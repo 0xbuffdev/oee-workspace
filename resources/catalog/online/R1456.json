@@ -1,0 +1,15 @@
+{
+  "id": "R1456",
+  "kind": "documentation",
+  "title": "React, Extracting State Logic into a Reducer",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Step 1: Move from setting state to dispatching actions”, “Comparing useState and useReducer” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

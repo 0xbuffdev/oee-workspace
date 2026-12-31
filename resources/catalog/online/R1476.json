@@ -1,0 +1,15 @@
+{
+  "id": "R1476",
+  "kind": "documentation",
+  "title": "React, useTransition",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useTransition",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Displaying an error to users with an error boundary”, “Updating an input in a Transition doesn’t work” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

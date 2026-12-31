@@ -1,0 +1,15 @@
+{
+  "id": "R1423",
+  "kind": "documentation",
+  "title": "React, JavaScript in JSX with Curly Braces",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/javascript-in-jsx-with-curly-braces",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using curly braces: A window into the JavaScript world” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

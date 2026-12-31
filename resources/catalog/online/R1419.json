@@ -1,0 +1,15 @@
+{
+  "id": "R1419",
+  "kind": "article",
+  "title": "web.dev, Rendering on the web",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/rendering-on-the-web",
+    "notes": "Use the named section with a disposable local example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Server-side rendering”, “Static rendering” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

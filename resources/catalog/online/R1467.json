@@ -1,0 +1,15 @@
+{
+  "id": "R1467",
+  "kind": "documentation",
+  "title": "React, useOptimistic",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useOptimistic",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How optimistic state works”, “Optimistic delete with error recovery” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

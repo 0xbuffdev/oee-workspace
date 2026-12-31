@@ -1,0 +1,15 @@
+{
+  "id": "R1480",
+  "kind": "documentation",
+  "title": "React, useDeferredValue",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useDeferredValue",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Deferring re-rendering for a part of the UI” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1453",
+  "kind": "documentation",
+  "title": "React, Reusing Logic with Custom Hooks",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/reusing-logic-with-custom-hooks",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Custom Hooks let you share stateful logic, not state itself”, “Keep your custom Hooks focused on concrete high-level use cases” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

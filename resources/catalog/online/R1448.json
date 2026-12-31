@@ -1,0 +1,15 @@
+{
+  "id": "R1448",
+  "kind": "documentation",
+  "title": "React, Lifecycle of Reactive Effects",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/lifecycle-of-reactive-effects",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How React re-synchronizes your Effect” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

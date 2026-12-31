@@ -1,0 +1,15 @@
+{
+  "id": "R1451",
+  "kind": "documentation",
+  "title": "React, useEffect",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/useEffect",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Controlling a non-React widget”, “Wrapping Effects in custom Hooks”, “Fetching data with Effects” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

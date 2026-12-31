@@ -1,0 +1,15 @@
+{
+  "id": "R1485",
+  "kind": "documentation",
+  "title": "React, React Compiler installation",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/react-compiler/installation",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Check Build Output” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

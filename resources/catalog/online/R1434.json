@@ -1,0 +1,15 @@
+{
+  "id": "R1434",
+  "kind": "documentation",
+  "title": "React, Strict Mode",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/StrictMode",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Fixing bugs found by double rendering in development”, “Fixing bugs found by re-running Effects in development” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

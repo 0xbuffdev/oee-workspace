@@ -1,0 +1,15 @@
+{
+  "id": "R1484",
+  "kind": "documentation",
+  "title": "React, memo",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/react/memo",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Skipping re-rendering when props are unchanged”, “Specifying a custom comparison function” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1429",
+  "kind": "documentation",
+  "title": "MDN, URL: URL() constructor",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL",
+    "notes": "Use the named section with a disposable local example."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Usage with base URLs”, “Error cases” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1413",
+  "kind": "documentation",
+  "title": "React, Reacting to Input with State",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/reacting-to-input-with-state",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How declarative UI compares to imperative”, “Step 1: Identify your component’s different visual states”, “Step 5: Connect the event handlers to set state” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

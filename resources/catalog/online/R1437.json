@@ -1,0 +1,15 @@
+{
+  "id": "R1437",
+  "kind": "documentation",
+  "title": "React, Updating Arrays in State",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/updating-arrays-in-state",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Replacing items in an array” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1474",
+  "kind": "documentation",
+  "title": "React Router, Single Page App (SPA)",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/how-to/spa",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “4. Direct all URLs to index.html” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

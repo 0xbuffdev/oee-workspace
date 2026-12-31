@@ -6,7 +6,7 @@ Browse the [books](catalog/books/) and [online resources](catalog/online/) direc
 
 ## Find a reading in Workspace
 
-Open APP1, APP17, APP18, APP19, APP4, APP2, APP21 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
+Open APP1, APP17, APP18, APP19, APP4, APP2, APP21, APP20 or any Foundations or Systems Engineering course. Choose **Preview draft readings** under **Course resources**. The list shows how many readings each module has. The source list below it shows each book or website once. Open a module to find the exact section and a short exercise or question for each lesson that has a reading.
 
 For example, open **SEF1**, then **Module 1** in the preview. Lesson 1.1 asks you to turn four low and high signals into digits and check your prediction. If you are already studying 1.1, choose **Preview draft readings for this lesson** under **Optional study resources**.
 
@@ -32,7 +32,9 @@ In [APP17, HTML & CSS Engineering](editorial/APP17-2026.12.1-REVIEW.md), write y
 
 [APP2, Browser & Frontend Engineering](editorial/APP2-2026.12.1-REVIEW.md) brings APP17 and APP19 together. In lesson 8.2, finish two searches in reverse order and check which result stays on screen. Use a local browser and compiled TypeScript.
 
-[APP21, Node.js & Backend Foundations](editorial/APP21-2026.12.1-REVIEW.md) follows APP18. In lesson 5.3, split a euro sign across two chunks and watch what happens when you decode each half separately. The examples use Node 24 built-ins and a local service on 127.0.0.1. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
+[APP21, Node.js & Backend Foundations](editorial/APP21-2026.12.1-REVIEW.md) follows APP18. In lesson 5.3, split a euro sign across two chunks and watch what happens when you decode each half separately. The examples use Node 24 built-ins and a local service on 127.0.0.1.
+
+[APP20, React Application Engineering](editorial/APP20-2026.12.1-REVIEW.md) follows APP2. Type a note next to Fern and reverse the rows in lesson 3.3. If the note moves to Oak, check which key the row uses. The same local project lets you finish two requests in reverse order and compare three ways to deliver a page. Track independent reviews in [issue #102](https://github.com/0xbuffdev/oee-workspace/issues/102).
 
 The [Systems Engineering index](editorial/SYS-2026.12.1.md) follows prerequisite order. Start with [SYS1](editorial/SYS1-2026.12.1-REVIEW.md) and continue with [SYS2](editorial/SYS2-2026.12.1-REVIEW.md), then [SYS10](editorial/SYS10-2026.12.1-REVIEW.md), [SYS3](editorial/SYS3-2026.12.1-REVIEW.md), [SYS4](editorial/SYS4-2026.12.1-REVIEW.md), [SYS5](editorial/SYS5-2026.12.1-REVIEW.md), [SYS6](editorial/SYS6-2026.12.1-REVIEW.md), [SYS7](editorial/SYS7-2026.12.1-REVIEW.md) and [SYS8](editorial/SYS8-2026.12.1-REVIEW.md). The [SYS9 capstone](editorial/SYS9-2026.12.1-REVIEW.md) comes last. Record independent decisions in [issue #91](https://github.com/0xbuffdev/oee-workspace/issues/91).
 

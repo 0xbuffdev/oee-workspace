@@ -1,0 +1,15 @@
+{
+  "id": "R1461",
+  "kind": "documentation",
+  "title": "React, Updating Objects in State",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/updating-objects-in-state",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Updating a nested object” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

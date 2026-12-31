@@ -1,0 +1,15 @@
+{
+  "id": "R1473",
+  "kind": "documentation",
+  "title": "React Router, Accessibility",
+  "access": {
+    "mode": "free",
+    "url": "https://reactrouter.com/how-to/accessibility",
+    "notes": "Read the example in its stated router mode. No package installation is needed to trace it."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Routing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

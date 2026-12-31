@@ -1,0 +1,15 @@
+{
+  "id": "R1439",
+  "kind": "documentation",
+  "title": "React, Sharing State Between Components",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/sharing-state-between-components",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A single source of truth for each state”, “Lifting state up by example” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

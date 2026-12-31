@@ -1,0 +1,15 @@
+{
+  "id": "R1469",
+  "kind": "documentation",
+  "title": "Testing Library, React Testing Library example",
+  "access": {
+    "mode": "free",
+    "url": "https://testing-library.com/docs/react-testing-library/example-intro/",
+    "notes": "Read the test as a worked example. Run your own checks locally with synthetic inputs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Mock”, “Quickstart”, “Assert” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

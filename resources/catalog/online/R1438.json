@@ -1,0 +1,15 @@
+{
+  "id": "R1438",
+  "kind": "documentation",
+  "title": "React, You Might Not Need an Effect",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/you-might-not-need-an-effect",
+    "notes": "Use the named passage and local synthetic data. Check the installed React version before trying an API. The online editor is optional."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Updating state based on props or state”, “Sharing logic between event handlers” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
