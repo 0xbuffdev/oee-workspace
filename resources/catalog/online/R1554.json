@@ -1,0 +1,15 @@
+{
+  "id": "R1554",
+  "kind": "article",
+  "title": "Martin Fowler, Eradicating Non-Determinism in Tests",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/nonDeterminism.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Lack of Isolation”, “Asynchronous Behavior”, “Resource Leaks” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1553",
+  "kind": "documentation",
+  "title": "Stryker, Mutant states and metrics",
+  "access": {
+    "mode": "free",
+    "url": "https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Mutant states” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

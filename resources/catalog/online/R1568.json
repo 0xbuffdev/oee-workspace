@@ -1,0 +1,15 @@
+{
+  "id": "R1568",
+  "kind": "documentation",
+  "title": "GitHub Docs, Dependabot alerts",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Understanding alerts”, “Limitations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

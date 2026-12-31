@@ -1,0 +1,15 @@
+{
+  "id": "R1562",
+  "kind": "documentation",
+  "title": "GitHub Docs, Using secrets in GitHub Actions",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using secrets in a workflow” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1560",
+  "kind": "documentation",
+  "title": "GitHub Docs, Dependency caching reference",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Restrictions for accessing a cache” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

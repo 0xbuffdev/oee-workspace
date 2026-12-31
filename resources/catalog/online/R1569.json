@@ -1,0 +1,15 @@
+{
+  "id": "R1569",
+  "kind": "documentation",
+  "title": "SLSA v1.2, Source: Requirements for producing source",
+  "access": {
+    "mode": "free",
+    "url": "https://slsa.dev/spec/v1.2/source-requirements",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Level 2: History & Provenance” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

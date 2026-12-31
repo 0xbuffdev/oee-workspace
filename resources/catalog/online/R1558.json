@@ -1,0 +1,15 @@
+{
+  "id": "R1558",
+  "kind": "documentation",
+  "title": "GitHub Docs, Events that trigger workflows",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “pull_request”, “Workflows in forked repositories” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

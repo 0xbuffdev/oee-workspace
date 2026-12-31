@@ -1,0 +1,15 @@
+{
+  "id": "R1561",
+  "kind": "documentation",
+  "title": "GitHub Docs, Deployments and environments",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Deployment protection rules” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1548",
+  "kind": "documentation",
+  "title": "fast-check, What is Property-Based Testing?",
+  "access": {
+    "mode": "free",
+    "url": "https://fast-check.dev/docs/introduction/what-is-property-based-testing/",
+    "notes": "Read the example and try the idea in a local Node fixture. No online editor or extra package is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples versus properties”, “Counterexample shrinking” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

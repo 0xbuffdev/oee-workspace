@@ -1,0 +1,15 @@
+{
+  "id": "R1571",
+  "kind": "documentation",
+  "title": "Grafana k6, Open and closed models",
+  "access": {
+    "mode": "free",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+    "notes": "Read the model only. Use paper or your own loopback fixture with a small preset limit. Skip remote example targets."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Open and closed models”, “Drawbacks of using the closed model” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

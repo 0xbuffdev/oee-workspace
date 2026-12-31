@@ -1,0 +1,3950 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "745136c44bc3f0660cb5754363e8c19ba4f3f5ebb5ff3053997bb6551d28fb31",
+    "specification": "v0.2.0",
+    "course": "APP6",
+    "path": "curriculum/APP/APP6.md"
+  },
+  "notes": "Optional APP6 readings for #102. Build on APP5 with synthetic observations and a disposable local application. Use the course alone for 12.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Quality Risk, Historical Context and Evidence Priorities",
+      "coverage": "partial",
+      "gap": "Use the APP5 product to define harm before choosing tests. Label the assumptions behind each priority.",
+      "resources": [
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Do You and Your Users Care About?"
+            ]
+          },
+          "purpose": "Start here. Start with the person waiting for a receipt after booking a seat in APP5. What would they call a successful result?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Quality as Observable User and System Behavior** — Situate modern test automation and quality assurance historically through a concrete APP5 user journey; compare correctness, maintainability, confidentiality, accessibility, throughput and trustworthy change evidence rather than green-check counts."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Begin automated task"
+            ]
+          },
+          "purpose": "See it work. A service accepts the request at noon. A minute later the receipt is still queued. A check of the first response alone would count this as a success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Quality as Observable User and System Behavior** — Situate modern test automation and quality assurance historically through a concrete APP5 user journey; compare correctness, maintainability, confidentiality, accessibility, throughput and trustworthy change evidence rather than green-check counts."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symptoms Versus Causes"
+            ]
+          },
+          "purpose": "Try it yourself. Write two observations for that minute, one from the browser and one from the service. Mark the earliest point at which you could confirm delivery to the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Quality as Observable User and System Behavior** — Situate modern test automation and quality assurance historically through a concrete APP5 user journey; compare correctness, maintainability, confidentiality, accessibility, throughput and trustworthy change evidence rather than green-check counts."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Start here. Take the four questions through Ada’s reservation at Fern. Identify who owns each decision from the button to the stored receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Inspect the Existing APP5 Risk Surface** — Select a bounded prior React/Fastify/PostgreSQL service, identify sensitive tenant/data/cache/job conditions, actual user consequences and uncertainties; do not rebuild its feature implementation."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Switch to Ben at Oak while a result is pending. Check what the page shows and what a new request can read. Record where a stale result could cross groups.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Inspect the Existing APP5 Risk Surface** — Select a bounded prior React/Fastify/PostgreSQL service, identify sensitive tenant/data/cache/job conditions, actual user consequences and uncertainties; do not rebuild its feature implementation."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triage"
+            ]
+          },
+          "purpose": "Start here. Read how impact changes the order of investigation. Compare a missing label with exposing a private receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prioritize Failure Modes and Trade-Offs** — Compare an observed privacy exposure, integrity loss, slow interaction and maintenance hazard by severity, detectability and incomplete frequency evidence; justify why the next engineering effort matters."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing Targets"
+            ]
+          },
+          "purpose": "Try it yourself. Rank a delayed receipt, a duplicate reservation and a wrong owner by harm and likely frequency. Name an assumption that could change your first choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Prioritize Failure Modes and Trade-Offs** — Compare an observed privacy exposure, integrity loss, slow interaction and maintenance hazard by severity, detectability and incomplete frequency evidence; justify why the next engineering effort matters."
+          },
+          "outcomeIds": [
+            "APP6-O1"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Start here. Compare a check from outside the application with one inside it. An oracle is the independent evidence you use to decide whether a result is right.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Acceptance, Oracles and Verification Limits** — Define normal, forbidden, conflict, expired, duplicate, failed and recovery cases with independently checkable expected facts at the relevant UI/HTTP/DB/job boundary."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "See it work. The page reports a lost reply. A second database connection sees the committed reservation. That confirms the write but leaves the browser’s recovery untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Acceptance, Oracles and Verification Limits** — Define normal, forbidden, conflict, expired, duplicate, failed and recovery cases with independently checkable expected facts at the relevant UI/HTTP/DB/job boundary."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Predict a successful claim and a denied one before running them locally. Compare expected text, HTTP status and stored owner. List what each observation leaves uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Acceptance, Oracles and Verification Limits** — Define normal, forbidden, conflict, expired, duplicate, failed and recovery cases with independently checkable expected facts at the relevant UI/HTTP/DB/job boundary."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1547",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Coverage"
+            ]
+          },
+          "purpose": "Start here. Read the opening argument about finding untested code. Consider a line that runs without anyone checking its result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Risk-to-Test-to-Decision Map** — Assign high-value risks to specific test/telemetry/quality gates with expected failures, evidence limits and review ownership; avoid a fixed count/coverage percentage as a quality objective."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Map each of your two highest risks to one check, an expected failure, a decision to pause or continue and the person who should review it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Risk-to-Test-to-Decision Map** — Assign high-value risks to specific test/telemetry/quality gates with expected failures, evidence limits and review ownership; avoid a fixed count/coverage percentage as a quality objective."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Layered Tests and Independent System Oracles",
+      "coverage": "partial",
+      "gap": "Compare independent expectations with real browser, HTTP and SQL observations.",
+      "resources": [
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Test Pyramid"
+            ]
+          },
+          "purpose": "Start here. Compare the speed and scope of the layers. Ask which one first observes the defect you care about.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Test Level by Failure Detection Cost** — Compare pure-domain, React component, Fastify contract, real Postgres, browser and external-failure tests by defect detected, feedback speed and what each cannot establish, without a universal pyramid quota."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R824",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of Software Testing"
+            ]
+          },
+          "purpose": "Try it yourself. Assign a wrong deadline comparison, a failed SQL write and a missing browser message to checks. Explain why a cheaper check would miss the last two.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Test Level by Failure Detection Cost** — Compare pure-domain, React component, Fastify contract, real Postgres, browser and external-failure tests by defect detected, feedback speed and what each cannot establish, without a universal pyramid quota."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Unit tests"
+            ]
+          },
+          "purpose": "Start here. Isolate the rule for a ready receipt. Give the function fixed input and keep time and network calls outside it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain and Component Behavior** — Test genuine invariants and user-visible React state transitions under abnormal values without coupling to implementation-specific render counts or brittle snapshots."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual(actual, expected[, message])"
+            ]
+          },
+          "purpose": "See it work. A 500 ms limit includes 500. For inputs 499, 500 and 501 the expected answers are true, true and false. Changing a single comparison can lose the middle case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain and Component Behavior** — Test genuine invariants and user-visible React state transitions under abnormal values without coupling to implementation-specific render counts or brittle snapshots."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "UI Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Test the rule first. Then render a queued receipt and a ready one. Check the words and available controls without inspecting component state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure Domain and Component Behavior** — Test genuine invariants and user-visible React state transitions under abnormal values without coupling to implementation-specific render counts or brittle snapshots."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benefits of using fastify.inject()"
+            ]
+          },
+          "purpose": "Start here. Identify which Fastify steps run during injection. Find the network boundary the test leaves out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Fastify and PostgreSQL Integration** — Use actual HTTP serialization/auth hooks plus disposable PostgreSQL constraints, rollback and two-tenant data as needed; explain exactly why a mock repository cannot demonstrate a DB invariant."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Database Integration"
+            ]
+          },
+          "purpose": "Try it yourself. Start the APP5 service with a disposable database. Force a local job insert to fail and compare the response with a second connection’s row count. Expect both writes to roll back.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Fastify and PostgreSQL Integration** — Use actual HTTP serialization/auth hooks plus disposable PostgreSQL constraints, rollback and two-tenant data as needed; explain exactly why a mock repository cannot demonstrate a DB invariant."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1536",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Testing Process (HTTP)"
+            ]
+          },
+          "purpose": "Start here. Follow a consumer expectation to the provider check. Write expected fields independently of the server schema.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent API Consumer and Real Browser Journey** — Compare a separately authored old/new client with the published API contract and verify browser navigation, focus, session expiry and background status via the real local host."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "User Interface End-to-End Test"
+            ]
+          },
+          "purpose": "Try it yourself. Request the same local status through an independent HTTP client and a browser. Remove one required field in a fixture and identify the first mismatch each check catches.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Independent API Consumer and Real Browser Journey** — Compare a separately authored old/new client with the published API contract and verify browser navigation, focus, session expiry and background status via the real local host."
+          },
+          "outcomeIds": [
+            "APP6-O2"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples versus properties"
+            ]
+          },
+          "purpose": "Start here. Compare a few hand-picked values with a rule that should hold across many inputs. Identify one assumption about receipt time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative Cases, Boundary Fixtures and Coverage Blind Spots** — Select representative denied, conflict, malformed and duplicate cases; interpret scenario matrices and code/branch coverage as limited diagnostics, never a substitute for inspected behavior."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Try it yourself. Add a late result, an absent time and a different owner. Predict each outcome before measuring coverage. Identify an executed line where an incorrect answer could still pass.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Negative Cases, Boundary Fixtures and Coverage Blind Spots** — Select representative denied, conflict, malformed and duplicate cases; interpret scenario matrices and code/branch coverage as limited diagnostics, never a substitute for inspected behavior."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Avoid Test Duplication"
+            ]
+          },
+          "purpose": "Start here. Find when two checks repeat the same claim. Keep a distinct reason for each expensive test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Choose the Smallest Credible Test Portfolio** — Demonstrate one defect caught cheaply at a lower layer and one that only real system integration reveals; retain enough browser/DB testing for independent truth without duplicating every scenario across layers."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Break the time comparison and separately break response serialization in a scratch copy. Record which check first fails and how long it takes. Remove only a demonstrated duplicate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Choose the Smallest Credible Test Portfolio** — Demonstrate one defect caught cheaply at a lower layer and one that only real system integration reveals; retain enough browser/DB testing for independent truth without duplicating every scenario across layers."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Properties, Generated Counterexamples and Mutation Adequacy",
+      "coverage": "partial",
+      "gap": "Keep the seed and a small failing input. A passing sample cannot establish that every input works.",
+      "resources": [
+        {
+          "resource": "R1549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Walk through the test"
+            ]
+          },
+          "purpose": "Start here. Read how the example separates generated inputs from the rule. Translate the idea into small groups of receipt times without installing a library.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Representative Examples and Equivalence Partitions** — Derive normal, missing, malformed, boundary and unauthorized cases from an actual service invariant instead of arbitrary random data."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples versus properties"
+            ]
+          },
+          "purpose": "See it work. Late values such as 650 and 900 belong to one group for this rule. Exactly 500 deserves its own case because a strict comparison changes the answer there.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Representative Examples and Equivalence Partitions** — Derive normal, missing, malformed, boundary and unauthorized cases from an actual service invariant instead of arbitrary random data."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual(actual, expected[, message])"
+            ]
+          },
+          "purpose": "Try it yourself. Write expected results for negative, absent, early, exact and late times. Add a pending receipt with a short elapsed time. Compare against the practice tests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Representative Examples and Equivalence Partitions** — Derive normal, missing, malformed, boundary and unauthorized cases from an actual service invariant instead of arbitrary random data."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Define the commands"
+            ]
+          },
+          "purpose": "Start here. Identify what changes the model and what checks it. Represent one seat with a paper count and its current owner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure/Stateful Invariants and Trusted Oracles** — Express tenant isolation, no duplicate business mutation and bounded resources as falsifiable properties; identify which oracle needs real persisted state."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "Try it yourself. Try two claims and a replay in a disposable fixture. After each step compare the paper model with stored claims. Explain why using the production function twice would weaken this check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Pure/Stateful Invariants and Trusted Oracles** — Express tenant isolation, no duplicate business mutation and bounded resources as falsifiable properties; identify which oracle needs real persisted state."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1548",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Counterexample shrinking"
+            ]
+          },
+          "purpose": "Start here. Read how a failing input can become smaller. Keep the failure condition fixed while removing data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Seeded Generation, Shrinking and Reproduction** — Use a free deterministic property generator or a small controlled harness, record seed and minimal counterexample, and confirm an actual failure at the chosen test layer."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1549",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Property"
+            ]
+          },
+          "purpose": "See it work. A list of 32 accepted requests disagrees with a count of ready receipts. Remove rows while the disagreement persists. One pending receipt is enough to expose the shortcut.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Seeded Generation, Shrinking and Reproduction** — Use a free deterministic property generator or a small controlled harness, record seed and minimal counterexample, and confirm an actual failure at the chosen test layer."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1550",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Replay model-based tests"
+            ]
+          },
+          "purpose": "Try it yourself. Run the practice test with seed 17 twice. Record the generator, seed and smallest failing input. Save that input separately so a generator change cannot erase it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Seeded Generation, Shrinking and Reproduction** — Use a free deterministic property generator or a small controlled harness, record seed and minimal counterexample, and confirm an actual failure at the chosen test layer."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1551",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Metamorphic Testing"
+            ]
+          },
+          "purpose": "Start here. Read the first relation between an original input and a transformed one. Choose a change that should preserve a count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Metamorphic and Old/New Differential Checks** — When a trusted expected output is incomplete, choose valid transformations or independent prior/new behavior, investigating differences instead of assuming either version is correct."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1097",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "assert.deepStrictEqual(actual, expected[, message])"
+            ]
+          },
+          "purpose": "Try it yourself. Reverse the receipt window. Compare both reports, then run the old and corrected counters on the original order. Explain why both can pass the reversal test while disagreeing on success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Metamorphic and Old/New Differential Checks** — When a trusted expected output is incomplete, choose valid transformations or independent prior/new behavior, investigating differences instead of assuming either version is correct."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1552",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is mutation testing?"
+            ]
+          },
+          "purpose": "Start here. Follow one small change to a program. A surviving change means the checks did not flag it. Ask whether its behavior matters.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation Testing with Material Surviving Mutants** — Introduce a safe code mutation affecting auth/replay/domain logic, observe a surviving mutant, strengthen assertions and show the mutant is killed; reject arbitrary mutation-score targets."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1553",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mutant states"
+            ]
+          },
+          "purpose": "See it work. Change the deadline from inclusive to strict. A test using only 499 and 501 still passes. The case at 500 catches the change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation Testing with Material Surviving Mutants** — Introduce a safe code mutation affecting auth/replay/domain logic, observe a surviving mutant, strengthen assertions and show the mutant is killed; reject arbitrary mutation-score targets."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1547",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Coverage"
+            ]
+          },
+          "purpose": "Try it yourself. Make that edit in a disposable copy. Run the boundary test and restore the rule. Record the observed failure and explain why a line count alone missed the risk.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Mutation Testing with Material Surviving Mutants** — Introduce a safe code mutation affecting auth/replay/domain logic, observe a surviving mutant, strengthen assertions and show the mutant is killed; reject arbitrary mutation-score targets."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Start here. Read why a worker might receive a job twice even after completing it once.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Negative and Fault Injection** — Inject a duplicate job, bad dependency result, invalid tenant or DB failure using disposable fixtures and inspect actual outcomes while distinguishing one counterexample from general system reliability."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Deliver one fictional job twice to a local handler. Inspect the business result and the attempt count separately. Stop after the second delivery and describe what remains untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Bounded Negative and Fault Injection** — Inject a duplicate job, bad dependency result, invalid tenant or DB failure using disposable fixtures and inspect actual outcomes while distinguishing one counterexample from general system reliability."
+          },
+          "outcomeIds": [
+            "APP6-O3"
+          ],
+          "assessmentIds": [
+            "APP6-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Deterministic Scheduling, Isolation and Flake Root Cause",
+      "coverage": "partial",
+      "gap": "Use disposable resources and bounded waits. Keep evidence of the original timing failure.",
+      "resources": [
+        {
+          "resource": "R1554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lack of Isolation"
+            ]
+          },
+          "purpose": "Start here. Find the shared state that lets one test influence another. Inventory temporary files, rows and open listeners in your APP5 fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Owned Test Resources and Clean Teardown** — Create isolated DB rows/schemas, files, synthetic identities, ports and processes, then demonstrate cleanup after partial initialization as well as successful runs."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "after([fn][, options])"
+            ]
+          },
+          "purpose": "Try it yourself. Register cleanup as each resource is acquired. Fail setup halfway through and check what remains. Repeat a successful run with a new folder and port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Owned Test Resources and Clean Teardown** — Create isolated DB rows/schemas, files, synthetic identities, ports and processes, then demonstrate cleanup after partial initialization as well as successful runs."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R378",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "TotT: Time is Random"
+            ]
+          },
+          "purpose": "Start here. Locate the hidden clock input in the example. Replace a wall-clock read with an explicit observation time on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Seed, Clock and Scheduler Control** — Replace nondeterministic expiry/retry sleeps with reproducible fake clocks, controlled barriers and recorded random seeds where supported; retain one real host lifecycle integration test."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timers"
+            ]
+          },
+          "purpose": "Try it yourself. Start a timer at a known instant. Advance to just before the deadline and then across it. Restore the clock and replay the same generated input with a fixed seed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Seed, Clock and Scheduler Control** — Replace nondeterministic expiry/retry sleeps with reproducible fake clocks, controlled barriers and recorded random seeds where supported; retain one real host lifecycle integration test."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "Start here. Find when the second writer has to wait. Use two connections to the same disposable row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Concurrency Barriers and State Assertions** — Reproduce an actual two-request/DB-session ordering defect with deliberate barriers, independent final-row oracle and no lucky-sleep timing requirement."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "See it work. Two claims expect revision zero. The first writer holds the row. After its commit, the second writer checks the condition again and finds zero matching rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Concurrency Barriers and State Assertions** — Reproduce an actual two-request/DB-session ordering defect with deliberate barriers, independent final-row oracle and no lucky-sleep timing requirement."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1555",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "27.2.3. pg_stat_activity"
+            ]
+          },
+          "purpose": "Try it yourself. Pause the first transaction, confirm the second is waiting, then release the first. Bound the wait and compare both return counts with one stored claim. Roll back on timeout.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Real Concurrency Barriers and State Assertions** — Reproduce an actual two-request/DB-session ordering defect with deliberate barriers, independent final-row oracle and no lucky-sleep timing requirement."
+          },
+          "outcomeIds": [
+            "APP6-O3",
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Asynchronous Behavior"
+            ]
+          },
+          "purpose": "Start here. Read why elapsed time can be a poor signal that work finished. Consider a missed callback and a row left by an earlier test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Classify a Flake with Competing Hypotheses** — Distinguish race, shared global state, test order, external fixture, time, OS and invalid assertion by observed evidence; record a failing trace or bounded recreated schedule."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose"
+            ]
+          },
+          "purpose": "Try it yourself. Run once with a clean fixture and once with an explicit completion signal. Change one factor at a time. Which observation separates shared data from a timing error?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Classify a Flake with Competing Hypotheses** — Distinguish race, shared global state, test order, external fixture, time, OS and invalid assertion by observed evidence; record a failing trace or bounded recreated schedule."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1556",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Flaky Tests at Google and How We Mitigate Them"
+            ]
+          },
+          "purpose": "Start here. Read how retries affect the signal a failing test gives a developer. Look for the cost of ignoring an intermittent failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Causal Fix, Repeated Trials and No Blind Retries** — Remove the true timing/ownership problem, run controlled repeated tests and check resource leaks; quarantine with owner/expiry only when necessary and never report absence of all future flakes."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        },
+        {
+          "resource": "R1554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resource Leaks"
+            ]
+          },
+          "purpose": "Try it yourself. Replace a fixed sleep with a bounded completion check. Repeat the original ordering ten times, record every attempt and inspect open resources. Name a schedule you still have not tried.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Causal Fix, Repeated Trials and No Blind Retries** — Remove the true timing/ownership problem, run controlled repeated tests and check resource leaks; quarantine with owner/expiry only when necessary and never report absence of all future flakes."
+          },
+          "outcomeIds": [
+            "APP6-O4"
+          ],
+          "assessmentIds": [
+            "APP6-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Least-Privilege CI, Untrusted Contributions and Secret Boundaries",
+      "coverage": "partial",
+      "gap": "Review event authority separately from a local simulation. Use fictional configuration values only.",
+      "resources": [
+        {
+          "resource": "R1557",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "on"
+            ]
+          },
+          "purpose": "Start here. Read how a workflow chooses its triggering event. Sketch one check for changes to the receipt rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned Workflow and Local Quality Gate** — Define dependency-ordered format/type/unit/integration/security/contract/browser checks and a locally executable equivalent, distinguishing source/test CI from APP7 deployment."
+          },
+          "outcomeIds": [
+            "APP6-O5"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1112",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Running tests from the command line"
+            ]
+          },
+          "purpose": "Try it yourself. Run the failing practice command before the corrected one. Record both exit codes. Draw the order of formatting, type, unit, integration and browser checks and mark which depend on a build.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Versioned Workflow and Local Quality Gate** — Define dependency-ordered format/type/unit/integration/security/contract/browser checks and a locally executable equivalent, distinguishing source/test CI from APP7 deployment."
+          },
+          "outcomeIds": [
+            "APP6-O5"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1558",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "pull_request"
+            ]
+          },
+          "purpose": "Start here. Identify whose code a pull request proposes and which revision a job would test. Separate the contributor from the person approving a change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Untrusted Pull Request versus Protected Code** — Threat-model branch/fork events, contributor-supplied commands, third-party actions and privileged source/check-out, especially dangerous pull_request_target or workflow_run designs."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mitigating the risks of untrusted code checkout"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a fork check with a protected publication job on paper. Mark each code source and credential boundary. Keep contributed commands outside the privileged job.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Untrusted Pull Request versus Protected Code** — Threat-model branch/fork events, contributor-supplied commands, third-party actions and privileged source/check-out, especially dangerous pull_request_target or workflow_run designs."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R388",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modifying the permissions for the GITHUB_TOKEN"
+            ]
+          },
+          "purpose": "Start here. Identify the minimum repository access a read-only check needs. Write down a reason for every permission you keep.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minimal Permissions, Pinning and Artifact Publication** — Set narrow job token permissions, review third-party action identity and immutable pinning where supported, and separate build/read checks from protected write/release publication."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using third-party actions"
+            ]
+          },
+          "purpose": "See it work. A test only reads source. Its action is pinned to a reviewed commit. Publishing an artifact under a protected identity needs a separate decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minimal Permissions, Pinning and Artifact Publication** — Set narrow job token permissions, review third-party action identity and immutable pinning where supported, and separate build/read checks from protected write/release publication."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1557",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How permissions are calculated for a workflow job"
+            ]
+          },
+          "purpose": "Try it yourself. Review an example job’s effective permissions from defaults through overrides. Remove unnecessary writes and note who verifies each pinned action before a change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Minimal Permissions, Pinning and Artifact Publication** — Set narrow job token permissions, review third-party action identity and immutable pinning where supported, and separate build/read checks from protected write/release publication."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.7 Secret Lifecycle"
+            ]
+          },
+          "purpose": "Start here. Distinguish a public timeout setting from a credential that grants access. Trace where each would be supplied and retired.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Secret Types, Local Fake Fixtures and Credential Hygiene** — Distinguish environment settings from genuine credentials, use disposable synthetic secret fixtures and enforce no protected value in untrusted code execution, environment, process arguments, logs or artifacts."
+          },
+          "outcomeIds": [
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Use a made-up marker in a local fixture. Check that an untrusted task receives no protected configuration. Verify the marker is absent from captured diagnostics and output files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Secret Types, Local Fake Fixtures and Credential Hygiene** — Distinguish environment settings from genuine credentials, use disposable synthetic secret fixtures and enforce no protected value in untrusted code execution, environment, process arguments, logs or artifacts."
+          },
+          "outcomeIds": [
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1560",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Restrictions for accessing a cache"
+            ]
+          },
+          "purpose": "Start here. Identify which runs may restore an entry. Ask who supplied the saved files before you trust the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cache Restoration and Dependency Execution Trust** — Test untrusted cache/artifact poisoning, mutable install scripts and job dependency elevation; privilege cannot be inferred from a cache key or job display name."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1110",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "npm ci"
+            ]
+          },
+          "purpose": "Try it yourself. List which install steps can execute code. Compare a clean local restore with a reviewed cached input. Reject a mismatched fixture before use and confirm no publication step runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cache Restoration and Dependency Execution Trust** — Test untrusted cache/artifact poisoning, mutable install scripts and job dependency elevation; privilege cannot be inferred from a cache key or job display name."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1561",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deployment protection rules"
+            ]
+          },
+          "purpose": "Start here. Identify which approval conditions depend on the hosting service. Label the ones a local command cannot verify.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Hosted Enforcement versus Local Simulation** — Prove a local failing/passing seeded malicious workflow case and explicitly identify which GitHub/hosted event, OIDC, token and environment-approval constraints remain untested without a real trusted platform."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1558",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Workflows in forked repositories"
+            ]
+          },
+          "purpose": "Try it yourself. Write a local rule that rejects a fictional fork job requesting protected credentials. Check one refusal and one permitted read-only case. List token and approval behavior still requiring hosted evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Hosted Enforcement versus Local Simulation** — Prove a local failing/passing seeded malicious workflow case and explicitly identify which GitHub/hosted event, OIDC, token and environment-approval constraints remain untested without a real trusted platform."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9 Incident Response"
+            ]
+          },
+          "purpose": "Start here. Follow the response steps for a disclosed credential using a fictional label only. Distinguish removal of a visible copy from ending access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rotation, Revocation and Failure Handling** — Simulate discovery/removal/rotation of a fake credential, inspect residual build logs/artifacts/history references and demonstrate that masking alone is not prevention or guaranteed deletion."
+          },
+          "outcomeIds": [
+            "APP6-O9",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1562",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using secrets in a workflow"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the label in a local configuration simulation. Verify the old value stops working and check prior sample logs and artifacts for copies. Report locations without printing values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Rotation, Revocation and Failure Handling** — Simulate discovery/removal/rotation of a fake credential, inspect residual build logs/artifacts/history references and demonstrate that masking alone is not prevention or guaranteed deletion."
+          },
+          "outcomeIds": [
+            "APP6-O9",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Restricting permissions for tokens"
+            ]
+          },
+          "purpose": "Start here. Read how to limit the authority of a check. Decide what its result may authorize downstream.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Reviewable Gate Results and Source-to-Release Handoff** — Fail on an actual seeded test/security/config violation, preserve actionable nonsecret diagnostics and hand pinned approved outputs to APP7 without claiming a release was deployed."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. Record the failed and repaired receipt checks with command, revision and exit status. Identify the exact artifact eligible for later review and the APP7 release steps still pending.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Reviewable Gate Results and Source-to-Release Handoff** — Fail on an actual seeded test/security/config violation, preserve actionable nonsecret diagnostics and hand pinned approved outputs to APP7 without claiming a release was deployed."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Reproducible Inputs, Dependency Assurance and Artifact Provenance",
+      "coverage": "partial",
+      "gap": "Compare prepared inputs and exact output bytes. Record which controls you can verify independently.",
+      "resources": [
+        {
+          "resource": "R1109",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "packages"
+            ]
+          },
+          "purpose": "Start here. Locate the resolved version of one package used by APP5. Follow a dependency it brings with it and note what the integrity field describes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Dependency Graph, Lockfile and Toolchain Scope** — Inspect direct/transitive dependencies, manifest/lockfile, compiler/runtime/platform and resolved bytes; explain that a semver range or a lockfile alone does not prove authentic artifacts."
+          },
+          "outcomeIds": [
+            "APP6-O6",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1491",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the manifest and lockfile with an installed tree. Record Node, npm, OS and architecture. Which of these inputs would a reviewer still need alongside the lockfile?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Dependency Graph, Lockfile and Toolchain Scope** — Inspect direct/transitive dependencies, manifest/lockfile, compiler/runtime/platform and resolved bytes; explain that a semver range or a lockfile alone does not prove authentic artifacts."
+          },
+          "outcomeIds": [
+            "APP6-O6",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What's in a build environment?"
+            ]
+          },
+          "purpose": "Start here. Identify which parts of the build environment can change the output. Start with locale, clock and tool versions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Clean Build and Controlled Environment** — Run a free local build from pre-provisioned inputs and synthetic fixtures with documented OS, clocks/locale, flags, network policy and environment choices; report unavailable offline resources rather than silently fetch."
+          },
+          "outcomeIds": [
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1491",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ignore-scripts"
+            ]
+          },
+          "purpose": "Try it yourself. Restore a reviewed APP5 copy from a prepared offline cache with install scripts disabled. Run the documented build. Record any missing tool or input and repeat from an empty folder.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Clean Build and Controlled Environment** — Run a free local build from pre-provisioned inputs and synthetic fixtures with documented OS, clocks/locale, flags, network policy and environment choices; report unavailable offline resources rather than silently fetch."
+          },
+          "outcomeIds": [
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R196",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "When is a build reproducible?"
+            ]
+          },
+          "purpose": "Start here. Read the condition for calling a build reproducible. Name exactly which output bytes you will compare.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Byte-Level Reproducibility Counterexample** — Compare artifacts across two controlled builds, identify timestamp/order/locale/compiler drift and qualify exactly which inputs produce matching hashes—not a universal hermeticity claim."
+          },
+          "outcomeIds": [
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1564",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Timestamps are best avoided"
+            ]
+          },
+          "purpose": "See it work. Two reports contain the same counts but include different creation times. Their bytes differ even though the receipt rule is unchanged.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Byte-Level Reproducibility Counterexample** — Compare artifacts across two controlled builds, identify timestamp/order/locale/compiler drift and qualify exactly which inputs produce matching hashes—not a universal hermeticity claim."
+          },
+          "outcomeIds": [
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content"
+            ]
+          },
+          "purpose": "Try it yourself. Write two reports with fixed counts and different times. Compare them, move the timestamp to a separate run record and repeat with the same toolchain. State the scope of the match.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Byte-Level Reproducibility Counterexample** — Compare artifacts across two controlled builds, identify timestamp/order/locale/compiler drift and qualify exactly which inputs produce matching hashes—not a universal hermeticity claim."
+          },
+          "outcomeIds": [
+            "APP6-O6"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1565",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Provenance"
+            ]
+          },
+          "purpose": "Start here. Read the distinction between a source revision and the artifact built from it. Identify who records the connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Artifact Digest, Manifest and Threat Limit** — Record source commit, builder command and SHA-256 artifact identity, demonstrate altered bytes being detected, and distinguish untrusted self-reported hashes from independently verified authenticity."
+          },
+          "outcomeIds": [
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1566",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verifying artifact attestations"
+            ]
+          },
+          "purpose": "Try it yourself. Record the source revision, command, builder and SHA-256 digest of a local report. Change one byte in a copy and compare again. Explain who supplied the trusted comparison value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Artifact Digest, Manifest and Threat Limit** — Record source commit, builder command and SHA-256 artifact identity, demonstrate altered bytes being detected, and distinguish untrusted self-reported hashes from independently verified authenticity."
+          },
+          "outcomeIds": [
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1567",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example CycloneDX SBOM"
+            ]
+          },
+          "purpose": "Start here. Find the components and dependency relationships in the example software bill of materials. Locate one indirect package in your own APP5 inventory.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**SBOM with Transitive Scope and Vulnerability Triage** — Generate CycloneDX/SPDX inventory using free tooling, identify missing packages, and assess a specific advisory by affected version, reachable code, exploit conditions, remediation and justified exception."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1567",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Package lock only mode"
+            ]
+          },
+          "purpose": "See it work. Comparing a lockfile inventory with an installed tree can expose a package recorded for another platform. Check the installation before treating the difference as a defect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**SBOM with Transitive Scope and Vulnerability Triage** — Generate CycloneDX/SPDX inventory using free tooling, identify missing packages, and assess a specific advisory by affected version, reachable code, exploit conditions, remediation and justified exception."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1568",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding alerts"
+            ]
+          },
+          "purpose": "Try it yourself. Review one published advisory against the installed version and reachable code. Record affected scope, uncertainty, proposed fix and a test that would justify the upgrade.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**SBOM with Transitive Scope and Vulnerability Triage** — Generate CycloneDX/SPDX inventory using free tooling, identify missing packages, and assess a specific advisory by affected version, reachable code, exploit conditions, remediation and justified exception."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1569",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Level 2: History & Provenance"
+            ]
+          },
+          "purpose": "Start here. Read how source history is recorded in SLSA v1.2. List the evidence you have about review of the exact revision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**SLSA v1.2 Source versus Build Provenance** — Compare recorded source history, build attestation, builder identity and actual verified controls using SLSA v1.2's distinct source/build tracks, without claiming any achieved level from a local inventory or hash."
+          },
+          "outcomeIds": [
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1570",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Provenance generation"
+            ]
+          },
+          "purpose": "Try it yourself. Compare that history with the record of which builder produced the artifact. Mark each control verified or unknown. Leave unsupported level claims out of the report.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**SLSA v1.2 Source versus Build Provenance** — Compare recorded source history, build attestation, builder identity and actual verified controls using SLSA v1.2's distinct source/build tracks, without claiming any achieved level from a local inventory or hash."
+          },
+          "outcomeIds": [
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1110",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Life Cycle Scripts"
+            ]
+          },
+          "purpose": "Start here. Find when a package can run installation code. Identify which build inputs come from outside your project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Untrusted Build Step and Dependency Origin** — Inspect package lifecycle scripts, mutable tags, repository/release provenance and one synthetic tampering/substitution fault under contained privileges; fix a policy/control rather than just suppress scanner findings."
+          },
+          "outcomeIds": [
+            "APP6-O6",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1109",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "packages"
+            ]
+          },
+          "purpose": "Try it yourself. Change one recorded origin in a fictional manifest copy. Have a local comparison reject the mismatch before installation. Explain how a reviewer would approve a legitimate replacement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Untrusted Build Step and Dependency Origin** — Inspect package lifecycle scripts, mutable tags, repository/release provenance and one synthetic tampering/substitution fault under contained privileges; fix a policy/control rather than just suppress scanner findings."
+          },
+          "outcomeIds": [
+            "APP6-O6",
+            "APP6-O9"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1568",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Limitations"
+            ]
+          },
+          "purpose": "Start here. Read what a dependency alert may miss. Identify a local check needed before accepting the proposed version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Build and Supply-Chain Change Decision** — Review a concrete package upgrade or artifact mismatch with independent test/security results, document a bounded fix/rollback plan and hand verified build inputs—not an unearned signed release—to APP7."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        },
+        {
+          "resource": "R1570",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Follow a consistent build process"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two pinned dependency sets using the same receipt tests and inventory procedure. Record the decision, rollback input and remaining evidence needed before release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Build and Supply-Chain Change Decision** — Review a concrete package upgrade or artifact mismatch with independent test/security results, document a bounded fix/rollback plan and hand verified build inputs—not an unearned signed release—to APP7."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Privacy-Safe Logs, Metrics and Trace Correlation",
+      "coverage": "partial",
+      "gap": "Choose signals tied to a user question and remove sensitive or unbounded fields.",
+      "resources": [
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes"
+            ]
+          },
+          "purpose": "Start here. Start with the question of why Ada’s receipt is missing. Choose the smallest event record that links a request to the queued work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Questions, Events and Correlation Contracts** — Start from a real user-visible failed APP5 task and define what browser/API/DB/worker events must reveal, with bounded IDs and no raw authentication credentials."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Spans"
+            ]
+          },
+          "purpose": "Try it yourself. Draw one span for the HTTP exchange and another for the worker attempt. Label where each begins and ends. Mark any timer or identifier you cannot actually observe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Questions, Events and Correlation Contracts** — Start from a real user-visible failed APP5 task and define what browser/API/DB/worker events must reveal, with bounded IDs and no raw authentication credentials."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R788",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Structured logs"
+            ]
+          },
+          "purpose": "Start here. Find the fields that make an event searchable. Choose stable names for action, outcome and a local correlation label.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Structured Logs and Cross-Layer Trace Ownership** — Correlate sanitized request/job events and trace IDs while distinguishing trusted host-generated context from untrusted incoming baggage, including actual missing spans and clock differences."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R790",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Security best practices"
+            ]
+          },
+          "purpose": "See it work. A caller supplies a group name in tracing data. The service can correlate the request but must still use verified membership to grant access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Structured Logs and Cross-Layer Trace Ownership** — Correlate sanitized request/job events and trace IDs while distinguishing trusted host-generated context from untrusted incoming baggage, including actual missing spans and clock differences."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Span Links"
+            ]
+          },
+          "purpose": "Try it yourself. Link a local worker event to its request. Remove one span and shift one fictional clock. State which ordering facts survive and which durations you can no longer infer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Structured Logs and Cross-Layer Trace Ownership** — Correlate sanitized request/job events and trace IDs while distinguishing trusted host-generated context from untrusted incoming baggage, including actual missing spans and clock differences."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R785",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Counter"
+            ]
+          },
+          "purpose": "Start here. Compare a counter with the following gauge and histogram examples. Match them to completed receipts, queue depth and elapsed time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Metric Types, Dimensions and Cardinality Attack** — Choose counters/histograms/gauges/rates appropriate to errors, latency, queue and resource pressure; reproduce a raw-user/path/request-ID label explosion and repair with bounded meaningful attributes."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R786",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Labels"
+            ]
+          },
+          "purpose": "See it work. A label containing 50 distinct request IDs can create 50 series for one metric. Grouping those observations by two outcomes needs at most two for the same other labels.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Metric Types, Dimensions and Cardinality Attack** — Choose counters/histograms/gauges/rates appropriate to errors, latency, queue and resource pressure; reproduce a raw-user/path/request-ID label explosion and repair with bounded meaningful attributes."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use labels"
+            ]
+          },
+          "purpose": "Try it yourself. Count distinct label combinations for 50 paper events. Replace raw IDs and paths with bounded outcomes and route names. Recount and identify a question that now needs logs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Metric Types, Dimensions and Cardinality Attack** — Choose counters/histograms/gauges/rates appropriate to errors, latency, queue and resource pressure; reproduce a raw-user/path/request-ID label explosion and repair with bounded meaningful attributes."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R768",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data minimization"
+            ]
+          },
+          "purpose": "Start here. Decide which fields you can leave out before an event is created. Include failure paths and incoming trace context.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sampling, Retention and Secret Redaction** — Document dropped/sampled telemetry, access/retention and exception path leaks; test that tokens, PII, body contents and risky baggage do not enter output."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R791",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Head Sampling"
+            ]
+          },
+          "purpose": "Try it yourself. Keep only every second trace in a small synthetic set. Compare visible failures with the full counter. Set a retention limit and check that a fake marker never appears in either output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sampling, Retention and Secret Redaction** — Document dropped/sampled telemetry, access/retention and exception path leaks; test that tokens, PII, body contents and risky baggage do not enter output."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "Start here. Use the four signals to ask whether people can actually obtain receipts. Choose one observation for each signal.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Traffic, Errors, Latency and Saturation in Context** — Measure a bounded set of relevant golden signals for one user task rather than a maximal dashboard; distinguish successful transport from completed business work."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Offline processing"
+            ]
+          },
+          "purpose": "Try it yourself. Queue three fictional jobs and hold one. Compare accepted requests, completions and waiting work. Record elapsed times and say which local resource might be limiting progress.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Traffic, Errors, Latency and Saturation in Context** — Measure a bounded set of relevant golden signals for one user task rather than a maximal dashboard; distinguish successful transport from completed business work."
+          },
+          "outcomeIds": [
+            "APP6-O10"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Start here. Read how internal signals can disagree with a check of user-visible behavior.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Observable Defect and Diagnostic Blind Spot** — Seed a missing/false-success event or misleading trace, detect and repair it, and state what the resulting signals still cannot prove without a deployed monitor."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R1542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Begin automated task"
+            ]
+          },
+          "purpose": "See it work. An accepted job has a status address. Counting the acceptance as completion hides the case where the worker never finishes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Observable Defect and Diagnostic Blind Spot** — Seed a missing/false-success event or misleading trace, detect and repair it, and state what the resulting signals still cannot prove without a deployed monitor."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification"
+            ]
+          },
+          "purpose": "Try it yourself. Run both counters on the same receipt window. Find the first false success and trace its state. Check a queued record after repair and state what still needs browser evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Observable Defect and Diagnostic Blind Spot** — Seed a missing/false-success event or misleading trace, detect and repair it, and state what the resulting signals still cannot prove without a deployed monitor."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "User Outcome SLIs, SLO Windows and Error-Budget Decisions",
+      "coverage": "partial",
+      "gap": "Count eligible tasks once and report unknown periods separately from successful ones.",
+      "resources": [
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Indicators"
+            ]
+          },
+          "purpose": "Start here. Read what an indicator measures. Choose one authorized receipt request with a complete observation period as the unit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Define an Eligible User Operation and Denominator** — Distinguish accepted HTTP/202 from completed authorized user work, choosing an explicit population, numerator, denominator and observed/unknown status policy."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A Worked Example"
+            ]
+          },
+          "purpose": "See it work. A person checks one pending receipt three times. Counting each read gives that person three chances to affect the rate. Counting the original task gives one.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Define an Eligible User Operation and Denominator** — Distinguish accepted HTTP/202 from completed authorized user work, choosing an explicit population, numerator, denominator and observed/unknown status policy."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement asynchronous methods"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch an accepted task, a retry of its status read and a denied request. State which enter your population, how you treat unknown outcomes and why.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Define an Eligible User Operation and Denominator** — Distinguish accepted HTTP/202 from completed authorized user work, choosing an explicit population, numerator, denominator and observed/unknown status policy."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing an Appropriate Time Window"
+            ]
+          },
+          "purpose": "Start here. Compare a rolling time window with a fixed reporting period. Set a deadline and define when an operation has had enough time to be counted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**SLO Threshold, Observation Window and Empty/Low Traffic** — Define a numerical reliability or latency target and time/event window, handle no-eligible-event periods and small samples rather than treating zero requests as 100% success."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R821",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Low-Traffic Services and Error Budget Alerting"
+            ]
+          },
+          "purpose": "Try it yourself. Compare zero eligible tasks, one late task and a hundred tasks with one late result. Report counts beside each rate. Keep the empty period unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**SLO Threshold, Observation Window and Empty/Low Traffic** — Define a numerical reliability or latency target and time/event window, handle no-eligible-event periods and small samples rather than treating zero requests as 100% success."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A Worked Example"
+            ]
+          },
+          "purpose": "Start here. Find the good events and total events in the worked example. Set a 99% objective for the next 100 eligible receipt requests.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Correct Error-Budget Calculation and Synthetic Data** — Calculate allowable failures, actual consumption and uncertainty for a disclosed synthetic/local event series; no mathematical budget by itself establishes production service availability."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Objectives"
+            ]
+          },
+          "purpose": "See it work. The target allows one miss. One late receipt and one still queued at the deadline consume two misses. Dividing two by one gives 200% of the budget used.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Correct Error-Budget Calculation and Synthetic Data** — Calculate allowable failures, actual consumption and uncertainty for a disclosed synthetic/local event series; no mathematical budget by itself establishes production service availability."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R804",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Error Budget Policy"
+            ]
+          },
+          "purpose": "Try it yourself. Run the two practice counters. Check the 98 on-time tasks by hand. Explain why the corrected calculation passes its test even though the service sample misses the objective.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Correct Error-Budget Calculation and Synthetic Data** — Calculate allowable failures, actual consumption and uncertainty for a disclosed synthetic/local event series; no mathematical budget by itself establishes production service availability."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Worrying About Your Tail (or, Instrumentation and Performance)"
+            ]
+          },
+          "purpose": "Start here. Find the warning about averages hiding slow operations. Split a sample by group before calculating a summary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Percentiles, Cohorts and Hidden User Harm** — Compute/interpret useful tail latency groups and task outcomes, identifying when an aggregate mean or unrepresentative cohort hides failure."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R792",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Quantiles"
+            ]
+          },
+          "purpose": "See it work. Of 100 tasks, 95 take 100 ms and five take 2 seconds. The mean is 195 ms. If those five belong to Oak, every Oak task took 2 seconds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Percentiles, Cohorts and Hidden User Harm** — Compute/interpret useful tail latency groups and task outcomes, identifying when an aggregate mean or unrepresentative cohort hides failure."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Aggregation"
+            ]
+          },
+          "purpose": "Try it yourself. Sort that sample and take the values at ranks 95 and 99. Compare with each group and report the number of observations behind each claim.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Percentiles, Cohorts and Hidden User Harm** — Compute/interpret useful tail latency groups and task outcomes, identifying when an aggregate mean or unrepresentative cohort hides failure."
+          },
+          "outcomeIds": [
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R821",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ways to Alert on Significant Events"
+            ]
+          },
+          "purpose": "Start here. Locate the burn rate discussion. Divide the observed bad fraction by the fraction the objective allows. Keep the same definition of failure in both windows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Burn Rates, Multiwindow Evidence and Actionability** — Compare short/long windows, noisy spikes and sustained budget burn, deriving a justified alert with clear responder action and limits rather than a mandatory paging template."
+          },
+          "outcomeIds": [
+            "APP6-O11",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing an Appropriate Time Window"
+            ]
+          },
+          "purpose": "See it work. For a 99% goal, two misses in the last 20 operations burn at ten times the allowed rate. If those are the only misses in 200 operations, the longer window uses exactly its allowance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Burn Rates, Multiwindow Evidence and Actionability** — Compare short/long windows, noisy spikes and sustained budget burn, deriving a justified alert with clear responder action and limits rather than a mandatory paging template."
+          },
+          "outcomeIds": [
+            "APP6-O11",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R821",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Low-Traffic Services and Error Budget Alerting"
+            ]
+          },
+          "purpose": "Try it yourself. Compare that spike with 20 misses in 200 including two in the last 20. Choose a response for each case and explain how sparse traffic changes your confidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Burn Rates, Multiwindow Evidence and Actionability** — Compare short/long windows, noisy spikes and sustained budget burn, deriving a justified alert with clear responder action and limits rather than a mandatory paging template."
+          },
+          "outcomeIds": [
+            "APP6-O11",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decision Making Using SLOs and Error Budgets"
+            ]
+          },
+          "purpose": "Start here. Read how a depleted budget can change priorities. Use the measured sample to choose which reliability work to do first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Engineering Choice and APP7 Operations Boundary** — Use actual locally calculated evidence to justify a test/gate/performance fix or advisory and state what future deployed measurements/rollout controls APP7 must implement."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        },
+        {
+          "resource": "R804",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Error Budget Policy"
+            ]
+          },
+          "purpose": "Try it yourself. Write a short decision on the receipt change. Include the local counts, one gate to add and the live traffic and rollout evidence APP7 would still need.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Engineering Choice and APP7 Operations Boundary** — Use actual locally calculated evidence to justify a test/gate/performance fix or advisory and state what future deployed measurements/rollout controls APP7 must implement."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O11"
+          ],
+          "assessmentIds": [
+            "APP6-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Controlled Incident Causality and Resilience Repair",
+      "coverage": "partial",
+      "gap": "Distinguish a new incident from a replay of an earlier performance experiment.",
+      "resources": [
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problem Report"
+            ]
+          },
+          "purpose": "Start here. Write a report from the perspective of a member waiting for a receipt. Leave the cause open.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Select User Impact and Two Plausible Failure Causes** — Prioritize privacy/integrity/availability effects from a synthetic dependency outage, retry loop, corrupt configuration, cache/permission or duplicate job, with explicitly competing hypotheses."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symptoms Versus Causes"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two explanations, a stopped worker and a stale view. Predict the row and screen for each. Choose the observation that best separates them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Select User Impact and Two Plausible Failure Causes** — Prioritize privacy/integrity/availability effects from a synthetic dependency outage, retry loop, corrupt configuration, cache/permission or duplicate job, with explicitly competing hypotheses."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing for Cascading Failures"
+            ]
+          },
+          "purpose": "Start here. Read how tests can expose failure handling. Limit your experiment to one disposable job in your own process and define a stop condition.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded Fault Injection and Failure-State Ownership** — Inject a controlled timeout, denied request, duplicate worker or unavailable DB/upstream under local fixtures; prove known cleanup and avoid third-party or destructive live chaos."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retry strategies"
+            ]
+          },
+          "purpose": "Try it yourself. Make a local receiver return one temporary failure. Log the attempt count and stored state, then restore it. Stop after two tries and check the reservation stayed intact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Bounded Fault Injection and Failure-State Ownership** — Inject a controlled timeout, denied request, duplicate worker or unavailable DB/upstream under local fixtures; prove known cleanup and avoid third-party or destructive live chaos."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Live Incident State Document"
+            ]
+          },
+          "purpose": "Start here. Identify which facts belong in a live incident record. Include a request label and a clear time reference.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Causal Cross-Layer Timeline and Missing Data** — Reconstruct sanitized browser/API/DB/job events, clock limitations, failed operation boundaries and absent signals; distinguish a proximal exception from a supported system-level cause."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R789",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Spans"
+            ]
+          },
+          "purpose": "See it work. The request ends before the worker starts. A missing worker span leaves two possibilities. The worker may have stopped or the trace may have been dropped.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Causal Cross-Layer Timeline and Missing Data** — Reconstruct sanitized browser/API/DB/job events, clock limitations, failed operation boundaries and absent signals; distinguish a proximal exception from a supported system-level cause."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Negative Results Are Magic"
+            ]
+          },
+          "purpose": "Try it yourself. Remove the worker event from a local timeline. Use a fresh database read to narrow the possibilities. Label what you observed and which explanation remains uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Causal Cross-Layer Timeline and Missing Data** — Reconstruct sanitized browser/API/DB/job events, clock limitations, failed operation boundaries and absent signals; distinguish a proximal exception from a supported system-level cause."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotency"
+            ]
+          },
+          "purpose": "Start here. Trace what a repeated call can change after the receiver has already acted. Count attempts at each layer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Retry Budget, Side Effect and Authorization under Outage** — Reproduce a compounded UI/API/worker retry or unsafe fallback, verify committed state and ensure denied users cannot access protected cached data while service is degraded."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Give the worker two attempts and revoke access before a later status read. Check for one business effect, bounded calls and a denied read without private content.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Retry Budget, Side Effect and Authorization under Outage** — Reproduce a compounded UI/API/worker retry or unsafe fallback, verify committed state and ensure denied users cannot access protected cached data while service is degraded."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R695",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Load Shedding and Graceful Degradation"
+            ]
+          },
+          "purpose": "Start here. Identify a feature you can pause without hiding the status of an existing reservation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Containment, Degradation and Recovery Policy** — Select bounded backoff, circuit/stop, queue/reconcile or truthful failure responses, preserving a safe user path rather than claiming completed work or undoing external effects."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exit Safely when Authorization Checks Fail"
+            ]
+          },
+          "purpose": "Try it yourself. Simulate unavailable membership data locally. Keep public help accessible and protected results closed. Restore the lookup and verify the authorized member sees the original result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Containment, Degradation and Recovery Policy** — Select bounded backoff, circuit/stop, queue/reconcile or truthful failure responses, preserving a safe user path rather than claiming completed work or undoing external effects."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat"
+            ]
+          },
+          "purpose": "Start here. Choose one repair that changes the predicted cause. State what would falsify it before editing the code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Verifiable Corrective Change and Adverse Regression** — Repair the actual mechanism, verify failing-before/passing-after at the relevant HTTP/DB/worker/browser boundaries and check unrelated tenant/privacy/normal cases."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R1531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Driven Development"
+            ]
+          },
+          "purpose": "Try it yourself. Reproduce the stale result with a fresh fixture. Apply the repair and repeat the failed case alongside a denied read and a successful read. Preserve all three observations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Verifiable Corrective Change and Adverse Regression** — Repair the actual mechanism, verify failing-before/passing-after at the relevant HTTP/DB/worker/browser boundaries and check unrelated tenant/privacy/normal cases."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Start here. Read the purpose of a blameless review. Identify what information was available when someone chose to retry.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Blameless Review, Human Factors and Operational Limits** — Write an observed-facts versus hypotheses timeline with action owners, follow-up checks and concrete prevention; do not call a local simulation an actual workplace incident or production drill."
+          },
+          "outcomeIds": [
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lessons Learned"
+            ]
+          },
+          "purpose": "Try it yourself. Rewrite a blame statement as a missing signal or confusing control. Give the corrective action an owner, a due point and an observable completion check.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Blameless Review, Human Factors and Operational Limits** — Write an observed-facts versus hypotheses timeline with action owners, follow-up checks and concrete prevention; do not call a local simulation an actual workplace incident or production drill."
+          },
+          "outcomeIds": [
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clear, Live Handoff"
+            ]
+          },
+          "purpose": "Start here. Identify the information a new responder needs to continue the investigation. Include the current impact and safe next action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**CI/SLI/Runbook Feedback and Repeated Recheck** — Feed the discovered failure into a proportionate test, quality gate, alert or troubleshooting guide, rerun after repair and explicitly hand actual deployment/restore/rollout to APP7."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. Add the failed case to the local checks. Recompute the indicator and have a second reader repeat the recovery steps. Record deployment and restore questions for APP7.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**CI/SLI/Runbook Feedback and Repeated Recheck** — Feed the discovered failure into a proportionate test, quality gate, alert or troubleshooting guide, rerun after repair and explicitly hand actual deployment/restore/rollout to APP7."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O12"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Performance Load, Measurement Bias and Corrective Experiment",
+      "coverage": "partial",
+      "gap": "Use only an owned loopback fixture at a small preset limit. Report skipped work and uncertainty.",
+      "resources": [
+        {
+          "resource": "R1571",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Open and closed models"
+            ]
+          },
+          "purpose": "Start here. Compare scheduling a new request after completion with scheduling one at a fixed time. Decide which fits people checking receipts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User Workload, Arrival Model and Local Safety Budget** — Choose realistic operation mix, request/body sizes, tenants, bounded concurrency/arrival and failure classes, with a locally owned loopback load ceiling."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R769",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Options"
+            ]
+          },
+          "purpose": "Try it yourself. Plan ten small reads on your own loopback fixture at one per second with at most two active. Include two groups, a denial and a stop rule. Count any skipped arrivals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**User Workload, Arrival Model and Local Safety Budget** — Choose realistic operation mix, request/body sizes, tenants, bounded concurrency/arrival and failure classes, with a locally owned loopback load ceiling."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding performance markers"
+            ]
+          },
+          "purpose": "Start here. Mark the start and visible result for one user action. Decide whether first-load work belongs in this measurement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Warm-up, Cache, Hardware and Comparison Controls** — Pin device/software, data snapshot, warm/cold caches, compiler/JIT warm-up and background work; compare only meaningful matched trial conditions."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R702",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Caches"
+            ]
+          },
+          "purpose": "Try it yourself. Run three matched pairs from the same stored snapshot. Keep device, runtime and background work stable. Separate first-load and warm-cache results and record cache hits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Warm-up, Cache, Hardware and Comparison Controls** — Pin device/software, data snapshot, warm/cold caches, compiler/JIT warm-up and background work; compare only meaningful matched trial conditions."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R792",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Quantiles"
+            ]
+          },
+          "purpose": "Start here. Read how a quantile describes a position in a distribution. Keep failed operations visible alongside the timed successes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Latency Distributions, Errors and Throughput** — Record p50/p95/p99 only with sufficient samples and interpretation, and include failed operations, resource pressure, counts and variance rather than one deceptively favorable average."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "See it work. During ten seconds, 20 attempts produce 18 completions and two errors. The completion rate is 1.8 per second. The error fraction is two out of 20.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Latency Distributions, Errors and Throughput** — Record p50/p95/p99 only with sufficient samples and interpretation, and include failed operations, resource pressure, counts and variance rather than one deceptively favorable average."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1572",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A percentile of requests finishes in a specified duration"
+            ]
+          },
+          "purpose": "Try it yourself. Sort the successful durations and report their median with the failure count. Explain why this small sample cannot support a stable estimate of rare tail delays.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Latency Distributions, Errors and Throughput** — Record p50/p95/p99 only with sufficient samples and interpretation, and include failed operations, resource pressure, counts and variance rather than one deceptively favorable average."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1571",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Drawbacks of using the closed model"
+            ]
+          },
+          "purpose": "Start here. Follow what happens to the next request when the previous one slows down. Mark the scheduled and actual start separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Generator Saturation, Open/Closed Loop and Coordinated Omission** — Demonstrate or diagnose a slowed client generator and distinguish scheduled arrival timestamps from observed completion so extreme user delays are not hidden by coordinated omission."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R771",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuration-related iteration drops"
+            ]
+          },
+          "purpose": "See it work. Four starts were due but the client launched only three. Timing the three completions alone hides the missing arrival.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Generator Saturation, Open/Closed Loop and Coordinated Omission** — Demonstrate or diagnose a slowed client generator and distinguish scheduled arrival timestamps from observed completion so extreme user delays are not hidden by coordinated omission."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R770",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Iteration duration affects the necessary allocation"
+            ]
+          },
+          "purpose": "Try it yourself. Model a busy generator on paper. Compare planned, started, dropped and completed counts. Show how waiting for every completion changes the offered rate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Generator Saturation, Open/Closed Loop and Coordinated Omission** — Demonstrate or diagnose a slowed client generator and distinguish scheduled arrival timestamps from observed completion so extreme user delays are not hidden by coordinated omission."
+          },
+          "outcomeIds": [
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1132",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "perf_hooks.monitorEventLoopDelay([options])"
+            ]
+          },
+          "purpose": "Start here. Read how the delay monitor samples the Node event loop. Note its units before comparing with millisecond response times.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Correlate CPU, Memory, Event Loop and Database Contention** — Use real process/pool/queue/host observations to test two plausible bottleneck hypotheses, explicitly qualifying missing spans and timing noise."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1555",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "27.2.3. pg_stat_activity"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a slow local query waiting on a row with work blocking the application thread. Capture database wait, process CPU, memory, pool pressure and loop delay. Mark unavailable evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Correlate CPU, Memory, Event Loop and Database Contention** — Use real process/pool/queue/host observations to test two plausible bottleneck hypotheses, explicitly qualifying missing spans and timing noise."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring duration between markers"
+            ]
+          },
+          "purpose": "Start here. Choose the same timing marks for both versions. Keep the request mix, data and warm-up policy fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Bounded Improvement and Matched Regression** — Fix a query, blocking code path or queue policy, compare repeated baseline/post-change distributions including error/failure/authorization outcomes, and defend uncertainty."
+          },
+          "outcomeIds": [
+            "APP6-O13",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1572",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Multiple thresholds on a single metric"
+            ]
+          },
+          "purpose": "Try it yourself. Change one suspected bottleneck and alternate baseline and repaired runs. Compare elapsed time, error counts and authorization results. Reject a faster version that returns the wrong data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**One Bounded Improvement and Matched Regression** — Fix a query, blocking code path or queue policy, compare repeated baseline/post-change distributions including error/failure/authorization outcomes, and defend uncertainty."
+          },
+          "outcomeIds": [
+            "APP6-O13",
+            "APP6-O15"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1572",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Thresholds"
+            ]
+          },
+          "purpose": "Start here. Read how a threshold turns observations into a pass or fail decision. Identify which metric your proposed change can affect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Statistical Gate, False Positives and Scope** — Choose a proportionate regression threshold informed by measured run-to-run variance; disclose local-only capacity limits and avoid unapproved public-service load or denial-of-service tests."
+          },
+          "outcomeIds": [
+            "APP6-O4",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        },
+        {
+          "resource": "R1132",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benchmark comparison with Welch's t-test"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the spread of repeated baseline runs before choosing a limit. Test that limit on an unchanged run and a deliberately delayed local fixture. Document false alarms and machine limits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Statistical Gate, False Positives and Scope** — Choose a proportionate regression threshold informed by measured run-to-run variance; disclose local-only capacity limits and avoid unapproved public-service load or denial-of-service tests."
+          },
+          "outcomeIds": [
+            "APP6-O4",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Maintainability, Review and Tested Change Economics",
+      "coverage": "partial",
+      "gap": "Record actual change cost and compare externally visible behavior before and after the edit.",
+      "resources": [
+        {
+          "resource": "R857",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modularity"
+            ]
+          },
+          "purpose": "Start here. Read why module boundaries matter when a rule changes. Trace how many files must change to adjust the receipt deadline.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Change Friction, Dependency Ownership and Real Risk** — Identify repeated defects, coupling, brittle fixtures, upgrade pressure and confusing API boundaries in an existing component; do not use code length alone as a metric."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R806",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Toil Defined"
+            ]
+          },
+          "purpose": "Try it yourself. Record repeated edits, test setup time and review questions for that change. Identify one dependency that explains the effort and a smaller boundary to try.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Change Friction, Dependency Ownership and Real Risk** — Identify repeated defects, coupling, brittle fixtures, upgrade pressure and confusing API boundaries in an existing component; do not use code length alone as a metric."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R384",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Definition Of Refactoring"
+            ]
+          },
+          "purpose": "Start here. Find what a refactoring promises to preserve. Record the actual behavior before moving the receipt rule.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Characterization Tests before Refactoring** — Record externally observable client/API/DB behavior and negative tests, then make a small defensible structure change rather than speculative plugin frameworks."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R1222",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Capture a success, a denied read and a stale update through the API. Move one decision into a named function and compare response fields and stored rows with the originals.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Characterization Tests before Refactoring** — Record externally observable client/API/DB behavior and negative tests, then make a small defensible structure change rather than speculative plugin frameworks."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R1573",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Rule Severities"
+            ]
+          },
+          "purpose": "Start here. Read what a warning and an error do to a check. Trace one diagnostic to the behavior it might affect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Static Findings, Reviewer Judgment and Accepted Exceptions** — Compare lint/type/security clues with actual reachable behavior, document a justified false positive or fix and explain its risk/expiry."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R158",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Label comment severity"
+            ]
+          },
+          "purpose": "Try it yourself. Review a real local finding. Fix it or record why it cannot affect this path. Include the evidence, responsible reviewer and condition for revisiting an exception.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Static Findings, Reviewer Judgment and Accepted Exceptions** — Compare lint/type/security clues with actual reachable behavior, document a justified false positive or fix and explain its risk/expiry."
+          },
+          "outcomeIds": [
+            "APP6-O7",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R851",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Separate Out Refactorings"
+            ]
+          },
+          "purpose": "Start here. Find why a behavior change can be hard to review alongside code movement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reviewable Diff, Alternatives and Traceability** — Publish changed contract, risk, causal defect, alternatives and test evidence in a compact PR-quality review while protecting sensitive logs/data."
+          },
+          "outcomeIds": [
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. Draft two small change descriptions. Give each a reason, an alternative and a test. Keep private data out and point to the exact result a reviewer should repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Reviewable Diff, Alternatives and Traceability** — Publish changed contract, risk, causal defect, alternatives and test evidence in a compact PR-quality review while protecting sensitive logs/data."
+          },
+          "outcomeIds": [
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Functionality"
+            ]
+          },
+          "purpose": "Start here. Check which behavior a reviewer should verify from the outside. Include a case the code author may have missed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Behavior, Performance and Reliability after Change** — Verify stable API, tenant permissions, fixtures, user workflow and measured incident/regression indicators after the refactor, without inventing long-run developer productivity trends."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Collecting Indicators"
+            ]
+          },
+          "purpose": "Try it yourself. Rerun the browser, API and SQL checks after refactoring. Compare eligible counts, latency and the denied path under the same workload. Record observed effort without forecasting long-term savings.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Behavior, Performance and Reliability after Change** — Verify stable API, tenant permissions, fixtures, user workflow and measured incident/regression indicators after the refactor, without inventing long-run developer productivity trends."
+          },
+          "outcomeIds": [
+            "APP6-O2",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Documentation"
+            ]
+          },
+          "purpose": "Start here. Identify which instructions become stale when the receipt check changes. Start from a clean practice copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Runbook, Ownership and Future Work Handoff** — Update clean local test/debug/cleanup instructions and bounded quality evidence, reserving deployed operations, backup/restore and release management for APP7."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clear, Live Handoff"
+            ]
+          },
+          "purpose": "Try it yourself. Have another reader start, diagnose and stop the fixture using your notes. Record the first missing step and who owns it. Leave live rollout and backup procedures for APP7.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Runbook, Ownership and Future Work Handoff** — Update clean local test/debug/cleanup instructions and bounded quality evidence, reserving deployed operations, backup/restore and release management for APP7."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O14"
+          ],
+          "assessmentIds": [
+            "APP6-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "One Quality Upgrade and Independent Engineering Defense",
+      "coverage": "partial",
+      "gap": "Use accepted evidence from your own product. The final independent defense in 12.5 remains course-only.",
+      "resources": [
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Do You and Your Users Care About?"
+            ]
+          },
+          "purpose": "Start here. Choose one APP5 task with a consequence a user could describe. Revisit the risk you originally rated highest.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One APP5 Product, Risk Register and Prior Decisions** — Improve the same existing React/Fastify/PostgreSQL codebase assessed by APP6-AS1–AS6, mapping each independently accepted gate to the real risk it addresses."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O16"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Tests"
+            ]
+          },
+          "purpose": "Try it yourself. Attach accepted evidence to each priority risk. Identify which test would detect a regression and where only an assumption supports the decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One APP5 Product, Risk Register and Prior Decisions** — Improve the same existing React/Fastify/PostgreSQL codebase assessed by APP6-AS1–AS6, mapping each independently accepted gate to the real risk it addresses."
+          },
+          "outcomeIds": [
+            "APP6-O1",
+            "APP6-O16"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R1570",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Follow a consistent build process"
+            ]
+          },
+          "purpose": "Start here. Trace the reviewed source through its declared tools and local test commands to the artifact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Reusable Tests, CI and Trusted Build Inputs** — Integrate seeded negative/property/flake regressions with actual local CI gates, dependency/SBOM/hash provenance and secret-safe untrusted contribution boundaries, citing accepted evidence instead of copying reports."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using third-party actions"
+            ]
+          },
+          "purpose": "Try it yourself. Rebuild from prepared inputs and compare the output with the expected record. Show how an unapproved input halts the check and list any hosted protections you cannot demonstrate locally.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Reusable Tests, CI and Trusted Build Inputs** — Integrate seeded negative/property/flake regressions with actual local CI gates, dependency/SBOM/hash provenance and secret-safe untrusted contribution boundaries, citing accepted evidence instead of copying reports."
+          },
+          "outcomeIds": [
+            "APP6-O5",
+            "APP6-O6",
+            "APP6-O8"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decision Making Using SLOs and Error Budgets"
+            ]
+          },
+          "purpose": "Start here. Revisit the user outcome that informed your quality decision. Keep the population and window fixed for both runs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Telemetry, SLO, Fault and Load Recheck** — Demonstrate one real sampled task/metric and error budget calculation, a controlled load/incident repair and rechecked data/privacy/accessibility behavior with local limits."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O11",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Four Golden Signals"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat one bounded fault and its matched control. Compare raw counts, budget, observed waits and generator limits. Explain which signal best supports your decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Telemetry, SLO, Fault and Load Recheck** — Demonstrate one real sampled task/metric and error budget calculation, a controlled load/incident repair and rechecked data/privacy/accessibility behavior with local limits."
+          },
+          "outcomeIds": [
+            "APP6-O10",
+            "APP6-O11",
+            "APP6-O13"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose"
+            ]
+          },
+          "purpose": "Start here. Start with the unfamiliar case supplied for the defense. Write two explanations and one observation that would distinguish them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Test, Incident or Supply-Chain Failure** — Respond to a new bounded flake, unsafe PR secret/artifact path, false telemetry, regression or unexpected dependency failure, reproduce and correct the responsible layer and verify accepted earlier work remains valid."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15",
+            "APP6-O16"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat"
+            ]
+          },
+          "purpose": "Try it yourself. Preserve the failure, make one justified repair and repeat the affected checks on clean data. Show the reviewer a remaining uncertainty and a safe way to investigate it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Unfamiliar Test, Incident or Supply-Chain Failure** — Respond to a new bounded flake, unsafe PR secret/artifact path, false telemetry, regression or unexpected dependency failure, reproduce and correct the responsible layer and verify accepted earlier work remains valid."
+          },
+          "outcomeIds": [
+            "APP6-O12",
+            "APP6-O15",
+            "APP6-O16"
+          ],
+          "assessmentIds": [
+            "APP6-AS7"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1573",
+  "kind": "documentation",
+  "title": "ESLint, Configure Rules",
+  "access": {
+    "mode": "free",
+    "url": "https://eslint.org/docs/latest/use/configure/rules",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Rule Severities” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1556",
+  "kind": "article",
+  "title": "Google Testing Blog, Flaky Tests at Google and How We Mitigate Them",
+  "access": {
+    "mode": "free",
+    "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Flaky Tests at Google and How We Mitigate Them” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

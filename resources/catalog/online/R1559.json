@@ -1,0 +1,15 @@
+{
+  "id": "R1559",
+  "kind": "documentation",
+  "title": "OWASP, Secrets Management Cheat Sheet",
+  "access": {
+    "mode": "free",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "notes": "Apply the guidance to disposable synthetic fixtures only. Keep credentials out of test reports."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “2.7 Secret Lifecycle”, “9 Incident Response” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

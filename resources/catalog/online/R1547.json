@@ -1,0 +1,15 @@
+{
+  "id": "R1547",
+  "kind": "article",
+  "title": "Martin Fowler, Test Coverage",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/bliki/TestCoverage.html",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Test Coverage” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

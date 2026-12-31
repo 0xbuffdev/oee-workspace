@@ -1,0 +1,15 @@
+{
+  "id": "R1570",
+  "kind": "documentation",
+  "title": "SLSA v1.2, Build: Requirements for producing artifacts",
+  "access": {
+    "mode": "free",
+    "url": "https://slsa.dev/spec/v1.2/build-requirements",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Provenance generation”, “Follow a consistent build process” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

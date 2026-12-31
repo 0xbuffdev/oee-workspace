@@ -1,0 +1,15 @@
+{
+  "id": "R1557",
+  "kind": "documentation",
+  "title": "GitHub Docs, Workflow syntax for GitHub Actions",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “on”, “How permissions are calculated for a workflow job” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

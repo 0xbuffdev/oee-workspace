@@ -1,0 +1,15 @@
+{
+  "id": "R1552",
+  "kind": "documentation",
+  "title": "Stryker, What is mutation testing?",
+  "access": {
+    "mode": "free",
+    "url": "https://stryker-mutator.io/docs/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What is mutation testing?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1549",
+  "kind": "documentation",
+  "title": "fast-check, Getting Started",
+  "access": {
+    "mode": "free",
+    "url": "https://fast-check.dev/docs/introduction/getting-started/",
+    "notes": "Read the example and try the idea in a local Node fixture. No online editor or extra package is required."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Walk through the test”, “Property” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1551",
+  "kind": "article",
+  "title": "Hillel Wayne, Metamorphic Testing",
+  "access": {
+    "mode": "free",
+    "url": "https://www.hillelwayne.com/post/metamorphic-testing/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Metamorphic Testing” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

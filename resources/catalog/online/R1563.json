@@ -1,0 +1,15 @@
+{
+  "id": "R1563",
+  "kind": "documentation",
+  "title": "Reproducible Builds, What's in a build environment?",
+  "access": {
+    "mode": "free",
+    "url": "https://reproducible-builds.org/docs/perimeter/",
+    "notes": "Read the named section. Use synthetic data and a local practice service."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What's in a build environment?”, “Content” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

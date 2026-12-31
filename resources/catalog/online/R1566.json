@@ -1,0 +1,15 @@
+{
+  "id": "R1566",
+  "kind": "documentation",
+  "title": "GitHub Docs, Artifact attestations",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations",
+    "notes": "Review the public examples without publishing, sharing secrets or running contributed code."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Verifying artifact attestations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
