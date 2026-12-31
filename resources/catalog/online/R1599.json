@@ -1,0 +1,15 @@
+{
+  "id": "R1599",
+  "kind": "course-material",
+  "title": "HashiCorp, Build infrastructure with Docker and Terraform",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Resources” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

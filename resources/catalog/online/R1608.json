@@ -1,0 +1,15 @@
+{
+  "id": "R1608",
+  "kind": "documentation",
+  "title": "SLSA 1.2, Verifying artifacts",
+  "access": {
+    "mode": "free",
+    "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Step 2: Check expectations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

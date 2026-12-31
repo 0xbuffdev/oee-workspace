@@ -1,0 +1,15 @@
+{
+  "id": "R1585",
+  "kind": "documentation",
+  "title": "Docker, docker compose down",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/reference/cli/docker/compose/down/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

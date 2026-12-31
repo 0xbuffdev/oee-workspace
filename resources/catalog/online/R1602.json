@@ -1,0 +1,15 @@
+{
+  "id": "R1602",
+  "kind": "documentation",
+  "title": "OpenTofu, Dependency Lock File",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/language/files/dependency-lock/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Understanding Lock File Changes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

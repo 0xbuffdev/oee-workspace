@@ -1,0 +1,15 @@
+{
+  "id": "R1604",
+  "kind": "documentation",
+  "title": "OpenTofu, Command: apply",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/cli/commands/apply/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Saved Plan Mode” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1612",
+  "kind": "documentation",
+  "title": "GitLab, Batched background migrations",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.gitlab.com/development/database/batched_background_migrations/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Depending on migrated data” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

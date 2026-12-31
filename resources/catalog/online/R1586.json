@@ -1,0 +1,15 @@
+{
+  "id": "R1586",
+  "kind": "documentation",
+  "title": "Docker, How image layers and the build cache work",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A container adds one writable layer” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

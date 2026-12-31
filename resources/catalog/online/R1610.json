@@ -1,0 +1,15 @@
+{
+  "id": "R1610",
+  "kind": "documentation",
+  "title": "GitHub Docs, OpenID Connect",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/concepts/security/openid-connect",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Understanding the OIDC token” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

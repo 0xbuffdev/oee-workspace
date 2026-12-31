@@ -1,0 +1,15 @@
+{
+  "id": "R1582",
+  "kind": "documentation",
+  "title": "Docker, Volumes",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/storage/volumes/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A volume's lifecycle” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

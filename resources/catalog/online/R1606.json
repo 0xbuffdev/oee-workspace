@@ -1,0 +1,15 @@
+{
+  "id": "R1606",
+  "kind": "documentation",
+  "title": "OpenTofu, State Locking",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/language/state/locking/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “State Locking” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

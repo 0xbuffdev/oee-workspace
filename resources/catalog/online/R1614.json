@@ -1,0 +1,15 @@
+{
+  "id": "R1614",
+  "kind": "documentation",
+  "title": "Cloudflare Workers, Pricing",
+  "access": {
+    "mode": "free",
+    "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Network Egress” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

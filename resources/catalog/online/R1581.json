@@ -1,0 +1,15 @@
+{
+  "id": "R1581",
+  "kind": "documentation",
+  "title": "Docker, Control startup and shutdown order in Compose",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Control startup” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

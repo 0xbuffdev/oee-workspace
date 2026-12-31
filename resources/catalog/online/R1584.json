@@ -1,0 +1,15 @@
+{
+  "id": "R1584",
+  "kind": "documentation",
+  "title": "Docker, Specify a project name",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/compose/how-tos/project-name/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Set a project name” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

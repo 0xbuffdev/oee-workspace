@@ -1,0 +1,15 @@
+{
+  "id": "R1603",
+  "kind": "documentation",
+  "title": "OpenTofu, Input Variables",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/language/values/variables/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Custom Validation Rules” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

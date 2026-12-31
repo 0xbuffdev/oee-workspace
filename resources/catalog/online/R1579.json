@@ -1,0 +1,15 @@
+{
+  "id": "R1579",
+  "kind": "documentation",
+  "title": "Docker, Networking in Compose",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/compose/how-tos/networking/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Verify network membership” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

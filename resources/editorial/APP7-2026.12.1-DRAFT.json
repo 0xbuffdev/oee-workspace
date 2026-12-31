@@ -1,0 +1,4137 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "b93c59ed311f8f124b241233b167cd8b2fc76c49a44154d4ac52c901be30aba1",
+    "specification": "v0.2.0",
+    "course": "APP7",
+    "path": "curriculum/APP/APP7.md"
+  },
+  "notes": "Optional APP7 readings for #102. Use a disposable local deployment with APP5 and APP6 evidence. Reserve 12.5 for the independent defense.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Release Need, User Evidence and Operational Responsibility",
+      "coverage": "partial",
+      "gap": "Start from one reservation and its receipt. Record which failures your local setup can show and who would respond.",
+      "resources": [
+        {
+          "resource": "R1574",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The events of July 2"
+            ]
+          },
+          "purpose": "Start here. Read the July 2 timeline through the first recovery. Which change interrupted requests, and how did operators notice?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Historical Release Problems and Accountable Operations** — Trace the change from manual server replacement to versioned artifacts, supervised runtimes, declarative resources and staged changes through one real deployment failure; DevOps is a responsibility model, not a product checklist."
+          },
+          "outcomeIds": [
+            "APP7-O1"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1574",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What went wrong"
+            ]
+          },
+          "purpose": "See it work. A rule reached many sites at once. Tests checked its answers but missed how much processor time it could consume. A wider rollout multiplied that cost.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Historical Release Problems and Accountable Operations** — Trace the change from manual server replacement to versioned artifacts, supervised runtimes, declarative resources and staged changes through one real deployment failure; DevOps is a responsibility model, not a product checklist."
+          },
+          "outcomeIds": [
+            "APP7-O1"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deployment"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch the same change on one manually updated host and then on two supervised versions with a recorded configuration. Mark who can pause each rollout and recover the last good version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Historical Release Problems and Accountable Operations** — Trace the change from manual server replacement to versioned artifacts, supervised runtimes, declarative resources and staged changes through one real deployment failure; DevOps is a responsibility model, not a product checklist."
+          },
+          "outcomeIds": [
+            "APP7-O1"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Do You and Your Users Care About?"
+            ]
+          },
+          "purpose": "Start here. Return to the APP6 receipt deadline. Identify what Ada needs to see after booking and what the service must keep private.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Carry Forward a Protected APP5 Journey and APP6 Gates** — Reuse the already functioning React/Fastify/PostgreSQL app, verified tenant permissions, private files/jobs, quality checks and task-centered signals; identify the *new* release/restore/ingress obligations."
+          },
+          "outcomeIds": [
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modeling User Journeys"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat one allowed booking and one denied receipt read on your APP5 copy. Keep the original quality results and list which observations you need again after deployment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Carry Forward a Protected APP5 Journey and APP6 Gates** — Reuse the already functioning React/Fastify/PostgreSQL app, verified tenant permissions, private files/jobs, quality checks and task-centered signals; identify the *new* release/restore/ingress obligations."
+          },
+          "outcomeIds": [
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1575",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Illustrative example"
+            ]
+          },
+          "purpose": "Start here. Follow the sample request from the public service to its private dependency. Find the network and volume names before reading the commands.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Running Topology, Trust Owners and Named Resources** — Map actual proxy, app, database, optional worker, files, ports and administrative access, naming which layer controls credentials, TLS, network, persistence and operator actions."
+          },
+          "outcomeIds": [
+            "APP7-O1"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Try it yourself. Draw your actual path from client to proxy, app, database and receipt worker. Label each port, data owner and trust decision. Mark any path around the proxy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Running Topology, Trust Owners and Named Resources** — Map actual proxy, app, database, optional worker, files, ports and administrative access, naming which layer controls credentials, TLS, network, persistence and operator actions."
+          },
+          "outcomeIds": [
+            "APP7-O1"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Develop robust workload health models"
+            ]
+          },
+          "purpose": "Start here. Look for a health check that tells you whether a user can finish a task. Decide which observation would stop a release.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Release Acceptance, Recovery Scope and Wrong-Target Risks** — Publish measurable authorized/denied task, availability, in-flight, preservation and isolation criteria, mark which goals are locally testable and identify irreversible state and operator error risks."
+          },
+          "outcomeIds": [
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Defining Objectives"
+            ]
+          },
+          "purpose": "Try it yourself. Set a deadline, a rule for unfinished receipts and an expected denial. Add a check that stops the run if the database name differs. Predict what must survive a switch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Release Acceptance, Recovery Scope and Wrong-Target Risks** — Publish measurable authorized/denied task, availability, in-flight, preservation and isolation criteria, mark which goals are locally testable and identify irreversible state and operator error risks."
+          },
+          "outcomeIds": [
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R857",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Virtue of Boring"
+            ]
+          },
+          "purpose": "Start here. Find the cost of an unfamiliar component. Which part of the booking flow requires a separate service today?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Deployment Choice and Evidence Map** — Choose a free locally reproducible modular-monolith topology over premature clusters, and trace each operational acceptance to a distinct exercise, trusted artifact, observation or acknowledged gap."
+          },
+          "outcomeIds": [
+            "APP7-O14"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Launch Coordination Checklist"
+            ]
+          },
+          "purpose": "Try it yourself. Make a short launch list for one app with a worker. Pair each risk with a real check, its owner and its evidence. Explain what a cluster would add to this small lab.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Deployment Choice and Evidence Map** — Choose a free locally reproducible modular-monolith topology over premature clusters, and trace each operational acceptance to a distinct exercise, trusted artifact, observation or acknowledged gap."
+          },
+          "outcomeIds": [
+            "APP7-O14"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Supervised Runtime, Composed Networking and Persistent State",
+      "coverage": "partial",
+      "gap": "Use an isolated host and synthetic records. Check the running identities and mounts before changing an owned service.",
+      "resources": [
+        {
+          "resource": "R1576",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "User"
+            ]
+          },
+          "purpose": "Start here. Read how a container selects its user. Compare the numeric user and group with the owner of the writable receipt directory.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Process Identity, Ports and Filesystem Authority** — Inspect actual UID/GID, working directory, listening ports, environment and file/volume ownership; demonstrate a denied protected-path access rather than relying on a YAML setting."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1576",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Working directory"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect the running user, working directory and listening socket. Try writing a harmless marker in the allowed folder and a protected test folder. Explain both results.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Process Identity, Ports and Filesystem Authority** — Inspect actual UID/GID, working directory, listening ports, environment and file/volume ownership; demonstrate a denied protected-path access rather than relying on a YAML setting."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1577",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a restart policy"
+            ]
+          },
+          "purpose": "Start here. Compare what happens after a crash and an intentional stop. Choose a bounded retry policy for a disposable worker.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Supervision, Process Restart and Signal Semantics** — Operate a controlled service runner or supported container supervisor, inspect real restart policy and SIGTERM/portable stop, and trace HTTP, DB connection and worker cleanup under a bounded drain."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1578",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "See it work. A supervisor requests a graceful exit and waits. If the worker outlasts that wait, its cleanup may never finish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Supervision, Process Restart and Signal Semantics** — Operate a controlled service runner or supported container supervisor, inspect real restart policy and SIGTERM/portable stop, and trace HTTP, DB connection and worker cleanup under a bounded drain."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1495",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shutdown Lifecycle"
+            ]
+          },
+          "purpose": "Try it yourself. Start a short local request, request a normal stop and time the last response. Check exit status, unfinished work and whether the supervisor starts a replacement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Supervision, Process Restart and Signal Semantics** — Operate a controlled service runner or supported container supervisor, inspect real restart policy and SIGTERM/portable stop, and trace HTTP, DB connection and worker cleanup under a bounded drain."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1575",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The Compose file"
+            ]
+          },
+          "purpose": "Start here. Identify the difference between a service definition and the container running it. Trace one network and one volume in the example.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**App, Proxy, Database and Worker Composition** — Bring up the real local multi-service topology with named networks, mounts and process roles; distinguish application process, image/container and persisted database/file data."
+          },
+          "outcomeIds": [
+            "APP7-O1",
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verify network membership"
+            ]
+          },
+          "purpose": "Try it yourself. Start the prepared stack. Match each proxy, app, worker and database instance to its service name, network and mounts. Compare with your drawing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**App, Proxy, Database and Worker Composition** — Bring up the real local multi-service topology with named networks, mounts and process roles; distinguish application process, image/container and persisted database/file data."
+          },
+          "outcomeIds": [
+            "APP7-O1",
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Default network and service discovery"
+            ]
+          },
+          "purpose": "Start here. Trace how an app finds its database by service name. Separate the internal service port from any published host port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Loopback Exposure, Service DNS and Direct-Access Denial** — Verify externally reachable/loopback bindings and that private database, backend or worker endpoints are inaccessible from unintended client networks; test paths, not just network diagrams."
+          },
+          "outcomeIds": [
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1580",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Publishing ports"
+            ]
+          },
+          "purpose": "See it work. A proxy published on loopback accepts visits from the host. A database reached only on a private network needs no published host port.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Loopback Exposure, Service DNS and Direct-Access Denial** — Verify externally reachable/loopback bindings and that private database, backend or worker endpoints are inaccessible from unintended client networks; test paths, not just network diagrams."
+          },
+          "outcomeIds": [
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Inspect port mappings"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect bindings and network membership. From the intended client verify proxy access. From a separate isolated test network confirm the private services are unreachable. Record the scope of each result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Loopback Exposure, Service DNS and Direct-Access Denial** — Verify externally reachable/loopback bindings and that private database, backend or worker endpoints are inaccessible from unintended client networks; test paths, not just network diagrams."
+          },
+          "outcomeIds": [
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1581",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Control startup"
+            ]
+          },
+          "purpose": "Start here. Find what Compose waits for when one service depends on another. Stop at the condition that checks health.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Started Is Not Ready—Conditional Dependency Health** — Demonstrate why Compose short-form depends_on only orders starts; use a *real* meaningful service_healthy or equivalent readiness gate, and detect a DB-listening but business-unready state."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1581",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example"
+            ]
+          },
+          "purpose": "See it work. The database process starts first. While it is still preparing, the app cannot commit a booking. Waiting for its health check removes one startup race.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Started Is Not Ready—Conditional Dependency Health** — Demonstrate why Compose short-form depends_on only orders starts; use a *real* meaningful service_healthy or equivalent readiness gate, and detect a DB-listening but business-unready state."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R817",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Readiness probe"
+            ]
+          },
+          "purpose": "Try it yourself. Delay the lab database. Compare start order alone with a readiness gate. Then interrupt the dependency after startup and check whether the app withdraws from traffic.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Started Is Not Ready—Conditional Dependency Health** — Demonstrate why Compose short-form depends_on only orders starts; use a *real* meaningful service_healthy or equivalent readiness gate, and detect a DB-listening but business-unready state."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1582",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A volume's lifecycle"
+            ]
+          },
+          "purpose": "Start here. Identify which data survives removal of an app container. Check where the database, receipt and job intent actually live.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**State Persistence Across Replacement and Worker Restart** — Replace/stop app and worker instances, verify actual SQL data, private objects and durable job intent survive, and reject orphan or cross-environment volumes."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Updating containers on the network"
+            ]
+          },
+          "purpose": "Try it yourself. Save one booking with a pending job. Replace the app and restart the worker. Read the row, private file and job independently. Count the resulting receipts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**State Persistence Across Replacement and Worker Restart** — Replace/stop app and worker instances, verify actual SQL data, private objects and durable job intent survive, and reject orphan or cross-environment volumes."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1583",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understand the risks of running out of memory"
+            ]
+          },
+          "purpose": "Start here. Find what can happen when one service consumes the host’s memory. Choose limits before running the example. Avoid exhausting the host.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Bounded Runtime Resources and Crash-Loop Diagnosis** — Apply reasonable CPU/memory/connection/restart budgets, inject bad config or unavailable DB, collect safe diagnostics and prevent a service from being reported ready while unable to transact."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1577",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Restart policy details"
+            ]
+          },
+          "purpose": "Try it yourself. Give the lab app a missing configuration value under a finite retry limit. Count starts and inspect the first safe diagnostic. Restore the value and verify the task within budget.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Bounded Runtime Resources and Crash-Loop Diagnosis** — Apply reasonable CPU/memory/connection/restart budgets, inject bad config or unavailable DB, collect safe diagnostics and prevent a service from being reported ready while unable to transact."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1584",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Set a project name"
+            ]
+          },
+          "purpose": "Start here. Check how the project name is selected. Verify the exact project and its volumes even if two folders contain identical files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Partial Startup, Teardown and Wrong-Target Protection** — Rehearse failed setup/stop and inspect owned ports, DB sockets, file resources and volumes. Destroy only explicitly named disposable resources, preserving separate restored datasets."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1585",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Try it yourself. Stop partway through starting a disposable copy. Inventory its ports, sockets and mounts. Refuse an ambiguous target. Stop only the confirmed copy and check the other one still works.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Partial Startup, Teardown and Wrong-Target Protection** — Rehearse failed setup/stop and inspect owned ports, DB sockets, file resources and volumes. Destroy only explicitly named disposable resources, preserving separate restored datasets."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Minimal Deployable Artifacts and Verified Runtime Identity",
+      "coverage": "partial",
+      "gap": "Compare the approved artifact with the running one. A matching version label alone cannot establish what an instance runs.",
+      "resources": [
+        {
+          "resource": "R1586",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A container adds one writable layer"
+            ]
+          },
+          "purpose": "Start here. Locate writes made by a running container. Which layer disappears when the instance is replaced?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Image Layers, Runtime Process and Mutable Volumes** — Distinguish image/root filesystem, container process and persistent mounts and show a concrete result from replacing only the immutable app image."
+          },
+          "outcomeIds": [
+            "APP7-O2"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1582",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A volume's lifecycle"
+            ]
+          },
+          "purpose": "Try it yourself. Place one synthetic marker in the writable container layer and another in a named volume. Replace only the instance. Check both paths against your prediction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Image Layers, Runtime Process and Mutable Volumes** — Distinguish image/root filesystem, container process and persistent mounts and show a concrete result from replacing only the immutable app image."
+          },
+          "outcomeIds": [
+            "APP7-O2"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use multi-stage builds"
+            ]
+          },
+          "purpose": "Start here. Follow the first example from the compiler stage to the file copied into the final image. Apply the pattern to your prepared Node build.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source/Build Inputs and Minimal Multistage Output** — Reuse APP6's lockfile, source revision and reviewed dependencies to produce a small runtime image or equivalently inspectable process bundle without unnecessary compilation tools."
+          },
+          "outcomeIds": [
+            "APP7-O2"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1587",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Name your build stages"
+            ]
+          },
+          "purpose": "Try it yourself. Name the build and runtime stages. Copy the built app and required production dependencies. Compare the final inventory with the lockfile and check the app starts without build tools.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Source/Build Inputs and Minimal Multistage Output** — Reuse APP6's lockfile, source revision and reviewed dependencies to produce a small runtime image or equivalently inspectable process bundle without unnecessary compilation tools."
+          },
+          "outcomeIds": [
+            "APP7-O2"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1588",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What is a build context?"
+            ]
+          },
+          "purpose": "Start here. Identify every directory the builder can read. Which files would a broad copy include?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Build Context, Base Digests and Secret Exclusion** — Exclude synthetic credentials and private data from source context and layers, identify reviewed base digest and relevant execution scripts, and inspect actual artifact contents."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1588",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              ".dockerignore files"
+            ]
+          },
+          "purpose": "See it work. An excluded fake secret stays outside the build context. Deleting a copied secret in a later layer can leave the earlier copy intact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Build Context, Base Digests and Secret Exclusion** — Exclude synthetic credentials and private data from source context and layers, identify reviewed base digest and relevant execution scripts, and inspect actual artifact contents."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1589",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pin base image versions"
+            ]
+          },
+          "purpose": "Try it yourself. Pin the reviewed base digest and exclude a dummy marker before building. Inspect context, build scripts, logs and layers for the marker. Stop if it appears anywhere.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Build Context, Base Digests and Secret Exclusion** — Exclude synthetic credentials and private data from source context and layers, identify reviewed base digest and relevant execution scripts, and inspect actual artifact contents."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1590",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What are Docker image digests?"
+            ]
+          },
+          "purpose": "Start here. Find the difference between the tag a person chooses and the digest that identifies content. Stop before the product examples.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Published Digest versus Moving Release Tag** — Record and compare the tested immutable content digest/hash rather than a floating latest tag; verify actual stage/release artifact identity before a handoff."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1589",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pin base image versions"
+            ]
+          },
+          "purpose": "See it work. A tag points to image A during testing and image B at release. The spelling stayed the same while the tested content changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Published Digest versus Moving Release Tag** — Record and compare the tested immutable content digest/hash rather than a floating latest tag; verify actual stage/release artifact identity before a handoff."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1590",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Multi-platform images and manifests"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the approved and selected digests at the same platform and manifest level. Reassign a local tag and repeat. Refuse promotion if the selected content changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Published Digest versus Moving Release Tag** — Record and compare the tested immutable content digest/hash rather than a floating latest tag; verify actual stage/release artifact identity before a handoff."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1589",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "USER"
+            ]
+          },
+          "purpose": "Start here. Locate the user switch in the build. Check which folders the process must write after startup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Nonroot Process, File Ownership and Exit Signals** — Run with least privilege and service-owned writable destinations, prove denied read/write to protected paths and observe startup, log output, bounded shutdown and meaningful health."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1578",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Stop container with timeout (-t, --timeout)"
+            ]
+          },
+          "purpose": "Try it yourself. Start as the restricted user. Check an allowed receipt write and a denied protected write, then send a normal stop. Compare log and exit times with the grace period.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Nonroot Process, File Ownership and Exit Signals** — Run with least privilege and service-owned writable destinations, prove denied read/write to protected paths and observe startup, log output, bounded shutdown and meaningful health."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1589",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create ephemeral containers"
+            ]
+          },
+          "purpose": "Start here. Find which state a replaceable container should leave elsewhere. List the booking records you expect to remain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Actual Replacement and Persistent Business Check** — Replace the built runtime under the declared manager and independently confirm tenant data, relevant file/job states, safe logs and a protected user transaction remain valid."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        },
+        {
+          "resource": "R1582",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a volume with Docker Compose"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the app using the built artifact. Check the running identity, saved booking and queued work. Repeat the owner read and denied read. Check logs for accidental disclosure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Actual Replacement and Persistent Business Check** — Replace the built runtime under the declared manager and independently confirm tenant data, relevant file/job states, safe logs and a protected user transaction remain valid."
+          },
+          "outcomeIds": [
+            "APP7-O3"
+          ],
+          "assessmentIds": [
+            "APP7-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Locally Verified HTTPS and Proxy Trust Boundaries",
+      "coverage": "partial",
+      "gap": "Use only an isolated lab, a reviewed test root and client-specific trust. Keep certificate checks enabled and avoid system-wide trust changes.",
+      "resources": [
+        {
+          "resource": "R912",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Server authentication"
+            ]
+          },
+          "purpose": "Start here. Trace how the client decides which server answered. Match the requested hostname to the certificate’s subject alternative names, then check issuer and dates.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Hostname, SAN, Issuer and Chain Verification** — Explain and *test* how a named host, certificate SAN, issuer, trust root and expiry determine TLS acceptance for a chosen client, not by bypassing verification."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verification"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a verified request with a name absent from the certificate on the same lab listener. Keep the root fixed. Record where the second request stops.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Hostname, SAN, Issuer and Chain Verification** — Explain and *test* how a named host, certificate SAN, issuer, trust root and expiry determine TLS acceptance for a chosen client, not by bypassing verification."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1591",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Local HTTPS"
+            ]
+          },
+          "purpose": "Start here. Find who issues certificates for local names. Use a prepared isolated instance with automatic system trust installation disabled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Scoped Local CA versus Public ACME/DNS** — Use an intentionally configured test trust store or temporary local CA; demonstrate wrong-CA/hostname failure and explain why this does not establish public DNS or public CA trust."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1592",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "DNS-01 challenge"
+            ]
+          },
+          "purpose": "See it work. A public issuer can ask for a particular DNS record as evidence of domain control. A client that trusts a private lab root has seen no such evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Scoped Local CA versus Public ACME/DNS** — Use an intentionally configured test trust store or temporary local CA; demonstrate wrong-CA/hostname failure and explain why this does not establish public DNS or public CA trust."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a custom CA store"
+            ]
+          },
+          "purpose": "Try it yourself. Give one client the approved CA file for a single request. Repeat with an unrelated test CA. Explain why another client may still reject the original certificate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Scoped Local CA versus Public ACME/DNS** — Use an intentionally configured test trust store or temporary local CA; demonstrate wrong-CA/hostname failure and explain why this does not establish public DNS or public CA trust."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1593",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTPS from client to proxy"
+            ]
+          },
+          "purpose": "Start here. Follow the request as far as the proxy. Keep the lab bound to loopback and identify where the encrypted connection ends.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Reverse Proxy to Protected Fastify** — Run Caddy or an equivalent maintained proxy for the same app, verify client→TLS ingress→upstream handling and inspect the actual origin/response boundary."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1593",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTPS from proxy to backend"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the second connection separately. Route a local authenticated request to Fastify. Compare the proxy response with a redacted upstream record and explain your upstream transport choice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Actual Reverse Proxy to Protected Fastify** — Run Caddy or an equivalent maintained proxy for the same app, verify client→TLS ingress→upstream handling and inspect the actual origin/response boundary."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1594",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Headers"
+            ]
+          },
+          "purpose": "Start here. Find which client information the proxy sets by default and when it trusts earlier hops. List the peers the app actually expects.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Forwarded Header and Original Client Spoof Counterexample** — Inject attacker-chosen Forwarded and X-Forwarded-* values through client and direct-backend attempts, demonstrate what the proxy overwrites/ignores and configure only truly trusted hops for application decisions."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "trustProxy"
+            ]
+          },
+          "purpose": "Try it yourself. In your isolated fixture, compare the socket peer with a fictional client address supplied in the request. Verify only the configured proxy can supply trusted metadata. Confirm the direct path is closed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Forwarded Header and Original Client Spoof Counterexample** — Inject attacker-chosen Forwarded and X-Forwarded-* values through client and direct-backend attempts, demonstrate what the proxy overwrites/ignores and configure only truly trusted hops for application decisions."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R946",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Block access to your cookies"
+            ]
+          },
+          "purpose": "Start here. Find the distinct protections offered by Secure and HttpOnly. Follow the cookie’s scope through SameSite before leaving the page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cookies, Origin, CSRF and Direct Backend Restrictions** — Verify secure session transport, appropriate SameSite/HttpOnly/origin assumptions and API authorization through the proxy and denied bypass, without mistaking CORS for a firewall."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Standard Headers to Verify Origin"
+            ]
+          },
+          "purpose": "Try it yourself. Check a permitted action through local HTTPS, then a request with an unexpected origin. Verify rejection leaves the row unchanged. Record cookie attributes without values and check direct access separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Cookies, Origin, CSRF and Direct Backend Restrictions** — Verify secure session transport, appropriate SameSite/HttpOnly/origin assumptions and API authorization through the proxy and denied bypass, without mistaking CORS for a firewall."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1594",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "The http transport"
+            ]
+          },
+          "purpose": "Start here. Distinguish waiting for an upstream connection from waiting for its response headers. Set short, explicit limits for the test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Proxy Body/Timeout and Unready Upstream Failure** — Test bounded request body, unavailable backend and carefully chosen upstream timeout with honest status and no trusted identity from an unverified hop."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "bodyLimit"
+            ]
+          },
+          "purpose": "Try it yourself. Send two tiny test bodies on opposite sides of your lab limit. Then pause the upstream. Compare status, elapsed time and stored actions for each case. Check for an ambiguous commit before retrying.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Proxy Body/Timeout and Unready Upstream Failure** — Test bounded request body, unavailable backend and carefully chosen upstream timeout with honest status and no trusted identity from an unverified hop."
+          },
+          "outcomeIds": [
+            "APP7-O4",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1591",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "CA Root"
+            ]
+          },
+          "purpose": "Start here. Identify which root the test client trusts and where its key stays. Keep private keys out of the evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Expiry, Trust Cleanup and Authenticity Limits** — Show expiry or intentional certificate replacement behavior, remove temporary client/system test trust and document which local verifications do not establish public PKI readiness."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a custom CA store"
+            ]
+          },
+          "purpose": "Try it yourself. Replace the local certificate under a second test root. Check the old trust choice fails and the new one succeeds. Remove the temporary client setting and repeat in a clean client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Expiry, Trust Cleanup and Authenticity Limits** — Show expiry or intentional certificate replacement behavior, remove temporary client/system test trust and document which local verifications do not establish public PKI readiness."
+          },
+          "outcomeIds": [
+            "APP7-O4"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Isolated Environments, Runtime Secrets and Operator Privileges",
+      "coverage": "partial",
+      "gap": "Use invented credentials and separate storage. Inspect permission decisions without copying credential values into evidence.",
+      "resources": [
+        {
+          "resource": "R1584",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example use cases"
+            ]
+          },
+          "purpose": "Start here. Find how two copies of the same application can run on one host. Which resources could still point to the same place?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Test, Staging and Release-Like Ownership** — Name two independently created free local environments, with distinct data/volumes, service users, ports and configuration scopes rather than mere filename prefixes."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1579",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Specify custom networks"
+            ]
+          },
+          "purpose": "Try it yourself. Give stage and rehearsal distinct project names, ports, networks, roles and data paths. Save a different booking in each. Compare actual resource identities with the plan.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Test, Staging and Release-Like Ownership** — Name two independently created free local environments, with distinct data/volumes, service users, ports and configuration scopes rather than mere filename prefixes."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1595",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using build secrets"
+            ]
+          },
+          "purpose": "Start here. Trace which build step receives a temporary value. Explain why a database login belongs with the running service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build-Time versus Runtime Secrets and Client Artifacts** — Demonstrate that private DB/session/release credentials do not enter frontend JavaScript bundles, image build layers, checked-in source or client-facing responses."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1596",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Single-service secret injection"
+            ]
+          },
+          "purpose": "See it work. The app can read its assigned file at runtime. A browser downloading the JavaScript bundle should receive no copy of that file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build-Time versus Runtime Secrets and Client Artifacts** — Demonstrate that private DB/session/release credentials do not enter frontend JavaScript bundles, image build layers, checked-in source or client-facing responses."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1588",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              ".dockerignore files"
+            ]
+          },
+          "purpose": "Try it yourself. Use a unique dummy marker. Inspect build input, layers, client output and logs locally. Record only where the marker was found. Correct any exposure and rebuild from clean inputs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build-Time versus Runtime Secrets and Client Artifacts** — Demonstrate that private DB/session/release credentials do not enter frontend JavaScript bundles, image build layers, checked-in source or client-facing responses."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deny by Default"
+            ]
+          },
+          "purpose": "Start here. Decide what startup must do if the target or credential is missing. Do not fall back to a development identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Fail-Closed Configuration and Effective Role** — Reject missing/unsafe configuration before traffic; independently verify configured runtime identity, actual DB privilege and tenant/role isolation rather than trust an env var string."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1265",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.27.1. Session Information Functions"
+            ]
+          },
+          "purpose": "Try it yourself. Remove one required setting and verify no traffic is admitted. Restore it and compare current database, session user and effective user. Confirm a second tenant cannot read the booking.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Fail-Closed Configuration and Effective Role** — Reject missing/unsafe configuration before traffic; independently verify configured runtime identity, actual DB privilege and tenant/role isolation rather than trust an env var string."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.7 Secret Lifecycle"
+            ]
+          },
+          "purpose": "Start here. Follow a credential from creation to revocation. Identify the point when a new connection must use the replacement.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Scoped Injection and Safe Rotation** — Inject only fabricated credentials through a suitable local runtime secret mechanism, rotate a session/DB credential with documented cutover and revocation and verify service continuity or explicit fail-closed behavior."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1596",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Single-service secret injection"
+            ]
+          },
+          "purpose": "Try it yourself. Rotate a fabricated credential for one lab service. Verify a new connection succeeds and the retired value fails on a fresh connection. Check how existing sessions end without printing either value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Scoped Injection and Safe Rotation** — Inject only fabricated credentials through a suitable local runtime secret mechanism, rotate a session/DB credential with documented cutover and revocation and verify service continuity or explicit fail-closed behavior."
+          },
+          "outcomeIds": [
+            "APP7-O5"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1559",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.3 Access Control"
+            ]
+          },
+          "purpose": "Start here. Separate the ability to approve a release from the ability to read secrets or restore data. Give each task a named role.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Release Approval, Restore Authority and State Exposure** — Distinguish ordinary code/tests, deploy operator, secret custodian and restore permissions; inspect logs/IaC plan/state and artifacts for synthetic secrets and unjustified administrative power."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Sensitive Data in State"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect only a disposable plan and state with dummy inputs. Compare who can open them with who can deploy. Restrict access and record the permission change without attaching the files.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Release Approval, Restore Authority and State Exposure** — Distinguish ordinary code/tests, deploy operator, secret custodian and restore permissions; inspect logs/IaC plan/state and artifacts for synthetic secrets and unjustified administrative power."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Least Privileges"
+            ]
+          },
+          "purpose": "Start here. List what stage needs to read and what belongs only to rehearsal. Start with an allowed control so a broken connection cannot masquerade as a denial.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two-Environment Negative Verification** — Attempt cross-env DB/file/credential access and unintended direct backend entry, inspect denied access and safely test environment cleanup without deleting the other instance."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        },
+        {
+          "resource": "R1265",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.27.2. Access Privilege Inquiry Functions"
+            ]
+          },
+          "purpose": "Try it yourself. Verify cross-environment denials for synthetic rows, files and account use. Check direct backend access separately. Stop stage and prove the rehearsal marker remains available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two-Environment Negative Verification** — Attempt cross-env DB/file/credential access and unintended direct backend entry, inspect denied access and safely test environment cleanup without deleting the other instance."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Applied Infrastructure as Code, Drift and Destructive-State Protection",
+      "coverage": "partial",
+      "gap": "Use a compatible pinned provider and a real service resource on a disposable host. A plan or a local text file alone cannot demonstrate a deployment.",
+      "resources": [
+        {
+          "resource": "R1598",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mapping to the Real World"
+            ]
+          },
+          "purpose": "Start here. Follow one resource address to the object it names. Separate the desired configuration, recorded identity and live instance.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Actual Resources, Desired Configuration and State** — Explain provider/controller ownership and actual service-relevant resource identities; a stand-alone example local_file unrelated to the deployed topology is **not** sufficient deployment IaC."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1599",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resources"
+            ]
+          },
+          "purpose": "See it work. In the Terraform example, the resource name identifies a block. The provider creates the actual container. Borrow the distinction for OpenTofu and skip the sample deployment.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Actual Resources, Desired Configuration and State** — Explain provider/controller ownership and actual service-relevant resource identities; a stand-alone example local_file unrelated to the deployed topology is **not** sufficient deployment IaC."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1600",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Working as an Individual Practitioner / Plan"
+            ]
+          },
+          "purpose": "Try it yourself. Pick a real proxy or network in your prepared lab. Match its declared address, plan and observed identity. Explain how a missing state record could lead to a second object.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Actual Resources, Desired Configuration and State** — Explain provider/controller ownership and actual service-relevant resource identities; a stand-alone example local_file unrelated to the deployed topology is **not** sufficient deployment IaC."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1601",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Source Addresses"
+            ]
+          },
+          "purpose": "Start here. Find which part of a provider address names its source. Check the source and version against the provisioned local package.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Versioned OpenTofu/Equivalent with Pinned Provider** — Use a compatible free local resource controller/provider that actually creates, configures or replaces a named deployed resource; pin binary/provider versions and distinguish a plan from an applied effect."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1602",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding Lock File Changes"
+            ]
+          },
+          "purpose": "Try it yourself. Record the OpenTofu version and approved provider selection. Review the lock diff and verify the installed package against the trusted checksums before applying a service change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Versioned OpenTofu/Equivalent with Pinned Provider** — Use a compatible free local resource controller/provider that actually creates, configures or replaces a named deployed resource; pin binary/provider versions and distinguish a plan from an applied effect."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1603",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom Validation Rules"
+            ]
+          },
+          "purpose": "Start here. Find how to reject an invalid input. Require a known environment name and check the resolved state path separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Two Independently Isolated Namespaces and Named Plans** — Parameterize state path, service, port, data and resources for both environments, inspect an approved add/change/destroy plan and execute actual resource creation."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1604",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Saved Plan Mode"
+            ]
+          },
+          "purpose": "Try it yourself. Prepare separate working directories, states, ports and plans. Review the exact additions and removals. Apply only the approved stage plan and compare both services with their expected inventories.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Two Independently Isolated Namespaces and Named Plans** — Parameterize state path, service, port, data and resources for both environments, inspect an approved add/change/destroy plan and execute actual resource creation."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1605",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Planning Modes"
+            ]
+          },
+          "purpose": "Start here. Compare normal planning with refresh-only mode. Which would propose a repair and which would accept an outside change into state?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Idempotence and Observable Drift** — Run unchanged plan/re-apply to verify effective no-op, deliberately modify an owned real resource and demonstrate refresh/drift detection and a justified reconciliation."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1605",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Other Options"
+            ]
+          },
+          "purpose": "See it work. With detailed exit codes, zero means an empty diff, two means changes and one reports an error. An error cannot establish that nothing changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Idempotence and Observable Drift** — Run unchanged plan/re-apply to verify effective no-op, deliberately modify an owned real resource and demonstrate refresh/drift detection and a justified reconciliation."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1600",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Working as an Individual Practitioner / Apply"
+            ]
+          },
+          "purpose": "Try it yourself. Confirm a second plan is empty. Change one safe managed label outside the tool. Predict the diff, review a fresh plan, repair the drift and check for an empty plan again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Idempotence and Observable Drift** — Run unchanged plan/re-apply to verify effective no-op, deliberately modify an owned real resource and demonstrate refresh/drift detection and a justified reconciliation."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1606",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State Locking"
+            ]
+          },
+          "purpose": "Start here. Check whether your chosen backend actually locks writes. Find what a second operator should do when a lock is held.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Protect State, Locks, Secrets and Destructive Targets** — Control local/remote state file permissions and locking, avoid leaking secret values in saved plans/state, and deny mistaken replacement of another environment, database volume or retained backup."
+          },
+          "outcomeIds": [
+            "APP7-O6",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1597",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Recommendations"
+            ]
+          },
+          "purpose": "Try it yourself. Restrict the lab state and saved plans to their owner. Present a wrong-target replacement to your review check without applying it. Verify refusal and inspect both live markers.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Protect State, Locks, Secrets and Destructive Targets** — Control local/remote state file permissions and locking, avoid leaking secret values in saved plans/state, and deny mistaken replacement of another environment, database volume or retained backup."
+          },
+          "outcomeIds": [
+            "APP7-O6",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1600",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Working as a Team / Plan"
+            ]
+          },
+          "purpose": "Start here. Follow the team review from proposed change to approval. Identify when an old plan would need replacing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Change Approval, Replacement and Actual Inventory** — Review a real release-affecting resource update, check actual postapply network/port/config state and prove failed/unsafe plan leaves protected resources unchanged."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1604",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Saved Plan Mode"
+            ]
+          },
+          "purpose": "Try it yourself. Review a small proxy update for replacement or data loss. Reject a stale plan. Apply the fresh approved change and compare live ports, routes and protected records with the prediction.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Change Approval, Replacement and Actual Inventory** — Review a real release-affecting resource update, check actual postapply network/port/config state and prove failed/unsafe plan leaves protected resources unchanged."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1607",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage"
+            ]
+          },
+          "purpose": "Start here. Read the scope of a destroy plan before running anything. Stop if the state includes a retained volume or an unfamiliar name.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Selective Teardown and Reprovisioning** — Destroy and recreate only the designated disposable environment, verify absence/presence of actual resources and ensure the other environment/restore target remains intact."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        },
+        {
+          "resource": "R1598",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mapping to the Real World"
+            ]
+          },
+          "purpose": "Try it yourself. In a dedicated disposable state, review every proposed removal with an allowlist. Only after confirming ownership, tear down and recreate that copy. Verify the second stack and backup stayed intact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Selective Teardown and Reprovisioning** — Destroy and recreate only the designated disposable environment, verify absence/presence of actual resources and ensure the other environment/restore target remains intact."
+          },
+          "outcomeIds": [
+            "APP7-O6"
+          ],
+          "assessmentIds": [
+            "APP7-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Quality-to-Delivery Promotion and Immutable Release Decisions",
+      "coverage": "partial",
+      "gap": "Keep release credentials out of tests. Local records can demonstrate a decision rule while hosted identity and approval controls need separate evidence.",
+      "resources": [
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforcement of Policies and Procedures"
+            ]
+          },
+          "purpose": "Start here. Trace who can turn a successful build into a release. Where should an APP6 check finish and the deployment decision begin?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Trusted Quality Gate versus Protected Release Authority** — Reuse APP6 check results as evidence but give separate control to artifact selection, destination credentials, approval, environment lock and rollback."
+          },
+          "outcomeIds": [
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1561",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Required reviewers"
+            ]
+          },
+          "purpose": "Try it yourself. On paper, give a passing build no reviewer. Show the local release check refusing it. Add an approval tied to the artifact and destination. Identify which hosted rules remain untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Trusted Quality Gate versus Protected Release Authority** — Reuse APP6 check results as evidence but give separate control to artifact selection, destination credentials, approval, environment lock and rollback."
+          },
+          "outcomeIds": [
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1608",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 2: Check expectations"
+            ]
+          },
+          "purpose": "Start here. Find what a verifier must expect about the source and builder before trusting an artifact. Compare the subject digest with the tested output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build Once, Inspect and Promote by Exact Digest** — Record source revision, tested image/hash, approved dependencies and schema state; promote the identical verified artifact stage→release-like without rebuilding a moving tag."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1590",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Pull an image by digest"
+            ]
+          },
+          "purpose": "Try it yourself. Carry the same artifact from stage to rehearsal. Check its digest before and after each step. Substitute a different local candidate and confirm the gate stops before routing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Build Once, Inspect and Promote by Exact Digest** — Record source revision, tested image/hash, approved dependencies and schema state; promote the identical verified artifact stage→release-like without rebuilding a moving tag."
+          },
+          "outcomeIds": [
+            "APP7-O2",
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1561",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deployment protection rules"
+            ]
+          },
+          "purpose": "Start here. Order the tests, stage check, approval and final smoke check. Find what must wait before the destination becomes available.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline Ordering, Approval and Concurrency** — Design gate→artifact→staging smoke→human/defined approval→locked release→smoke and fail closed on skipped/failed/missing approval or simultaneous incompatible changes."
+          },
+          "outcomeIds": [
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1609",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example: Concurrency groups"
+            ]
+          },
+          "purpose": "See it work. Two approved builds target the same environment. A destination lock lets one proceed while the other waits. After the wait, the second build must still match its approval.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline Ordering, Approval and Concurrency** — Design gate→artifact→staging smoke→human/defined approval→locked release→smoke and fail closed on skipped/failed/missing approval or simultaneous incompatible changes."
+          },
+          "outcomeIds": [
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1561",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Environment secrets"
+            ]
+          },
+          "purpose": "Try it yourself. Exercise a missing approval, a failed smoke check and a busy destination with local fixtures. Verify each leaves the live version unchanged and no protected value appears in logs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Pipeline Ordering, Approval and Concurrency** — Design gate→artifact→staging smoke→human/defined approval→locked release→smoke and fail closed on skipped/failed/missing approval or simultaneous incompatible changes."
+          },
+          "outcomeIds": [
+            "APP7-O7"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Mitigating the risks of untrusted code checkout"
+            ]
+          },
+          "purpose": "Start here. Find why unreviewed contributions must stay outside jobs with release privileges. Include cached output in your trust diagram.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Untrusted PR/Actions/Caches versus Deployment Privilege** — Test a local fake untrusted contribution/wrong digest/poisoned artifact case and review provider-specific OIDC, privileged event and environment controls honestly—local simulation is **not** hosted enforcement."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1610",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding the OIDC token"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the expected repository, workflow and environment with fictional claims. Reject a mismatched build or cache entry in a local dry run. Use no real token and record which checks a provider would enforce.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Untrusted PR/Actions/Caches versus Deployment Privilege** — Test a local fake untrusted contribution/wrong digest/poisoned artifact case and review provider-specific OIDC, privileged event and environment controls honestly—local simulation is **not** hosted enforcement."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Start here. Choose a check from the client’s point of view and another inside the service. A responding port tells you little about a private receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Real Protected User and Forbidden-Action Smoke** — Issue local HTTPS/independent HTTP normal and denied requests before/after promotion, checking actual DB/job state and release-correlated readiness rather than only /health."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Before and after promotion, book through local HTTPS and repeat the read as a different member. Match each response to version, row and job. Require denial without a state change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Real Protected User and Forbidden-Action Smoke** — Issue local HTTPS/independent HTTP normal and denied requests before/after promotion, checking actual DB/job state and release-correlated readiness rather than only /health."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O12"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuration Management"
+            ]
+          },
+          "purpose": "Start here. Identify which runtime settings can change behavior without changing the build. Keep secret values out of the release record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Release Manifest, Recovery Candidate and Version Trace** — Record actor, approval, immutable source/digest, config, DB migration, observed traffic selection and a known-good recovery artifact whose compatibility has actually been checked."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Establish deployment safety guardrails"
+            ]
+          },
+          "purpose": "Try it yourself. Record actor, approval, digest, configuration revision, migration and observed route. Pick a known working artifact and check that it can read the current rows before naming it as a fallback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Release Manifest, Recovery Candidate and Version Trace** — Record actor, approval, immutable source/digest, config, DB migration, observed traffic selection and a known-good recovery artifact whose compatibility has actually been checked."
+          },
+          "outcomeIds": [
+            "APP7-O7",
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Traffic Switching, Stateful Compatibility and Safe Release Repair",
+      "coverage": "partial",
+      "gap": "Limit traffic to synthetic requests. Switching code cannot retract a sent receipt, a committed booking or an incompatible schema change.",
+      "resources": [
+        {
+          "resource": "R1611",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "A Toggling Tale"
+            ]
+          },
+          "purpose": "Start here. Trace when the example code is installed and when a user can first reach it. Which decision changes exposure?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Deployment Versus User Feature Exposure** — Separate installed candidate, enablement, approved routing and actual user requests; choose a workable staged, blue/green or small rolling-like pattern for the local topology."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What Is Canarying?"
+            ]
+          },
+          "purpose": "Try it yourself. Draw separate rows for installed, ready, routed and enabled. Predict which users encounter the change at each step and verify with a test request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Deployment Versus User Feature Exposure** — Separate installed candidate, enablement, approved routing and actual user requests; choose a workable staged, blue/green or small rolling-like pattern for the local topology."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment"
+            ]
+          },
+          "purpose": "Start here. Follow the router between the two live copies. Pause where both copies need access to the same database.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Actual Old and New Versions behind a Controlled Selector** — Operate two different app versions concurrently and inspect which handles each request, without requiring a Kubernetes cluster or public internet traffic."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue/Green Deployment"
+            ]
+          },
+          "purpose": "See it work. Blue answers Ada while green starts on another port. Installing green changes no replies until the selector sends it a request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Actual Old and New Versions behind a Controlled Selector** — Operate two different app versions concurrently and inspect which handles each request, without requiring a Kubernetes cluster or public internet traffic."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1594",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Upstreams"
+            ]
+          },
+          "purpose": "Try it yourself. Start two local versions. Record the selected upstream and a version marker from each response. Change the route for test traffic and check the old instance independently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Actual Old and New Versions behind a Controlled Selector** — Operate two different app versions concurrently and inspect which handles each request, without requiring a Kubernetes cluster or public internet traffic."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R817",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Readiness probe"
+            ]
+          },
+          "purpose": "Start here. Find when a running process should stop receiving new work. Translate the idea to the local proxy without installing a cluster.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Health, Business Readiness and In-Flight Drain** — Reject new traffic to unready instances, let bounded in-flight work complete or fail transparently, and verify actual prior/new backend availability."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1495",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shutdown Lifecycle"
+            ]
+          },
+          "purpose": "Try it yourself. Start one bounded request. Withdraw the instance from new traffic, then request shutdown. Account for both the first reply and the next request, including any unfinished job.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Health, Business Readiness and In-Flight Drain** — Reject new traffic to unready instances, let bounded in-flight work complete or fail transparently, and verify actual prior/new backend availability."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Read the expansion step first. Which part of the existing contract must remain usable during the change?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Expand Schema without Breaking Existing Writers** — Apply a compatible DB/API schema addition before requiring it and test old/new read/write clients against actual PostgreSQL rows, not a hypothetical migration description."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.7.1. Adding a Column"
+            ]
+          },
+          "purpose": "See it work. A new nullable receipt field lets an old writer omit it. A new reader can use the old field until earlier rows have values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Expand Schema without Breaking Existing Writers** — Apply a compatible DB/API schema addition before requiring it and test old/new read/write clients against actual PostgreSQL rows, not a hypothetical migration description."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1612",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Depending on migrated data"
+            ]
+          },
+          "purpose": "Try it yourself. Add a compatible field to a disposable database. Run old and new clients before filling any rows. Check both can still read and write, including when the new value is absent.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Expand Schema without Breaking Existing Writers** — Apply a compatible DB/API schema addition before requiring it and test old/new read/write clients against actual PostgreSQL rows, not a hypothetical migration description."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1612",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How batched background migrations work"
+            ]
+          },
+          "purpose": "Start here. Trace how a large update is split into smaller jobs. Use the batching idea with PostgreSQL and skip the GitLab setup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restartable, Bounded Backfill with Integrity Check** — Demonstrate real partial and resumed progress with transaction/resource limits and independent row counts, including a deliberately interrupted operation."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1249",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "See it work. In a ten-row fixture, update three eligible rows per transaction. Interrupt after two batches. Six should be complete and four should remain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restartable, Bounded Backfill with Integrity Check** — Demonstrate real partial and resumed progress with transaction/resource limits and independent row counts, including a deliberately interrupted operation."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1612",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotence"
+            ]
+          },
+          "purpose": "Try it yourself. Restart from rows still missing the value. Run once more and verify zero further changes. Compare every value and job count with a separate query.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restartable, Bounded Backfill with Integrity Check** — Demonstrate real partial and resumed progress with transaction/resource limits and independent row counts, including a deliberately interrupted operation."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Return to the migration and contraction steps. What evidence would justify retiring the old field?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mixed-Version Writes, Contracts and Retained Fields** — Exercise both running service versions under a real old/new transaction/client matrix, prove no dropped field or inconsistent job/file ownership, and delay contraction until all older readers/writers are gone."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R1256",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.7.2. Removing a Column"
+            ]
+          },
+          "purpose": "Try it yourself. Before removing anything, run old and new writers against both readers. Check all four combinations for lost fields, owner changes and duplicate work. Keep the field while any consumer depends on it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Mixed-Version Writes, Contracts and Retained Fields** — Exercise both running service versions under a real old/new transaction/client matrix, prove no dropped field or inconsistent job/file ownership, and delay contraction until all older readers/writers are gone."
+          },
+          "outcomeIds": [
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Selecting and Evaluating Metrics"
+            ]
+          },
+          "purpose": "Start here. Find a signal that can distinguish the candidate from the old version. Decide which failures stop the switch immediately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Release-Specific Signals and Traffic-Shift Decision** — Compare authorized user journey, denied action, errors, in-flight jobs and latency by immutable release identity, with an explicit stop/rollback criterion."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Metrics Should Be Representative and Attributable"
+            ]
+          },
+          "purpose": "See it work. If green fails two of ten bookings while blue succeeds on ninety, the combined success rate is 98%. Green alone succeeds only 80% of the time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Release-Specific Signals and Traffic-Shift Decision** — Compare authorized user journey, denied action, errors, in-flight jobs and latency by immutable release identity, with an explicit stop/rollback criterion."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R803",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decision Making Using SLOs and Error Budgets"
+            ]
+          },
+          "purpose": "Try it yourself. Set a stop rule before routing. Split completion times, permission checks and pending receipts by version. Compare the same tasks and explain whether to increase exposure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Release-Specific Signals and Traffic-Shift Decision** — Compare authorized user journey, denied action, errors, in-flight jobs and latency by immutable release identity, with an explicit stop/rollback criterion."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing a Canary Population and Duration"
+            ]
+          },
+          "purpose": "Start here. Choose the smallest local group that could reveal the suspected error. Set a time limit and a stop condition before routing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Defective Candidate and Real Controlled Traffic Exposure** — Inject a bad response/permission/config/DB compatibility defect, route bounded test traffic, observe actual failure and stop promotion rather than claim a green health probe means safe rollout."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement failure-detection mechanisms"
+            ]
+          },
+          "purpose": "Try it yourself. Give the candidate a harmless display defect in the disposable app. Route one scripted booking to it. Capture the first wrong reply, stop the shift and confirm which version still receives traffic.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Defective Candidate and Real Controlled Traffic Exposure** — Inject a bad response/permission/config/DB compatibility defect, route bounded test traffic, observe actual failure and stop promotion rather than claim a green health probe means safe rollout."
+          },
+          "outcomeIds": [
+            "APP7-O8"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment"
+            ]
+          },
+          "purpose": "Start here. Follow the database discussion at the end. Which writes could prevent the previous version from serving users safely?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Safe Rollback versus Forward Repair after State Change** — Execute a switch to a known-good *compatible* artifact or a verified forward fix; demonstrate that a code rollback does not undo committed writes, published files or sent jobs."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "See it work. Green saves booking B7 but reports a failure. Blue can still read B7 after the switch. Retrying a new booking could reserve a second seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Safe Rollback versus Forward Repair after State Change** — Execute a switch to a known-good *compatible* artifact or a verified forward fix; demonstrate that a code rollback does not undo committed writes, published files or sent jobs."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R843",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Establish deployment safety guardrails"
+            ]
+          },
+          "purpose": "Try it yourself. Run the two local versions in the APP7 review. Check B7 before retrying. Then decide what to do if blue cannot read the new record. Test a compatible forward repair on your own lab copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Safe Rollback versus Forward Repair after State Change** — Execute a switch to a known-good *compatible* artifact or a verified forward fix; demonstrate that a code rollback does not undo committed writes, published files or sent jobs."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O9"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Delivering a Recovery System, Rather Than a Backup System"
+            ]
+          },
+          "purpose": "Start here. Look for the difference between recovering data and recovering the service that uses it. Follow one booking beyond the database.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Post-Release Audit and State Reconciliation** — Inspect persisted row invariants, pending jobs/private objects, old/new consumers, release manifest and actual live route after the decision, recording unresolved effects."
+          },
+          "outcomeIds": [
+            "APP7-O9",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Configuration Management"
+            ]
+          },
+          "purpose": "Try it yourself. Reconcile the actual route with the manifest. Match each booking to its tenant, private file and pending or completed job. Explain any missing record before reopening traffic.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 10,
+            "title": "**Post-Release Audit and State Reconciliation** — Inspect persisted row invariants, pending jobs/private objects, old/new consumers, release manifest and actual live route after the decision, recording unresolved effects."
+          },
+          "outcomeIds": [
+            "APP7-O9",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R819",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dependencies and Isolation"
+            ]
+          },
+          "purpose": "Start here. Find what the two versions share. Could a fault in one change what the other sees?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Security and Availability under Partial Shift** — Recheck tenant/role denial, proxy and secret boundaries during old/new overlap, and report measured local downtime/availability as an experiment, not production SLO evidence."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat allowed and denied reads through both routes during overlap. Verify proxy policy and secret scope. Count failed checks and timed gaps within the local window only.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 11,
+            "title": "**Security and Availability under Partial Shift** — Recheck tenant/role denial, proxy and secret boundaries during old/new overlap, and report measured local downtime/availability as an experiment, not production SLO evidence."
+          },
+          "outcomeIds": [
+            "APP7-O8",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "PostgreSQL Backup, Separate Restore and Honest Recovery Scope",
+      "coverage": "partial",
+      "gap": "Restore only trusted synthetic data into a fresh separate instance. Preserve the source, the other environment and the retained backup throughout the drill.",
+      "resources": [
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Architecture strategies for disaster recovery"
+            ]
+          },
+          "purpose": "Start here. Find the recovery point and recovery time definitions. Set limits for lost work and time until the whole task works again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Recovery Goals, Real Snapshot Point and Scope** — Define test RPO/RTO targets before work, identify actual backup snapshot/recoverable state and prove retention target names; a guessed last commit time is not a measured recovery point."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1. SQL Dump"
+            ]
+          },
+          "purpose": "See it work. A dump starts at 10:00 and finishes at 10:04. A booking committed at 10:02 falls after the snapshot even though the file was still growing.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Recovery Goals, Real Snapshot Point and Scope** — Define test RPO/RTO targets before work, identify actual backup snapshot/recoverable state and prove retention target names; a guessed last commit time is not a measured recovery point."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retention"
+            ]
+          },
+          "purpose": "Try it yourself. Name the retained copy. Write timestamped markers before and after the snapshot. Predict which will return and define how to bound any uncertainty about the cut.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Recovery Goals, Real Snapshot Point and Scope** — Define test RPO/RTO targets before work, identify actual backup snapshot/recoverable state and prove retention target names; a guessed last commit time is not a measured recovery point."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1270",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Identify the database covered by one dump and what happens to concurrent writers. Check the tool and server versions before choosing the format.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Logical Consistency, Tool Versions and Global Roles** — Use supported pg_dump/pg_restore and a truly consistent synthetic snapshot; document that pg_dump does not include cluster-global roles/tablespaces/configuration, which need separate approved reconstruction or pg_dumpall --globals-only."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.2. Using pg_dumpall"
+            ]
+          },
+          "purpose": "Try it yourself. List roles and tablespaces separately from application rows. Plan how to recreate only the required test roles on the target. Keep passwords out of the record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Logical Consistency, Tool Versions and Global Roles** — Use supported pg_dump/pg_restore and a truly consistent synthetic snapshot; document that pg_dump does not include cluster-global roles/tablespaces/configuration, which need separate approved reconstruction or pg_dumpall --globals-only."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1270",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Locate the custom archive example. Substitute the verified synthetic source and a fresh private output path. Inspect warnings even when the command succeeds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Create, Protect and Independently Verify a Real Backup** — Back up an active disposable source, record exit/warnings, scope, hash, tool/server versions, storage isolation and permissions; a checksum alone does not prove restorable data or confidentiality."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Options"
+            ]
+          },
+          "purpose": "Try it yourself. Check the exit status, file permissions, size and checksum. List archive contents independently and compare with the intended schemas. Reserve the recovery claim for a successful restore.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Create, Protect and Independently Verify a Real Backup** — Back up an active disposable source, record exit/warnings, scope, hash, tool/server versions, storage isolation and permissions; a checksum alone does not prove restorable data or confidentiality."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1265",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "9.27.1. Session Information Functions"
+            ]
+          },
+          "purpose": "Start here. Identify the current database, user and server connection. What else distinguishes two clusters with the same database name?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Loss Only in a Named Disposable Target** — Prove database identity, data-owner role and resource names before a simulated loss; never destroy the live source, other staging environment or retained backup."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1259",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "21.2. Role Attributes"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the source and target IDs, ports, roles and storage directories. Rehearse refusal with swapped names. Model missing data using an empty disposable target and leave the source intact.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Loss Only in a Named Disposable Target** — Prove database identity, data-owner role and resource names before a simulated loss; never destroy the live source, other staging environment or retained backup."
+          },
+          "outcomeIds": [
+            "APP7-O5",
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.1. Restoring the Dump"
+            ]
+          },
+          "purpose": "Start here. Trace why an empty destination and the correct owners matter. Start a separate clean instance and verify its identity again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restore into a Distinct Clean PostgreSQL Instance** — Rebuild globals/roles/permissions explicitly as appropriate, restore to a **separate** named empty target, detect failed/ignored errors and independently check actual schema, constraints and tenant rows."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Options"
+            ]
+          },
+          "purpose": "See it work. An archive can list a table whose owner is absent on the new host. A restore that continues after errors can leave only part of the intended state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restore into a Distinct Clean PostgreSQL Instance** — Rebuild globals/roles/permissions explicitly as appropriate, restore to a **separate** named empty target, detect failed/ignored errors and independently check actual schema, constraints and tenant rows."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Recreate the necessary lab roles. Restore your trusted archive to the new target with exit on error. Check status, row counts, constraints and effective privileges from another session.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Restore into a Distinct Clean PostgreSQL Instance** — Rebuild globals/roles/permissions explicitly as appropriate, restore to a **separate** named empty target, detect failed/ignored errors and independently check actual schema, constraints and tenant rows."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Challenges of Maintaining Data Integrity Deep and Wide"
+            ]
+          },
+          "purpose": "Start here. List the pieces of a receipt that a database dump cannot contain. Which copy holds its private file?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Restore Authenticated Task and Non-DB Gaps** — Run real authenticated allowed/denied client actions after restoration and inspect absent/mismatched private files, durable worker intent, external notifications and role/config dependencies."
+          },
+          "outcomeIds": [
+            "APP7-O10",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Point the isolated app at the restored database with external delivery disabled. Check owner and stranger reads. Match rows to files and worker intent. Record missing objects and avoid replaying sent work.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Restore Authenticated Task and Non-DB Gaps** — Run real authenticated allowed/denied client actions after restoration and inspect absent/mismatched private files, durable worker intent, external notifications and role/config dependencies."
+          },
+          "outcomeIds": [
+            "APP7-O10",
+            "APP7-O11"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R1269",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.3. Continuous Archiving and Point-in-Time Recovery (PITR)"
+            ]
+          },
+          "purpose": "Start here. Find what a base backup and a continuous sequence of write-ahead logs make possible. Compare those inputs with your logical dump.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Observed RPO/RTO and PITR Limitations** — Time the complete restore plus validation and compare recovered source markers/commits with defined goals; distinguish local logical-dump recovery from WAL archiving, physical backup or true point-in-time restoration."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Practice with regular drills"
+            ]
+          },
+          "purpose": "See it work. A last confirmed marker at 10:00 and an interruption at 10:06 leave a six-minute observed gap. If service checks finish at 10:15, recovery took nine minutes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Observed RPO/RTO and PITR Limitations** — Time the complete restore plus validation and compare recovered source markers/commits with defined goals; distinguish local logical-dump recovery from WAL archiving, physical backup or true point-in-time restoration."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Delivering a Recovery System, Rather Than a Backup System"
+            ]
+          },
+          "purpose": "Try it yourself. Calculate your gap from the recovered markers and time the full task through validation. Compare both with your targets. Explain why this run cannot establish arbitrary point-in-time recovery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Observed RPO/RTO and PITR Limitations** — Time the complete restore plus validation and compare recovered source markers/commits with defined goals; distinguish local logical-dump recovery from WAL archiving, physical backup or true point-in-time restoration."
+          },
+          "outcomeIds": [
+            "APP7-O10"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep plans current and actionable"
+            ]
+          },
+          "purpose": "Start here. Find the checks a recovery procedure needs when the service changes. Include a stop rule for an unknown destination.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Recovery Runbook, Repeatable Cleanup and Audit** — Publish explicit capture/restore/check/cleanup steps, source/target/backup safeguards, missing-data report and test cadence, without claiming automatic production continuity."
+          },
+          "outcomeIds": [
+            "APP7-O10",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clear, Live Handoff"
+            ]
+          },
+          "purpose": "Try it yourself. Give another operator the capture and restore steps. Have them identify the protected copies and repeat in a fresh target. Record omissions, next drill date and exactly which temporary resources may be retired.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Recovery Runbook, Repeatable Cleanup and Audit** — Publish explicit capture/restore/check/cleanup steps, source/target/backup safeguards, missing-data report and test cadence, without claiming automatic production continuity."
+          },
+          "outcomeIds": [
+            "APP7-O10",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Operational Incident, Release Telemetry and Verified Recovery",
+      "coverage": "partial",
+      "gap": "Reuse the APP6 signals but choose a different operational fault from the failed rollout. Preserve a redacted timeline and confirm recovery through the client.",
+      "resources": [
+        {
+          "resource": "R1613",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Main Roles in Incident Response"
+            ]
+          },
+          "purpose": "Start here. Identify who coordinates recovery, investigates the service and communicates impact. In a solo drill, label which responsibility you are handling.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Release/User Outcome Correlation and Incident Roles** — Reuse APP6 signals, but bind real deployed version, TLS/proxy, request/job and DB observations to one affected authenticated user task and named responder/communication roles."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Live Incident State Document"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one synthetic request from HTTPS to version, worker and stored row. Start a timeline with the user symptom, known scope and next update time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Release/User Outcome Correlation and Incident Roles** — Reuse APP6 signals, but bind real deployed version, TLS/proxy, request/job and DB observations to one affected authenticated user task and named responder/communication roles."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Symptoms Versus Causes"
+            ]
+          },
+          "purpose": "Start here. Separate the symptom a user reports from a suspected deployment cause. Choose a new fault outside the application code.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A Distinct Actual Deployment Fault** — Seed a *new* local TLS expiry/trust, proxy configuration, credential rotation, ingress or readiness defect not identical to AS4's bad app release; observe actual impact before mitigation."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a custom CA store"
+            ]
+          },
+          "purpose": "Try it yourself. Use an unrelated test root for one isolated client. Confirm the ordinary client still works. Record the verified failure and restore the correct scoped trust without disabling verification.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**A Distinct Actual Deployment Fault** — Seed a *new* local TLS expiry/trust, proxy configuration, credential rotation, ingress or readiness defect not identical to AS4's bad app release; observe actual impact before mitigation."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose"
+            ]
+          },
+          "purpose": "Start here. Write two causes for a missing receipt. Pick an observation that would eliminate one of them before changing configuration.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Evidence, Competing Causes and Safe Containment** — Collect redacted version/route/request/DB/credential timeline, distinguish cause from symptom and decide a bounded route stop, config repair, credential revocation or compatible rollback."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "See it work. A client reports a trust error while a direct service health check stays green. No matching request appears in the app log. Check the connection to the proxy first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Evidence, Competing Causes and Safe Containment** — Collect redacted version/route/request/DB/credential timeline, distinguish cause from symptom and decide a bounded route stop, config repair, credential revocation or compatible rollback."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triage"
+            ]
+          },
+          "purpose": "Try it yourself. Preserve the redacted timeline. Limit the affected path, communicate the known impact and change only the suspected setting. Predict which observation should change.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Evidence, Competing Causes and Safe Containment** — Collect redacted version/route/request/DB/credential timeline, distinguish cause from symptom and decide a bounded route stop, config repair, credential revocation or compatible rollback."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test and Treat"
+            ]
+          },
+          "purpose": "Start here. Find how to check whether a treatment addressed the original symptom. Include a second user who must remain excluded.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Recovered User, Tenant, Worker and File State** — After repair, exercise permitted and forbidden HTTPS/API actions, actual committed database data, pending worker and private file/tenant isolation; green health alone is insufficient."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat both users’ actions through the repaired endpoint. Inspect the row, worker result and private file. Confirm there is one booking, one intended receipt and no extra access.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Recovered User, Tenant, Worker and File State** — After repair, exercise permitted and forbidden HTTPS/API actions, actual committed database data, pending worker and private file/tenant isolation; green health alone is insufficient."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Shakespeare Sonnet++ Postmortem (incident #465)"
+            ]
+          },
+          "purpose": "Start here. Locate the incident times and impact statement. Separate the first symptom from the time someone noticed it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Actual Recovery Timings and Misleading Monitors** — Record elapsed detection, containment and verified restoration intervals with environment and telemetry gaps, no fictitious production user history or universally achieved availability."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Try it yourself. Compute time to detection, containment and verified recovery from your timestamps. Compare with the health check. Mark any interval you could not observe and avoid extrapolating to live traffic.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Actual Recovery Timings and Misleading Monitors** — Record elapsed detection, containment and verified restoration intervals with environment and telemetry gaps, no fictitious production user history or universally achieved availability."
+          },
+          "outcomeIds": [
+            "APP7-O11",
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Best Practice: No Postmortem Left Unreviewed"
+            ]
+          },
+          "purpose": "Start here. Find who checks that the follow-up work addresses the incident. Pick one safeguard a reviewer could repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reviewed Runbook and Handoff to Architecture** — Update an actionable operational procedure and release/monitoring safeguards based on the observed failure; distinguish APP8's capacity/distribution design from APP7 running-service operations."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Clear, Live Handoff"
+            ]
+          },
+          "purpose": "Try it yourself. Rewrite the failing runbook step with an expected result and a stop condition. Have a peer follow it. Leave a question about capacity or coordination for APP8.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reviewed Runbook and Handoff to Architecture** — Update an actionable operational procedure and release/monitoring safeguards based on the observed failure; distinguish APP8's capacity/distribution design from APP7 running-service operations."
+          },
+          "outcomeIds": [
+            "APP7-O13"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Hosting Models, Responsibility and Cost Sensitivity",
+      "coverage": "partial",
+      "gap": "Compare the same workload in both models. Use explicit fictional rates and keep measured local behavior separate from hosted assumptions.",
+      "resources": [
+        {
+          "resource": "R807",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Division of responsibility"
+            ]
+          },
+          "purpose": "Start here. Follow the shift from a self-managed host to managed services. Identify which data and identity decisions still belong to your team.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Choose Two Feasible Models for the Same Workflow** — Compare self-managed VM/container and one managed compute/database/storage option on patching, recovery, TLS/identity, vendor risk and operational ownership."
+          },
+          "outcomeIds": [
+            "APP7-O14"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R807",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Responsibility matrix"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a VM and a managed app with a managed database for the same reservation flow. Assign patching, TLS, recovery and access decisions to owners. Identify one difficult migration.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Choose Two Feasible Models for the Same Workflow** — Compare self-managed VM/container and one managed compute/database/storage option on patching, recovery, TLS/identity, vendor risk and operational ownership."
+          },
+          "outcomeIds": [
+            "APP7-O14"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Conduct workload assessment"
+            ]
+          },
+          "purpose": "Start here. Find the quantities that drive an estimate. Distinguish monthly request counts from requests in progress at one time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Units, Evidence and Service Responsibility Matrix** — State sample monthly requests, concurrency, allocated compute-hours, DB/storage size, backups, transfer, logging retention and realistic performance/availability assumptions with sourced or explicitly hypothetical rates."
+          },
+          "outcomeIds": [
+            "APP7-O14",
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R826",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Initial Requirements"
+            ]
+          },
+          "purpose": "Try it yourself. Write a workload table covering hours, peak concurrency, storage, backups, outgoing bytes, retained logs and staff time. Label every entry as measured, assumed or supplied by a provider.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Units, Evidence and Service Responsibility Matrix** — State sample monthly requests, concurrency, allocated compute-hours, DB/storage size, backups, transfer, logging retention and realistic performance/availability assumptions with sourced or explicitly hypothetical rates."
+          },
+          "outcomeIds": [
+            "APP7-O14",
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Estimate workload costs"
+            ]
+          },
+          "purpose": "Start here. Identify the unit and billing period of each charge. Keep fixed allocations separate from usage charges.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monthly Compute, Persistent Data and Egress Formula** — Calculate instance-hour, storage/backup, operations, network egress and telemetry costs for both models, including where charges differ with idle capacity or data restoration."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R1614",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Network Egress"
+            ]
+          },
+          "purpose": "See it work. At fictional rates, 100 compute hours at $0.04 cost $4. Ten GB stored for a month at $0.10 cost $1. Twenty billable GB leaving at $0.05 cost $1. The subtotal is $6.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monthly Compute, Persistent Data and Egress Formula** — Calculate instance-hour, storage/backup, operations, network egress and telemetry costs for both models, including where charges differ with idle capacity or data restoration."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Develop the cost model"
+            ]
+          },
+          "purpose": "Try it yourself. Calculate both monthly totals with your own labeled rates. Add database, request, backup and log charges. Account for included usage once and show operating effort separately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Monthly Compute, Persistent Data and Egress Formula** — Calculate instance-hour, storage/backup, operations, network egress and telemetry costs for both models, including where charges differ with idle capacity or data restoration."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Align estimates to cost drivers"
+            ]
+          },
+          "purpose": "Start here. Find which workload change affects each charge. Predict what doubling outgoing traffic will do if allocated compute stays fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sensitivity, Failure Exposure and Budget Guards** — Vary traffic/data/egress and backup-retention assumptions, identify dominant cost/risk changes and justify a proportional alert/limit strategy."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R1614",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Control usage costs"
+            ]
+          },
+          "purpose": "See it work. In the $6 example, doubling billable transfer adds $1. The subtotal becomes $7. Doubling the entire subtotal would also double charges that never changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sensitivity, Failure Exposure and Budget Guards** — Vary traffic/data/egress and backup-retention assumptions, identify dominant cost/risk changes and justify a proportional alert/limit strategy."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Set a budget"
+            ]
+          },
+          "purpose": "Try it yourself. Vary traffic and backup retention separately, then together. Set a warning threshold and name the response. Check what could still accrue after an alert.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Sensitivity, Failure Exposure and Budget Guards** — Vary traffic/data/egress and backup-retention assumptions, identify dominant cost/risk changes and justify a proportional alert/limit strategy."
+          },
+          "outcomeIds": [
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R857",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Release Simplicity"
+            ]
+          },
+          "purpose": "Start here. Look for a cost of extra release machinery that a monthly invoice could miss. Compare the restoration work in your two models.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Decide Operability and Future APP8 Questions** — Defend a lower-complexity reference deployment under the declared constraints and identify what higher scale, queueing, replicas or distributed reliability APP8 would need to assess."
+          },
+          "outcomeIds": [
+            "APP7-O14",
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Associate costs with business metrics"
+            ]
+          },
+          "purpose": "Try it yourself. Choose a model under your stated budget and staffing limit. Name a workload change that could reverse your choice and one capacity question that needs APP8 measurements.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Decide Operability and Future APP8 Questions** — Defend a lower-complexity reference deployment under the declared constraints and identify what higher scale, queueing, replicas or distributed reliability APP8 would need to assess."
+          },
+          "outcomeIds": [
+            "APP7-O14",
+            "APP7-O15"
+          ],
+          "assessmentIds": [
+            "APP7-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "One Deployed Product and Independent Operational Defense",
+      "coverage": "partial",
+      "gap": "Bring one product and the accepted evidence from its earlier exercises. Lesson 12.5 is a fresh independent defense under APP7-AS7.",
+      "resources": [
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Launch Coordination Checklist"
+            ]
+          },
+          "purpose": "Start here. Select the launch checks that apply to your product. Keep the source revision and deployment identity together.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Product, Release Contract and Accepted Evidence Index** — Reuse the same APP5 deployed source evaluated in APP7-AS1–AS6; map architecture, environment, role, TLS, release, restore and cost decisions to prior independently accepted evidence."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R157",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Documentation"
+            ]
+          },
+          "purpose": "Try it yourself. Index each earlier assessment by the decision it supports, evidence location and exact version. Flag stale records that require a fresh run.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Product, Release Contract and Accepted Evidence Index** — Reuse the same APP5 deployed source evaluated in APP7-AS1–AS6; map architecture, environment, role, TLS, release, restore and cost decisions to prior independently accepted evidence."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Continuous Build and Deployment"
+            ]
+          },
+          "purpose": "Start here. Trace the built artifact from its reviewed inputs to the release decision. Identify the points where real runtime observations are needed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrated Real Run, Trust and Immutable Promotion** — Confirm actual stage/release-like running services, least-privilege process, verified local HTTPS, applied IaC and protected digest promotion, linking earlier accepted observations rather than redoing unrelated reports."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R1608",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 2: Check expectations"
+            ]
+          },
+          "purpose": "Try it yourself. Recreate the two isolated services. Compare the observed digest with the approval, check the applied resources and process identity, then repeat verified HTTPS and denial checks.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Integrated Real Run, Trust and Immutable Promotion** — Confirm actual stage/release-like running services, least-privilege process, verified local HTTPS, applied IaC and protected digest promotion, linking earlier accepted observations rather than redoing unrelated reports."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Practice with regular drills"
+            ]
+          },
+          "purpose": "Start here. Distinguish the evidence for repairing a release from the evidence for rebuilding lost data. Locate both records for the same product.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Failed Release, Backup and User Recovery Recheck** — Verify real mixed-version change, bad-release repair and separate PostgreSQL restore plus denied/user data/file/job outcomes under explicit evidence scope and prior accepted AS4–AS6 traces."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R814",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Delivering a Recovery System, Rather Than a Backup System"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat a compatible repair and a separate restore. Compare user access, booking markers, files and worker outcomes. Explain why the two procedures yield different recovery points.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Failed Release, Backup and User Recovery Recheck** — Verify real mixed-version change, bad-release repair and separate PostgreSQL restore plus denied/user data/file/job outcomes under explicit evidence scope and prior accepted AS4–AS6 traces."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problem Report"
+            ]
+          },
+          "purpose": "Start here. Read the new operational symptom before looking at a previous fix. State what would count as a reproduction and what must stay untouched.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**New Unfamiliar Bounded Operational Fault and Regression** — Diagnose and repair assessor-supplied wrong digest, TLS trust, approval, drift, migration, credential or restore fault and recheck earlier permissions, data integrity and active service behavior."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Negative Results Are Magic"
+            ]
+          },
+          "purpose": "Try it yourself. Preserve the first failure and a result that rules out an alternative. Make one bounded repair, rerun affected checks and explain the remaining uncertainty to the reviewer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**New Unfamiliar Bounded Operational Fault and Regression** — Diagnose and repair assessor-supplied wrong digest, TLS trust, approval, drift, migration, credential or restore fault and recheck earlier permissions, data integrity and active service behavior."
+          },
+          "outcomeIds": [
+            "APP7-O16"
+          ],
+          "assessmentIds": [
+            "APP7-AS7"
+          ]
+        }
+      ]
+    }
+  ]
+}

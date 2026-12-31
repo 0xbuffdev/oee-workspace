@@ -1,0 +1,15 @@
+{
+  "id": "R1596",
+  "kind": "documentation",
+  "title": "Docker, Manage secrets securely in Docker Compose",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/compose/how-tos/use-secrets/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Single-service secret injection” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
