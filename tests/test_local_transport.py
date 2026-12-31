@@ -973,6 +973,25 @@ class SignedBrowserTests(LocalClient, unittest.TestCase):
         self.assertNotIn("Open reading:", defense)
         self.assertEqual(self.get("readings/APP8")[0], 404)
 
+    def test_app9_preview_keeps_receipt_exercise_out_of_study(self):
+        topic = self.get("topic/APP9/3/8")[2]
+        self.assertIn('reading-review/APP9/3/8"', topic)
+        self.assertNotIn("Booking B7 exists", topic)
+        status, _, page = self.get("reading-review/APP9/3/8")
+        self.assertEqual(status, 200)
+        self.assertIn("Preview only", page)
+        for step in ("Follow the status check", "Booking B7 exists",
+                     "Run the APP9 receipt exercise"):
+            self.assertIn(step, page)
+            page = page.split(step, 1)[1]
+        for number in (1, 3, 4, 6):
+            with self.subTest(lesson=number):
+                status, _, page = self.get(f"reading-review/APP9/7/{number}")
+                self.assertEqual(status, 200)
+                self.assertIn("Use the course text for this lesson", page)
+                self.assertNotIn("Open reading:", page)
+        self.assertEqual(self.get("readings/APP9")[0], 404)
+
     def test_sys9_preview_separates_admission_from_the_independent_defense(self):
         self.assertIn('reading-review/SYS9"', self.get("course/SYS9")[2])
         self.assertIn("Creating and Using Rubrics", self.get("reading-review/SYS9")[2])

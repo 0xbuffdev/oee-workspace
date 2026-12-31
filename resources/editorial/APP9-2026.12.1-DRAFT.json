@@ -1,0 +1,2309 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "f6407df60e373fe22e68fa22c7f5cc3fe8b0406da83042acb841326add222d0f",
+    "specification": "v0.2.0",
+    "course": "APP9",
+    "path": "curriculum/APP/APP9.md"
+  },
+  "notes": "Optional APP9 readings for #102. Keep entry decisions separate from the project. Use the course alone for 7.1, 7.3, 7.4 and 7.6.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Charter, Ethical Inquiry and Feasible Scope",
+      "coverage": "partial",
+      "gap": "Check all thirteen assessed prerequisites before starting. Keep those decisions separate from evidence of new work on one application.",
+      "resources": [
+        {
+          "resource": "R845",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Creating and Using Rubrics"
+            ]
+          },
+          "purpose": "Start here. Read the opening definitions. Separate the criteria, the work a reviewer examined and the decision they recorded. Check the APP9 entry rules before planning your project.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Authentic admission, learner ownership and reuse** — Verify all thirteen genuine predecessor assessment decisions with exact course/spec revisions or approved equivalence before starting. Identify what is prior, third-party, collaborative or AI-assisted and name the *substantial capstone-owned* new user capability, architecture decision or security/operating correction that the learner will personally implement and defend. This entry check is not another APP9 assessment."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R846",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What if the components of a course are misaligned?"
+            ]
+          },
+          "purpose": "See it work. An old APP7 restore log shows what ran. A reviewer’s decision tied to that revision establishes prior assessment. Neither shows what you will build in APP9.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Authentic admission, learner ownership and reuse** — Verify all thirteen genuine predecessor assessment decisions with exact course/spec revisions or approved equivalence before starting. Identify what is prior, third-party, collaborative or AI-assisted and name the *substantial capstone-owned* new user capability, architecture decision or security/operating correction that the learner will personally implement and defend. This entry check is not another APP9 assessment."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R485",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Choosing the right license"
+            ]
+          },
+          "purpose": "Try it yourself. Check all thirteen decisions or approved equivalents with the assessor. Resolve any missing result before entry. Mark reused code, licenses, collaborators and AI assistance separately from the change you will implement and explain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Authentic admission, learner ownership and reuse** — Verify all thirteen genuine predecessor assessment decisions with exact course/spec revisions or approved equivalence before starting. Identify what is prior, third-party, collaborative or AI-assisted and name the *substantial capstone-owned* new user capability, architecture decision or security/operating correction that the learner will personally implement and defend. This entry check is not another APP9 assessment."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Understanding user needs"
+            ]
+          },
+          "purpose": "Start here. Describe what a person needs to accomplish without naming your proposed feature. Where did you learn about the problem?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Real problem and affected people** — Describe a specific user task, stakeholder constraints and credible provenance; distinguish a supplied brief from observed demand and state whose interests and data are at risk."
+          },
+          "outcomeIds": [
+            "APP9-O1"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Focus on the goal"
+            ]
+          },
+          "purpose": "Try it yourself. Write one task in the person’s words and one competing concern from another role. Label each claim as observed, sourced or assumed. Identify whose data a mistake could expose.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Real problem and affected people** — Describe a specific user task, stakeholder constraints and credible provenance; distinguish a supplied brief from observed demand and state whose interests and data are at risk."
+          },
+          "outcomeIds": [
+            "APP9-O1"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1651",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Agree research questions"
+            ]
+          },
+          "purpose": "Start here. Choose one assumption whose failure would change your scope. State what observation would contradict it before collecting anything.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Ethically valid inquiry and falsifiable question** — Select a consequential user-task assumption and an appropriate consented, secondary or transparently synthetic heuristic method, recording consent/storage boundaries, bias, confounders and what the chosen evidence cannot establish; paid panels and participant access are not required."
+          },
+          "outcomeIds": [
+            "APP9-O2",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1278",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What informed consent is"
+            ]
+          },
+          "purpose": "Try it yourself. For a voluntary session, agree what will be recorded, why and how to withdraw. Without participants, cite a relevant public source or label a synthetic walkthrough and its limits. Use fictional records.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Ethically valid inquiry and falsifiable question** — Select a consequential user-task assumption and an appropriate consented, secondary or transparently synthetic heuristic method, recording consent/storage boundaries, bias, confounders and what the chosen evidence cannot establish; paid panels and participant access are not required."
+          },
+          "outcomeIds": [
+            "APP9-O2",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1652",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Extract observations"
+            ]
+          },
+          "purpose": "Start here. Find how to separate an observation from your interpretation of it. Apply that distinction to the evidence you actually have.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Compare evidence and change a genuine decision** — Interpret actual, sourced or synthetic findings without turning generated personas into user observations; test an alternative explanation, document feedback that could disprove the claim and revise a specific product requirement or scope decision."
+          },
+          "outcomeIds": [
+            "APP9-O2"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1279",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design the tasks"
+            ]
+          },
+          "purpose": "See it work. In a synthetic walkthrough the receipt page offers no next step after a timeout. That exposes a missing recovery path. It tells you nothing about how many people want the product.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Compare evidence and change a genuine decision** — Interpret actual, sourced or synthetic findings without turning generated personas into user observations; test an alternative explanation, document feedback that could disprove the claim and revise a specific product requirement or scope decision."
+          },
+          "outcomeIds": [
+            "APP9-O2"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1652",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decide actions"
+            ]
+          },
+          "purpose": "Try it yourself. Compare two explanations for your strongest observation. Revise or retain one requirement and record what further evidence would change your mind.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Compare evidence and change a genuine decision** — Interpret actual, sourced or synthetic findings without turning generated personas into user observations; test an alternative explanation, document feedback that could disprove the claim and revise a specific product requirement or scope decision."
+          },
+          "outcomeIds": [
+            "APP9-O2"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Find what a reader could check to decide that a task finished. Include what must remain unchanged when access is denied.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Observable normal, denied and recoverable task contracts** — Define prioritized user outcomes, tenant/object/property and database invariants, accessible keyboard/focus, identity switch and pending/uncertain committed state. Set an independently checkable negative case for each significant failure condition."
+          },
+          "outcomeIds": [
+            "APP9-O3"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "See it work. A submission can leave a booking saved and a receipt pending. A status message can announce each result without moving keyboard focus.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Observable normal, denied and recoverable task contracts** — Define prioritized user outcomes, tenant/object/property and database invariants, accessible keyboard/focus, identity switch and pending/uncertain committed state. Set an independently checkable negative case for each significant failure condition."
+          },
+          "outcomeIds": [
+            "APP9-O3"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Write expected screen, HTTP and stored outcomes for success, denial, a lost reply and an account switch. Name the fields that must stay private in each case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Observable normal, denied and recoverable task contracts** — Define prioritized user outcomes, tenant/object/property and database invariants, accessible keyboard/focus, identity switch and pending/uncertain committed state. Set an independently checkable negative case for each significant failure condition."
+          },
+          "outcomeIds": [
+            "APP9-O3"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R481",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Make a roadmap"
+            ]
+          },
+          "purpose": "Start here. Find a milestone that produces something a reviewer can try. Trace which earlier decisions it needs.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Constraints, exclusions and milestones** — Bound the smallest coherent product, plan its dependency-aware development, and record unimplemented features and assumptions rather than concealing them."
+          },
+          "outcomeIds": [
+            "APP9-O1",
+            "APP9-O3"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R851",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Splitting Vertically"
+            ]
+          },
+          "purpose": "Try it yourself. Cut the first delivery down to one usable path through interface, service and storage. Schedule a recovery check and list what you are deliberately leaving out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Constraints, exclusions and milestones** — Bound the smallest coherent product, plan its dependency-aware development, and record unimplemented features and assumptions rather than concealing them."
+          },
+          "outcomeIds": [
+            "APP9-O1",
+            "APP9-O3"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Start here. Identify the assumption doing the most work in your charter. What would happen if a user lost access midway through the task?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Critique and revise the charter** — Expose the charter to a counterexample or independent review, revise a weak assumption, and preserve the reasoned decision; this is formative unless the published assessment evaluates the result."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        },
+        {
+          "resource": "R391",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Think Collaboratively"
+            ]
+          },
+          "purpose": "Try it yourself. Keep the original wording, a concrete objection and the revised decision. Attribute real feedback or identify your own counterexample. Explain what evidence could reopen the decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Critique and revise the charter** — Expose the charter to a counterexample or independent review, revise a weak assumption, and preserve the reasoned decision; this is formative unless the published assessment evaluates the result."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Architecture, Trust and Reproducible Design",
+      "coverage": "partial",
+      "gap": "Draw only the components your product uses. Make a text version of each path so a reviewer can follow the same decisions without a diagram.",
+      "resources": [
+        {
+          "resource": "R1534",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Scope"
+            ]
+          },
+          "purpose": "Start here. Start outside the application. Identify the people and other systems that exchange data with it. Leave code details for the next view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One product and its boundaries** — Draw context and component views for browser, typed React client, Node/Fastify service, PostgreSQL and any genuinely required worker or external fixture; justify a modular monolith where sufficient."
+          },
+          "outcomeIds": [
+            "APP9-O4"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R809",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the browser, service, database and any worker inside the correct boundary. Label their responsibilities and explain which can run together in one process.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One product and its boundaries** — Draw context and component views for browser, typed React client, Node/Fastify service, PostgreSQL and any genuinely required worker or external fixture; justify a modular monolith where sufficient."
+          },
+          "outcomeIds": [
+            "APP9-O4"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1533",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example (sequence style)"
+            ]
+          },
+          "purpose": "Start here. Follow the numbered exchanges in the sequence example. Which component knows what happened at each step?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**One task across user, HTTP, database and external effect** — Trace one protected user action from React request through credential proof, server authorization, Fastify validation, PostgreSQL commit and any durable job to truthful UI reconciliation. Work through a denied action and a post-commit lost-response counterexample."
+          },
+          "outcomeIds": [
+            "APP9-O4",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "See it work. A transaction saves the booking and an instruction to prepare a receipt. The worker can finish later. A lost HTTP reply leaves the browser unsure about a write the database already knows about.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**One task across user, HTTP, database and external effect** — Trace one protected user action from React request through credential proof, server authorization, Fastify validation, PostgreSQL commit and any durable job to truthful UI reconciliation. Work through a denied action and a post-commit lost-response counterexample."
+          },
+          "outcomeIds": [
+            "APP9-O4",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one task through identity, validation, permission, commit and external work. Interrupt the reply on paper. Identify the authorized read that could settle the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**One task across user, HTTP, database and external effect** — Trace one protected user action from React request through credential proof, server authorization, Fastify validation, PostgreSQL commit and any durable job to truthful UI reconciliation. Work through a denied action and a post-commit lost-response counterexample."
+          },
+          "outcomeIds": [
+            "APP9-O4",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R486",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.1. What information does this feature expose, and for what purposes?"
+            ]
+          },
+          "purpose": "Start here. List every copy of a sensitive field. Who receives it, for what purpose and for how long?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Verified identity, property policy and lifecycle privacy** — Define authorized principal, tenant/resource/action/read-write-property checks and lifetime/retention across HTTP, cached values, private files and worker status where applicable; demonstrate a client-forged tenant claim or revoked-session failure in the design review."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R183",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "2.2 Data Minimization"
+            ]
+          },
+          "purpose": "Try it yourself. Remove one unnecessary field. For each remaining field specify who can read or change it and what happens to sessions, files, job status and cached copies when access ends.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Verified identity, property policy and lifecycle privacy** — Define authorized principal, tenant/resource/action/read-write-property checks and lifetime/retention across HTTP, cached values, private files and worker status where applicable; demonstrate a client-forged tenant claim or revoked-session failure in the design review."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "Start here. Identify the combination of columns that makes a second claim invalid. Check whether the rule applies within a tenant or across all tenants.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data model and concurrency contract** — Define entities, keys, relational constraints, transactions, query assumptions and schema compatibility, including two conflicting writers and durable outcomes."
+          },
+          "outcomeIds": [
+            "APP9-O7"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch two writers reaching the same row. Mark where each waits or loses, the final rows you expect and the query that would reveal a violation under both schema versions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data model and concurrency contract** — Define entities, keys, relational constraints, transactions, query assumptions and schema compatibility, including two conflicting writers and durable outcomes."
+          },
+          "outcomeIds": [
+            "APP9-O7"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation"
+            ]
+          },
+          "purpose": "Start here. Find where incoming data first meets a runtime check. A TypeScript declaration alone cannot validate a network request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Contract and asynchronous boundaries** — Specify runtime validation, HTTP status/error semantics, replay safety, background intent, status visibility and client reconciliation without promising exactly-once side effects."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Begin automated task"
+            ]
+          },
+          "purpose": "See it work. A 202 reply supplies a way to check progress. It leaves the final result open. Decide which identity may follow that link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Contract and asynchronous boundaries** — Specify runtime validation, HTTP status/error semantics, replay safety, background intent, status visibility and client reconciliation without promising exactly-once side effects."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Try it yourself. Specify accepted, pending, failed and uncertain results. Include invalid input and duplicate requests. Show when it is safe to retry and when the client must check state first.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Contract and asynchronous boundaries** — Specify runtime validation, HTTP status/error semantics, replay safety, background intent, status visibility and client reconciliation without promising exactly-once side effects."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R828",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Distribution (Con)"
+            ]
+          },
+          "purpose": "Start here. Identify a local call that would become a network dependency after a split. What would an interrupted reply mean for the caller?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Alternatives, challenged trust boundary and feedback** — Compare a modular monolith and an actual feasible alternative on correctness, privacy, access, operational load and cost. Challenge an unverified assumption or attacker-controlled input with a worked trace; change or reject the design based on concrete evidence."
+          },
+          "outcomeIds": [
+            "APP9-O4",
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        },
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Try it yourself. Compare the two designs for permissions, failure handling, staffing and cost. Challenge one trusted input and revise the diagram or record why the existing boundary holds.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Alternatives, challenged trust boundary and feedback** — Compare a modular monolith and an actual feasible alternative on correctness, privacy, access, operational load and cost. Challenge an unverified assumption or attacker-controlled input with a worked trace; change or reject the design based on concrete evidence."
+          },
+          "outcomeIds": [
+            "APP9-O4",
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Implement the Protected Application Journey",
+      "coverage": "partial",
+      "gap": "Implement one protected task with real browser, service and PostgreSQL observations. The receipt exercise uses synthetic records for practice only.",
+      "resources": [
+        {
+          "resource": "R1653",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Forms Tutorial"
+            ]
+          },
+          "purpose": "Start here. Start with the form elements and their labels. Trace how a person reaches the first control, understands it and submits the form.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Semantic and accessible client skeleton** — Implement responsive HTML/CSS, meaningful navigation, forms, focus and named controls for the selected task; verify keyboard and failure-state access rather than repeating basic HTML instruction."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1342",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Follow the task with a keyboard at wide and narrow widths. Trigger a validation error and verify the next focus position, control name and route back to the field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Semantic and accessible client skeleton** — Implement responsive HTML/CSS, meaningful navigation, forms, focus and named controls for the selected task; verify keyboard and failure-state access rather than repeating basic HTML instruction."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1451",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data with Effects"
+            ]
+          },
+          "purpose": "Start here. Follow the cleanup step that keeps a late result from replacing a newer one. Identify the identity and revision each response belongs to.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**React client state, late identity and accessible failure** — Use typed React state and validated HTTP to make empty/pending/invalid/expired/forbidden/conflict/recovered states observable; reproduce one stale response after route/user change, then verify keyboard/focus and truthful status after repair."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Option 2: Resetting state with a key"
+            ]
+          },
+          "purpose": "See it work. Ada switches from Fern to Oak before a Fern reply arrives. Resetting the form clears its local state. The late response still needs a check before it can update shared data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**React client state, late identity and accessible failure** — Use typed React state and validated HTTP to make empty/pending/invalid/expired/forbidden/conflict/recovered states observable; reproduce one stale response after route/user change, then verify keyboard/focus and truthful status after repair."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listing errors"
+            ]
+          },
+          "purpose": "Try it yourself. Deliver the earlier response last. Check that the new account shows no old fields. Exercise empty, pending, expired, invalid, denied, conflicting and recovered states with visible and announced feedback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**React client state, late identity and accessible failure** — Use typed React state and validated HTTP to make empty/pending/invalid/expired/forbidden/conflict/recovered states observable; reproduce one stale response after route/user change, then verify keyboard/focus and truthful status after repair."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verify that Authorization Checks are Performed in the Right Location"
+            ]
+          },
+          "purpose": "Start here. Locate the server decision for the current session, action, tenant and object. Which fields are allowed in each direction?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Backend contracts with authoritative direct-request denial** — Implement Fastify runtime schemas and actual trusted credentials, apply server-side action, object, read/write-property and tenant authorization, then issue independent guessed-resource/forged-role requests and inspect HTTP *and* PostgreSQL consequences."
+          },
+          "outcomeIds": [
+            "APP9-O6"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Serialization"
+            ]
+          },
+          "purpose": "Try it yourself. Send a normal request and a forbidden one directly to your local service. Compare the returned properties and stored rows. Confirm invalid data and unauthorized changes leave no write.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Backend contracts with authoritative direct-request denial** — Implement Fastify runtime schemas and actual trusted credentials, apply server-side action, object, read/write-property and tenant authorization, then issue independent guessed-resource/forged-role requests and inspect HTTP *and* PostgreSQL consequences."
+          },
+          "outcomeIds": [
+            "APP9-O6"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.5. Foreign Keys"
+            ]
+          },
+          "purpose": "Start here. Trace which parent row each child must reference. Check whether a key from another tenant would wrongly satisfy the relationship.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Relational schema and durable integrity** — Implement a PostgreSQL schema and versioned migrations with keys and constraints for the product's actual user task; inspect invalid-input rejection and authoritative persisted state using an independent SQL oracle."
+          },
+          "outcomeIds": [
+            "APP9-O7"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Apply your versioned migration to a clean test database. Try one invalid relationship and one valid write. Inspect both results from another session after the transaction ends.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Relational schema and durable integrity** — Implement a PostgreSQL schema and versioned migrations with keys and constraints for the product's actual user task; inspect invalid-input rejection and authoritative persisted state using an independent SQL oracle."
+          },
+          "outcomeIds": [
+            "APP9-O7"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Start here. Locate the point at which a concurrent update can change the result of a conditional write. Predict the losing response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two real writers, one invariant and uncertain replay** — Coordinate actual PostgreSQL-backed simultaneous HTTP operations, verify final committed rows, revision/constraint conflict and idempotent duplicate behavior, then intentionally lose a successful response and reconcile without duplicating the effect."
+          },
+          "outcomeIds": [
+            "APP9-O7",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "See it work. Two members request the last seat with different request keys. Both keys can be new, yet the seat can belong to only one booking.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two real writers, one invariant and uncertain replay** — Coordinate actual PostgreSQL-backed simultaneous HTTP operations, verify final committed rows, revision/constraint conflict and idempotent duplicate behavior, then intentionally lose a successful response and reconcile without duplicating the effect."
+          },
+          "outcomeIds": [
+            "APP9-O7",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1517",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Coordinate two HTTP submissions using separate PostgreSQL transactions. Withhold the winning reply and repeat its operation key. Independently count claims and pending effects after both requests settle.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Two real writers, one invariant and uncertain replay** — Coordinate actual PostgreSQL-backed simultaneous HTTP operations, verify final committed rows, revision/constraint conflict and idempotent duplicate behavior, then intentionally lose a successful response and reconcile without duplicating the effect."
+          },
+          "outcomeIds": [
+            "APP9-O7",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Find the durable instruction that survives a stopped worker. Which event lets the user see a completed receipt?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Durable intent, worker restart and real completion** — Connect a justified recorded local external/worker operation to authoritative durable state, simulate a failed dependency or duplicate delivery and prove restart/retry bounds; distinguish HTTP accepted, DB committed, worker pending and actually completed user state."
+          },
+          "outcomeIds": [
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Stop the local worker after the synthetic recipient records the effect but before acknowledgement. Restart it and compare attempts, recipient records and the status shown to the owner.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Durable intent, worker restart and real completion** — Connect a justified recorded local external/worker operation to authoritative durable state, simulate a failed dependency or duplicate delivery and prove restart/retry bounds; distinguish HTTP accepted, DB committed, worker pending and actually completed user state."
+          },
+          "outcomeIds": [
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Start here. If you cache private data, find how a stale value could outlive a permission change. For a file or job, trace the equivalent stored copy.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Privacy-safe auxiliary resources** — Use caching or file workflows only when necessary for the product; demonstrate appropriate authorization, retention and invalidation without making unrelated features graduation requirements."
+          },
+          "outcomeIds": [
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Authorization Checks on Static Resources"
+            ]
+          },
+          "purpose": "Try it yourself. Remove access in a disposable account and revisit an existing resource through its direct path. Check stale copies, retention and cleanup. Explain any paths your product does not need.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Privacy-safe auxiliary resources** — Use caching or file workflows only when necessary for the product; demonstrate appropriate authorization, retention and invalidation without making unrelated features graduation requirements."
+          },
+          "outcomeIds": [
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Follow the status check after acceptance. Decide what the browser can truthfully report before the worker confirms the result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Worked failure across the actual product journey** — Walk one user task through success, permission denial, lost result and partial external failure; compare UI/status with independent HTTP/PostgreSQL/job facts, diagnose why a misleading success or stale result appears and repair it before summative judgment."
+          },
+          "outcomeIds": [
+            "APP9-O5",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R1542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Begin automated task"
+            ]
+          },
+          "purpose": "See it work. Booking B7 exists in the database. The worker has no acknowledgement. A screen that says “Receipt sent” claims more than either observation establishes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Worked failure across the actual product journey** — Walk one user task through success, permission denial, lost result and partial external failure; compare UI/status with independent HTTP/PostgreSQL/job facts, diagnose why a misleading success or stale result appears and repair it before summative judgment."
+          },
+          "outcomeIds": [
+            "APP9-O5",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Try it yourself. Run the APP9 receipt exercise. Compare each message with the independent records. Then reproduce success, denial, a lost reply and an interrupted effect in your own product. Repair the first mismatch and repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Worked failure across the actual product journey** — Walk one user task through success, permission denial, lost result and partial external failure; compare UI/status with independent HTTP/PostgreSQL/job facts, diagnose why a misleading success or stale result appears and repair it before summative judgment."
+          },
+          "outcomeIds": [
+            "APP9-O5",
+            "APP9-O8"
+          ],
+          "assessmentIds": [
+            "APP9-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Independent Quality, Security and Corrective Evidence",
+      "coverage": "partial",
+      "gap": "Derive expected results from the task contract and independent observations. Use only isolated fixtures and fictional accounts.",
+      "resources": [
+        {
+          "resource": "R824",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of Software Testing"
+            ]
+          },
+          "purpose": "Start here. Match each serious product failure to the first layer that could detect it. Identify the ones that require a real browser or database.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Risk-led verification plan** — Translate the actual product risks into domain, browser, API, database, contract, accessibility and deployment checks; avoid a test-count quota and independent-oracle circularity."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1366",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Guiding Principles"
+            ]
+          },
+          "purpose": "Try it yourself. Pick a check that calls the same helper as the code it tests. Replace the expected answer with a user observation, direct HTTP result or independent database read. Explain an error the old check could miss.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Risk-led verification plan** — Translate the actual product risks into domain, browser, API, database, contract, accessibility and deployment checks; avoid a test-count quota and independent-oracle circularity."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Start here. Choose a permitted action as a control. Change one property, role or tenant at a time in a local test and predict the denial.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Authorization and data-integrity attacks** — Attempt invalid, cross-tenant, cross-role, replayed and concurrent actions through direct client and HTTP paths; inspect both response and authoritative database state."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "Try it yourself. Include a duplicate and two concurrent claims. Check returned fields and committed rows separately. A denial with a changed row still fails the task.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Authorization and data-integrity attacks** — Attempt invalid, cross-tenant, cross-role, replayed and concurrent actions through direct client and HTTP paths; inspect both response and authoritative database state."
+          },
+          "outcomeIds": [
+            "APP9-O6",
+            "APP9-O9"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1003",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reflowing websites and web applications"
+            ]
+          },
+          "purpose": "Start here. Reflow the live form at a narrow width while a validation error is visible. Which information or action disappears when the layout changes?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Dynamic accessibility and privacy-state observation** — Test keyboard/focus, relevant zoom/reflow, status announcements and usable error recovery under genuine React state changes. Reuse APP2/APP20's observation approach on the capstone's own task, distinguishing actual assistive-technology use from equivalent inspection and untested contexts. Where relevant, consider constrained connectivity or device conditions in the existing task checks. Inspect sensitive DOM, client cache and sanitized logs; do not claim WCAG certification."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modification of status text"
+            ]
+          },
+          "purpose": "See it work. A request changes from pending to failed. A badge changes color but its accessible text stays “Pending.” A screenshot of the red badge misses that mismatch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Dynamic accessibility and privacy-state observation** — Test keyboard/focus, relevant zoom/reflow, status announcements and usable error recovery under genuine React state changes. Reuse APP2/APP20's observation approach on the capstone's own task, distinguishing actual assistive-technology use from equivalent inspection and untested contexts. Where relevant, consider constrained connectivity or device conditions in the existing task checks. Inspect sensitive DOM, client cache and sanitized logs; do not claim WCAG certification."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1009",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat with keyboard and assistive technology. Record focus, announced text and recovery after an account change. Mark any untested combinations and avoid a blanket accessibility claim.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Dynamic accessibility and privacy-state observation** — Test keyboard/focus, relevant zoom/reflow, status announcements and usable error recovery under genuine React state changes. Reuse APP2/APP20's observation approach on the capstone's own task, distinguishing actual assistive-technology use from equivalent inspection and untested contexts. Where relevant, consider constrained connectivity or device conditions in the existing task checks. Inspect sensitive DOM, client cache and sanitized logs; do not claim WCAG certification."
+          },
+          "outcomeIds": [
+            "APP9-O5"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lack of Isolation"
+            ]
+          },
+          "purpose": "Start here. Find what leaks between two test runs. Give each run named synthetic records, a fresh database and an explicit cleanup boundary.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic execution and fault controls** — Use declared fixtures, seeds, controlled time, process and network faults, isolated databases and teardown to make failure claims reproducible."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1554",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Asynchronous Behavior"
+            ]
+          },
+          "purpose": "Try it yourself. Replace a fixed sleep with a controlled pause at a known state. Repeat with the same seed and clock, then vary only the event order. Check no earlier job or file survives cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Deterministic execution and fault controls** — Use declared fixtures, seeds, controlled time, process and network faults, isolated databases and teardown to make failure claims reproducible."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content"
+            ]
+          },
+          "purpose": "Start here. Identify the source version, tools and dependencies needed to reproduce the tested build. Resolve any input that still floats.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Secure build and CI decisions** — Publish reproducible build steps, dependency review, scoped CI privileges and meaningful fail-closed tests; document where the free local equivalent differs from a hosted provider."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R156",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Restricting permissions for tokens"
+            ]
+          },
+          "purpose": "Try it yourself. Map each job to the permissions it actually needs. Run the local checks from clean inputs and show a material failure stops the build. List any hosted controls the local run cannot prove.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Secure build and CI decisions** — Publish reproducible build steps, dependency review, scoped CI privileges and meaningful fail-closed tests; document where the free local equivalent differs from a hosted provider."
+          },
+          "outcomeIds": [
+            "APP9-O10"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1552",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "An example"
+            ]
+          },
+          "purpose": "Start here. Follow how a small behavior change exposes a weak test. Decide what independent observation must change if your own product breaks.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A material seeded defect with independent repair evidence** — Seed an actual authorization, schema, async state, accessible-error or concurrency flaw. Show a failing external/user/DB oracle before code changes, correct the cause, rerun material negative regressions and explain source attribution, CI limits and untested risk."
+          },
+          "outcomeIds": [
+            "APP9-O10",
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R1361",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Match up error messages to labels"
+            ]
+          },
+          "purpose": "See it work. A form shows the right error beside the wrong field. A text-only assertion passes. Checking which control owns the error detects the defect.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A material seeded defect with independent repair evidence** — Seed an actual authorization, schema, async state, accessible-error or concurrency flaw. Show a failing external/user/DB oracle before code changes, correct the cause, rerun material negative regressions and explain source attribution, CI limits and untested risk."
+          },
+          "outcomeIds": [
+            "APP9-O10",
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Body is Informative"
+            ]
+          },
+          "purpose": "Try it yourself. In a disposable branch introduce one meaningful fault. Keep the failing observation, repair the cause and repeat the same check plus nearby regressions. Describe what the repair still leaves uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**A material seeded defect with independent repair evidence** — Seed an actual authorization, schema, async state, accessible-error or concurrency flaw. Show a failing external/user/DB oracle before code changes, correct the cause, rerun material negative regressions and explain source attribution, CI limits and untested risk."
+          },
+          "outcomeIds": [
+            "APP9-O10",
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Release, Observe and Recover the Same Product",
+      "coverage": "partial",
+      "gap": "Operate the same product in a local lab. Keep trust scoped, credentials fictional and restore targets separate from source data.",
+      "resources": [
+        {
+          "resource": "R820",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Packaging"
+            ]
+          },
+          "purpose": "Start here. Follow the build into a package. Identify the exact artifact a second operator should start and how to distinguish it from a fresh rebuild.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reproducible operational package** — Start the same full-stack system from versioned source and isolated synthetic data; identify immutable artifact versions, startup/shutdown health and service boundaries."
+          },
+          "outcomeIds": [
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R810",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example 1"
+            ]
+          },
+          "purpose": "Try it yourself. Match running services to the deployment view. Record the version, isolated dataset, readiness observation and clean stop for each service. Check the protected task after restart.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reproducible operational package** — Start the same full-stack system from versioned source and isolated synthetic data; identify immutable artifact versions, startup/shutdown health and service boundaries."
+          },
+          "outcomeIds": [
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R676",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use a custom CA store"
+            ]
+          },
+          "purpose": "Start here. Find how one test client can use a specific trusted root. Verify the expected hostname, then confirm an unrelated root fails with verification still enabled.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Verified HTTPS and secret isolation** — Demonstrate local certificate/hostname verification, trusted proxy headers, runtime configuration isolation and denied unauthorized environmental access."
+          },
+          "outcomeIds": [
+            "APP9-O9",
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R1504",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "trustProxy"
+            ]
+          },
+          "purpose": "See it work. A client can supply its own forwarding headers. Compare what the proxy replaces with what the handler accepts from its actual peer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Verified HTTPS and secret isolation** — Demonstrate local certificate/hostname verification, trusted proxy headers, runtime configuration isolation and denied unauthorized environmental access."
+          },
+          "outcomeIds": [
+            "APP9-O9",
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R1596",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Single-service secret injection"
+            ]
+          },
+          "purpose": "Try it yourself. Check the intended service can read its fabricated runtime credential and the other environment cannot. Verify the proxy path and direct-access denial without recording secret values.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Verified HTTPS and secret isolation** — Demonstrate local certificate/hostname verification, trusted proxy headers, runtime configuration isolation and denied unauthorized environmental access."
+          },
+          "outcomeIds": [
+            "APP9-O9",
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Trace the period when old and new contracts must coexist. Which writes would make the previous version unsafe to restore?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Compatible application and database release** — Stage old/new client, service and schema combinations; justify rollback versus forward repair for a persistent change and retain the tested artifact identity."
+          },
+          "outcomeIds": [
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R818",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Blue Green Deployment"
+            ]
+          },
+          "purpose": "Try it yourself. Run old and new clients against the staged service and schema. Save a record through the new path. Verify the previous version can interpret it before reversing traffic, or demonstrate a forward repair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Compatible application and database release** — Stage old/new client, service and schema combinations; justify rollback versus forward repair for a persistent change and retain the tested artifact identity."
+          },
+          "outcomeIds": [
+            "APP9-O11"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Black-Box Versus White-Box"
+            ]
+          },
+          "purpose": "Start here. Compare a process health check with a protected task performed through the normal browser route. Which could stay green when the user is stuck?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Signals for user-visible service health** — Collect privacy-safe request, data and release observations that distinguish green process health from a broken protected user journey."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R799",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Collecting Indicators"
+            ]
+          },
+          "purpose": "Try it yourself. Define a privacy-safe signal for each task stage. Compare a normal run with one delayed receipt and correlate the version, outcome and elapsed time without storing private fields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Signals for user-visible service health** — Collect privacy-safe request, data and release observations that distinguish green process health from a broken protected user journey."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R678",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Diagnose"
+            ]
+          },
+          "purpose": "Start here. From the running service symptom, predict two causes and one observation that would separate them. Set a time limit and a recovery action before injecting the fault.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Local running-service incident and stateful recovery** — Inject a real bounded release/proxy/dependency defect in the running service; capture safe browser, HTTP, DB and job observations, discriminate between plausible causes, repair and independently verify authorized/denied user behavior rather than simply seeing a green health response."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R822",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Live Incident State Document"
+            ]
+          },
+          "purpose": "Try it yourself. Record the first symptom, containment and repair. Recheck allowed and forbidden requests, committed rows and pending effects. Measure recovery through the last verified user result.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Local running-service incident and stateful recovery** — Inject a real bounded release/proxy/dependency defect in the running service; capture safe browser, HTTP, DB and job observations, discriminate between plausible causes, repair and independently verify authorized/denied user behavior rather than simply seeing a green health response."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.1. Restoring the Dump"
+            ]
+          },
+          "purpose": "Start here. Check what must exist in the clean destination before a restore. Identify the original instance and the separate destination by name, port and storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Clean separate PostgreSQL restoration and permission proof** — Restore real populated test data into a separately named clean disposable PostgreSQL instance, account for global roles/privileges missing from a single-database logical dump, inspect actual schema/invariants and allowed/denied task outcomes, measure local recovery time/point and disclose missing private files, worker/external effects and non-PITR limitations."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R1258",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "25.1.2. Using pg_dumpall"
+            ]
+          },
+          "purpose": "See it work. A dump can contain every booking but leave its owner role undefined on a new cluster. Restoring rows alone cannot show who can now read them.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Clean separate PostgreSQL restoration and permission proof** — Restore real populated test data into a separately named clean disposable PostgreSQL instance, account for global roles/privileges missing from a single-database logical dump, inspect actual schema/invariants and allowed/denied task outcomes, measure local recovery time/point and disclose missing private files, worker/external effects and non-PITR limitations."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R1272",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Try it yourself. Restore a trusted synthetic archive to a separate empty instance with errors reported. Check roles, owner and stranger reads, pending work and missing files. Compare recovered markers and elapsed time with the targets.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Clean separate PostgreSQL restoration and permission proof** — Restore real populated test data into a separately named clean disposable PostgreSQL instance, account for global roles/privileges missing from a single-database logical dump, inspect actual schema/invariants and allowed/denied task outcomes, measure local recovery time/point and disclose missing private files, worker/external effects and non-PITR limitations."
+          },
+          "outcomeIds": [
+            "APP9-O12"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R848",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Describe a logical sequence"
+            ]
+          },
+          "purpose": "Start here. Find the order an operator needs when the system is already failing. Put target checks before any step that changes state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Operational handoff and limitations** — Publish clear setup, monitoring, release/recovery and shutdown instructions, unsafe assumptions and what the local exercise does not establish about public-cloud production."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        },
+        {
+          "resource": "R834",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Keep plans current and actionable"
+            ]
+          },
+          "purpose": "Try it yourself. Have another reader follow the start, monitor, recover and stop instructions in an isolated copy. Record the first unclear step, repair it and state what the local drill leaves untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Operational handoff and limitations** — Publish clear setup, monitoring, release/recovery and shutdown instructions, unsafe assumptions and what the local exercise does not establish about public-cloud production."
+          },
+          "outcomeIds": [
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Measured Evolution, Product Revision and Economics",
+      "coverage": "partial",
+      "gap": "Compare one product under matched conditions. A measured decision to keep a simpler design can be a valid result. Label prices, forecasts and synthetic tasks.",
+      "resources": [
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validating user needs"
+            ]
+          },
+          "purpose": "Start here. Return to the original task assumption. Identify what evidence would weaken it and what your chosen method cannot establish.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Re-evaluate the original task assumption without invented users** — Challenge the initial product assumption with ethically consented observations where actually available, otherwise cited public/secondary sources and labeled synthetic heuristic evaluation. Note selection bias and decide a meaningful revision, justified no-change or responsible further study."
+          },
+          "outcomeIds": [
+            "APP9-O1",
+            "APP9-O2"
+          ],
+          "assessmentIds": [
+            "APP9-AS7"
+          ]
+        },
+        {
+          "resource": "R1279",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using dummy data"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat a task with fictional records. Distinguish a consented observation from a cited finding or your own synthetic walkthrough. Explain one change in the product decision and what remains uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Re-evaluate the original task assumption without invented users** — Challenge the initial product assumption with ethically consented observations where actually available, otherwise cited public/secondary sources and labeled synthetic heuristic evaluation. Note selection bias and decide a meaningful revision, justified no-change or responsible further study."
+          },
+          "outcomeIds": [
+            "APP9-O1",
+            "APP9-O2"
+          ],
+          "assessmentIds": [
+            "APP9-AS7"
+          ]
+        },
+        {
+          "resource": "R1644",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate changes with hypothesis-driven experiments"
+            ]
+          },
+          "purpose": "Start here. Replace “make it faster” with a prediction about a named task, a workload and a threshold. Which competing explanation would produce the same symptom?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Capacity and correctness hypothesis** — Choose a measured latency, resource, saturation, or failure claim tied to a real task, protected data and an operational constraint rather than benchmark theater."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1572",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Thresholds example for HTTP errors and response duration"
+            ]
+          },
+          "purpose": "Try it yourself. State the acceptable tail time, failure limit and correctness checks in advance. Include an explicit stop rule for excess work. Keep every run on a disposable local service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Capacity and correctness hypothesis** — Choose a measured latency, resource, saturation, or failure claim tied to a real task, protected data and an operational constraint rather than benchmark theater."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1571",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Drawbacks of using the closed model"
+            ]
+          },
+          "purpose": "Start here. Trace why waiting for each reply can reduce demand just as the service slows down. Count scheduled starts separately from actual ones.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Representative workload and bias** — Record task/tenant mix, data scale, warm-up, request arrival, environment, trials and generator limits; distinguish throughput, tail latency, failures and unmeasured effects."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R703",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Worrying About Your Tail (or, Instrumentation and Performance)"
+            ]
+          },
+          "purpose": "See it work. Of 100 scheduled tasks, only 90 start and 85 finish. A percentile of the 85 cannot describe the 15 missing results. Account for both groups.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Representative workload and bias** — Record task/tenant mix, data scale, warm-up, request arrival, environment, trials and generator limits; distinguish throughput, tail latency, failures and unmeasured effects."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1644",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use real-world usage patterns and data characteristics"
+            ]
+          },
+          "purpose": "Try it yourself. Freeze data size, tenant mix, warm-up, tool versions and arrival schedule. Repeat bounded trials and record throughput, tail times, refusals and generator capacity alongside the raw counts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Representative workload and bias** — Record task/tenant mix, data scale, warm-up, request arrival, environment, trials and generator limits; distinguish throughput, tail latency, failures and unmeasured effects."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1234",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "14.1.2. EXPLAIN ANALYZE"
+            ]
+          },
+          "purpose": "Start here. Trace estimated and actual rows for a safe read on synthetic data. How much of the slow task does the measured query explain?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Locate the causal bottleneck** — Correlate browser/API/Node/SQL and dependency observations; challenge simplistic averages, coincidental correlations and unvalidated optimization claims."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1555",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "27.2.3. pg_stat_activity"
+            ]
+          },
+          "purpose": "Try it yourself. Compare connection wait, active SQL, Node delay and downstream timing for the same task. Vary one suspected cause, repeat the control and check that the user outcome moves as predicted.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Locate the causal bottleneck** — Correlate browser/API/Node/SQL and dependency observations; challenge simplistic averages, coincidental correlations and unvalidated optimization claims."
+          },
+          "outcomeIds": [
+            "APP9-O13"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R833",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Associate costs with business metrics"
+            ]
+          },
+          "purpose": "Start here. Choose one useful completed task as your cost unit. Include operating work, failure recovery and any extra storage in both alternatives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Compare at least two credible decisions** — Evaluate remove-work/no-change, caching/queue/concurrency or appropriate architectural alternatives against correctness, privacy, availability, cost and maintenance burden."
+          },
+          "outcomeIds": [
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R828",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Operational Complexity (Con)"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a change that removes work with one that adds capacity or a boundary. Show measured performance beside assumed prices, privacy consequences and maintenance effort. Reject any option that breaks a required invariant.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Compare at least two credible decisions** — Evaluate remove-work/no-change, caching/queue/concurrency or appropriate architectural alternatives against correctness, privacy, availability, cost and maintenance burden."
+          },
+          "outcomeIds": [
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1644",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Use test results to guide design decisions"
+            ]
+          },
+          "purpose": "Start here. Find which result would justify keeping the current implementation. Compare the size of the proposed gain with run-to-run variation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Measured improvement or defensible no-change decision** — Repair one measured query, task, overload or architectural defect when warranted; if not, explicitly defend preserving the simpler baseline. Repeat comparable observations and ensure real tenant security, data invariants, accessible recovery and supported user tasks remain correct."
+          },
+          "outcomeIds": [
+            "APP9-O13",
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R1615",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measures of Scale"
+            ]
+          },
+          "purpose": "See it work. If your baseline ranges from 210 to 250 ms and the candidate from 215 to 245 ms, one faster run is weak evidence. Check the trial design and the minimum useful gain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Measured improvement or defensible no-change decision** — Repair one measured query, task, overload or architectural defect when warranted; if not, explicitly defend preserving the simpler baseline. Repeat comparable observations and ensure real tenant security, data invariants, accessible recovery and supported user tasks remain correct."
+          },
+          "outcomeIds": [
+            "APP9-O13",
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R179",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Decision"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat matched trials in alternating order. Show the spread, error mix and protected task result. Retain the simpler option if warranted and name the observation that would reopen the decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Measured improvement or defensible no-change decision** — Repair one measured query, task, overload or architectural defect when warranted; if not, explicitly defend preserving the simpler baseline. Repeat comparable observations and ensure real tenant security, data invariants, accessible recovery and supported user tasks remain correct."
+          },
+          "outcomeIds": [
+            "APP9-O13",
+            "APP9-O14"
+          ],
+          "assessmentIds": [
+            "APP9-AS6"
+          ]
+        },
+        {
+          "resource": "R853",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "State your audience"
+            ]
+          },
+          "purpose": "Start here. Separate what an operator needs after failure from what a member needs after a delayed submission. Update the acceptance rule that changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Revise, document and hand off** — Revisit acceptance, user guidance, costs, energy/operational implications and original assumptions; identify bias, limitations, unsatisfied requests and next safe iteration."
+          },
+          "outcomeIds": [
+            "APP9-O3",
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS7"
+          ]
+        },
+        {
+          "resource": "R1654",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "About READMEs"
+            ]
+          },
+          "purpose": "Try it yourself. Link the revised task, setup, evidence and unresolved limitations from one starting point. Show which request you declined, why and what new evidence could justify revisiting it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Revise, document and hand off** — Revisit acceptance, user guidance, costs, energy/operational implications and original assumptions; identify bias, limitations, unsatisfied requests and next safe iteration."
+          },
+          "outcomeIds": [
+            "APP9-O3",
+            "APP9-O15"
+          ],
+          "assessmentIds": [
+            "APP9-AS7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Independent Reproduction, Unfamiliar Challenge and Graduation Defense",
+      "coverage": "partial",
+      "gap": "Keep the prerequisite register and APP9 evidence index separate. The independent evaluator supplies the unfamiliar challenge and judges the defense.",
+      "resources": [
+        {
+          "resource": "R1563",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Requirements"
+            ]
+          },
+          "purpose": "Start here. Identify what another person needs to reproduce your product in a clean local environment. Remove dependencies on personal state and unlisted services.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fresh local application, security and operational reproduction** — From a clean documented free fixture, exercise one complete protected React/API/Postgres/async workflow, forbidden direct HTTP and independently inspected restored data, referencing accepted AS3–AS5 traces rather than reproducing seven unrelated projects."
+          },
+          "outcomeIds": [
+            "APP9-O16"
+          ],
+          "assessmentIds": [
+            "APP9-AS8"
+          ]
+        },
+        {
+          "resource": "R805",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Launch Coordination Checklist"
+            ]
+          },
+          "purpose": "Try it yourself. Rebuild from the documented inputs. Trace one authorized and one forbidden request through the deployed system, including stored and worker results. Check the release and recovery references against that version.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Fresh local application, security and operational reproduction** — From a clean documented free fixture, exercise one complete protected React/API/Postgres/async workflow, forbidden direct HTTP and independently inspected restored data, referencing accepted AS3–AS5 traces rather than reproducing seven unrelated projects."
+          },
+          "outcomeIds": [
+            "APP9-O16"
+          ],
+          "assessmentIds": [
+            "APP9-AS8"
+          ]
+        },
+        {
+          "resource": "R375",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Review the description before submitting the CL"
+            ]
+          },
+          "purpose": "Start here. Trace a consequential change to the person who made it. Identify suggestions from tools or collaborators, the code you retained and the verification you performed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Authorship, evidence integrity and alternatives** — Defend personal work, third-party/license/AI assistance, actual versus synthetic research, security/privacy/accessibility, operational and cost choices and remaining uncertainty without fictional teamwork or inflated product validation."
+          },
+          "outcomeIds": [
+            "APP9-O15",
+            "APP9-O16"
+          ],
+          "assessmentIds": [
+            "APP9-AS8"
+          ]
+        },
+        {
+          "resource": "R181",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "For users"
+            ]
+          },
+          "purpose": "Try it yourself. Account for reused material and its permissions. Explain one rejected approach, what you personally changed and which claims depend on synthetic evidence. Leave out collaborations that never happened.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Authorship, evidence integrity and alternatives** — Defend personal work, third-party/license/AI assistance, actual versus synthetic research, security/privacy/accessibility, operational and cost choices and remaining uncertainty without fictional teamwork or inflated product validation."
+          },
+          "outcomeIds": [
+            "APP9-O15",
+            "APP9-O16"
+          ],
+          "assessmentIds": [
+            "APP9-AS8"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1652",
+  "kind": "documentation",
+  "title": "GOV.UK Service Manual, Analyse a research session",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+    "notes": "Use the distinction between observations and conclusions. Label synthetic work explicitly."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Extract observations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
