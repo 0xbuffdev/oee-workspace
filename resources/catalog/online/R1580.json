@@ -1,0 +1,15 @@
+{
+  "id": "R1580",
+  "kind": "documentation",
+  "title": "Docker, Port publishing and mapping",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/network/port-publishing/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Publishing ports” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

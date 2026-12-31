@@ -1,0 +1,15 @@
+{
+  "id": "R1594",
+  "kind": "documentation",
+  "title": "Caddy, reverse_proxy (Caddyfile directive)",
+  "access": {
+    "mode": "free",
+    "url": "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy",
+    "notes": "Use an isolated lab with a client-specific test root. Keep certificate verification enabled."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Headers” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

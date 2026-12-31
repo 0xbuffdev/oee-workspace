@@ -1,0 +1,15 @@
+{
+  "id": "R1578",
+  "kind": "documentation",
+  "title": "Docker, docker container stop",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/reference/cli/docker/container/stop/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Description” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

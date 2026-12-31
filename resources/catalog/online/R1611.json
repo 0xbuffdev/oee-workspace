@@ -1,0 +1,15 @@
+{
+  "id": "R1611",
+  "kind": "article",
+  "title": "Pete Hodgson, Feature Toggles (aka Feature Flags)",
+  "access": {
+    "mode": "free",
+    "url": "https://martinfowler.com/articles/feature-toggles.html",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A Toggling Tale” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

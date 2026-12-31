@@ -1,0 +1,15 @@
+{
+  "id": "R1576",
+  "kind": "documentation",
+  "title": "Docker, Running containers",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/containers/run/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “User” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

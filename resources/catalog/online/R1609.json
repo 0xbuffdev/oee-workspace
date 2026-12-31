@@ -1,0 +1,15 @@
+{
+  "id": "R1609",
+  "kind": "documentation",
+  "title": "GitHub Docs, Control the concurrency of workflows and jobs",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Example: Concurrency groups” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

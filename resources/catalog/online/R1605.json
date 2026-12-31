@@ -1,0 +1,15 @@
+{
+  "id": "R1605",
+  "kind": "documentation",
+  "title": "OpenTofu, Command: plan",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/cli/commands/plan/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Planning Modes” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

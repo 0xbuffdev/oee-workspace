@@ -1,0 +1,15 @@
+{
+  "id": "R1597",
+  "kind": "documentation",
+  "title": "OpenTofu, Sensitive Data in State",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/language/state/sensitive-data/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Sensitive Data in State” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

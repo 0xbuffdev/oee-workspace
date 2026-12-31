@@ -1,0 +1,15 @@
+{
+  "id": "R1590",
+  "kind": "documentation",
+  "title": "Docker, Image digests",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/dhi/core-concepts/digests/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What are Docker image digests?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

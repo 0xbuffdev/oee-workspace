@@ -1,0 +1,15 @@
+{
+  "id": "R1577",
+  "kind": "documentation",
+  "title": "Docker, Start containers automatically",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/engine/containers/start-containers-automatically/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Use a restart policy” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

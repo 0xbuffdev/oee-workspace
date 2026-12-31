@@ -1,0 +1,15 @@
+{
+  "id": "R1601",
+  "kind": "documentation",
+  "title": "OpenTofu, Provider Requirements",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/language/providers/requirements/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Source Addresses” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

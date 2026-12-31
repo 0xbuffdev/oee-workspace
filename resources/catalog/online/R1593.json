@@ -1,0 +1,15 @@
+{
+  "id": "R1593",
+  "kind": "documentation",
+  "title": "Caddy, Reverse proxy quick-start",
+  "access": {
+    "mode": "free",
+    "url": "https://caddyserver.com/docs/quick-starts/reverse-proxy",
+    "notes": "Use an isolated lab with a client-specific test root. Keep certificate verification enabled."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “HTTPS from client to proxy” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

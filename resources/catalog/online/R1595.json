@@ -1,0 +1,15 @@
+{
+  "id": "R1595",
+  "kind": "documentation",
+  "title": "Docker, Build secrets",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/build/building/secrets/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using build secrets” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

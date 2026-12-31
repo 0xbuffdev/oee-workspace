@@ -1,0 +1,15 @@
+{
+  "id": "R1588",
+  "kind": "documentation",
+  "title": "Docker, Build context",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/build/building/context/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What is a build context?” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

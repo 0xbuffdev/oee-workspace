@@ -1,0 +1,15 @@
+{
+  "id": "R1574",
+  "kind": "article",
+  "title": "Cloudflare, Details of the Cloudflare outage on July 2, 2019",
+  "access": {
+    "mode": "free",
+    "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The events of July 2” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1591",
+  "kind": "documentation",
+  "title": "Caddy, Automatic HTTPS",
+  "access": {
+    "mode": "free",
+    "url": "https://caddyserver.com/docs/automatic-https",
+    "notes": "Use an isolated lab with a client-specific test root. Keep certificate verification enabled."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Local HTTPS” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

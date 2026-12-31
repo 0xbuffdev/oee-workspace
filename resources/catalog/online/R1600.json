@@ -1,0 +1,15 @@
+{
+  "id": "R1600",
+  "kind": "documentation",
+  "title": "OpenTofu, Working with OpenTofu",
+  "access": {
+    "mode": "free",
+    "url": "https://opentofu.org/docs/intro/core-workflow/",
+    "notes": "Compare the page with your pinned version. Keep state and plans private and confirm the target before applying changes."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Working as an Individual Practitioner / Plan” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

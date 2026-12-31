@@ -1,0 +1,15 @@
+{
+  "id": "R1613",
+  "kind": "course-material",
+  "title": "Google SRE Workbook, Incident Response",
+  "access": {
+    "mode": "free",
+    "url": "https://sre.google/workbook/incident-response/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Main Roles in Incident Response” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

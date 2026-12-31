@@ -1,0 +1,15 @@
+{
+  "id": "R1575",
+  "kind": "documentation",
+  "title": "Docker, How Compose works",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.docker.com/compose/intro/compose-application-model/",
+    "notes": "Read the named passage. Keep any service changes inside your disposable local lab."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Illustrative example” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

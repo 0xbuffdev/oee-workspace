@@ -1,0 +1,15 @@
+{
+  "id": "R1592",
+  "kind": "documentation",
+  "title": "Let’s Encrypt, Challenge Types",
+  "access": {
+    "mode": "free",
+    "url": "https://letsencrypt.org/docs/challenge-types/",
+    "notes": "Use the public explanation on the page. No hosted account or subscription is needed for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “DNS-01 challenge” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
