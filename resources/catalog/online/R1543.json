@@ -1,0 +1,15 @@
+{
+  "id": "R1543",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Best practices for background jobs",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs",
+    "notes": "Use the public text with your own local examples. No cloud deployment or account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Design for idempotency”, “Reliability considerations”, “Returning results” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

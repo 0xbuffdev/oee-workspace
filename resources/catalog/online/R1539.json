@@ -1,0 +1,15 @@
+{
+  "id": "R1539",
+  "kind": "documentation",
+  "title": "Microsoft Learn, Compensating Transaction pattern",
+  "access": {
+    "mode": "free",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+    "notes": "Use the public text with your own local examples. No cloud deployment or account is needed."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Context and problem”, “Solution”, “Problems and considerations” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

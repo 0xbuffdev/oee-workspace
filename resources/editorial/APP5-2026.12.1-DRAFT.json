@@ -1,0 +1,4173 @@
+{
+  "schemaVersion": 3,
+  "status": "draft",
+  "curriculum": {
+    "repository": "0xbuffdev/open-engineering-education",
+    "releaseId": "2026.12.1",
+    "manifestSha256": "50f8483571894cfb296778d75f1a59acbf1c598826168716ffb8ded7d90c4a23",
+    "courseSha256": "a0177022233ed5436e8b008df68357a9b2de14f69460ada4b23f5f0b83ab1f4f",
+    "specification": "v0.2.0",
+    "course": "APP5",
+    "path": "curriculum/APP/APP5.md"
+  },
+  "notes": "Optional APP5 readings for #102. Use a local Fastify service and disposable PostgreSQL data after APP20 and APP3. Use the course alone for 13.5.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "User Journeys, Requirements and Cross-Layer Acceptance",
+      "coverage": "partial",
+      "gap": "Start with APP20 and APP3. Label invented requirements and predict results before running the app.",
+      "resources": [
+        {
+          "resource": "R1532",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Dynamic sites"
+            ]
+          },
+          "purpose": "Start here. Compare a fixed page with one assembled for a request. Where could a page showing one free seat become outdated?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Full-Stack User Task and Its Historical Context** — Situate integrated browser/server/data development through one synthetic multi-tenant user problem, distinguishing APP20 React and APP3 API competencies from the new requirement that they agree on a single observable journey."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1455",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Start with the mockup"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a Reserve button and the count. Add the request and the stored reservation behind them. Circle the fact a screenshot alone cannot prove.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**A Full-Stack User Task and Its Historical Context** — Situate integrated browser/server/data development through one synthetic multi-tenant user problem, distinguishing APP20 React and APP3 API competencies from the new requirement that they agree on a single observable journey."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R473",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Researching users and their needs"
+            ]
+          },
+          "purpose": "Start here. Separate what a person said from your interpretation. Treat Ada at Fern and Ben at Oak as fictional members of separate groups.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Stakeholder Provenance, Actors and Data Invariants** — Use a supplied or consent-based brief, label actual observations versus assumptions, identify user/tenant roles, resource lifecycle and necessary forbidden actions without inventing participant research."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "What to include"
+            ]
+          },
+          "purpose": "Try it yourself. Write Ada’s reason for reserving a seat. Label the source of each rule. Flag invented details and state why neither group may spend the other’s seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Stakeholder Provenance, Actors and Data Invariants** — Use a supplied or consent-based brief, label actual observations versus assumptions, identify user/tenant roles, resource lifecycle and necessary forbidden actions without inventing participant research."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Read the first acceptance example. Write the result in words before choosing a response format.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Acceptance States and Independent Expected Results** — Specify success, empty, denied, validation, conflict, stale, pending, uncertain and recovery outcomes; define the server/database truth and what a user should observe in each, rather than add template statuses mechanically."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1488",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concurrent tasks disallowed"
+            ]
+          },
+          "purpose": "See it work. With one seat left, a second claim conflicts. The winner sees a reservation, the other client sees a reason to refresh and the stored count stays at zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Acceptance States and Independent Expected Results** — Specify success, empty, denied, validation, conflict, stale, pending, uncertain and recovery outcomes; define the server/database truth and what a user should observe in each, rather than add template statuses mechanically."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Predict browser text, HTTP status and stored rows for success, conflict and denial. Check from a real browser, a separate client and a fresh database connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Acceptance States and Independent Expected Results** — Specify success, empty, denied, validation, conflict, stale, pending, uncertain and recovery outcomes; define the server/database truth and what a user should observe in each, rather than add template statuses mechanically."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Intent"
+            ]
+          },
+          "purpose": "Start here. Find when a change should be announced without moving focus. Consider a reservation whose reply never arrives.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Proportionate Privacy, Accessibility and Recovery Goals** — Set scoped privacy, task usability, time/size and recovery conditions with locally measurable expectations and honest production/real-user limitations."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Use the keyboard to request a status check. Record the change in words, keep the control reachable and remove cookies and personal fields from your notes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Proportionate Privacy, Accessibility and Recovery Goals** — Set scoped privacy, task usability, time/size and recovery conditions with locally measurable expectations and honest production/real-user limitations."
+          },
+          "outcomeIds": [
+            "APP5-O1"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Focus on the goal"
+            ]
+          },
+          "purpose": "Start here. Choose the smallest task that ends with a verifiable reservation. Leave reminders for a later step.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Vertical Slice and Requirements-to-Evidence Map** — Choose one achievable document/reservation/workspace workflow; trace an action through interface, HTTP, application policy, transaction, optional file/job and checkable evidence, keeping extra features out of scope."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1533",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example (sequence style)"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one click through policy and commit to the next read. Number the arrows and attach a browser observation, a reply and a row to the requirement they test.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Vertical Slice and Requirements-to-Evidence Map** — Choose one achievable document/reservation/workspace workflow; trace an action through interface, HTTP, application policy, transaction, optional file/job and checkable evidence, keeping extra features out of scope."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Application Topology, State Authority and Local Composition",
+      "coverage": "partial",
+      "gap": "Draw the actual local process and database boundaries. Diagrams alone cannot demonstrate commit order.",
+      "resources": [
+        {
+          "resource": "R1534",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "System context diagram"
+            ]
+          },
+          "purpose": "Start here. Find the person and the system they use. Draw a boundary around the reservation application.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Context, Component and Sequence Views of One Application** — Diagram React/browser, Fastify, PostgreSQL, local object/cache fixtures, worker and simulated dependency at the detail each decision needs; do not portray every module as a separate deployable service."
+          },
+          "outcomeIds": [
+            "APP5-O2"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R809",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Container diagram"
+            ]
+          },
+          "purpose": "Try it yourself. Split the inside into browser, service and database. Name the policy component in the service. Number the calls for one read and check the order against a trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Context, Component and Sequence Views of One Application** — Diagram React/browser, Fastify, PostgreSQL, local object/cache fixtures, worker and simulated dependency at the detail each decision needs; do not portray every module as a separate deployable service."
+          },
+          "outcomeIds": [
+            "APP5-O2"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "GET requests"
+            ]
+          },
+          "purpose": "Start here. Read the retrieval example. Identify who may return a count and which component can change it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Synchronous Write and Read Ownership** — Trace form action to credentialed HTTP, verified principal, domain rule, SQL commit, documented response and reconciled UI, identifying exactly where state becomes authoritative."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1211",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4. Returning Data from Modified Rows"
+            ]
+          },
+          "purpose": "See it work. A write returns zero remaining inside the transaction. If the transaction rolls back, a later reader still sees one free seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Synchronous Write and Read Ownership** — Trace form action to credentialed HTTP, verified principal, domain rule, SQL commit, documented response and reconciled UI, identifying exactly where state becomes authoritative."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Run that update in a scratch transaction. Inspect from another connection before and after rollback. Repeat with commit and mark when a fresh read changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Synchronous Write and Read Ownership** — Trace form action to credentialed HTTP, verified principal, domain rule, SQL commit, documented response and reconciled UI, identifying exactly where state becomes authoritative."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Find the record of work still to do. Treat the relay as a local process that reads committed rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable Intent and External Effect Boundaries** — Trace database-recorded work through local dispatcher, failure/duplicate event, durable status and browser refetch; distinguish database commit from externally completed work."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Sketch a crash after saving a receipt request and another after delivery. In each case identify the surviving row and how the receiver can recognize repetition.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Durable Intent and External Effect Boundaries** — Trace database-recorded work through local dispatcher, failure/duplicate event, durable status and browser refetch; distinguish database commit from externally completed work."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1535",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Monolith First"
+            ]
+          },
+          "purpose": "Start here. Read the first argument for starting with a single application. Identify a boundary you can change without deploying a second service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**One Cohesive Modular Monolith and Tested Wiring** — Choose a bounded local topology with versioned origins/ports, synthetic credentials, config, single source of truth and free pre-provisioned toolchain; explain when distribution is justified without requiring it."
+          },
+          "outcomeIds": [
+            "APP5-O2"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1498",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Encapsulation"
+            ]
+          },
+          "purpose": "Try it yourself. Register reservations and receipts in one Fastify process. Check which code sees the database connection. Start the real app and read a seeded reservation through HTTP.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**One Cohesive Modular Monolith and Tested Wiring** — Choose a bounded local topology with versioned origins/ports, synthetic credentials, config, single source of truth and free pre-provisioned toolchain; explain when distribution is justified without requiring it."
+          },
+          "outcomeIds": [
+            "APP5-O2"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problem"
+            ]
+          },
+          "purpose": "Start here. Follow the two possible orders of a write and a message. Which can leave a message for a reservation that never existed?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Ownership/Atomicity Counterexample** — Find a browser-owned permission rule, wrong cache owner or transaction imagined to include an external notification; correct the architecture and demonstrate changed expected evidence."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Send a mark to a local list before rollback. Compare the list and the table. Move the intent into the transaction and show that rollback now leaves neither record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**One Ownership/Atomicity Counterexample** — Find a browser-owned permission rule, wrong cache owner or transaction imagined to include an external notification; correct the architecture and demonstrate changed expected evidence."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "React–Fastify Contract and Cross-Layer Failure Translation",
+      "coverage": "partial",
+      "gap": "Compare a running client with independent response fixtures, including a reply with no body.",
+      "resources": [
+        {
+          "resource": "R1136",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Type Assertions"
+            ]
+          },
+          "purpose": "Start here. Find what survives compilation when you assert a type. Imagine a response with a string where the count should be a number.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reuse Typed Contracts without Assuming Runtime Truth** — Connect the APP20 React interface to real APP3 Fastify/SQL behavior using independently verified OpenAPI/schema or generated types with runtime checks; avoid duplicating predecessor syntax lessons."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1503",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validation"
+            ]
+          },
+          "purpose": "Try it yourself. Describe the request shape on the server. Feed the client a separate invalid fixture and check that its runtime guard stops the number from reaching the view.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Reuse Typed Contracts without Assuming Runtime Truth** — Connect the APP20 React interface to real APP3 Fastify/SQL behavior using independently verified OpenAPI/schema or generated types with runtime checks; avoid duplicating predecessor syntax lessons."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking response status"
+            ]
+          },
+          "purpose": "Start here. Read when a response reaches your code even though the operation failed. Check status before choosing a body reader.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**HTTP Status, Content and User-Facing Meaning** — Inspect actual response status, media, empty/204, conflict 409, precondition 412, authentication 401, authorization 403, 429 and network failure; give truthful accessible recovery rather than blanket error toasts."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1326",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "204 No Content"
+            ]
+          },
+          "purpose": "See it work. A successful save with status 204 has no body. Calling the JSON reader here can turn a successful action into a misleading error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**HTTP Status, Content and User-Facing Meaning** — Inspect actual response status, media, empty/204, conflict 409, precondition 412, authentication 401, authorization 403, 429 and network failure; give truthful accessible recovery rather than blanket error toasts."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking headers"
+            ]
+          },
+          "purpose": "Try it yourself. Try a 204, a forbidden JSON response and an unexpected text response. Show a distinct safe next step for each without displaying raw server output.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**HTTP Status, Content and User-Facing Meaning** — Inspect actual response status, media, empty/204, conflict 409, precondition 412, authentication 401, authorization 403, 429 and network failure; give truthful accessible recovery rather than blanket error toasts."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Including credentials"
+            ]
+          },
+          "purpose": "Start here. Compare the default credential rule with an explicit cross-origin request. Write the scheme, host and port of the local page.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Credentials, Cookies and Browser Origin Boundaries** — Configure documented same-origin or credentialed cross-origin local requests with appropriate CSRF policy; show CORS visibility is not API authorization."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Using Standard Headers to Verify Origin"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one local mutation. Check the expected origin against the observed one and record whether credentials traveled without copying them. Predict the result of changing ports.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Credentials, Cookies and Browser Origin Boundaries** — Configure documented same-origin or credentialed cross-origin local requests with appropriate CSRF policy; show CORS visibility is not API authorization."
+          },
+          "outcomeIds": [
+            "APP5-O3"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1536",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Contract Testing Process (HTTP)"
+            ]
+          },
+          "purpose": "Start here. Follow one consumer expectation to the provider check. Use a hand-written expected response so a shared type edit cannot change both sides silently.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data Contract Drift and an Independent Consumer** — Run a separately written HTTP consumer and real browser with conflicting/malformed/omitted fields, distinguishing TypeScript compilation, schema validation and actual UI behavior."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Changing the type of fields"
+            ]
+          },
+          "purpose": "Try it yourself. Replace a numeric count with a string in a fixture. Run the original consumer unchanged and save the first mismatch. Restore the supported wire type and repeat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data Contract Drift and an Independent Consumer** — Run a separately written HTTP consumer and real browser with conflicting/malformed/omitted fields, distinguishing TypeScript compilation, schema validation and actual UI behavior."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Idempotency"
+            ]
+          },
+          "purpose": "Start here. Read the repeated operation example. Separate the label used to trace an attempt from the identity of a business action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safe Correlation and Uncertain Client Retry** — Carry bounded request correlation without secrets or trusting caller-controlled IDs, and distinguish safely retriable reads from an uncertain post-commit write needing idempotency/reconciliation."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes"
+            ]
+          },
+          "purpose": "See it work. Two attempts can have different request IDs and refer to one reservation. Counting those IDs would overstate sales.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safe Correlation and Uncertain Client Retry** — Carry bounded request correlation without secrets or trusting caller-controlled IDs, and distinguish safely retriable reads from an uncertain post-commit write needing idempotency/reconciliation."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "Try it yourself. Cancel a local wait after dispatch. Mark the result unknown, read the reservation through a new request and count committed rows before allowing another action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Safe Correlation and Uncertain Client Retry** — Carry bounded request correlation without secrets or trusting caller-controlled IDs, and distinguish safely retriable reads from an uncertain post-commit write needing idempotency/reconciliation."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1501",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.1. Members of a Problem Details Object"
+            ]
+          },
+          "purpose": "Start here. Identify stable error fields a client can use even when the explanation changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Contract-Driven Failure Repair across Both Sides** — Inject a changed field, unexpected error shape or no-body result, demonstrate the failing client and repair both API response and user state without hiding an unsupported case."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listing errors"
+            ]
+          },
+          "purpose": "Try it yourself. Change a validation response in a local fixture. Capture the lost field hint, repair the response and the client fallback, then verify a keyboard user can reach the field.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Contract-Driven Failure Repair across Both Sides** — Inject a changed field, unexpected error shape or no-body result, demonstrate the failing client and repair both API response and user state without hiding an unsupported case."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Session, Tenant and Resource Identity across the Whole Journey",
+      "coverage": "partial",
+      "gap": "Use two fictional memberships. A switch button by itself cannot demonstrate revocation.",
+      "resources": [
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Session Expiration"
+            ]
+          },
+          "purpose": "Start here. Trace where an expired session stops granting access. Separate hiding a page from ending authority on the server.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Verified Session through Reload, Route and Logout** — Use APP3's real local synthetic session to verify browser refresh, navigation, expired/revoked credentials and explicit sign-out; never equate client-held user IDs with verified principals."
+          },
+          "outcomeIds": [
+            "APP5-O4"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Read a protected page, reload it and end the session. Revisit the saved route and request its data directly. Check both paths with a fresh server read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Verified Session through Reload, Route and Logout** — Use APP3's real local synthetic session to verify browser refresh, navigation, expired/revoked credentials and explicit sign-out; never equate client-held user IDs with verified principals."
+          },
+          "outcomeIds": [
+            "APP5-O4"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With"
+            ]
+          },
+          "purpose": "Start here. Trace the permission decision for one specific resource. Knowing its identifier gives no evidence of membership.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Direct Resource and Property Denials** — Execute independently issued HTTP list/detail/create/update/delete requests against two tenants, guessed IDs and extra writable/readable properties, inspecting actual unchanged DB rows and serialized output."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1515",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "General Solutions"
+            ]
+          },
+          "purpose": "Try it yourself. List the fields a member may change. Use two local fixtures to check a forbidden property and a different group’s record. Verify the responses and unchanged rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Direct Resource and Property Denials** — Execute independently issued HTTP list/detail/create/update/delete requests against two tenants, guessed IDs and extra writable/readable properties, inspecting actual unchanged DB rows and serialized output."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Resetting a form with a key"
+            ]
+          },
+          "purpose": "Start here. Follow how a changed key resets a draft when the recipient changes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Browser Visibility, Drafts and Server Authority** — Make UI navigation and form state reflect authorized data while proving hidden buttons and route guards do not grant/revoke permissions; preserve recoverable nonsecret drafts when appropriate."
+          },
+          "outcomeIds": [
+            "APP5-O4"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Deny by Default"
+            ]
+          },
+          "purpose": "Try it yourself. Give Ada an unfinished note, then select Ben. Confirm the note disappears. Separately check that the server denies Ben a read of Ada’s saved note.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Browser Visibility, Drafts and Server Authority** — Make UI navigation and form state reflect authorized data while proving hidden buttons and route guards do not grant/revoke permissions; preserve recoverable nonsecret drafts when appropriate."
+          },
+          "outcomeIds": [
+            "APP5-O4"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Employing Custom Request Headers for AJAX/API"
+            ]
+          },
+          "purpose": "Start here. Read the conditions for relying on a custom header. Record the same-origin assumption and where the server enforces it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Authentication/CSRF Model for Mutations and Background Views** — Check the actual selected cookie/bearer mode and server CSRF controls where applicable; enforce server-held role/tenant identity for progress and file resources, not client-asserted claims."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Custom Headers and CORS"
+            ]
+          },
+          "purpose": "Try it yourself. For a write and a status read, list session and permission checks. Omit the required write header in a local test. Expect refusal and no new row.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Authentication/CSRF Model for Mutations and Background Views** — Check the actual selected cookie/bearer mode and server CSRF controls where applicable; enforce server-held role/tenant identity for progress and file resources, not client-asserted claims."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data"
+            ]
+          },
+          "purpose": "Start here. Find how a late response can arrive after the person selected on screen has changed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Revocation during Pending Work and Old-User Results** — Revoke/expire a session while upload, mutation, fetch or worker/progress poll is pending; ensure late results are discarded and privileged work is reauthorized or fails under an explicit policy."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Option 2: Resetting state with a key"
+            ]
+          },
+          "purpose": "See it work. The new key clears Ada’s form. A delayed result can still enter a shared store unless the result is checked against the current identity.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Revocation during Pending Work and Old-User Results** — Revoke/expire a session while upload, mutation, fetch or worker/progress poll is pending; ensure late results are discarded and privileged work is reauthorized or fails under an explicit policy."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Hold a read, revoke membership and change users before releasing it. Verify the late result stays hidden and a fresh request under revoked membership fails.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Revocation during Pending Work and Old-User Results** — Revoke/expire a session while upload, mutation, fetch or worker/progress poll is pending; ensure late results are discarded and privileged work is reauthorized or fails under an explicit policy."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Start here. Start with one allowed action and its denied counterpart. Specify the expected record owner independently of the interface.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two-Identity UI–API–DB Regression** — Switch two synthetic users/tenants, checking no previous-user cache, rendered result, file handle, status request or unauthorized row appears after logout or re-login."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Switch between two local sessions. Inspect the page, request each protected record and compare SQL owners. Include a pending status read and a file link in the switch.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Two-Identity UI–API–DB Regression** — Switch two synthetic users/tenants, checking no previous-user cache, rendered result, file handle, status request or unauthorized row appears after logout or re-login."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Committed Mutations, Optimistic State and Cross-Layer Invariants",
+      "coverage": "partial",
+      "gap": "Observe the committed revision independently of the optimistic view and the HTTP reply.",
+      "resources": [
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.1. Check Constraints"
+            ]
+          },
+          "purpose": "Start here. Read the example limiting row values. Decide which table owns the rule that a seat count cannot fall below zero.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain Invariant and its Actual Owning State** — Define a reservation, entitlement or document publication rule, contrasting local draft, optimistic prediction, API response and PostgreSQL committed fact, reusing APP4 and APP3 invariants."
+          },
+          "outcomeIds": [
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.3. Unique Constraints"
+            ]
+          },
+          "purpose": "Try it yourself. In a disposable table try two claims for the same single seat. Check the unique key includes the group and show a different group can still use its own seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Domain Invariant and its Actual Owning State** — Define a reservation, entitlement or document publication rule, contrasting local draft, optimistic prediction, API response and PostgreSQL committed fact, reusing APP4 and APP3 invariants."
+          },
+          "outcomeIds": [
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS1"
+          ]
+        },
+        {
+          "resource": "R1467",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Optimistic state is temporary"
+            ]
+          },
+          "purpose": "Start here. Identify which displayed value lasts only while work is pending. Label it so users can tell what remains uncertain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**User-Visible Mutation State and Recovery Policy** — Model editing, submitting, confirmed, rejected, conflict, uncertain and reconciled transitions, retaining meaningful drafts, focus and accessible status rather than re-teaching React state syntax."
+          },
+          "outcomeIds": [
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Try it yourself. Write and exercise pending, denied, confirmed and unknown messages. Give each a next action and check that a lost reply never announces a confirmed failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**User-Visible Mutation State and Recovery Policy** — Model editing, submitting, confirmed, rejected, conflict, uncertain and reconciled transitions, retaining meaningful drafts, focus and accessible status rather than re-teaching React state syntax."
+          },
+          "outcomeIds": [
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1517",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Examples"
+            ]
+          },
+          "purpose": "Start here. Trace the checked-out connection through commit, rollback and release. Keep both reservation and receipt writes on it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Scoped Transaction and API Result** — Use one real service transaction for related writes and return correct success/conflict/validation semantics; inspect independently expected DB changes under a failed second write."
+          },
+          "outcomeIds": [
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1211",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "6.4. Returning Data from Modified Rows"
+            ]
+          },
+          "purpose": "Try it yourself. Force the receipt insert to fail after the seat update. Verify from a second connection that both changes disappeared and check the API withheld success.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Scoped Transaction and API Result** — Use one real service transaction for related writes and return correct success/conflict/validation semantics; inspect independently expected DB changes under a failed second write."
+          },
+          "outcomeIds": [
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Start here. Read what happens when another transaction changes the row first. Follow the second evaluation of the update condition.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Two-Client Race and Stale Revision** — Coordinate two real clients changing the same record with revision/If-Match or justified DB control; verify no unnoticed overwrite and choose an accurate 409/412 or project-specific conflict response."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1249",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Outputs"
+            ]
+          },
+          "purpose": "See it work. Both clients expect revision zero. The first commit advances it to one. The other update matches zero rows, even though both displays showed a seat.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Two-Client Race and Stale Revision** — Coordinate two real clients changing the same record with revision/If-Match or justified DB control; verify no unnoticed overwrite and choose an accurate 409/412 or project-specific conflict response."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1488",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concurrent tasks disallowed"
+            ]
+          },
+          "purpose": "Try it yourself. Coordinate two conditional writes with a gate. Release both, inspect the conflict and refresh both clients. Expect one reservation and one revision increase.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Two-Client Race and Stale Revision** — Coordinate two real clients changing the same record with revision/If-Match or justified DB control; verify no unnoticed overwrite and choose an accurate 409/412 or project-specific conflict response."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Start here. Locate the commit boundary. Mark the point after saving the claim but before sending the HTTP response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Lost Response after a Real Commit** — Drop an HTTP response after a committed change, show UI uncertainty and idempotent lookup/replay, and refuse blind retries that could duplicate side effects."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "See it work. The database has revision one. Ada sees a network error. Her browser cannot tell whether the service received the request.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Lost Response after a Real Commit** — Drop an HTTP response after a committed change, show UI uncertainty and idempotent lookup/replay, and refuse blind retries that could duplicate side effects."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "GET requests"
+            ]
+          },
+          "purpose": "Try it yourself. Lose the reply after commit in the practice app. Check status before repeating anything. Compare the revision and queued receipt with the terminal record.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Lost Response after a Real Commit** — Drop an HTTP response after a committed change, show UI uncertainty and idempotent lookup/replay, and refuse blind retries that could duplicate side effects."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O6"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1467",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "How optimistic state works"
+            ]
+          },
+          "purpose": "Start here. Follow the temporary value back to the supplied state. Decide when the supplied count itself could be stale.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optimistic Rollback and Refetch of Server Truth** — Render provisional success only under an explicit contract; on conflict/rejection/lost response, preserve the user's intent while reverting or reconciling against real committed data."
+          },
+          "outcomeIds": [
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data"
+            ]
+          },
+          "purpose": "Try it yourself. Delay one read and reject a stale claim. Remove the temporary change, fetch the current count and release the older read last. Confirm the latest revision stays visible.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optimistic Rollback and Refetch of Server Truth** — Render provisional success only under an explicit contract; on conflict/rejection/lost response, preserve the user's intent while reverting or reconciling against real committed data."
+          },
+          "outcomeIds": [
+            "APP5-O5"
+          ],
+          "assessmentIds": [
+            "APP5-AS2"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Identify the interval between committing a write and removing an old cached value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cross-Layer Consistency after Cache or Job Delay** — Explain a committed database write with stale cached read or pending external job; state the actual consistency window rather than promise immediate availability across systems."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Hold the receipt worker after a reservation. Compare a stale cached count with a fresh read. Refresh the count and verify the reservation can be confirmed while the receipt waits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Cross-Layer Consistency after Cache or Job Delay** — Explain a committed database write with stale cached read or pending external job; state the actual consistency window rather than promise immediate availability across systems."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Read the three phases. Trace an optional receipt field from storage to a response consumed by two browser versions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Schema-to-UI Evolution at the Transaction Boundary** — Trace a changed field or constraint through migration, Fastify response, old/new React consumer, cache and durable status; defer detailed rollout evaluation to M11."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding components"
+            ]
+          },
+          "purpose": "Try it yourself. Add the field to a test table and response. Read rows created before and after the change with both clients. Check what missing data means on screen.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Schema-to-UI Evolution at the Transaction Boundary** — Trace a changed field or constraint through migration, Fastify response, old/new React consumer, cache and durable status; defer detailed rollout evaluation to M11."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and problem"
+            ]
+          },
+          "purpose": "Start here. Read why a completed step may require separate repair. Identify what a database rollback can reach.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Transaction–File/Notification Separation and Repair** — Reproduce a DB commit followed by failure to publish a file or send external notification; demonstrate retained truth and a compensating/forward-repair plan without claiming distributed atomic rollback."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Stop the local receipt writer after the claim commits. Locate the outstanding intent, resume only that work and confirm the seat count stays fixed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**Transaction–File/Notification Separation and Repair** — Reproduce a DB commit followed by failure to publish a file or send external notification; demonstrate retained truth and a compensating/forward-repair plan without claiming distributed atomic rollback."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Identity-Safe Cache Ownership and Invalidation",
+      "coverage": "partial",
+      "gap": "Name the cache owner and check identity changes while a read is still pending.",
+      "resources": [
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Types of caches"
+            ]
+          },
+          "purpose": "Start here. Compare a browser cache with a shared cache. Name who could reuse each stored response.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Which Layer Owns a Cache and Why** — Compare browser memory, HTTP, API-side transient data and authoritative PostgreSQL; select one necessary bounded cache with a meaningful stale-read/privacy problem."
+          },
+          "outcomeIds": [
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and problem"
+            ]
+          },
+          "purpose": "Try it yourself. Draw the shortest read path for a seat count. Add one cache only if you can state which repeated work it avoids and who refreshes it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Which Layer Owns a Cache and Why** — Compare browser memory, HTTP, API-side transient data and authoritative PostgreSQL; select one necessary bounded cache with a meaningful stale-read/privacy problem."
+          },
+          "outcomeIds": [
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1465",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Array Keys with variables"
+            ]
+          },
+          "purpose": "Start here. Follow how a variable changes the identity of a stored result. Use plain arrays on paper.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Tenant, Principal, Resource, Filter and Version Keys** — Construct collision-resistant semantic keys using server-verified scope and relevant query/revision dimensions, and test a cross-user cache-collision counterexample."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1465",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "If your query function depends on a variable, include it in your query key"
+            ]
+          },
+          "purpose": "See it work. Fern and Oak both call their receipt 7. A key containing only 7 sends both lookups to the same slot.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Tenant, Principal, Resource, Filter and Version Keys** — Construct collision-resistant semantic keys using server-verified scope and relevant query/revision dimensions, and test a cross-user cache-collision counterexample."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Vary group, member, resource, filter and version one at a time. Record which entries must differ. Recheck permission before returning any private hit.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Tenant, Principal, Resource, Filter and Version Keys** — Construct collision-resistant semantic keys using server-verified scope and relevant query/revision dimensions, and test a cross-user cache-collision counterexample."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Trace the order of updating storage and invalidating a cached entry. Find the window where a reader could still see yesterday’s value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Freshness, Eviction and Invalidation after Commit** — Define TTL/eviction and write-after-read invalidation; demonstrate how a database mutation can leave cached list/detail state wrong until an explicit refresh."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1466",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Query Matching with invalidateQueries"
+            ]
+          },
+          "purpose": "Try it yourself. Cache a detail and two filtered lists. Commit a reservation and refresh affected entries. Record how long each stayed stale and what happens if the write rolls back.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Freshness, Eviction and Invalidation after Commit** — Define TTL/eviction and write-after-read invalidation; demonstrate how a database mutation can leave cached list/detail state wrong until an explicit refresh."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R891",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "ETag/If-None-Match"
+            ]
+          },
+          "purpose": "Start here. Follow a conditional read from a stored tag to reuse of the saved body. Locate the permission check before a reuse decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**HTTP Validators and Privacy Semantics** — Use ETag/If-None-Match when beneficial and correctly scope Cache-Control, protected responses and conditional reads without mistaking caching headers for authorization."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R909",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "no-store"
+            ]
+          },
+          "purpose": "See it work. A new no-store response asks caches to skip storage. Previously saved entries still need attention when a member signs out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**HTTP Validators and Privacy Semantics** — Use ETag/If-None-Match when beneficial and correctly scope Cache-Control, protected responses and conditional reads without mistaking caching headers for authorization."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R910",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Caching of unchanged resources"
+            ]
+          },
+          "purpose": "Try it yourself. Test an unchanged public count and a changed one. Then revoke access to a private fixture. Verify a conditional read cannot authorize reuse of its earlier body.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**HTTP Validators and Privacy Semantics** — Use ETag/If-None-Match when beneficial and correctly scope Cache-Control, protected responses and conditional reads without mistaking caching headers for authorization."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Renew the Session ID After Any Privilege Level Change"
+            ]
+          },
+          "purpose": "Start here. Read the privilege-change guidance. List the views and pending loads tied to the previous member.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Revocation and Identity Switch while a Cache Exists** — Test a private response after logout/role change/tenant switch, preventing stale render or server-side unauthorized retrieval even if a local browser cache survives."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1433",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Option 2: Resetting state with a key"
+            ]
+          },
+          "purpose": "Try it yourself. Warm Ada’s private list and switch to Ben. Clear identity-bound entries, release an old read and inspect the page and the cache before and after reload.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Revocation and Identity Switch while a Cache Exists** — Test a private response after logout/role change/tenant switch, preventing stale render or server-side unauthorized retrieval even if a local browser cache survives."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Start here. Find the consistency and failure risks of keeping a second copy. Decide which private responses must stay unavailable if policy cannot be checked.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unavailable Cache and Bounded Recovery** — Inject a cache miss/stale response or local cache outage, prove the fallback respects policy and resource budget, and reject unnecessary hosted Redis/distributed stampede machinery."
+          },
+          "outcomeIds": [
+            "APP5-O7",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Disable the local cache. Allow one authorized storage read per miss, count calls and repeat with membership removed. Verify the denied path returns no cached content.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Unavailable Cache and Bounded Recovery** — Inject a cache miss/stale response or local cache outage, prove the fallback respects policy and resource budget, and reject unnecessary hosted Redis/distributed stampede machinery."
+          },
+          "outcomeIds": [
+            "APP5-O7",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Private File Resources, Safe Publication and Cleanup",
+      "coverage": "partial",
+      "gap": "Use small harmless local fixtures and verify the rows and the bytes separately.",
+      "resources": [
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File Storage Location"
+            ]
+          },
+          "purpose": "Start here. Compare keeping bytes outside the public folder with serving static assets. Identify who decides whether bytes may leave storage.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Files, Metadata and Nonpublic Ownership** — Separate arbitrary bytes, database metadata, published visibility and tenant/resource membership in one local object-style resource workflow; avoid pretending a file path is a credential."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Authorization Checks on Static Resources"
+            ]
+          },
+          "purpose": "Try it yourself. Give two groups the same display filename. Use distinct internal keys and stored owners. Confirm only the authorized route can return each harmless text fixture.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Files, Metadata and Nonpublic Ownership** — Separate arbitrary bytes, database metadata, published visibility and tenant/resource membership in one local object-style resource workflow; avoid pretending a file path is a credential."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1441",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Limiting accepted file types"
+            ]
+          },
+          "purpose": "Start here. Read what the chooser can filter. Identify the independent byte limit at the server.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Staged Upload and Server Byte/Type Policy** — Model temporary, validated, published, rejected and expired states; generate storage IDs, enforce actual size limits and check appropriate content signatures without trusting filenames or client-supplied MIME."
+          },
+          "outcomeIds": [
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Content-Type Validation"
+            ]
+          },
+          "purpose": "See it work. A picker suggests text files. A declared text type alone tells the service nothing certain about the contents.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Staged Upload and Server Byte/Type Policy** — Model temporary, validated, published, rejected and expired states; generate storage IDs, enforce actual size limits and check appropriate content signatures without trusting filenames or client-supplied MIME."
+          },
+          "outcomeIds": [
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Upload and Download Limits"
+            ]
+          },
+          "purpose": "Try it yourself. Stage harmless files at the limit and one byte over it. Check actual bytes received, rejection and temporary cleanup before marking any row ready.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Staged Upload and Server Byte/Type Policy** — Model temporary, validated, published, rejected and expired states; generate storage IDs, enforce actual size limits and check appropriate content signatures without trusting filenames or client-supplied MIME."
+          },
+          "outcomeIds": [
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File Content Validation"
+            ]
+          },
+          "purpose": "Start here. Follow the checks for one supported format. Name the validation you can carry out locally and the risks that remain.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Content Policy and Isolation Limits** — Use harmless synthetic adversarial content, reject unsupported formats and isolate unpublished bytes; demonstrate local validation cannot certify content malware-free or replicate provider scanning."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1541",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Triggering download prompt for a resource"
+            ]
+          },
+          "purpose": "Try it yourself. Serve a tiny approved text fixture as a download with a safe name. Inspect type and disposition. Explain why forcing a download cannot establish that its contents are safe.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Safe Content Policy and Isolation Limits** — Use harmless synthetic adversarial content, reject unsupported formats and isolate unpublished bytes; demonstrate local validation cannot certify content malware-free or replicate provider scanning."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Authorization Checks on Static Resources"
+            ]
+          },
+          "purpose": "Start here. Find the permission decision for a protected file. Consider who can use a copied link if possession alone permits a read.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Server-Authorized Download and Capability Risks** — Authorize every download against current principal and resource, set safe content/attachment response headers, and discuss signed URL bearer capabilities without requiring cloud storage."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "User Permissions"
+            ]
+          },
+          "purpose": "Try it yourself. Give Ben a reference to Ada’s local fixture. Check denial, then revoke Ada’s permission and repeat. Compare with the expiry risk of a hypothetical bearer link.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Server-Authorized Download and Capability Risks** — Authorize every download against current principal and resource, set safe content/attachment response headers, and discuss signed URL bearer capabilities without requiring cloud storage."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Start here. Identify the writes covered by a SQL rollback. Draw a separate line for moving a staged file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**DB Commit versus Filesystem Publication** — Inject failures before and after metadata commit/file move, document observable temporary state and reconcile via a durable intent or bounded compensating cleanup rather than claim transactionally atomic file operations."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "See it work. The metadata commits but the move fails. A pending row tells the reader to wait and gives the repair step a stable file ID.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**DB Commit versus Filesystem Publication** — Inject failures before and after metadata commit/file move, document observable temporary state and reconcile via a durable intent or bounded compensating cleanup rather than claim transactionally atomic file operations."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File Storage Location"
+            ]
+          },
+          "purpose": "Try it yourself. Interrupt a scratch publication between those steps. Check the row and both directories, resume once and verify only one approved copy becomes downloadable.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**DB Commit versus Filesystem Publication** — Inject failures before and after metadata commit/file move, document observable temporary state and reconcile via a durable intent or bounded compensating cleanup rather than claim transactionally atomic file operations."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Filename Safety"
+            ]
+          },
+          "purpose": "Start here. Identify why the service needs a generated storage name for each object. Keep the user label separate during cleanup.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Orphans, Revocation and Recovery Verification** — Expire abandoned uploads, detect orphaned objects and test tenant-switch/revoked download attempts while independently checking physical files, durable records and cleanup."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Try it yourself. Seed an expired orphan, an active upload and a published file. Run cleanup twice. Check surviving paths and rows, then verify revoked access to the published file.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Orphans, Revocation and Recovery Verification** — Expire abandoned uploads, detect orphaned objects and test tenant-switch/revoked download attempts while independently checking physical files, durable records and cleanup."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Durable Job Results and User-Visible Progress Reconciliation",
+      "coverage": "partial",
+      "gap": "Test a stopped worker and missed events. A manual completion button covers only one transition.",
+      "resources": [
+        {
+          "resource": "R1542",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Begin automated task"
+            ]
+          },
+          "purpose": "Start here. Follow the example from acceptance to a status address. What remains unknown when the first response arrives?",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Synchronous Completion versus Accepted Background Work** — Decide when a real user operation completes inline and when HTTP 202 means only accepted or queued, never a guaranteed completed action; publish an authorized durable status endpoint."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "See it work. A seat can be saved now while its receipt waits. The status address belongs to the receipt task and may later report failure.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Synchronous Completion versus Accepted Background Work** — Decide when a real user operation completes inline and when HTTP 202 means only accepted or queued, never a guaranteed completed action; publish an authorized durable status endpoint."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1487",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Implement asynchronous methods"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a completed reservation with an accepted receipt request. Write the browser message for each, then pause the worker and check that receipt completion stays unconfirmed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Synchronous Completion versus Accepted Background Work** — Decide when a real user operation completes inline and when HTTP 202 means only accepted or queued, never a guaranteed completed action; publish an authorized durable status endpoint."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Locate where pending work is saved alongside the business change. Name the field a restarted worker can use to find it.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Transactionally Recorded Job Intent and State** — Use APP3's durable outbox/worker foundation and define tenant, idempotency identity, queued/running/retryable/completed/failed state, recorded attempts and no claimed cross-system atomicity."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O9"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Roll back a claim and its job together. Repeat with commit, restart the local worker and compare the two sets of visible jobs from a separate connection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Transactionally Recorded Job Intent and State** — Use APP3's durable outbox/worker foundation and define tenant, idempotency identity, queued/running/retryable/completed/failed state, recorded attempts and no claimed cross-system atomicity."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O9"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context"
+            ]
+          },
+          "purpose": "Start here. Read how a receiver can finish work and still receive the same message again.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Duplicate Delivery, Lost Acknowledgement and Worker Restart** — Reproduce a durable restart, duplicate signal and committed-but-unacknowledged worker action; make the protected business outcome idempotent or explain unsupported external exactly-once claims."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1253",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "See it work. A worker records job 8 and its local receipt together. After a lost acknowledgement the next attempt recognizes 8. A separate mail system could still deliver twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Duplicate Delivery, Lost Acknowledgement and Worker Restart** — Reproduce a durable restart, duplicate signal and committed-but-unacknowledged worker action; make the protected business outcome idempotent or explain unsupported external exactly-once claims."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1543",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Design for idempotency"
+            ]
+          },
+          "purpose": "Try it yourself. Stop a worker after its local effect and resume it twice. Count attempts and saved receipts separately. Document what the local test cannot prove about external delivery.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Duplicate Delivery, Lost Acknowledgement and Worker Restart** — Reproduce a durable restart, duplicate signal and committed-but-unacknowledged worker action; make the protected business outcome idempotent or explain unsupported external exactly-once claims."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1543",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Reliability considerations"
+            ]
+          },
+          "purpose": "Start here. Find the recovery options for interrupted work. Decide when a permanently invalid job should stop consuming attempts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Retries, Poison Jobs and Shutdown** — Bound attempts, backoff, final failure and work ownership when the worker stops, without silently discarding an already accepted job."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Retry strategies"
+            ]
+          },
+          "purpose": "Try it yourself. Queue a temporary failure and an invalid fixture. Cap attempts, stop during the wait and restart. Check that one finishes and the other reaches a visible review state.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Safe Retries, Poison Jobs and Shutdown** — Bound attempts, backoff, final failure and work ownership when the worker stops, without silently discarding an already accepted job."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1544",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Ensure that execution duration is shorter than interval frequency"
+            ]
+          },
+          "purpose": "Start here. Follow the scheduling suggestion for a slow request. Decide when the next poll should start.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Polling with Accessible Progress** — Implement bounded interval/backoff/visibility-aware polling with authenticated status reads, appropriate pending/terminal announcements and reliable cleanup on route/logout."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Try it yourself. With a limit of three reads, slow the first reply. Check for overlap, announce meaningful changes once and leave a manual status control after the budget runs out.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Bounded Polling with Accessible Progress** — Implement bounded interval/backoff/visibility-aware polling with authenticated status reads, appropriate pending/terminal announcements and reliable cleanup on route/logout."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1545",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fields"
+            ]
+          },
+          "purpose": "Start here. Read the event ID and retry fields. Identify what the last received ID can tell a reconnecting client.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optional EventSource and Missed Event Semantics** — For a justified simple SSE alternative, demonstrate supported EventSource connection and Last-Event-ID behavior, but do not require SSE in addition to polling, and do not treat an event ID as an authoritative durable event log."
+          },
+          "outcomeIds": [
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1545",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Closing event streams"
+            ]
+          },
+          "purpose": "Try it yourself. Close a local stream, advance the job and reconnect. Compare the next event with an authorized status read. Verify leaving the page closes the old listener.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Optional EventSource and Missed Event Semantics** — For a justified simple SSE alternative, demonstrate supported EventSource connection and Last-Event-ID behavior, but do not require SSE in addition to polling, and do not treat an event ID as an authoritative durable event log."
+          },
+          "outcomeIds": [
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Fetching data"
+            ]
+          },
+          "purpose": "Start here. Follow the guard that prevents an earlier result from overwriting the current selection.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Stale, Duplicate or Cross-Tenant Progress Counterexample** — Deliver delayed/duplicated/forged or old-identity progress updates and show a newer authoritative job/status query overrides stale presentation; never let unauthorized IDs reveal job metadata."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1545",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Listening for custom events"
+            ]
+          },
+          "purpose": "See it work. A completion at revision four arrives before a repeated pending event at three. Keep four visible and check the job identity before comparing revisions.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Stale, Duplicate or Cross-Tenant Progress Counterexample** — Deliver delayed/duplicated/forged or old-identity progress updates and show a newer authoritative job/status query overrides stale presentation; never let unauthorized IDs reveal job metadata."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Try it yourself. Deliver an older event, a duplicate and another group’s event to a local view test. Check that none changes the current result and separately test server permission.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 7,
+            "title": "**Stale, Duplicate or Cross-Tenant Progress Counterexample** — Deliver delayed/duplicated/forged or old-identity progress updates and show a newer authoritative job/status query overrides stale presentation; never let unauthorized IDs reveal job metadata."
+          },
+          "outcomeIds": [
+            "APP5-O5",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1308",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Concepts and usage"
+            ]
+          },
+          "purpose": "Start here. Find how the browser tells you that a hidden page is visible again. Treat that signal as a chance to check current status.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Reconnect, Reload and User Recovery** — Interrupt the UI or drop events during a true job transition, then reauthenticate/revalidate and refetch actual durable state after reconnect to give accurate completion or failure feedback."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Hide the page while the receipt finishes, return and reload. Count active polls and verify a fresh authorized read restores the result without resubmitting the claim.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 8,
+            "title": "**Reconnect, Reload and User Recovery** — Interrupt the UI or drop events during a true job transition, then reauthenticate/revalidate and refetch actual durable state after reconnect to give accurate completion or failure feedback."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1543",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Returning results"
+            ]
+          },
+          "purpose": "Start here. Compare ways a user can learn that background work finished. Identify the stored record that can confirm the outcome.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**User-Task Completion versus a Notification** — Test that final UI status and accessible controls reflect a committed business result rather than merely a delivered signal, including failure and retry instructions."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modification of status text"
+            ]
+          },
+          "purpose": "Try it yourself. Deliver a notification before the job finishes. Confirm the interface still says pending. Then fail the job and verify a keyboard user can find the recovery control.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 9,
+            "title": "**User-Task Completion versus a Notification** — Test that final UI status and accessible controls reflect a committed business result rather than merely a delivered signal, including failure and retry instructions."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O10"
+          ],
+          "assessmentIds": [
+            "APP5-AS4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Partial Dependency Failure, Degraded States and Retry Budgets",
+      "coverage": "partial",
+      "gap": "Use bounded local delays. Keep the account of an uncertain effect separate from the confirmed write.",
+      "resources": [
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and problem"
+            ]
+          },
+          "purpose": "Start here. Trace the effect of one unavailable dependency on other requests. Choose a local receipt service as the dependency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Real Failure Owners and Cross-Service Uncertainty** — Map browser network, API, DB, cache, files, worker and synthetic upstream failures to the specific state each owns without repeating APP3 outbound connector design."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Canceling a request"
+            ]
+          },
+          "purpose": "Try it yourself. Stop waiting for a slow reply. Draw separate timelines for the browser, service and worker. Mark every point where the observer lacks evidence of completion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Real Failure Owners and Cross-Service Uncertainty** — Map browser network, API, DB, cache, files, worker and synthetic upstream failures to the specific state each owns without repeating APP3 outbound connector design."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Issues and considerations"
+            ]
+          },
+          "purpose": "Start here. Find the warning about nested retries. Include the first call in every count.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Timeout and Total Retry Budget across Layers** — Trace UI, API and worker backoff/retries, reproduce amplification under one slow dependency and assign a bounded retry owner instead of stacking automatic retries."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1520",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Impact on performance"
+            ]
+          },
+          "purpose": "See it work. Two browser attempts with three service attempts each can make six calls. At 200 ms per sequential call they can consume 1,200 ms before any waits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Timeout and Total Retry Budget across Layers** — Trace UI, API and worker backoff/retries, reproduce amplification under one slow dependency and assign a bounded retry owner instead of stacking automatic retries."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring duration between markers"
+            ]
+          },
+          "purpose": "Try it yourself. Give one layer a retry limit and add a total deadline. Measure elapsed time and attempts under a fixed delay. Include waiting time and check both limits.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Timeout and Total Retry Budget across Layers** — Trace UI, API and worker backoff/retries, reproduce amplification under one slow dependency and assign a bounded retry owner instead of stacking automatic retries."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Find why undoing an earlier action can be a business decision. Consider a reservation whose receipt may already have left the service.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Committed State and Uncertain External Effects** — Observe database committed data alongside timed-out remote notification or unpublished file; explain why AbortSignal and SQL rollback cannot undo completed external operations."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Result context"
+            ]
+          },
+          "purpose": "Try it yourself. Lose a local acknowledgement after delivery. Compare saved intent with the receiver’s record before retrying. Keep the claim intact and identify any outcome you cannot confirm.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Committed State and Uncertain External Effects** — Observe database committed data alongside timed-out remote notification or unpublished file; explain why AbortSignal and SQL rollback cannot undo completed external operations."
+          },
+          "outcomeIds": [
+            "APP5-O9",
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1409",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "503 server error response"
+            ]
+          },
+          "purpose": "Start here. Read the temporary outage example and its retry advice. Decide whether waiting is safe for the particular operation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Truthful Degraded, Queued and Failed UX** — Choose accurate loading/partial/accepted/failed messaging and focus/keyboard recovery so the user never sees success when the business result is still uncertain."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Overall feedback"
+            ]
+          },
+          "purpose": "Try it yourself. Show distinct messages for unavailable booking, confirmed booking with a queued receipt and failed receipt. Have a keyboard user locate the safe action for each.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Truthful Degraded, Queued and Failed UX** — Choose accurate loading/partial/accepted/failed messaging and focus/keyboard recovery so the user never sees success when the business result is still uncertain."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Flow B: Open state"
+            ]
+          },
+          "purpose": "Start here. Read what happens while calls to a failing dependency are blocked. Choose what the user can still do.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fallback and Safe Feature Limitations** — Decide when cache-served reads, queued intents or unavailable writes are acceptable under a real stated policy, and refuse a fallback that bypasses server authorization."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Exit Safely when Authorization Checks Fail"
+            ]
+          },
+          "purpose": "Try it yourself. Disable the membership lookup in a local fixture. Keep public help available and private rows hidden. Count dependency calls during the pause.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Fallback and Safe Feature Limitations** — Decide when cache-served reads, queued intents or unavailable writes are acceptable under a real stated policy, and refuse a fallback that bypasses server authorization."
+          },
+          "outcomeIds": [
+            "APP5-O11"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Flow C: Half-Open state"
+            ]
+          },
+          "purpose": "Start here. Read how a limited trial checks recovery. Set a small limit for your local dependency.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Dependency Restoration, Reconciliation and Evidence** — Restore a synthetic upstream, inspect actual DB/job/file state and the UI's final result, and prove a causal fault repair with bounded measurements and honest missing evidence."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lessons Learned"
+            ]
+          },
+          "purpose": "Try it yourself. Restore the receiver and trace one trial from job to saved receipt to screen. Compare attempts and elapsed time before and after. List any missing observations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Dependency Restoration, Reconciliation and Evidence** — Restore a synthetic upstream, inspect actual DB/job/file state and the UI's final result, and prove a causal fault repair with bounded measurements and honest missing evidence."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Full-Stack Privacy, Security and Resource Lifecycle",
+      "coverage": "partial",
+      "gap": "Use disposable accounts and omit identifiers and secrets from exported diagnostics.",
+      "resources": [
+        {
+          "resource": "R242",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Threat Modeling: Four Question Framework"
+            ]
+          },
+          "purpose": "Start here. Apply each question to one journey with a private file and a queued receipt. Mark who supplies each value.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Cross-Layer Attack Surface and Actual Risk Ownership** — Map current OWASP object/property/function authorization, session, unsafe input/upload, cache, job status and outbound URL risks onto the same user's journey, without reteaching APP3's isolated controls."
+          },
+          "outcomeIds": [
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Verify that Authorization Checks are Performed in the Right Location"
+            ]
+          },
+          "purpose": "Try it yourself. Draw where the session, owner and file state are checked. For each decision name a local observation that would show it failed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Cross-Layer Attack Surface and Actual Risk Ownership** — Map current OWASP object/property/function authorization, session, unsafe input/upload, cache, job status and outbound URL risks onto the same user's journey, without reteaching APP3's isolated controls."
+          },
+          "outcomeIds": [
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1508",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Cookies"
+            ]
+          },
+          "purpose": "Start here. Read the cookie attributes through SameSite. Separate browser script access, transport protection and cross-site sending.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cookie, CSRF and Public Exposure Limits** — Challenge chosen credentialed Fetch/SameSite/CSRF behavior with synthetic local requests; distinguish browser CORS, deployed TLS requirements and server authority."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1511",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Limitations of SameSite"
+            ]
+          },
+          "purpose": "Try it yourself. Inspect the local cookie settings without copying the value. Check that an unapproved origin cannot change a row and list the transport assumptions that limit this lab to loopback.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Cookie, CSRF and Public Exposure Limits** — Challenge chosen credentialed Fetch/SameSite/CSRF behavior with synthetic local requests; distinguish browser CORS, deployed TLS requirements and server authority."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R475",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Request creation"
+            ]
+          },
+          "purpose": "Start here. Identify the actor, action and resource in the example. Translate them into a local access table without installing a policy engine.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Direct API, File and Progress Access Matrix** — Bypass the React UI and attempt unauthorized list/detail/write, download, status and optional event-stream access; inspect actual HTTP, durable rows and hidden fields across tenants."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Create Unit and Integration Test Cases for Authorization Logic"
+            ]
+          },
+          "purpose": "Try it yourself. For Ada, Ben and a signed-out visitor, predict direct reads of a claim, file and job. Compare all nine replies with the matrix and verify denied bodies reveal no private fields.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Direct API, File and Progress Access Matrix** — Bypass the React UI and attempt unauthorized list/detail/write, download, status and optional event-stream access; inspect actual HTTP, durable rows and hidden fields across tenants."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Validate the Permissions on Every Request"
+            ]
+          },
+          "purpose": "Start here. Find where a permission check belongs when a request can return a saved result immediately.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Revoked Identity, Cache and Job Leakage** — Expire a session or change role while a protected cache, file and async operation exists; test that no prior-user content or privileged action escapes across the boundary."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R909",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "private"
+            ]
+          },
+          "purpose": "See it work. Private caching can still leave a copy in the same browser. A new member using that browser needs an independent permission decision.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Revoked Identity, Cache and Job Leakage** — Expire a session or change role while a protected cache, file and async operation exists; test that no prior-user content or privileged action escapes across the boundary."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1447",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Step 3: Add cleanup if needed"
+            ]
+          },
+          "purpose": "Try it yourself. Revoke access while a poll waits. Clear local copies, switch accounts and release the reply. Check the rendered text, cache entries and pending timers for the old account.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Revoked Identity, Cache and Job Leakage** — Expire a session or change role while a protected cache, file and async operation exists; test that no prior-user content or privileged action escapes across the boundary."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1540",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "File Upload Protection"
+            ]
+          },
+          "purpose": "Start here. Follow one harmless file from intake to disposal. Mark where the application chooses a storage key and a download address.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Untrusted Bytes, Unsafe URLs and Retention** — Validate bounded file bytes/metadata, allowlist external request targets, safely dispose orphaned temporary resources and explain what local scanning and deletion do not guarantee."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1429",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Usage with base URLs"
+            ]
+          },
+          "purpose": "Try it yourself. Resolve a relative link against your local origin without navigating. Check the allowed scheme and origin separately, then expire the file and verify both reference and bytes are removed.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Untrusted Bytes, Unsafe URLs and Retention** — Validate bounded file bytes/metadata, allowlist external request targets, safely dispose orphaned temporary resources and explain what local scanning and deletion do not guarantee."
+          },
+          "outcomeIds": [
+            "APP5-O8",
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS3"
+          ]
+        },
+        {
+          "resource": "R1491",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Description"
+            ]
+          },
+          "purpose": "Start here. Read what the lockfile fixes during a clean install. Record the runtime, dependency versions and source of your synthetic fixtures.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Package Provenance and Secret-Free Diagnostic Evidence** — Record pinned local dependencies and test-fixture provenance, sanitize correlation/logs and document concrete untested threats without claiming a production penetration test."
+          },
+          "outcomeIds": [
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Data to exclude"
+            ]
+          },
+          "purpose": "Try it yourself. Prepare a diagnostic note with a made-up request label and result. Review it for cookies, paths and private content. List the dependency risks this local run leaves untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Package Provenance and Secret-Free Diagnostic Evidence** — Record pinned local dependencies and test-fixture provenance, sanitize correlation/logs and document concrete untested threats without claiming a production penetration test."
+          },
+          "outcomeIds": [
+            "APP5-O12"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Compatible Full-Stack Evolution and Independent Tests",
+      "coverage": "partial",
+      "gap": "Keep an independent old client available through the whole change.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Acceptance criteria"
+            ]
+          },
+          "purpose": "Start here. Write one requirement for adding a receipt label. State what existing users should see on old reservations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Bounded Business Change and Impact Map** — Trace changed field, role, status or invariant through browser validation, API/OpenAPI, SQL, caches, files, jobs and currently deployed clients, recording which boundaries actually change."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Semantic changes"
+            ]
+          },
+          "purpose": "Try it yourself. Map the change through storage, job, API, cache and browser. Identify where the same field type could acquire a different meaning and add a check for that case.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Bounded Business Change and Impact Map** — Trace changed field, role, status or invariant through browser validation, API/OpenAPI, SQL, caches, files, jobs and currently deployed clients, recording which boundaries actually change."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Start here. Locate the point where old and new representations coexist. Decide how to count rows still needing conversion.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Expand, Backfill, Verify and Contract** — Apply a staged schema/API/UI change with real existing rows, allow both old/new consumers during the supported period and verify when removal is safe."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1194",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "5.5.2. Not-Null Constraints"
+            ]
+          },
+          "purpose": "See it work. Old rows lack a label. Adding a required column immediately could reject them. Allow absence first, populate a defined value and check for missing rows.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Expand, Backfill, Verify and Contract** — Apply a staged schema/API/UI change with real existing rows, allow both old/new consumers during the supported period and verify when removal is safe."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Backfill a small copy in batches and repeat one batch. Compare per-group counts and values. Retire the old field only after old writers stop and validation passes.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Expand, Backfill, Verify and Contract** — Apply a staged schema/API/UI change with real existing rows, allow both old/new consumers during the supported period and verify when removal is safe."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1536",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "HTTP example"
+            ]
+          },
+          "purpose": "Start here. Read one interaction from request to expected body. Freeze an old client fixture before editing the provider.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Old/New Consumer and Browser Compatibility** — Run prior/current HTTP clients and a real browser under a deliberately incompatible field/status/permission change, showing one failing-before and repaired path."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O13",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1502",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Removing or renaming components"
+            ]
+          },
+          "purpose": "Try it yourself. Exercise old and new browser builds with the expanded response. Remove a required field in a test fixture, capture the failure and restore it for the compatibility window.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Independent Old/New Consumer and Browser Compatibility** — Run prior/current HTTP clients and a real browser under a deliberately incompatible field/status/permission change, showing one failing-before and repaired path."
+          },
+          "outcomeIds": [
+            "APP5-O3",
+            "APP5-O13",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1539",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Start here. Look for the limits of reversing completed actions. Separate a code downgrade from repairing stored data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data/External-Effect Rollback versus Forward Repair** — Demonstrate why a source rollback may not undo migrations, deleted files or dispatched notifications, and choose a tested restore/reconciliation or forward-repair policy."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1252",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Try it yourself. Restore the old reader after the new writer queues a receipt. Check whether it understands the row. Keep delivered receipts intact and describe a safe forward repair.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Data/External-Effect Rollback versus Forward Repair** — Demonstrate why a source rollback may not undo migrations, deleted files or dispatched notifications, and choose a tested restore/reconciliation or forward-repair policy."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O13"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Benefits of using fastify.inject()"
+            ]
+          },
+          "purpose": "Start here. Identify which checks can run inside Fastify without a network connection. List what still requires a browser and real database.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent Test Layers and Failure Oracles** — Combine React interaction, real browser, Fastify HTTP, actual Postgres row/invariant, role/security, worker and contract tests with a separately calculated expected result, not only shared mock assumptions."
+          },
+          "outcomeIds": [
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Driven Development"
+            ]
+          },
+          "purpose": "Try it yourself. Break the displayed count while keeping the SQL row correct. Predict which independent checks will fail. Repeat with a wrong stored count and compare the first failing layer.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Independent Test Layers and Failure Oracles** — Combine React interaction, real browser, Fastify HTTP, actual Postgres row/invariant, role/security, worker and contract tests with a separately calculated expected result, not only shared mock assumptions."
+          },
+          "outcomeIds": [
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1251",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.3.2. Row-Level Locks"
+            ]
+          },
+          "purpose": "Start here. Read when a writer must wait for another transaction. Choose a release point you control instead of guessing a delay.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Deterministic Race and Migration Regression** — Coordinate controlled concurrent requests, deferred promises and isolated fixtures without arbitrary sleeps, and check compatibility/authorization after the staged change."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        },
+        {
+          "resource": "R1248",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "13.2.1. Read Committed Isolation Level"
+            ]
+          },
+          "purpose": "Try it yourself. Pause an old writer during a staged migration. Run the new writer and release the first. Recheck rows, both clients and a denied read with the same ordering twice.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Deterministic Race and Migration Regression** — Coordinate controlled concurrent requests, deferred promises and isolated fixtures without arbitrary sleeps, and check compatibility/authorization after the staged change."
+          },
+          "outcomeIds": [
+            "APP5-O6",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Cross-Layer Incident Diagnosis and Accessible Recovery",
+      "coverage": "partial",
+      "gap": "Measure comparable local runs and distinguish observation from inference.",
+      "resources": [
+        {
+          "resource": "R389",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Event attributes"
+            ]
+          },
+          "purpose": "Start here. Find the field that ties events to one interaction. Design labels for a request and a job that can span separate attempts.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Request, Identity, Transaction and Job Correlation** — Connect sanitized browser events, independent HTTP observations, database state and worker/dependency events using bounded request/job IDs without recording session tokens or personal payloads."
+          },
+          "outcomeIds": [
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1546",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Properties"
+            ]
+          },
+          "purpose": "Try it yourself. Trace one fictional request ID to its policy decision, commit and receipt. Record a synthetic actor label and leave session values out. Mark gaps in the trace.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**Request, Identity, Transaction and Job Correlation** — Connect sanitized browser events, independent HTTP observations, database state and worker/dependency events using bounded request/job IDs without recording session tokens or personal payloads."
+          },
+          "outcomeIds": [
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example Postmortem"
+            ]
+          },
+          "purpose": "Start here. Read the impact and cause entries. Separate direct observations from explanations that require supporting evidence.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**What Each Evidence Layer Can and Cannot Prove** — Compare screenshots, HTTP status, Postgres rows, worker logs and tests, distinguishing measured facts from inferred cause and explicitly recording absent spans."
+          },
+          "outcomeIds": [
+            "APP5-O14",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1325",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Checking response status"
+            ]
+          },
+          "purpose": "See it work. A success response proves what the client received. A fresh row can confirm a commit. Neither tells you whether a receipt reached a person.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**What Each Evidence Layer Can and Cannot Prove** — Compare screenshots, HTTP status, Postgres rows, worker logs and tests, distinguishing measured facts from inferred cause and explicitly recording absent spans."
+          },
+          "outcomeIds": [
+            "APP5-O14",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1229",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "3.4. Transactions"
+            ]
+          },
+          "purpose": "Try it yourself. Compare a lost reply with a rolled-back write. Collect the screen, HTTP result, independent SQL read and job state. Label each claim observed, inferred or unknown.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**What Each Evidence Layer Can and Cannot Prove** — Compare screenshots, HTTP status, Postgres rows, worker logs and tests, distinguishing measured facts from inferred cause and explicitly recording absent spans."
+          },
+          "outcomeIds": [
+            "APP5-O14",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Adding performance markers"
+            ]
+          },
+          "purpose": "Start here. Place marks at click, visible confirmation and receipt display. Decide which wait blocks the person’s next action.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Critical Path and Comparable Local Latency** — Measure a real task's UI/API/DB/job path under a declared browser/runtime/data fixture; distinguish durations from different clocks, reporting variance and uncertainty."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1363",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Measuring duration between markers"
+            ]
+          },
+          "purpose": "Try it yourself. Compare five runs with and without a fixed worker delay on the same fixture. Show the range and explain why adding overlapping durations would exaggerate elapsed time.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Critical Path and Comparable Local Latency** — Measure a real task's UI/API/DB/job path under a declared browser/runtime/data fixture; distinguish durations from different clocks, reporting variance and uncertainty."
+          },
+          "outcomeIds": [
+            "APP5-O2",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R244",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Google’s Postmortem Philosophy"
+            ]
+          },
+          "purpose": "Start here. Find a reason to investigate an incident even after service returns. Name two plausible causes of a missing receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Inject Failure, Diagnose and Repair the Cause** — Seed one unavailable local dependency or bad state transition, reconstruct a defensible timeline and repair the mechanism, not merely a misleading error label."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R811",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Context and problem"
+            ]
+          },
+          "purpose": "Try it yourself. Pause a worker and separately make a local receiver unavailable. Distinguish the failures by attempt counts. Repair each cause and repeat the original user action on fresh data.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Inject Failure, Diagnose and Repair the Cause** — Seed one unavailable local dependency or bad state transition, reconstruct a defensible timeline and repair the mechanism, not merely a misleading error label."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1288",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "In-line feedback"
+            ]
+          },
+          "purpose": "Start here. Read how to associate feedback with the affected control. Identify what a member should still be able to edit after interruption.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Recover Authoritative State and Accessible User Intent** — Check committed result, duplicate-job/failed-file effects, focus/keyboard and status announcements after recovery; preserve legitimate drafts and prevent previous-user exposure."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Status message examples"
+            ]
+          },
+          "purpose": "Try it yourself. Recover the claim through a status read. Preserve safe input for the same member, check keyboard focus and verify the announcement distinguishes a saved claim from a pending receipt.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 5,
+            "title": "**Recover Authoritative State and Accessible User Intent** — Check committed result, duplicate-job/failed-file effects, focus/keyboard and status announcements after recovery; preserve legitimate drafts and prevent previous-user exposure."
+          },
+          "outcomeIds": [
+            "APP5-O11",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R823",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Lessons Learned"
+            ]
+          },
+          "purpose": "Start here. Separate the repair from the follow-up work. State a result that would disprove your explanation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reproduce, Recheck and Defend Residual Risk** — Demonstrate failing-before/passing-after user, HTTP, DB and job observations, state limitations and avoid claims of production availability or WCAG certification."
+          },
+          "outcomeIds": [
+            "APP5-O14",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        },
+        {
+          "resource": "R1492",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Testing with a running server"
+            ]
+          },
+          "purpose": "Try it yourself. Repeat a failing case from clean data, apply the repair and rerun. Compare browser, HTTP, row and job observations. Name the accessibility and load conditions still untested.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 6,
+            "title": "**Reproduce, Recheck and Defend Residual Risk** — Demonstrate failing-before/passing-after user, HTTP, DB and job observations, state limitations and avoid claims of production availability or WCAG certification."
+          },
+          "outcomeIds": [
+            "APP5-O14",
+            "APP5-O15"
+          ],
+          "assessmentIds": [
+            "APP5-AS5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "One Defended Full-Stack Product and Unfamiliar Change",
+      "coverage": "partial",
+      "gap": "Supply your own integrated project and accepted evidence for the final defense in 13.5.",
+      "resources": [
+        {
+          "resource": "R178",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Focus on the goal"
+            ]
+          },
+          "purpose": "Start here. Pick one accepted journey small enough for another person to repeat. Name the excluded features and why the result still matters.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Bounded Vertical Slice and Accepted Evidence** — Use the same cumulative React–Fastify–PostgreSQL product assessed in APP5-AS1–AS6, with role/contract/ownership maps and links to accepted evidence rather than seven new apps."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O2",
+            "APP5-O16"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R1533",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Example (sequence style)"
+            ]
+          },
+          "purpose": "Try it yourself. Number the steps from user intent to visible result. Attach accepted evidence to each decision and flag any arrow you still need to demonstrate.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 1,
+            "title": "**One Bounded Vertical Slice and Accepted Evidence** — Use the same cumulative React–Fastify–PostgreSQL product assessed in APP5-AS1–AS6, with role/contract/ownership maps and links to accepted evidence rather than seven new apps."
+          },
+          "outcomeIds": [
+            "APP5-O1",
+            "APP5-O2",
+            "APP5-O16"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R198",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Enforce Authorization Checks on Static Resources"
+            ]
+          },
+          "purpose": "Start here. Revisit who can retrieve a private receipt and how the decision changes after revocation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Real Identity, State, Cache and Private Resource Integration** — Integrate user task, protected durable mutation, reliable reconciliation, a justified scoped cache and one safe object-style resource with negative-case authority checks."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R1537",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Problems and considerations"
+            ]
+          },
+          "purpose": "Try it yourself. Warm the view, change members and request the original receipt again. Check browser state, API denial and stored ownership independently. Document when any old copy expires.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 2,
+            "title": "**Real Identity, State, Cache and Private Resource Integration** — Integrate user task, protected durable mutation, reliable reconciliation, a justified scoped cache and one safe object-style resource with negative-case authority checks."
+          },
+          "outcomeIds": [
+            "APP5-O4",
+            "APP5-O7",
+            "APP5-O8"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R1538",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Solution"
+            ]
+          },
+          "purpose": "Start here. Identify what clients can safely display at acceptance, after reconnect and after a terminal error.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Async Status, Failures and Contract/Accessibility Recheck** — Integrate durable job/reconnect behavior, two meaningful partial failures, old/new clients and real browser keyboard/focus/status observations using previously qualified evidence."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R1277",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Modification of status text"
+            ]
+          },
+          "purpose": "Try it yourself. Disconnect while the job runs and return using the keyboard. Compare the announced result with a fresh authorized read and the original contract. Check no second job appeared.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 3,
+            "title": "**Async Status, Failures and Contract/Accessibility Recheck** — Integrate durable job/reconnect behavior, two meaningful partial failures, old/new clients and real browser keyboard/focus/status observations using previously qualified evidence."
+          },
+          "outcomeIds": [
+            "APP5-O10",
+            "APP5-O11",
+            "APP5-O14"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R1531",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Test Driven Development"
+            ]
+          },
+          "purpose": "Start here. Wait for the assessor’s change. Write an independent expectation that exposes its effect before editing the implementation.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Assessor-Supplied Change, Diagnosis and Regression** — Handle a new bounded permission, cache invalidation, file lifecycle, stale request, API evolution or incident counterexample, fix the right layer and rerun impacted client/server/data/job tests."
+          },
+          "outcomeIds": [
+            "APP5-O13",
+            "APP5-O15",
+            "APP5-O16"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        },
+        {
+          "resource": "R839",
+          "role": "practice",
+          "part": {
+            "type": "topics",
+            "titles": [
+              "Parallel Change"
+            ]
+          },
+          "purpose": "Try it yourself. Capture the first mismatch, choose a compatible repair and repeat the failing check with both client versions. Defend the remaining risk using the original observations.",
+          "verification": "review-needed",
+          "lesson": {
+            "number": 4,
+            "title": "**Assessor-Supplied Change, Diagnosis and Regression** — Handle a new bounded permission, cache invalidation, file lifecycle, stale request, API evolution or incident counterexample, fix the right layer and rerun impacted client/server/data/job tests."
+          },
+          "outcomeIds": [
+            "APP5-O13",
+            "APP5-O15",
+            "APP5-O16"
+          ],
+          "assessmentIds": [
+            "APP5-AS7"
+          ]
+        }
+      ]
+    }
+  ]
+}

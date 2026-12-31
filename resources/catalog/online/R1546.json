@@ -1,0 +1,15 @@
+{
+  "id": "R1546",
+  "kind": "documentation",
+  "title": "Fastify, Request",
+  "access": {
+    "mode": "free",
+    "url": "https://fastify.dev/docs/latest/Reference/Request/",
+    "notes": "Read the example for Fastify 5. Check plugin versions and use only a local loopback listener."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Properties” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
