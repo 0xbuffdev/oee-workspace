@@ -1,0 +1,15 @@
+{
+  "id": "R1654",
+  "kind": "documentation",
+  "title": "GitHub Docs, About the repository README file",
+  "access": {
+    "mode": "free",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "notes": "Read the guidance on what belongs in a README. A local text file is sufficient."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “About READMEs” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

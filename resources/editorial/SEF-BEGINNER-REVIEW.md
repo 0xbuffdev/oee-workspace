@@ -25,6 +25,7 @@ Use the [verified release](../../docs/OEE-UPSTREAM-DRIFT.md) and its program ord
 - APP6 builds on APP5. Predict the receipt counts by hand, then compare them with the program. Keep local checks separate from claims about hosted permissions, delivery or production reliability. Limit load experiments to a small disposable service on loopback.
 - APP7 requires APP5 and APP6. Follow a saved booking across a local traffic switch. Compare the reply with a fresh read before retrying. Keep the exercise separate from the required deployment, verified HTTPS and restore into a clean PostgreSQL instance.
 - APP8 builds on APP5, APP6 and APP7. Replay the same arrivals under both policies and check each tenant’s results. Label simulated time and lag. Keep the real write races in separate PostgreSQL sessions and limit load to a disposable local service.
+- APP9 requires all thirteen earlier core decisions or assessed equivalents. Check those records separately from the eight capstone assessments. Label synthetic observations and reused work. Keep the unfamiliar challenge, independent repair and defense in the hands of the learner and evaluator.
 - Later, name the earlier skill an example uses and where the learner encountered it. Keep the technical depth of the current course. If a source assumes another skill, find a short free introduction first or reserve that source for later.
 
 ## Choose the shortest useful route

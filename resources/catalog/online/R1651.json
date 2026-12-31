@@ -1,0 +1,15 @@
+{
+  "id": "R1651",
+  "kind": "documentation",
+  "title": "GOV.UK Service Manual, Plan user research for your service",
+  "access": {
+    "mode": "free",
+    "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+    "notes": "Read the planning guidance. A public source or labeled synthetic task can support the exercise without recruiting participants."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Agree research questions” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}

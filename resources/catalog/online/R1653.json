@@ -1,0 +1,15 @@
+{
+  "id": "R1653",
+  "kind": "documentation",
+  "title": "W3C WAI, Forms Tutorial",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/tutorials/forms/",
+    "notes": "Start with the form overview. Apply it to one task in your own browser."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Forms Tutorial” in the public text.",
+    "checkedOn": "2026-12-31"
+  }
+}
