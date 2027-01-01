@@ -1,0 +1,15 @@
+{
+  "id": "R1675",
+  "kind": "documentation",
+  "title": "webpack, Caching",
+  "access": {
+    "mode": "free",
+    "url": "https://webpack.js.org/guides/caching/",
+    "notes": "Follow the module relationships in the examples. Use your existing build tool for the exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Deploying a new build” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

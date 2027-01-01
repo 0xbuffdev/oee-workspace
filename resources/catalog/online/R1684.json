@@ -1,0 +1,15 @@
+{
+  "id": "R1684",
+  "kind": "documentation",
+  "title": "React, Introduction to React Compiler",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/learn/react-compiler/introduction",
+    "notes": "Read about the feature first. Check whether the project build enables it before drawing conclusions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What does React Compiler do?” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

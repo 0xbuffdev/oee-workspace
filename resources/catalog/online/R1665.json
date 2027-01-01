@@ -1,0 +1,15 @@
+{
+  "id": "R1665",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Debug your original code instead of deployed with source maps",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/javascript/source-maps",
+    "notes": "Use the text beside the screenshots. Keep traces local. Record any differences in your browser version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Check if source maps loaded successfully” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1661",
+  "kind": "documentation",
+  "title": "MDN, Long animation frame timing",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing",
+    "notes": "Read the explanation and example. Check support in your own browser before using the API."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Comparing with the Long Tasks API” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

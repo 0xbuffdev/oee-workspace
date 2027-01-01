@@ -1,0 +1,15 @@
+{
+  "id": "R1700",
+  "kind": "documentation",
+  "title": "Lighthouse CI, Configuration",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md",
+    "notes": "Read the assertion settings. Use local reports and skip hosted services, credentials and uploads."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Aggregation Methods” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1671",
+  "kind": "documentation",
+  "title": "webpack, Code Splitting",
+  "access": {
+    "mode": "free",
+    "url": "https://webpack.js.org/guides/code-splitting/",
+    "notes": "Follow the module relationships in the examples. Use your existing build tool for the exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Bundle Analysis” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

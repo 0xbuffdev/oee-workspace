@@ -1,0 +1,15 @@
+{
+  "id": "R1691",
+  "kind": "article",
+  "title": "web.dev, How to create high-performance CSS animations",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/animations-guide",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Avoid properties that trigger layout or paint” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

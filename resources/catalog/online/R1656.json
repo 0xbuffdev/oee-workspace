@@ -1,0 +1,15 @@
+{
+  "id": "R1656",
+  "kind": "article",
+  "title": "web.dev, Why lab and field data can be different (and what to do about it)",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/lab-and-field-data-differences",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Lab data versus field data” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

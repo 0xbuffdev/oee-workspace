@@ -1,0 +1,15 @@
+{
+  "id": "R1687",
+  "kind": "article",
+  "title": "web.dev, content-visibility: the new CSS property that boosts your rendering performance",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/content-visibility",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “A note on accessibility” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

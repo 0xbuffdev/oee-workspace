@@ -1,0 +1,15 @@
+{
+  "id": "R1697",
+  "kind": "documentation",
+  "title": "MDN, PerformanceObserver: supportedEntryTypes static property",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/supportedEntryTypes_static",
+    "notes": "Read the explanation and example. Check support in your own browser before using the API."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using the console to check supported types” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

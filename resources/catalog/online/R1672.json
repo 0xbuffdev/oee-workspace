@@ -1,0 +1,15 @@
+{
+  "id": "R1672",
+  "kind": "documentation",
+  "title": "webpack, Tree Shaking",
+  "access": {
+    "mode": "free",
+    "url": "https://webpack.js.org/guides/tree-shaking/",
+    "notes": "Follow the module relationships in the examples. Use your existing build tool for the exercise."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Clarifying tree shaking and sideEffects” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1686",
+  "kind": "article",
+  "title": "web.dev, Virtualize large lists with react-window",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/virtualize-long-lists-react-window",
+    "notes": "Use the windowing explanation and diagrams. Library APIs vary by version. No extra package is required for this reading."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Why is this useful?” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1676",
+  "kind": "article",
+  "title": "web.dev, The service worker lifecycle",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/service-worker-lifecycle",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Scope and control” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

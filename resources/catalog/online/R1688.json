@@ -1,0 +1,15 @@
+{
+  "id": "R1688",
+  "kind": "documentation",
+  "title": "W3C WAI, Grid and Table Properties",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/",
+    "notes": "Use the explanation and examples to check one task with keyboard or assistive technology."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using aria-rowcount and aria-rowindex” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

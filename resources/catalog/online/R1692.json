@@ -1,0 +1,15 @@
+{
+  "id": "R1692",
+  "kind": "documentation",
+  "title": "W3C WAI, Understanding Success Criterion 2.3.3: Animation from Interactions",
+  "access": {
+    "mode": "free",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+    "notes": "Use the explanation and examples to check one task with keyboard or assistive technology."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Intent” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1667",
+  "kind": "article",
+  "title": "web.dev, Largest Contentful Paint (LCP)",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/lcp",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Load time versus render time” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

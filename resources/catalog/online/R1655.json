@@ -1,0 +1,15 @@
+{
+  "id": "R1655",
+  "kind": "article",
+  "title": "web.dev, Web Vitals",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/vitals",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Core Web Vitals” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

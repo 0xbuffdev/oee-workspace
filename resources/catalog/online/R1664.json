@@ -1,0 +1,15 @@
+{
+  "id": "R1664",
+  "kind": "documentation",
+  "title": "MDN, PerformanceEventTiming",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceEventTiming",
+    "notes": "Read the explanation and example. Check support in your own browser before using the API."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Instance properties” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

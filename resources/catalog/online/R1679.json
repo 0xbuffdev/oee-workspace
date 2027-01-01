@@ -1,0 +1,15 @@
+{
+  "id": "R1679",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Enabling bfcache for Cache-Control: no-store",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/web-platform/bfcache-ccns",
+    "notes": "Use the text beside the screenshots. Keep traces local. Record any differences in your browser version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Sensitive data” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}
