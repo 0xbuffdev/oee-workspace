@@ -1,0 +1,15 @@
+{
+  "id": "R1683",
+  "kind": "documentation",
+  "title": "React, React Performance tracks",
+  "access": {
+    "mode": "free",
+    "url": "https://react.dev/reference/dev-tools/react-performance-tracks",
+    "notes": "Read about the feature first. Check whether the project build enables it before drawing conclusions."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Using profiling builds” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R1678",
+  "kind": "documentation",
+  "title": "MDN, Caching",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching",
+    "notes": "Read the explanation and example. Check support in your own browser before using the API."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Caching strategies” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

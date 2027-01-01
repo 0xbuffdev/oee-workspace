@@ -1,0 +1,15 @@
+{
+  "id": "R1698",
+  "kind": "documentation",
+  "title": "GoogleChrome, web-vitals library",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/GoogleChrome/web-vitals",
+    "notes": "Read the README examples. Keep simulated data local and skip analytics and transmission examples."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Report the value on every change” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

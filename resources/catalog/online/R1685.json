@@ -1,0 +1,15 @@
+{
+  "id": "R1685",
+  "kind": "article",
+  "title": "web.dev, How large DOM sizes affect interactivity, and what you can do about it",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/dom-size-and-interactivity",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How do large DOMs affect page performance?” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

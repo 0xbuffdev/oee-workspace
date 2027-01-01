@@ -1,0 +1,15 @@
+{
+  "id": "R1669",
+  "kind": "article",
+  "title": "web.dev, Preload critical assets to improve loading speed",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/preload-critical-assets",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “How preloading works” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

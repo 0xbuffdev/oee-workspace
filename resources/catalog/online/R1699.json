@@ -1,0 +1,15 @@
+{
+  "id": "R1699",
+  "kind": "article",
+  "title": "web.dev, Performance budgets 101",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/performance-budgets-101",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Choose metrics” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

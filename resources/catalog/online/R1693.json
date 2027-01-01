@@ -1,0 +1,15 @@
+{
+  "id": "R1693",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Record heap snapshots",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/memory-problems/heap-snapshots",
+    "notes": "Use the text beside the screenshots. Keep traces local. Record any differences in your browser version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Comparison view” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

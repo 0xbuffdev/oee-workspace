@@ -1,0 +1,15 @@
+{
+  "id": "R1696",
+  "kind": "documentation",
+  "title": "MDN, Window: pageshow event",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event",
+    "notes": "Read the explanation and example. Check support in your own browser before using the API."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Examples” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

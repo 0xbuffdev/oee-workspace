@@ -1,0 +1,15 @@
+{
+  "id": "R1662",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Analyze CSS selector performance during Recalculate Style events",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/devtools/performance/selector-stats",
+    "notes": "Use the text beside the screenshots. Keep traces local. Record any differences in your browser version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Record a performance trace with Selector Stats turned on” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

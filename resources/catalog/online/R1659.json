@@ -1,0 +1,15 @@
+{
+  "id": "R1659",
+  "kind": "documentation",
+  "title": "Lighthouse, Score variability",
+  "access": {
+    "mode": "free",
+    "url": "https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md",
+    "notes": "Read the Markdown guide to sources of variation. Compare repeated local runs."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Client Resource Contention” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

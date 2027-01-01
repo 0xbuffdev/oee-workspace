@@ -1,0 +1,15 @@
+{
+  "id": "R1680",
+  "kind": "article",
+  "title": "web.dev, Optimize input delay",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/optimize-input-delay",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Avoid recurring timers that kick off excessive main thread work” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

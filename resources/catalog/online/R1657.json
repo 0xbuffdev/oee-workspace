@@ -1,0 +1,15 @@
+{
+  "id": "R1657",
+  "kind": "article",
+  "title": "web.dev, Interaction to Next Paint (INP)",
+  "access": {
+    "mode": "free",
+    "url": "https://web.dev/articles/inp",
+    "notes": "Read the explanation and diagrams. Apply the idea to a local page with synthetic data."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “What if no INP value is reported?” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

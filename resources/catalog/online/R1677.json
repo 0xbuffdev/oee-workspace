@@ -1,0 +1,15 @@
+{
+  "id": "R1677",
+  "kind": "documentation",
+  "title": "Chrome for Developers, Strategies for service worker caching",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.chrome.com/docs/workbox/caching-strategies-overview",
+    "notes": "Use the text beside the screenshots. Keep traces local. Record any differences in your browser version."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “The Cache interface versus the HTTP cache” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}

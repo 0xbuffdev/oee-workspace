@@ -1,0 +1,15 @@
+{
+  "id": "R1695",
+  "kind": "documentation",
+  "title": "MDN, Storage quotas and eviction criteria",
+  "access": {
+    "mode": "free",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+    "notes": "Check browser storage limits separately from the size of an in-memory application cache."
+  },
+  "verification": {
+    "status": "review-needed",
+    "basis": "Located “Does browser-stored data persist?” in the public text.",
+    "checkedOn": "2027-01-01"
+  }
+}
